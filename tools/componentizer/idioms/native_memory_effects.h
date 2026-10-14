@@ -54,14 +54,12 @@ inline std::optional<std::vector<NativeScalarAccess>> nativeScalarMemory(llvm::C
 }
 // NativeSet proves this from the selected image's complete retained body.
 // It is an effect fact, not a readonly/nomemory optimization attribute.
-inline bool nativeAddressableMemoryFact(llvm::CallBase &call,llvm::StringRef fact) {
+inline bool nativeAddressableMemoryFact(llvm::Function &callee,llvm::StringRef fact) {
   using namespace llvm;
-  auto *callee=dyn_cast<Function>(call.getCalledOperand()->stripPointerCasts());
-  if(!callee || !callee->isDeclaration() || callee->getSection()!=".ksyms" ||
-      call.hasOperandBundles() || call.getFunctionType()!=callee->getFunctionType() ||
-      call.getCallingConv()!=CallingConv::C || callee->getCallingConv()!=CallingConv::C)return false;
-  SmallVector<StringRef,32> names;call.getContext().getMDKindNames(names);
-  SmallVector<std::pair<unsigned,MDNode *>,8> metadata;callee->getAllMetadata(metadata);
+  if(!callee.isDeclaration() || callee.getSection()!=".ksyms" ||
+     callee.getCallingConv()!=CallingConv::C)return false;
+  SmallVector<StringRef,32> names;callee.getContext().getMDKindNames(names);
+  SmallVector<std::pair<unsigned,MDNode *>,8> metadata;callee.getAllMetadata(metadata);
   MDNode *entry=nullptr,*effects=nullptr;
   for(auto [kind,node]:metadata) {
     if(names[kind]=="ebpfos.native.entry")entry=node;
@@ -69,7 +67,14 @@ inline bool nativeAddressableMemoryFact(llvm::CallBase &call,llvm::StringRef fac
   }
   if(!effects || effects->getNumOperands() || !entry || entry->getNumOperands()!=4)return false;
   auto *native=dyn_cast<MDString>(entry->getOperand(1));
-  return native && native->getString()==callee->getName();
+  return native && native->getString()==callee.getName();
+}
+inline bool nativeAddressableMemoryFact(llvm::CallBase &call,llvm::StringRef fact) {
+  using namespace llvm;
+  auto *callee=dyn_cast<Function>(call.getCalledOperand()->stripPointerCasts());
+  return callee && !call.hasOperandBundles() &&
+      call.getFunctionType()==callee->getFunctionType() &&
+      call.getCallingConv()==CallingConv::C && nativeAddressableMemoryFact(*callee,fact);
 }
 inline bool nativeAddressableMemoryFree(llvm::CallBase &call) {
   return nativeAddressableMemoryFact(call,"ebpfos.native.addressable-memory-free");

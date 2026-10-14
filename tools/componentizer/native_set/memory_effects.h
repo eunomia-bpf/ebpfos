@@ -11,6 +11,81 @@
 #include <functional>
 
 namespace ebpfos::native_set {
+// This is used only while proving an entire original body read-only, never
+// to recover addresses after changing a segment base. In particular it must
+// not refine per-CPU spans in the general inline-assembly effect analysis.
+inline bool originalSegmentStateOnly(llvm::CallBase &call) {
+  using namespace llvm;
+  auto source=ebpfos::assemblyMemoryEffectsSource(call);
+  if(!source)return false;
+  auto assembled=asm_lifter::assembleTemplate((Twine(".text\n")+*source+"\n").str());
+  if(!assembled){consumeError(assembled.takeError());return false;}
+  asm_lifter::ObjectDecoder decoder;bool found=false;
+  for(auto section:assembled->getBinary()->sections()) {
+    if(section.relocation_begin()!=section.relocation_end())return false;
+    auto flags=object::ELFSectionRef(section).getFlags();
+    if(!section.getSize() || !(flags&ELF::SHF_ALLOC))continue;
+    auto name=section.getName();
+    if(!name){consumeError(name.takeError());return false;}
+    if(*name!=".text" || !(flags&ELF::SHF_EXECINSTR) || (flags&ELF::SHF_WRITE))return false;
+    auto contents=section.getContents();
+    if(!contents){consumeError(contents.takeError());return false;}
+    auto bytes=arrayRefFromStringRef(*contents);
+    for(uint64_t offset=0;offset<bytes.size();) {
+      MCInst instruction;uint64_t size=0;
+      if(!decoder.decode(bytes.drop_front(offset),offset,instruction,size) ||
+         size>bytes.size()-offset || instruction.getFlags())return false;
+      auto opcode=decoder.opcodes->getName(instruction.getOpcode());bool state=opcode=="SWAPGS";
+      for(StringRef operation:{"RDFSBASE","RDGSBASE","WRFSBASE","WRGSBASE"})
+        state |= opcode==operation || opcode==(operation+"64").str();
+      if(!state || !llvm::all_of(instruction,[](auto &operand){return operand.isReg();}))return false;
+      found=true;offset+=size;
+    }
+  }
+  return found;
+}
+// Preserve the original source body's absence of callback-storage writes
+// before native import removes that body and its LLVM optimization attributes.
+// A successful result states whether reads remain opaque. It is not an LLVM
+// memory attribute, call contract, pointer authority or assembly lowering.
+inline std::optional<bool> originalAddressableMemoryReads(llvm::Function &body) {
+  using namespace llvm;
+  if(body.isDeclaration() || body.isMaterializable() || !body.hasExactDefinition() ||
+     body.getMetadata("ebpfos.binding"))return std::nullopt;
+  bool reads=false;
+  for(Instruction &instruction:instructions(body)) {
+    if(isa<DbgInfoIntrinsic>(instruction))continue;
+    if(auto *call=dyn_cast<CallBase>(&instruction)) {
+      if(call->hasOperandBundles())return std::nullopt;
+      if(call->isInlineAsm()) {
+        for(auto &constraint:cast<InlineAsm>(call->getCalledOperand())->ParseConstraints())
+          if(constraint.isIndirect && constraint.Type==InlineAsm::isOutput)return std::nullopt;
+        auto effects=ebpfos::assemblyMemoryEffects(*call);
+        if(!effects && originalSegmentStateOnly(*call)) {reads=true;continue;}
+        if(!effects || effects->writes || effects->unknownWrites ||
+           effects->requiresNoRedZone)return std::nullopt;
+        reads |= effects->reads || effects->unknownReads;
+      } else {
+        auto memory=call->getMemoryEffects();
+        auto addressable=memory.getModRef(IRMemLocation::ArgMem) |
+                         memory.getModRef(IRMemLocation::Other);
+        if(isModSet(addressable))return std::nullopt;
+        // Inaccessible compiler/CPU state is not a source write, but keep
+        // its observer obligation instead of granting value encoding.
+        reads |= isRefSet(addressable) ||
+                 memory.getModRef(IRMemLocation::InaccessibleMem)!=ModRefInfo::NoModRef;
+      }
+    } else if(isa<LoadInst>(instruction) || isa<FenceInst>(instruction)) {
+      // LLVM's volatile/atomic ordering effects can include a conservative
+      // write marker. These instructions still store no source value.
+      reads=true;
+    } else {
+      if(instruction.mayWriteToMemory())return std::nullopt;
+      reads |= instruction.mayReadFromMemory();
+    }
+  }
+  return reads;
+}
 // Retained bodies describe the actual imported native operation. This proof
 // is used only by callback-storage analysis; it changes no LLVM attributes.
 class NativeMemoryEffects {

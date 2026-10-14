@@ -1031,6 +1031,15 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     ebpfos::native_set::ScalarBounds scalarBounds;
     for(auto &entry:imports) {
       auto *source=entry.source;
+      auto originalMemoryReads=ebpfos::native_set::originalAddressableMemoryReads(*source);
+      // A later import sees a declaration, not the source body that proved
+      // this fact. Keep it only for the same validated native symbol.
+      if(!originalMemoryReads && source->getName()==entry.native) {
+        if(ebpfos::nativeAddressableMemoryFact(*source,"ebpfos.native.addressable-memory-free"))
+          originalMemoryReads=false;
+        else if(ebpfos::nativeAddressableMemoryFact(*source,"ebpfos.native.addressable-memory-read-only"))
+          originalMemoryReads=true;
+      }
       auto *record=MDTuple::get(context,{MDString::get(context,source->getName()),
           MDString::get(context,entry.native),number(entry.function),number(entry.prototype)});
       bool present=false;for(auto *old:inventory->operands())present |= old==record;
@@ -1073,11 +1082,13 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       target->setCallingConv(CallingConv::C);
       target->setDSOLocal(false);target->setComdat(nullptr);target->setSection(".ksyms");
       target->setMetadata("ebpfos.binding",nullptr);target->setMetadata("ebpfos.native.entry",record);
-      bool noAddressableMemory=nativeEffects.addressableMemoryFree(entry.native,target->getFunctionType());
+      bool noAddressableMemory=(originalMemoryReads && !*originalMemoryReads) ||
+          nativeEffects.addressableMemoryFree(entry.native,target->getFunctionType());
       target->setMetadata("ebpfos.native.addressable-memory-free",
           noAddressableMemory ? MDNode::get(context,{}) : nullptr);
       nativeMemoryFree+=noAddressableMemory;
-      bool noAddressableWrites=nativeEffects.addressableMemoryReadOnly(entry.native,target->getFunctionType());
+      bool noAddressableWrites=originalMemoryReads.has_value() ||
+          nativeEffects.addressableMemoryReadOnly(entry.native,target->getFunctionType());
       target->setMetadata("ebpfos.native.addressable-memory-read-only",
           noAddressableWrites ? MDNode::get(context,{}) : nullptr);
       SmallVector<Metadata *,8> scalarAccesses;

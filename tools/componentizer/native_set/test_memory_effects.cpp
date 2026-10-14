@@ -131,6 +131,54 @@ define void @code_bits(ptr %input, ptr %output) {
     assert(!synthetic.scalarMemory(name,nothing));
   assert(!synthetic.scalarMemory("fixed_io",nothing));
   outs()<<"complete fixed scalar accesses; escapes, code bits, dynamic/global/atomic/opaque/stack effects and ABI mismatch refuse: 12 controls pass\n";
+  // Source summaries are captured while the actual body still exists. They
+  // preserve the absence of writes separately from LLVM's ordering attributes.
+  SMDiagnostic sourceDiagnostic;
+  auto original=parseIRFile(file,sourceDiagnostic,context);assert(original);
+  for(auto name:{"pure","cpu_state","load","atomic_load","ordering","assembly_read","translation","single_read"}) {
+    auto *body=original->getFunction(name);
+    auto fact=ebpfos::native_set::originalAddressableMemoryReads(*body);
+    if(!fact || *fact!=bool(StringRef(name)!="pure" && StringRef(name)!="cpu_state"))
+      errs()<<"source effect control "<<name<<" exact="<<body->hasExactDefinition()
+            <<" fact="<<(fact ? (*fact ? "reads" : "no reads") : "refused")<<"\n";
+    assert(fact && *fact==bool(StringRef(name)!="pure" && StringRef(name)!="cpu_state"));
+  }
+  for(auto name:{"store","atomic","opaque","assembly_write","unknown_assembly",
+      "temporary_stack","external","indirect_output","fixed_io","escaping","dynamic","hidden_write","code_bits"})
+    assert(!ebpfos::native_set::originalAddressableMemoryReads(*original->getFunction(name)));
+  auto *pure=original->getFunction("pure");
+  pure->setLinkage(GlobalValue::WeakAnyLinkage);
+  assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
+  pure->setLinkage(GlobalValue::ExternalLinkage);
+  pure->setMetadata("ebpfos.binding",MDNode::get(context,{}));
+  assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
+  pure->setMetadata("ebpfos.binding",nullptr);
+  pure->deleteBody();
+  assert(!ebpfos::native_set::originalAddressableMemoryReads(*pure));
+  outs()<<"original source effects: 24 complete-body, read, write, native-address, frame, declaration, weak and binding controls pass\n";
+  // Segment-state instructions are proved only inside a complete body with
+  // no source stores. The general source ASM policy stays conservative.
+  unsigned segmentControls=0;
+  auto segment=[&](StringRef text,bool expected) {
+    auto *body=Function::Create(nothing,GlobalValue::ExternalLinkage,
+      "segment_control_"+std::to_string(segmentControls++),*original);
+    IRBuilder<> build(BasicBlock::Create(context,"entry",body));
+    auto *assembly=InlineAsm::get(nothing,text,"~{memory},~{rax},~{rbx},~{rcx}",true);
+    auto *call=build.CreateCall(assembly);build.CreateRetVoid();
+    assert(ebpfos::native_set::originalSegmentStateOnly(*call)==expected);
+    auto fact=ebpfos::native_set::originalAddressableMemoryReads(*body);
+    assert(bool(fact)==expected);
+    if(text=="swapgs")assert(fact && *fact && !ebpfos::assemblyMemoryEffects(*call));
+  };
+  for(StringRef text:{"swapgs","rdfsbase %eax","rdfsbase %rax","rdgsbase %eax","rdgsbase %rax",
+      "wrfsbase %eax","wrfsbase %rax","wrgsbase %eax","wrgsbase %rax",
+      "swapgs; rdgsbase %rax; swapgs"})segment(text,true);
+  for(StringRef text:{"swapgs; movq %rax,%gs:(%rbx)","wrgsbase %rax; movq %rcx,%gs:(%rbx)",
+      "swapgs; swapgs; movq %rax,%gs:(%rbx)","swapgs; movq %rax,(%rbx)",
+      "swapgs; movq %gs:(%rbx),%rax","swapgs; callq target","swapgs; jmp *%rax",
+      "lock; swapgs","swapgs; .byte 0x0f","swapgs; .p2align 4,0",
+      "swapgs; .pushsection .data; .quad target; .popsection"})segment(text,false);
+  outs()<<"segment-state native body controls: "<<segmentControls<<" pass; general ASM effects remain open\n";
   // Consumers require a native declaration with the matching native entry,
   // exact physical call ABI and an empty producer marker.
   SMDiagnostic diagnostic;
