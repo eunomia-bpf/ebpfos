@@ -1,0 +1,16 @@
+metric,value
+selected_roots,256
+compiled,256
+own_body_admitted,46
+closure_complete,unmeasured
+terminal_triplets,256
+exact_cache_receipts,256
+compiler_calls,0
+previous_selected_own_body_admitted,44
+own_body_gained,4
+own_body_lost,2
+prior_receipts_reused,128
+new_guest_loads,128
+new_KVM_batches,1
+compiler_calls,0
+parent_receipts_available,256
