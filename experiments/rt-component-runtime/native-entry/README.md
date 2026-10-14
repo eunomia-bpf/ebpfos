@@ -52,3 +52,8 @@ limits, including many-small-argument pointer-space refusals.
 with original `avg_vruntime` and `vruntime_eligible`. Both versions execute on
 live run queues under BusyBox, with source field authority, synchronous
 publication and post-removal call conservation.
+
+[Scheduler load decay](load-README.md) adds original `__accumulate_pelt_segments`
+to the six-entry group and checks both compiled versions against512 recorded
+native Linux input/return tuples each. The candidate `entity_lag` retains its
+missing-native-BTF-entry refusal and receives no execution credit.

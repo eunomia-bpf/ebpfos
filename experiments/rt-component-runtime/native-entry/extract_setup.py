@@ -7,7 +7,7 @@ sys.path.insert(0,str(HERE))
 from extract import raw,rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');a=p.parse_args();a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=5 if a.sched else 3 if a.exec else 2
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');a=p.parse_args();a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=6 if a.load else 5 if a.sched else 3 if a.exec else 2
  def check(name,condition):
   assert condition,name
   checks.append(dict(check=name,passed=1))
@@ -32,15 +32,21 @@ def main():
  for i,x in enumerate(data):
   check(f'whole '+('exec' if a.exec else 'accounting')+f' call {i}',x['held_in_flight']=='1' and x['update_result']=='0' and x['held_first']==x['held_last']==x['old_version'])
   check(f'journal epoch and rollback {i}',x['epoch']==str(i+2) and x['state']=='0' and x['rollback_result']=='-22' and x['rollback_epoch']==str(i+1) and x['rollback_applied']=='0')
- counts=rows(c,'counts');stable=[x for x in counts if not a.sched or x['entry'] not in ['avg_vruntime','vruntime_eligible']]
+ counts=rows(c,'counts');stable=[x for x in counts if not a.sched or x['entry'] in ['d_op_flags','bprm_stack_limits','vm_stat_account']]
  check(str(16*entries)+' source snapshots with quiescent totals conserved',len(counts)==16*entries and all(x['entered']==x['completed'] and int(x['entered'])==int(x['zero'])+int(x['nonzero']) and x['bad']=='0' for x in stable))
  final=[x for x in counts if x['trial']=='7'];check('all originals execute in both versions',len(final)==2*entries and all(int(x['entered'])>0 for x in final))
  complete=rows(c,'final-counts') if a.sched else final
  if a.sched:
-  check('ten post-removal observations conserve every source call',len(complete)==10 and all(x['entered']==x['completed'] and int(x['entered'])==int(x['zero'])+int(x['nonzero']) and x['bad']=='0' for x in complete))
+  check(str(2*entries)+' post-removal observations conserve every source call',len(complete)==2*entries and all(x['entered']==x['completed'] and int(x['entered'])==int(x['zero'])+int(x['nonzero']) and x['bad']=='0' for x in complete))
   check('both scheduler average versions update live virtual time',all(int(x['work'])>0 for x in complete if x['entry']=='avg_vruntime'))
   check('both eligibility versions exercise both results',all(int(x['zero'])>0 and int(x['nonzero'])>0 for x in complete if x['entry']=='vruntime_eligible'))
  check('actual BusyBox calls in every original and version',all(int(x['busybox'])>0 for x in complete))
+ if a.load:
+  pelt=[x for x in complete if x['entry']=='__accumulate_pelt_segments'];check('both load-decay versions execute nonzero periods',len(pelt)==2 and all(int(x['work'])>0 for x in pelt))
+  native=rows(a.run/'native','pelt-samples');tables['pelt-samples']=native;check('512 complete actual native scalar observations',len(native)==512)
+  replay=rows(c,'pelt-replay');tables['pelt-replay']=replay;check('both versions match all512 actual Linux results',len(replay)==1024 and all(x['equal']=='1' and x['native_result']==x['compiled_result'] for x in replay))
+  for v in ['1','2']:
+   selected=[x for x in replay if x['version']==v];check('version'+v+' replay retains native inputs and results',len(selected)==512 and all(tuple(x[k] for k in ['periods','d1','d3','native_result'])==tuple(n[k] for k in ['periods','d1','d3','result']) for x,n in zip(selected,native)))
  check('eight held '+('exec' if a.exec else 'one-page accounting')+' calls',sum(int(x['held_entered']) for x in final)==sum(int(x['held_completed']) for x in final)==8)
  if a.exec:
   selected=[x for x in final if x['entry']=='bprm_stack_limits'];check('both exec versions write the live argument bound',len(selected)==2 and all(int(x['work'])>0 for x in selected))
@@ -54,7 +60,7 @@ def main():
  tables['timings']=[]
  def timing(name,values,unit='ns'):
   tables['timings'].append(dict(metric=name,samples=len(values),minimum=min(values),median=statistics.median(values),maximum=max(values),unit=unit))
- timing('five_entry_update' if a.sched else 'three_entry_update' if a.exec else 'two_entry_update',[int(x['update_ns']) for x in data])
+ timing('six_entry_update' if a.load else 'five_entry_update' if a.sched else 'three_entry_update' if a.exec else 'two_entry_update',[int(x['update_ns']) for x in data])
  timing('failed_update_and_reverse',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['operation']=='6' and x['result']=='-22'])
  for mode in ['native','compiled']:
   calls=rows(a.run/mode,'call-times');check(mode+' 2048 ordinary mmap/touch/munmap operations',len(calls)==8 and all(x['calls']=='256' for x in calls));timing(mode+'_mmap_touch_munmap',[int(x['elapsed_ns'])/256 for x in calls],'ns/operation')
@@ -69,5 +75,5 @@ def main():
   with (a.out/(name+'.csv')).open('w',newline='') as f:
    w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
   assert (a.out/(name+'.csv')).stat().st_size<=1000000
- print(json.dumps({('scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
+ print(json.dumps({('load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
 if __name__=='__main__':main()

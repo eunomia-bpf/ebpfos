@@ -1,0 +1,8 @@
+function,wk_id,compiled,own_body,closure_complete,runtime_new,selected,reason
+avg_vruntime,4442,1,admitted,1,0,1,original BusyBox entry with closed source body
+vruntime_eligible,4444,1,admitted,1,0,1,original BusyBox entry with closed source body
+entity_lag,4479,1,admitted,1,0,0,no BTF FUNC on retained image
+__accumulate_pelt_segments,4603,1,admitted,1,1,1,original BusyBox entry with closed source body
+vm_stat_account,12077,1,admitted,1,0,1,original BusyBox entry with closed source body
+bprm_stack_limits,13029,1,admitted,1,0,1,original BusyBox entry with closed source body
+d_op_flags,13311,1,admitted,1,0,1,original BusyBox entry with closed source body

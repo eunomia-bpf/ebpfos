@@ -1,0 +1,9 @@
+run,phase,mode,controller_rc,failures,file_cases,workloads,entry_execution_credited
+results/rt-busybox-load-20261014-01,seven-entry candidate; entity_lag BTF lookup refuses before publication,native,0,0,256,8,0
+results/rt-busybox-load-20261014-01,seven-entry candidate; entity_lag BTF lookup refuses before publication,compiled,7,prepublication refusal,0,0,0
+results/rt-busybox-load-20261014-02,six-entry group without scalar oracle,native,0,0,256,8,0
+results/rt-busybox-load-20261014-02,six-entry group without scalar oracle,compiled,0,0,256,8,1
+results/rt-busybox-load-20261014-03,final six-entry group and native scalar oracle,native,0,0,256,8,0
+results/rt-busybox-load-20261014-03,final six-entry group and native scalar oracle,compiled,0,0,256,8,1
+results/rt-load-sched-regression-20261014-01,fresh preceding five-entry scheduler group,native,0,0,256,8,0
+results/rt-load-sched-regression-20261014-01,fresh preceding five-entry scheduler group,compiled,0,0,256,8,1

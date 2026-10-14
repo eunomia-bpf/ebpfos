@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Typed entry adapters and observations; Linux bodies are linked unchanged. */
 #include "fs_types.h"
+#ifdef RT_BUSYBOX_LOAD
+#include "pelt_samples.h"
+#endif
 #ifndef RT_VERSION
 #define RT_VERSION 1
 #endif
@@ -37,6 +40,9 @@ static struct observation exec __attribute__((section(".data.exec")))={0};
 #ifdef RT_BUSYBOX_SCHED
 static struct observation avg __attribute__((section(".data.avg")))={0};
 static struct observation eligible __attribute__((section(".data.eligible")))={0};
+#endif
+#ifdef RT_BUSYBOX_LOAD
+static struct observation pelt __attribute__((section(".data.pelt")))={0};
 #endif
 #endif
 static const volatile struct setting setting __attribute__((section(".data.setting")))={0};
@@ -85,6 +91,32 @@ __attribute__((section("fentry/shmem_file_open"),used)) long rt_open(unsigned lo
 #else
 extern unsigned d_op_flags(const struct dentry_operations *);
 extern void vm_stat_account(struct mm_struct *,unsigned long,long);
+#ifdef RT_BUSYBOX_LOAD
+extern unsigned __accumulate_pelt_segments(unsigned long long,unsigned,unsigned);
+static struct rt_pelt_samples pelt_samples __attribute__((section(".data.pelt_samples")))={0};
+/* Native-oracle observer only: the original Linux body has already returned. */
+__attribute__((section("fexit/__accumulate_pelt_segments"),used)) long rt_pelt_observe(unsigned long long *ctx)
+{
+ char comm[16]={0};get_comm(comm,16);if(__builtin_memcmp(comm,"busybox",8))return 0;
+ unsigned long long i=__sync_fetch_and_add(&pelt_samples.seen,1);
+ if(i<RT_PELT_SAMPLES){struct rt_pelt_sample *r=&pelt_samples.records[i];
+  r->periods=ctx[0];r->d1=(unsigned)ctx[1];r->d3=(unsigned)ctx[2];r->result=(unsigned)ctx[3];
+  __sync_fetch_and_add(&r->complete,1);
+ }
+ return 0;
+}
+/* Pure scalar replay for the differential, separate from entry execution. */
+__attribute__((section("syscall"),used)) int rt_pelt_replay(struct rt_pelt_sample *r)
+{r->result=__accumulate_pelt_segments(r->periods,r->d1,r->d3);return 0;}
+__attribute__((section("fentry/__accumulate_pelt_segments"),used)) long rt_pelt(unsigned long long *ctx)
+{
+ RECORD_BUSYBOX(pelt);__sync_fetch_and_add(&pelt.entered,1);
+ unsigned r=__accumulate_pelt_segments(ctx[0],(unsigned)ctx[1],(unsigned)ctx[2]);
+ if(r)__sync_fetch_and_add(&pelt.nonzero,1);else __sync_fetch_and_add(&pelt.zero,1);
+ if(ctx[0])__sync_fetch_and_add(&pelt.work,1);
+ __sync_fetch_and_add(&pelt.completed,1);return r;
+}
+#endif
 #ifdef RT_BUSYBOX_SCHED
 extern unsigned long long avg_vruntime(struct cfs_rq *);
 extern int vruntime_eligible(struct cfs_rq *,unsigned long long);

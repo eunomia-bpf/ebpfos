@@ -580,3 +580,9 @@ uses the same compiled runtime for five entries, adding original virtual-time
 average and eligibility bodies over live run queues. Only the average's two
 source-written fields gain authority. Scheduler calls remain active on other
 CPUs, so final conservation is checked after synchronous registration removal.
+
+The [load-decay differential](../experiments/rt-component-runtime/native-entry/load-analysis.md)
+uses six entries in this same compiled runtime. The added original is a pure
+scalar load calculation with an immutable source table. Its published calls
+and a separate replay against actual native returns are reported independently;
+missing native callable BTF remains a binding refusal.

@@ -2401,3 +2401,9 @@ execute on live run queues, with actual virtual-time writes and both
 eligibility decisions. All68 checks and a fresh61-check exec regression pass
 against separate native KVM. Scheduler call totals conserve after synchronous
 removal; active observations may catch a call between entry and return.
+
+The [BusyBox load-decay step](native-entry/load-README.md) adds original
+`__accumulate_pelt_segments` to six published entries. Both versions execute
+under BusyBox and match all512 recorded native scalar results each, with77
+checks and a fresh68-check scheduler regression. An exit observer supplies
+the native results without replacing its body. Layouts remain unchanged.

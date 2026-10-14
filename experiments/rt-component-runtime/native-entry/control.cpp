@@ -25,6 +25,9 @@
 #include "manager.h"
 #include "../../../tools/componentizer/idioms/field_authority.h"
 #include "../time_transport.h"
+#ifdef RT_BUSYBOX_LOAD
+#include "pelt_samples.h"
+#endif
 struct Observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;
 #ifdef RT_BUSYBOX_SETUP
  unsigned long long busybox;
@@ -40,7 +43,9 @@ static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
-#ifdef RT_BUSYBOX_SCHED
+#ifdef RT_BUSYBOX_LOAD
+ const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible","__accumulate_pelt_segments"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible","rt_pelt"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible",".data.pelt"};const char *variables[]={"ops","exec","flags","avg","eligible","pelt"};
+#elif defined(RT_BUSYBOX_SCHED)
  const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible"};const char *variables[]={"ops","exec","flags","avg","eligible"};
 #elif defined(RT_BUSYBOX_EXEC)
  const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account"};const char *entries[]={"rt_ops","rt_exec","rt_flags"};const char *sections[]={".data.ops",".data.exec",".data.flags"};const char *variables[]={"ops","exec","flags"};
@@ -86,12 +91,23 @@ done[i].store(true);});
  auto operation=[&](int trial,unsigned op,unsigned index=0,unsigned fd=0,unsigned epoch=0){auto start=Clock::now();int r=call(op,index,fd,epoch);operations<<trial<<','<<op<<','<<r<<','<<ns(start)<<'\n';operations.flush();return r;};
  auto read=[&](unsigned v,unsigned e){Observation x={};if(compiled)obs[v][e].read(&x,sizeof(x));return x;};
  auto *types=btf__load_vmlinux_btf();need(!libbpf_get_error(types),"native BTF");
+#ifdef RT_BUSYBOX_LOAD
+ // These objects observe native results or replay a pure scalar body. They
+ // never publish replacements or contribute entry-execution credit.
+ bpf_object *sample_objects[2]={};bpf_link *sample_link=nullptr;Blob sample_memory;
+ auto diagnostic=[&](unsigned v,const char *name,const char *label){
+  std::string path="/component"+std::to_string(v+1)+".o";auto *object=bpf_object__open_file(path.c_str(),nullptr);need(!libbpf_get_error(object),"diagnostic open");
+  bpf_program *p; bpf_object__for_each_program(p,object)bpf_program__set_autoload(p,!strcmp(bpf_program__name(p),name));
+  auto *program=bpf_object__find_program_by_name(object,name);need(program,"diagnostic program");memset(log.data(),0,log.size());bpf_program__set_log_buf(program,log.data(),log.size());bpf_program__set_log_level(program,2);int r=bpf_object__load(object);std::ofstream(std::string("/output/")+label+"-verifier.log")<<log.data();need(!r,"diagnostic load");bpf_program__set_log_buf(program,nullptr,0);sample_objects[v]=object;return program;
+ };
+ if(!compiled){auto *program=diagnostic(0,"rt_pelt_observe","native-pelt-observer");sample_memory.locate(sample_objects[0],bpf_object__find_map_by_name(sample_objects[0],".data.pelt_samples"),".data.pelt_samples","pelt_samples",sizeof(rt_pelt_samples));sample_link=bpf_program__attach_trace(program);need(!libbpf_get_error(sample_link),"native exit observer");}
+#endif
  if(compiled)for(unsigned v=0;v<2;++v){
   std::string path="/component"+std::to_string(v+1)+".o";objects[v]=bpf_object__open_file(path.c_str(),nullptr);need(!libbpf_get_error(objects[v]),"component open");need(!bpf_object__prepare(objects[v]),"component prepare");
   Blob config;config.locate(objects[v],bpf_object__find_map_by_name(objects[v],".data.setting"),".data.setting","setting",WORKERS*8);unsigned long long ids[WORKERS];for(unsigned i=0;i<WORKERS;++i)ids[i]=tids[i].load();config.write(ids,sizeof(ids));
   std::string table="/fields"+std::to_string(v+1)+".tsv";ebpfos_field_authority *authority=nullptr;need(!ebpfos_field_authority_open(table.c_str(),&authority),"source write table");
   for(unsigned e=0;e<RT_ENTRY_COUNT;++e){
-   auto *p=bpf_object__find_program_by_name(objects[v],entries[e]);need(p,"entry program");int target=btf__find_by_name_kind(types,symbols[e],BTF_KIND_FUNC);need(target>0,"target BTF");
+   auto *p=bpf_object__find_program_by_name(objects[v],entries[e]);need(p,"entry program");int target=btf__find_by_name_kind(types,symbols[e],BTF_KIND_FUNC);if(target<=0){fprintf(stderr,"native BTF target missing: %s (%d)\n",symbols[e],target);need(false,"target BTF");}
    state.description={(unsigned)BPF_PROG_TYPE_TRACING,BPF_F_EBPFOS_COMPONENT,(unsigned)bpf_program__insn_cnt(p),(unsigned)btf__fd(bpf_object__btf(objects[v])),bpf_program__func_info_cnt(p),(unsigned)log.size(),2,(unsigned long long)log.data()};state.attachment={BPF_TRACE_REPLACE,(unsigned)target,0};need(state.description.instructions<=2048&&state.description.functions<=64,"prepared size");
    memcpy(state.instructions,bpf_program__insns(p),state.description.instructions*sizeof(bpf_insn));memcpy(state.functions,bpf_program__func_info(p),state.description.functions*sizeof(bpf_func_info));
    bpf_prog_load_opts auth={};auth.sz=sizeof(auth);auth.func_info=bpf_program__func_info(p);auth.func_info_cnt=bpf_program__func_info_cnt(p);auth.func_info_rec_size=sizeof(bpf_func_info);need(!ebpfos_field_authority_prepare(bpf_object__btf(objects[v]),&auth,authority),"bind source write authority");state.count=auth.ebpfos_field_access_cnt;need(state.count<=128,"field count");if(state.count)memcpy(state.fields,auth.ebpfos_field_accesses,state.count*sizeof(state.fields[0]));write();
@@ -266,6 +282,15 @@ for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8
 #ifdef RT_BUSYBOX_SCHED
  std::ofstream final_counts("/output/final-counts.csv");final_counts<<"version,entry,entered,completed,zero,nonzero,bad,work,busybox\n";
  for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e){auto x=read(v,e);final_counts<<v+1<<','<<symbols[e]<<','<<x.entered<<','<<x.completed<<','<<x.zero<<','<<x.nonzero<<','<<x.bad<<','<<x.work<<','<<x.busybox<<'\n';if(compiled)failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}
+#endif
+#ifdef RT_BUSYBOX_LOAD
+ if(!compiled){bpf_link__destroy(sample_link);rt_pelt_samples samples={};sample_memory.read(&samples,sizeof(samples));need(samples.seen>=RT_PELT_SAMPLES,"native scalar samples");std::ofstream output("/output/pelt-samples.csv");output<<"periods,d1,d3,result\n";for(unsigned i=0;i<RT_PELT_SAMPLES;++i){auto r=samples.records[i];need(r.complete==1,"completed native scalar record");output<<r.periods<<','<<r.d1<<','<<r.d3<<','<<r.result<<'\n';}}
+ else{
+  std::vector<rt_pelt_sample> samples;std::ifstream input("/oracle-samples.csv");std::string line;need((bool)std::getline(input,line),"native scalar table header");while(std::getline(input,line)){rt_pelt_sample r={};need(sscanf(line.c_str(),"%llu,%u,%u,%u",&r.periods,&r.d1,&r.d3,&r.result)==4,"native scalar row");samples.push_back(r);}need(samples.size()==RT_PELT_SAMPLES,"native scalar table count");
+  std::ofstream results("/output/pelt-replay.csv");results<<"version,index,periods,d1,d3,native_result,compiled_result,equal\n";
+  for(unsigned v=0;v<2;++v){std::string label="v"+std::to_string(v+1)+"-pelt-replay";auto *program=diagnostic(v,"rt_pelt_replay",label.c_str());for(unsigned i=0;i<samples.size();++i){auto r=samples[i];unsigned expected=r.result;r.result=0;bpf_test_run_opts opts={};opts.sz=sizeof(opts);opts.ctx_in=&r;opts.ctx_size_in=sizeof(r);need(!bpf_prog_test_run_opts(bpf_program__fd(program),&opts)&&!opts.retval,"scalar replay");bool equal=r.result==expected;failures+=!equal;results<<v+1<<','<<i<<','<<r.periods<<','<<r.d1<<','<<r.d3<<','<<expected<<','<<r.result<<','<<equal<<'\n';}}
+ }
+ for(auto *object:sample_objects)bpf_object__close(object);
 #endif
  #endif
 #ifdef RT_BUSYBOX_SETUP

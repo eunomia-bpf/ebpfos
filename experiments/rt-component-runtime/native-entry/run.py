@@ -6,13 +6,16 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path.insert(0,str(
 from run_minmax import command,packed,restore_compiler,retained_work_members,CANONICAL
 MEMBERS=['inode_just_drop','pid_delete_dentry','shmem_file_open']
 def main():
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');mode.add_argument('--busybox-load',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ a.busybox_sched=a.busybox_sched or a.busybox_load
  a.busybox_exec=a.busybox_exec or a.busybox_sched
  a.busybox_setup=a.busybox_setup or a.busybox_exec
  members=(['d_op_flags','bprm_stack_limits','vm_stat_account'] if a.busybox_exec else ['d_op_flags','vm_stat_account']) if a.busybox_setup else MEMBERS
  if a.busybox_sched:members+=['avg_vruntime','vruntime_eligible']
+ if a.busybox_load:members+=['__accumulate_pelt_segments']
  try:
   paths=[Path(__file__),HERE/'entries.c',HERE/'manager.h',HERE/'manager.c',HERE/'control.cpp',HERE.parent/'time_transport.h']+[ROOT/'runtime/compiled'/(n+s) for n in ['load','tracing','tracing_set'] for s in ['.h','.c']]
+  if a.busybox_load:paths.append(HERE/'pelt_samples.h')
   for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
   old=ROOT/'results/rt-rseq-remove-20261014-02';record=restore_compiler(old,work/'compiler');rr=restore_compiler(old,work/'runtime-compiler',namespace='runtime-compiler')
   for name,data in [('compiler-record.json',record),('runtime-compiler-record.json',rr)]:packed(out/(name+'.gz'),json.dumps(data,indent=2).encode())
@@ -32,10 +35,11 @@ def main():
    if a.busybox_setup:originals=[Path('/var/tmp/sc-native-inline-cr4-20261012/image/fs/dcache.o'),Path('/var/tmp/sc-native-inline-cr4-20261012/image/mm/mmap.o')]
    if a.busybox_exec:originals.insert(1,Path('/var/tmp/sc-native-inline-cr4-20261012/image/fs/exec.o'))
    if a.busybox_sched:originals += [Path('/var/tmp/sc-native-inline-cr4-20261012/image/kernel/sched/fair.o')]*2
+   if a.busybox_load:originals += [Path('/var/tmp/sc-native-inline-cr4-20261012/image/kernel/sched/build_policy.o')]
    names=members if a.busybox_setup else [*members,'generic_file_open']
    selected=[]
    for name,obj in zip(names,originals):
-    target=work/(name+'.bc');command(out,['llvm-extract-18','--func='+name,'--recursive',obj,'-o',target],'native-select-'+name);selected.append(target)
+    target=work/(name+'.bc');command(out,['llvm-extract-18','--func='+name,'--recursive',*(['--glob=runnable_avg_yN_inv'] if name=='__accumulate_pelt_segments' else []),obj,'-o',target],'native-select-'+name);selected.append(target)
    command(out,['llvm-link-18',*selected,'-o',work/'native-selected.bc'],'native-source-link')
    (work/'members').write_text('\n'.join(names)+'\n')
    command(out,[work/'select-group','--input',work/'native-selected.bc','--members',work/'members',*sum([['--entry',n] for n in members],[]),'--data-symbols',CANONICAL/'native-symbols.tsv','--out',work/'native-component.bc','--graph',work/'calls.tsv'],'native-component')
@@ -46,7 +50,7 @@ def main():
   packed(out/'source.ll.gz',command(out,['llvm-dis-18',work/'source.bc','-o','-'],'source-ir'))
   command(out,[work/'write-contract','--input',work/'source.bc','--out',work/'audit.bc','--report',work/'writes.tsv','--btf',a.kernel_build/'vmlinux','--header',work/'fs_types.h',*(['--type','mm_struct','--type','dentry_operations'] if a.busybox_setup else ['--type','inode','--type','file','--type','dentry']),*(['--type','linux_binprm'] if a.busybox_exec else []),*(['--type','cfs_rq'] if a.busybox_sched else [])],'types');packed(out/'fs_types.h.gz',(work/'fs_types.h').read_bytes())
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
-  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])
+  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])+(['-DRT_BUSYBOX_LOAD'] if a.busybox_load else [])
   common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*feature]
   def lower(name,current,runtime=False):
    for stage,plugins,passes in (rr if runtime else record)['lowering_stages']:
@@ -65,7 +69,7 @@ def main():
    command(out,[*common,f'-DRT_VERSION={v}','-emit-llvm','-c',HERE/'entries.c','-o',work/f'entries{v}.bc'],f'entries{v}-source')
    command(out,[work/'imports',work/f'entries{v}.bc',work/f'bound{v}.bc',source],f'imports{v}')
    command(out,['llvm-link-18',source,work/f'bound{v}.bc','-o',work/f'linked{v}.bc'],f'link{v}');lowered=lower(f'closure{v}',work/f'linked{v}.bc')
-   command(out,[work/'context',lowered,work/f'private{v}.bc','--scalar-computations','rt_zero_control',*(['rt_ops','rt_flags'] if a.busybox_setup else ['rt_drop','rt_delete','rt_open']),*(['rt_exec'] if a.busybox_exec else []),*(['rt_avg','rt_eligible'] if a.busybox_sched else [])],f'context{v}')
+   command(out,[work/'context',lowered,work/f'private{v}.bc','--scalar-computations','rt_zero_control',*(['rt_ops','rt_flags'] if a.busybox_setup else ['rt_drop','rt_delete','rt_open']),*(['rt_exec'] if a.busybox_exec else []),*(['rt_avg','rt_eligible'] if a.busybox_sched else []),*(['rt_pelt','rt_pelt_observe','rt_pelt_replay'] if a.busybox_load else [])],f'context{v}')
    command(out,['opt-18','-load-pass-plugin='+str(work/'compiler/subprograms.so'),'-passes=globaldce,ebpfos-component-subprograms,verify',work/f'private{v}.bc','-o',work/f'context{v}.bc'],f'subprograms{v}');emit(f'component{v}',work/f'context{v}.bc')
   units=[]
   for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in ['load','tracing','tracing_set']]+[('manager',HERE/'manager.c')]:
@@ -94,7 +98,10 @@ done
   image=a.kernel_build/'arch/x86/boot/bzImage';packed(out/'context.json.gz',json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source='execution-image retained original Linux units; selected originals: '+', '.join(members),scope='Exclusive typed native entries, compatible code-only graph; no layout migration or physical freeing'),indent=2).encode())
   transport_path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',transport_path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   for mode in ['native','compiled']:
-   transport.guest(out,work,image,{n:work/n for n in ['control','manager.o','component1.o','component2.o','fields1.tsv','fields2.tsv','workload']},'/bin/busybox mkdir -p /tmp/rt-fs\n/bin/busybox mount -t tmpfs tmpfs /tmp/rt-fs\n/control '+mode+' > /output/control.stdout 2> /output/control.log\necho $? > /output/control.rc\n',mode)
+   files={n:work/n for n in ['control','manager.o','component1.o','component2.o','fields1.tsv','fields2.tsv','workload']}
+   if a.busybox_load and mode=='compiled':
+    oracle=work/'oracle-samples.csv';oracle.write_bytes(gzip.decompress((out/'native/pelt-samples.csv.gz').read_bytes()));files['oracle-samples.csv']=oracle
+   transport.guest(out,work,image,files,'/bin/busybox mkdir -p /tmp/rt-fs\n/bin/busybox mount -t tmpfs tmpfs /tmp/rt-fs\n/control '+mode+' > /output/control.stdout 2> /output/control.log\necho $? > /output/control.rc\n',mode)
    rc=gzip.decompress((out/mode/'control.rc.gz').read_bytes()).strip();assert rc==b'0',(mode,rc);print(mode+' KVM complete',flush=True)
   for i in range(8):assert gzip.decompress((out/'native'/f'busybox-{i}.stdout.gz').read_bytes())==gzip.decompress((out/'compiled'/f'busybox-{i}.stdout.gz').read_bytes())
   assert gzip.decompress((out/'native/cases.csv.gz').read_bytes())==gzip.decompress((out/'compiled/cases.csv.gz').read_bytes())
