@@ -1,0 +1,5 @@
+run,mode,loads,closes,publications,requests,source_advance,source_accelerate,held_calls,refusals,rollbacks,failures
+rt-segcblist-layout-20261014-02,native,9,9,9,152,152,152,8,117,8,0
+rt-segcblist-layout-20261014-02,compiled,9,9,9,152,152,152,8,117,8,0
+rt-segcblist-layout-regression-20261014-01,native,9,9,9,144,144,144,8,49,8,0
+rt-segcblist-layout-regression-20261014-01,compiled,9,9,9,144,144,144,8,49,8,0

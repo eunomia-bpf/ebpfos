@@ -238,3 +238,26 @@ trailing padding has no source-visible value in this closure. Forward migration
 zeros destination padding, and reverse migration checks the added field before
 writing. Escaped references, general allocators and by-value ABI changes remain
 outside this supplied closure.
+
+`contained_graph.cpp` handles one owned, by-value graph whose retained nested
+layouts stay unchanged while one explicitly defaulted unsigned field is added
+to its outer record. It enumerates BTF struct/array subobjects and pointer
+leaves. A non-NULL pointer must equal the address of a contained subobject of
+the declared pointee type which exists in both layouts. Generated C validates
+all pointers before any target store, copies scalar members, and assigns each
+pointer to the corresponding actual destination member. It preserves aliases,
+cycles and pointer-to-pointer links through typed C selectors; no address bits
+or integer offsets are copied as pointers. Non-NULL function pointers, external
+or one-past addresses, unions, bitfields, unsized arrays and tagged pointer
+domains are unsupported. Reverse migration also checks the current added
+field's declared default before writing. The caller must supply disjoint,
+stable roots, quiesced users and complete ownership of the contained graph;
+this does not enumerate escaped aliases or heap allocations.
+
+[RCU group KVM analysis and CSVs](../../../experiments/rt-component-runtime/segcblist-layout-analysis.md)
+cover 21 pointer fields in 416/424-byte records, both migration directions,
+external-reference refusal, cancellation with old-version progress and partial
+publication rollback. `test_contained_graph.py --tool /path/to/contained-graph`
+checks cycles, aliases, pointer-to-pointer links, NULL, external/one-past/function
+addresses and unsupported layouts on the host; those host checks establish no
+verifier admission.

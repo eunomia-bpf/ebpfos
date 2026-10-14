@@ -1,0 +1,4 @@
+run,guests,result
+rt-segcblist-layout-20261014-01,1,"old required contract retained during candidate selection: EPROTO, then stale selection; 17 native component requests, zero migrations; corrected controller expected contract"
+rt-segcblist-layout-20261014-02,2,full native/eBPF graph migration and rollback pass
+rt-segcblist-layout-regression-20261014-01,2,preceding group unchanged; all five executables and four histories match prior passing result

@@ -1863,3 +1863,25 @@ python3 experiments/rt-component-runtime/extract_segcblist.py --run results/NEW-
 The successful runner archives and removes its expanded `work/` directory;
 the host regression `tools/componentizer/component_link/test_context_object.py`
 accepts `--tool /path/to/context`, using the tool retained inside that archive.
+
+## Segmented callback-list layout with pointer rebasing
+
+`run_segcblist.py --layout` changes the owned record from 416 to 424 bytes.
+The C++ BTF generator migrates 39 scalar and 21 pointer fields, rebinding
+head, next and tail links to corresponding destination subobjects. Every
+unsupported reference refuses before stores. Compiled C drains the whole
+request, migrates the one supplied graph and publishes both entry registrations
+with the new layout. Cancellation retains old progress; failed publication
+reverses its first registration update.
+
+[Analysis and twenty-two CSVs](segcblist-layout-analysis.md) record four passing
+KVM guests, including the unchanged preceding-switch pair. Each layout guest
+passes 152 requests, eight switches, eight external-reference refusals, four
+reverse-default refusals and eight registration rollbacks. Live Linux routing,
+RCU callback effects and general object/reference discovery remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_segcblist.py --layout --out results/NEW-LAYOUT
+python3 experiments/rt-component-runtime/run_segcblist.py --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_segcblist_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
+```

@@ -75,3 +75,26 @@ this adds no pointer permission, alias registry or concurrency proof.
 ## Related lessons
 
 [stale pointee layouts](stale-pointee-layouts.md), [source census authority](source-census-authority.md).
+
+## Compiled migration of a contained graph, 2026-10-14
+
+[RT's RCU list layout/CSV](../../experiments/rt-component-runtime/segcblist-layout-analysis.md)
+moves one owned record from 416 to 424 bytes while preserving actual head,
+next and pointer-to-pointer tail addresses. The C++ BTF generator enumerates
+compatible by-value subobjects, checks all pointer values before stores, and
+emits typed assignments to destination members. Every one of the 21 pointer
+fields is either NULL or points at a supported contained subobject; non-NULL
+callbacks and external references cannot be transferred by this policy.
+
+Separate native/eBPF KVM guests match through 24 copies per guest, eight
+external-node refusals, four reverse-default refusals, cancellation with old
+source progress and eight partial-publication reversals. Destination
+observations compare actual links against actual new members, so equal copied
+scalar observations alone do not establish rebasing. The controller also
+checks complete source/untouched record bytes in 56 places per guest. Both
+allocations stay resident; complete external-alias discovery and physical
+reclamation remain open. The earlier NULL-only migration policy remains
+unchanged for other components. Raw `results/rt-segcblist-layout-20261014-{01,02}/`
+and the linked analysis retain the first stale candidate-contract refusal and
+final execution; this is a contained-graph conversion, not general reference
+migration or a global ownership proof.
