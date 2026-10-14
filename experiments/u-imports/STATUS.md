@@ -32,32 +32,6 @@ WK's [open-boundary BusyBox measurement](../../docs/history/wk-runs/wk-busybox-o
 
 [Core registration diagnostic/CSV](core-registration-20261014/analysis.md): P kernel `00643093e` supersedes U's uncommitted hook change, which has been removed. The 38-function comparison has stale embedded call IDs and claims zero admissions. Latest WK lists 14 U loop-related losses for triage; both allocator closures still stop on nullable metadata pointers. New annotations 0; existing total 1.
 
-[Separate loops/CSV](sequential-loop-group-20261014/analysis.md): the same71-function
-group gains1 additional body and full load, thermal_thresholds_handle12239,
-with three real read helpers independently checked.70 byte-identical pairs
-reuse exact prior KVM receipts; all71 authority tables stay exact.6 selection
-controls,33 source controls, existing callback suite and2048 separate-native
-records pass. Two steps total4 bodies/3 full loads; WK pending, annotations+0/total1.
-Allocator closures still reject nullable md_blocks arithmetic682/877432 and63/60.
-
-[BusyBox loop group/CSV](busybox-loop-group-20261014/analysis.md): U greedy_80 share189;
-largest group71 infinite-loop failures checked together with real callees.
-Read-only multi-value state bounds gain3 named bodies and2 complete loads.
-33 source controls, existing callback suite and2048 separate-native records
-pass. All71 authority tables stay exact, annotations+0/total1. Allocator caller
-passes its named check; full load still rejects nullable md_blocks arithmetic
-682/877432, standalone scan63/60. Containing WK acceptance remains pending.
-
-[Numeric effect loops/CSV](numeric-effect-loops-20261013.md): generic fixed-cell
-source-state bounds use stock numeric iterators. Real pcpu_chunk_refresh_hint
-passes its named global check; full load now reaches its real scan
-nullable md_blocks arithmetic682/877432 processed. Standalone scan remains
-nullable arithmetic63/60. Bitmap430/433 admissions and all authority tables
-are unchanged.28 controls and existing callback suite pass;4096 complete
-comparisons match separate native Linux, including carry/reset controls.
-Scoped own-body gain1, complete-load/closure gains0; annotations+0/total1.
-Both allocator closures remain blocked by metadata pointer contracts; WK pending.
-
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | [Original template addresses](cpu-template-addresses-20261011.md) | **0 gains**: `_cea_offset` now uses native section storage; both remote regressions still reject unbounded scalar CPU deltas. | **1,024/1,024** separate-native records on the unchanged valid GS path; 17 host binding controls pass. Rejected remote consumers never executed. Annotations +0. |

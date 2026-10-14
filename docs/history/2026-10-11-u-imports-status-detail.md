@@ -616,3 +616,31 @@ exact.176 host controls pass;2048 private heap records match separate Linux.
 Scoped allocator still rejects nullable arithmetic63/60 processed and caller
 restart40/53. Gains0; production annotations+0/total1, test malloc attribute1.
 Only the allocator pair remains U priority; registration parked, WK pending.
+
+## Archived narrative (before the 2026-10-14 eighteenth condense)
+
+[Separate loops/CSV](sequential-loop-group-20261014/analysis.md): the same71-function
+group gains1 additional body and full load, thermal_thresholds_handle12239,
+with three real read helpers independently checked.70 byte-identical pairs
+reuse exact prior KVM receipts; all71 authority tables stay exact.6 selection
+controls,33 source controls, existing callback suite and2048 separate-native
+records pass. Two steps total4 bodies/3 full loads; WK pending, annotations+0/total1.
+Allocator closures still reject nullable md_blocks arithmetic682/877432 and63/60.
+
+[BusyBox loop group/CSV](busybox-loop-group-20261014/analysis.md): U greedy_80 share189;
+largest group71 infinite-loop failures checked together with real callees.
+Read-only multi-value state bounds gain3 named bodies and2 complete loads.
+33 source controls, existing callback suite and2048 separate-native records
+pass. All71 authority tables stay exact, annotations+0/total1. Allocator caller
+passes its named check; full load still rejects nullable md_blocks arithmetic
+682/877432, standalone scan63/60. Containing WK acceptance remains pending.
+
+[Numeric effect loops/CSV](numeric-effect-loops-20261013.md): generic fixed-cell
+source-state bounds use stock numeric iterators. Real pcpu_chunk_refresh_hint
+passes its named global check; full load now reaches its real scan
+nullable md_blocks arithmetic682/877432 processed. Standalone scan remains
+nullable arithmetic63/60. Bitmap430/433 admissions and all authority tables
+are unchanged.28 controls and existing callback suite pass;4096 complete
+comparisons match separate native Linux, including carry/reset controls.
+Scoped own-body gain1, complete-load/closure gains0; annotations+0/total1.
+Both allocator closures remain blocked by metadata pointer contracts; WK pending.
