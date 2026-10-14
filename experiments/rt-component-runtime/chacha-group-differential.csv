@@ -1,0 +1,17 @@
+check,rows,result
+cases.csv,144,equal complete native/eBPF history
+ownership.csv,34,equal complete native/eBPF history
+held.csv,8,equal complete native/eBPF history
+verdict.csv,1,equal complete native/eBPF history
+native state progression,144,all 128 output bytes and 64 state bytes retained; one unsigned counter wrap; eight held groups and rollback histories
+compiled state progression,144,all 128 output bytes and 64 state bytes retained; one unsigned counter wrap; eight held groups and rollback histories
+rt-chacha-group-20261014-03 v1.o,1,unchanged complete provider/runtime executable sections
+rt-chacha-group-20261014-03 v2.o,1,unchanged complete provider/runtime executable sections
+rt-chacha-group-20261014-03 manager.o,2,unchanged complete provider/runtime executable sections
+rt-chacha-group-20261014-04 v1.o,1,unchanged complete provider/runtime executable sections
+rt-chacha-group-20261014-04 v2.o,1,unchanged complete provider/runtime executable sections
+rt-chacha-group-20261014-04 manager.o,2,unchanged complete provider/runtime executable sections
+component1 caller context,2,full source bodies retained as static subprograms; checked scalar guard at public entry
+provider1 direct source,3,both Linux bodies present; no runtime owner or switching entry calls
+component2 caller context,2,full source bodies retained as static subprograms; checked scalar guard at public entry
+provider2 direct source,3,both Linux bodies present; no runtime owner or switching entry calls

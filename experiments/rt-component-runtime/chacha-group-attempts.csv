@@ -1,0 +1,7 @@
+run,stage,guests,result
+rt-chacha-select-20261014-01,focused two-body selection,0,two original prepared units; no whole-image compilation
+rt-chacha-group-20261014-01,typed ELF linking,0,refused ambiguous chacha_state: wrapper omitted u32 typedef; corrected declaration only
+rt-chacha-group-20261014-02,host controller build,0,C++ struct name hidden by global declaration; explicit struct tags restore compilation
+rt-chacha-group-20261014-03,first KVM global-context load,1,ENOSPC in rotated 16 MiB diagnostic; retained terminal verifier limit at 1000001 instructions; zero source executions
+rt-chacha-group-20261014-04,first static-context KVM load,1,same terminal limit; second block reloads round scalar without guard; capture validated operation scalar once
+rt-chacha-group-20261014-05,full differential,2,native/eBPF zero failures

@@ -1,0 +1,3 @@
+function,wk_id,trace_events,own_body,closure,native_callees,choice
+chacha_permute,15415,46,admitted in completed 184705Z,complete in completed WK worklist,0,direct helper and complete 64-byte record
+chacha_block_generic,15416,46,admitted in completed 184705Z,complete in completed WK worklist,0,exported entry and retained counter; direct helper edge

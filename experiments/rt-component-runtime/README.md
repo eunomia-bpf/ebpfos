@@ -1795,3 +1795,24 @@ caller discovery and live exec routing remain open.
 ```sh
 python3 experiments/rt-component-runtime/run_time.py --binprm --binprm-objects --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-objects-new
 ```
+
+## BusyBox ChaCha group: loading and in-flight switching
+
+The next group is `chacha_block_generic` and `chacha_permute`, both executed
+in the BusyBox trace and admitted in WK's completed worklist. One BPF object
+contains both Linux bodies as direct subprograms of a checked entry. Compiled
+C loads and selects each version, retains the 64-byte state, drains held
+requests, publishes both entry registrations and reverses partial publication.
+The entry captures its validated round count once for both source calls.
+
+[Analysis](chacha-group-analysis.md) and adjacent `chacha-group-*.csv` tables
+retain separate native/eBPF KVM execution, the two initial host failures and
+two real verifier-limit failures. Complete output blocks, counter wrap,
+partial progress and owner/ledger histories are compared. This exercises a
+private group under BusyBox work; live Linux routing, the group's changed
+layout and WK's pending open-boundary total remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_chacha.py --out results/NEW-RUN
+python3 experiments/rt-component-runtime/extract_chacha.py --run results/NEW-RUN --failed results/rt-chacha-group-20261014-01
+```

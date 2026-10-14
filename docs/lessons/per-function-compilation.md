@@ -431,3 +431,36 @@ append-only controller log: 455 spans earlier runs. Scoping after the current
 run's exact cache-join marker gives 27 returned batches at that observation.
 `controller-log-scope.json.gz` retains both counts; neither is a completed
 original-function admission total.
+
+The [scoped open-boundary setup/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014.md)
+encounters the same population distinction: 785 trace roots are registration
+candidates, but only 775 occur in P's provided definition. Its first control
+equates them and fails. Protect every root body, while importing only actually
+provided callees; retain the ten unavailable trace candidates as failures.
+The definition-hash assertion also fails: P's prose associates the image hash
+`2922b6f3174a` with its definition link. Both the consumed and committed list
+instead hash to `f1d3eeea7e97`. Compressed controls and actual artifact readbacks
+remain in `results/wk-busybox-open-20261014/`; no input is changed to match the
+prose, and this setup supplies no new admission verdict.
+
+## An admitted body in a different scalar calling context, 2026-10-14
+
+The [RT ChaCha group/CSV](../../experiments/rt-component-runtime/chacha-group-analysis.md)
+selects two previously admitted BusyBox bodies. Its first actual load exposes
+an unrestricted global round-count argument and reaches 1,000,001 processed
+instructions at the unchanged million-instruction limit. Static subprogram
+packaging retains the entry's calling context, but a second attempt still
+reloads the scalar after a call and pause. That new value has no retained range
+check; its load reaches the same terminal limit. Both return `ENOSPC` with a
+rotated 16 MiB verifier diagnostic, before any source execution.
+
+The C entry then captures its operation scalar once, checks the documented
+12-or-20 domain, and passes that same value to both complete Linux calls.
+The existing LLVM tools retain the bodies as static subprograms after typed
+symbol/prototype/layout checking. No source loop or verifier budget changes.
+The earlier and final source-provider/runtime executable sections match.
+Admission receipts describe their actual entry and scalar context; carrying
+forward a historical admitted flag does not establish this new program's load.
+Raw attempts are `results/rt-chacha-group-20261014-{03,04,05}/`; the linked
+analysis owns final execution counts and scope. Existing design and memory
+contracts remain the rule location.

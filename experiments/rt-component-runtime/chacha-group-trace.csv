@@ -1,0 +1,3 @@
+mode,target,native_kernel_trace_events,replaceable_source_members,private_busybox_originals_total,live_linux_routes_replaced
+native,chacha_block_generic,5199,2,7,0
+compiled,chacha_block_generic,5020,2,7,0
