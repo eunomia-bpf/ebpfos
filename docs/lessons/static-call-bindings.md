@@ -151,3 +151,13 @@ Follow keys, update sites and registration flows before marking a trampoline res
 ## Related lessons
 
 [barrier dependency closure](barrier-dependency-closure.md), [indirect callx](indirect-callx.md), [effect ledger retirement](effect-ledger-retirement.md).
+
+The [known-caller guard comparison/CSV](../../experiments/sc-static-calls/PUBLIC-EFFECT-GUARDS-20261014.md)
+refines the earlier caller-storage recurrence: public linkage prevents closing
+unknown inputs, but does not prevent evaluating one known caller's acyclic
+write guard. A selected call frame supplies only that call's constants and is
+then restored. Across all 431 recorded producers, two false unknown writes
+leave the ledger; callback producer records and source operands stay identical.
+Nine controls retain unknown public ranges and cyclic paths. The producer's
+separate symbol failure and image target-set openness remain, with no KVM gain.
+Raw: `results/sc-public-effect-guards-20261014/`.

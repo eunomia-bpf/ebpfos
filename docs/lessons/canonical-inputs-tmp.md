@@ -224,3 +224,12 @@ pass; both preceding regressions preserve complete histories and all five
 component/runtime executable sections. Canonical inputs are reused in place.
 Failed private work is byte-verified in compressed archives before retirement
 after the analysis and CSVs are pushed.
+
+The [SC known-caller check/CSV](../../experiments/sc-static-calls/PUBLIC-EFFECT-GUARDS-20261014.md)
+completes both 431-body source queries before WK retires its derivative IR.
+A later evidence-preparation hash read fails with `FileNotFoundError`; the
+initial readback and both completed outputs are retained in compressed raw.
+Record derivative readback before starting dependent work; a published owner
+may retire its old intermediates while another lane is preparing evidence.
+No replacement source, canonical copy, KVM run or admission gain is inferred.
+Raw: `results/sc-public-effect-guards-20261014/`.

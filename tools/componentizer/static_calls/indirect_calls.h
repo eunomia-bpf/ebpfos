@@ -138,7 +138,10 @@ struct IndirectAnalysis {
           result=result.intersectWith(fact);
         }
     }
-    if(auto *argument=dyn_cast<Argument>(value);argument && a.closedInputs(argument->getParent())) {
+    if(auto *argument=dyn_cast<Argument>(value);argument &&
+       (a.closedInputs(argument->getParent()) || llvm::any_of(rangeCallers,[&](auto &frame) {
+         return frame.first==argument->getParent();
+       }))) {
       auto incoming=ConstantRange::getEmpty(value->getType()->getIntegerBitWidth());bool complete=true;
       SmallVector<CallBase *,8> callers;
       for(auto it=rangeCallers.rbegin();it!=rangeCallers.rend();++it)
@@ -1285,9 +1288,9 @@ struct IndirectAnalysis {
     return true;
   }
   bool callerPathImpossible(Function *callee,CallBase *call,Instruction *use) {
-    // Correlate a private source input with the CFG edge of this access.
-    // Public/escaped inputs and cyclic conditions retain every caller.
-    if(!use || use->getFunction()!=callee || !a.closedInputs(callee) ||
+    // A selected known call can rule out its own acyclic CFG edge.
+    // Unknown public inputs stay open; cyclic conditions retain every caller.
+    if(!use || use->getFunction()!=callee ||
        rangeCallers.size()>=24)return false;
     auto &context=ranges[callee];
     if(!context)context=std::make_unique<RangeContext>(*callee);

@@ -4713,4 +4713,56 @@ int main(int argc,char **argv) {
     }
     outs()<<"Callback result "<<mode<<": pass\n";
   }
+  // Known calls constrain only their own source path. Exported functions
+  // retain unknown public values outside the selected call frame.
+  {
+    Module guards("public_guard_contexts",context);
+    guards.setDataLayout(module->getDataLayout());
+    IRBuilder<> build(context);
+    auto *word=build.getInt64Ty();
+    auto *cell=new GlobalVariable(guards,word,false,GlobalValue::InternalLinkage,
+      build.getInt64(0),"guard_cell");
+    auto *callee=Function::Create(FunctionType::get(build.getVoidTy(),{word},false),
+      GlobalValue::ExternalLinkage,"public_guard",guards);
+    auto *entry=BasicBlock::Create(context,"entry",callee);
+    auto *yes=BasicBlock::Create(context,"yes",callee);
+    auto *no=BasicBlock::Create(context,"no",callee);
+    build.SetInsertPoint(entry);
+    auto *branch=build.CreateCondBr(build.CreateICmpEQ(callee->getArg(0),build.getInt64(0)),yes,no);
+    build.SetInsertPoint(yes);auto *write=build.CreateStore(build.getInt64(1),cell);build.CreateRetVoid();
+    build.SetInsertPoint(no);build.CreateRetVoid();
+    auto *caller=Function::Create(callee->getFunctionType(),GlobalValue::ExternalLinkage,
+      "public_guard_caller",guards);
+    build.SetInsertPoint(BasicBlock::Create(context,"entry",caller));
+    auto *zero=build.CreateCall(callee,{build.getInt64(0)});
+    auto *one=build.CreateCall(callee,{build.getInt64(1)});
+    auto *unknown=build.CreateCall(callee,{caller->getArg(0)});build.CreateRetVoid();
+    Analysis native(guards,argv[2],false);IndirectAnalysis effects(native);
+    auto full=ConstantRange::getFull(64);
+    if(native.closedInputs(callee) ||
+       !effects.callerPathImpossible(callee,one,write) ||
+       effects.callerPathImpossible(callee,zero,write) ||
+       effects.callerPathImpossible(callee,unknown,write) ||
+       !effects.rangeCallers.empty() ||
+       effects.integerRange(callee->getArg(0),false,branch)!=full)return 1;
+    effects.rangeCallers.push_back({callee,one});
+    if(effects.integerRange(callee->getArg(0),false,branch)!=ConstantRange(APInt(64,1)))return 1;
+    effects.rangeCallers.pop_back();
+    if(effects.integerRange(callee->getArg(0),false,branch)!=full)return 1;
+    // The same condition in a cycle cannot justify omitting its caller.
+    auto *loop=Function::Create(callee->getFunctionType(),GlobalValue::ExternalLinkage,
+      "public_cyclic_guard",guards);
+    auto *pre=BasicBlock::Create(context,"entry",loop);
+    auto *head=BasicBlock::Create(context,"head",loop);
+    auto *body=BasicBlock::Create(context,"body",loop);
+    auto *exit=BasicBlock::Create(context,"exit",loop);
+    build.SetInsertPoint(pre);build.CreateBr(head);build.SetInsertPoint(head);
+    build.CreateCondBr(build.CreateICmpEQ(loop->getArg(0),build.getInt64(0)),body,exit);
+    build.SetInsertPoint(body);auto *cyclicWrite=build.CreateStore(build.getInt64(1),cell);build.CreateBr(head);
+    build.SetInsertPoint(exit);build.CreateRetVoid();
+    auto *ret=cast<ReturnInst>(caller->back().getTerminator());build.SetInsertPoint(ret);
+    auto *cyclicCall=build.CreateCall(loop,{build.getInt64(1)});
+    if(effects.callerPathImpossible(loop,cyclicCall,cyclicWrite) || verifyModule(guards,&errs()))return 1;
+    outs()<<"Known public caller guards; unknown inputs, frame restoration and cycles remain open: pass\n";
+  }
 }
