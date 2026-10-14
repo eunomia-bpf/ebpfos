@@ -1,5 +1,15 @@
 # Bounded lowering truncated valid Linux I/O
 
+The October14 [finite-reader comparison/CSV](../../experiments/u-imports/finite-readers-20261014/analysis.md)
+retains the complete source count after ordinary loads become independently
+checked calls. Inspect the real single-load body rather than requiring its
+memory-analysis attributes; retain the caller's progress and nonsynchronization
+premises. Inline iterators can preserve pointer and NULL returns directly.
+The complete71-function group gains seven bodies/four full loads, and one
+remaining regression body passes. All2,048 final pointer/NULL scan records
+match separate native Linux; memory contracts and allocator field nullability
+remain independent stops. No source cap or new annotation is introduced.
+
 A compiler-imposed loop or byte cap can produce an admitted program that returns less work than native Linux for the same request.
 
 [The callback regression/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)

@@ -92,6 +92,7 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
           if (!operand->getType()->isIntegerTy() || operand->getType()->getIntegerBitWidth()>64)return false;
         return true;
       }
+      if (ordinaryCheckedReadCall(*call))return true;
       Function *callee=call->getCalledFunction();
       if (!callee || call->isInlineAsm() || call->hasOperandBundles() || call->isConvergent() ||
           callee->isDeclaration() || callee->isInterposable() || callee->isVarArg() ||
@@ -131,8 +132,10 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     // An implementation/stack selection limit, never a source work limit.
     if (!digitBits || digitBits>23 || bits>24*digitBits)return false;
     unsigned digits=(bits+digitBits-1)/digitBits;
+    auto *result=source.getReturnType();
     if (!digits || digits>24 || source.isVarArg() ||
-        (!source.getReturnType()->isVoidTy() && !source.getReturnType()->isIntegerTy()))return false;
+        (!result->isVoidTy() && !result->isIntegerTy() &&
+         (!result->isPointerTy() || result->getPointerAddressSpace())))return false;
     BasicBlock *preheader=loop.getLoopPreheader(),*latch=loop.getLoopLatch(),*header=loop.getHeader();
     if (!latch || (!preheader && !loop.getLoopPredecessor()))return false;
     auto *edge=dyn_cast<BranchInst>(latch->getTerminator());

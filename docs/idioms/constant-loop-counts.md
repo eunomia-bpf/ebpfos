@@ -30,6 +30,15 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Ordinary reader calls and pointer returns](../../experiments/u-imports/finite-readers-20261014/analysis.md)
+retain finite-state source bounds after load outlining. One shared check of
+the actual ordinary reader body replaces dependence on its memory attributes;
+volatile or opaque helpers refuse. The caller still needs source progress and
+nonsynchronization. Inline iterators preserve address-space-zero pointer
+returns and NULL branches without encoding them or adding any memory fact.
+The complete71-function group gains seven bodies and four full loads; one
+remaining regression body also passes, with its strcmp callee still rejected.
+
 [Source-bounded caller loops and exit repair](../../experiments/u-imports/caller-loop-iterators-20261014/analysis.md)
 keep a large loop inline with stock numeric iterators when an actual callee
 also loops. An unpredicated constant maximum from ScalarEvolution supplies

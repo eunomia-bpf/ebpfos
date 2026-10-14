@@ -55,4 +55,19 @@ inline bool checkedReadBody(llvm::Function &function) {
   return read != nullptr;
 }
 
+// Outlining an ordinary source read need not retain memory-analysis attributes.
+// Its actual body and call ABI establish determinism; volatile reads remain
+// valid readers but cannot bound a finite-state source loop.
+inline bool ordinaryCheckedReadCall(llvm::CallBase &call) {
+  using namespace llvm;
+  auto *callee=call.getCalledFunction();
+  if (!callee || callee->isVarArg() || call.isInlineAsm() ||
+      call.hasOperandBundles() || call.isConvergent() || call.isMustTailCall() ||
+      call.getFunctionType()!=callee->getFunctionType() ||
+      call.getCallingConv()!=callee->getCallingConv() || !checkedReadBody(*callee))return false;
+  for (Instruction &instruction:instructions(*callee))
+    if (auto *load=dyn_cast<LoadInst>(&instruction);load && load->isVolatile())return false;
+  return true;
+}
+
 } // namespace ebpfos

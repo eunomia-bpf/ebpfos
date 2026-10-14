@@ -46,17 +46,7 @@ inline std::optional<uint64_t> periodicReadLoopBound(llvm::Loop &loop) {
         // Address ABI lowering can outline an ordinary source load and
         // conservatively widen the caller's memory attributes. Inspect the
         // actual reader body; attributes alone cannot prove determinism.
-        auto *callee = call->getCalledFunction();
-        if (!callee || call->isInlineAsm() || call->hasOperandBundles() ||
-            call->isConvergent() || call->isMustTailCall() ||
-            call->getFunctionType() != callee->getFunctionType() ||
-            call->getCallingConv() != callee->getCallingConv() ||
-            !checkedReadBody(*callee)) return std::nullopt;
-        // Checked read permission also supports volatile readers. Those
-        // supply externally changing state and cannot establish this bound.
-        for (Instruction &body : instructions(*callee))
-          if (auto *load = dyn_cast<LoadInst>(&body); load && load->isVolatile())
-            return std::nullopt;
+        if (!ordinaryCheckedReadCall(*call)) return std::nullopt;
       } else if (!isa<PHINode>(instruction) && !isa<BinaryOperator>(instruction) &&
                  !isa<CastInst>(instruction) && !isa<CmpInst>(instruction) &&
                  !isa<SelectInst>(instruction) && !isa<GetElementPtrInst>(instruction) &&
