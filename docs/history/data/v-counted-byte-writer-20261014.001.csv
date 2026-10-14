@@ -1,0 +1,112 @@
+member,line_in_preview,record,key,value
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.rc,-13
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.errno,13
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.stage,load
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.load_instructions,144
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.global_functions,0
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.verifier_log_capacity,8388608
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.verifier_log_bytes,74745
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.verifier_log_full,false
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.verifier_log_level,2
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.verifier_log,"invalid access to memory, mem_size=0 off=0 size=1
+processed 137 insns (limit 1000000) max_states_per_insn 2 total_states 13 peak_states 20 mark_read 0"
+v-counted-byte-writer-20261014/records.json.gz,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/1.o'
+"
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,rows,7
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns.length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[0],column_1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[1],column_2
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[2],column_3
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[3],column_4
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[4],column_5
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[5],column_6
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[6],column_7
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,columns[7],column_8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,malformed_rows,0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,header_recognized,false
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,preface.length,0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,schema_known,false
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,schema_source,unknown
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,outcomes.length,0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows.length,7
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][0],subject
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][1],kind
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][2],group_size
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][3],newly_admitted
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][4],rc
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][5],processed
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][6],evidence
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[0][7],result
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][0],acpi_ut_check_and_repair_ascii
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][1],regression
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][2],1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][3],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][4],-13
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][5],137
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][6],results/v-counted-byte-writer-20261014/kvm/1.tar.gz
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[1][7],physical64 pointer/count diagnostic retains original low32 count; instruction96 store rejects mem_size=0 off=0 size=1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][0],acpi_ut_check_and_repair_ascii
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][1],source callers
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][2],1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][3],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][4],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][5],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][6],results/v-counted-byte-writer-20261014/sources.tar.gz:callers.log
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[2][7],zero retained out-of-line LLVM uses; cannot infer a finite caller maximum
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][0],acpi_ut_check_and_repair_ascii
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][1],previous saved WK stop
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][2],1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][3],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][4],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][5],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][6],results/v-contract-regressions-20261014/saved-receipts.tar.gz
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[3][7],invalid access to map value value_size=12 off=8 size=-1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][0],acpi_ut_check_and_repair_ascii
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][1],previous current host extent
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][2],1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][3],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][4],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][5],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][6],results/v-contract-regressions-20261014/acpi-current-diagnostic.tar.gz
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[4][7],fixed4294967295-byte requirement; no map allocation/load
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][0],acpi_ut_check_and_repair_ascii
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][1],differential
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][2],1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][3],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][4],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][5],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][6],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[5][7],not executed: paired contract body rejects; zero BPF/native pairs
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6].length,8
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][0],acpi_ut_check_and_repair_ascii
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][1],candidate scope
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][2],1
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][3],0
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][4],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][5],
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][6],results/v-counted-byte-writer-20261014/sources.tar.gz:try-pair.py
+v-counted-byte-writer-20261014/key-data.csv.gz,0,json,small_rows[6][7],unlanded diagnostic only; explicit dst nonnull/size preconditions; no claim they were inferred from Linux callers
+v-counted-byte-writer-20261014/object.json.gz,0,json,sha256,992a9f1cb7bf4a27ab056ed0ca210f07d5d1f4b1802fbc1fdaa393077cbbf7c3
+v-counted-byte-writer-20261014/object.json.gz,0,json,contract,diagnostic dst/count pairing with checked nonnull; original low32 body
+v-counted-byte-writer-20261014/object.json.gz,0,json,baseline,saved WK negative size; no 4GB map allocation
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,compiler.tar.gz,33c684b79e925ef55a4a699b6d582c4d401073c09cf7bc5848f711e19d280b16
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,records.json.gz,75ad39bf765c2ba26ac33e8812c8e203a67111e1d26ce405c0e26f6c96955049
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,key-data.csv.gz,48e217dcbe9e71b0f5d176d62bb8602cd43e0034c45d87f70dd7f889fcd3557b
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,object.json.gz,dc67d889ed0bd113422ecce459179653994c8c07e1d7a820e4221405c5a25380
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,sources.tar.gz,a32a28e37aad1b9e43051fb83b05e97b93e7735b71d8e675e4d02ec503ec06a4
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,kvm/1.tar.gz,1f6c8d71379d1eea3f9d8334b210753f607711205bab7aff6497d8694d9cf33b
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,kvm/1.serial.gz,4abf8c5b0806456d67cd0d3b1a6d8bf1b77cfdcb3c468c07d566997bfdf0ca2e
+v-counted-byte-writer-20261014/artifact-hashes.json.gz,0,json,load-objects/1.o.gz,0ce21f06c1f586047ce7d04bde0c6448204ded94e24eeebfe11e2c11557fea3f
+v-counted-byte-writer-20261014:artifact-counts,0,json,regular_files,9
+v-counted-byte-writer-20261014:artifact-counts,0,json,member_bytes,9134281
+v-counted-byte-writer-20261014:artifact-counts,0,json,extensions..gz,9
