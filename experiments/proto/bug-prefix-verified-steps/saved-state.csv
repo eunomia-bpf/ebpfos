@@ -1,0 +1,11 @@
+word,bytes,definition
+0,8,input start address argument
+1,8,completed next-byte address;cursor sentinel while pending
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 retry;2 complete
+5,8,first nonprefix byte zero-extended;result sentinel while pending
+6,8,capture.v0 original start address
+7,8,bug.bb.1.v1:address after the byte just read
+8,8,bug.bb.1.v5:already-read byte zero-extended from i8
+9,8,bug.bb.1.v0 header PHI:word6 initially;word7 on taken edge

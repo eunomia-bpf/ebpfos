@@ -1,0 +1,2 @@
+phase,original_latch,header,cut_edge,condition,edge_copy,resume,outputs
+1,.preheader.backedge / bug.bb.3,.preheader / bug.bb.1,source.edge.1 -> bug.bb.1,byte=0x67 or0xf0 or(byte&0xf0)=0x40,word7 -> word9;then phase1,load next byte at saved word9;increment once,word1=word7 cursor;word5=word8 byte;only on nonprefix exit

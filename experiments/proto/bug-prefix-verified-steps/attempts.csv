@@ -1,0 +1,4 @@
+raw,stage,result
+results/proto-bug-prefix-20261014-preflight,focused canonical extraction,success;no KVM
+results/proto-bug-prefix-20261014-01,host region outline,failed before KVM:conditional outside predecessor is not a single-successor preheader
+results/proto-bug-prefix-20261014-02,separate native and compiled KVM,1108 originals;2216 compiled comparisons;zero errors
