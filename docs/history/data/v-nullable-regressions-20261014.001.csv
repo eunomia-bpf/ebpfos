@@ -1,0 +1,1626 @@
+member,line_in_preview,record,key,value
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.load_instructions,110
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.verifier_log_bytes,41463
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.verifier_log,"R3 invalid mem access 'mem_or_null'
+processed 118 insns (limit 1000000) max_states_per_insn 2 total_states 12 peak_states 20 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,105505.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/105505.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.rc,-22
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.errno,22
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.load_instructions,110
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.verifier_log_bytes,44083
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.verifier_log,"math between mem pointer and register with unbounded min value is not allowed
+processed 139 insns (limit 1000000) max_states_per_insn 2 total_states 13 peak_states 20 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,205505.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/205505.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.load_instructions,351
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.verifier_log_bytes,68706
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,108674.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/108674.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.rc,0
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.errno,0
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.load_instructions,532
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.global_functions,6
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.verifier_log_bytes,118329
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.verifier_log,processed 530 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
+v-nullable-regressions-20261014/records.json.gz,0,json,208674.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.load_instructions,1719
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.verifier_log_bytes,473136
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,112059.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/112059.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.load_instructions,1719
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.verifier_log_bytes,475945
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.verifier_log,"R2 invalid mem access 'scalar'
+processed 76 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,212059.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/212059.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.load_instructions,2369
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.verifier_log_bytes,323962
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 42 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,114431.libbpf_log,"libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/114431.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.load_instructions,2369
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.verifier_log_bytes,347309
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.verifier_log,"R5 invalid mem access 'scalar'
+processed 167 insns (limit 1000000) max_states_per_insn 0 total_states 16 peak_states 16 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,214431.libbpf_log,"libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/214431.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.load_instructions,52
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.verifier_log_bytes,8757
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,115179.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115179.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.rc,0
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.errno,0
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.load_instructions,52
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.global_functions,3
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.verifier_log_bytes,10044
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.verifier_log,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+v-nullable-regressions-20261014/records.json.gz,0,json,215179.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.load_instructions,82
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.verifier_log_bytes,8829
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,115209.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115209.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.rc,0
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.errno,0
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.load_instructions,81
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.global_functions,4
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.verifier_log_bytes,15458
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.verifier_log,processed 94 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+v-nullable-regressions-20261014/records.json.gz,0,json,215209.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.rc,-13
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.errno,13
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.load_instructions,46
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.global_functions,0
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.verifier_log_bytes,6606
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.verifier_log,"R7 invalid mem access 'mem_or_null'
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-nullable-regressions-20261014/records.json.gz,0,json,119222.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/119222.o'
+"
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.rc,0
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.errno,0
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.stage,load
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.load_instructions,46
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.global_functions,3
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.verifier_log_bytes,8006
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.verifier_log_full,false
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.verifier_log_level,2
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.verifier_log,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-nullable-regressions-20261014/records.json.gz,0,json,219222.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.rc,-22
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.errno,22
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.stage,load
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.load_instructions,81
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.global_functions,0
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.verifier_log_bytes,7701
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.verifier_log_full,false
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.verifier_log_level,2
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_696f765f697465725f726573746f7265')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300001.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/300001.o'
+"
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.rc,-22
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.errno,22
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.stage,load
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.load_instructions,82
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.global_functions,0
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.verifier_log_bytes,7846
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.verifier_log_full,false
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.verifier_log_level,2
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.verifier_log,"invalid access to map value, value_size=1 off=0 size=40
+Caller passes invalid args into func#1 ('__wk_btf_696f765f697465725f726573746f7265')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-nullable-regressions-20261014/controls-records.json.gz,0,json,300002.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/300002.o'
+"
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,rows,21
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns.length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[0],column_1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[1],column_2
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[2],column_3
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[3],column_4
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[4],column_5
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[5],column_6
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[6],column_7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[7],column_8
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[8],column_9
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[9],column_10
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[10],column_11
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[11],column_12
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[12],column_13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[13],column_14
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[14],column_15
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[15],column_16
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,columns[16],column_17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,malformed_rows,0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,header_recognized,false
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,preface.length,0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,schema_known,false
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,schema_source,unknown
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,outcomes.length,0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows.length,21
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][0],record
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][1],group
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][2],group_size
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][3],function
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][4],members
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][5],baseline_rc
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][6],candidate_rc
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][7],baseline_own
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][8],candidate_own
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][9],newly_admitted
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][10],newly_loaded
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][11],baseline_processed
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][12],candidate_processed
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][13],remaining_stop
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][14],failed_body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][15],paired_cases
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[0][16],differences
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][3],of_phandle_args_to_fwspec
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][4],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][6],-22
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][7],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][8],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][9],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][10],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][11],118
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][12],139
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][13],math between mem pointer and register with unbounded min value is not allowed
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][14],__wk_btf_6f665f7068616e646c655f617267735f746f5f6677737065632e626f756e6465642e73746570
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[1][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][3],maybe_widen_reg
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][4],3
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][6],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][7],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][8],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][9],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][10],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][11],19
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][12],530
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][13],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[2][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][3],find_vma_prev
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][4],12
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][6],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][7],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][8],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][9],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][10],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][11],41
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][12],76
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][13],R2 invalid mem access 'scalar'
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][14],__wk_btf_6d61735f77616c6b
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[3][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][3],show_vma_header_prefix
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][4],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][6],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][7],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][8],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][9],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][10],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][11],42
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][12],167
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][13],R5 invalid mem access 'scalar'
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][14],__wk_btf_73686f775f766d615f6865616465725f707265666978
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[4][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][3],iov_iter_folio_queue
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][4],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][6],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][7],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][8],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][9],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][10],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][11],34
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][12],46
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][13],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[5][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][3],iov_iter_restore
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][4],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][6],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][7],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][8],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][9],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][10],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][11],16
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][12],94
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][13],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[6][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][0],body
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][1],WK nullable-memory regression
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][2],7
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][3],ps2_init
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][4],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][5],-13
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][6],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][7],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][8],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][9],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][10],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][11],26
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][12],43
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][13],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[7][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][0],caller refusal
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][3],NULL object
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][6],-22
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][13],Caller passes invalid args into func#1 ('__wk_btf_696f765f697465725f726573746f7265')
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[8][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][0],caller refusal
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][3],one-byte object
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][6],-22
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][13],Caller passes invalid args into func#1 ('__wk_btf_696f765f697465725f726573746f7265')
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[9][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][0],differential
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][3],replace_link_after_read / observe_bytes
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][6],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][13],"2048 distinct results; 10 globals; native b068d04e3e74, L1 533673dfcfd0"
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][15],2048
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[10][16],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][0],host controls
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][3],existing image nonnull controls
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][6],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][13],144 cases; source instructions preserved; no LLVM nonnull
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[11][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][0],initial attempt
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][3],native-record exclusion only
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][6],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][13],four roots still nullable; three incomplete units stop at open (-2); no gain
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[12][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][0],initial attempt
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][3],read-lowering order only
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][6],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][13],packet early returns still erase mandatory object requirement; no gain
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[13][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][0],differential setup
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][3],wrong export plugin
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][6],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][13],host export pass unavailable; no native/BPF execution
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][15],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[14][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][0],differential setup
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][3],unencoded root selector
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][6],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][13],"BPF load admits but runner MISSING_GLOBAL_ROOT; native completed 2048, BPF zero cases"
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][15],0
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[15][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][0],host preparation
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][3],missing direct DWARF header
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][6],1
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][13],standalone header lacks DW_TAG declarations; direct Dwarf.h include repairs; both product binaries remain identical
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[16][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][0],readback correction
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][3],ACPI old cached receipt
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][6],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][13],old origin ordinal16999 names acpi_ut_valid_name_char; old module names check_and_repair_ascii at17000; not evidence of its old admission
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[17][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][0],outstanding
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][3],acpi_ut_check_and_repair_ascii
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][6],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][13],count-pair diagnostic indexed store mem_size=0; no recovery
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[18][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][0],outstanding
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][3],__ebpfos_callback_151/152
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][6],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][13],source callbacks still scalar reload at12; no VMA closure admission
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[19][16],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20].length,17
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][0],whole-image acceptance
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][1],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][2],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][3],WK containing run
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][4],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][5],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][6],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][7],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][8],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][9],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][10],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][11],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][12],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][13],pending; scoped results do not establish whole-image gain
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][14],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][15],
+v-nullable-regressions-20261014/key-data.csv.gz,0,json,small_rows[20][16],
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,compiler.tar.gz,c01150290bd2c42ec7c6382b38d0737cb524ced0b7d04d9115d3df03edfaf11d
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,records.json.gz,4e1b02399e19fe2f9e3fc0bb702a5bd95aba679e4371ec3f37f33f2a257cf466
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,wrong-ordinal-acpi-readback.verifier.gz,5502f9231b36ebffb799db841f3060c2dd6eeefac08ae86783aba0d8e397ad13
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,controls-records.json.gz,a06456891c93900aedb21dddfc030f0af85eee169705f6d458791da0db66a15e
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,key-data.csv.gz,66365916f4b1be347fc07308a63a5ec90117a3e4b243c07a94217fe01050af9e
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,selected-sources-and-checks.tar.gz,9679b40b963642fe3ab1150dc85b27aad15e8a00eacc201f15c5de2a9bdb7484
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/records.json.gz,0a0c09b05c31c30e1f187d61c32fcd3ec5aa3631e5363f8b9998efc11339380b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/commands.json.gz,8429e2e2c31684354f07cbc476f4c3d1399707adece75e91b55838cd333e2ddf
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/bpf-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/native-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/native-kvm.log.gz,d61b222e7d003532da392ebc62cc6834af3d1db7011f13269c7dd954457223d4
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/bpf-export-linkage.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/stock-verifier.log.gz,7a91a615bb0e1f03ad4d0a73bec7b439797043467b377c6cbba572bce7d61bdc
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/bpf-kvm.log.gz,75cda7020fcc67d4d249105fab32c754beb8eadc724f58486c30168b232f5403
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/bpf-export-test-helper.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/build-export-driver.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-name-check/bpf-object.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/comparison.json.gz,34f5bcd3dc989b90db482d7664c5d84c40f91e7b6977230af5e275e2e672ea16
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/commands.json.gz,8429e2e2c31684354f07cbc476f4c3d1399707adece75e91b55838cd333e2ddf
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/bpf-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/native-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/native-kvm.log.gz,fe84f13f09f3e5ee187e454a47343077d249f4fe68a89fe5a0bdc542efbbaa4b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/bpf-export-linkage.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/stock-verifier.log.gz,7a91a615bb0e1f03ad4d0a73bec7b439797043467b377c6cbba572bce7d61bdc
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/bpf-kvm.log.gz,6d6083eea5ee6f44bd0a98f669ef6d2a81768cb39a80190689ce93f2f5dbe184
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/bpf-export-test-helper.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/build-export-driver.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential/bpf-object.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/records.json.gz,f2fd9b1448fd14cb2d1a4c754f3a29511da1afcd1e58c68400988f705f6a4c4d
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-initial/commands.json.gz,74723d198a2bb0e8383e089e749bdd6bf7eb27a228f040b0f7b89b4c831f0356
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-initial/bpf-export-linkage.log.gz,739535ab55d52c810f6937b82b51767ac5643b0b8a801f78bdde35f6224b7c93
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-initial/bpf-export-test-helper.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-initial/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-initial/build-export-driver.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,differential-initial/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,kvm/2.tar.gz,a9cbdf24b395bc3d9d39d8922e7dd84baa397b9d14b050f9ceb5fe9ac594d60e
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,kvm/2.serial.gz,b65d0bf8c1b54fde95712b219e439ab30f8ea162bd987c27d7c3535b621444f8
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,kvm/1.tar.gz,5f0c20b476794d3cee9032011a4fbcd0e83291c6c3fd850b96b6a2558ef620eb
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,kvm/1.serial.gz,7ad0c4e9d670fad5297f86016e47f719b74dd50bbad53c3911bd9963576890d2
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/215179.o.gz,44cf9775f732cdb215465b1bc07f7f0b681ca6b908d67b27f4220a05449fc339
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/212059.o.gz,9d053e3a59a1198c639b3cd43dcad048964c94768d2c0a21f2c6c2224292fe1b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/219222.o.gz,eb81123f866928824e89f038adfc70908014123834a675e77dc1b0a9790a4e69
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/115209.o.gz,26496c59606ac318c05a9d53da2f40a660ee98a68ff551dd976513967b2b6a5f
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/119222.o.gz,a90e8c807405227a18934b9c6ebe292a3e0bc81c5db59dcd9596fa7139c9d4d7
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/114431.o.gz,3f7625f1d9071599e8738a3475e3ff7e4972f3499f4c0ca4ba216f1848cc8f69
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/112059.o.gz,ef76ced3bb4acd73afcbabc61a7df43b779bac875c8a6bd88e91ac6e2bb7d1b4
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/300001.o.gz,c351eed125833820b8f3893bf6143d7bd1d5167ec35504f7c06a7b324a22f9a6
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/205505.o.gz,7116fc9922aafdc71cf0b827baf5d03614bfea0c4b55b5dacb70be1755d44c19
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/108674.o.gz,507d74bbdd16bd57cf6643a2d989f3de23f60cf2ffe12aa63ae30ee8eeffde54
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/105505.o.gz,755cb91cef391906e9d6167a2b5d43639fe1e5ac129d35e8ded0694249bbac72
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/215209.o.gz,437ecd366e5bb69b6251ad62f7a60e00eb67aa6e19a373a4567f37374e624f12
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/214431.o.gz,d9af2054a1a083ef3c3795aff8b8f51646595e4d60ccb1a29452529f2c65abe8
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/115179.o.gz,89f27bd12bf5bd12e9fec126d531d33d37273423efc9ba85340dd8b5e1914571
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/300002.o.gz,48959f943ff088e9323beeb9d1d0ec3e472cdfe0a3cc7fb115231cb9ad7d5502
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,load-objects/208674.o.gz,4e8e0d022d24ac3b1d11b7fcee6bddf5888422f1393d9ae0d4dac30a83bbc705
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/kvm/1.tar.gz,450133cbd3a2dc7f95b2b1aed2bb8f734f2f920d6bbd0e3c06e27be0a5b540e1
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/kvm/1.serial.gz,11a56b6351162ef01333b8499af4dd88b68df3c00052f01e270dc5e8cc556a75
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/215179.o.gz,2de3566b64a139f9df0f647940a5da7b6ded00e73a856d51153748a24a7b516b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/212059.o.gz,0c7fecc24ebda2deaed01cf5fb5401dc82092f83fdcf2f604b7928aadda9e96b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/219222.o.gz,a90e8c807405227a18934b9c6ebe292a3e0bc81c5db59dcd9596fa7139c9d4d7
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/115209.o.gz,26496c59606ac318c05a9d53da2f40a660ee98a68ff551dd976513967b2b6a5f
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/119222.o.gz,a90e8c807405227a18934b9c6ebe292a3e0bc81c5db59dcd9596fa7139c9d4d7
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/114431.o.gz,a1732f08e51e985334958a0e22453a23ebb876013afe7c96709c1fa7de0e6abb
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/112059.o.gz,0c7fecc24ebda2deaed01cf5fb5401dc82092f83fdcf2f604b7928aadda9e96b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/205505.o.gz,755cb91cef391906e9d6167a2b5d43639fe1e5ac129d35e8ded0694249bbac72
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/108674.o.gz,cc620a38e036cac9eb686f72a8e298baf35f617b0377533c4cf6ac70ada68974
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/105505.o.gz,755cb91cef391906e9d6167a2b5d43639fe1e5ac129d35e8ded0694249bbac72
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/215209.o.gz,26496c59606ac318c05a9d53da2f40a660ee98a68ff551dd976513967b2b6a5f
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/214431.o.gz,a1732f08e51e985334958a0e22453a23ebb876013afe7c96709c1fa7de0e6abb
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/115179.o.gz,2de3566b64a139f9df0f647940a5da7b6ded00e73a856d51153748a24a7b516b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,initial/load-objects/208674.o.gz,cc620a38e036cac9eb686f72a8e298baf35f617b0377533c4cf6ac70ada68974
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/kvm/1.tar.gz,05df5c1ea9dcd166125136ee96b9f766a9b8dbe9aeac39afee826a640b379a76
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/kvm/1.serial.gz,42b30150af82c826a6ea26e61aeb4ad543a08084b689db4d21f97729b582a44f
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/215179.o.gz,362822e3d637f6c22a284970f43a53a1a48bc445b6f084968dfa60af5c040206
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/212059.o.gz,88ea244a9cb71de9b5c426a922eaed4444e0bc06e35ae4e5ae1dc412eab6ef82
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/219222.o.gz,b1512aad8188d040697566661b112b9d2e8426780f99ede2a9fd54e2e0a89544
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/115209.o.gz,26496c59606ac318c05a9d53da2f40a660ee98a68ff551dd976513967b2b6a5f
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/119222.o.gz,a90e8c807405227a18934b9c6ebe292a3e0bc81c5db59dcd9596fa7139c9d4d7
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/114431.o.gz,a1732f08e51e985334958a0e22453a23ebb876013afe7c96709c1fa7de0e6abb
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/112059.o.gz,0c7fecc24ebda2deaed01cf5fb5401dc82092f83fdcf2f604b7928aadda9e96b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/205505.o.gz,755cb91cef391906e9d6167a2b5d43639fe1e5ac129d35e8ded0694249bbac72
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/108674.o.gz,cc620a38e036cac9eb686f72a8e298baf35f617b0377533c4cf6ac70ada68974
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/105505.o.gz,755cb91cef391906e9d6167a2b5d43639fe1e5ac129d35e8ded0694249bbac72
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/215209.o.gz,3353eeb96f98a78193ff860aa5baf235d287e422655745fe5f0284c28e5cf440
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/214431.o.gz,cfc2443f661fe2b11035085294a36fd51b50848f87c08f35f6ae20713de0858a
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/115179.o.gz,2de3566b64a139f9df0f647940a5da7b6ded00e73a856d51153748a24a7b516b
+v-nullable-regressions-20261014/artifact-hashes.json.gz,0,json,order-only/load-objects/208674.o.gz,bdca6a3a3557baf3e52998b8a8973dd2ea4296ab7b7aa7dca09c9ee87375c11f
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.load_instructions,110
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.verifier_log_bytes,41463
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.verifier_log,"R3 invalid mem access 'mem_or_null'
+processed 118 insns (limit 1000000) max_states_per_insn 2 total_states 12 peak_states 20 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,105505.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/105505.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.load_instructions,110
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.verifier_log_bytes,41463
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.verifier_log,"R3 invalid mem access 'mem_or_null'
+processed 118 insns (limit 1000000) max_states_per_insn 2 total_states 12 peak_states 20 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,205505.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/205505.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.rc,-2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.errno,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.stage,open
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.load_instructions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.verifier_log_bytes,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.verifier_log,
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,108674.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern 'bcmp' [45] section: -2
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.rc,-2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.errno,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.stage,open
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.load_instructions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.verifier_log_bytes,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.verifier_log,
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,208674.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern 'bcmp' [45] section: -2
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.rc,-2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.errno,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.stage,open
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.load_instructions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.verifier_log_bytes,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.verifier_log,
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,112059.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'mas_walk' [53] section: -2
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.rc,-2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.errno,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.stage,open
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.load_instructions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.verifier_log_bytes,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.verifier_log,
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,212059.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'mas_walk' [53] section: -2
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.rc,-2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.errno,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.stage,open
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.load_instructions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.verifier_log_bytes,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.verifier_log,
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,114431.libbpf_log,"libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: failed to find BTF for extern 'seq_put_decimal_ull_width' [72] section: -2
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.rc,-2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.errno,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.stage,open
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.load_instructions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.verifier_log_bytes,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.verifier_log,
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,214431.libbpf_log,"libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: failed to find BTF for extern 'seq_put_decimal_ull_width' [72] section: -2
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.load_instructions,52
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.verifier_log_bytes,8757
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115179.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115179.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.load_instructions,52
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.verifier_log_bytes,8757
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215179.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/215179.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.load_instructions,82
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.verifier_log_bytes,8829
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,115209.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115209.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.load_instructions,82
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.verifier_log_bytes,8829
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,215209.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/215209.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.load_instructions,46
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.verifier_log_bytes,6606
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.verifier_log,"R7 invalid mem access 'mem_or_null'
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,119222.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/119222.o'
+"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.rc,-13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.errno,13
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.stage,load
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.load_instructions,46
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.global_functions,0
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.verifier_log_bytes,6606
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.verifier_log_full,false
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.verifier_log_level,2
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.verifier_log,"R7 invalid mem access 'mem_or_null'
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-nullable-regressions-20261014/initial/records.json.gz,0,json,219222.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/219222.o'
+"
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,.length,10
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].label,native-source
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].argv.length,4
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].argv[0],opt-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[0].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].label,bpf-source
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].argv.length,4
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].argv[0],opt-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[1].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].label,build-export-driver
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv.length,15
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[0],clang++-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[2],-std=c++17
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[3],-fno-exceptions
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[4],-funwind-tables
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[5],-D_GNU_SOURCE
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[9],-O2
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[12],-lLLVM-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[13],-o
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].argv[14],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/driver
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[2].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].label,bpf-export-test-helper
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv.length,8
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/driver
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[1],--export-only
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[2],--input
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[4],--entry
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[5],observe_bytes
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[6],--out
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/export.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[3].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].label,bpf-export-linkage
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv.length,8
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[0],opt-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-nullable-regressions-20261014/candidate/subprograms.so
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/export.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[6],-o
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/fixed.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[4].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].label,bpf-object
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv.length,7
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[0],llc-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/fixed.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[5],-o
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/program.o
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[5].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].label,native-runner
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv.length,8
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[0],clang-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[1],-O2
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[2],-static
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native.bc
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[6],-o
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[6].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].label,bpf-runner
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv.length,14
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[0],clang-18
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[1],-O2
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[2],-static
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[4],-I
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[6],-I
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[9],-lelf
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[10],-lz
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[11],-lzstd
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[12],-o
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].argv[13],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[7].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].label,native-kvm
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv.length,16
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[0],qemu-system-x86_64
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[1],-enable-kvm
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[2],-cpu
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[3],host
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[4],-smp
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[5],4
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[6],-m
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[7],1024
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[8],-kernel
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[10],-initrd
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[11],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native-initramfs.gz
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[12],-append
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[14],-nographic
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].argv[15],-no-reboot
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].stopped_after_marker,true
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[8].host_reclaimed,true
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].label,bpf-kvm
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv.length,16
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[0],qemu-system-x86_64
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[1],-enable-kvm
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[2],-cpu
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[3],host
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[4],-smp
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[5],4
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[6],-m
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[7],1024
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[8],-kernel
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[10],-initrd
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[11],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf-initramfs.gz
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[12],-append
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[14],-nographic
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].argv[15],-no-reboot
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].returncode,0
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].stopped_after_marker,true
+v-nullable-regressions-20261014/differential-name-check/commands.json.gz,0,json,[9].host_reclaimed,true
+v-nullable-regressions-20261014/differential-name-check/native-kvm.log.gz,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1233619 (timeout)
+v-nullable-regressions-20261014/differential-name-check/stock-verifier.log.gz,3486,observation,text,processed 469 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-nullable-regressions-20261014/differential-name-check/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=11 globals=10 instructions=230
+v-nullable-regressions-20261014/differential-name-check/bpf-kvm.log.gz,13,field,btf,13
+v-nullable-regressions-20261014/differential-name-check/bpf-kvm.log.gz,13,field,functions,11
+v-nullable-regressions-20261014/differential-name-check/bpf-kvm.log.gz,13,field,globals,10
+v-nullable-regressions-20261014/differential-name-check/bpf-kvm.log.gz,13,field,instructions,230
+v-nullable-regressions-20261014/differential-name-check/bpf-kvm.log.gz,215,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1234358 (timeout)
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,entry,observe_bytes
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,paired_cases,2048
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,differences,0
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,observation_start,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,observation_selector,false
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,writer_view,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_6f6273657276655f6279746573
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,distinct_results.length,2048
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,first_argument_range[0],1
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,vcpus,4
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,linker_map,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/record-byte-forward-control.c
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-nullable-regressions-20261014/differential/source.bc
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,bpf_unit,null
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-nullable-regressions-20261014/differential/types.bc
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-nullable-regressions-20261014/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,.length,10
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].label,native-source
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].argv.length,4
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[0].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].argv.length,4
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[1].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].label,build-export-driver
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv.length,15
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[0],clang++-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[2],-std=c++17
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[3],-fno-exceptions
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[4],-funwind-tables
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[5],-D_GNU_SOURCE
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[9],-O2
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[12],-lLLVM-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[13],-o
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[14],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/driver
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[2].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].label,bpf-export-test-helper
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv.length,8
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/driver
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[1],--export-only
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[2],--input
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[4],--entry
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[5],observe_bytes
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[6],--out
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/export.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[3].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].label,bpf-export-linkage
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv.length,8
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[0],opt-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-nullable-regressions-20261014/candidate/subprograms.so
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/export.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/fixed.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[4].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].label,bpf-object
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv.length,7
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[0],llc-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[1],-mtriple=bpf
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[2],-mcpu=v3
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[3],-filetype=obj
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/fixed.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[5],-o
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/program.o
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[5].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].label,native-runner
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv.length,8
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[0],clang-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[1],-O2
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[2],-static
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[3],-DNATIVE_ORACLE
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native.bc
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[6],-o
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[6].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].label,bpf-runner
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv.length,14
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[0],clang-18
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[1],-O2
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[2],-static
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[4],-I
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[5],/workspaces/repository/kernel/tools/lib
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[6],-I
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[7],/workspaces/repository/kernel/tools/include
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[9],-lelf
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[10],-lz
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[11],-lzstd
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[12],-o
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[13],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[7].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].label,native-kvm
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv.length,16
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[0],qemu-system-x86_64
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[1],-enable-kvm
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[2],-cpu
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[3],host
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[4],-smp
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[5],4
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[6],-m
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[7],1024
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[8],-kernel
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[10],-initrd
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[11],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native-initramfs.gz
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[12],-append
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[14],-nographic
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[15],-no-reboot
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].stopped_after_marker,true
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[8].host_reclaimed,true
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].label,bpf-kvm
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv.length,16
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[0],qemu-system-x86_64
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[1],-enable-kvm
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[2],-cpu
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[3],host
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[4],-smp
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[5],4
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[6],-m
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[7],1024
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[8],-kernel
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[10],-initrd
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[11],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf-initramfs.gz
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[12],-append
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[14],-nographic
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].argv[15],-no-reboot
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].returncode,0
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].stopped_after_marker,true
+v-nullable-regressions-20261014/differential/commands.json.gz,0,json,[9].host_reclaimed,true
+v-nullable-regressions-20261014/differential/native-kvm.log.gz,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1241409 (timeout)
+v-nullable-regressions-20261014/differential/stock-verifier.log.gz,3486,observation,text,processed 469 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-nullable-regressions-20261014/differential/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=11 globals=10 instructions=230
+v-nullable-regressions-20261014/differential/bpf-kvm.log.gz,13,field,btf,13
+v-nullable-regressions-20261014/differential/bpf-kvm.log.gz,13,field,functions,11
+v-nullable-regressions-20261014/differential/bpf-kvm.log.gz,13,field,globals,10
+v-nullable-regressions-20261014/differential/bpf-kvm.log.gz,13,field,instructions,230
+v-nullable-regressions-20261014/differential/bpf-kvm.log.gz,2263,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1242368 (timeout)
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.load_instructions,110
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.verifier_log_bytes,41463
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.verifier_log,"R3 invalid mem access 'mem_or_null'
+processed 118 insns (limit 1000000) max_states_per_insn 2 total_states 12 peak_states 20 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,105505.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/105505.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.load_instructions,110
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.verifier_log_bytes,41463
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.verifier_log,"R3 invalid mem access 'mem_or_null'
+processed 118 insns (limit 1000000) max_states_per_insn 2 total_states 12 peak_states 20 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,205505.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/205505.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.rc,-2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.errno,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.stage,open
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.load_instructions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.verifier_log_bytes,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.verifier_log,
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,108674.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern 'bcmp' [45] section: -2
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.rc,-2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.errno,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.stage,open
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.load_instructions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.verifier_log_bytes,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.verifier_log,
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,208674.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern 'bcmp' [45] section: -2
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.rc,-2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.errno,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.stage,open
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.load_instructions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.verifier_log_bytes,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.verifier_log,
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,112059.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'mas_walk' [53] section: -2
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.rc,-2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.errno,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.stage,open
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.load_instructions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.verifier_log_bytes,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.verifier_log,
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,212059.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'mas_walk' [53] section: -2
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.rc,-2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.errno,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.stage,open
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.load_instructions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.verifier_log_bytes,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.verifier_log,
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,114431.libbpf_log,"libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: failed to find BTF for extern 'seq_put_decimal_ull_width' [72] section: -2
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.rc,-2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.errno,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.stage,open
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.load_instructions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.verifier_log_bytes,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.verifier_log,
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,214431.libbpf_log,"libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: failed to find BTF for extern 'seq_put_decimal_ull_width' [72] section: -2
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.load_instructions,52
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.verifier_log_bytes,8757
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115179.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115179.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.load_instructions,31
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.verifier_log_bytes,5257
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.verifier_log,"R1 invalid mem access 'mem_or_null'
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215179.libbpf_log,"libbpf: elf: skipping unrecognized data section(3) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/215179.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.load_instructions,82
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.verifier_log_bytes,8829
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,115209.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/115209.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.load_instructions,74
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.verifier_log_bytes,7610
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.verifier_log,"R6 invalid mem access 'mem_or_null'
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,215209.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/215209.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.load_instructions,46
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.verifier_log_bytes,6606
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.verifier_log,"R7 invalid mem access 'mem_or_null'
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,119222.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/119222.o'
+"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.rc,-13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.errno,13
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.stage,load
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.load_instructions,29
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.global_functions,0
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.verifier_log_capacity,8388608
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.verifier_log_bytes,4140
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.verifier_log_full,false
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.verifier_log_level,2
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.verifier_log,"R1 invalid mem access 'mem_or_null'
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-nullable-regressions-20261014/order-only/records.json.gz,0,json,219222.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/219222.o'
+"
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,.length,5
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].label,native-source
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].argv.length,4
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].argv[0],opt-18
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/native.bc
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[0].returncode,0
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].label,bpf-source
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].argv.length,4
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].argv[0],opt-18
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf.bc
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[1].returncode,0
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].label,build-export-driver
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv.length,15
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[0],clang++-18
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[2],-std=c++17
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[3],-fno-exceptions
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[4],-funwind-tables
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[5],-D_GNU_SOURCE
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[9],-O2
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[12],-lLLVM-18
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[13],-o
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].argv[14],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/driver
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[2].returncode,0
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].label,bpf-export-test-helper
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv.length,8
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/driver
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[1],--export-only
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[2],--input
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/bpf.bc
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[4],--entry
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[5],observe_bytes
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[6],--out
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/export.bc
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[3].returncode,0
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].label,bpf-export-linkage
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv.length,8
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[0],opt-18
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[2],-load-pass-plugin
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/v-nullable-regressions-20261014/candidate/loop-counts.so
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/export.bc
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[6],-o
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-nullable-regressions-20261014/differential-run/fixed.bc
+v-nullable-regressions-20261014/differential-initial/commands.json.gz,0,json,[4].returncode,1
+v-nullable-regressions-20261014/differential-initial/bpf-export-linkage.log.gz,1,observation,text,opt-18: unknown pass name 'ebpfos-component-subprograms'
+v-nullable-regressions-20261014:artifact-counts,0,json,regular_files,92
+v-nullable-regressions-20261014:artifact-counts,0,json,member_bytes,951859533
+v-nullable-regressions-20261014:artifact-counts,0,json,extensions..gz,92

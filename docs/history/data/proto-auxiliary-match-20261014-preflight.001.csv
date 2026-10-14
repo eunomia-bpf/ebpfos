@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+proto-auxiliary-match-20261014-preflight/shape-build.log.gz,1,observation,text,In file included from experiments/proto/auxiliary-match-verified-steps/shape.cpp:3:
+proto-auxiliary-match-20261014-preflight/shape-build.log.gz,2,observation,text,experiments/proto/auxiliary-match-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,rows,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,counts.kind.compiled_direct,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],auxiliary_match_id
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],strrchr
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],compiled_direct
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[1].length,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][0],auxiliary_match_id
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][1],strlen
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][2],compiled_direct
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[2].length,3
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][0],auxiliary_match_id
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][1],strncmp
+proto-auxiliary-match-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][2],compiled_direct
+proto-auxiliary-match-20261014-preflight:artifact-counts,0,json,regular_files,11
+proto-auxiliary-match-20261014-preflight:artifact-counts,0,json,member_bytes,33013816
+proto-auxiliary-match-20261014-preflight:artifact-counts,0,json,extensions..gz,11
