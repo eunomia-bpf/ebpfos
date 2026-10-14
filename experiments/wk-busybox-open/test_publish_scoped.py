@@ -244,8 +244,11 @@ class RetirementTests(unittest.TestCase):
         self.evidence = {'analysis.md': 'exact-analysis', 'counts.csv': 'exact-extract'}
 
     def test_queued_or_mismatching_publication_preserves_all_intermediates(self):
-        with patch.object(publisher, 'published', return_value=False) as readback:
-            self.assertFalse(publisher.retire_intermediates(self.raw, self.evidence, self.build))
+        with patch.object(publisher, 'published', return_value=False) as readback, \
+             patch.object(publisher, 'queue_guest_refresh') as refresh:
+            self.assertFalse(publisher.retire_intermediates(self.raw, self.evidence, self.build,
+                                                           refresh_guest=True))
+            refresh.assert_not_called()
         readback.assert_called_once_with(publisher.ROOT, self.evidence)
         self.assertTrue(all(path.exists() for path in self.generated))
         self.assertFalse((self.raw / 'intermediate-retirement.json.gz').exists())
@@ -285,6 +288,33 @@ class RetirementTests(unittest.TestCase):
             self.assertFalse(publisher.retire_intermediates(self.raw, self.evidence, self.build))
         readback.assert_not_called()
         self.assertTrue(all(path.exists() for path in self.generated))
+
+    def test_published_result_queues_matching_boundary_after_retirement(self):
+        identity = dict(kernel_build=str(self.base/'registered-image'),
+                        native_set=str(self.base/'registered.def'),
+                        input={'image.bzImage': 'actual image digest', 'vmlinux.btf': 'actual BTF digest'})
+        (self.raw/'identity.json.gz').write_bytes(gzip.compress(json.dumps(identity).encode()))
+        preparation = b'NATIVE_FUNCTION(native_callee, native_callee, 0)\n'
+        (self.raw/'preparation-native.def.gz').write_bytes(gzip.compress(preparation))
+        candidate = self.raw/'candidate-definition.json.gz'
+        candidate.write_bytes(gzip.compress(b'{"entries":[]}'))
+        with patch.object(publisher, 'ROOT', self.base), \
+             patch.object(publisher, 'published', return_value=True):
+            self.assertTrue(publisher.retire_intermediates(self.raw, self.evidence, self.build,
+                                                         refresh_guest=True))
+        request = json.loads((self.base/'.build/wk-whole-kernel/guest-refresh.json').read_text())
+        self.assertEqual(request['native_support'], str(self.raw))
+        self.assertEqual(request['native_boundary_data'], str(candidate))
+        self.assertEqual(Path(request['native_preparation_set']).read_bytes(), preparation)
+        self.assertEqual(request['native_set'], identity['native_set'])
+        self.assertEqual(request['kernel_build'], identity['kernel_build'])
+        self.assertEqual(request['image_sha256'], identity['input']['image.bzImage'])
+        self.assertEqual(request['btf_sha256'], identity['input']['vmlinux.btf'])
+        self.assertEqual(publisher.read(self.raw/'whole-image-refresh-request.json.gz'), request)
+        self.assertTrue(all(not path.exists() for path in self.generated))
+        self.assertTrue((self.raw/'intermediate-retirement.json.gz').exists())
+        self.assertTrue(candidate.exists())
+        self.assertTrue((self.raw/'per-function.jsonl.gz').exists())
 
 
 if __name__ == '__main__':

@@ -1,0 +1,9 @@
+metric,value,source
+publisher_controls_passed,19,test_publish_scoped.py.log.gz
+guest_transition_controls_passed,13,test_kernel_transition.py.log.gz
+serialized_scope_controls_passed,6,test_queue_scoped.py.log.gz
+host_BPF_fixture_compilations,1,test_publish_scoped.py.log.gz
+Linux_function_compilations,0,host controls
+KVM_loads_added,0,host controls
+native_input_options_forwarded,4,publish_scoped.py.gz
+active_full_inputs_changed,False,completed-boundary refresh policy

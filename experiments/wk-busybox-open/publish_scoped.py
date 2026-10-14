@@ -97,7 +97,29 @@ def physical_object_readback(raw, rows):
     return checked
 
 
-def retire_intermediates(raw, evidence, build=None, wait=False):
+def queue_guest_refresh(raw):
+    """Called after the audited scoped evidence is pushed and retired."""
+    identity = read(raw / 'identity.json.gz')
+    folder = ROOT / '.build/wk-whole-kernel/guest-refresh-inputs' / raw.name
+    folder.mkdir(parents=True, exist_ok=True)
+    preparation = folder / 'native-preparation.def'
+    preparation.write_bytes(gzip.decompress((raw / 'preparation-native.def.gz').read_bytes()))
+    request = dict(kernel_build=identity['kernel_build'], native_set=identity['native_set'],
+                   native_preparation_set=str(preparation),
+                   native_boundary_data=str(raw / 'candidate-definition.json.gz'),
+                   native_support=str(raw), image_sha256=identity['input']['image.bzImage'],
+                   btf_sha256=identity['input']['vmlinux.btf'])
+    marker = ROOT / '.build/wk-whole-kernel/guest-refresh.json'
+    temporary = marker.with_suffix('.tmp')
+    temporary.write_text(json.dumps(request, sort_keys=True))
+    temporary.replace(marker)
+    (raw / 'whole-image-refresh-request.json.gz').write_bytes(
+        gzip.compress(json.dumps(request, sort_keys=True).encode(), mtime=0))
+    print('queued matching native boundary for the completed whole-image boundary', flush=True)
+    return request
+
+
+def retire_intermediates(raw, evidence, build=None, wait=False, refresh_guest=False):
     """Retire generated units only after this audited result is pushed."""
     if not all((raw / name).is_file() for name in
                ('result.json.gz', 'audit.json.gz', 'per-function.jsonl.gz')):
@@ -127,6 +149,8 @@ def retire_intermediates(raw, evidence, build=None, wait=False):
                    compiler_calls=0, kvm_calls=0)
     (raw / 'intermediate-retirement.json.gz').write_bytes(
         gzip.compress(json.dumps(receipt, sort_keys=True).encode(), mtime=0))
+    if refresh_guest:
+        queue_guest_refresh(raw)
     print('retired scoped generated units after analysis/CSV push: ' +
           str(len(removed)), flush=True)
     return True
@@ -387,7 +411,7 @@ Each original trace root retained its body while calls into the provided native 
 
 The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only inventory reader is `{identity['inventory_reader']['sha256']}`. Actual image `{result['image']}`, BTF `{result['btf']}`, and native definition `{identity['input']['native_set']}` are recorded in `{raw_name}/identity.json.gz`, along with individual compiler hashes. P9 caches reuse content-identical stages and verdicts. Guest configuration delta is `{identity['kernel_configuration_delta']}`; four CPUs, 4,096 MiB and verifier budgets are unchanged. Canonical IR/BTF/images were not copied. This scoped boundary and compiler differ from the last whole-image cohort; no single-rule causal delta is claimed.
 
-After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available.
+After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available. It then queues this matching image, preparation list, per-function boundary and real eBPF support for the sole whole-image watcher's completed full-run boundary. `whole-image-refresh-request.json.gz` records that request; the active full run's inputs remain fixed.
 '''
     comparison_text = ''
     if previous_scoped is not None:
@@ -438,7 +462,7 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     if publish_git:
         print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase', flush=True)
         print(json.dumps(counts, sort_keys=True), flush=True)
-        retire_intermediates(raw, evidence, build=build, wait=wait_for_push)
+        retire_intermediates(raw, evidence, build=build, wait=wait_for_push, refresh_guest=True)
     else:
         print(json.dumps(counts, sort_keys=True), flush=True)
 

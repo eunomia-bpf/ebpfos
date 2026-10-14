@@ -1,0 +1,9 @@
+# Queue the published scoped boundary for the whole-image watcher
+
+Raw host controls/source: `results/wk-busybox-open-scope-20261014T144219Z/whole-refresh-publication/`; [key CSV](wk-scoped-whole-refresh-20261014.csv).
+
+The existing scoped publisher finished admission reporting and retirement but did not queue its matching boundary for the sole whole-image watcher. The completed-boundary refresher now preserves all four native inputs, so the publisher queues them after its audited result's exact analysis/CSV push and retirement. The next request retains the registered image/definition, the actual compressed baseline preparation list, per-function declaration data and the measured real eBPF support table. These small metadata paths remain available after unit retirement; canonical IR/BTF/images are reused in place.
+
+Nineteen publisher, thirteen guest-transition and six serialized-scope controls pass. They cover deferred/mismatching publication leaving all units and refresh state untouched, completed publication retiring generated units before request creation, matching declaration bytes and paths, and retaining compressed support/definition evidence. One host BPF fixture is compiled by the physical-object test; zero Linux function compilations or KVM loads are added by these controls.
+
+The live full run remains unchanged. Its existing completed whole-run audit/configuration/image checks govern when the request takes effect; it starts content-addressed preparation on the new descriptors and does not replay stale numeric kfunc IDs. The next scoped run still waits for the preceding result's push/retirement. No budget, verifier rule, placeholder body or KOperation changes. This orchestration repair supplies no additional admission credit beyond the separately audited 144219Z result.
