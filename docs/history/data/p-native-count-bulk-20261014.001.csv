@@ -1,0 +1,775 @@
+member,line_in_preview,record,key,value
+p-native-count-bulk-20261014/image-command.json.gz,0,json,.length,36
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[0],python3
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[1],/workspaces/repository/tools/componentizer/native_set/relink_registered_image.py
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[2],--base
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[3],/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[4],--source
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[5],/workspaces/repository/kernel
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[6],--native-set
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[7],/tmp/p-native-count-bulk-20261014/native.def
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[8],--archive
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[9],/workspaces/repository/.build/p-native-physical-abi-20261014/image/vmlinux.a
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[10],--output
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[11],/workspaces/repository/.build/p-native-count-bulk-20261014/image
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[12],--raw
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[13],/workspaces/repository/results/p-native-count-bulk-20261014/image-build
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[14],--pahole
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[15],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[16],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[17],mm/slub.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/0/slub.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[18],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[19],arch/x86/kernel/smp.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/1/smp.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[20],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[21],arch/x86/kernel/apic/apic.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/2/apic.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[22],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[23],mm/mremap.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/5/mremap.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[24],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[25],fs/namei.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/6/namei.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[26],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[27],kernel/signal.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/7/signal.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[28],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[29],drivers/char/random.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/8/random.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[30],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[31],mm/memory.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/9/memory.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[32],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[33],kernel/time/hrtimer.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/11/hrtimer.o
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[34],--replacement
+p-native-count-bulk-20261014/image-command.json.gz,0,json,[35],fs/proc/base.o=/workspaces/repository/.build/p-native-count-bulk-20261014/objects/17/base.o
+p-native-count-bulk-20261014/image-console.log.gz,11,observation,text,RuntimeError: replacement must identify one retained archive object: /kernel/signal.o
+p-native-count-bulk-20261014/group.json.gz,0,json,.length,35
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].id,1902
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].function,__sysvec_call_function_single
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].callee,__do_trace_call_function_single_entry
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].llvm_abi,void ()
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].llvm_args,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].native_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[0].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].id,2012
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].function,__sysvec_apic_timer_interrupt
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].callee,__do_trace_local_timer_entry
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].llvm_abi,void ()
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].llvm_args,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].native_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[1].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].id,2727
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].function,mm_alloc
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].callee,mm_init
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].llvm_abi,i32 (ptr)
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].llvm_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].return_matches,False
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[2].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].id,2744
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].function,copy_mm
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].callee,mm_init
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].llvm_abi,i32 (ptr)
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].llvm_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].return_matches,False
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[3].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].id,3256
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].function,restore_altstack
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].callee,do_sigaltstack
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].llvm_abi,"i32 (ptr, ptr, i64)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].native_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[4].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].id,6334
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].function,hrtimer_start_range_ns
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].callee,hrtimer_reprogram
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].llvm_abi,void (ptr)
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].llvm_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].native_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[5].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].id,10754
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].function,uprobe_free_utask
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].callee,free_ret_instance
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].llvm_abi,"void (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[6].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].id,11919
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].function,vm_area_free
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].callee,kref_put
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].llvm_abi,void (ptr)
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].llvm_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].native_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].return_matches,False
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[7].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].id,11925
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].function,__zap_vma_range
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].callee,__tlb_remove_folio_pages_size
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].llvm_abi,"i1 (ptr, ptr, i32, i1)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].llvm_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].native_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[8].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].id,11926
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].function,vm_normal_page
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].callee,print_bad_page_map
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].llvm_abi,"void (ptr, i64, i64, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].llvm_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].native_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[9].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].id,11960
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].function,handle_mm_fault
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].callee,finish_mkwrite_fault
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].llvm_abi,i32 (ptr)
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].llvm_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].native_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[10].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].id,12114
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].function,do_mprotect_pkey
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].callee,__tlb_gather_mmu
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].llvm_abi,"void (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[11].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].id,12118
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].function,move_page_tables
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].callee,can_align_down
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].llvm_abi,"i1 (i8, ptr, i64)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].native_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].argument_type_mismatches,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[12].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].id,12282
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].function,va_alloc
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].callee,insert_vmap_area_augment
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].llvm_abi,"void (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].native_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[13].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].id,12345
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].function,unmap_region
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].callee,__tlb_gather_mmu
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].llvm_abi,"void (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[14].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].id,12394
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].function,relocate_vma_down
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].callee,__tlb_gather_mmu
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].llvm_abi,"void (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[15].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].id,12599
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].function,kfree
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].callee,slab_free
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].llvm_abi,"void (ptr, ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].native_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[16].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].id,12602
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].function,slab_free
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].callee,free_to_partial_list
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].llvm_abi,"void (ptr, ptr, ptr, ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].llvm_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].native_args,6
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[17].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].id,12610
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].function,slab_alloc_node
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].callee,___slab_alloc
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].llvm_abi,"ptr (ptr, i32, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].native_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[18].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].id,12619
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].function,kmem_cache_free_bulk
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].callee,free_to_partial_list
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].llvm_abi,"void (ptr, ptr, ptr, ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].llvm_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].native_args,6
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[19].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].id,12621
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].function,kmem_cache_free
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].callee,slab_free
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].llvm_abi,"void (ptr, ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].native_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[20].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].id,12629
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].function,__kmem_cache_free_bulk
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].callee,free_to_partial_list
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].llvm_abi,"void (ptr, ptr, ptr, ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].llvm_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].native_args,6
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[21].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].id,12793
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].function,do_sys_openat2
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].callee,do_getname
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].llvm_abi,"ptr (ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[22].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].id,12981
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].function,vfs_fstatat
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].callee,do_getname
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].llvm_abi,"ptr (ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[23].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].id,12994
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].function,do_readlinkat
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].callee,do_getname
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].llvm_abi,"ptr (ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[24].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].id,13003
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].function,setup_arg_pages
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].callee,__tlb_gather_mmu
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].llvm_abi,"void (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[25].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].id,13137
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].function,user_path_at
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].callee,do_getname
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].llvm_abi,"ptr (ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[26].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].id,13215
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].function,lookup_open
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].callee,may_o_create
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].llvm_abi,"i32 (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].native_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[27].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].id,13230
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].function,__x64_sys_symlink
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].callee,do_getname
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].llvm_abi,"ptr (ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[28].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].id,13414
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].function,inode_set_ctime_current
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].callee,inode_set_ctime_to_ts
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].llvm_abi,"{ i64, i64 } (ptr, i64, i64)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].native_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].return_matches,False
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].argument_type_mismatches,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[29].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].id,13575
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].function,__x64_sys_dup2
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].callee,__fget_files_rcu
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].llvm_abi,"ptr (ptr, i32)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[30].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].id,14410
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].function,load_elf_binary
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].callee,load_elf_interp
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].llvm_abi,"i64 (ptr, ptr, i64, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].llvm_args,4
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].native_args,5
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[31].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].id,14578
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].function,proc_pid_instantiate
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].callee,proc_pid_make_base_inode
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].llvm_abi,"ptr (ptr, ptr)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].llvm_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].native_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[32].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].id,14780
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].function,kernfs_refresh_inode
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].callee,inode_set_ctime_to_ts
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].llvm_abi,"{ i64, i64 } (ptr, i64, i64)"
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].llvm_args,3
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].native_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].return_matches,False
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].argument_type_mismatches,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[33].raw_member,
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].group,source_image_ABI
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].id,18372
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].function,crng_make_state
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].callee,extract_entropy
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].before,source ABI differs from matching-image FUNC_PROTO
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].after,argument count
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].instruction,
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].rc,
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].newly_admitted,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].llvm_abi,void (ptr)
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].llvm_args,1
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].native_args,2
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].return_matches,True
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].argument_type_mismatches,0
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].raw_archive,
+p-native-count-bulk-20261014/group.json.gz,0,json,[34].raw_member,
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries.length,23
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[0].function,___slab_alloc
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[0].native_body,___slab_alloc
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi____slab_alloc
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[0].physical_arguments,3
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[0].source_arguments,5
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[0].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[1].function,free_to_partial_list
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[1].native_body,free_to_partial_list
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[1].native_symbol,__ebpfos_native_abi_free_to_partial_list
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[1].physical_arguments,5
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[1].source_arguments,6
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[1].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[2].function,slab_free
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[2].native_body,slab_free
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[2].native_symbol,__ebpfos_native_abi_slab_free
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[2].physical_arguments,3
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[2].source_arguments,4
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[2].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[3].function,__do_trace_call_function_single_entry
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[3].native_body,__do_trace_call_function_single_entry
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[3].native_symbol,__ebpfos_native_abi___do_trace_call_function_single_entry
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[3].physical_arguments,0
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[3].source_arguments,1
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[3].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[4].function,__do_trace_local_timer_entry
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[4].native_body,__do_trace_local_timer_entry
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[4].native_symbol,__ebpfos_native_abi___do_trace_local_timer_entry
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[4].physical_arguments,0
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[4].source_arguments,1
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[4].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[5].function,__fget_files_rcu
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[5].native_body,__fget_files_rcu
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[5].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[5].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[6].function,__tlb_gather_mmu
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[6].native_body,__tlb_gather_mmu
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[6].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[6].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[7].function,__tlb_remove_folio_pages_size
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[7].native_body,__tlb_remove_folio_pages_size
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[7].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[7].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[8].function,can_align_down
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[8].native_body,can_align_down
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[8].native_symbol,__ebpfos_native_abi_can_align_down
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[8].physical_arguments,3
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[8].source_arguments,4
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[8].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[9].function,do_getname
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[9].native_body,do_getname
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[9].native_symbol,__ebpfos_native_abi_do_getname
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[9].physical_arguments,2
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[9].source_arguments,3
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[9].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[10].function,may_o_create
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[10].native_body,may_o_create
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[10].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[10].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[11].function,do_sigaltstack
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[11].native_body,do_sigaltstack
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[11].native_symbol,__ebpfos_native_abi_do_sigaltstack
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[11].physical_arguments,3
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[11].source_arguments,4
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[11].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[12].function,extract_entropy
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[12].native_body,extract_entropy
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[12].native_symbol,__ebpfos_native_abi_extract_entropy
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[12].physical_arguments,1
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[12].source_arguments,2
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[12].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[13].function,finish_mkwrite_fault
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[13].native_body,finish_mkwrite_fault
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[13].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[13].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[14].function,print_bad_page_map
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[14].native_body,print_bad_page_map
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[14].native_symbol,__ebpfos_native_abi_print_bad_page_map
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[14].physical_arguments,4
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[14].source_arguments,5
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[14].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[15].function,free_ret_instance
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[15].native_body,free_ret_instance
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[15].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[15].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[16].function,hrtimer_reprogram
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[16].native_body,hrtimer_reprogram
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[16].native_symbol,__ebpfos_native_abi_hrtimer_reprogram
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[16].physical_arguments,1
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[16].source_arguments,2
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[16].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[17].function,inode_set_ctime_to_ts
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[17].native_body,inode_set_ctime_to_ts
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[17].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[17].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[18].function,insert_vmap_area_augment
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[18].native_body,insert_vmap_area_augment
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[18].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[18].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[19].function,kref_put
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[19].native_body,kref_put
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[19].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[19].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[20].function,load_elf_interp
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[20].native_body,load_elf_interp
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[20].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[20].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[21].function,mm_init
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[21].native_body,mm_init
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[21].reason,no complete live-formal mapping with only erased scalar formals
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[21].status,refused
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[22].function,proc_pid_make_base_inode
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[22].native_body,proc_pid_make_base_inode
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[22].native_symbol,__ebpfos_native_abi_proc_pid_make_base_inode
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[22].physical_arguments,2
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[22].source_arguments,3
+p-native-count-bulk-20261014/selection.json.gz,0,json,entries[22].status,exported
+p-native-count-bulk-20261014/selection.json.gz,0,json,missing.length,0
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,.length,5
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command.length,14
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[3],-g
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include/uapi
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/include
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[10],-c
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[11],-o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[12],/workspaces/repository/.build/p-native-count-bulk-20261014/image/native-resolver/main.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[13],/workspaces/repository/.build/p-native-count-bulk-20261014/image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/p-native-count-bulk-20261014/image
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[0].rc,0
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command.length,11
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[0],ld.lld-18
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[1],-r
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[2],-o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/p-native-count-bulk-20261014/image/native-resolver/resolve_btfids-in.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[4],/workspaces/repository/.build/p-native-count-bulk-20261014/image/native-resolver/main.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/percpu_layout.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[6],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/rbtree.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[7],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/zalloc.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[8],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/string.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/ctype.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/str_error_r.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/p-native-count-bulk-20261014/image
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[1].rc,0
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command.length,8
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[1],/workspaces/repository/.build/p-native-count-bulk-20261014/image/native-resolver/resolve_btfids-in.o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[2],-o
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/p-native-count-bulk-20261014/image/native-resolver/resolve_btfids
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[4],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[7],-lz
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/p-native-count-bulk-20261014/image
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[2].rc,0
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[3].label,native_set-object
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[3].command.length,119
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/p-native-count-bulk-20261014/image
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[3].rc,0
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[4].command.length,119
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/p-native-count-bulk-20261014/image
+p-native-count-bulk-20261014/image-build/native-link-commands.json.gz,0,json,[4].rc,0
+p-native-count-bulk-20261014:artifact-counts,0,json,regular_files,10
+p-native-count-bulk-20261014:artifact-counts,0,json,member_bytes,12578
+p-native-count-bulk-20261014:artifact-counts,0,json,extensions..gz,10

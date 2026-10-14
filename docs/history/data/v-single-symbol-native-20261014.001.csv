@@ -1,0 +1,739 @@
+member,line_in_preview,record,key,value
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":1,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,call_parameters,2
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,container_argument_contracts,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,container_relations,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,field_accesses,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,fixed_memory_equalities,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,forward_enums,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,global_storage_roots,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,import_prototypes,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,indexed_object_arguments,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,instruction_reader_contracts,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,integer_pointer_values,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,koperation_pointer_results,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,loop_pointer_values,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,native_global_identities,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,native_global_object_arguments,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,native_global_scalar_reads,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,pointer_exchanges,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,pointer_values,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,prototypes,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,read_chain_loads,1
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,same_object_pointer_differences,1
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,typed_object_parameters,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,unused_pointer_operands,0
+v-single-symbol-native-20261014/differential-observe/bpf-argument-types.log,1,json_log_field,user_address_copies,0
+v-single-symbol-native-20261014/differential-observe/bpf-kvm.log,14,observation,text,ADMITTED btf=13 functions=7 globals=9 instructions=390
+v-single-symbol-native-20261014/differential-observe/bpf-kvm.log,14,field,btf,13
+v-single-symbol-native-20261014/differential-observe/bpf-kvm.log,14,field,functions,7
+v-single-symbol-native-20261014/differential-observe/bpf-kvm.log,14,field,globals,9
+v-single-symbol-native-20261014/differential-observe/bpf-kvm.log,14,field,instructions,390
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,.length,14
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].label,native-source
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].argv.length,4
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].argv[1],-passes=verify
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/native.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].argv[3],-disable-output
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[0].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].label,bpf-source
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].argv.length,4
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].argv[1],-passes=verify
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/bpf.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].argv[3],-disable-output
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[1].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].label,bpf-instructions
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv.length,9
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/assembly.so
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[3],-load-pass-plugin
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/kop-bindings.so
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/bpf.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[7],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/instructions.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[2].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].label,build-export-driver
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv.length,15
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[0],clang++-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[1],-I/usr/lib/llvm-18/include
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[2],-std=c++17
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[3],-fno-exceptions
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[4],-funwind-tables
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[5],-D_GNU_SOURCE
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[6],-D__STDC_CONSTANT_MACROS
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[7],-D__STDC_FORMAT_MACROS
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[8],-D__STDC_LIMIT_MACROS
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[9],-O2
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[11],-L/usr/lib/llvm-18/lib
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[12],-lLLVM-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[13],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].argv[14],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/driver
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[3].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].label,bpf-export-test-helper
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv.length,8
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/driver
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[1],--export-only
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[2],--input
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/instructions.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[4],--entry
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[5],finite_symbol_observe
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[6],--out
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/export.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[4].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].label,bpf-argument-types
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv.length,7
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/types.so
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/export.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[5],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/argument-types.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[5].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].label,bpf-register-abi
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv.length,8
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/abi.so
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/argument-types.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[6],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/register-abi.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[6].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].label,bpf-scalar-packets
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv.length,7
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/arg-packets.so
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/register-abi.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[5],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/packets.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[7].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].label,bpf-export-linkage
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv.length,8
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[0],opt-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[2],-load-pass-plugin
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/subprograms.so
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/packets.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[6],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/fixed.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[8].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].label,bpf-object
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv.length,7
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[0],llc-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[2],-mcpu=v3
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[3],-filetype=obj
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/fixed.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[5],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/program.o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[9].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].label,native-runner
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv.length,8
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[0],clang-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[1],-O2
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[2],-static
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/native.bc
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[6],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/native
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[10].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].label,bpf-runner
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv.length,15
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[0],clang-18
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[1],-O2
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[2],-static
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[4],-DV_VERIFIER_LOG_MIB=64
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[5],-I
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[6],/workspaces/repository/kernel/tools/lib
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[7],-I
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[8],/workspaces/repository/kernel/tools/include
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[9],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[10],-lelf
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[11],-lz
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[12],-lzstd
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[13],-o
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].argv[14],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/bpf
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[11].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].label,native-kvm
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv.length,16
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[0],qemu-system-x86_64
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[1],-enable-kvm
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[2],-cpu
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[3],host
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[4],-smp
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[5],4
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[6],-m
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[7],1024
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[8],-kernel
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[10],-initrd
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/native-initramfs.gz
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[12],-append
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[14],-nographic
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].argv[15],-no-reboot
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].stopped_after_marker,true
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[12].host_reclaimed,true
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].label,bpf-kvm
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv.length,16
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[0],qemu-system-x86_64
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[1],-enable-kvm
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[2],-cpu
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[3],host
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[4],-smp
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[5],4
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[6],-m
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[7],1024
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[8],-kernel
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[10],-initrd
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-observe/bpf-initramfs.gz
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[12],-append
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[14],-nographic
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].argv[15],-no-reboot
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].returncode,0
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].stopped_after_marker,true
+v-single-symbol-native-20261014/differential-observe/commands.json,0,json,[13].host_reclaimed,true
+v-single-symbol-native-20261014/differential-observe/bpf-register-abi.log,1,observation,text,pointer_result_abi public_result
+v-single-symbol-native-20261014/differential-observe/bpf-register-abi.log,2,observation,text,pointer_result_abi mutable_result
+v-single-symbol-native-20261014/differential-observe/bpf-register-abi.log,3,observation,text,pointer_result_abi incoming
+v-single-symbol-native-20261014/differential-observe/bpf-register-abi.log,4,observation,text,pointer_result_abi dynamic
+v-single-symbol-native-20261014/differential-observe/bpf-register-abi.log,5,observation,text,pointer_result_abi integer_address
+v-single-symbol-native-20261014/differential-observe/bpf-register-abi.log,6,observation,text,pointer_result_abi escaped
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,entry,finite_symbol_observe
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,paired_cases,4096
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,differences,0
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,verifier_log_mib,64
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,writer_address_input_mask,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,scalar_input_limit,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,scalar_argument_masks.length,0
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,percpu_scalar_storage,false
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,observation_start,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,observation_selector,false
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,writer_view,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,pinned_guest_cpu,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,verifier_entry,__wk_btf_66696e6974655f73796d626f6c5f6f627365727665
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,distinct_results.length,1
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,distinct_results[0],0000000000000001
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,first_argument_range.length,2
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,first_argument_range[0],1
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,first_argument_range[1],64
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,vcpus,4
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,input_seed_stride,1
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,scalar_global_words.length,0
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,linker_map,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,linker_map_sha256,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,native_source,/workspaces/repository/.build/v-single-symbol-native-20261014/host-exported/source.c
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-single-symbol-native-20261014/host-exported/source.bc
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,bpf_unit,null
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-single-symbol-native-20261014/host-exported/restored-inline.bc
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,image,/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,image_sha256,e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-single-symbol-native-20261014/differential-observe/comparison.json,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-single-symbol-native-20261014/differential-observe/stock-verifier.log,520527,observation,text,processed 124321 insns (limit 1000000) max_states_per_insn 13 total_states 10434 peak_states 402 mark_read 0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":1,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,call_parameters,1
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,container_argument_contracts,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,container_relations,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,field_accesses,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,fixed_memory_equalities,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,forward_enums,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,global_storage_roots,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,import_prototypes,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,indexed_object_arguments,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,instruction_reader_contracts,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,integer_pointer_values,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,koperation_pointer_results,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,loop_pointer_values,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,native_global_identities,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,native_global_object_arguments,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,native_global_scalar_reads,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,pointer_exchanges,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,pointer_values,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,prototypes,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,read_chain_loads,1
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,same_object_pointer_differences,1
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,typed_object_parameters,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,unused_pointer_operands,0
+v-single-symbol-native-20261014/differential/bpf-argument-types.log,1,json_log_field,user_address_copies,0
+v-single-symbol-native-20261014/differential/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -ENOSPC
+v-single-symbol-native-20261014/differential/bpf-kvm.log,15,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -ENOSPC
+v-single-symbol-native-20261014/differential/bpf-kvm.log,16,observation,text,libbpf: failed to load object '/program.o'
+v-single-symbol-native-20261014/differential/commands.json,0,json,.length,12
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].label,native-source
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].argv.length,4
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/native.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-single-symbol-native-20261014/differential/commands.json,0,json,[0].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].label,bpf-source
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].argv.length,4
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/bpf.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-single-symbol-native-20261014/differential/commands.json,0,json,[1].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].label,bpf-instructions
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv.length,9
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/assembly.so
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[3],-load-pass-plugin
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/kop-bindings.so
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/bpf.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[7],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/instructions.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[2].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].label,bpf-argument-types
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv.length,7
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/types.so
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[3],"-passes=ebpfos-btf-types,verify"
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/instructions.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[5],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/argument-types.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[3].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].label,bpf-register-abi
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv.length,8
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[2],-load-pass-plugin
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/abi.so
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/argument-types.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[6],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/register-abi.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[4].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].label,bpf-scalar-packets
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv.length,7
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/arg-packets.so
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/register-abi.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[5],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/packets.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[5].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].label,bpf-export-linkage
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv.length,8
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[0],opt-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/subprograms.so
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/packets.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[6],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/fixed.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[6].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].label,bpf-object
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv.length,7
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[0],llc-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[3],-filetype=obj
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/fixed.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[5],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/program.o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[7].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].label,native-runner
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv.length,8
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[0],clang-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[1],-O2
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[2],-static
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[3],-DNATIVE_ORACLE
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/native.bc
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[6],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/native
+v-single-symbol-native-20261014/differential/commands.json,0,json,[8].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].label,bpf-runner
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv.length,14
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[0],clang-18
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[1],-O2
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[2],-static
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[4],-I
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[5],/workspaces/repository/kernel/tools/lib
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[6],-I
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[7],/workspaces/repository/kernel/tools/include
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[9],-lelf
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[10],-lz
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[11],-lzstd
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[12],-o
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].argv[13],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/bpf
+v-single-symbol-native-20261014/differential/commands.json,0,json,[9].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].label,native-kvm
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv.length,16
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[1],-enable-kvm
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[2],-cpu
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[3],host
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[4],-smp
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[5],4
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[6],-m
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[7],1024
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[8],-kernel
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[10],-initrd
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/native-initramfs.gz
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[12],-append
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[14],-nographic
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].argv[15],-no-reboot
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].stopped_after_marker,true
+v-single-symbol-native-20261014/differential/commands.json,0,json,[10].host_reclaimed,true
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].label,bpf-kvm
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv.length,16
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[0],qemu-system-x86_64
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[1],-enable-kvm
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[2],-cpu
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[3],host
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[4],-smp
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[5],4
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[6],-m
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[7],1024
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[8],-kernel
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[9],/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[10],-initrd
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[11],/workspaces/repository/.build/v-single-symbol-native-20261014/differential/bpf-initramfs.gz
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[12],-append
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[14],-nographic
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].argv[15],-no-reboot
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].returncode,0
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].stopped_after_marker,true
+v-single-symbol-native-20261014/differential/commands.json,0,json,[11].host_reclaimed,true
+v-single-symbol-native-20261014/differential/bpf-register-abi.log,1,observation,text,pointer_result_abi public_result
+v-single-symbol-native-20261014/differential/bpf-register-abi.log,2,observation,text,pointer_result_abi mutable_result
+v-single-symbol-native-20261014/differential/bpf-register-abi.log,3,observation,text,pointer_result_abi incoming
+v-single-symbol-native-20261014/differential/bpf-register-abi.log,4,observation,text,pointer_result_abi dynamic
+v-single-symbol-native-20261014/differential/bpf-register-abi.log,5,observation,text,pointer_result_abi integer_address
+v-single-symbol-native-20261014/differential/bpf-register-abi.log,6,observation,text,pointer_result_abi escaped
+v-single-symbol-native-20261014/differential/stock-verifier.log,355789,observation,text,processed 124318 insns (limit 1000000) max_states_per_insn 13 total_states 10433 peak_states 401 mark_read 0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":1,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,call_parameters,1
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,container_argument_contracts,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,container_relations,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,field_accesses,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,fixed_memory_equalities,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,forward_enums,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,global_storage_roots,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,import_prototypes,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,indexed_object_arguments,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,instruction_reader_contracts,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,integer_pointer_values,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,koperation_pointer_results,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,loop_pointer_values,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,native_global_identities,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,native_global_object_arguments,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,native_global_scalar_reads,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,pointer_exchanges,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,pointer_values,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,prototypes,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,read_chain_loads,1
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,same_object_pointer_differences,1
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,typed_object_parameters,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,unused_pointer_operands,0
+v-single-symbol-native-20261014/differential-exported/bpf-argument-types.log,1,json_log_field,user_address_copies,0
+v-single-symbol-native-20261014/differential-exported/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=6 globals=8 instructions=387
+v-single-symbol-native-20261014/differential-exported/bpf-kvm.log,13,field,btf,13
+v-single-symbol-native-20261014/differential-exported/bpf-kvm.log,13,field,functions,6
+v-single-symbol-native-20261014/differential-exported/bpf-kvm.log,13,field,globals,8
+v-single-symbol-native-20261014/differential-exported/bpf-kvm.log,13,field,instructions,387
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,.length,14
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].label,native-source
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].argv.length,4
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].argv[1],-passes=verify
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/native.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].argv[3],-disable-output
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[0].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].label,bpf-source
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].argv.length,4
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].argv[1],-passes=verify
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/bpf.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].argv[3],-disable-output
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[1].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].label,bpf-instructions
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv.length,9
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/assembly.so
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[3],-load-pass-plugin
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/kop-bindings.so
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[5],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/bpf.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[7],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/instructions.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[2].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].label,build-export-driver
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv.length,15
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[0],clang++-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[1],-I/usr/lib/llvm-18/include
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[2],-std=c++17
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[3],-fno-exceptions
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[4],-funwind-tables
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[5],-D_GNU_SOURCE
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[6],-D__STDC_CONSTANT_MACROS
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[7],-D__STDC_FORMAT_MACROS
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[8],-D__STDC_LIMIT_MACROS
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[9],-O2
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[11],-L/usr/lib/llvm-18/lib
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[12],-lLLVM-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[13],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].argv[14],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/driver
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[3].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].label,bpf-export-test-helper
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv.length,8
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/driver
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[1],--export-only
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[2],--input
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/instructions.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[4],--entry
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[5],__v_scalar_driver
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[6],--out
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/export.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[4].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].label,bpf-argument-types
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv.length,7
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/types.so
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/export.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[5],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/argument-types.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[5].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].label,bpf-register-abi
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv.length,8
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[2],-load-pass-plugin
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/abi.so
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/argument-types.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[6],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/register-abi.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[6].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].label,bpf-scalar-packets
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv.length,7
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[1],-load-pass-plugin
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/arg-packets.so
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/register-abi.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[5],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/packets.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[7].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].label,bpf-export-linkage
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv.length,8
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[0],opt-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[2],-load-pass-plugin
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/v-single-symbol-native-20261014/candidate/subprograms.so
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/packets.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[6],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/fixed.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[8].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].label,bpf-object
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv.length,7
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[0],llc-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[1],-mtriple=bpf
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[2],-mcpu=v3
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[3],-filetype=obj
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/fixed.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[5],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/program.o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[9].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].label,native-runner
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv.length,8
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[0],clang-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[1],-O2
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[2],-static
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/native.bc
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[6],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/native
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[10].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].label,bpf-runner
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv.length,15
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[0],clang-18
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[1],-O2
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[2],-static
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[4],-DV_VERIFIER_LOG_MIB=64
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[5],-I
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[6],/workspaces/repository/kernel/tools/lib
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[7],-I
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[8],/workspaces/repository/kernel/tools/include
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[9],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[10],-lelf
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[11],-lz
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[12],-lzstd
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[13],-o
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].argv[14],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/bpf
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[11].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].label,native-kvm
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv.length,16
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[0],qemu-system-x86_64
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[1],-enable-kvm
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[2],-cpu
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[3],host
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[4],-smp
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[5],4
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[6],-m
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[7],1024
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[8],-kernel
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[10],-initrd
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/native-initramfs.gz
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[12],-append
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[14],-nographic
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].argv[15],-no-reboot
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].stopped_after_marker,true
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[12].host_reclaimed,true
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].label,bpf-kvm
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv.length,16
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[0],qemu-system-x86_64
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[1],-enable-kvm
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[2],-cpu
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[3],host
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[4],-smp
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[5],4
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[6],-m
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[7],1024
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[8],-kernel
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[10],-initrd
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-single-symbol-native-20261014/differential-exported/bpf-initramfs.gz
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[12],-append
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[14],-nographic
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].argv[15],-no-reboot
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].returncode,0
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].stopped_after_marker,true
+v-single-symbol-native-20261014/differential-exported/commands.json,0,json,[13].host_reclaimed,true
+v-single-symbol-native-20261014/differential-exported/bpf-register-abi.log,1,observation,text,pointer_result_abi public_result
+v-single-symbol-native-20261014/differential-exported/bpf-register-abi.log,2,observation,text,pointer_result_abi mutable_result
+v-single-symbol-native-20261014/differential-exported/bpf-register-abi.log,3,observation,text,pointer_result_abi incoming
+v-single-symbol-native-20261014/differential-exported/bpf-register-abi.log,4,observation,text,pointer_result_abi dynamic
+v-single-symbol-native-20261014/differential-exported/bpf-register-abi.log,5,observation,text,pointer_result_abi integer_address
+v-single-symbol-native-20261014/differential-exported/bpf-register-abi.log,6,observation,text,pointer_result_abi escaped
+v-single-symbol-native-20261014/differential-exported/stock-verifier.log,520504,observation,text,processed 124318 insns (limit 1000000) max_states_per_insn 13 total_states 10433 peak_states 401 mark_read 0
+v-single-symbol-native-20261014/differential-exported/native-kvm.log,4110,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1530638 (timeout)
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.rc,-13
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.errno,13
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.stage,load
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.load_instructions,28
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.global_functions,0
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.verifier_log_capacity,8388608
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.verifier_log_bytes,5162
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.verifier_log_full,false
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.verifier_log_level,2
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.verifier_log,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204991.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/204991.o'
+"
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.rc,-13
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.errno,13
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.stage,load
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.load_instructions,33
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.global_functions,0
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.verifier_log_capacity,8388608
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.verifier_log_bytes,5584
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.verifier_log_full,false
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.verifier_log_level,2
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.verifier_log,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-single-symbol-native-20261014/scope/records.json.gz,0,json,204993.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/204993.o'
+"
+v-single-symbol-native-20261014:artifact-counts,0,json,regular_files,52
+v-single-symbol-native-20261014:artifact-counts,0,json,member_bytes,145722045
+v-single-symbol-native-20261014:artifact-counts,0,json,extensions..log,43
+v-single-symbol-native-20261014:artifact-counts,0,json,extensions..json,4
+v-single-symbol-native-20261014:artifact-counts,0,json,extensions..gz,5
