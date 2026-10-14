@@ -21,6 +21,17 @@ the linked implementation must support the interface being used.
 
 ## Root cause
 
+The [October 14 combined native-binding/typed-caller pair](../../experiments/u-imports/bound-native-callers-20261014/analysis.md)
+repeats the linked implementation failure. The complete eleven-root pair loads
+two original futex bodies with WK's loader, but the standalone executor links
+the older stock archive and rejects their exact field writes. Replacing only
+the reader objects still rejects. Linking the same frozen readers against the
+matching L1 archive admits the unchanged object/table and completes 2,048
+exec-cleanup records matching separate native Linux. Both failed execution
+loads remain compressed under `results/u-bound-native-callers-20261014/`;
+neither executed a rejected body. Headers and a successful callback alone do
+not establish that the linked library transmits the requested load options.
+
 Header search order combined two incompatible API revisions. This was a host build failure, not a stock-verifier rejection or evidence that field permissions were sufficient. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 ## Options and trade-offs
