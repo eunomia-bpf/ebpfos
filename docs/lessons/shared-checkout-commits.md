@@ -391,3 +391,12 @@ V's changes, deduplicate the private snapshot and verify both complete compiler
 arms before publishing the missing header/tests. `publication-gap.json.gz`
 under `results/p-native-call-declarations-20261013/` retains the commit, three
 hooks and missing-header lookup. No shared rollback or lost hunk is used.
+
+## SC array CSV recurrence, 2026-10-14
+
+The [array storage report/CSV](../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
+repeats default CSV CRLF. The guarded staging check stops before committing;
+LF normalization preserves all 196 parsed rows. The subsequent commit preserves
+foreign index entries and implementation rows. The reproduced refusal and parsed
+row comparison remain as `csv-whitespace-reproduction.log.gz` and
+`csv-whitespace.json.gz` in `results/sc-array-storage-20261014/`.

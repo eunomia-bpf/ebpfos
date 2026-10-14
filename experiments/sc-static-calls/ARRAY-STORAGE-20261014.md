@@ -22,3 +22,7 @@ clock/xattr/wait barriers (842–843 BusyBox, 1,579–1,581 CORE and
 14,947–14,955 image roots, overlapping). Latest completed WK: **3,235 admitted /
 2,994 closure-complete**, no SC regression. `221458` has +3 compiled originals;
 its admission and closure results remain pending. This step runs no image batch.
+
+Publication's CSV whitespace check refused CRLF; LF normalization preserves
+all 196 original rows. Compressed reproduction and parsed-row comparison
+remain beside the raw evidence. Compiler measurements are unchanged.

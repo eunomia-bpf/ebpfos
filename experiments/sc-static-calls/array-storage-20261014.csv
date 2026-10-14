@@ -194,3 +194,4 @@ control,arrays-first.btf,pointer bytes,0,,array-facts.json
 control,arrays.btf,pointer bytes,8,,array-facts.json
 identity,source compiler,git,3deae7cdf3f6d0e465486a24416c171ecb58846b,,frozen compiler subtree
 identity,WK prepared input,sha256,734e34062d15db36fd931603d61ffd9c8831f0a390fad60e49f8af917666b71f,,held file descriptor; equal before/after
+publication,CSV LF correction,original parsed rows preserved,196,,csv-whitespace.json.gz; reproduced refusal retained
