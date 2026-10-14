@@ -1,0 +1,6 @@
+stage,raw,outcome
+preflight,results/proto-devkmsg-latch-20261014-preflight/,Actual full root and layouts extracted; one latch retry and separate seek modes; no guest
+first host build,results/proto-devkmsg-latch-20261014-01/,Scope fold succeeds; shared fixture header uses C++ cast spelling that C reader rejects; no KVM
+first KVM pair,results/proto-devkmsg-latch-20261014-02,"330 original/observed calls pass; step independently verifies but unused ringbuffer data changes expected map extent, controller exits4 before BPF execution"
+host session resumption,results/proto-devkmsg-latch-20261014-03,"Host session unavailable without matching process after native-codegen receipt; resume controller build and KVM from frozen existing objects, no cause assigned or compiler change"
+second KVM pair,results/proto-devkmsg-latch-20261014-03,Unused scoped globals internalized and GlobalDCE removes unreachable data;330 originals/660 BPF comparisons match all staged reads/writes with stock limits unchanged

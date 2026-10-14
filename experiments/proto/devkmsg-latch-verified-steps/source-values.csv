@@ -1,0 +1,26 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-devkmsg-latch-20261014-03
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-devkmsg-latch-20261014-03
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-devkmsg-latch-20261014-03
+%capture.v3,"getelementptr i64, ptr %0, i64 1",results/proto-devkmsg-latch-20261014-03
+%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-devkmsg-latch-20261014-03
+%capture.v5,"getelementptr i64, ptr %0, i64 2",results/proto-devkmsg-latch-20261014-03
+%capture.v6,"load i64, ptr %capture.v5, align 8",results/proto-devkmsg-latch-20261014-03
+%capture.v7,trunc i64 %capture.v6 to i32,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.0.v0,"getelementptr inbounds %struct.file, ptr %capture.v2, i64 0, i32 4",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.0.v1,ptrtoint ptr %devkmsg_llseek.bb.0.v0 to i64,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.0.v2,"call i64 @probe_read(i64 %devkmsg_llseek.bb.0.v1, i64 8, i64 1, i64 0)",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.0.v3,inttoptr i64 %devkmsg_llseek.bb.0.v2 to ptr,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.0.v4,"icmp eq i64 %capture.v4, 0",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v0,"call i64 @probe_read(i64 4294983680, i64 4, i64 0, i64 1)",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v1,trunc i64 %devkmsg_llseek.bb.1.v0 to i32,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v2,"and i32 %devkmsg_llseek.bb.1.v1, 1",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v3,zext nneg i32 %devkmsg_llseek.bb.1.v2 to i64,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v4,"getelementptr %struct.latched_seq, ptr inttoptr (i64 4294983680 to ptr), i64 0, i32 1, i64 %devkmsg_llseek.bb.1.v3",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v5,ptrtoint ptr %devkmsg_llseek.bb.1.v4 to i64,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v6,"call i64 @probe_read(i64 %devkmsg_llseek.bb.1.v5, i64 8, i64 0, i64 0)",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v9,"call i64 @probe_read(i64 4294983680, i64 4, i64 0, i64 1)",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v10,trunc i64 %devkmsg_llseek.bb.1.v9 to i32,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.1.v11,"icmp eq i32 %devkmsg_llseek.bb.1.v10, %devkmsg_llseek.bb.1.v1",results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.2.v0,ptrtoint ptr %devkmsg_llseek.bb.0.v3 to i64,results/proto-devkmsg-latch-20261014-03
+%devkmsg_llseek.bb.3.v0,"phi i64 [ -29, %devkmsg_llseek.bb.0 ], [ 0, %devkmsg_llseek.bb.2 ]",results/proto-devkmsg-latch-20261014-03

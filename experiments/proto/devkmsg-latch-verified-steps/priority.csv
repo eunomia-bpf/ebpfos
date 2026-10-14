@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,measured_scope,original_admission_gain,new_operations
+devkmsg_llseek,wk-20261013T221458Z,1,loop_bound: infinite loop detected at insn #,SEEK_DATA call site; no other whence,0,0

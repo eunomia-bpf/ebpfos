@@ -58,3 +58,24 @@ reads the actual variable offset and extent before copying the caller's
 complete state. Separate original-Linux and compiled KVM guests match all
 16,384 returns, call counts and six sample fields. No source global is
 regrouped or arbitrary map offset inferred from declaration order.
+
+## Unused seek branches retained unrelated map data, 2026-10-14
+
+The [SEEK_DATA latch prototype](../../experiments/proto/devkmsg-latch-verified-steps/analysis.md)
+folds a known whence=3 call site in both native and BPF, leaving the offset
+variable. In `results/proto-devkmsg-latch-20261014-02/`, all 330 native calls
+pass and the step independently verifies, but the controller cannot find its
+46,144-byte fixture: unused `prb` still retains ringbuffer data and the old
+latch global, making `.bss` 177,240 bytes. It exits 4 before any BPF case.
+This is a map discovery failure, not an admission failure.
+
+The closed fixture internalizes unreferenced globals after constant folding
+and applies GlobalDCE to the scoped and generated modules. It removes only
+data unreachable in that call context, then matches 330 originals/660 compiled
+comparisons and every pending/final byte in
+`results/proto-devkmsg-latch-20261014-03/`, zero errors. Native cases and complete
+traces equal the earlier pair. Live globals used by other kernel code cannot
+be deleted on this basis; a component containing multiple live allocations
+needs their actual ELF/BTF offsets and extents. A controller's assumed C
+structure must describe the emitted allocation, not the original source's
+unrelated data. No verifier or budget change is involved.

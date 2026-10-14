@@ -1,0 +1,12 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-devkmsg-latch-20261014-03
+1,8,,,results/proto-devkmsg-latch-20261014-03
+2,16,,,results/proto-devkmsg-latch-20261014-03
+3,24,,,results/proto-devkmsg-latch-20261014-03
+4,32,1;2,,results/proto-devkmsg-latch-20261014-03
+5,40,reload word 10,,results/proto-devkmsg-latch-20261014-03
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-devkmsg-latch-20261014-03
+7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-devkmsg-latch-20261014-03
+8,64,%devkmsg_llseek.bb.0.v2,"%devkmsg_llseek.bb.0.v2 = call i64 @probe_read(i64 %devkmsg_llseek.bb.0.v1, i64 8, i64 1, i64 0)",results/proto-devkmsg-latch-20261014-03
+9,72,%devkmsg_llseek.bb.1.v6,"%devkmsg_llseek.bb.1.v6 = call i64 @probe_read(i64 %devkmsg_llseek.bb.1.v5, i64 8, i64 0, i64 0)",results/proto-devkmsg-latch-20261014-03
+10,80,-29;0,,results/proto-devkmsg-latch-20261014-03

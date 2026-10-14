@@ -1,0 +1,11 @@
+category,original_calls,compiled_comparisons,original_validation_attempts,errors
+stable_even,18,36,18,0
+stable_odd_selects_copy1,27,54,27,0
+counter_changed_and_retry,225,450,2835,0
+parity_flips,150,300,1890,0
+same_parity_new_counter,75,150,945,0
+counter_wraps32,87,174,1128,0
+nonzero_offset_preserves_output,60,120,0,0
+published_zero,6,12,6,0
+published_bit63,90,180,960,0
+group_returns_pending,90,180,2250,0

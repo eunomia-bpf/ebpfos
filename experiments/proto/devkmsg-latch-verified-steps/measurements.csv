@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_group,cases,source_reads,source_writes,actor_writes,pending,maximum_pending,errors,rejection,scope,raw
+0,-22,0,0,0,48,0,0,1,54,1000000,0,5,5,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 31,whence3 call site only,results/proto-devkmsg-latch-20261014-03
+1,0,326,1746,46144,88,5,1,0,491,1000000,1,41,41,1,0,330,8970,270,7830,2610,31,0,,whence3 call site only,results/proto-devkmsg-latch-20261014-03
+16,0,389,2031,46144,88,5,1,0,547,1000000,1,47,47,1,1,330,8970,270,7830,90,1,0,,whence3 call site only,results/proto-devkmsg-latch-20261014-03

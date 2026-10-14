@@ -1,0 +1,2 @@
+phase,original_full_root_header,scoped_header,latch,cut_edge,native_edges,resumption,raw
+1,devkmsg_llseek.bb.3,devkmsg_llseek.bb.1,devkmsg_llseek.bb.1,source.edge.1,2610,"resample32-bit counter, select copy by low bit, overwrite discarded sample word9, validate full32-bit equality; retain captured user pointer word8; publish only after success",results/proto-devkmsg-latch-20261014-03
