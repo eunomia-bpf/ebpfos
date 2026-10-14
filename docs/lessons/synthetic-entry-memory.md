@@ -419,3 +419,6 @@ does not remove it. Seven real Linux closures recover five named bodies and
 four complete loads; NULL and short iterator callers still reject. The source
 instructions and LLVM null semantics stay unchanged. Remaining scalar/bounds
 failures are separate. Raw: `results/v-nullable-regressions-20261014/`.
+
+
+U’s [typed source caller/CSV](../../experiments/u-imports/trusted-source-callers-20261014/analysis.md) supplies a real stock current-task pointer to the unchanged original ptrace_may_access body. The checked global contract independently admits that body and 2,048 same-task results match separate native procfs permission checks. This validates the declared precondition under the test caller; it does not replace WK’s byte-buffer entry or establish actual procfs reference transfer. The 29-function WK cohort still has zero new admissions, with caller/field/callback lifetimes explicit.
