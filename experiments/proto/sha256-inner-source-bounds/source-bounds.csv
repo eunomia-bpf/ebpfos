@@ -1,0 +1,6 @@
+variant,header,exact_source_trips,transformation
+2,sha256_blocks_generic.bb.2,2,full unroll before generic back-edge cut
+2,sha256_blocks_generic.bb.3,6,full unroll before generic back-edge cut
+2,sha256_blocks_generic.bb.4,8,full unroll before generic back-edge cut
+3,sha256_blocks_generic.bb.2,2,full unroll before generic back-edge cut
+3,sha256_blocks_generic.bb.3,6,full unroll before generic back-edge cut

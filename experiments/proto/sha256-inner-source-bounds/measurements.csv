@@ -1,0 +1,5 @@
+variant,load_rc,build_result,instructions,jit_bytes,map_bytes,scalar_record_bytes,fixture_schedule_bytes,total_retained_bytes,spills,cuts,processed,limit,max_states_per_insn,total_states,peak_states,cases,source_reads,source_writes,pending,maximum_pending,snapshots,full_128_word_checks,errors,rejection,raw
+0,-7,emitted,0,0,0,48,256,304,0,0,1000001,1000000,4,7596,7596,0,0,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,results/proto-sha256-inner-bounds-20261014-04
+1,0,emitted,2074,8617,256416,736,256,992,86,4,2331,1000000,1,87,87,40,57920,17600,3320,237,3320,0,0,,results/proto-sha256-inner-bounds-20261014-04
+2,,stack_limit,0,0,0,360,256,616,39,1,,,,,,0,0,0,0,0,0,0,0,BPF backend stack exceeds unchanged 512-byte limit; no object or verifier load,results/proto-sha256-inner-bounds-20261014-04
+3,0,emitted,3980,14643,256416,584,256,840,67,2,4122,1000000,1,156,156,40,57920,17600,1880,135,1880,1880,0,,results/proto-sha256-inner-bounds-20261014-04

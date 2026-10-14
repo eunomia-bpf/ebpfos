@@ -1,0 +1,211 @@
+variant,word,byte_offset,definitions,source_expressions,raw
+1,0,0,,,results/proto-sha256-inner-bounds-20261014-04
+1,1,8,,,results/proto-sha256-inner-bounds-20261014-04
+1,2,16,,,results/proto-sha256-inner-bounds-20261014-04
+1,3,24,,,results/proto-sha256-inner-bounds-20261014-04
+1,4,32,1;2;3;4;5,,results/proto-sha256-inner-bounds-20261014-04
+1,5,40,0,,results/proto-sha256-inner-bounds-20261014-04
+1,6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-sha256-inner-bounds-20261014-04
+1,7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-sha256-inner-bounds-20261014-04
+1,8,64,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-sha256-inner-bounds-20261014-04
+1,9,72,%sha256_blocks_generic.bb.0.v4,"%sha256_blocks_generic.bb.0.v4 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v3, i64 -2",results/proto-sha256-inner-bounds-20261014-04
+1,10,80,%sha256_blocks_generic.bb.0.v6,"%sha256_blocks_generic.bb.0.v6 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v5, i64 -7",results/proto-sha256-inner-bounds-20261014-04
+1,11,88,%sha256_blocks_generic.bb.0.v8,"%sha256_blocks_generic.bb.0.v8 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v7, i64 -15",results/proto-sha256-inner-bounds-20261014-04
+1,12,96,%sha256_blocks_generic.bb.0.v10,"%sha256_blocks_generic.bb.0.v10 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v9, i64 -16",results/proto-sha256-inner-bounds-20261014-04
+1,13,104,%sha256_blocks_generic.bb.0.v12,"%sha256_blocks_generic.bb.0.v12 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v11, i64 -1",results/proto-sha256-inner-bounds-20261014-04
+1,14,112,%sha256_blocks_generic.bb.0.v14,"%sha256_blocks_generic.bb.0.v14 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v13, i64 -6",results/proto-sha256-inner-bounds-20261014-04
+1,15,120,%sha256_blocks_generic.bb.0.v16,"%sha256_blocks_generic.bb.0.v16 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v15, i64 -14",results/proto-sha256-inner-bounds-20261014-04
+1,16,128,%sha256_blocks_generic.bb.0.v18,"%sha256_blocks_generic.bb.0.v18 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v17, i64 -5",results/proto-sha256-inner-bounds-20261014-04
+1,17,136,%sha256_blocks_generic.bb.0.v20,"%sha256_blocks_generic.bb.0.v20 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v19, i64 -13",results/proto-sha256-inner-bounds-20261014-04
+1,18,144,%sha256_blocks_generic.bb.0.v22,"%sha256_blocks_generic.bb.0.v22 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v21, i64 -4",results/proto-sha256-inner-bounds-20261014-04
+1,19,152,%sha256_blocks_generic.bb.0.v24,"%sha256_blocks_generic.bb.0.v24 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v23, i64 -12",results/proto-sha256-inner-bounds-20261014-04
+1,20,160,%sha256_blocks_generic.bb.0.v26,"%sha256_blocks_generic.bb.0.v26 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v25, i64 -3",results/proto-sha256-inner-bounds-20261014-04
+1,21,168,%sha256_blocks_generic.bb.0.v28,"%sha256_blocks_generic.bb.0.v28 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v27, i64 -11",results/proto-sha256-inner-bounds-20261014-04
+1,22,176,%sha256_blocks_generic.bb.0.v30,"%sha256_blocks_generic.bb.0.v30 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v29, i64 -10",results/proto-sha256-inner-bounds-20261014-04
+1,23,184,%sha256_blocks_generic.bb.0.v32,"%sha256_blocks_generic.bb.0.v32 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v31, i64 -9",results/proto-sha256-inner-bounds-20261014-04
+1,24,192,%sha256_blocks_generic.bb.0.v34,"%sha256_blocks_generic.bb.0.v34 = getelementptr i32, ptr %sha256_blocks_generic.bb.0.v33, i64 -8",results/proto-sha256-inner-bounds-20261014-04
+1,25,200,%sha256_blocks_generic.bb.0.v35,"%sha256_blocks_generic.bb.0.v35 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 1",results/proto-sha256-inner-bounds-20261014-04
+1,26,208,%sha256_blocks_generic.bb.0.v36,"%sha256_blocks_generic.bb.0.v36 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 2",results/proto-sha256-inner-bounds-20261014-04
+1,27,216,%sha256_blocks_generic.bb.0.v37,"%sha256_blocks_generic.bb.0.v37 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 3",results/proto-sha256-inner-bounds-20261014-04
+1,28,224,%sha256_blocks_generic.bb.0.v38,"%sha256_blocks_generic.bb.0.v38 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 4",results/proto-sha256-inner-bounds-20261014-04
+1,29,232,%sha256_blocks_generic.bb.0.v39,"%sha256_blocks_generic.bb.0.v39 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 5",results/proto-sha256-inner-bounds-20261014-04
+1,30,240,%sha256_blocks_generic.bb.0.v40,"%sha256_blocks_generic.bb.0.v40 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 6",results/proto-sha256-inner-bounds-20261014-04
+1,31,248,%sha256_blocks_generic.bb.0.v41,"%sha256_blocks_generic.bb.0.v41 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 7",results/proto-sha256-inner-bounds-20261014-04
+1,32,256,%sha256_blocks_generic.bb.0.v43,"%sha256_blocks_generic.bb.0.v43 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v42, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,33,264,%sha256_blocks_generic.bb.0.v46,"%sha256_blocks_generic.bb.0.v46 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v45, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,34,272,%sha256_blocks_generic.bb.0.v49,"%sha256_blocks_generic.bb.0.v49 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v48, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,35,280,%sha256_blocks_generic.bb.0.v52,"%sha256_blocks_generic.bb.0.v52 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v51, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,36,288,%sha256_blocks_generic.bb.0.v55,"%sha256_blocks_generic.bb.0.v55 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v54, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,37,296,%sha256_blocks_generic.bb.0.v58,"%sha256_blocks_generic.bb.0.v58 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v57, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,38,304,%sha256_blocks_generic.bb.0.v61,"%sha256_blocks_generic.bb.0.v61 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v60, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,39,312,%sha256_blocks_generic.bb.0.v64,"%sha256_blocks_generic.bb.0.v64 = call i64 @probe_read(i64 %sha256_blocks_generic.bb.0.v63, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+1,40,320,%sha256_blocks_generic.bb.3.v216,"%sha256_blocks_generic.bb.3.v216 = add nuw nsw i64 %sha256_blocks_generic.bb.3.v0, 8",results/proto-sha256-inner-bounds-20261014-04
+1,41,328,%sha256_blocks_generic.bb.4.v176,"%sha256_blocks_generic.bb.4.v176 = add i32 %sha256_blocks_generic.bb.4.v165, %sha256_blocks_generic.bb.4.v41",results/proto-sha256-inner-bounds-20261014-04
+1,42,336,%sha256_blocks_generic.bb.4.v177,"%sha256_blocks_generic.bb.4.v177 = add i32 %sha256_blocks_generic.bb.4.v175, %sha256_blocks_generic.bb.4.v165",results/proto-sha256-inner-bounds-20261014-04
+1,43,344,%sha256_blocks_generic.bb.4.v210,"%sha256_blocks_generic.bb.4.v210 = add i32 %sha256_blocks_generic.bb.4.v199, %sha256_blocks_generic.bb.4.v75",results/proto-sha256-inner-bounds-20261014-04
+1,44,352,%sha256_blocks_generic.bb.4.v211,"%sha256_blocks_generic.bb.4.v211 = add i32 %sha256_blocks_generic.bb.4.v209, %sha256_blocks_generic.bb.4.v199",results/proto-sha256-inner-bounds-20261014-04
+1,45,360,%sha256_blocks_generic.bb.4.v244,"%sha256_blocks_generic.bb.4.v244 = add i32 %sha256_blocks_generic.bb.4.v233, %sha256_blocks_generic.bb.4.v109",results/proto-sha256-inner-bounds-20261014-04
+1,46,368,%sha256_blocks_generic.bb.4.v245,"%sha256_blocks_generic.bb.4.v245 = add i32 %sha256_blocks_generic.bb.4.v243, %sha256_blocks_generic.bb.4.v233",results/proto-sha256-inner-bounds-20261014-04
+1,47,376,%sha256_blocks_generic.bb.4.v278,"%sha256_blocks_generic.bb.4.v278 = add i32 %sha256_blocks_generic.bb.4.v267, %sha256_blocks_generic.bb.4.v143",results/proto-sha256-inner-bounds-20261014-04
+1,48,384,%sha256_blocks_generic.bb.4.v279,"%sha256_blocks_generic.bb.4.v279 = add i32 %sha256_blocks_generic.bb.4.v277, %sha256_blocks_generic.bb.4.v267",results/proto-sha256-inner-bounds-20261014-04
+1,49,392,%sha256_blocks_generic.bb.4.v280,"%sha256_blocks_generic.bb.4.v280 = add nuw nsw i64 %sha256_blocks_generic.bb.4.v0, 8",results/proto-sha256-inner-bounds-20261014-04
+1,50,400,%sha256_blocks_generic.bb.5.v0,"%sha256_blocks_generic.bb.5.v0 = add i32 %sha256_blocks_generic.bb.4.v279, %sha256_blocks_generic.bb.1.v7",results/proto-sha256-inner-bounds-20261014-04
+1,51,408,%sha256_blocks_generic.bb.5.v4,"%sha256_blocks_generic.bb.5.v4 = add i32 %sha256_blocks_generic.bb.4.v245, %sha256_blocks_generic.bb.1.v6",results/proto-sha256-inner-bounds-20261014-04
+1,52,416,%sha256_blocks_generic.bb.5.v8,"%sha256_blocks_generic.bb.5.v8 = add i32 %sha256_blocks_generic.bb.4.v211, %sha256_blocks_generic.bb.1.v5",results/proto-sha256-inner-bounds-20261014-04
+1,53,424,%sha256_blocks_generic.bb.5.v12,"%sha256_blocks_generic.bb.5.v12 = add i32 %sha256_blocks_generic.bb.4.v177, %sha256_blocks_generic.bb.1.v4",results/proto-sha256-inner-bounds-20261014-04
+1,54,432,%sha256_blocks_generic.bb.5.v16,"%sha256_blocks_generic.bb.5.v16 = add i32 %sha256_blocks_generic.bb.4.v278, %sha256_blocks_generic.bb.1.v3",results/proto-sha256-inner-bounds-20261014-04
+1,55,440,%sha256_blocks_generic.bb.5.v20,"%sha256_blocks_generic.bb.5.v20 = add i32 %sha256_blocks_generic.bb.4.v244, %sha256_blocks_generic.bb.1.v2",results/proto-sha256-inner-bounds-20261014-04
+1,56,448,%sha256_blocks_generic.bb.5.v24,"%sha256_blocks_generic.bb.5.v24 = add i32 %sha256_blocks_generic.bb.4.v210, %sha256_blocks_generic.bb.1.v1",results/proto-sha256-inner-bounds-20261014-04
+1,57,456,%sha256_blocks_generic.bb.5.v28,"%sha256_blocks_generic.bb.5.v28 = add i32 %sha256_blocks_generic.bb.4.v176, %sha256_blocks_generic.bb.1.v0",results/proto-sha256-inner-bounds-20261014-04
+1,58,464,%sha256_blocks_generic.bb.5.v32,"%sha256_blocks_generic.bb.5.v32 = getelementptr i8, ptr %sha256_blocks_generic.bb.1.v8, i64 64",results/proto-sha256-inner-bounds-20261014-04
+1,59,472,%sha256_blocks_generic.bb.5.v33,"%sha256_blocks_generic.bb.5.v33 = add i64 %sha256_blocks_generic.bb.1.v9, -1",results/proto-sha256-inner-bounds-20261014-04
+1,60,480,reload word 39;reload word 57,,results/proto-sha256-inner-bounds-20261014-04
+1,61,488,reload word 38;reload word 56,,results/proto-sha256-inner-bounds-20261014-04
+1,62,496,reload word 37;reload word 55,,results/proto-sha256-inner-bounds-20261014-04
+1,63,504,reload word 36;reload word 54,,results/proto-sha256-inner-bounds-20261014-04
+1,64,512,reload word 35;reload word 53,,results/proto-sha256-inner-bounds-20261014-04
+1,65,520,reload word 34;reload word 52,,results/proto-sha256-inner-bounds-20261014-04
+1,66,528,reload word 33;reload word 51,,results/proto-sha256-inner-bounds-20261014-04
+1,67,536,reload word 32;reload word 50,,results/proto-sha256-inner-bounds-20261014-04
+1,68,544,reload word 58;reload word 7,,results/proto-sha256-inner-bounds-20261014-04
+1,69,552,reload word 59;reload word 8,,results/proto-sha256-inner-bounds-20261014-04
+1,70,560,0;1,,results/proto-sha256-inner-bounds-20261014-04
+1,71,568,0;8,,results/proto-sha256-inner-bounds-20261014-04
+1,72,576,16;reload word 40,,results/proto-sha256-inner-bounds-20261014-04
+1,73,584,0;reload word 49,,results/proto-sha256-inner-bounds-20261014-04
+1,74,592,reload word 48;reload word 84,,results/proto-sha256-inner-bounds-20261014-04
+1,75,600,reload word 46;reload word 85,,results/proto-sha256-inner-bounds-20261014-04
+1,76,608,reload word 44;reload word 86,,results/proto-sha256-inner-bounds-20261014-04
+1,77,616,reload word 42;reload word 87,,results/proto-sha256-inner-bounds-20261014-04
+1,78,624,reload word 47;reload word 88,,results/proto-sha256-inner-bounds-20261014-04
+1,79,632,reload word 45;reload word 89,,results/proto-sha256-inner-bounds-20261014-04
+1,80,640,reload word 43;reload word 90,,results/proto-sha256-inner-bounds-20261014-04
+1,81,648,reload word 41;reload word 91,,results/proto-sha256-inner-bounds-20261014-04
+1,82,656,reload word 69,,results/proto-sha256-inner-bounds-20261014-04
+1,83,664,reload word 68,,results/proto-sha256-inner-bounds-20261014-04
+1,84,672,reload word 67,,results/proto-sha256-inner-bounds-20261014-04
+1,85,680,reload word 66,,results/proto-sha256-inner-bounds-20261014-04
+1,86,688,reload word 65,,results/proto-sha256-inner-bounds-20261014-04
+1,87,696,reload word 64,,results/proto-sha256-inner-bounds-20261014-04
+1,88,704,reload word 63,,results/proto-sha256-inner-bounds-20261014-04
+1,89,712,reload word 62,,results/proto-sha256-inner-bounds-20261014-04
+1,90,720,reload word 61,,results/proto-sha256-inner-bounds-20261014-04
+1,91,728,reload word 60,,results/proto-sha256-inner-bounds-20261014-04
+2,0,0,,,results/proto-sha256-inner-bounds-20261014-04
+2,1,8,,,results/proto-sha256-inner-bounds-20261014-04
+2,2,16,,,results/proto-sha256-inner-bounds-20261014-04
+2,3,24,,,results/proto-sha256-inner-bounds-20261014-04
+2,4,32,1;2,,results/proto-sha256-inner-bounds-20261014-04
+2,5,40,0,,results/proto-sha256-inner-bounds-20261014-04
+2,6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-sha256-inner-bounds-20261014-04
+2,7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-sha256-inner-bounds-20261014-04
+2,8,64,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-sha256-inner-bounds-20261014-04
+2,9,72,%fixture.regions.v1,"%fixture.regions.v1 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 1",results/proto-sha256-inner-bounds-20261014-04
+2,10,80,%fixture.regions.v2,"%fixture.regions.v2 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 2",results/proto-sha256-inner-bounds-20261014-04
+2,11,88,%fixture.regions.v3,"%fixture.regions.v3 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 3",results/proto-sha256-inner-bounds-20261014-04
+2,12,96,%fixture.regions.v4,"%fixture.regions.v4 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 4",results/proto-sha256-inner-bounds-20261014-04
+2,13,104,%fixture.regions.v5,"%fixture.regions.v5 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 5",results/proto-sha256-inner-bounds-20261014-04
+2,14,112,%fixture.regions.v6,"%fixture.regions.v6 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 6",results/proto-sha256-inner-bounds-20261014-04
+2,15,120,%fixture.regions.v7,"%fixture.regions.v7 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 7",results/proto-sha256-inner-bounds-20261014-04
+2,16,128,%fixture.regions.v9,"%fixture.regions.v9 = call i64 @probe_read(i64 %fixture.regions.v8, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,17,136,%fixture.regions.v12,"%fixture.regions.v12 = call i64 @probe_read(i64 %fixture.regions.v11, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,18,144,%fixture.regions.v15,"%fixture.regions.v15 = call i64 @probe_read(i64 %fixture.regions.v14, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,19,152,%fixture.regions.v18,"%fixture.regions.v18 = call i64 @probe_read(i64 %fixture.regions.v17, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,20,160,%fixture.regions.v21,"%fixture.regions.v21 = call i64 @probe_read(i64 %fixture.regions.v20, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,21,168,%fixture.regions.v24,"%fixture.regions.v24 = call i64 @probe_read(i64 %fixture.regions.v23, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,22,176,%fixture.regions.v27,"%fixture.regions.v27 = call i64 @probe_read(i64 %fixture.regions.v26, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,23,184,%fixture.regions.v30,"%fixture.regions.v30 = call i64 @probe_read(i64 %fixture.regions.v29, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+2,24,192,%sha256_blocks_generic.bb.1.v2838,"%sha256_blocks_generic.bb.1.v2838 = add i32 %sha256_blocks_generic.bb.1.v2836, %sha256_blocks_generic.bb.1.v7",results/proto-sha256-inner-bounds-20261014-04
+2,25,200,%sha256_blocks_generic.bb.1.v2842,"%sha256_blocks_generic.bb.1.v2842 = add i32 %sha256_blocks_generic.bb.1.v2810, %sha256_blocks_generic.bb.1.v6",results/proto-sha256-inner-bounds-20261014-04
+2,26,208,%sha256_blocks_generic.bb.1.v2846,"%sha256_blocks_generic.bb.1.v2846 = add i32 %sha256_blocks_generic.bb.1.v2784, %sha256_blocks_generic.bb.1.v5",results/proto-sha256-inner-bounds-20261014-04
+2,27,216,%sha256_blocks_generic.bb.1.v2850,"%sha256_blocks_generic.bb.1.v2850 = add i32 %sha256_blocks_generic.bb.1.v2758, %sha256_blocks_generic.bb.1.v4",results/proto-sha256-inner-bounds-20261014-04
+2,28,224,%sha256_blocks_generic.bb.1.v2854,"%sha256_blocks_generic.bb.1.v2854 = add i32 %sha256_blocks_generic.bb.1.v2837, %sha256_blocks_generic.bb.1.v3",results/proto-sha256-inner-bounds-20261014-04
+2,29,232,%sha256_blocks_generic.bb.1.v2858,"%sha256_blocks_generic.bb.1.v2858 = add i32 %sha256_blocks_generic.bb.1.v2825, %sha256_blocks_generic.bb.1.v2",results/proto-sha256-inner-bounds-20261014-04
+2,30,240,%sha256_blocks_generic.bb.1.v2862,"%sha256_blocks_generic.bb.1.v2862 = add i32 %sha256_blocks_generic.bb.1.v2799, %sha256_blocks_generic.bb.1.v1",results/proto-sha256-inner-bounds-20261014-04
+2,31,248,%sha256_blocks_generic.bb.1.v2866,"%sha256_blocks_generic.bb.1.v2866 = add i32 %sha256_blocks_generic.bb.1.v2773, %sha256_blocks_generic.bb.1.v0",results/proto-sha256-inner-bounds-20261014-04
+2,32,256,%sha256_blocks_generic.bb.1.v2870,"%sha256_blocks_generic.bb.1.v2870 = add i64 %sha256_blocks_generic.bb.1.v9, -1",results/proto-sha256-inner-bounds-20261014-04
+2,33,264,%source.edge.1.v0,"%source.edge.1.v0 = getelementptr i8, ptr %sha256_blocks_generic.bb.1.v8, i64 64",results/proto-sha256-inner-bounds-20261014-04
+2,34,272,reload word 23;reload word 31,,results/proto-sha256-inner-bounds-20261014-04
+2,35,280,reload word 22;reload word 30,,results/proto-sha256-inner-bounds-20261014-04
+2,36,288,reload word 21;reload word 29,,results/proto-sha256-inner-bounds-20261014-04
+2,37,296,reload word 20;reload word 28,,results/proto-sha256-inner-bounds-20261014-04
+2,38,304,reload word 19;reload word 27,,results/proto-sha256-inner-bounds-20261014-04
+2,39,312,reload word 18;reload word 26,,results/proto-sha256-inner-bounds-20261014-04
+2,40,320,reload word 17;reload word 25,,results/proto-sha256-inner-bounds-20261014-04
+2,41,328,reload word 16;reload word 24,,results/proto-sha256-inner-bounds-20261014-04
+2,42,336,reload word 33;reload word 7,,results/proto-sha256-inner-bounds-20261014-04
+2,43,344,reload word 32;reload word 8,,results/proto-sha256-inner-bounds-20261014-04
+2,44,352,reload word 42,,results/proto-sha256-inner-bounds-20261014-04
+3,0,0,,,results/proto-sha256-inner-bounds-20261014-04
+3,1,8,,,results/proto-sha256-inner-bounds-20261014-04
+3,2,16,,,results/proto-sha256-inner-bounds-20261014-04
+3,3,24,,,results/proto-sha256-inner-bounds-20261014-04
+3,4,32,1;2;3,,results/proto-sha256-inner-bounds-20261014-04
+3,5,40,0,,results/proto-sha256-inner-bounds-20261014-04
+3,6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-sha256-inner-bounds-20261014-04
+3,7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-sha256-inner-bounds-20261014-04
+3,8,64,%capture.v7,"%capture.v7 = load i64, ptr %capture.v6, align 8",results/proto-sha256-inner-bounds-20261014-04
+3,9,72,%fixture.regions.v1,"%fixture.regions.v1 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 1",results/proto-sha256-inner-bounds-20261014-04
+3,10,80,%fixture.regions.v2,"%fixture.regions.v2 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 2",results/proto-sha256-inner-bounds-20261014-04
+3,11,88,%fixture.regions.v3,"%fixture.regions.v3 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 3",results/proto-sha256-inner-bounds-20261014-04
+3,12,96,%fixture.regions.v4,"%fixture.regions.v4 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 4",results/proto-sha256-inner-bounds-20261014-04
+3,13,104,%fixture.regions.v5,"%fixture.regions.v5 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 5",results/proto-sha256-inner-bounds-20261014-04
+3,14,112,%fixture.regions.v6,"%fixture.regions.v6 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 6",results/proto-sha256-inner-bounds-20261014-04
+3,15,120,%fixture.regions.v7,"%fixture.regions.v7 = getelementptr [8 x i32], ptr %capture.v2, i64 0, i64 7",results/proto-sha256-inner-bounds-20261014-04
+3,16,128,%fixture.regions.v9,"%fixture.regions.v9 = call i64 @probe_read(i64 %fixture.regions.v8, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,17,136,%fixture.regions.v12,"%fixture.regions.v12 = call i64 @probe_read(i64 %fixture.regions.v11, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,18,144,%fixture.regions.v15,"%fixture.regions.v15 = call i64 @probe_read(i64 %fixture.regions.v14, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,19,152,%fixture.regions.v18,"%fixture.regions.v18 = call i64 @probe_read(i64 %fixture.regions.v17, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,20,160,%fixture.regions.v21,"%fixture.regions.v21 = call i64 @probe_read(i64 %fixture.regions.v20, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,21,168,%fixture.regions.v24,"%fixture.regions.v24 = call i64 @probe_read(i64 %fixture.regions.v23, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,22,176,%fixture.regions.v27,"%fixture.regions.v27 = call i64 @probe_read(i64 %fixture.regions.v26, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,23,184,%fixture.regions.v30,"%fixture.regions.v30 = call i64 @probe_read(i64 %fixture.regions.v29, i64 4, i64 0)",results/proto-sha256-inner-bounds-20261014-04
+3,24,192,%sha256_blocks_generic.bb.4.v171,"%sha256_blocks_generic.bb.4.v171 = add i32 %sha256_blocks_generic.bb.4.v160, %sha256_blocks_generic.bb.4.v40",results/proto-sha256-inner-bounds-20261014-04
+3,25,200,%sha256_blocks_generic.bb.4.v172,"%sha256_blocks_generic.bb.4.v172 = add i32 %sha256_blocks_generic.bb.4.v170, %sha256_blocks_generic.bb.4.v160",results/proto-sha256-inner-bounds-20261014-04
+3,26,208,%sha256_blocks_generic.bb.4.v204,"%sha256_blocks_generic.bb.4.v204 = add i32 %sha256_blocks_generic.bb.4.v193, %sha256_blocks_generic.bb.4.v73",results/proto-sha256-inner-bounds-20261014-04
+3,27,216,%sha256_blocks_generic.bb.4.v205,"%sha256_blocks_generic.bb.4.v205 = add i32 %sha256_blocks_generic.bb.4.v203, %sha256_blocks_generic.bb.4.v193",results/proto-sha256-inner-bounds-20261014-04
+3,28,224,%sha256_blocks_generic.bb.4.v237,"%sha256_blocks_generic.bb.4.v237 = add i32 %sha256_blocks_generic.bb.4.v226, %sha256_blocks_generic.bb.4.v106",results/proto-sha256-inner-bounds-20261014-04
+3,29,232,%sha256_blocks_generic.bb.4.v238,"%sha256_blocks_generic.bb.4.v238 = add i32 %sha256_blocks_generic.bb.4.v236, %sha256_blocks_generic.bb.4.v226",results/proto-sha256-inner-bounds-20261014-04
+3,30,240,%sha256_blocks_generic.bb.4.v270,"%sha256_blocks_generic.bb.4.v270 = add i32 %sha256_blocks_generic.bb.4.v259, %sha256_blocks_generic.bb.4.v139",results/proto-sha256-inner-bounds-20261014-04
+3,31,248,%sha256_blocks_generic.bb.4.v271,"%sha256_blocks_generic.bb.4.v271 = add i32 %sha256_blocks_generic.bb.4.v269, %sha256_blocks_generic.bb.4.v259",results/proto-sha256-inner-bounds-20261014-04
+3,32,256,%source.edge.4.v0,"%source.edge.4.v0 = add nuw nsw i64 %sha256_blocks_generic.bb.4.v0, 8",results/proto-sha256-inner-bounds-20261014-04
+3,33,264,%sha256_blocks_generic.bb.5.v0,"%sha256_blocks_generic.bb.5.v0 = add i32 %sha256_blocks_generic.bb.4.v271, %sha256_blocks_generic.bb.1.v7",results/proto-sha256-inner-bounds-20261014-04
+3,34,272,%sha256_blocks_generic.bb.5.v4,"%sha256_blocks_generic.bb.5.v4 = add i32 %sha256_blocks_generic.bb.4.v238, %sha256_blocks_generic.bb.1.v6",results/proto-sha256-inner-bounds-20261014-04
+3,35,280,%sha256_blocks_generic.bb.5.v8,"%sha256_blocks_generic.bb.5.v8 = add i32 %sha256_blocks_generic.bb.4.v205, %sha256_blocks_generic.bb.1.v5",results/proto-sha256-inner-bounds-20261014-04
+3,36,288,%sha256_blocks_generic.bb.5.v12,"%sha256_blocks_generic.bb.5.v12 = add i32 %sha256_blocks_generic.bb.4.v172, %sha256_blocks_generic.bb.1.v4",results/proto-sha256-inner-bounds-20261014-04
+3,37,296,%sha256_blocks_generic.bb.5.v16,"%sha256_blocks_generic.bb.5.v16 = add i32 %sha256_blocks_generic.bb.4.v270, %sha256_blocks_generic.bb.1.v3",results/proto-sha256-inner-bounds-20261014-04
+3,38,304,%sha256_blocks_generic.bb.5.v20,"%sha256_blocks_generic.bb.5.v20 = add i32 %sha256_blocks_generic.bb.4.v237, %sha256_blocks_generic.bb.1.v2",results/proto-sha256-inner-bounds-20261014-04
+3,39,312,%sha256_blocks_generic.bb.5.v24,"%sha256_blocks_generic.bb.5.v24 = add i32 %sha256_blocks_generic.bb.4.v204, %sha256_blocks_generic.bb.1.v1",results/proto-sha256-inner-bounds-20261014-04
+3,40,320,%sha256_blocks_generic.bb.5.v28,"%sha256_blocks_generic.bb.5.v28 = add i32 %sha256_blocks_generic.bb.4.v171, %sha256_blocks_generic.bb.1.v0",results/proto-sha256-inner-bounds-20261014-04
+3,41,328,%sha256_blocks_generic.bb.5.v32,"%sha256_blocks_generic.bb.5.v32 = add i64 %sha256_blocks_generic.bb.1.v9, -1",results/proto-sha256-inner-bounds-20261014-04
+3,42,336,%source.edge.1.v0,"%source.edge.1.v0 = getelementptr i8, ptr %sha256_blocks_generic.bb.1.v8, i64 64",results/proto-sha256-inner-bounds-20261014-04
+3,43,344,reload word 23;reload word 40,,results/proto-sha256-inner-bounds-20261014-04
+3,44,352,reload word 22;reload word 39,,results/proto-sha256-inner-bounds-20261014-04
+3,45,360,reload word 21;reload word 38,,results/proto-sha256-inner-bounds-20261014-04
+3,46,368,reload word 20;reload word 37,,results/proto-sha256-inner-bounds-20261014-04
+3,47,376,reload word 19;reload word 36,,results/proto-sha256-inner-bounds-20261014-04
+3,48,384,reload word 18;reload word 35,,results/proto-sha256-inner-bounds-20261014-04
+3,49,392,reload word 17;reload word 34,,results/proto-sha256-inner-bounds-20261014-04
+3,50,400,reload word 16;reload word 33,,results/proto-sha256-inner-bounds-20261014-04
+3,51,408,reload word 42;reload word 7,,results/proto-sha256-inner-bounds-20261014-04
+3,52,416,reload word 41;reload word 8,,results/proto-sha256-inner-bounds-20261014-04
+3,53,424,0;reload word 32,,results/proto-sha256-inner-bounds-20261014-04
+3,54,432,reload word 31;reload word 64,,results/proto-sha256-inner-bounds-20261014-04
+3,55,440,reload word 29;reload word 65,,results/proto-sha256-inner-bounds-20261014-04
+3,56,448,reload word 27;reload word 66,,results/proto-sha256-inner-bounds-20261014-04
+3,57,456,reload word 25;reload word 67,,results/proto-sha256-inner-bounds-20261014-04
+3,58,464,reload word 30;reload word 68,,results/proto-sha256-inner-bounds-20261014-04
+3,59,472,reload word 28;reload word 69,,results/proto-sha256-inner-bounds-20261014-04
+3,60,480,reload word 26;reload word 70,,results/proto-sha256-inner-bounds-20261014-04
+3,61,488,reload word 24;reload word 71,,results/proto-sha256-inner-bounds-20261014-04
+3,62,496,reload word 52,,results/proto-sha256-inner-bounds-20261014-04
+3,63,504,reload word 51,,results/proto-sha256-inner-bounds-20261014-04
+3,64,512,reload word 50,,results/proto-sha256-inner-bounds-20261014-04
+3,65,520,reload word 49,,results/proto-sha256-inner-bounds-20261014-04
+3,66,528,reload word 48,,results/proto-sha256-inner-bounds-20261014-04
+3,67,536,reload word 47,,results/proto-sha256-inner-bounds-20261014-04
+3,68,544,reload word 46,,results/proto-sha256-inner-bounds-20261014-04
+3,69,552,reload word 45,,results/proto-sha256-inner-bounds-20261014-04
+3,70,560,reload word 44,,results/proto-sha256-inner-bounds-20261014-04
+3,71,568,reload word 43,,results/proto-sha256-inner-bounds-20261014-04
+3,72,576,reload word 53,,results/proto-sha256-inner-bounds-20261014-04

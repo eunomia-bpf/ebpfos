@@ -89,6 +89,29 @@ CSVs preserve the first wrong result. An SSA validity check alone cannot catch
 selection of the wrong still-dominating source value. Observe results after
 multiple visits and preserve every escaping definition, not just existing PHIs.
 
+The [SHA inner-bound comparison/CSVs](../../experiments/proto/sha256-inner-source-bounds/analysis.md)
+repeats this escaping-value error through LLVM's own `UnrollLoop` utility.
+Without first forming loop-closed SSA, expanding eight eight-round visits
+leaves the final chaining stores using the first group's values. The module
+is LLVM-valid and the BPF program admits, yet all forty cases fail, with
+560 trace/image error counts. A separate native expanded clone reproduces
+exactly the same histories; the first wrong event is chaining store 329,
+whose value equals the independently calculated eight-round sum. Raw
+`results/proto-sha256-inner-bounds-20261014-01/` and `-02/` retain both
+executions and the initial verbose-log overflow.
+
+Forming loop-closed SSA only for the selected inner loop and preserving it
+during expansion repairs those exit values. All forty corrected expanded
+native controls agree with the original. The now-correct full expansion
+exceeds the unchanged BPF backend stack limit; the smaller, incorrect live
+set had concealed that cost. Expanding only input loading and schedule
+construction leaves two cuts: eighty compiled comparisons agree, with a
+584-byte scalar record plus 256-byte schedule and all 1,880 new-form saved
+records independently checked. Raw `-03/` is build-only; `-04/` retains the
+final separate guests. This repairs a compiler construction, not the checker
+or backend. SSA validity and admission still require an independent source
+comparison; canonicalize selected loops without disturbing unrelated ones.
+
 ## Nested-header resumption needs the outer PHI's loaded value, 2026-10-11
 
 The [compiled strcspn step](../../experiments/proto/strcspn-compiled-steps/analysis.md)
