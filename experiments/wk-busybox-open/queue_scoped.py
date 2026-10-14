@@ -30,6 +30,34 @@ def ready(previous, repository=ROOT):
     return published(repository, receipt['pushed_evidence'])
 
 
+def active_status(repository, record, analysis):
+    """Advance the active cohort without replacing the preceding verdicts."""
+    status = repository / 'experiments/wk-whole-kernel/STATUS.md'
+    if not status.is_file():
+        return None
+    lines = status.read_text().splitlines()
+    index = next((i for i, line in enumerate(lines)
+                  if line.startswith(('Active BusyBox ', 'Pending scoped BusyBox:'))), None)
+    queue = '' if index is None else lines[index].partition(' Serial queue:')[2]
+    image = record['inputs'].get(
+        str(Path(record['kernel_build']) / 'arch/x86/boot/bzImage'), record['kernel_build'])
+    line = (f"Active BusyBox `{Path(record['raw']).name.split('-')[-1]}`: "
+            f"compiler `{record['revision'][:9]}`, image `{image[:12]}`; "
+            "compilation/own-body/closure pending. "
+            f"[Launch/CSV](../../{analysis.relative_to(repository)}). "
+            "Preceding admitted eBPF support retained; configuration/limits unchanged.")
+    if queue:
+        line += ' Serial queue:' + queue
+    if index is None:
+        index = next((i for i, text in enumerate(lines)
+                      if text.startswith('Scoped open boundary BusyBox:')), len(lines))
+        lines.insert(index, line)
+    else:
+        lines[index] = line
+    status.write_text('\n'.join(lines) + '\n')
+    return status
+
+
 def launch(plan, repository=ROOT):
     if 'previous_raw' not in plan:
         receipt = Path(plan['previous_launch_receipt'])
@@ -89,7 +117,11 @@ establish isolated causal attribution. No BusyBox entry execution is claimed.
                          'compiled', 'own_body_admitted', 'closure_complete',
                          'whole_image_inputs_unchanged', 'entries_executed'))
         writer.writerows((path, digest) for path, digest in plan['inputs'].items())
-    submit(repository, [str(path.relative_to(repository)) for path in (analysis, extract)])
+    selected = [analysis, extract]
+    status = active_status(repository, record, analysis)
+    if status is not None:
+        selected.append(status)
+    submit(repository, [str(path.relative_to(repository)) for path in selected])
     with (build / 'controller.log').open('ab') as stream:
         controller = subprocess.Popen(argv, cwd=repository, stdin=subprocess.DEVNULL,
                                       stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)

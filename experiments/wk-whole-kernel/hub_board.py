@@ -4,7 +4,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
-MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:', 'BusyBox worklist')
+MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
+                      'Active BusyBox ', 'BusyBox worklist')
 HUBS = {
     '_copy_from_user': 'P',
     'copy_from_kernel_nofault': 'V (U storage)',
@@ -66,10 +67,12 @@ def preserve(text):
     # A scoped BusyBox boundary is measured before full adoption. Keep its
     # separately labelled result when the unchanged full watcher reports.
     status = HERE/'STATUS.md'
-    if status.exists() and 'Scoped open boundary BusyBox:' not in text:
-        scoped = next((line for line in status.read_text().splitlines()
-                       if line.startswith('Scoped open boundary BusyBox:')), None)
-        if scoped:
-            text = text.rstrip()+'\n\n'+scoped+'\n'
+    if status.exists():
+        saved = status.read_text().splitlines()
+        for label in ('Active BusyBox ', 'Scoped open boundary BusyBox:'):
+            if not any(line.startswith(label) for line in text.splitlines()):
+                measured = next((line for line in saved if line.startswith(label)), None)
+                if measured:
+                    text = text.rstrip()+'\n\n'+measured+'\n'
     path = HERE/'hubs.json'
     return merge(text, json.loads(path.read_text())) if path.is_file() else text

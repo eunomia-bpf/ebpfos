@@ -88,6 +88,11 @@ class SerializedRerun(unittest.TestCase):
                 (root / path).mkdir(parents=True, exist_ok=True)
             metadata = root / 'definition.json.gz'
             metadata.write_bytes(gzip.compress(b'{"entries":[]}'))
+            status = root / 'experiments/wk-whole-kernel/STATUS.md'
+            status.parent.mkdir(parents=True)
+            status.write_text('# Batch\nActive BusyBox `old`: old compiler. '
+                              'Serial queue: fixed existing plans.\n'
+                              'Scoped open boundary BusyBox: preceding measured result.\n')
             plan = dict(previous_raw=str(root / 'previous'), inputs={str(metadata):
                 hashlib.sha256(metadata.read_bytes()).hexdigest()}, definition_json=str(metadata),
                 kernel_build='image', native_set='native.def', revision='committed compiler',
@@ -108,6 +113,11 @@ class SerializedRerun(unittest.TestCase):
                 self.assertEqual(record['compiled'], 'pending')
                 self.assertTrue(record['whole_image_inputs_unchanged'])
                 publish.assert_called_once()
+                self.assertIn(Path(record['raw']).name.split('-')[-1], status.read_text())
+                self.assertNotIn('Active BusyBox `old`', status.read_text())
+                self.assertIn('Serial queue: fixed existing plans.', status.read_text())
+                self.assertIn('Scoped open boundary BusyBox: preceding measured result.', status.read_text())
+                self.assertIn('experiments/wk-whole-kernel/STATUS.md', publish.call_args.args[1])
                 self.assertTrue((root / record['raw'] / 'launch-processes.json.gz').exists())
                 self.assertEqual(gzip.decompress((root / record['raw'] / 'controller.py.gz').read_bytes()),
                                  Path(scoped.__file__).read_bytes())

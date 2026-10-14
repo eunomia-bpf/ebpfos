@@ -334,3 +334,12 @@ measurement extraction and supplies no KVM verdict.
 ## Non-null native forwards, October 14
 
 The [69-root comparison/CSV](../../experiments/v-verifier/NATIVE-NONNULL-CONTRACTS-20261014.md) changes 17 terminal-unit objects but admits 0 originals. Seven changed loads omit support that WK links into its actual programs; their unresolved symbols are scoped preparation limits, not new binding regressions. Keep those stops separate from the two reached body failures and eight invalid typed entries. The 4,096-record representative checks the contract's execution, not original BusyBox admission.
+
+The [active-scope handoff controls/CSV](../history/wk-runs/wk-active-status-handoff-20261014.md)
+reproduces the same marker problem at launch and full-page refresh: the
+launcher leaves the old active cohort, compaction merges its label, and
+full-page preservation drops it. Advance the marker with startup evidence
+and retain both active pending work and the preceding measured result.
+Eight queue/five board controls and the complete 32-test scoped suite pass;
+waiting observers reload unchanged plans while both active controllers stay
+fixed. Host control fixtures are not KVM or admission evidence.

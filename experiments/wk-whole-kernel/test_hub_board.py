@@ -1,4 +1,8 @@
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+import hub_board
 from hub_board import HUBS, START, merge
 
 
@@ -45,13 +49,27 @@ class HubBoard(unittest.TestCase):
         text = '# Batch\n\n| Field | Value |\n|---|---|\n'
         text += '\n'.join(f'| field {n} | observed |' for n in range(32))
         text += ('\n\nFrozen checkpoint remains pending.\n\n'
+                 'Active BusyBox `current`: compilation pending.\n\n'
                  'Scoped open boundary BusyBox: measured 78/1012.\n\n'
                  'Pending scoped BusyBox: next image running.\n\n'
                  'BusyBox worklist: full union and owner counts.\n')
         result = merge(text, board)
         lines = result.splitlines()
+        self.assertTrue(any(line.startswith('Active BusyBox ') for line in lines))
         self.assertTrue(any(line.startswith('Scoped open boundary BusyBox:') for line in lines))
         self.assertTrue(any(line.startswith('Pending scoped BusyBox:') for line in lines))
         self.assertTrue(any(line.startswith('BusyBox worklist:') for line in lines))
         self.assertNotIn('Frozen checkpoint remains pending. Scoped open', result)
         self.assertEqual(result.count(START), 1)
+
+    def test_full_page_preserves_active_cohort_and_previous_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            here = Path(directory)
+            active = 'Active BusyBox `current`: compiler pin; compilation pending.'
+            measured = 'Scoped open boundary BusyBox: preceding measured result.'
+            (here / 'STATUS.md').write_text('# Batch\n' + active + '\n' + measured + '\n')
+            with patch.object(hub_board, 'HERE', here):
+                result = hub_board.preserve('# Batch\nNew full totals.\n')
+                self.assertIn(active, result)
+                self.assertIn(measured, result)
+                self.assertEqual(hub_board.preserve(result), result)

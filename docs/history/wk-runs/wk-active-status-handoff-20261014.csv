@@ -1,0 +1,15 @@
+metric,value
+queue_controls_passed,8
+board_controls_passed,5
+complete_scoped_consumer_controls_passed,32
+initial_queue_failures,1
+initial_board_failures,2
+host_bpf_fixture_compiles,1
+metadata_reader_compiles,1
+linux_builds,0
+kvm_calls,0
+waiting_queue_workers_refreshed,15
+waiting_result_observers_refreshed,1
+active_compiler_restarts,0
+plans_changed,0
+active_build_workspaces,2
