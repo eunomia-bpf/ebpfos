@@ -1,0 +1,4 @@
+run,scope,diagnostic
+rt-binprm-layout-20261014-01,host preparation; no KVM,"RuntimeError: entry1-source: omponent-runtime/binprm_layout_types.h:5:10: note: '/workspaces/repository/results/rt-binprm-layout-20261014-01/work/binprm_types.h' included multiple times, additional include site here"
+rt-binprm-layout-20261014-02,host preparation; no KVM,RuntimeError: generate-migration: invalid guarded field extent
+rt-binprm-layout-20261014-03,host preparation; no KVM,RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/binprm_control.cpp:87:200: error: must use 'struct' tag to refer to type 'rt_runtime_owner' in this scope

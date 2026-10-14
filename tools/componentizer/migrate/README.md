@@ -19,6 +19,20 @@ default before any target write. Caller-owned storage must be disjoint and
 stable. This is a supported narrow conversion, not arbitrary source relayout
 or object/reference discovery.
 
+`typed_migration.cpp --require-null-pointers` additionally permits an unchanged
+nested record with bitfields and pointer fields. It derives pointer width from
+each input ELF's ABI and checks complete field correspondence. Generated C
+checks every pointer for NULL before any destination write, zeros target
+padding/pointer cells, copies retained integers/arrays, and assigns bitfields
+through their actual C members. A non-null pointer returns `-ERANGE`; this
+policy supplies no reference transfer or rebasing. The reverse also requires
+the added field's current declared default. Existing pointer-free output is
+unchanged. [Exec-container KVM analysis/CSVs](../../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+exercise both directions, post-cancellation source progress, a valid interior
+pointer refusal and partial-publication rollback. Planning schemas use the
+product's actual character ABI; the contract packager can require a supplied
+storage schema to match emitted BTF before creating a contract.
+
 [RT's KVM analysis/CSVs](../../../experiments/rt-component-runtime/layout-analysis.md)
 compile both tools' output through the project pipeline and execute live
 min/max migration, checked inverse and rollback in separate native/eBPF guests.

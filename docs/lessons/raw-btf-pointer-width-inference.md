@@ -52,3 +52,19 @@ width; product layout checks remain unchanged. Failed first evidence and all
 13 passing declaration controls are compressed in
 `results/p-native-extern-debug-20261013/controls-first.log.gz` and
 `controls.log.gz`.
+
+
+## Guarded record migration, 2026-10-14
+
+The [exec-container migration analysis](../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+repeats the unknown-width trap in the C++ migration planner. Its prior
+pointer-free mode constructs `BtfModel` with no pointer ABI. Applying that
+model to `linux_binprm` makes `vma` have unknown extent `-1`; the nested
+preflight refuses before emitting C or running KVM. The complete failure and
+field-specific host retry remain in `results/rt-binprm-layout-20261014-02/`.
+The explicit null-pointer policy now supplies each input ELF's actual pointer
+width through `elfPointerSize`, rather than using the host width or guessing
+from adjacent fields. Non-null references still refuse before target stores;
+known width alone grants no reference-copy or rebasing authority. The final
+KVM migration additionally tests a real pointer into the retained buffer and
+observes both objects unchanged on refusal.

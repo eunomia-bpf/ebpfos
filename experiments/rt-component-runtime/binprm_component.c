@@ -7,8 +7,26 @@
 #define OFFSET(member) _Static_assert(__builtin_offsetof(struct linux_binprm,member)==SOURCE_OFFSET_linux_binprm_##member,"source BTF member offset")
 _Static_assert(sizeof(struct linux_binprm)==SOURCE_SIZE_linux_binprm,"source BTF record extent");
 OFFSET(argmin);OFFSET(p);OFFSET(argc);OFFSET(envc);OFFSET(rlim_stack);
+#ifdef RT_BINPRM_LAYOUT
+#include "binprm_layout_types.h"
+#if RT_TIME_VARIANT==2
+#define RT_BINPRM_RECORD rt_binprm_record_v2
+#define RT_BINPRM_ROOT rt_binprm_layout_new
+#define RT_BINPRM_SECTION ".data.binprm.new"
+#else
+#define RT_BINPRM_RECORD rt_binprm_record
+#define RT_BINPRM_ROOT rt_binprm_layout_old
+#define RT_BINPRM_SECTION ".data.binprm.old"
+#endif
+#define rt_binprm_owned RT_BINPRM_ROOT.state
+#endif
 extern int RT_BINPRM_SOURCE(struct linux_binprm *);
-#if defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_TIME_VARIANT==2
+#ifdef RT_BINPRM_LAYOUT
+#ifndef EBPFOS_LOAD_NATIVE_ORACLE
+struct RT_BINPRM_RECORD RT_BINPRM_ROOT __attribute__((section(RT_BINPRM_SECTION)))={.state=RT_BINPRM_INITIAL_STATE};
+volatile struct rt_binprm_hold rt_binprm_hold __attribute__((section(".data.binprm.hold")))={0};
+#endif
+#elif defined(EBPFOS_LOAD_NATIVE_ORACLE) && RT_TIME_VARIANT==2
 extern struct linux_binprm rt_binprm_owned;
 extern volatile struct rt_binprm_hold rt_binprm_hold;
 #else
@@ -29,6 +47,12 @@ static long await_return(unsigned ordinal,void *unused)
 }
 __attribute__((section("syscall"),used)) int rt_binprm_entry(struct rt_binprm_request *request)
 {
+#ifdef RT_BINPRM_LAYOUT
+ /* Diagnostic: create a valid interior reference so migration must refuse.
+  * Both requests return before the controller attempts a closed epoch. */
+ if(request->hold==2){rt_binprm_owned.filename=rt_binprm_owned.buf;request->status=rt_binprm_owned.filename==rt_binprm_owned.buf;return 0;}
+ if(request->hold==3){rt_binprm_owned.filename=(const char *)0;request->status=rt_binprm_owned.filename!=0;return 0;}
+#endif
  request->before=RT_TIME_VARIANT;
  /* Caller input initialization; only the original source updates argmin. */
  rt_binprm_owned.p=request->p;rt_binprm_owned.argc=request->argc;rt_binprm_owned.envc=request->envc;

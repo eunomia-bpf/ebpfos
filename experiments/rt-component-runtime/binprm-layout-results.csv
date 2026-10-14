@@ -1,0 +1,13 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,inverse_refusals,pointer_refusals,failures
+rt-binprm-layout-20261014-05,native,9,9,9,160,8,134,8,9,8,0
+rt-binprm-layout-20261014-05,compiled,9,9,9,160,8,134,8,9,8,0
+rt-binprm-layout-regression-20261014-02,native,9,9,9,144,8,49,8,,,0
+rt-binprm-layout-regression-20261014-02,compiled,9,9,9,144,8,49,8,,,0
+rt-binprm-layout-regression-20261014-01,native,9,9,9,144,8,49,8,,,0
+rt-binprm-layout-regression-20261014-01,compiled,9,9,9,144,8,49,8,,,0
+rt-binprm-layout-wheel-regression-20261014-02,native,17,17,9,160,8,333,8,9,,0
+rt-binprm-layout-wheel-regression-20261014-02,compiled,17,17,9,160,8,333,8,9,,0
+rt-binprm-layout-wheel-regression-20261014-01,native,17,17,9,160,8,333,8,9,,0
+rt-binprm-layout-wheel-regression-20261014-01,compiled,17,17,9,160,8,333,8,9,,0
+rt-binprm-layout-20261014-04,native,9,9,9,160,8,134,8,9,8,0
+rt-binprm-layout-20261014-04,compiled,9,9,9,160,8,134,8,9,8,0

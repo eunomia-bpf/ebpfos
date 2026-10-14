@@ -709,6 +709,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [A migration schema used a different character encoding](lessons/migration-schema-character-encoding.md) — Matching offsets hid signed/unsigned-char producer drift; planned and published BTF versions must agree before contract packaging.
 - [Local rollback cannot retract consumed pipe output](lessons/px1-rollback-consumed-pipe.md) — Restored request fields and successful retries still repeated bytes already observed by another process.
 - [Draining a shared pipe is not one producer's inverse](lessons/px1-rollback-shared-pipe-drain.md) — Full and count-limited drains lost another producer's completed output despite correct restored fields or remaining lengths.
 - [Packet reads can remove more bytes than they return](lessons/px1-packet-pipe-read-removes-more-than-return.md) — Packet boundaries neither identified the failed producer nor made the read count describe discarded queue bytes.
@@ -1226,6 +1227,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A generated BTF header was included twice](lessons/btf-fixture-header-repeat-inclusion.md) — A missing include guard stopped actual consumer compilation before KVM; the C++ generator now emits the guard.
 - [A controller timeout did not own its KVM guest](lessons/orphaned-kvm-guests.md) — Controller death orphaned QEMU; independently timed, parent-owned guests and bounded shutdown reclaim them.
 - [A present guest runner still needed its ELF interpreter](lessons/guest-runner-library-dependencies.md) — BusyBox-only initramfs needed a static runner and libelf's actual zstd dependency; setup failure ran zero cases.
 

@@ -745,7 +745,7 @@ int main(int argc,char **argv) {
     if (!header) report_fatal_error("cannot create fixture header");
     auto *printer=btf_dump__new(image,dump,header,nullptr);
     if (!printer || libbpf_get_error(printer)) report_fatal_error("cannot dump BTF types");
-    fputs("/* Test fixtures: exact source BTF, no native object imports. */\n",header);
+    fputs("/* Test fixtures: exact source BTF, no native object imports. */\n#pragma once\n",header);
     for (const auto &name:Types) {
       // A linked image can contain multiple layouts with the same tag. The
       // source function's prototype selects its layout, not the first name.

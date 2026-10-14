@@ -20,15 +20,23 @@ static void digest(const std::string &text, ebpfos_u64 words[4])
 int main(int argc, char **argv)
 {
  if (argc < 5 || (argc-5)%2) {
-  llvm::errs() << "usage: runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME] [--storage-type TYPE]...\n";
+  llvm::errs() << "usage: runtime-contract BTF SYMBOL CONTRACT.bin REPORT.json [--btf-name NAME] [--storage-type TYPE]... [--storage-schema TYPE=FILE]...\n";
   return 2;
  }
  e2::BtfModel model(argv[1]);
  const char *btfName = argv[2];
  std::vector<std::string> storageTypes;
+ std::map<std::string,std::string> storageSchemas;
  for(int i=5;i<argc;i+=2){
   if(std::string(argv[i])=="--btf-name")btfName=argv[i+1];
   else if(std::string(argv[i])=="--storage-type")storageTypes.emplace_back(argv[i+1]);
+  else if(std::string(argv[i])=="--storage-schema") {
+   std::string specification=argv[i+1];auto separator=specification.find('=');
+   if(separator==std::string::npos || !separator || separator+1==specification.size() ||
+      !storageSchemas.emplace(specification.substr(0,separator),specification.substr(separator+1)).second) {
+    llvm::errs()<<"invalid or duplicate storage schema\n";return 2;
+   }
+  }
   else {llvm::errs()<<"unknown contract option: "<<argv[i]<<'\n';return 2;}
  }
  auto found = model.functions.find(btfName);
@@ -57,6 +65,16 @@ int main(int argc, char **argv)
    const auto &version=*hashes.begin();auto previous=versions.getString(name);
    if(previous && *previous!=version){llvm::errs()<<"incompatible storage type: "<<name<<'\n';return 1;}
    versions[name]=version;
+  }
+  // A migration planned for another actual type cannot publish this storage.
+  // Compare BTF layouts, including nested integer encoding, before output.
+  for(const auto &[name,path]:storageSchemas) {
+   auto published=versions.getString(name);
+   if(!published){llvm::errs()<<"schema type is absent from contract: "<<name<<'\n';return 1;}
+   e2::BtfModel schema(path);const auto &planned=schema.oneLayout(name);
+   if(*published!=planned.version) {
+    llvm::errs()<<"migration storage layout differs: "<<name<<'\n';return 1;
+   }
   }
   std::string currentLayouts = e2::canonical(std::move(versions));
   if (!prototype.empty() && (prototype != *current || layouts != currentLayouts)) {

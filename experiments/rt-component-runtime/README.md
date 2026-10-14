@@ -1673,3 +1673,39 @@ python3 experiments/rt-component-runtime/run_time.py --binprm --wheel-unit resul
 python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-binprm-wheel-regression-replay-new
 python3 experiments/rt-component-runtime/extract_binprm.py --run results/rt-binprm-replay-new --first results/rt-binprm-new --regression results/rt-binprm-wheel-regression-replay-new --first-regression results/rt-binprm-wheel-regression-new
 ```
+
+
+## Migrate the exec component's owned container
+
+`run_time.py --binprm --layout` changes the owned container from 408 to
+416 bytes by adding an eight-byte zero prefix. The complete original
+`linux_binprm` remains an unchanged inner record; the source entry passes its
+new address directly to the unchanged Linux function. Existing compiled C
+closes all private users, migrates from actual old/new BTF and publishes both
+entry registrations in one epoch. Cancellation resumes old source code;
+retry copies its current state. Partial publication restores old routes.
+
+The C++ migration compiler's checked null-pointer policy preserves retained
+integers, arrays and bitfields and refuses non-null references before stores.
+The test constructs a valid pointer into the owned buffer and verifies both
+objects remain unchanged on refusal. Non-default reverse input and stale
+inverse registrations also refuse. The contract packager now checks supplied
+migration schema types against actual emitted storage BTF; a signed/unsigned
+character mismatch found by the report is retained and repaired.
+
+[Analysis and nineteen CSVs](binprm-layout-analysis.md) cite twelve passing
+separate native/eBPF KVM guests and three host preparation failures. The
+private inventory is one object without external aliases. Full Linux exec
+routing, reference rebasing, source-layout changes and all-user discovery
+remain open; privately exercised BusyBox originals stay five, live replacement
+zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --binprm --layout --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-layout-new
+python3 experiments/rt-component-runtime/run_time.py --binprm --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-layout-regression-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-binprm-layout-wheel-regression-new
+```
+
+`--wheel-unit` is the existing option for a compressed selected-function unit;
+it also supplies the exec component's selected original. The published
+extractor command and retained schema controls are in the analysis.
