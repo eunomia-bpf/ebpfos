@@ -1,0 +1,5 @@
+variant,load_rc,processed,limit,total_states,peak_states,max_states_per_insn,record_bytes,spills,loops_before_cut,cuts,bpf_slots,jit_bytes,map_bytes,comparisons,reads,pending,maximum_pending,errors,raw
+0,-7,87396,1000000,1105,1105,4,48,0,2,0,0,0,0,0,0,0,0,0,results/proto-strcspn-literal-20261014-01
+1,0,261,1000000,18,18,1,184,17,2,2,155,832,35888,1154,32766,29944,2045,0,results/proto-strcspn-literal-20261014-01
+2,0,157,1000000,11,11,1,112,8,1,1,107,545,35888,577,8200,7349,1022,0,results/proto-strcspn-literal-20261014-01
+3,0,157,1000000,11,11,1,112,8,1,1,107,545,35888,577,8200,7349,1022,0,results/proto-strcspn-literal-20261014-01

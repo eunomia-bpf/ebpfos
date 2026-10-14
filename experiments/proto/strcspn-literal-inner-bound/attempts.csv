@@ -1,0 +1,4 @@
+attempt,native_calls,compiled_comparisons,errors,outcome,raw
+discovery,0,0,0,read actual direct-call literal arguments;extract only strcspn and its two literals;no KVM,results/proto-strcspn-literal-20261014-discovery
+preflight,0,0,0,all four objects and native body emitted;no KVM,results/proto-strcspn-literal-20261014-preflight
+01,1154,2308,0,complete separate native/BPF KVM pair,results/proto-strcspn-literal-20261014-01

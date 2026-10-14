@@ -1,0 +1,5 @@
+variant,phase,latch,header,latch_stores,header_loaded_words,pending,raw
+1,1,strcspn.bb.6,strcspn.bb.2,12 <- %strcspn.bb.6.v0; 13 <- %strcspn.bb.6.v2; 14 <- reload word 13; 15 <- reload word 12; 19 <- reload word 12,15; 14; 9; 21; 7; 7; 9,14698,results/proto-strcspn-literal-20261014-01
+1,2,strcspn.bb.4,strcspn.bb.3,10 <- %strcspn.bb.4.v0; 11 <- %strcspn.bb.4.v2; 16 <- reload word 11; 17 <- reload word 10; 18 <- reload word 10,17; 16,15246,results/proto-strcspn-literal-20261014-01
+2,1,strcspn.bb.6,strcspn.bb.2,8 <- %strcspn.bb.6.v0; 9 <- %strcspn.bb.6.v2; 10 <- reload word 9; 11 <- reload word 8; 12 <- reload word 8,11; 10; 13,7349,results/proto-strcspn-literal-20261014-01
+3,1,strcspn.bb.6,strcspn.bb.2,8 <- %strcspn.bb.6.v0; 9 <- %strcspn.bb.6.v2; 10 <- reload word 9; 11 <- reload word 8; 12 <- reload word 8,11; 10; 13,7349,results/proto-strcspn-literal-20261014-01

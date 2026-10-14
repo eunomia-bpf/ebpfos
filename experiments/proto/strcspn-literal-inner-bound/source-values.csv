@@ -1,0 +1,80 @@
+variant,value,instruction,raw
+1,%capture.v0,"getelementptr i64, ptr %0, i64 1",results/proto-strcspn-literal-20261014-01
+1,%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-strcspn-literal-20261014-01
+1,%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-strcspn-literal-20261014-01
+1,%capture.v3,"getelementptr i64, ptr %0, i64 2",results/proto-strcspn-literal-20261014-01
+1,%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-strcspn-literal-20261014-01
+1,%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.0.v0,ptrtoint ptr %capture.v2 to i64,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.0.v1,"call i64 @probe_read(i64 %strcspn.bb.0.v0, i64 0)",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.0.v2,trunc i64 %strcspn.bb.0.v1 to i8,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.0.v3,"icmp eq i8 %strcspn.bb.0.v2, 0",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.1.v0,ptrtoint ptr %capture.v5 to i64,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.1.v1,"call i64 @probe_read(i64 %strcspn.bb.1.v0, i64 1)",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.1.v2,trunc i64 %strcspn.bb.1.v1 to i8,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.2.v0,"phi i8 [ %strcspn.bb.0.v2, %strcspn.bb.1 ], [ %strcspn.bb.6.v3, %strcspn.bb.6 ]",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.2.v1,"phi ptr [ %capture.v2, %strcspn.bb.1 ], [ %strcspn.bb.6.v0, %strcspn.bb.6 ]",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.2.v2,"icmp eq i8 %strcspn.bb.1.v2, %strcspn.bb.2.v0",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.3.v0,"phi i8 [ %strcspn.bb.4.v3, %strcspn.bb.4 ], [ %strcspn.bb.1.v2, %strcspn.bb.2 ]",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.3.v1,"phi ptr [ %strcspn.bb.4.v0, %strcspn.bb.4 ], [ %capture.v5, %strcspn.bb.2 ]",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.3.v2,"icmp eq i8 %strcspn.bb.3.v0, 0",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.4.v0,"getelementptr i8, ptr %strcspn.bb.3.v1, i64 1",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.4.v1,ptrtoint ptr %strcspn.bb.4.v0 to i64,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.4.v2,"call i64 @probe_read(i64 %strcspn.bb.4.v1, i64 1)",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.4.v3,trunc i64 %strcspn.bb.4.v2 to i8,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.4.v4,"icmp eq i8 %strcspn.bb.4.v3, %strcspn.bb.2.v0",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.5.v0,"phi ptr [ %capture.v5, %strcspn.bb.2 ], [ %strcspn.bb.4.v0, %strcspn.bb.4 ]",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.5.v1,"icmp eq ptr %strcspn.bb.5.v0, null",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.6.v0,"getelementptr i8, ptr %strcspn.bb.2.v1, i64 1",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.6.v1,ptrtoint ptr %strcspn.bb.6.v0 to i64,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.6.v2,"call i64 @probe_read(i64 %strcspn.bb.6.v1, i64 0)",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.6.v3,trunc i64 %strcspn.bb.6.v2 to i8,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.6.v4,"icmp eq i8 %strcspn.bb.6.v3, 0",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.7.v0,"phi ptr [ %capture.v2, %strcspn.bb.0 ], [ %strcspn.bb.2.v1, %strcspn.bb.5 ], [ %strcspn.bb.6.v0, %strcspn.bb.6 ]",results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.7.v1,ptrtoint ptr %strcspn.bb.7.v0 to i64,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.7.v2,ptrtoint ptr %capture.v2 to i64,results/proto-strcspn-literal-20261014-01
+1,%strcspn.bb.7.v3,"sub i64 %strcspn.bb.7.v1, %strcspn.bb.7.v2",results/proto-strcspn-literal-20261014-01
+2,%capture.v0,"getelementptr i64, ptr %0, i64 1",results/proto-strcspn-literal-20261014-01
+2,%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-strcspn-literal-20261014-01
+2,%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-strcspn-literal-20261014-01
+2,%capture.v3,"getelementptr i64, ptr %0, i64 2",results/proto-strcspn-literal-20261014-01
+2,%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-strcspn-literal-20261014-01
+2,%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.0.v0,ptrtoint ptr %capture.v2 to i64,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.0.v1,"call i64 @probe_read(i64 %strcspn.bb.0.v0, i64 0)",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.0.v2,trunc i64 %strcspn.bb.0.v1 to i8,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.0.v3,"icmp eq i8 %strcspn.bb.0.v2, 0",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.2.v0,"phi i8 [ %strcspn.bb.6.v3, %strcspn.bb.6 ], [ %strcspn.bb.0.v2, %strcspn.bb.0 ]",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.2.v1,"phi ptr [ %strcspn.bb.6.v0, %strcspn.bb.6 ], [ %capture.v2, %strcspn.bb.0 ]",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.2.v2,"icmp eq i8 %strcspn.bb.2.v0, 32",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.6.v0,"getelementptr i8, ptr %strcspn.bb.2.v1, i64 1",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.6.v1,ptrtoint ptr %strcspn.bb.6.v0 to i64,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.6.v2,"call i64 @probe_read(i64 %strcspn.bb.6.v1, i64 0)",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.6.v3,trunc i64 %strcspn.bb.6.v2 to i8,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.6.v4,"icmp eq i8 %strcspn.bb.6.v3, 0",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.7.v0,"phi ptr [ %capture.v2, %strcspn.bb.0 ], [ %strcspn.bb.6.v0, %strcspn.bb.6 ], [ %strcspn.bb.2.v1, %strcspn.bb.2 ]",results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.7.v1,ptrtoint ptr %strcspn.bb.7.v0 to i64,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.7.v2,ptrtoint ptr %capture.v2 to i64,results/proto-strcspn-literal-20261014-01
+2,%strcspn.bb.7.v3,"sub i64 %strcspn.bb.7.v1, %strcspn.bb.7.v2",results/proto-strcspn-literal-20261014-01
+3,%capture.v0,"getelementptr i64, ptr %0, i64 1",results/proto-strcspn-literal-20261014-01
+3,%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-strcspn-literal-20261014-01
+3,%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-strcspn-literal-20261014-01
+3,%capture.v3,"getelementptr i64, ptr %0, i64 2",results/proto-strcspn-literal-20261014-01
+3,%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-strcspn-literal-20261014-01
+3,%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.0.v0,ptrtoint ptr %capture.v2 to i64,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.0.v1,"call i64 @probe_read(i64 %strcspn.bb.0.v0, i64 0)",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.0.v2,trunc i64 %strcspn.bb.0.v1 to i8,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.0.v3,"icmp eq i8 %strcspn.bb.0.v2, 0",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.2.v0,"phi i8 [ %strcspn.bb.6.v3, %strcspn.bb.6 ], [ %strcspn.bb.0.v2, %strcspn.bb.0 ]",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.2.v1,"phi ptr [ %strcspn.bb.6.v0, %strcspn.bb.6 ], [ %capture.v2, %strcspn.bb.0 ]",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.2.v2,"icmp eq i8 %strcspn.bb.2.v0, 44",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.6.v0,"getelementptr i8, ptr %strcspn.bb.2.v1, i64 1",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.6.v1,ptrtoint ptr %strcspn.bb.6.v0 to i64,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.6.v2,"call i64 @probe_read(i64 %strcspn.bb.6.v1, i64 0)",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.6.v3,trunc i64 %strcspn.bb.6.v2 to i8,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.6.v4,"icmp eq i8 %strcspn.bb.6.v3, 0",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.7.v0,"phi ptr [ %capture.v2, %strcspn.bb.0 ], [ %strcspn.bb.6.v0, %strcspn.bb.6 ], [ %strcspn.bb.2.v1, %strcspn.bb.2 ]",results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.7.v1,ptrtoint ptr %strcspn.bb.7.v0 to i64,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.7.v2,ptrtoint ptr %capture.v2 to i64,results/proto-strcspn-literal-20261014-01
+3,%strcspn.bb.7.v3,"sub i64 %strcspn.bb.7.v1, %strcspn.bb.7.v2",results/proto-strcspn-literal-20261014-01

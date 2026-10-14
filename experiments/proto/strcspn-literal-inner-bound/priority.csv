@@ -1,0 +1,2 @@
+function,wk_run,paths,cause,original_admission_gain,new_operations
+strcspn,wk-20261013T184705Z,841,loop_bound: infinite loop detected at insn #,0,0

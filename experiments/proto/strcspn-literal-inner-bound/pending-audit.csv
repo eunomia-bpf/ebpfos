@@ -1,0 +1,4 @@
+variant,cases,pending,full_words_checked,unused_tail_checked,full_input_bytes_checked_by_controller,control_words_checked,errors,raw
+1,1154,29944,6,23..127,2064,4,0,results/proto-strcspn-literal-20261014-01
+2,577,7349,128,14..127,2064,4,0,results/proto-strcspn-literal-20261014-01
+3,577,7349,128,14..127,2064,4,0,results/proto-strcspn-literal-20261014-01

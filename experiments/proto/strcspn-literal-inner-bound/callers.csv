@@ -1,0 +1,6 @@
+caller,literal_hex,global_name,offset,busybox_paths,raw
+iommu_setup,2C00,.str.25243,0,0,results/proto-strcspn-literal-20261014-discovery
+param_array_set,2C00,.str.25243,0,0,results/proto-strcspn-literal-20261014-discovery
+sysrq_sched_debug_show,2000,.str.3.24830,0,841,results/proto-strcspn-literal-20261014-discovery
+parse_options,2000,.str.3.24830,0,0,results/proto-strcspn-literal-20261014-discovery
+dump_stack_print_info,2000,.str.3.24830,0,841,results/proto-strcspn-literal-20261014-discovery
