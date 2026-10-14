@@ -1,0 +1,545 @@
+member,line_in_preview,record,key,value
+u-loop-regressions-20261014/identity.json.gz,0,json,source_key,d406d0a20131eec071f60c8c0dff1a291739efd8dc9a4d9d60b201ca30e64ce1
+u-loop-regressions-20261014/identity.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-loop-regressions-20261014/identity.json.gz,0,json,input.vmlinux.btf,e4a481228f720e2a471983965e268af8bff9432ef444ea0dad959c1de7903d95
+u-loop-regressions-20261014/identity.json.gz,0,json,input.image.bzImage,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+u-loop-regressions-20261014/identity.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+u-loop-regressions-20261014/identity.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+u-loop-regressions-20261014/identity.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-loop-regressions-20261014/identity.json.gz,0,json,input.native-set.def,639e602d1dcd27b2ec80e863797ef6838232b79b44c888faa8cf4f94861dc44c
+u-loop-regressions-20261014/identity.json.gz,0,json,input.native-inline.bc,c1357a7fcde9d7955a74f19404dac9fbc79cc65be3af2f5568ed29393a420d19
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.types.so,b3504b2f5bd76fc7b503d8f93402413f97955910128cf11008b0810264d5f48d
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.kop-bindings.so,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.linker,146fa8d645f0bfada879d9bd10b3872fb04b9b0b88a7a3aff8991059a556e6fe
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.asm-files.so,ed65c52cc17c49183341e652d7b69e87a0addc9d900f0002d9375cb6c4761e85
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.compiled-calls,d87ea351f9a885aa6db98f4ba1e6fb1d8e8094a549a12f2337d1fcc11a00f107
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.loop-counts.so,f169462b42e8b3f2bc577840f04310e929b8ba913fafc8522a4190f89fbfe780
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.bindings.so,9ac0b42b692f6b0df60394e3a98494e242ad6772e2219bbeb9a759ca4092da76
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.abi.so,28b3c28e5bfe9f4bc96a736268c768215da5e0e440e1e74a9a28bb0edefbda0c
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.units,ef07ea604c67c496be606632ca569489a1a765e1323a23554d281096ce3f9595
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.driver,2966f2ad0380e3b11082b4d93f1e5b950690b783e5a9ddeecc30a875e7232ace
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.assembly.so,967c04c44ba4291bc787b687d6f5658bc012f95b44a450d57ce790576875d77a
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.field-tool,174b545d4b31a54657fb57d971e22031be20e999c758c95d5fdb40d956d55c4b
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-loop-regressions-20261014/identity.json.gz,0,json,kernel_build,/workspaces/repository/.build/p-native-source-prototypes-20261013/image
+u-loop-regressions-20261014/identity.json.gz,0,json,native_set,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/native-list/linux/ebpfos_native_set.def
+u-loop-regressions-20261014/identity.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-loop-regressions-20261014/identity.json.gz,0,json,git,3daa001e3d1d747a4d24a49e098050b8572309a9
+u-loop-regressions-20261014/identity.json.gz,0,json,measurement_protocol.verifier_log_level,2
+u-loop-regressions-20261014/identity.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+u-loop-regressions-20261014/identity.json.gz,0,json,compiler_snapshot,null
+u-loop-regressions-20261014/identity.json.gz,0,json,stock_baseline,null
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages.length,7
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][0],idioms
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][1].length,4
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][1][0],loop-counts
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][1][1],sections
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][1][2],clamp
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][1][3],fences
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[0][2],"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[1].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[1][0],assembly
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[1][1].length,2
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[1][1][1],assembly
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][0],optimize
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1].length,6
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1][0],memory
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1][1],bounds
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1][2],cttz
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1][3],returns
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1][4],offsets
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[3].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[3][0],memory-lowering
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[3][1].length,1
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[3][1][0],assembly
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][0],refine
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1].length,9
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][0],induction
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][2],scaled
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][3],rounded
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][4],identities
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][6],tables
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][1][8],arg-packets
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][0],types
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1].length,6
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1][0],types
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1][1],abi
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1][3],subprograms
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1][4],fences
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[6].length,3
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[6][1].length,1
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[6][1][0],assembly
+u-loop-regressions-20261014/identity.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+u-loop-regressions-20261014/group.json.gz,0,json,regressions.length,16
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].function,_find_first_and_and_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[0].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].function,_find_first_and_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[1].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].function,_find_first_andnot_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[2].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].function,_find_first_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[3].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].function,_find_first_zero_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[4].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].function,_find_next_and_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].cause,loop_bound: infinite loop detected at insn #
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].diagnostic,infinite loop detected at insn 68
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[5].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].function,_find_next_andnot_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].cause,loop_bound: infinite loop detected at insn #
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].diagnostic,infinite loop detected at insn 69
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[6].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].function,_find_next_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].cause,loop_bound: infinite loop detected at insn #
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].diagnostic,infinite loop detected at insn 89
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[7].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].function,_find_next_or_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].cause,loop_bound: infinite loop detected at insn #
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].diagnostic,infinite loop detected at insn 68
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[8].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].function,_find_next_zero_bit
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].cause,loop_bound: infinite loop detected at insn #
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].diagnostic,infinite loop detected at insn 45
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[9].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].function,btf_ctx_arg_idx
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].closure_lost,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[10].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].function,hash
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].cause,verifier_limit: BPF program is too large. Processed # insn
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].diagnostic,BPF program is too large. Processed 1000001 insn
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[11].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].function,htab_map_hash
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].cause,verifier_limit: BPF program is too large. Processed # insn
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].diagnostic,BPF program is too large. Processed 1000001 insn
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[12].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].function,parameqn
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].closure_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[13].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].function,trace_probe_compare_arg_type
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].closure_lost,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[14].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].function,trace_probe_match_command_args
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].own_body_lost,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].closure_lost,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].busybox_path,False
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].compiled,True
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].own_body_verdict,rejected
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].cause,verifier_limit: The sequence of # jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].owner,U
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].diagnostic,The sequence of 8193 jumps is too complex.
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].responsible_commit,
+u-loop-regressions-20261014/group.json.gz,0,json,regressions[15].attribution,cause-based triage; causal commit not isolated
+u-loop-regressions-20261014/group.json.gz,0,json,controls.length,5
+u-loop-regressions-20261014/group.json.gz,0,json,controls[0],is_free_buddy_page
+u-loop-regressions-20261014/group.json.gz,0,json,controls[1],set_ps_flags
+u-loop-regressions-20261014/group.json.gz,0,json,controls[2],parse_header
+u-loop-regressions-20261014/group.json.gz,0,json,controls[3],array_map_meta_equal
+u-loop-regressions-20261014/group.json.gz,0,json,controls[4],power_supply_batinfo_ocv2cap
+u-loop-regressions-20261014/objects.json.gz,0,json,.length,21
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].function,_find_first_and_and_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].members[0],_find_first_and_and_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[0].error,"Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/induction.so', '-load-pass-plugin=/workspaces/repository/.build/u-loop-regressions-20261014/after.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scaled.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/rounded.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/identities.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/roundtrips.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/tables.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scalar-switches.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/arg-packets.so', '-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_and_and_bit/memory-lowering.bc', '-o', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_and_and_bit/after-refine.bc']' returned non-zero exit status 1."
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].function,_find_first_and_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].members[0],_find_first_and_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[1].error,"Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/induction.so', '-load-pass-plugin=/workspaces/repository/.build/u-loop-regressions-20261014/after.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scaled.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/rounded.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/identities.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/roundtrips.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/tables.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scalar-switches.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/arg-packets.so', '-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_and_bit/memory-lowering.bc', '-o', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_and_bit/after-refine.bc']' returned non-zero exit status 1."
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].function,_find_first_andnot_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].members[0],_find_first_andnot_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[2].error,"Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/induction.so', '-load-pass-plugin=/workspaces/repository/.build/u-loop-regressions-20261014/after.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scaled.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/rounded.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/identities.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/roundtrips.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/tables.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scalar-switches.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/arg-packets.so', '-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_andnot_bit/memory-lowering.bc', '-o', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_andnot_bit/after-refine.bc']' returned non-zero exit status 1."
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].function,_find_first_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].members[0],_find_first_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[3].error,"Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/induction.so', '-load-pass-plugin=/workspaces/repository/.build/u-loop-regressions-20261014/after.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scaled.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/rounded.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/identities.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/roundtrips.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/tables.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/scalar-switches.so', '-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261013T221458Z/arg-packets.so', '-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_bit/memory-lowering.bc', '-o', '/workspaces/repository/.build/u-loop-regressions-20261014/_find_first_bit/after-refine.bc']' returned non-zero exit status 1."
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].function,_find_first_zero_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].members[0],_find_first_zero_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[4].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].function,_find_next_and_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].members[0],_find_next_and_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[5].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].function,_find_next_andnot_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].members[0],_find_next_andnot_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[6].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].function,_find_next_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].members[0],_find_next_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[7].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].function,_find_next_or_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].members[0],_find_next_or_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[8].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].function,_find_next_zero_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].members[0],_find_next_zero_bit
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[9].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].function,btf_ctx_arg_idx
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].members.length,2
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].members[0],btf_ctx_arg_idx
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].members[1],btf_type_skip_modifiers
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[10].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].function,hash
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].members.length,2
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].members[0],hash
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].members[1],jhash.9831
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[11].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].function,htab_map_hash
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].members.length,2
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].members[0],htab_map_hash
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].members[1],jhash.9748
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[12].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].function,parameqn
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].members[0],parameqn
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].arms.before.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[13].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].function,trace_probe_compare_arg_type
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].members.length,2
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].members[0],strcmp
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].members[1],trace_probe_compare_arg_type
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[14].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].function,trace_probe_match_command_args
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].members.length,4
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].members[0],strcmp
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].members[1],strlen
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].members[2],strncmp
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].members[3],trace_probe_match_command_args
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[15].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].function,is_free_buddy_page
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].members[0],is_free_buddy_page
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].arms.before.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[16].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].function,set_ps_flags
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].members.length,2
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].members[0],is_free_buddy_page
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].members[1],set_ps_flags
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[17].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].function,parse_header
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].members.length,1
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].members[0],parse_header
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].arms.before.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].arms.after.lowered,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[18].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].function,array_map_meta_equal
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].members.length,5
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].members[0],array_map_meta_equal
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].members[1],bcmp
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].members[2],bpf_map_meta_equal
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].members[3],btf_record_equal
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].members[4],memcmp
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[19].arms.after.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].function,power_supply_batinfo_ocv2cap
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].external.length,0
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].indirect,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].members.length,2
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].members[0],power_supply_batinfo_ocv2cap
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].members[1],power_supply_ocv2cap_simple
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].arms.before.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].arms.before.compiled,true
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].arms.after.lowered,false
+u-loop-regressions-20261014/objects.json.gz,0,json,[20].arms.after.compiled,true
+u-loop-regressions-20261014:artifact-counts,0,json,regular_files,331
+u-loop-regressions-20261014:artifact-counts,0,json,member_bytes,127798
+u-loop-regressions-20261014:artifact-counts,0,json,extensions..gz,331

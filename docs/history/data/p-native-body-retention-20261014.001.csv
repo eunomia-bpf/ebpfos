@@ -1,0 +1,805 @@
+member,line_in_preview,record,key,value
+p-native-body-retention-20261014/image-build-console.log.gz,18,observation,text,"raise RuntimeError(result.stderr.decode(errors=""replace"")[-2000:])"
+p-native-body-retention-20261014/image-build-console.log.gz,18,field,errors,"""replace"""
+p-native-body-retention-20261014/image-build-console.log.gz,19,observation,text,RuntimeError: native set: missing unique FUNC prototype __do_trace_x86_fpu_regs_activated
+p-native-body-retention-20261014/image-build-console.log.gz,20,observation,text,Failed to generate BTF for vmlinux
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,.length,97
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[0].function,__ebpfos_direct_varargs__printk
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[0].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[1].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[1].function,slab_alloc_node
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[1].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[1].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/slub.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[2].function,__ebpfos_asm_role___put_user_4_u_s_
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[2].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[3].function,__ebpfos_direct_varargs_logfc
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[3].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[4].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[4].function,shmem_get_folio_gfp
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[4].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[4].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/shmem.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[5].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[5].function,__do_trace_x86_fpu_regs_activated
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[5].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[5].unit,/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/kernel/fpu/core.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[6].function,__ebpfos_direct_varargs__dev_warn
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[6].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[7].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[7].function,__do_trace_ipi_send_cpu
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[7].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[7].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/sched/core.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[8].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[8].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[9].function,__ebpfos_asm_role___get_user_nocheck_8_u_
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[9].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[10].function,__ebpfos_bound_tp_func_rss_stat
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[10].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[11].function,__ebpfos_callback_134
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[11].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[12].function,__ebpfos_callback_151
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[12].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[13].function,__ebpfos_direct_varargs__dev_err
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[13].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[14].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[14].function,__free_slab
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[14].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[14].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/slub.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[15].function,__get_user_8
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[15].reason,no exact original C function/unit identity
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[16].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[16].function,flush_sigqueue_mask
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[16].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[16].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/signal.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[17].function,mmap_write_unlock.13340
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[17].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[18].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[18].function,perf_event_exit_event
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[18].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[18].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/events/core.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[19].function,set_root.14227
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[19].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[20].function,__do_trace_contention_begin.5500
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[20].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[21].function,__do_trace_contention_end.5501
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[21].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[22].function,__do_trace_ipi_send_cpu.7212
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[22].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[23].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[23].function,__do_trace_irq_handler_entry
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[23].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[23].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/irq/handle.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[24].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[24].function,__do_trace_irq_handler_exit
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[24].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[24].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/irq/handle.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[25].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[25].function,__do_trace_pelt_cfs_tp
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[25].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[25].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/sched/fair.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[26].function,__do_trace_pelt_cfs_tp.4967
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[26].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[27].function,__do_trace_x86_fpu_regs_activated.1377
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[27].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[28].function,__do_trace_x86_fpu_regs_deactivated.1364
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[28].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[29].function,__ebpfos_asm_role___get_user_1_u_
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[29].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[30].function,__ebpfos_asm_role___get_user_8_u_
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[30].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[31].function,__ebpfos_asm_role___get_user_nocheck_4_u_
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[31].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[32].function,__ebpfos_asm_role___put_user_nocheck_4_u_s_
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[32].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[33].function,__ebpfos_bound_tp_func_csd_queue_cpu
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[33].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[34].function,__ebpfos_bound_tp_func_hrtimer_expire_entry
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[34].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[35].function,__ebpfos_bound_tp_func_hrtimer_expire_exit
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[35].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[36].function,__ebpfos_bound_tp_func_sched_set_state_tp
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[36].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[37].function,__ebpfos_bound_tp_func_softirq_entry
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[37].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[38].function,__ebpfos_bound_tp_func_softirq_exit
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[38].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[39].function,__ebpfos_bound_tp_func_timer_cancel
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[39].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[40].function,__ebpfos_callback_122
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[40].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[41].function,__ebpfos_callback_123
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[41].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[42].function,__ebpfos_callback_124
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[42].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[43].function,__ebpfos_callback_125
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[43].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[44].function,__ebpfos_callback_135
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[44].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[45].function,__ebpfos_callback_136
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[45].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[46].function,__ebpfos_callback_137
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[46].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[47].function,__ebpfos_callback_138
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[47].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[48].function,__ebpfos_callback_139
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[48].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[49].function,__ebpfos_callback_140
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[49].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[50].function,__ebpfos_callback_141
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[50].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[51].function,__ebpfos_callback_148
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[51].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[52].function,__ebpfos_callback_152
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[52].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[53].function,__ebpfos_callback_153
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[53].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[54].function,__ebpfos_callback_154
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[54].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[55].function,__ebpfos_callback_157
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[55].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[56].function,__ebpfos_callback_158
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[56].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[57].function,__ebpfos_callback_160
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[57].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[58].function,__ebpfos_callback_170
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[58].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[59].function,__ebpfos_callback_171
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[59].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[60].function,__ebpfos_callback_173
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[60].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[61].function,__ebpfos_callback_43
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[61].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[62].function,__ebpfos_callback_53
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[62].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[63].function,__ebpfos_callback_63
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[63].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[64].function,__ebpfos_callback_64
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[64].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[65].function,__ebpfos_callback_65
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[65].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[66].function,__ebpfos_direct_varargs__dev_info
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[66].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[67].function,__ebpfos_direct_varargs_kasprintf
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[67].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[68].function,__ebpfos_direct_varargs_panic
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[68].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[69].function,__ebpfos_direct_varargs_scnprintf
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[69].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[70].function,__ebpfos_direct_varargs_sprintf
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[70].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[71].function,__ebpfos_dispatch_3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[71].reason,no unique original code
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[72].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[72].function,__sched_fork
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[72].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[72].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/sched/core.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[73].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[73].function,__timekeeping_advance
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[73].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[73].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/time/timekeeping.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[74].function,blake2s_compress_avx512
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[74].reason,no exact original C function/unit identity
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[75].function,blake2s_compress_ssse3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[75].reason,no exact original C function/unit identity
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[76].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[76].function,class_fd_prepare_destructor
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[76].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[76].unit,/var/tmp/sc-native-inline-cr4-20261012/source/fs/exec.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[77].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[77].function,cpu_util
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[77].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[77].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/sched/fair.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[78].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[78].function,crng_fast_key_erasure
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[78].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[78].unit,/var/tmp/sc-native-inline-cr4-20261012/source/drivers/char/random.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[79].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[79].function,do_change_type
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[79].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[79].unit,/var/tmp/sc-native-inline-cr4-20261012/source/fs/namespace.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[80].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[80].function,file_tty_write
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[80].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[80].unit,/var/tmp/sc-native-inline-cr4-20261012/source/drivers/tty/tty_io.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[81].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[81].function,inherit_task_group
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[81].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[81].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/events/core.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[82].function,llist_add.15339
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[82].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[83].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[83].function,mmap_read_unlock
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[83].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[83].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/mmap_lock.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[84].function,mmap_read_unlock.13258
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[84].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[85].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[85].function,mmap_write_unlock
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[85].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[85].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/mmap_lock.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[86].function,mmap_write_unlock.13622
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[86].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[87].calling_convention,1
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[87].function,pcpu_block_refresh_hint
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[87].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[87].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/percpu.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[88].function,pmd_lock
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[88].reason,no exact original C function/unit identity
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[89].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[89].function,preload_this_cpu_lock
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[89].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[89].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/vmalloc.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[90].function,ptrace_report_syscall_exit.1307
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[90].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[91].function,put_task_struct
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[91].reason,no exact original C function/unit identity
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[92].function,rht_unlock.15334
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[92].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[93].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[93].function,timekeeping_update_from_shadow
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[93].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[93].unit,/var/tmp/sc-native-inline-cr4-20261012/source/kernel/time/timekeeping.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[94].calling_convention,3
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[94].function,va_alloc
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[94].status,source candidate
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[94].unit,/var/tmp/sc-native-inline-cr4-20261012/source/mm/vmalloc.c
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[95].function,vma_end_read.13207
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[95].reason,source alias remains required
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[96].function,vma_end_read.13255
+p-native-body-retention-20261014/source-candidates.json.gz,0,json,[96].reason,source alias remains required
+p-native-body-retention-20261014/missing-archive-members.json.gz,0,json,.length,1
+p-native-body-retention-20261014/missing-archive-members.json.gz,0,json,[0],/workspaces/repository/.build/sc-global-scalar-20261013/kernel-objects/verifier.o
+p-native-body-retention-20261014/generic-retention-controls-final.log.gz,1,observation,text,"O2/Os native LTO: original two-formal C ABI/BTF retained; ordinary specialization, absent entries and idempotence preserved PASS"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,.length,16
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[0].source,arch/x86/kernel/fpu/core.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[0].object,arch/x86/kernel/fpu/core.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[0].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/arch/x86/kernel/fpu/core.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[0].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[0].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[0].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:190:1: note: expanded from here
+  190 | class_task_lock_constructor
+      | ^
+native original bodies retained: 1
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[1].source,drivers/char/random.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[1].object,drivers/char/random.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[1].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/drivers/char/random.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[1].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[1].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[1].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:119:1: note: expanded from here
+  119 | class_task_lock_constructor
+      | ^
+native original bodies retained: 1
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[2].source,drivers/tty/tty_io.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[2].object,drivers/tty/tty_io.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[2].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/drivers/tty/tty_io.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[2].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[2].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[2].diagnostic,"           \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:58:1: note: expanded from here
+   58 | class_task_lock_constructor
+      | ^
+native original bodies retained: 1
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[3].source,fs/exec.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[3].object,fs/exec.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[3].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/fs/exec.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[3].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[3].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[3].diagnostic,"           \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:16:1: note: expanded from here
+   16 | class_task_lock_constructor
+      | ^
+native original bodies retained: 3
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[4].source,fs/namespace.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[4].object,fs/namespace.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[4].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/fs/namespace.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[4].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[4].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[4].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:266:1: note: expanded from here
+  266 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[5].source,kernel/events/core.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[5].object,kernel/events/core.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[5].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/kernel/events/core.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[5].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[5].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[5].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:266:1: note: expanded from here
+  266 | class_task_lock_constructor
+      | ^
+native original bodies retained: 3
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[6].source,kernel/irq/handle.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[6].object,kernel/irq/handle.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[6].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/kernel/irq/handle.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[6].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[6].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[6].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:142:1: note: expanded from here
+  142 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[7].source,kernel/sched/core.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[7].object,kernel/sched/core.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[7].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/kernel/sched/core.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[7].args.length,121
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[7].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[7].diagnostic,"finition is here
+ 3302 | DEFINE_LOCK_GUARD_2(double_raw_spinlock, raw_spinlock_t,
+      | ^
+/workspaces/repository/kernel/kernel/sched/sched.h:3141:32: note: expanded from macro 'DEFINE_LOCK_GUARD_2'
+ 3141 | static inline class_##name##_t class_##name##_constructor(type *lock, type *lock2)      \
+      |                                ^
+<scratch space>:18:1: note: expanded from here
+   18 | class_double_raw_spinlock_constructor
+      | ^
+native original bodies retained: 2
+48 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[8].source,kernel/sched/fair.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[8].object,kernel/sched/fair.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[8].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/kernel/sched/fair.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[8].args.length,120
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[8].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[8].diagnostic,"finition is here
+ 3302 | DEFINE_LOCK_GUARD_2(double_raw_spinlock, raw_spinlock_t,
+      | ^
+/workspaces/repository/kernel/kernel/sched/sched.h:3141:32: note: expanded from macro 'DEFINE_LOCK_GUARD_2'
+ 3141 | static inline class_##name##_t class_##name##_constructor(type *lock, type *lock2)      \
+      |                                ^
+<scratch space>:17:1: note: expanded from here
+   17 | class_double_raw_spinlock_constructor
+      | ^
+native original bodies retained: 2
+48 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[9].source,kernel/signal.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[9].object,kernel/signal.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[9].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/kernel/signal.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[9].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[9].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[9].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:103:1: note: expanded from here
+  103 | class_task_lock_constructor
+      | ^
+native original bodies retained: 1
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[10].source,kernel/time/timekeeping.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[10].object,kernel/time/timekeeping.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[10].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/kernel/time/timekeeping.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[10].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[10].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[10].diagnostic,"           \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:58:1: note: expanded from here
+   58 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[11].source,mm/mmap_lock.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[11].object,mm/mmap_lock.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[11].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/mm/mmap_lock.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[11].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[11].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[11].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:265:1: note: expanded from here
+  265 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[12].source,mm/percpu.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[12].object,mm/percpu.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[12].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/mm/percpu.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[12].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[12].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[12].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:233:1: note: expanded from here
+  233 | class_task_lock_constructor
+      | ^
+native original bodies retained: 1
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[13].source,mm/shmem.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[13].object,mm/shmem.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[13].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/mm/shmem.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[13].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[13].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[13].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:266:1: note: expanded from here
+  266 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[14].source,mm/slub.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[14].object,mm/slub.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[14].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/mm/slub.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[14].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[14].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[14].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:233:1: note: expanded from here
+  233 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[15].source,mm/vmalloc.c
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[15].object,mm/vmalloc.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[15].path,/workspaces/repository/.build/p-native-body-retention-20261014/objects/mm/vmalloc.o
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[15].args.length,119
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[15].rc,0
+p-native-body-retention-20261014/source-builds.json.gz,0,json,[15].diagnostic,"          \
+      |                                                                         ^
+/workspaces/repository/kernel/include/linux/cleanup.h:500:42: note: expanded from macro '\
+__DEFINE_LOCK_GUARD_1'
+  500 | static __always_inline class_##_name##_t class_##_name##_constructor(_type *l) \
+      |                                          ^
+<scratch space>:214:1: note: expanded from here
+  214 | class_task_lock_constructor
+      | ^
+native original bodies retained: 2
+43 warnings generated.
+"
+p-native-body-retention-20261014/retention-selection.log.gz,37,repeated_observation,occurrences,72
+p-native-body-retention-20261014/retention-selection.log.gz,37,repeated_observation,last_source_line,7640
+p-native-body-retention-20261014/retention-selection.log.gz,37,observation,text,"""status"": ""failed"""
+p-native-body-retention-20261014/retention-selection.log.gz,2938,observation,text,"""function"": ""__do_trace_percpu_alloc_percpu_fail"","
+p-native-body-retention-20261014/retention-selection.log.gz,2939,observation,text,"""native_symbol"": ""__do_trace_percpu_alloc_percpu_fail"","
+p-native-body-retention-20261014/retention-selection.log.gz,3148,observation,text,"""function"": ""__do_trace_x86_fpu_xstate_check_failed"","
+p-native-body-retention-20261014/retention-selection.log.gz,3149,observation,text,"""native_symbol"": ""__do_trace_x86_fpu_xstate_check_failed"","
+p-native-body-retention-20261014/retention-selection.log.gz,7824,observation,text,"""failed"": 72,"
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,.length,6
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[0].label,retention-thin-archive
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[0].args.length,1049
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[0].rc,0
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[1].label,retention-initcall-order
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[1].args.length,3
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[1].args[0],perl
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[1].args[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[1].args[2],vmlinux.a
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[1].rc,0
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].label,retention-lto-link
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args.length,16
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[0],ld.lld-18
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[1],--threads=1
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[2],-m
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[3],elf_x86_64
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[4],-mllvm
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[5],-import-instr-limit=5
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[6],-z
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[7],noexecstack
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[8],-r
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[9],-o
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[10],vmlinux.o
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[11],-T
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[12],.tmp_initcalls.lds
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[13],--whole-archive
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[14],vmlinux.a
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].args[15],--no-whole-archive
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[2].rc,0
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].label,retention-objtool
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args.length,10
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[0],/var/tmp/sc-native-inline-cr4-20261012/image/tools/objtool/objtool
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[1],--hacks=jump_label
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[2],--hacks=noinstr
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[3],--ibt
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[4],--mcount
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[5],--mnop
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[6],--static-call
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[7],--uaccess
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[8],--link
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].args[9],vmlinux.o
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[3].rc,0
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].label,retention-btf
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args.length,8
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[0],/workspaces/repository/.build/p-native-objects-20261013/pahole/build/pahole
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[1],-j1
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[2],--btf_encode_detached=retention.btf
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[3],"--btf_features=encode_force,var,global_var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs"
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[4],--btf_features=attributes
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[5],--btf_features=layout
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[6],--lang_exclude=rust
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].args[7],vmlinux.o
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[4].rc,0
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].label,retention-selection
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args.length,6
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args[0],/tmp/p-boundary-reasons-20261014/register-boundary
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args[1],/workspaces/repository/experiments/wk-busybox-open/boundary.csv
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args[2],/workspaces/repository/experiments/p-asm-files/busybox-open-20261014.def
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args[3],/workspaces/repository/.build/p-native-body-retention-20261014/preparation/retention.btf
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args[4],/workspaces/repository/.build/p-native-body-retention-20261014/preparation/vmlinux.o
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].args[5],/tmp/p-native-body-retention-20261014/native.def
+p-native-body-retention-20261014/preparation-commands.json.gz,0,json,[5].rc,0
+p-native-body-retention-20261014/current-verifier-rebuild.json.gz,0,json,args.length,118
+p-native-body-retention-20261014/current-verifier-rebuild.json.gz,0,json,cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-body-retention-20261014/current-verifier-rebuild.json.gz,0,json,rc,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,293,observation,text,removed VAR 23402 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=338168 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,293,field,offset,338168
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,293,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,293,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,293,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,294,observation,text,removed VAR 23404 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=338192 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,294,field,offset,338192
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,294,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,294,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,294,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,326,observation,text,removed VAR 23639 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=338960 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,326,field,offset,338960
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,326,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,326,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,326,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,327,observation,text,removed VAR 23641 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=338984 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,327,field,offset,338984
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,327,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,327,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,327,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,359,observation,text,removed VAR 23945 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=339976 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,359,field,offset,339976
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,359,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,359,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,359,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,360,observation,text,removed VAR 23947 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=340000 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,360,field,offset,340000
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,360,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,360,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,360,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,392,observation,text,removed VAR 24106 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=340848 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,392,field,offset,340848
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,392,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,392,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,392,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,393,observation,text,removed VAR 24108 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=340872 size=24 source_size=24 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,393,field,offset,340872
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,393,field,size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,393,field,source_size,24
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,393,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,435,observation,text,removed VAR 23403 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=548456 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,435,field,offset,548456
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,435,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,435,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,435,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,436,observation,text,removed VAR 23405 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=548464 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,436,field,offset,548464
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,436,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,436,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,436,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,468,observation,text,removed VAR 23640 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=548720 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,468,field,offset,548720
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,468,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,468,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,468,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,469,observation,text,removed VAR 23642 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=548728 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,469,field,offset,548728
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,469,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,469,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,469,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,501,observation,text,removed VAR 23946 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=549016 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,501,field,offset,549016
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,501,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,501,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,501,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,502,observation,text,removed VAR 23948 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=549024 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,502,field,offset,549024
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,502,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,502,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,502,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,534,observation,text,removed VAR 24107 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=549280 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,534,field,offset,549280
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,534,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,534,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,534,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,535,observation,text,removed VAR 24109 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=549288 size=8 source_size=8 matches=0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,535,field,offset,549288
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,535,field,size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,535,field,source_size,8
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,535,field,matches,0
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,583,observation,text,kept 60439 types; removed 578 invalid allocation descriptions
+p-native-body-retention-20261014/image-build/linux-final-link.log.gz,585,observation,text,Failed to generate BTF for vmlinux
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,.length,11
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command.length,14
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/kernel/tools/bpf/resolve_btfids
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[3],-g
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include/uapi
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/include
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[10],-c
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[11],-o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[12],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/main.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].command[13],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[0].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command.length,11
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[0],ld.lld-18
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[1],-r
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[2],-o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/resolve_btfids-in.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[4],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/main.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/percpu_layout.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[6],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/rbtree.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[7],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/zalloc.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[8],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/string.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/ctype.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/str_error_r.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[1].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command.length,8
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[1],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/resolve_btfids-in.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[2],-o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/resolve_btfids
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[4],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].command[7],-lz
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[2].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[3].label,native_set-object
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[3].command.length,119
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[3].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[4].command.length,119
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[4].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[5].label,thin-archive
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[5].command.length,1049
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[5].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[5].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].label,initcall-order
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].command.length,3
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].command[0],perl
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/kernel/scripts/generate_initcall_order.pl
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[6].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].label,lto-link
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command.length,18
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[0],ld.lld-18
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[1],--threads=1
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[2],-m
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[3],elf_x86_64
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[4],-mllvm
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[5],-import-instr-limit=5
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[6],-z
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[7],noexecstack
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[8],-r
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[9],-o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[10],vmlinux.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[11],-T
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[12],.tmp_initcalls.lds
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[13],--whole-archive
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[14],vmlinux.a
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[15],--no-whole-archive
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[16],--start-group
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].command[17],--end-group
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[7].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].label,objtool
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command.length,10
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[0],/var/tmp/sc-native-inline-cr4-20261012/image/tools/objtool/objtool
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[1],--hacks=jump_label
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[2],--hacks=noinstr
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[3],--ibt
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[4],--mcount
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[5],--mnop
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[6],--static-call
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[7],--uaccess
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[8],--link
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].command[9],vmlinux.o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[8].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].label,global-vars-tool
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command.length,9
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[0],clang++-18
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[1],-std=c++17
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[2],-I/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/include
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[3],/workspaces/repository/tools/componentizer/native_set/prepare_global_vars.cpp
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[4],-l:libbpf.so.1
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[5],-lelf
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[6],-lz
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[7],-o
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].command[8],/workspaces/repository/.build/p-native-body-retention-20261014/image/native-resolver/prepare-global-vars
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[9].rc,0
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].label,linux-final-link
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].command.length,5
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].command[0],/workspaces/repository/kernel/scripts/link-vmlinux.sh
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].command[1],ld.lld-18 --threads=1
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].command[4],vmlinux.unstripped
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].cwd,/workspaces/repository/.build/p-native-body-retention-20261014/image
+p-native-body-retention-20261014/image-build/native-link-commands.json.gz,0,json,[10].rc,1
+p-native-body-retention-20261014:artifact-counts,0,json,regular_files,52
+p-native-body-retention-20261014:artifact-counts,0,json,member_bytes,132454
+p-native-body-retention-20261014:artifact-counts,0,json,extensions..gz,52
