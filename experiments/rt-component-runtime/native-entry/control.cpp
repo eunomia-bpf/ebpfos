@@ -16,6 +16,9 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/mman.h>
+#ifdef RT_BUSYBOX_EXEC
+#include <sys/resource.h>
+#endif
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <sys/wait.h>
@@ -37,15 +40,33 @@ static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
-#ifdef RT_BUSYBOX_SETUP
+#ifdef RT_BUSYBOX_EXEC
+ const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account"};const char *entries[]={"rt_ops","rt_exec","rt_flags"};const char *sections[]={".data.ops",".data.exec",".data.flags"};const char *variables[]={"ops","exec","flags"};
+#elif defined(RT_BUSYBOX_SETUP)
  const char *symbols[]={"d_op_flags","vm_stat_account"};const char *entries[]={"rt_ops","rt_flags"};const char *sections[]={".data.ops",".data.flags"};const char *variables[]={"ops","flags"};
 #else
  const char *symbols[]={"inode_just_drop","pid_delete_dentry","shmem_file_open"};const char *entries[]={"rt_drop","rt_delete","rt_open"};const char *sections[]={".data.drop",".data.del",".data.open"};const char *variables[]={"drop","del","open"};
 #endif
+#ifdef RT_BUSYBOX_EXEC
+ constexpr unsigned HELD_ENTRY=1;
+#else
  constexpr unsigned HELD_ENTRY=RT_ENTRY_COUNT-1;
+#endif
  std::atomic<unsigned> tids[WORKERS]={};std::atomic<bool> go[WORKERS]={},done[WORKERS]={};std::thread workers[WORKERS];int held_results[WORKERS]={};[[maybe_unused]] void *held_areas[WORKERS]={};
- for(unsigned i=0;i<WORKERS;++i)workers[i]=std::thread([&,i](){tids[i].store(syscall(__NR_gettid));while(!go[i].load())std::this_thread::yield();
-#ifdef RT_BUSYBOX_SETUP
+#ifdef RT_BUSYBOX_EXEC
+ // Create children before any threads or BPF registrations. Each child has a
+ // known TID and reaches execve only when its parent opens the pipe gate.
+ int gates[WORKERS];pid_t exec_children[WORKERS];
+ for(unsigned i=0;i<WORKERS;++i){int gate[2];need(!pipe2(gate,O_CLOEXEC),"held exec pipe");pid_t pid=fork();need(pid>=0,"held exec fork");if(!pid){close(gate[1]);char start;long got=::read(gate[0],&start,1);close(gate[0]);if(got!=1)_exit(4);execl("/bin/busybox","busybox","true",(char *)nullptr);_exit(5);}close(gate[0]);gates[i]=gate[1];exec_children[i]=pid;tids[i].store(pid);}
+#endif
+ for(unsigned i=0;i<WORKERS;++i)workers[i]=std::thread([&,i](){
+#ifndef RT_BUSYBOX_EXEC
+ tids[i].store(syscall(__NR_gettid));
+#endif
+ while(!go[i].load())std::this_thread::yield();
+#ifdef RT_BUSYBOX_EXEC
+ char start=1;need(::write(gates[i],&start,1)==1,"held exec start");close(gates[i]);int status=0;need(waitpid(exec_children[i],&status,0)==exec_children[i],"held exec wait");held_results[i]=status;
+#elif defined(RT_BUSYBOX_SETUP)
 void *area=mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);held_results[i]=area==MAP_FAILED?-errno:0;if(area!=MAP_FAILED){held_areas[i]=area;*(volatile char *)area=1;}
 #else
 std::string hold="/tmp/rt-fs/hold-"+std::to_string(i);int fd=open(hold.c_str(),O_CREAT|O_RDWR,0600);held_results[i]=fd<0?-errno:0;if(fd>=0)close(fd);
@@ -102,6 +123,10 @@ done[i].store(true);});
 #ifdef RT_BUSYBOX_SETUP
  std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";
 #endif
+#ifdef RT_BUSYBOX_EXEC
+ std::ofstream exec_cases("/output/exec-cases.csv");exec_cases<<"trial,index,stack_limit,argument_count,argument_bytes,exec_errno,wait_status\n";
+ std::ofstream exec_times("/output/exec-times.csv");exec_times<<"trial,index,elapsed_ns\n";
+#endif
  unsigned current=0;
  for(unsigned trial=0;trial<8;++trial){unsigned next=current^1;int rollback=0;ebpfos_tracing_set rolled={};
   if(compiled){ebpfos_tracing_set before={},after={};journal.read(&before,sizeof(before));int stale=operation(trial,6,0,0,0);journal.read(&after,sizeof(after));bool same=!memcmp(&before,&after,sizeof(before));controls<<"stale-group-epoch-"<<trial<<','<<stale<<','<<-ESTALE<<','<<(stale==-ESTALE&&same)<<'\n';failures+=stale!=-ESTALE||!same;}
@@ -115,6 +140,21 @@ done[i].store(true);});
   for(unsigned i=0;i<32;++i){std::string path="/tmp/rt-fs/case-"+std::to_string(i);errno=0;int fd=open(path.c_str(),O_CREAT|O_RDWR|O_TRUNC,0600),error=fd<0?errno:0;char value[32],actual[32]={};int size=snprintf(value,sizeof(value),"trial %u item %u",trial,i);long written=fd<0 ? -1 : ::write(fd,value,size),got=-1;if(fd>=0){lseek(fd,0,SEEK_SET);got=::read(fd,actual,sizeof(actual));close(fd);unlink(path.c_str());}bool same=got==size&&!memcmp(value,actual,size);failures+=written!=size||!same;cases<<trial<<','<<i<<','<<written<<','<<got<<','<<same<<','<<error<<'\n';}
 #ifdef RT_BUSYBOX_SETUP
   for(unsigned i=0;i<32;++i){std::string dir="/tmp/rt-fs/type-"+std::to_string(i),link=dir+"-link";int md=mkdir(dir.c_str(),0700),sl=symlink("input",link.c_str());struct stat ds={},ls={},ts={};need(!lstat(dir.c_str(),&ds)&&!lstat(link.c_str(),&ls)&&!stat(link.c_str(),&ts),"live inode types");failures+=md||sl||!S_ISDIR(ds.st_mode)||!S_ISLNK(ls.st_mode)||!S_ISREG(ts.st_mode);type_cases<<trial<<','<<i<<','<<md<<','<<sl<<','<<(ds.st_mode&S_IFMT)<<','<<(ls.st_mode&S_IFMT)<<','<<(ts.st_mode&S_IFMT)<<'\n';need(!unlink(link.c_str())&&!rmdir(dir.c_str()),"type cleanup");}type_cases.flush();
+#endif
+#ifdef RT_BUSYBOX_EXEC
+  // Real execve calls exercise the argument-space bound at three stack limits.
+  // A close-on-exec pipe distinguishes successful exec from its actual errno.
+  for(unsigned i=0;i<32;++i){
+   unsigned limits[]={128*1024,1024*1024,8*1024*1024};unsigned lengths[]={64,4096,8192,8192,2,2},numbers[]={1,8,32,128,17000,40000};
+   unsigned limit=limits[(i/6)%3],length=lengths[i%6],number=numbers[i%6];
+   std::string argument(length-1,'x');std::vector<char *> args={const_cast<char *>("busybox"),const_cast<char *>("true")};for(unsigned n=0;n<number;++n)args.push_back(argument.data());args.push_back(nullptr);
+   auto exec_start=Clock::now();int pipefd[2];need(!pipe2(pipefd,O_CLOEXEC),"exec result pipe");pid_t pid=fork();need(pid>=0,"exec case fork");
+   if(!pid){close(pipefd[0]);struct rlimit stack={limit,limit};if(setrlimit(RLIMIT_STACK,&stack))_exit(125);char *env[]={nullptr};execve("/bin/busybox",args.data(),env);int error=errno;if(::write(pipefd[1],&error,sizeof(error))!=(long)sizeof(error))_exit(126);_exit(127);}
+   close(pipefd[1]);int error=0;long got=::read(pipefd[0],&error,sizeof(error));close(pipefd[0]);int status=0;need(waitpid(pid,&status,0)==pid,"exec case wait");
+   need(got==0||got==(long)sizeof(error),"exec result length");bool success=got==0&&status==0,refused=got==(long)sizeof(error)&&error==E2BIG&&status==(127<<8);failures+=!success&&!refused;
+   exec_times<<trial<<','<<i<<','<<ns(exec_start)<<'\n';
+   exec_cases<<trial<<','<<i<<','<<limit<<','<<number<<','<<number*length<<','<<error<<','<<status<<'\n';
+  }exec_cases.flush();exec_times.flush();
 #endif
   Observation retired[RT_ENTRY_COUNT];for(unsigned e=0;e<RT_ENTRY_COUNT;++e)retired[e]=read(current,e);
   auto ordinary_start=Clock::now();

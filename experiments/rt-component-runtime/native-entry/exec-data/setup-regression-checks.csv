@@ -1,0 +1,49 @@
+check,passed
+native full workload,1
+native 256 successful file cases,1
+native 256 directory/symlink/regular cases,1
+compiled full workload,1
+compiled 256 successful file cases,1
+compiled 256 directory/symlink/regular cases,1
+cases native differential,1
+type-cases native differential,1
+BusyBox output 0,1
+BusyBox output 1,1
+BusyBox output 2,1
+BusyBox output 3,1
+BusyBox output 4,1
+BusyBox output 5,1
+BusyBox output 6,1
+BusyBox output 7,1
+eight complete switches and rollback trials,1
+whole accounting call 0,1
+journal epoch and rollback 0,1
+whole accounting call 1,1
+journal epoch and rollback 1,1
+whole accounting call 2,1
+journal epoch and rollback 2,1
+whole accounting call 3,1
+journal epoch and rollback 3,1
+whole accounting call 4,1
+journal epoch and rollback 4,1
+whole accounting call 5,1
+journal epoch and rollback 5,1
+whole accounting call 6,1
+journal epoch and rollback 6,1
+whole accounting call 7,1
+journal epoch and rollback 7,1
+32 conserved source snapshots,1
+all originals execute in both versions,1
+actual BusyBox calls in both originals and versions,1
+eight held one-page accounting calls,1
+both versions update actual nonzero page counts,1
+nineteen refusal/return controls,1
+2 final compiled set inverse steps,1
+manager-verifier.log.gz unchanged limit,1
+v1-d_op_flags-verifier.log.gz unchanged limit,1
+v1-vm_stat_account-verifier.log.gz unchanged limit,1
+v2-d_op_flags-verifier.log.gz unchanged limit,1
+v2-vm_stat_account-verifier.log.gz unchanged limit,1
+zero-control-verifier.log.gz unchanged limit,1
+native 2048 ordinary mmap/touch/munmap operations,1
+compiled 2048 ordinary mmap/touch/munmap operations,1

@@ -31,6 +31,9 @@ static struct observation open __attribute__((section(".data.open")))={0};
 static struct observation ops __attribute__((section(".data.ops")))={0};
 static struct observation flags __attribute__((section(".data.flags")))={0};
 static unsigned long long spin_work __attribute__((section(".data.hold")))=0;
+#ifdef RT_BUSYBOX_EXEC
+static struct observation exec __attribute__((section(".data.exec")))={0};
+#endif
 #endif
 static const volatile struct setting setting __attribute__((section(".data.setting")))={0};
 #ifdef RT_BUSYBOX_SETUP
@@ -78,6 +81,24 @@ __attribute__((section("fentry/shmem_file_open"),used)) long rt_open(unsigned lo
 #else
 extern unsigned d_op_flags(const struct dentry_operations *);
 extern void vm_stat_account(struct mm_struct *,unsigned long,long);
+#ifdef RT_BUSYBOX_EXEC
+extern int bprm_stack_limits(struct linux_binprm *);
+__attribute__((section("fentry/bprm_stack_limits"),used)) long rt_exec(unsigned long long *ctx)
+{
+ RECORD_BUSYBOX(exec);__sync_fetch_and_add(&exec.entered,1);
+ unsigned tid=(unsigned)task_id();int held=0;
+ for(unsigned i=0;i<RT_WORKERS;++i)if(setting.tids[i]==tid){held=1;break;}
+ if(held){exec.first=RT_VERSION;__sync_fetch_and_add(&exec.held_entered,1);loop(1048576,delay,(void *)0,0);}
+ struct linux_binprm *bprm=(struct linux_binprm *)ctx[0];
+ unsigned long old=bprm->argmin;int r=bprm_stack_limits(bprm);
+ if(!r){__sync_fetch_and_add(&exec.zero,1);
+  if(bprm->argmin>bprm->p)__sync_fetch_and_add(&exec.bad,1);
+  if(bprm->argmin!=old)__sync_fetch_and_add(&exec.work,1);
+ }else{__sync_fetch_and_add(&exec.nonzero,1);if(r!=-7)__sync_fetch_and_add(&exec.bad,1);}
+ if(held){exec.last=RT_VERSION;__sync_fetch_and_add(&exec.held_completed,1);}
+ __sync_fetch_and_add(&exec.completed,1);return r;
+}
+#endif
 __attribute__((section("fentry/d_op_flags"),used)) long rt_ops(unsigned long long *ctx)
 {
  RECORD_BUSYBOX(ops);__sync_fetch_and_add(&ops.entered,1);
@@ -88,7 +109,11 @@ __attribute__((section("fentry/d_op_flags"),used)) long rt_ops(unsigned long lon
 __attribute__((section("fentry/vm_stat_account"),used)) long rt_flags(unsigned long long *ctx)
 {
  RECORD_BUSYBOX(flags);__sync_fetch_and_add(&flags.entered,1);unsigned tid=(unsigned)task_id();int held=0;
+#ifndef RT_BUSYBOX_EXEC
  if(ctx[2]==1)for(unsigned i=0;i<RT_WORKERS;++i)if(setting.tids[i]==tid){held=1;break;}
+#else
+ (void)tid;
+#endif
  if(held){flags.first=RT_VERSION;__sync_fetch_and_add(&flags.held_entered,1);loop(1048576,delay,(void *)0,0);}
  struct mm_struct *mm=(struct mm_struct *)ctx[0];
  unsigned long old=mm->total_vm;

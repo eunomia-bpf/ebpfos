@@ -1,0 +1,4 @@
+function,wk_id,compiled,own_body,closure_complete,runtime_new,reason
+vm_stat_account,12077,1,admitted,1,0,existing live mapping accounting writer
+bprm_stack_limits,13029,1,admitted,1,1,BusyBox exec path; owns live argument-stack bound; closed direct body
+d_op_flags,13311,1,admitted,1,0,existing actual operations table reader

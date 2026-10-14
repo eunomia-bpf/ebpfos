@@ -1,0 +1,6 @@
+function,btf_id,offset,size
+bprm_stack_limits,49961,16,8
+vm_stat_account,50800,296,8
+vm_stat_account,50800,320,8
+vm_stat_account,50800,328,8
+vm_stat_account,50800,336,8

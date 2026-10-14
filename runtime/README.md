@@ -567,3 +567,10 @@ accounting writes actual mm totals and returns through a void native ABI.
 Actual BusyBox calls reach both compiled versions. A candidate that dereferences
 a nullable inode operations pointer still refuses in its real entry context.
 No runtime algorithm or verifier rule changes for this additional group.
+
+The [exec setup differential](../experiments/rt-component-runtime/native-entry/exec-analysis.md)
+adds original `bprm_stack_limits` to the same publication set. Its per-function
+authority permits only the source's live `linux_binprm.argmin` write. Actual
+held execs finish in one version, and success/E2BIG results match separate
+native Linux. This uses the existing compiled runtime and compatible layouts;
+it does not close all live layout users or general source registrations.

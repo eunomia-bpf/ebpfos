@@ -1,0 +1,9 @@
+run,phase,mode,controller_rc,failures,explicit_file_cases,type_cases,exec_cases,workloads
+results/rt-busybox-exec-20261014-01,three-entry group; mapping-accounting hold; initial exec string cases,native,0,0,256,256,256,8
+results/rt-busybox-exec-20261014-01,three-entry group; mapping-accounting hold; initial exec string cases,compiled,0,0,256,256,256,8
+results/rt-busybox-exec-20261014-02,actual exec hold; many-short-argument source refusal,native,0,0,256,256,256,8
+results/rt-busybox-exec-20261014-02,actual exec hold; many-short-argument source refusal,compiled,0,0,256,256,256,8
+results/rt-busybox-exec-20261014-03,final exec hold; same results plus fork-exec-wait timings,native,0,0,256,256,256,8
+results/rt-busybox-exec-20261014-03,final exec hold; same results plus fork-exec-wait timings,compiled,0,0,256,256,256,8
+results/rt-exec-setup-regression-20261014-01,fresh preceding two-entry group regression,native,0,0,256,256,0,8
+results/rt-exec-setup-regression-20261014-01,fresh preceding two-entry group regression,compiled,0,0,256,256,0,8

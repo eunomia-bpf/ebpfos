@@ -2386,3 +2386,11 @@ for both originals/versions, and live total_vm updates read back correctly.
 The earlier filesystem lifecycle freshly passes119 checks. The actual inode
 classifier candidate retains its nullable-pointer rejection; layouts and
 WK census remain unchanged.
+
+The [BusyBox exec setup group](native-entry/exec-README.md) also replaces
+original `bprm_stack_limits`, which writes the live argument-stack bound.
+Eight old exec calls stay in their entered versions across publication.
+Separate KVM matches256 exec results,256 file/type cases each and eight BusyBox
+outputs;61 checks and a fresh48-check preceding setup regression pass. Source
+E2BIG returns are exercised directly. Layouts and the runtime algorithms stay
+unchanged; full migration and preparation remain open.

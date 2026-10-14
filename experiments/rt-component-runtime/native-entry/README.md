@@ -42,3 +42,8 @@ to this same filesystem group, measured under BusyBox in separate KVM guests.
 [Directory flags and mapping accounting](setup-README.md) apply the same
 compiled runtime to two more WK-admitted originals, with actual BusyBox
 attribution, live mm counter readbacks and the previous lifecycle retained.
+
+[Argument-stack limits](exec-README.md) adds the original `bprm_stack_limits`
+to that group. Actual exec calls remain in one version while switching;
+successful exec and E2BIG results match separate native Linux at three stack
+limits, including many-small-argument pointer-space refusals.
