@@ -472,3 +472,14 @@ The [bulk native unused-formal report/CSVs](../../experiments/p-asm-files/native
 ## Complete write-ledger cause, 2026-10-14
 
 The [SC priority table/CSV](../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md) groups every current indirect-call root by the union of its captured source refusals. Seventy-five of 121 already have targets and prototypes; only unattributed writes keep them open. The complete 20-function per-CPU writer check finds 178 stores and retains the leading writer's thirteen domain refusals even with a known native record. A nominal-type-only candidate is withheld because it would skip actual incoming-storage checks. Use the exact captured refusal set before proposing another target-enumeration rule. No new admission or KVM; raw recipes, corrected diagnostic build and source rows are in `results/sc-write-ledger-priority-20261014/evidence.tar.gz`.
+
+## Complete pointer consumers before proposing an observation rule, October 14
+
+The [119-root discarded-read screen/CSV](../../experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md)
+initially inspects only the debug records immediately following three volatile
+loads. Later users dereference those values and pass data into bound calls;
+they are not discarded results. The complete LLVM query changes zero source
+interfaces, compilation stays65→65, and the rule is withdrawn. Two actual KVM
+control loads retain the same admitted body. Raw:
+`results/sc-discarded-pointer-reads-20261014/`; follow the complete use graph
+before deriving a rule or an expected gain from a partial instruction window.
