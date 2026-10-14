@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,source_writes,changed_threshold_reads,errors
+empty_list,224,448,0,0,0
+single_entry,280,560,42,0,0
+long_list,280,560,148,1840,0
+shared_bound_cell,336,672,102,0,0
+high_aliases_temperature,336,672,64,0,0
+low_aliases_temperature,336,672,60,0,0
+outputs_alias_entry_temperatures,280,560,188,2960,0
+read_after_aliased_entry_write,134,268,188,2960,0
+reverse_physical_storage,812,1624,269,1480,0
+signed_temperature_extremes,464,928,136,846,0
+no_direction_bits,406,812,0,0,0

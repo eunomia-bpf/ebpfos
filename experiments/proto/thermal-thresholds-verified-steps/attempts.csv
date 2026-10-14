@@ -1,0 +1,3 @@
+stage,raw,outcome
+preflight,results/proto-thermal-thresholds-20261014-preflight/,One configured source body; two boundary loops; notifications compiled out; zone head 976 and temperature 696; no KVM
+first KVM pair,results/proto-thermal-thresholds-20261014-01,"1624 original/observed and 3248 BPF comparisons match both outputs, all reads/writes and every pending/final input byte; unchanged stock checks"

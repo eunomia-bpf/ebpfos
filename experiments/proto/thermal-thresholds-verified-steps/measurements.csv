@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,cases,source_reads,source_writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,2,195,1000000,1,18,18,0,0,0,0,0,0,infinite loop detected at insn 63,results/proto-thermal-thresholds-20261014-01
+1,0,430,2193,58400,168,15,2,0,584,1000000,1,47,47,1624,167612,538,56560,128,0,,results/proto-thermal-thresholds-20261014-01
+16,0,493,2478,58400,168,15,2,0,647,1000000,1,55,55,1624,167612,538,3080,8,0,,results/proto-thermal-thresholds-20261014-01
