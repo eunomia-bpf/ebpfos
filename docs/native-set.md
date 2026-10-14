@@ -15,6 +15,43 @@ Operator, 2026-10-13: register the remaining declarations in one generic
 BTF-driven step and one image, list failed entries, then repair the largest
 caller failure class. Entries need no separate study or family differential.
 
+## Open boundary for BusyBox (operator decision, 2026-10-14)
+
+Operator: “进展? 解释一下?” — “为啥还差这么多?? 是不是路径不对?” — chose “放开，先测再推”
+(open the native boundary; measure first, then push).
+
+Why. WK's worklist (`docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/`)
+shows that the 1,012 BusyBox path closures share one large closure of 8,639
+bodies. 841 paths each wait on more than 1,000 functions that are not admitted
+(up to 7,664), because indirect calls pull every possible target into it. Only
+65 of the 1,012 executed functions admit their own body; 705 are never
+checked, because one of their callees does not compile. Under the 200-entry
+set, 80% of paths would need 7,227 repairs plus 248 bindings.
+
+Decision for this stage:
+
+- Any function called from BusyBox-executed code that is not yet admitted as
+  eBPF may stay the original native Linux code. It is called through an
+  L1-registered kfunc checked against its BTF prototype, under the same rules
+  as the declared set. These entries are generated from WK's per-function
+  verdicts, not chosen by hand. A function leaves the set as soon as its eBPF
+  form is admitted. The 200-function target does not apply to these entries.
+- BusyBox metric: the number of the 1,012 BusyBox-executed functions that run
+  as verified eBPF, where every call goes either to admitted eBPF or to a
+  registered native function. Indirect calls still need a closed target set.
+- Measure first: run one scoped check of the 1,012 functions with the open
+  boundary. WK's whole-image run adopts the boundary only after that result
+  is published.
+- Native bodies keep Linux's own safety. The boundary checks types,
+  nullability, trusted pointers, references and sizes at every call.
+
+Lanes. P generates the registration from BTF in one image, with no
+per-entry tests, and scales it past any registration capacity limit. WK
+generates the boundary list and runs and publishes the scoped measurement,
+including the causes for the functions that still fail. U, V and SC take the
+largest failure groups among the 1,012 functions. RT switches admitted
+BusyBox functions.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
