@@ -323,3 +323,12 @@ whose recorded source identity matches, retaining current rules and budgets;
 never substitute the old base verifier. The replacement is durable under
 `.build/p-native-body-retention-20261014/objects/`. Missing-member census and
 compile command/output remain compressed in the cited raw directory.
+
+The [argument-count native ABI bulk/CSVs](../../experiments/p-asm-files/native-count-bulk-20261014.md)
+then catches a different thin-archive selection ambiguity: replacement suffix
+`kernel/signal.o` matches both `arch/x86/kernel/signal.o` and the retained
+ordinary `kernel/signal.o`. The relinker refuses before linking rather than
+choosing an object. Pass the exact retained absolute member paths for the
+whole ten-module group; the existing unique-match check then succeeds. Both
+attempts remain in `results/p-native-count-bulk-20261014/`. No guard is removed,
+canonical inputs are reused in place, and every original body stays unchanged.

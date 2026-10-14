@@ -23,6 +23,16 @@ native prototypes remain P/V work. WK image:
 `.build/p-native-physical-abi-20261014/image`, `native-physical-abi-20261014.def`.
 No native-entry differential, verifier change or new KOperation.
 
+[Native count ABI bulk/CSVs](native-count-bulk-20261014.md): remaining **35
+BusyBox roots / 23 interfaces**, 12 interfaces exported together; **12 of
+19 affected roots newly compile** (before 0), admissions for WK. Eleven
+interfaces retain refusal reasons. All 1,430 original functions/declarations
+in ten modules unchanged; one owned KVM boot registers **1,549 IDs, return 0**.
+No new compiler rule or entry differential. WK next image:
+`.build/p-native-count-bulk-20261014/image`, `native-count-bulk-20261014.def`.
+Seven affected roots retain other ABI stops, including a promoted byte
+versus native pointer for V; SC keeps indirect sets. Availability **1,410 / 1,480** stays.
+
 [Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
 native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
 units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one

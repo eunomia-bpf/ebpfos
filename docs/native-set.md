@@ -91,6 +91,18 @@ image is `.build/p-native-physical-abi-20261014/image`, with
 Six remaining indirect stops are SC's; four other prototypes are P/V's.
 Availability stays **1,410 / 1,480**, and caller layout/extent obligations remain.
 
+P's [argument-count ABI bulk/CSVs](../experiments/p-asm-files/native-count-bulk-20261014.md)
+processes the remaining **35 BusyBox roots / 23 interfaces** together using
+the existing exporter. Twelve interfaces are replaced by actual-body C entries;
+**12 of 19 affected caller roots newly compile**, admission awaits WK.
+Eleven interfaces retain explicit refusal reasons. All 1,430 original
+functions/declarations in ten modules stay unchanged. One owned KVM boot
+registers **1,549 IDs, return 0**; availability **1,410 / 1,480** stays.
+WK next scoped image: `.build/p-native-count-bulk-20261014/image`, with
+`experiments/p-asm-files/native-count-bulk-20261014.def`; prior mutex export kept.
+Seven affected roots retain ABI stops; V keeps the promoted byte/native
+pointer diagnostic and type/extent work. SC keeps indirect target closure.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code

@@ -499,3 +499,18 @@ renamed identified struct types despite identical instructions. Separate
 contexts for printed code, and a shared context for the retained debug-graph
 comparison, confirm all 78 original functions/declarations unchanged. Raw
 retains both false comparisons and the final audit.
+
+## Count repair can expose a promoted private slot, 2026-10-14
+
+The [remaining count-interface bulk/CSVs](../../experiments/p-asm-files/native-count-bulk-20261014.md)
+exports twelve actual native interfaces together. `can_align_down` retains a
+prototype refusal after count repair: its first source argument is `i8`, while
+the original native implementation takes a pointer. The existing V census
+records that promotion; bulk BTF readback confirms the pointer, three formals
+and a byte-sized Boolean result. The result already matches in V's census;
+it is not evidence of a Boolean-return defect. Do not invent a pointer from
+the byte or count a matching arity as a complete ABI repair. V retains the
+private-slot obligation, alongside seven affected roots' remaining ABI stops.
+Twelve other roots newly compile, with admission still WK's measurement.
+Original native entry bodies need no per-entry execution or differential;
+the bulk preserves 1,430 original functions/declarations across ten modules.
