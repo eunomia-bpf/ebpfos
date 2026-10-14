@@ -1,0 +1,482 @@
+member,line_in_preview,record,key,value
+proto-rtc-format-20261014-05/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/1.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/codegen-1.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-rtc-format-20261014-05/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-rtc-format-20261014-05/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-rtc-format-20261014-05/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-rtc-format-20261014-05/qemu.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rtc-format-20261014-05/work/shape"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/0.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/shape-0.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rtc-format-20261014-05/work/shape"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/reduced.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/0.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/stack-0.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/clean.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-rtc-format-20261014-05/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rtc-format-20261014-05/native-ir.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/native-ir.log.gz,2798,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rtc-format-20261014-05/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/control""], ""rc"": 0}"
+proto-rtc-format-20261014-05/control-build.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/control-build.log.gz,1,field,std,"c++17"","
+proto-rtc-format-20261014-05/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rtc-format-20261014-05/ir-16.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/ir-16.log.gz,832,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rtc-format-20261014-05/ir-16.log.gz,5437,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rtc-format-20261014-05/ir-16.log.gz,5695,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-rtc-format-20261014-05/ir-16.log.gz,5696,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""2ff305231716e026867d7ed4620292b6"")"
+proto-rtc-format-20261014-05/ir-16.log.gz,5700,observation,text,"!7 = !DIFile(filename: ""results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""2ff305231716e026867d7ed4620292b6"")"
+proto-rtc-format-20261014-05/ir-16.log.gz,5706,observation,text,"!13 = !DIFile(filename: ""results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ea84d6aa84e69fcbc4c33dcedb74b6d5"")"
+proto-rtc-format-20261014-05/ir-16.log.gz,5728,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rtc-format-20261014-05/ir-16.log.gz,5741,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rtc-format-20261014-05/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rtc-format-20261014-05/work/shape"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/1.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/shape-1.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/compiled-host-guest.json.gz,0,json,returncode,0
+proto-rtc-format-20261014-05/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rtc-format-20261014-05/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rtc-format-20261014-05/ir-1.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/ir-1.log.gz,832,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rtc-format-20261014-05/ir-1.log.gz,5437,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rtc-format-20261014-05/ir-1.log.gz,5568,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-rtc-format-20261014-05/ir-1.log.gz,5569,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""2ff305231716e026867d7ed4620292b6"")"
+proto-rtc-format-20261014-05/ir-1.log.gz,5573,observation,text,"!7 = !DIFile(filename: ""results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""2ff305231716e026867d7ed4620292b6"")"
+proto-rtc-format-20261014-05/ir-1.log.gz,5579,observation,text,"!13 = !DIFile(filename: ""results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ea84d6aa84e69fcbc4c33dcedb74b6d5"")"
+proto-rtc-format-20261014-05/ir-1.log.gz,5601,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rtc-format-20261014-05/ir-1.log.gz,5614,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rtc-format-20261014-05/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/16.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/stack-16.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-rtc-format-20261014-05/compiler.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv.length,16
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[3],host
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[4],-smp
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[5],4
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[6],-m
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[7],1024
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rtc-format-20261014-05/work/compiled-guest/initramfs.gz
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[12],-append
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-rtc-format-20261014-05/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rtc-format-20261014-05/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/reader.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/reader-build.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rtc-format-20261014-05/ir-0.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/ir-0.log.gz,420,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !238"
+proto-rtc-format-20261014-05/ir-0.log.gz,2674,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-rtc-format-20261014-05/ir-0.log.gz,2680,observation,text,"switch i64 %4, label %invalid ["
+proto-rtc-format-20261014-05/ir-0.log.gz,2711,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-rtc-format-20261014-05/ir-0.log.gz,2712,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""2ff305231716e026867d7ed4620292b6"")"
+proto-rtc-format-20261014-05/ir-0.log.gz,2716,observation,text,"!7 = !DIFile(filename: ""results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""2ff305231716e026867d7ed4620292b6"")"
+proto-rtc-format-20261014-05/ir-0.log.gz,2722,observation,text,"!13 = !DIFile(filename: ""results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""ea84d6aa84e69fcbc4c33dcedb74b6d5"")"
+proto-rtc-format-20261014-05/ir-0.log.gz,2744,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rtc-format-20261014-05/ir-0.log.gz,2757,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rtc-format-20261014-05/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/0.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/codegen-0.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-rtc-format-20261014-05/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-rtc-format-20261014-05/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv.length,28
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[3],1128715
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[7],240s
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[11],0
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[15],host
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[17],4
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[18],-m
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[19],1024
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rtc-format-20261014-05/work/native-guest/initramfs.gz
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[24],-append
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rtc-format-20261014-05/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[3],1128715
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-rtc-format-20261014-05/work/compiled-guest/initramfs.gz
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-rtc-format-20261014-05/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-rtc-format-20261014-05/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/native.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/native-codegen.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rtc-format-20261014-05/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-rtc-format-20261014-05/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rtc-format-20261014-05/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rtc-format-20261014-05/context.json.gz,0,json,source,results/proto-rtc-format-20261014-preflight/source.bc.gz
+proto-rtc-format-20261014-05/context.json.gz,0,json,function,rtc_str
+proto-rtc-format-20261014-05/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-rtc-format-20261014-05/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-rtc-format-20261014-05/context.json.gz,0,json,scope,"Original rtc_str and real formatter helpers; private output time format strings and persistent local arrays, no whole-image batch"
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv.length,16
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[2],-cpu
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[3],host
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[4],-smp
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[5],4
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[6],-m
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[7],1024
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[8],-kernel
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[10],-initrd
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-rtc-format-20261014-05/work/native-guest/initramfs.gz
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[12],-append
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[14],-nographic
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-rtc-format-20261014-05/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-rtc-format-20261014-05/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/source.bc"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/combined.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/reader-link.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rtc-format-20261014-05/source-ir.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/source-ir.log.gz,630,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rtc-format-20261014-05/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/shape""], ""rc"": 0}"
+proto-rtc-format-20261014-05/shape-build.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/shape-build.log.gz,1,field,std,"c++17"","
+proto-rtc-format-20261014-05/shape-build.log.gz,1,field,std,"c++17"","
+proto-rtc-format-20261014-05/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/shape.cpp:3:
+proto-rtc-format-20261014-05/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-rtc-format-20261014-05/work/sources/rtc-format-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rtc-format-20261014-05/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/16.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/codegen-16.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-rtc-format-20261014-05/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-rtc-format-20261014-05/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-rtc-format-20261014-05/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rtc-format-20261014-05/native-serial.log.gz,1587,observation,text,PROTO_RESULTS_END
+proto-rtc-format-20261014-05/native-host-guest.json.gz,0,json,returncode,0
+proto-rtc-format-20261014-05/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-rtc-format-20261014-05/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-rtc-format-20261014-05/compiled-serial.log.gz,2203,observation,text,PROTO_RESULTS_END
+proto-rtc-format-20261014-05/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rtc-format-20261014-05/work/shape"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/16.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/shape-16.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.function,rtc_str
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.compiled,true
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.admitted,false
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.closure_complete,false
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.failure_cause,verifier_limit: The sequence of # jumps is too complex.
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.failure_owner,U
+proto-rtc-format-20261014-05/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-rtc-format-20261014-05/selection.json.gz,0,json,blocker.callee,rtc_str
+proto-rtc-format-20261014-05/selection.json.gz,0,json,blocker.functions,841
+proto-rtc-format-20261014-05/selection.json.gz,0,json,blocker.state,rejected
+proto-rtc-format-20261014-05/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-rtc-format-20261014-05/selection.json.gz,0,json,blocker.owner,U
+proto-rtc-format-20261014-05/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-rtc-format-20261014-05/selection.json.gz,0,json,new_operations,0
+proto-rtc-format-20261014-05/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/rtc-format-verified-steps/run.py"", line 65, in main"
+proto-rtc-format-20261014-05/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rtc-format-20261014-05/work/shape"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/native.bc""], ""rc"": 0}"
+proto-rtc-format-20261014-05/native-shape.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-rtc-format-20261014-05/work/1.o""], ""rc"": 0}"
+proto-rtc-format-20261014-05/stack-1.log.gz,1,json_log_field,rc,0
+proto-rtc-format-20261014-05/compiled/1-verifier.log.gz,16714,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+proto-rtc-format-20261014-05/compiled/1-verifier.log.gz,16716,observation,text,stack depth 0+0+16+0+0+0+0+0+0
+proto-rtc-format-20261014-05/compiled/1-verifier.log.gz,16717,observation,text,processed 4550 insns (limit 1000000) max_states_per_insn 1 total_states 263 peak_states 263 mark_read 0
+proto-rtc-format-20261014-05/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+64+0+0+0+0+0+0+0
+proto-rtc-format-20261014-05/compiled/0-verifier.log.gz,4,observation,text,processed 196784 insns (limit 1000000) max_states_per_insn 18 total_states 3931 peak_states 2893 mark_read 0
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,rows,1
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns.length,79
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[23],column_24
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[24],column_25
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[25],column_26
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[26],column_27
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[27],column_28
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[28],column_29
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[29],column_30
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[30],column_31
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[31],column_32
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[32],column_33
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[33],column_34
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[34],column_35
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[35],column_36
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[36],column_37
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[37],column_38
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[38],column_39
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[39],column_40
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[40],column_41
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[41],column_42
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[42],column_43
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[43],column_44
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[44],column_45
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[45],column_46
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[46],column_47
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[47],column_48
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[48],column_49
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[49],column_50
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[50],column_51
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[51],column_52
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[52],column_53
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[53],column_54
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[54],column_55
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[55],column_56
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[56],column_57
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[57],column_58
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[58],column_59
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[59],column_60
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[60],column_61
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[61],column_62
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[62],column_63
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[63],column_64
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[64],column_65
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[65],column_66
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[66],column_67
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[67],column_68
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[68],column_69
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[69],column_70
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[70],column_71
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[71],column_72
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[72],column_73
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[73],column_74
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[74],column_75
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[75],column_76
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[76],column_77
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[77],column_78
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,columns[78],column_79
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,preface.length,0
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,schema_known,false
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows.length,1
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0].length,79
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][0],quantum
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][1],id
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][2],events
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][3],calls
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][4],pending
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][5],trace_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][6],prefix_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][7],final_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][8],model_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][9],result_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][10],access_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][11],done_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][12],invalid_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][13],test_run_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][14],pending_result_errors
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][15],phase1
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][16],phase2
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][17],phase3
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][18],phase4
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][19],phase5
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][20],phase6
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][21],phase7
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][22],phase8
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][23],phase9
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][24],phase10
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][25],phase11
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][26],phase12
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][27],phase13
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][28],phase14
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][29],phase15
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][30],phase16
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][31],phase17
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][32],phase18
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][33],phase19
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][34],phase20
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][35],phase21
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][36],phase22
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][37],phase23
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][38],phase24
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][39],phase25
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][40],phase26
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][41],phase27
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][42],phase28
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][43],phase29
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][44],phase30
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][45],phase31
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][46],phase32
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][47],phase33
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][48],phase34
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][49],phase35
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][50],phase36
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][51],phase37
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][52],phase38
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][53],phase39
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][54],phase40
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][55],phase41
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][56],phase42
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][57],phase43
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][58],phase44
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][59],phase45
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][60],phase46
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][61],phase47
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][62],phase48
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][63],phase49
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][64],phase50
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][65],phase51
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][66],phase52
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][67],phase53
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][68],phase54
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][69],phase55
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][70],phase56
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][71],phase57
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][72],phase58
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][73],phase59
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][74],phase60
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][75],phase61
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][76],phase62
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][77],phase63
+proto-rtc-format-20261014-05/compiled/cases.csv.gz,0,json,small_rows[0][78],phase64
+proto-rtc-format-20261014-05/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rtc-format-20261014-05/compiled/kernel.log.gz,349,observation,text,[    2.311338] kwatchdog (69) used greatest stack depth: 15048 bytes left
+proto-rtc-format-20261014-05/compiled/kernel.log.gz,350,observation,text,"[    2.357704] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rtc-format-20261014-05/compiled/kernel.log.gz,357,observation,text,[    2.370808] busybox (70) used greatest stack depth: 13848 bytes left
+proto-rtc-format-20261014-05/compiled/kernel.log.gz,359,observation,text,[    4.771294] control (75) used greatest stack depth: 12824 bytes left
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,rows,3
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns.length,6
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,preface.length,0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,schema_known,false
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2][1],-22
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2][2],22
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2][3],0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2][4],0
+proto-rtc-format-20261014-05/compiled/admission.csv.gz,0,json,small_rows[2][5],0
+proto-rtc-format-20261014-05/compiled/control.log.gz,314,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rtc-format-20261014-05/compiled/control.log.gz,579,observation,text,libbpf: prog 'rtc_format_entry': BPF program load failed: -E2BIG
+proto-rtc-format-20261014-05/compiled/control.log.gz,580,observation,text,libbpf: prog 'rtc_format_entry': failed to load: -E2BIG
+proto-rtc-format-20261014-05/compiled/control.log.gz,581,observation,text,libbpf: failed to load object '/0.o'
+proto-rtc-format-20261014-05/compiled/control.log.gz,895,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-rtc-format-20261014-05/compiled/control.log.gz,1160,observation,text,libbpf: prog 'rtc_format_entry': BPF program load failed: -EINVAL
+proto-rtc-format-20261014-05/compiled/control.log.gz,1161,observation,text,libbpf: prog 'rtc_format_entry': failed to load: -EINVAL
+proto-rtc-format-20261014-05/compiled/control.log.gz,1162,observation,text,libbpf: failed to load object '/1.o'
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,rows,972
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns.length,12
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[0],id
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[1],format
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[2],profile
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[3],capacity
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[4],result
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[5],expected
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[6],events
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[7],backedges
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[8],model_errors
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[9],trace_errors
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[10],access_errors
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,columns[11],errors
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,malformed_rows,0
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,header_recognized,true
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,preface.length,0
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,schema_known,true
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,schema_source,named header
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967443,234
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967549,78
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967490,78
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967446,12
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967434,156
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967486,84
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967448,42
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967432,126
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967465,42
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967435,42
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967480,66
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,counts.result.4294967468,12
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,outcomes.length,972
+proto-rtc-format-20261014-05/native/cases.csv.gz,0,json,small_rows.length,972
+proto-rtc-format-20261014-05/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-rtc-format-20261014-05/native/kernel.log.gz,349,observation,text,[    2.129111] kwatchdog (68) used greatest stack depth: 15536 bytes left
+proto-rtc-format-20261014-05/native/kernel.log.gz,350,observation,text,"[    2.167475] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-rtc-format-20261014-05/native/kernel.log.gz,357,observation,text,[    2.180669] busybox (69) used greatest stack depth: 13848 bytes left
+proto-rtc-format-20261014-05/native/kernel.log.gz,358,observation,text,[    2.201359] busybox (73) used greatest stack depth: 13352 bytes left
+proto-rtc-format-20261014-05:artifact-counts,0,json,regular_files,78
+proto-rtc-format-20261014-05:artifact-counts,0,json,member_bytes,3366609
+proto-rtc-format-20261014-05:artifact-counts,0,json,extensions..gz,78

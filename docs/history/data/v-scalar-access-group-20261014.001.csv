@@ -1,0 +1,1309 @@
+member,line_in_preview,record,key,value
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.load_instructions,150
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.verifier_log_bytes,27387
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.verifier_log,"R6 invalid mem access 'scalar'
+processed 103 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,113786.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/113786.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.rc,-22
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.errno,22
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.load_instructions,168
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.verifier_log_bytes,106744
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.verifier_log,"infinite loop detected at insn 138
+processed 385 insns (limit 1000000) max_states_per_insn 1 total_states 33 peak_states 33 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,213786.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/213786.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.load_instructions,39
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.verifier_log_bytes,5699
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.verifier_log,"R3 invalid mem access 'scalar'
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,113321.libbpf_log,"libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/113321.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.rc,0
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.errno,0
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.load_instructions,55
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.global_functions,4
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.verifier_log_bytes,11838
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.verifier_log,processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+v-scalar-access-group-20261014/records.json.gz,0,json,213321.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.load_instructions,237
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.verifier_log_bytes,23047
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.verifier_log,"R3 invalid mem access 'scalar'
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,111807.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/111807.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.load_instructions,268
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.verifier_log_bytes,27990
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.verifier_log,processed 42 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-scalar-access-group-20261014/records.json.gz,0,json,211807.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/211807.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.load_instructions,98
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.verifier_log_bytes,13081
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.verifier_log,"R3 invalid mem access 'scalar'
+processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,113420.libbpf_log,"libbpf: elf: skipping relo section(8) .rel.data.rel.ro for section(7) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(29) .eh_frame
+libbpf: elf: skipping relo section(30) .rel.eh_frame for section(29) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/113420.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.load_instructions,105
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.verifier_log_bytes,18904
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.verifier_log,processed 101 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+v-scalar-access-group-20261014/records.json.gz,0,json,213420.libbpf_log,"libbpf: elf: skipping relo section(8) .rel.data.rel.ro for section(7) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(29) .eh_frame
+libbpf: elf: skipping relo section(30) .rel.eh_frame for section(29) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/213420.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.load_instructions,52
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.verifier_log_bytes,6513
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.verifier_log,"R3 invalid mem access 'scalar'
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,118566.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/118566.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.load_instructions,89
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.verifier_log_bytes,15568
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.verifier_log,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+v-scalar-access-group-20261014/records.json.gz,0,json,218566.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/218566.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.load_instructions,346
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.verifier_log_bytes,34124
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.verifier_log,"R2 invalid mem access 'scalar'
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,110478.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/110478.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.load_instructions,367
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.verifier_log_bytes,38630
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.verifier_log,"R1 invalid mem access 'scalar'
+processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,210478.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/210478.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.load_instructions,63
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.verifier_log_bytes,7636
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.verifier_log,"R5 invalid mem access 'scalar'
+processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,100191.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/100191.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.load_instructions,73
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.verifier_log_bytes,9487
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.verifier_log,"R7 invalid mem access 'mem_or_null'
+processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,200191.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/200191.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.load_instructions,242
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.verifier_log_bytes,22575
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.verifier_log,"R1 invalid mem access 'scalar'
+processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,100190.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/100190.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.load_instructions,283
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.verifier_log_bytes,39038
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.verifier_log,"R6 invalid mem access 'scalar'
+processed 143 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,200190.libbpf_log,"libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/200190.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.load_instructions,66
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.verifier_log_bytes,7112
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.verifier_log,"R2 invalid mem access 'scalar'
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,102207.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/102207.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.load_instructions,92
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.verifier_log_bytes,14468
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.verifier_log,"R3 invalid mem access 'scalar'
+processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,202207.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/202207.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.load_instructions,34
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.verifier_log_bytes,4366
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.verifier_log,"R1 invalid mem access 'scalar'
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,114457.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/114457.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.load_instructions,42
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.verifier_log_bytes,5163
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.verifier_log,"R7 invalid mem access 'scalar'
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,214457.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/214457.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.load_instructions,250
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.verifier_log_bytes,27743
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.verifier_log,"R2 invalid mem access 'scalar'
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,107053.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/107053.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.load_instructions,353
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.verifier_log_bytes,44558
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.verifier_log,"R1 invalid mem access 'scalar'
+processed 127 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,207053.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/207053.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.load_instructions,114
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.verifier_log_bytes,15296
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.verifier_log,"R3 invalid mem access 'scalar'
+processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,106999.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/106999.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.load_instructions,171
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.verifier_log_bytes,21822
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.verifier_log,"misaligned access off (0x0; 0xffffffffffffffff)+0 size 4
+processed 51 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,206999.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/206999.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.load_instructions,117
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.verifier_log_bytes,15082
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.verifier_log,"R4 invalid mem access 'scalar'
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,107052.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/107052.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.load_instructions,148
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.verifier_log_bytes,17609
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.verifier_log,"R1 invalid mem access 'scalar'
+processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,207052.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/207052.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.load_instructions,99
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.verifier_log_bytes,11080
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.verifier_log,"R2 invalid mem access 'scalar'
+processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,107032.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/107032.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.load_instructions,195
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.verifier_log_bytes,18689
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.verifier_log,"R5 invalid mem access 'scalar'
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,207032.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/207032.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.load_instructions,51
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.verifier_log_bytes,5939
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.verifier_log,"R3 invalid mem access 'scalar'
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,107023.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/107023.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.load_instructions,59
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.verifier_log_bytes,7182
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.verifier_log,"R7 invalid mem access 'scalar'
+processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,207023.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/207023.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.load_instructions,30
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.verifier_log_bytes,4142
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.verifier_log,"R3 invalid mem access 'scalar'
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,118438.libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/118438.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.load_instructions,38
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.verifier_log_bytes,4933
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.verifier_log,"R6 invalid mem access 'scalar'
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,218438.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/218438.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.load_instructions,85
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.verifier_log_bytes,14311
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.verifier_log,"R4 invalid mem access 'scalar'
+processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,103371.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(28) .eh_frame
+libbpf: elf: skipping relo section(29) .rel.eh_frame for section(28) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/103371.o'
+"
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.rc,-13
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.errno,13
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.stage,load
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.load_instructions,98
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.global_functions,0
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.verifier_log_capacity,8388608
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.verifier_log_bytes,19297
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.verifier_log_full,false
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.verifier_log_level,2
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.verifier_log,"R7 unbounded memory access, make sure to bounds check any such access
+processed 64 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0"
+v-scalar-access-group-20261014/records.json.gz,0,json,203371.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/203371.o'
+"
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,rows,133
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns.length,16
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[0],column_1
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[1],column_2
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[2],column_3
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[3],column_4
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[4],column_5
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[5],column_6
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[6],column_7
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[7],column_8
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[8],column_9
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[9],column_10
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[10],column_11
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[11],column_12
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[12],column_13
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[13],column_14
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[14],column_15
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,columns[15],column_16
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,malformed_rows,0
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,header_recognized,false
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,preface.length,0
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,schema_known,false
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,schema_source,unknown
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,outcomes.length,0
+v-scalar-access-group-20261014/key-data.csv.gz,0,json,small_rows.length,133
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,actual.baseline.mixed,2
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,actual.baseline.nested,3
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,actual.repaired.mixed,2
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,actual.repaired.nested,3
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,expected_new_readers.mixed,1
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,expected_new_readers.nested,2
+v-scalar-access-group-20261014/initial-exclusion-counts.json.gz,0,json,assertion_passed,false
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,compiler.tar.gz,fa6779f2b488dda7b75951d4b86ad9413e4359b661779dfb40a7fcd6feaddb6e
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,records.json.gz,9f09308316e65ef79af65cda5dca0ac37838125c675b6d3e3244acd8095e2072
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,source-checks.tar.gz,987843229c4a45d224144c27e66328af3d00890d28bec62bac7acdbed24726da
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,key-data.csv.gz,4bb9feeab7637133b01f77500037d0983fd86a8d3b25f9aa5e6f1ba5f257598c
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,initial-exclusion-counts.json.gz,4d2ec5e69a05d1fd646e2523f6eeee8cf8261f766ca8864a19bb7e0b9a467330
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,preparations.json.gz,ac3023ceb8f6d5bd27c10bd18ae6b9b984ae01322e574d058c054bf219e41886
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/comparison.json.gz,3a3d1fdbf0feec84fa85bc036e9dd255f44f030dff1e7b0f85080ec898164b3d
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-kvm.log,dbba0dfd14e46c28011a74b43c751d092420de359bfe954e34e42646be7c8342
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/commands.json,17a3cf707df19f6842a45dabaefc463feb004082c3031f2797e617a66648e298
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/commands.json.gz,7e889d7875986360e345518fff4e95b9657d6033883a6ed430149cf9062be0ad
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/native-source.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/native-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/native-kvm.log.gz,cda0fd23a2d8f43561ecfa1852ad8d23cac88670bd7f66e7a398baf6dfb8f032
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-object.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-export-linkage.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/stock-verifier.log.gz,398e09d009f466358ffaffe2eb93be13ca5be7851514be95f004c24fc5822fa1
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-runner.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-kvm.log.gz,6c25cbf9beaddc2385ecda12620c5667a66a74ee5c26891e47d2947ec0bfad91
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/comparison.json,8a0ce9a2aef28abbe339c8abbb0ca85dd5204c77c761d66e7918f56f0afd86a9
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/stock-verifier.log,8ed7dc00607871e89f6c62670df456ffee71da979ea3dcc9ac75d99ec7051338
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/native-runner.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-source.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-object.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/bpf-export-linkage.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential-final/native-kvm.log,acfbf6562a0b9822a7bb431f976f663f8966f4d6c580df1d3bc80410d3bc6d3b
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-kvm.log,741d5298eb85674276077cbad15c63f7c2af3861924813ea9e54bf2136508344
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/commands.json,70957f72d1d15b563593b8fc2c83ceca310b7d0c1974291f0050d4dc05d1929a
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/commands.json.gz,d6ce3f846904979bea75c79a50ab83491172fe8be0a01b599c48f69eeafca2b9
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/native-source.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/native-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/native-kvm.log.gz,2eb2296a855bb91b59eab6bd9fc4411987f34a907528f3a6ac1b370e563a335f
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-object.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-export-linkage.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/stock-verifier.log.gz,bc5ac97e10096e2f9c0bb83d7298982cfa19d5cfeb51441a044a2d2651e1fca8
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-runner.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-kvm.log.gz,e8fada32d1cdbf2218c7a5ca7d7aaa2ed694c41b13f0fb05550c059a51836cdd
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/stock-verifier.log,e965ffff7fc0ffffc16b11145618fe496b57f2f1a73474c81f9c15d2f09fe1e8
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/native-runner.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-source.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-object.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/bpf-export-linkage.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,differential/native-kvm.log,bd65a41414c16d3ca076f2e9d3fa95efa6833743e3ce44eb862f45265dbf0a79
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,kvm/1.tar.gz,7eab2a078a23026217f1c880cd2fe493ca939220a315a80379cccb1defc0b48d
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,kvm/1.serial.gz,1e32a08eecfb3a4426273663d360120d35bbb9148aaa9d2034054d0789448172
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/103371.o.gz,b3f5ce9873897b62d100d2ab08cc8bb7ae2e3a699c4bd4414268b833b80dac58
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/110478.o.gz,57ca3aaaadb8038f71265535ce75ca52801bc4aba3bb9836547d718df2e72970
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/107023.o.gz,cf7f63a8a2e72e34629cdc1c1d1ef141ec346d70fbeab54c6b701815651dca1c
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/114457.o.gz,3be3513f254a6c7e6248a6569f593916f52af9f6a74181e54b19716aec060a56
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/200191.o.gz,c77725746e51b9e39d6a58d60bcecf7781f92a2e17e47cf7eafddefd36e94be4
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/203371.o.gz,f767d98f01da8db2aec3a5edce017a9f7c3d48c957076ba199805d01c3a24bb1
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/202207.o.gz,0205e7d91544f093a28be624d4951236e925f6be1339908d898a55f86fe961bf
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/111807.o.gz,9a4f02ab797fe40f60afb1206c7c3e528574b0e7655c009eeedeb6093bf1ae9b
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/113321.o.gz,1327e9bdd7f5d43df42224038c0f86978af62df27ae17d94edb362047008d140
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/210478.o.gz,a646188435981001b15e721155ef645cd8e11dd17f717bce2f10ac512e2805cf
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/100190.o.gz,ea0184e95f1f230dc732abff44a223ce7f6761fe279e69e90c7989393a005e10
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/213321.o.gz,0fae905cc94f70f70477c1bfce1e351c2a4de17d0d63d567241b692e02314b6f
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/211807.o.gz,10e69e065e5c881e66a70cf092f77a11e318632812805636149d0b8982368445
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/118438.o.gz,af5d110de3923ddec2019cf29d46e16bf1e2cb485bba6fe497e036a8d2c79ae1
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/106999.o.gz,7d244f32875abc19e8ba1c593bdc4f0e47d8c67186adcfb700ed4f5fb277ff40
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/213420.o.gz,551a45d144fcf231d1a76cef8da551d0a9520d6f6a31f65ae007cf1a7d8db5fa
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/100191.o.gz,19f6a805a486abade8e29b2f3478f8eb500eed96d62626ec22efbc188af20e57
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/113420.o.gz,92b4e1a043102ba1deae5a01b7b131ddf4797400a2b781b096c6bc65fa85a27c
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/206999.o.gz,f76ca0e7e5b98121bb75fb558532a9e3025c8264dcb9e2bdad202378d1f662f1
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/200190.o.gz,b0ed1036a89d96e205b703b5cb3c79ecab21705be23cd2af07f3cbe62a082e28
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/207053.o.gz,dd0df23ac2d21499a3136c062c770d398e85286270b6bd26c4a8253456045881
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/207023.o.gz,15afde3c5d614dd9c66c93ffe8912104fd73ec74744dbcf551066ea810d67708
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/107052.o.gz,4681310c413d672423f906ef7ae2567cc1c3cffe6c0179abcf3054e724a2380b
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/218438.o.gz,fd8476f62764a3da36fcea78321872f168de238017b9bea278f61156f96eb163
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/207032.o.gz,c38f59c9813beeaf6b08dfb237b7a34272d5cd69967c11a4b137d8b077f02bde
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/113786.o.gz,0208104b04f7e911c7c2a409e7810447b3c5a1524a32f98c087accff02b98665
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/218566.o.gz,6a0aa3197daf70bcf9b5ce809ecf9f313b1f24647b5e50a44cb93a557841ec7a
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/102207.o.gz,cf97020231922a90b9f35f8f6feabd78bcd180959dfa0aa7cb12276d4cd44a51
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/107053.o.gz,daabf9719c87c754cb34246123aa2c6facdebe2c666128ec1329eef060e87248
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/107032.o.gz,4f6eb83e7629d519956388df9892b3c0fc662792e2e45a1ed0508bbc03311562
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/213786.o.gz,fb163ed2de322a04be8887d16c4cffb83aa4e39ddc74a520eea2780de5f59bd4
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/214457.o.gz,1681a9fddb3b51d62ab73dad629c4b21dc79e700218553def08502676bf1b87b
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/207052.o.gz,fa56b034f93f0722e674953f0769cb9c292896e295b8c385c9e527f2cc13f675
+v-scalar-access-group-20261014/artifact-hashes.json.gz,0,json,load-objects/118566.o.gz,514ca7be4c2f1b14520249162c246480f5bdab5fb8a882ec0592bf721e3393ad
+v-scalar-access-group-20261014/preparations.json.gz,0,json,.length,34
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].function,xattr_resolve_name
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].members,22
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].load_id,113786
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[0].object_sha256,2d39d03d6f7bfec43f7f41cb4c20013b9f0f143559c09630a6c53007e0d569cc
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].function,xattr_resolve_name
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].members,22
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].load_id,213786
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[1].object_sha256,3605709cb893e96aebdd3c717f621b1b5c6ba314d2c109a8781a09df4046b48a
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].function,d_flags_for_inode
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].load_id,113321
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[2].object_sha256,4dc61f9eed15e50104ab9efdefe9e0e32f0bb2ea60b7aaabaa41054030576b16
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].function,d_flags_for_inode
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].load_id,213321
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[3].object_sha256,6809d919090b30c1f0a7c96b3044ea38ecaddbab85d57fe9f153ece8c6c80067
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].function,anon_vma_interval_tree_insert
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].members,3
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].load_id,111807
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[4].object_sha256,738a03c50c6a2688c9b68d2ca2c069c2bd2fe8c7a583181b684abd75a0cfa5fc
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].function,anon_vma_interval_tree_insert
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].members,3
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].load_id,211807
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[5].object_sha256,9805e03e84d687b21f9b91ccf6b556b8e454f0316619ff45c643d33e662730d1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].function,inode_init_always_gfp
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].members,2
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].load_id,113420
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[6].object_sha256,31c64f14c97651d21ad8cbf06948ca8a86cfa5e1c010645e1a87e01a0a74a1b5
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].function,inode_init_always_gfp
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].members,2
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].load_id,213420
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[7].object_sha256,ec92e5dd888ef13b2545bb2f150cbea5ce3ea71876488b17794e2496ccc800af
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].function,__device_links_queue_sync_state
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].load_id,118566
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[8].object_sha256,6a0c659618e5845c251649a607338aea1b219c41c8302e38da76e17c758aac04
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].function,__device_links_queue_sync_state
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].load_id,218566
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[9].object_sha256,8007a83d4072bc33e5ea8cf7d8167067c2fa7c06c40e433416f0f8385cbd584a
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].function,add_event_to_ctx
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].members,4
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].load_id,110478
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[10].object_sha256,b1d0dfd56f5f7ce2e663aabaf5634c7f5173297d1bdd6873500221d22be4bec4
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].function,add_event_to_ctx
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].members,4
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].load_id,210478
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[11].object_sha256,d42f1b08c944e4e5ab983c65ae8a3bdd4c70439d88b8737e250b3c9ca14194ab
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].function,collect_event
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].load_id,100191
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[12].object_sha256,5d7843cab818bc26d2ebdb8b5f57bcb06ad83cb93f3826fd0248fb1f1331991f
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].function,collect_event
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].load_id,200191
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[13].object_sha256,a8d3b05ef55a79202a98880b6ed8780d3bc099503075395a3d14476c6ed211ab
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].function,collect_events
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].members,2
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].load_id,100190
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[14].object_sha256,bb15e2b8060926e49254a619709e50a30bf97f8b3803e0a6552e5d323826ff31
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].function,collect_events
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].members,2
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].load_id,200190
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[15].object_sha256,9cd54ea9f83c0702034bd806f2021613b1df4219cfbae060f955990194e42b7b
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].function,io_apic_modify_irq
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].load_id,102207
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[16].object_sha256,5039072f96aa5c90fbba2b339e8009277a4fe4f4dedcf43b29be9d526bf8cefe
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].function,io_apic_modify_irq
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].load_id,202207
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[17].object_sha256,fe7b0b3b0e8617eb61ad87a623a65d1ceaa0e6488db26fc27dc36986e07d01b8
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].function,pagemap_scan_test_walk
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].load_id,114457
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[18].object_sha256,dab34ee93bfdf64a3c52e0e0801913fb9ccde9b6b1ec004e91908cc09e787d3f
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].function,pagemap_scan_test_walk
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].load_id,214457
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[19].object_sha256,e672567c9f6c9289cdb7db1d7ad1a47170fc6c19fbb5d6489a165f78b01f718d
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].function,rb_advance_iter
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].members,5
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].load_id,107053
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[20].object_sha256,39046a35fd2670f1063e2ab19d077f49a8d3c7190e13b584d10c0c1cb583df9d
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].function,rb_advance_iter
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].members,5
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].load_id,207053
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[21].object_sha256,91c34ab61d897def543bcc92753cf276bbeb1d662faacef36cc51db6289c461e
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].function,rb_commit
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].load_id,106999
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[22].object_sha256,e951c572259f9288aa0e5e132bf92dafb75d728966e6d8f3f532c4d230e7661c
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].function,rb_commit
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].load_id,206999
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[23].object_sha256,d5364288718222368d1c157a9bdfcfec09f5f1698f3a4d5c738df28f6d9fb891
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].function,rb_iter_head_event
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].members,2
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].load_id,107052
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[24].object_sha256,e8cd9e1402e7ac9437cbd9fc9244bad26251d8a380f4b0f2edce5d6c55e4fe7d
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].function,rb_iter_head_event
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].members,2
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].load_id,207052
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[25].object_sha256,869b65b09cf7a3639b3d87d977c5f3eaf522610088f2f6ae8831ebbb7eb255f3
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].function,rb_iter_reset
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].load_id,107032
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[26].object_sha256,130d54ff77e8967c5c2043e5f3a22dc8acd5dcf9808018659de094703622e85b
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].function,rb_iter_reset
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].load_id,207032
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[27].object_sha256,ffde48948776f4979525db83f6a37cac5ca9d6a1229d30d6e893bb7e004224ec
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].function,rb_update_meta_page
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].load_id,107023
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[28].object_sha256,1fd037d1d6f0e5852426dbdc3e3fe79ca4a17f03c6ff7a151e658d890790f5a6
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].function,rb_update_meta_page
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].load_id,207023
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[29].object_sha256,1aca402f44706064ca012fe4f418ec3ce0705c61414d6e627ff7eb0dbc47a2bc
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].function,set_primary_fwnode
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].load_id,118438
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[30].object_sha256,93b88c7cb755204a04280467a27ea57c7fc969df1f7682437b48625917008aa7
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].function,set_primary_fwnode
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].closed,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].members,1
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].load_id,218438
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[31].object_sha256,50c151387aa2820afdc80d1384a521a75258c4275dede01d235a1490b7812b49
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].function,wq_calc_pod_cpumask
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].arm,baseline
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].closed,false
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].members,8011
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].load_id,103371
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[32].object_sha256,a792d4046464b2087c6ee51da713e1e03ddaea2ad2a6d5412acd1170540f9be7
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].function,wq_calc_pod_cpumask
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].arm,candidate
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].closed,false
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].members,8011
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].stage,compiled
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].ready,true
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].message,
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].load_id,203371
+v-scalar-access-group-20261014/preparations.json.gz,0,json,[33].object_sha256,d9fcabccc14acfa65489653b6dcab26117263b72fb8bf08b096eec121480a71a
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,entry,observe_bytes
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,paired_cases,2048
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,differences,0
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,writer_address_input_mask,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,scalar_input_limit,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,observation_start,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,observation_selector,false
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,writer_view,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,verifier_entry,__wk_btf_6f6273657276655f6279746573
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,distinct_results.length,2048
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,first_argument_range.length,2
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,first_argument_range[0],1
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,first_argument_range[1],64
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,vcpus,4
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,input_seed_stride,1
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,scalar_global_words.length,0
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,linker_map,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,linker_map_sha256,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/record-byte-forward-control.c
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-scalar-access-group-20261014/differential-final/source.bc
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,bpf_unit,null
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-scalar-access-group-20261014/differential-final/types.bc
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-scalar-access-group-20261014/differential-final/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,.length,8
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].label,native-source
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].argv.length,4
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].argv[0],opt-18
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/native.bc
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[0].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].label,bpf-source
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].argv.length,4
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].argv[0],opt-18
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/bpf.bc
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[1].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv.length,8
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[0],opt-18
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-scalar-access-group-20261014/subprograms.so
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/bpf.bc
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[6],-o
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/fixed.bc
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[2].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].label,bpf-object
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv.length,7
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[0],llc-18
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/fixed.bc
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[5],-o
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/program.o
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[3].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].label,native-runner
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv.length,8
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[0],clang-18
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[1],-O2
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[2],-static
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/native.bc
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[6],-o
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/native
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[4].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].label,bpf-runner
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv.length,14
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[0],clang-18
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[1],-O2
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[2],-static
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[4],-I
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[6],-I
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[9],-lelf
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[10],-lz
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[12],-o
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/bpf
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[5].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].label,native-kvm
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv.length,16
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[2],-cpu
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[3],host
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[4],-smp
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[5],4
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[6],-m
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[7],1024
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[8],-kernel
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[10],-initrd
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/native-initramfs.gz
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[12],-append
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[14],-nographic
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[6].host_reclaimed,true
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].label,bpf-kvm
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv.length,16
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[2],-cpu
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[3],host
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[4],-smp
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[5],4
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[6],-m
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[7],1024
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[8],-kernel
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[10],-initrd
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run-final/bpf-initramfs.gz
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[12],-append
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[14],-nographic
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].returncode,0
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-scalar-access-group-20261014/differential-final/commands.json.gz,0,json,[7].host_reclaimed,true
+v-scalar-access-group-20261014/differential-final/stock-verifier.log.gz,3422,observation,text,processed 561 insns (limit 1000000) max_states_per_insn 2 total_states 27 peak_states 27 mark_read 0
+v-scalar-access-group-20261014/differential-final/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=14 globals=13 instructions=275
+v-scalar-access-group-20261014/differential-final/bpf-kvm.log.gz,13,field,btf,13
+v-scalar-access-group-20261014/differential-final/bpf-kvm.log.gz,13,field,functions,14
+v-scalar-access-group-20261014/differential-final/bpf-kvm.log.gz,13,field,globals,13
+v-scalar-access-group-20261014/differential-final/bpf-kvm.log.gz,13,field,instructions,275
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,.length,8
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].label,native-source
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].argv.length,4
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/native.bc
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[0].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].argv.length,4
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/bpf.bc
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[1].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv.length,8
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-scalar-access-group-20261014/subprograms.so
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/bpf.bc
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/fixed.bc
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[2].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv.length,7
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/fixed.bc
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/program.o
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[3].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].label,native-runner
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv.length,8
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/native.bc
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/native
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[4].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv.length,14
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/bpf
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[5].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv.length,16
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[3],host
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[5],4
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/native-initramfs.gz
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[6].host_reclaimed,true
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv.length,16
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[3],host
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[5],4
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-scalar-access-group-20261014/differential-run/bpf-initramfs.gz
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].returncode,0
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-scalar-access-group-20261014/differential/commands.json.gz,0,json,[7].host_reclaimed,true
+v-scalar-access-group-20261014/differential/stock-verifier.log.gz,1851,observation,text,R9 bitwise operator |= on pointer prohibited
+v-scalar-access-group-20261014/differential/stock-verifier.log.gz,1852,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+v-scalar-access-group-20261014/differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-scalar-access-group-20261014/differential/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-scalar-access-group-20261014/differential/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-scalar-access-group-20261014:artifact-counts,0,json,regular_files,64
+v-scalar-access-group-20261014:artifact-counts,0,json,member_bytes,552900818
+v-scalar-access-group-20261014:artifact-counts,0,json,extensions..gz,64

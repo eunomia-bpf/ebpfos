@@ -1,0 +1,33 @@
+member,line_in_preview,record,key,value
+sc-greedy-input-maps-20261014/parent-push.json.gz,0,json,rc,0
+sc-greedy-input-maps-20261014/parent-push.json.gz,0,json,stdout,
+sc-greedy-input-maps-20261014/parent-push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   fd16e7559..04605cf66  main -> main
+"
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,commit,04605cf66ad58c62fa649ef35ae02216bfce9f25
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,prior_head,fd16e7559e66805f5c57ff620228e5ec3cc60020
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths.length,8
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[1],docs/lessons/module-local-callback-closure.md
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[2],docs/lessons/px2-static-record-specialization-retains-pointer-btf.md
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/greedy-input-maps-20261014.csv
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[5],tools/componentizer/idioms/constant_pointer_arguments.h
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[6],tools/componentizer/static_calls/pass.cpp
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,paths[7],tools/componentizer/static_calls/test_specialization_inputs.cpp
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/pass.cpp,adcceb0b569b000252c6e921d3ea922b3b33313fe3511f1069e9777b7863e9f1
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/idioms/constant_pointer_arguments.h,666a2883a573d64bcd4ad20af1d9a5ed1ad868bfe71c467130255059308e5094
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/test_specialization_inputs.cpp,a864249d3e62556d56f55e4b9af24d49b684b0cb6ae682aa84f0c4eb8e46ee42
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md,d9c6bb15fc9386845ad78f3b8c8a8fb8227ccb4ecd3dbeedb55bf03a378e47a5
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/greedy-input-maps-20261014.csv,ddda2669932b075ee3fbddc5df32abdf4f07e9a5394537db4aa280175dff9e02
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/px2-static-record-specialization-retains-pointer-btf.md,5a0402b4b24dd59c13466cf47686108b93be3e82c862d58323784c60f3ffb1a3
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/module-local-callback-closure.md,456a984cda6b21d33b1a70a79171c8f306ddd2b51612219a2bdb7bfca09d9365
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,9f8214bb68114dada3fd33cb9316d6229e70dfbce219319d3f1f1793ab3499eb
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-greedy-input-maps-20261014/parent-publication.json.gz,0,json,kernel_gitlink,e6c841aa0e8e2b0014bda500d5703645cdb7701f
+sc-greedy-input-maps-20261014:artifact-counts,0,json,regular_files,4
+sc-greedy-input-maps-20261014:artifact-counts,0,json,member_bytes,201823
+sc-greedy-input-maps-20261014:artifact-counts,0,json,extensions..gz,4
