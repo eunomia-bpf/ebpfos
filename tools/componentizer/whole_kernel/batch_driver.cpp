@@ -218,6 +218,7 @@ int main(int argc, char **argv) {
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
+    ebpfos::native_set::StaticDataIdentities storageIdentities(imagePath);
     auto typedInput=[&](Argument &argument)->std::optional<ebpfos::ContainerArgument> {
       if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
           argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
@@ -318,10 +319,15 @@ int main(int argc, char **argv) {
               }
               if(fieldInputs.count(&argument))break;
             }
-            if(!fieldInputs.count(&argument))
+            // Existing public allocations retain priority over new private
+            // objects, including an embedded public-object provider.
+            if(!fieldInputs.count(&argument))for(bool fileLocal:{false,true}) {
               for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
                 if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
-                for(auto storage:ebpfos::nativeStorageInputs(image.image,target)) {
+                for(auto storage:ebpfos::nativeStorageInputs(image.image,target,&storageIdentities)) {
+                  bool local=btf_var(image.image.type(storage.variable))->linkage==BTF_VAR_STATIC;
+                  if(local!=fileLocal || (local && (!storageObjectArguments.contains(&argument) ||
+                      argument.hasAttribute(Attribute::WriteOnly))))continue;
                   // An unused source declaration can name the same allocation;
                   // existing definitions and source uses stay untouched.
                   auto *existing=m->getNamedValue(storage.name);
@@ -342,8 +348,20 @@ int main(int argc, char **argv) {
                 storageObjectArguments.contains(&argument) && !argument.hasAttribute(Attribute::WriteOnly))
               for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
                 if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
-                for(auto member:ebpfos::nativeStorageMembers(image.image,target)) {
+                for(auto member:ebpfos::nativeStorageMembers(image.image,target,&storageIdentities)) {
                   auto &storage=member.storage;
+                  if((btf_var(image.image.type(storage.variable))->linkage==BTF_VAR_STATIC)!=fileLocal)continue;
+                  // Stock this_cpu_ptr gives typed structure capabilities.
+                  // A native array alias otherwise becomes read-only memory.
+                  // Address its element through the existing typed CPU area.
+                  auto *allocation=image.image.type(image.image.strip(storage.type,false));
+                  if(storage.perCpu && allocation && btf_is_array(allocation)) {
+                    auto area=ebpfos::cpuAreaView(image.image);
+                    auto offset=area ? ebpfos::cpuAreaOffset(image.image,*area,storage.name,storage.type):std::nullopt;
+                    if(!offset || *offset>UINT32_MAX-member.offset)continue;
+                    member.offset+=*offset;
+                    storage={"__percpu_area",area->variable,area->type,area->size,true};
+                  }
                   auto *existing=m->getNamedValue(storage.name);
                   auto *declaration=dyn_cast_or_null<GlobalVariable>(existing);
                   if((existing && (!declaration || !declaration->isDeclaration() ||
@@ -361,6 +379,8 @@ int main(int argc, char **argv) {
                 }
                 if(storageInputs.count(&argument))break;
               }
+              if(storageInputs.count(&argument))break;
+            }
           }
           continue;
         }

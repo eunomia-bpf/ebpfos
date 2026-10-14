@@ -1,0 +1,7 @@
+control,cases,result
+unique static ELF identity,34,"pass;includes ambiguous name,size,binding,section,TLS,undefined refusals"
+static storage metadata,12,3 paths;9 exclusions;public priority;legacy behavior preserved
+legacy storage metadata,17,4 accepted;13 excluded
+fixed-memory outputs,2,proc_exe_link and user_path_at ELF unchanged
+component ownership,1,userspace write EPERM
+separate native records,512,equal

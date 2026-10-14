@@ -517,3 +517,22 @@ entry's missing range. The candidate is neither attached nor executed; it adds
 zero replaceable functions. No guard, input clamp, private packet or annotation
 is substituted for compiled caller obligations. Raw compilation and actual
 refusal are retained in `results/rt-zone-entry-20261014-01/` and `-02/`.
+
+## File-local storage and per-CPU array inputs, 2026-10-14
+
+The [static native-storage comparison/CSVs](../../experiments/u-imports/static-native-storage-20261014/analysis.md)
+reuses the existing unique local ELF allocation check for permanent mutable
+BTF variables. Static linkage describes visibility, not lifetime; duplicate
+native names still cannot support name-based lookup. Keep existing public
+providers ahead of private choices and retain caller buffers for memory
+outputs. The initial candidate displaced a valid public embedded provider
+and exposed fixed-memory erasure at output interfaces.
+
+An actual per-CPU array alias also produced read-only memory from stock
+`bpf_this_cpu_ptr`, so it could not supply a typed timer-base argument. The
+corrected caller uses the original typed per-CPU area and exact element
+offset. A separate-native 512-record read control observes each CPU's actual
+timer-base CPU field. Admission of the original mutator remains load-only;
+neither this storage lifetime nor the observer proves a subsequently loaded
+pointer's lifetime or the subsystem's mutation protocol. Raw initial/final
+receipts stay under `results/u-static-native-storage-20261014/`.

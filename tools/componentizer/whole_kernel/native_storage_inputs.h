@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "../native_set/static_data_identity.h"
 #include "../idioms/percpu_area_types.h"
 #include "llvm/ADT/SmallVector.h"
 #include <set>
@@ -16,8 +17,8 @@ struct NativeStorageInput {
 // Select only complete mutable globals or original-layout CPU-area members;
 // pointer cells, init/exit allocations and duplicate names supply no input.
 inline llvm::SmallVector<NativeStorageInput,4> nativeStorageVariables(
-    BTF &image) {
-  llvm::SmallVector<NativeStorageInput,4> result;
+    BTF &image,const native_set::StaticDataIdentities *identities=nullptr) {
+  llvm::SmallVector<NativeStorageInput,4> result,local;
   std::set<unsigned> permanent;
   for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
     auto *section=image.type(id);if(!section || !btf_is_datasec(section))continue;
@@ -31,8 +32,9 @@ inline llvm::SmallVector<NativeStorageInput,4> nativeStorageVariables(
   auto cpu=cpuAreaView(image);
   for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
     auto *variable=image.type(id);
-    if(!variable || !btf_is_var(variable) ||
-        btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED)continue;
+    if(!variable || !btf_is_var(variable))continue;
+    bool fileLocal=btf_var(variable)->linkage==BTF_VAR_STATIC;
+    if(!fileLocal && btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED)continue;
     auto type=variable->type;bool qualified=false;
     while(auto *next=image.type(type)) {
       if(btf_is_const(next) || btf_is_type_tag(next)){qualified=true;break;}
@@ -46,16 +48,18 @@ inline llvm::SmallVector<NativeStorageInput,4> nativeStorageVariables(
     if(name.empty() || names.size()!=1)continue;
     bool perCpu=cpu && cpuAreaOffset(image,*cpu,name,variable->type).has_value();
     if(!perCpu && !permanent.count(id))continue;
-    result.push_back({name,id,variable->type,unsigned(bytes),perCpu});
+    if(fileLocal && (!identities || !identities->contains(name,bytes)))continue;
+    (fileLocal ? local : result).push_back({name,id,variable->type,unsigned(bytes),perCpu});
   }
-  return result;
+  // Retain every existing public-object choice before adding private ones.
+  result.append(local.begin(),local.end());return result;
 }
 inline llvm::SmallVector<NativeStorageInput,4> nativeStorageInputs(
-    BTF &image,unsigned target) {
+    BTF &image,unsigned target,const native_set::StaticDataIdentities *identities=nullptr) {
   llvm::SmallVector<NativeStorageInput,4> result;
   target=image.strip(target,false);auto *record=image.type(target);
   if(!record || !btf_is_struct(record) || !record->size)return result;
-  for(auto input:nativeStorageVariables(image))
+  for(auto input:nativeStorageVariables(image,identities))
     if(image.strip(input.type,false)==target)result.push_back(std::move(input));
   return result;
 }
@@ -94,10 +98,10 @@ inline std::optional<unsigned> nativeStorageMemberOffset(
   return {};
 }
 inline llvm::SmallVector<NativeStorageMember,4> nativeStorageMembers(
-    BTF &image,unsigned target) {
+    BTF &image,unsigned target,const native_set::StaticDataIdentities *identities=nullptr) {
   llvm::SmallVector<NativeStorageMember,4> result;
   auto *record=image.type(target);if(!record || !btf_is_struct(record) || !record->size)return result;
-  for(auto input:nativeStorageVariables(image)) {
+  for(auto input:nativeStorageVariables(image,identities)) {
     if(image.strip(input.type,false)==target)continue;
     if(auto offset=nativeStorageMemberOffset(image,input.type,target))
       result.push_back({std::move(input),*offset});

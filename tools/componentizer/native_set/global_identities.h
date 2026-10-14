@@ -1,37 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "read_globals.h"
-#include "llvm/Object/ELFObjectFile.h"
+#include "static_data_identity.h"
 
 namespace ebpfos::native_set {
-// BTF's static linkage does not prevent stock typed ksym resolution. Unlike
-// a global linker symbol, however, a private name can denote several image
-// allocations. Require one allocated, local data symbol of the actual extent
-// before preserving its address identity through that interface.
-inline bool uniqueStaticDataIdentity(const char *path,llvm::StringRef name,
-    uint64_t bytes) {
-  using namespace llvm;
-  if(!path || !*path || !bytes)return false;
-  auto image=object::ObjectFile::createObjectFile(path);
-  if(!image){consumeError(image.takeError());return false;}
-  auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
-  if(!elf || (elf->getEType()!=ELF::ET_EXEC && elf->getEType()!=ELF::ET_DYN))return false;
-  unsigned matches=0;
-  for(auto symbol:elf->symbols()) {
-    auto symbolName=symbol.getName();
-    if(!symbolName){consumeError(symbolName.takeError());return false;}
-    if(*symbolName!=name)continue;
-    if(++matches!=1)return false;
-    object::ELFSymbolRef native(symbol);
-    auto section=symbol.getSection();
-    if(!section){consumeError(section.takeError());return false;}
-    if(native.getBinding()!=ELF::STB_LOCAL || native.getELFType()!=ELF::STT_OBJECT ||
-       native.getSize()!=bytes || *section==elf->section_end())return false;
-    auto flags=object::ELFSectionRef(**section).getFlags();
-    if(!(flags&ELF::SHF_ALLOC) || (flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR)))return false;
-  }
-  return matches==1;
-}
 // Only the containing allocation is observed. Reuse the complete scalar/
 // pointer-cell layout comparison; pointee graphs are not accessed or called.
 // Nested aggregates and bitfields remain outside this address-only rule.
