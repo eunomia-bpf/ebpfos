@@ -1,0 +1,9 @@
+pattern,original_calls,compiled_comparisons,selected_keys,matched_keys,cap_shift_keys,bitmap_reads,outer_backedges,inner_backedges,counter_wrap_cases,errors,raw
+0,672,1344,7482,0,0,10042,7482,1164,0,0,results/proto-keyboard-select-20261014-02
+1,672,1344,7482,7482,0,10042,7482,1164,4,0,results/proto-keyboard-select-20261014-02
+2,672,1344,7482,7482,814,10042,7482,1164,0,0,results/proto-keyboard-select-20261014-02
+3,672,1344,7482,7482,814,10042,7482,1164,0,0,results/proto-keyboard-select-20261014-02
+4,672,1344,7482,4988,0,10042,7482,1164,0,0,results/proto-keyboard-select-20261014-02
+5,672,1344,7482,7482,7482,10042,7482,1164,4,0,results/proto-keyboard-select-20261014-02
+6,672,1344,7482,40,0,10042,7482,1164,0,0,results/proto-keyboard-select-20261014-02
+7,672,1344,7482,3734,394,10042,7482,1164,0,0,results/proto-keyboard-select-20261014-02

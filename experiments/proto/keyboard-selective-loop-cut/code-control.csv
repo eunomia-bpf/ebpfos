@@ -1,0 +1,15 @@
+object,section,bytes,equal,before_raw,after_raw
+0,.text,2704,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+0,syscall,32,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+1,.text,3136,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+1,syscall,32,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+2,.text,3088,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+2,syscall,32,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+native,.text,721,1,results/proto-keyboard-select-20261014-preflight,results/proto-keyboard-select-20261014-02
+0,.text,2704,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02
+0,syscall,32,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02
+1,.text,3136,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02
+1,syscall,32,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02
+2,.text,3088,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02
+2,syscall,32,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02
+native,.text,721,1,results/proto-keyboard-select-20261014-01,results/proto-keyboard-select-20261014-02

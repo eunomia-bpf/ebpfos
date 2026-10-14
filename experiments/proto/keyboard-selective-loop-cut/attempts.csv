@@ -1,0 +1,4 @@
+attempt,raw,outcome
+preflight,results/proto-keyboard-select-20261014-preflight,Both cut choices and SSA forwarding emit successfully; no guest
+01,results/proto-keyboard-select-20261014-01,Native completes; compiled output hits240s transport deadline; partial controller verdict10752/2/0 and named step logs recovered; no complete record report
+02,results/proto-keyboard-select-20261014-02,"Same native/BPF code; uncut logging6→4 and transport600s; complete separate native/BPF pair; first record report passes, expanded site-count audit corrected33/32 not32/31"

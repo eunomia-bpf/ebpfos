@@ -1,0 +1,4 @@
+variant,load_rc,instructions,jit_bytes,map_bytes,backend_stack_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,inner_loop_retained,cases,events,writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,24,48,0,2,2,0,1000001,1000000,46815,367,52,0,0,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,results/proto-keyboard-select-20261014-02
+1,0,393,1913,55328,16,216,21,2,0,2,1963,1000000,172,69,4,1,0,5376,272390,88132,69168,256,0,,results/proto-keyboard-select-20261014-02
+2,0,387,1885,55328,24,216,21,2,1,1,8740,1000000,812,105,4,1,1,5376,272390,88132,59856,256,0,,results/proto-keyboard-select-20261014-02
