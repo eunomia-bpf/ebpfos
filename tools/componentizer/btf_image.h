@@ -128,6 +128,23 @@ struct BTF {
     // Other distinct nodes require existing exact native equivalence.
     return false;
   }
+  // Scalar storage may have union alternatives, but none may contain a
+  // pointer representation. Shared by physical layout and write-span checks.
+  bool scalarStorage(unsigned id,std::set<unsigned> &active) const {
+    id=strip(id);
+    if(!id || !active.insert(id).second)return false;
+    auto *record=type(id);bool result=false;
+    if(record) {
+      if(btf_is_int(record) || btf_is_enum(record) || btf_is_enum64(record))result=true;
+      else if(btf_is_array(record))result=scalarStorage(btf_array(record)->type,active);
+      else if(btf_is_struct(record) || btf_is_union(record)) {
+        result=true;
+        for(unsigned i=0;i<btf_vlen(record) && result;++i)
+          result=scalarStorage(btf_members(record)[i].type,active);
+      }
+    }
+    active.erase(id);return result;
+  }
   std::vector<unsigned> find(unsigned kind, llvm::StringRef spelling) const {
     auto found = index.find({kind, spelling.str()});
     return found == index.end() ? std::vector<unsigned>{} : found->second;

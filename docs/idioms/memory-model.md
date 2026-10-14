@@ -322,6 +322,20 @@ inferred effective nullability stays conservative. No annotation was added.
 
 [Source-stage follow-up/CSV](../../experiments/u-imports/source-instruction-writers-20261012.md) recovers the same destinations before lowering by sharing the exact GS decoder and checked symbol/initializer binding. The first containing WK check had six-hub delta 0/0/0 and exposed this earlier stage gap. Source-table KVM controls clear the counter store, 59 host controls pass, compiler output stays identical and 1,024 fresh separate-native records match. No pointer value, phase, lifetime, non-null read or new annotation is inferred; original gains 0, next containing check pending.
 
+Source write authority follows each operation's actual storage span before
+instruction lowering. The shared MC decoder supplies a locked bit update's
+address and word width; a register index must be a proved constant inside
+that word. Scalar union access requires every alternative to be pointer-free.
+Bitfield access reuses the source mask proof for the current cell, complete
+changed fields and preserved other bits. A fixed zero-fill records scalar
+spans and whole pointer cells; padding, mixed pointer overlays and partial
+pointers remain refused. These declarations supply destination authority
+only. Every actual store still passes L1's type, value, nullability, address
+space and lifetime checks; no field read is promoted. The
+[complete three-function check/CSV](../../experiments/u-imports/scalar-storage-authority-20261014/analysis.md)
+gains two independent bodies/full loads with unchanged ELFs and2,048 matching
+separate-native records; containing WK acceptance remains pending. Annotations+0.
+
 ## Second extension: kfunc-style contracts for global functions
 
 Approved by the operator on 2026-10-12 ("去做"). Calls between compiled

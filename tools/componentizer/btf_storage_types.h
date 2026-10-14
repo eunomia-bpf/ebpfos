@@ -11,24 +11,6 @@ static bool matches(ImageTypes &types, Type *value, unsigned id) {
   return value->isIntegerTy(type->size*8) ||
       (btf_is_int(type) && btf_int_encoding(type)&BTF_INT_BOOL && value->isIntegerTy(1));
 }
-// A scalar union can use an alignment member followed by byte storage for a
-// larger alternative. This describes bytes, never a pointer representation.
-static bool scalarStorage(ImageTypes &types, unsigned id,
-                          DenseSet<unsigned> &seen) {
-  id=types.image.strip(id);
-  if (!id || !seen.insert(id).second)return false;
-  auto *type=types.image.type(id);
-  if (!type)return false;
-  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))return true;
-  if (btf_is_array(type))return scalarStorage(types,btf_array(type)->type,seen);
-  if (!btf_is_struct(type) && !btf_is_union(type))return false;
-  for (unsigned n=0;n<btf_vlen(type);++n) {
-    // Repeated scalar member types are independent branches, not cycles.
-    auto branch=seen;
-    if (!scalarStorage(types,btf_members(type)[n].type,branch))return false;
-  }
-  return true;
-}
 // Source VARs describe allocated storage, not a function's register ABI.
 // Check every physical field and array bound; LLVM may include explicit byte
 // padding and merge identified records with identical physical layouts.
@@ -82,8 +64,8 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
       if (!tail || !tail->getElementType()->isIntegerTy(8) || head.isScalable() ||
           layout->getElementOffset(1)!=head.getFixedValue() ||
           head.getFixedValue()+tail->getNumElements()!=uint64_t(bytes))return false;
-      DenseSet<unsigned> seen;
-      if (!scalarStorage(types,id,seen))return false;
+      std::set<unsigned> seen;
+      if (!types.image.scalarStorage(id,seen))return false;
     }
     for (unsigned i=0;i<btf_vlen(native);++i)
       if (!btf_member_bitfield_size(native,i) &&

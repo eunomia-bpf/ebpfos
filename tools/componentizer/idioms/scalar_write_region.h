@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../btf_image.h"
+#include <algorithm>
+#include <cstdint>
+
+namespace ebpfos {
+// Describe exactly the bytes written by a source scalar operation. Ordinary
+// crossed fields, bitfields and padding still refuse. Bitfield writes need
+// the existing maskedBitFields source proof, including preserved padding.
+inline bool scalarWriteRegion(const BTF &image,unsigned id,uint64_t offset,
+                              unsigned bytes,std::set<unsigned> &active) {
+  id=image.strip(id);auto *type=image.type(id);
+  int64_t size=type ? btf__resolve_size(image.data,id) : -1;
+  if(!type || !bytes || bytes>8 || size<=0 || offset>=uint64_t(size) ||
+      bytes>uint64_t(size)-offset)return false;
+  if(btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))return true;
+  if(!active.insert(id).second)return false;
+  bool result=false;
+  if(btf_is_array(type)) {
+    auto *array=btf_array(type);int64_t width=btf__resolve_size(image.data,array->type);
+    result=width>0 && offset/width<array->nelems && bytes<=uint64_t(width)-offset%width &&
+        scalarWriteRegion(image,array->type,offset%width,bytes,active);
+  } else if(btf_is_union(type)) {
+    std::set<unsigned> members;
+    if(image.scalarStorage(id,members))
+      for(unsigned i=0;i<btf_vlen(type) && !result;++i)
+        if(!btf_member_bit_offset(type,i) && !btf_member_bitfield_size(type,i))
+          result=scalarWriteRegion(image,btf_members(type)[i].type,offset,bytes,active);
+  } else if(btf_is_struct(type)) {
+    unsigned overlapping=0;
+    uint64_t begin=offset*8,end=begin+bytes*8;
+    for(unsigned i=0;i<btf_vlen(type);++i) {
+      auto field=btf_members(type)[i];uint64_t start=btf_member_bit_offset(type,i);
+      unsigned bits=btf_member_bitfield_size(type,i);
+      int64_t width=btf__resolve_size(image.data,field.type);if(width<=0)continue;
+      uint64_t finish=start+(bits ? bits : uint64_t(width)*8);
+      if(finish<=begin || start>=end)continue;
+      ++overlapping;
+      if(!bits && !(start%8) && start<=begin && finish>=end)
+        result=scalarWriteRegion(image,field.type,offset-start/8,bytes,active);
+    }
+    result &= overlapping==1;
+  }
+  active.erase(id);return result;
+}
+} // namespace ebpfos

@@ -7,7 +7,9 @@
 namespace asm_lifter {
 // LOCK BTS/BTR/BTC change one naturally aligned word. CF is that same
 // atomic operation's old bit, not a reload that can race another CPU.
-inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
+struct LockedBitWriteFootprint { Value *memory; unsigned bytes; };
+inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly,
+                                     LockedBitWriteFootprint *footprint=nullptr) {
   if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
       assembly->canThrow() || call->getNumOperandBundles() ||
       assembly->getDialect()!=InlineAsm::AD_ATT) return false;
@@ -57,6 +59,19 @@ inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
   if (!memory || !memory->getType()->isPointerTy() ||
       memory->getType()->getPointerAddressSpace())
     return false;
+  Value *index=nullptr;
+  const auto &encoded=instruction.getOperand(5);
+  if (encoded.isReg()) {
+    index=boundRegister(encoded.getReg());
+    if (!index || !index->getType()->isIntegerTy(bits)) return false;
+  } else if (!encoded.isImm()) return false;
+  if(footprint) {
+    // Register bit-string indices can select another word. The source table
+    // names this word only when the actual constant index stays inside it.
+    auto *constant=index ? dyn_cast<ConstantInt>(index) : nullptr;
+    if(index && (!constant || constant->getValue().uge(bits)))return false;
+    *footprint={memory,bits/8};return true;
+  }
   bool native=sourceMemoryAlignment(memory,call,bits/8).value()<bits/8;
   unsigned descriptor=0;
   if (native) {
@@ -77,12 +92,6 @@ inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
     }
     if (!scalarMemory) return false;
   }
-  Value *index=nullptr;
-  const auto &encoded=instruction.getOperand(5);
-  if (encoded.isReg()) {
-    index=boundRegister(encoded.getReg());
-    if (!index || !index->getType()->isIntegerTy(bits)) return false;
-  } else if (!encoded.isImm()) return false;
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   Type *word=builder.getIntNTy(bits);
   Value *bit=nullptr;

@@ -539,3 +539,10 @@ Its initial global writer and renamed version also correctly refuse missing
 per-function write authority. Static source calls retain their real typed
 entry context; separate component objects keep original source symbols.
 Raw attempts01–14 and both image attempts remain in the linked analysis.
+
+The [scalar authority scope/CSV](../../experiments/u-imports/scalar-storage-authority-20261014/analysis.md)
+finds a launch-record mismatch: a wrapper copies QEMU arguments and changes
+1024MiB to4096MiB, while the helper later records the untouched original list.
+Mutate the shared launch list so the receipt contains the effective arguments;
+the final same-object three-function pair repeats with4096MiB correctly
+recorded. Initial logs remain separately named and supply no final receipt.

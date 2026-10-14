@@ -6,6 +6,8 @@
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
 #include "atomic_memory_footprint.h"
+#include "scalar_write_region.h"
+#include "bitfield_writes.h"
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
 #include "image_nonnull_arguments.h"
@@ -13,6 +15,7 @@
 #include "image_global_pointer_cells.h"
 #include "container_argument_contracts.h"
 #include "../plan/asm_lifter.h"
+#include "../plan/mc_locked_bit_update.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Dominators.h"
@@ -49,6 +52,13 @@ static std::optional<asm_lifter::MemoryMoveFootprint> sourceMemoryStore(Instruct
   asm_lifter::MemoryMoveFootprint result{};
   if (!assembly || !asm_lifter::liftMemoryMove(call,assembly,nullptr,&result) )
     return std::nullopt;
+  return result;
+}
+static std::optional<asm_lifter::LockedBitWriteFootprint> sourceLockedBitStore(Instruction &instruction) {
+  auto *call=dyn_cast<CallInst>(&instruction);
+  auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
+  asm_lifter::LockedBitWriteFootprint result{};
+  if(!assembly || !asm_lifter::liftLockedMemoryBitUpdate(call,assembly,&result))return {};
   return result;
 }
 // A declaration names one scalar member and precisely the source access span.
@@ -1001,6 +1011,8 @@ int main(int argc,char **argv) {
         cpuAddress=store->address;
       } else if (auto source=sourceMemoryStore(instruction)) {
         destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
+      } else if(auto source=sourceLockedBitStore(instruction)) {
+        destination=source->memory;sourceBytes=source->bytes;atomic=true;isVolatile=true;
       } else if (auto bits=ebpfos::lockedBitsFootprint(instruction,image)) {
         destination=bits->address;value=bits->mask;sourceBytes=bits->bytes;
         atomic=true;isVolatile=true;
@@ -1009,6 +1021,36 @@ int main(int argc,char **argv) {
         atomic=true;isVolatile=true;
       }
       if (!destination) continue;
+      // A fixed source zero-fill writes its complete span. Name only the
+      // scalar bytes and whole pointer cells in that span; L1 still checks
+      // the actual store's value, nullability, type and lifetime. Padding and
+      // pointer overlays receive no authority. This changes no memset IR.
+      if(loadTable)if(auto *set=dyn_cast<MemSetInst>(&instruction)) {
+        auto *fill=dyn_cast<ConstantInt>(set->getValue());
+        auto *length=dyn_cast<ConstantInt>(set->getLength());
+        if(fill && fill->isZero() && length && length->getValue().isIntN(32))
+          for(auto binding:loadingBindings(destination,function,signature,image)) {
+            auto *object=image.type(binding.root);uint64_t count=length->getZExtValue();
+            if(!object || !btf_is_struct(object) || binding.offset<0 ||
+                uint64_t(binding.offset)>object->size || count>object->size-binding.offset)continue;
+            uint64_t offset=0;
+            while(offset<count) {
+              unsigned accepted=0;
+              for(unsigned width:{8U,4U,2U,1U}) {
+                if(width>count-offset)continue;
+                std::set<unsigned> active;
+                bool scalar=ebpfos::scalarWriteRegion(image,binding.root,binding.offset+offset,width,active);
+                active.clear();
+                auto pointer=scalarLeaf(image,binding.root,binding.offset+offset,width,active,true);
+                if(scalar || (width==module->getDataLayout().getPointerSize(0) && pointer.reason.empty())) {
+                  accepted=width;break;
+                }
+              }
+              if(accepted)loadDeclarations.emplace(binding.root,binding.offset+offset,accepted);
+              offset+=accepted ? accepted : 1;
+            }
+          }
+      }
       // LLVM can combine adjacent source u64 stores into one fixed vector.
       // BPF emits its lanes as ordinary 64-bit stores. Preserve every lane's
       // destination authority without inventing stored-value facts.
@@ -1030,8 +1072,8 @@ int main(int argc,char **argv) {
       // The loading table describes destinations, not stored-value facts.
       // A pointer-typed or integer-representation store may name a pointer
       // field, but L1 still checks its actual value, lifetime and nullability.
-      // No partial pointer, union, unknown/erased destination or bulk write
-      // obtains authority from this path.
+      // Partial pointers and pointer overlays retain their refusals. Scalar
+      // overlays and bitfield RMWs use their separate checked source views.
       if (loadTable && bytes && (sourceBytes || (value &&
           (value->getType()->isIntegerTy() || value->getType()->isPointerTy()))) &&
           !isa<AllocaInst>(getUnderlyingObject(destination))) {
@@ -1041,7 +1083,12 @@ int main(int argc,char **argv) {
           auto scalar=scalarLeaf(image,binding.root,binding.offset,bytes,active);
           active.clear();
           auto pointer=scalarLeaf(image,binding.root,binding.offset,bytes,active,true);
-          if (scalar.reason.empty() || (pointer.reason.empty() && bytes==module->getDataLayout().getPointerSize(0)))
+          active.clear();
+          bool storage=ebpfos::scalarWriteRegion(image,binding.root,binding.offset,bytes,active);
+          auto *sourceStore=dyn_cast<StoreInst>(&instruction);
+          bool preserved=sourceStore && source_writes::maskedBitFields(
+              image.data,binding.root,binding.offset,*sourceStore).has_value();
+          if (scalar.reason.empty() || storage || preserved || (pointer.reason.empty() && bytes==module->getDataLayout().getPointerSize(0)))
             loadDeclarations.emplace(binding.root,binding.offset,bytes);
           }
         }

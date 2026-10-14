@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "scalar_write_region.h"
+#include <cstdio>
+#include <cstdlib>
+using namespace ebpfos;
+int main(int argc,char **argv) {
+  if(argc!=2)return 1;
+  auto *data=btf__new_empty();if(!data)return 1;
+  int u8=btf__add_int(data,"u8",1,0),u16=btf__add_int(data,"u16",2,0);
+  int u32=btf__add_int(data,"u32",4,0),u64=btf__add_int(data,"u64",8,0);
+  int pointer=btf__add_ptr(data,u64);
+  int bytes=btf__add_struct(data,"bytes",2);
+  btf__add_field(data,"a",u8,0,0);btf__add_field(data,"b",u8,8,0);
+  int overlay=btf__add_union(data,"overlay",2);
+  btf__add_field(data,"parts",bytes,0,0);btf__add_field(data,"all",u16,0,0);
+  int pointerOverlay=btf__add_union(data,"pointer_overlay",8);
+  btf__add_field(data,"bits",u64,0,0);btf__add_field(data,"pointer",pointer,0,0);
+  int nested=btf__add_struct(data,"nested",16);
+  btf__add_field(data,"value",u64,0,0);btf__add_field(data,"alias",pointerOverlay,64,0);
+  int nestedOverlay=btf__add_union(data,"nested_overlay",16);
+  btf__add_field(data,"nested",nested,0,0);btf__add_field(data,"all",u64,0,0);
+  int full=btf__add_struct(data,"full",4);
+  btf__add_field(data,"a",u32,0,3);btf__add_field(data,"b",u32,3,5);
+  int hole=btf__add_struct(data,"hole",4);
+  btf__add_field(data,"a",u32,0,3);btf__add_field(data,"b",u32,3,4);
+  int halves=btf__add_struct(data,"halves",8);
+  btf__add_field(data,"a",u32,0,0);btf__add_field(data,"b",u32,32,0);
+  int array=btf__add_array(data,u32,overlay,2);
+  int empty=btf__add_union(data,"empty",8);
+  __u32 size=0;const void *raw=btf__raw_data(data,&size);
+  auto *output=std::fopen(argv[1],"wb");if(!output || std::fwrite(raw,1,size,output)!=size)return 1;
+  std::fclose(output);btf__free(data);BTF image(argv[1]);if(!image.data)return 1;
+  unsigned cases=0;
+  auto check=[&](unsigned type,uint64_t offset,unsigned width,bool expected) {
+    std::set<unsigned> active;bool actual=scalarWriteRegion(image,type,offset,width,active);
+    if(actual!=expected || !active.empty()) {
+      std::fprintf(stderr,"region type=%u offset=%llu width=%u actual=%d expected=%d\n",
+          type,(unsigned long long)offset,width,actual,expected);std::exit(2);
+    }
+    ++cases;
+  };
+  check(overlay,0,1,true);check(overlay,1,1,true);check(overlay,0,2,true);
+  check(overlay,1,2,false);check(overlay,0,4,false);
+  check(pointerOverlay,0,8,false);check(pointerOverlay,0,1,false);
+  check(nestedOverlay,0,8,false);check(nestedOverlay,0,1,false);
+  check(nested,0,8,true);check(nested,8,8,false);
+  check(full,0,1,false);check(full,1,1,false);check(full,0,4,false);
+  check(hole,0,1,false);check(halves,0,4,true);check(halves,4,4,true);
+  check(halves,0,8,false);check(array,0,2,true);check(array,2,2,true);
+  check(array,1,2,false);check(pointer,0,8,false);check(u64,0,8,true);
+  check(u64,0,0,false);check(u64,0,9,false);check(empty,0,1,false);
+  std::printf("SCALAR_WRITE_REGION cases=%u pointer_overlays_refused=1 padding_refused=1\n",cases);
+}

@@ -66,7 +66,8 @@ def main():
     rows,table=analyze('fields')
     loading=list(csv.DictReader((out/'fields-load.tsv').open(),delimiter='\t'))
     assert {r['function'] for r in loading}=={r['function'] for r in table} | {
-        'pointer_write','pointer_bits','global_write','global_atomic','dynamic_write'},loading
+        'pointer_write','pointer_bits','global_write','global_atomic','dynamic_write','union_write'},loading
+    assert [(r['offset'],r['size']) for r in loading if r['function']=='union_write']==[('32','4')]
     for name in ('pointer_write','pointer_bits'):
         assert [(r['offset'],r['size']) for r in loading if r['function']==name]==[('24','8')]
     assert [(r['offset'],r['size']) for r in loading if r['function']=='dynamic_write']==[('8','4'),('12','4')]

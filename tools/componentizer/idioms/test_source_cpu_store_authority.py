@@ -56,6 +56,7 @@ void unknown_base(struct state *p){asm volatile("movb $7,%%gs:%0":"=m"(p->byte))
 '''
     expected['pointer_null'] = expected['pointer_bits'] = [(16,8)]
     expected['ordinary'] = [(0,1)]
+    expected['union_store'] = [(24,4)]
     native = 'typedef unsigned char byte_t; typedef unsigned int word_t;\n' + PREFIX.replace('unsigned char byte, neighbor;', 'byte_t byte; unsigned char neighbor;').replace('unsigned int word;', 'word_t word;', 1)
     (out/'native.c').write_text(native)
     (out/'source.c').write_text(source)
@@ -83,7 +84,7 @@ void unknown_base(struct state *p){asm volatile("movb $7,%%gs:%0":"=m"(p->byte))
     run('wrong-layout-btf',['clang-18','-target','bpf','-O1','-g','-c',out/'wrong-layout.c','-o',out/'wrong-layout.o'])
     run('wrong-layout',[args.tool.resolve(),'--input',out/'source.bc','--btf',out/'wrong-layout.o','--table',out/'wrong-layout.scalar','--load-table',out/'wrong-layout.fields','--report',out/'wrong-layout.sites'])
     assert len((out/'wrong-layout.fields').read_text().splitlines()) == 1
-    print(json.dumps(dict(controls=21,source_stores=11,exclusions=10,
+    print(json.dumps(dict(controls=21,source_stores=12,exclusions=9,
         source_ir_unchanged=True,repeat_tables_equal=True,pointer_facts_not_promoted=True)))
 
 if __name__ == '__main__':

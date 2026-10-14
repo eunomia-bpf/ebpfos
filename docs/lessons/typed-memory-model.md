@@ -591,3 +591,11 @@ All152 source controls preserve that distinction. The nineteen-root check adds
 no admission; open assembly/callback callers and stored lifetimes remain
 obligations. A partial NULL exclusion must not become an incoming non-null
 contract, and an empty ordinary callback caller list cannot prove one.
+
+The [scalar storage authority follow-up/CSV](../../experiments/u-imports/scalar-storage-authority-20261014/analysis.md)
+recovers six omitted source write spans with identical original bytecode and
+gains two of three bodies/full loads. Existing bitfield masks must prove
+preserved neighbors, and every scalar union alternative must exclude pointers.
+A zero-fill's destination authority does not waive pointer-value/nullability
+checks. Rcu_qs then exposes its maybe-NULL RCU-node argument; the store repair
+provides no lifetime or field-read promotion.
