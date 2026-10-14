@@ -1,0 +1,310 @@
+kind,group,function,id,argument,record,group_size,changed_objects,old_verdict,new_verdict,source_bytes,native_bytes,layout_matches,detail,evidence
+candidate_object,native_pointee,arch_do_signal_or_restart,750,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT ksignal must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,put_task_stack,2717,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vm_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,get_task_exe_file,2730,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,mm_release,2733,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__cleanup_sighand,2735,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,copy_signal,2743,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__x64_sys_clone,2759,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kernel_clone_args must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,unshare_files,2769,,,69,0,rejected,not_run,,,,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,kernel_wait4,2941,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT wait_opts must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__sigqueue_free,3172,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT ucounts must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,restore_altstack,3256,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT sigaltstack must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__x64_sys_rt_sigaction,3260,,,69,0,rejected,not_run,,,,"arg#1 pointer type STRUCT k_sigaction must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,switch_task_namespaces,3900,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT nsproxy must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,prepare_creds,3982,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,pick_task_fair,4456,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,set_next_task_idle,4742,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,woken_wake_function,4753,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__wake_up_bit,4755,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,autoremove_wake_function,4798,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,down_read_killable,5003,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,down_read,5006,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,rcu_gp_kthread_wake,5801,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,timekeeping_update_from_shadow,6415,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT timekeeper must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,tick_handle_periodic,6570,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,futex_hash_free,6641,,,69,0,rejected,not_run,,,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,filemap_get_entry,10844,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,truncate_inode_pages_final,11182,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,shmem_free_fc,11406,,,69,0,rejected,not_run,,,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,shmem_alloc_inode,11413,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,strndup_user,11436,,,69,0,rejected,not_run,,,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,pcpu_find_block_fit,11652,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,pcpu_chunk_refresh_hint,11662,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__vma_start_write,11896,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vma_exclude_readers_state must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,vm_area_alloc,11917,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,vm_area_dup,11918,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,vm_normal_page,11926,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,free_pgtables,11987,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,ptep_clear_flush,12156,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,folio_add_new_anon_rmap,12212,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT pglist_data must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,vma_complete,12352,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,vma_shrink,12356,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,do_vmi_align_munmap,12357,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,vma_modify_flags,12364,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vma_merge_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,find_mergeable_anon_vma,12377,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,fput,12858,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,fput_close_sync,12880,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,fput_close,12881,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,generic_fillattr,12968,,,69,0,not_checked,not_run,,,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__do_pipe_flags,13071,,,69,0,rejected,not_run,,,,"arg#0 pointer type PTR  must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,do_pipe2,13073,,,69,0,rejected,not_run,,,,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__legitimize_path,13105,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,handle_dots,13108,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,path_put,13117,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,do_getname,13138,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,d_lru_del,13296,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__d_free,13300,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,d_lru_add,13318,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,d_find_any_alias,13339,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT lockref must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,d_invalidate,13350,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,d_alloc,13360,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT super_block must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,free_inode_nonrcu,13472,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,dup_fd,13555,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,exit_files,13558,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT files_struct must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,lookup_mnt,13652,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,copy_fs_struct,14197,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,proc_alloc_inode,14482,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,get_vfs_caps_from_disk,15043,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,__x64_sys_getrandom,18395,,,69,0,rejected,not_run,,,,"arg#0 pointer type STRUCT iov_iter must point to scalar, or struct with scalar",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,native_pointee,get_random_bytes_user,18396,,,69,0,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/v-object-use-screen-20261014/census.json.gz
+candidate_object,scalar,__default_send_IPI_dest_field,2081,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,apic_ack_edge,2134,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,arch_uprobe_clear_state,2293,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,set_mm_exe_file,2728,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,kill_orphaned_pgrp,2916,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,flush_sigqueue_mask,3166,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,flush_sigqueue,3186,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__dequeue_signal,3188,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,wq_worker_running,3497,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,wq_worker_sleeping,3498,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,set_cred_ucounts,3990,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,update_rq_clock,4297,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,set_task_max_allowed_capacity,4485,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pick_next_entity,4505,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,thread_group_cputime,4678,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,swake_up_locked,4775,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,hrtimer_reprogram,6340,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,update_vsyscall,6604,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,delayed_uprobe_remove,10727,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,shmem_file_read_iter,11362,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,shmem_file_splice_read,11366,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,shmem_getattr,11386,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pcpu_chunk_relocate,11654,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pcpu_next_md_free_region,11663,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pcpu_next_fit_region,11677,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,vma_interval_tree_insert,11803,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,vma_interval_tree_insert_after,11809,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,anon_vma_interval_tree_insert,11810,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,unmap_vmas,11991,,,65,1,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__anon_vma_prepare,12191,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__put_anon_vma,12192,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,unlink_anon_vmas,12195,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,vma_prepare,12351,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,unlink_file_vma_batch_process,12372,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,alloc_from_pcs,12611,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,file_init_path,12870,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,would_dump,13000,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,put_arg_page,13007,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,unshare_sighand,13017,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,path_get,13120,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,file_f_owner_release,13249,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__d_instantiate,13323,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__d_lookup_unhash,13330,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,d_set_mounted,13374,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__put_unused_fd,13535,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,file_close_fd_locked,13552,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,put_files_struct,13557,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,do_close_on_exec,13562,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,fdget_pos,13566,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,find_filesystem,13581,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,namespace_unlock,13606,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,make_visible,13656,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,__unlock_mount,13681,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,page_cache_pipe_buf_release,14152,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,page_cache_pipe_buf_confirm,14157,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pidfs_add_pid,14329,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pidfs_remove_pid,14331,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,task_dump_owner,14504,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,pid_revalidate,14516,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,name_to_int,14684,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,tty_update_time,17573,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,uart_write,18115,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,uart_write_room,18118,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,uart_start,18125,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+candidate_object,scalar,devtmpfs_get_tree,19103,,,65,0,rejected,not_run,,,,WK181433 invalid mem access 'scalar',results/v-object-use-screen-20261014/scalar-census.json.gz
+named_layout,native_pointee,arch_do_signal_or_restart,750,0,pt_regs,,,,,168,168,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,put_task_stack,2717,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,get_task_exe_file,2730,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,mm_release,2733,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__cleanup_sighand,2735,0,sighand_struct,,,,,2080,2080,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,copy_signal,2743,1,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__x64_sys_clone,2759,0,pt_regs,,,,,168,168,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__sigqueue_free,3172,0,sigqueue,,,,,80,80,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,restore_altstack,3256,0,sigaltstack,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__x64_sys_rt_sigaction,3260,0,pt_regs,,,,,168,168,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,switch_task_namespaces,3900,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,switch_task_namespaces,3900,1,nsproxy,,,,,72,72,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,pick_task_fair,4456,0,rq,,,,,2944,2944,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,set_next_task_idle,4742,0,rq,,,,,2944,2944,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,set_next_task_idle,4742,1,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,woken_wake_function,4753,0,wait_queue_entry,,,,,40,40,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__wake_up_bit,4755,0,wait_queue_head,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,autoremove_wake_function,4798,0,wait_queue_entry,,,,,40,40,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,down_read_killable,5003,0,rw_semaphore,,,,,32,32,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,down_read,5006,0,rw_semaphore,,,,,32,32,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,tick_handle_periodic,6570,0,clock_event_device,,,,,256,256,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,futex_hash_free,6641,0,mm_struct,,,,,1216,1216,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,truncate_inode_pages_final,11182,0,address_space,,,,,152,152,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,shmem_free_fc,11406,0,fs_context,,,,,144,144,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,pcpu_find_block_fit,11652,0,pcpu_chunk,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,pcpu_chunk_refresh_hint,11662,0,pcpu_chunk,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__vma_start_write,11896,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vm_area_alloc,11917,0,mm_struct,,,,,1216,1216,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vm_area_dup,11918,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vm_normal_page,11926,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,free_pgtables,11987,0,mmu_gather,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,free_pgtables,11987,1,unmap_desc,,,,,72,72,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,ptep_clear_flush,12156,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,folio_add_new_anon_rmap,12212,0,folio,,,,,256,256,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,folio_add_new_anon_rmap,12212,1,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vma_complete,12352,0,vma_prepare,,,,,72,72,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vma_complete,12352,1,vma_iterator,,,,,88,88,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vma_complete,12352,2,mm_struct,,,,,1216,1216,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vma_shrink,12356,0,vma_iterator,,,,,88,88,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vma_shrink,12356,1,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,do_vmi_align_munmap,12357,0,vma_iterator,,,,,88,88,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,vma_modify_flags,12364,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,find_mergeable_anon_vma,12377,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,fput,12858,0,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,fput_close_sync,12880,0,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,fput_close,12881,0,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,generic_fillattr,12968,1,inode,,,,,504,504,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,generic_fillattr,12968,2,kstat,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__do_pipe_flags,13071,1,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__legitimize_path,13105,0,path,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,handle_dots,13108,0,nameidata,,,,,240,240,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,path_put,13117,0,path,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,d_lru_del,13296,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__d_free,13300,0,callback_head,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,d_lru_add,13318,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,d_find_any_alias,13339,0,inode,,,,,504,504,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,d_invalidate,13350,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,d_alloc,13360,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,free_inode_nonrcu,13472,0,inode,,,,,504,504,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,dup_fd,13555,0,files_struct,,,,,704,704,0,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,dup_fd,13555,1,fd_range,,,,,8,8,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,exit_files,13558,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,lookup_mnt,13652,0,path,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,copy_fs_struct,14197,0,fs_struct,,,,,56,56,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,get_vfs_caps_from_disk,15043,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,get_vfs_caps_from_disk,15043,1,cpu_vfs_cap_data,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,__x64_sys_getrandom,18395,0,pt_regs,,,,,168,168,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,native_pointee,get_random_bytes_user,18396,0,iov_iter,,,,,40,40,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,apic_ack_edge,2134,0,irq_data,,,,,56,56,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,arch_uprobe_clear_state,2293,0,mm_struct,,,,,1216,1216,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,set_mm_exe_file,2728,0,mm_struct,,,,,1216,1216,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,set_mm_exe_file,2728,1,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,kill_orphaned_pgrp,2916,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,flush_sigqueue_mask,3166,1,sigpending,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,flush_sigqueue,3186,0,sigpending,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__dequeue_signal,3188,0,sigpending,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__dequeue_signal,3188,2,kernel_siginfo,,,,,48,48,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__dequeue_signal,3188,3,sigqueue,,,,,80,80,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,wq_worker_running,3497,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,wq_worker_sleeping,3498,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,set_cred_ucounts,3990,0,cred,,,,,136,136,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,update_rq_clock,4297,0,rq,,,,,2944,2944,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,set_task_max_allowed_capacity,4485,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pick_next_entity,4505,0,rq,,,,,2944,2944,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pick_next_entity,4505,1,cfs_rq,,,,,256,256,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,thread_group_cputime,4678,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,thread_group_cputime,4678,1,task_cputime,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,swake_up_locked,4775,0,swait_queue_head,,,,,24,24,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,hrtimer_reprogram,6340,0,hrtimer,,,,,80,80,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,update_vsyscall,6604,0,timekeeper,,,,,304,304,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_file_read_iter,11362,0,kiocb,,,,,48,48,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_file_read_iter,11362,1,iov_iter,,,,,40,40,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_file_splice_read,11366,0,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_file_splice_read,11366,2,pipe_inode_info,,,,,168,168,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_getattr,11386,0,mnt_idmap,,,,,0,136,0,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_getattr,11386,1,path,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,shmem_getattr,11386,2,kstat,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pcpu_chunk_relocate,11654,0,pcpu_chunk,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pcpu_next_md_free_region,11663,0,pcpu_chunk,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pcpu_next_fit_region,11677,0,pcpu_chunk,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,vma_interval_tree_insert,11803,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,vma_interval_tree_insert,11803,1,rb_root_cached,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,vma_interval_tree_insert_after,11809,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,vma_interval_tree_insert_after,11809,1,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,vma_interval_tree_insert_after,11809,2,rb_root_cached,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,anon_vma_interval_tree_insert,11810,0,anon_vma_chain,,,,,64,64,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,anon_vma_interval_tree_insert,11810,1,rb_root_cached,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,unmap_vmas,11991,0,mmu_gather,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,unmap_vmas,11991,1,unmap_desc,,,,,72,72,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__anon_vma_prepare,12191,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__put_anon_vma,12192,0,anon_vma,,,,,88,88,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,unlink_anon_vmas,12195,0,vm_area_struct,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,vma_prepare,12351,0,vma_prepare,,,,,72,72,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,unlink_file_vma_batch_process,12372,0,unlink_vma_file_batch,,,,,72,72,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,alloc_from_pcs,12611,0,kmem_cache,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,file_init_path,12870,0,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,file_init_path,12870,1,path,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,file_init_path,12870,2,file_operations,,,,,272,272,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,would_dump,13000,0,linux_binprm,,,,,408,408,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,would_dump,13000,1,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,put_arg_page,13007,0,page,,,,,64,64,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,unshare_sighand,13017,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,path_get,13120,0,path,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,file_f_owner_release,13249,0,file,,,,,168,160,0,source-only:f_ebpfos_route,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__d_instantiate,13323,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__d_instantiate,13323,1,inode,,,,,504,504,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__d_lookup_unhash,13330,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,d_set_mounted,13374,0,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__put_unused_fd,13535,0,files_struct,,,,,704,704,0,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,file_close_fd_locked,13552,0,files_struct,,,,,704,704,0,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,put_files_struct,13557,0,files_struct,,,,,704,704,0,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,do_close_on_exec,13562,0,files_struct,,,,,704,704,0,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,make_visible,13656,0,mount,,,,,312,312,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,__unlock_mount,13681,0,pinned_mountpoint,,,,,32,32,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,page_cache_pipe_buf_release,14152,1,pipe_buffer,,,,,40,40,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,page_cache_pipe_buf_confirm,14157,1,pipe_buffer,,,,,40,40,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pidfs_add_pid,14329,0,pid,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pidfs_remove_pid,14331,0,pid,,,,,128,128,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,task_dump_owner,14504,0,task_struct,,,,,2368,2368,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,pid_revalidate,14516,2,dentry,,,,,192,192,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,name_to_int,14684,0,qstr,,,,,16,16,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,tty_update_time,17573,0,tty_struct,,,,,616,616,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,uart_write,18115,0,tty_struct,,,,,616,616,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,uart_write_room,18118,0,tty_struct,,,,,616,616,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,uart_start,18125,0,tty_struct,,,,,616,616,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+named_layout,scalar,devtmpfs_get_tree,19103,0,fs_context,,,,,144,144,1,,results/v-object-use-screen-20261014/layout-census.json.gz
+canonical_native_record,,,,,file,,,,,168,,,18 members; last f_ebpfos_route@160,results/v-object-use-screen-20261014/canonical-native-file.json.gz
+canonical_native_record,,,,,file,,,,,160,,,17 members; last f_ref@152,results/v-object-use-screen-20261014/canonical-native-file.json.gz
+native_return,,mas_find,,,function,,,,,,,,mas_find,results/v-object-use-screen-20261014/unmap-native-return.json.gz
+native_return,,mas_find,,,function_id,,,,,,,,48546,results/v-object-use-screen-20261014/unmap-native-return.json.gz
+native_return,,mas_find,,,prototype_id,,,,,,,,19067,results/v-object-use-screen-20261014/unmap-native-return.json.gz
+native_return,,mas_find,,,return_type,,,,,,,,4,results/v-object-use-screen-20261014/unmap-native-return.json.gz
+native_return,,mas_find,,,return_kind,,,,,,,,2,results/v-object-use-screen-20261014/unmap-native-return.json.gz
+native_return,,mas_find,,,pointee,,,,,,,,0,results/v-object-use-screen-20261014/unmap-native-return.json.gz
+regression_readback,,find_task_by_pid_ns,3565,,,,,not_checked,not_run,,,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/wk-busybox-open-scope-20261014T181433Z/per-function.jsonl.gz
+regression_readback,,cputime_adjust,4530,,,,,not_checked,not_run,,,,"R2 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/wk-busybox-open-scope-20261014T181433Z/per-function.jsonl.gz
+regression_readback,,mmap_action_prepare,11440,,,,,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/wk-busybox-open-scope-20261014T181433Z/per-function.jsonl.gz
+regression_readback,,find_mergeable_anon_vma,12377,,,,,rejected,not_run,,,,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar",results/wk-busybox-open-scope-20261014T181433Z/per-function.jsonl.gz
+regression_readback,,prep_new_page,12427,,,,,not_checked,not_run,,,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",results/wk-busybox-open-scope-20261014T181433Z/per-function.jsonl.gz
+summary,,,,,native_group,,,,,,,,69,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,native_objects_changed,,,,,,,,0,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,scalar_group,,,,,,,,65,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,scalar_objects_changed,,,,,,,,1,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,changed_function,,,,,,,,unmap_vmas,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,instructions_unchanged,,,,,,,,True,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,kvm_calls,,,,,,,,0,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,new_admissions_claimed,,,,,,,,0,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,candidate_landed,,,,,,,,False,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,source_file_bytes,,,,,,,,168,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,native_file_bytes,,,,,,,,160,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,source_only_tail,,,,,,,,f_ebpfos_route,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,archive_bytes,,,,,,,,181290858,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,image,,,,,,,,fd75117ab8d10276aa3774371bbf6ec8428de7baa66cb36872ea2e9914d62a21,results/v-object-use-screen-20261014/summary.json.gz
+summary,,,,,source,,,,,,,,af5131125 plus 86c1a3c03/3340f092c changes,results/v-object-use-screen-20261014/summary.json.gz
+actual_first_stop,scalar,unmap_vmas,11991,1,unmap_desc,,0,rejected,not_run,,,,first@8 -> scalar R0 at15; dereference at17. Candidate changes argument0 only; mas_find call32 is later,results/v-object-use-screen-20261014/unmap-first-stop.json.gz
