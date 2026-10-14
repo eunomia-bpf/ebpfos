@@ -11,6 +11,16 @@ the preliminary arm receives no causal credit or admission claim.
 
 A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
 
+The [SC incoming-span follow-up/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
+traces all 62 actual pointer inputs in the same complete 20-body per-CPU scope.
+Three of the leading writer's five actuals already classify as data; its two
+embedded-metadata paths reach `free_percpu`'s unresolved chunk-pointer merge.
+Changing the callee's nominal record rule would hide that input. Recover its
+actual producer domains before treating thirteen scalar member stores as a
+closed effect. This host diagnostic reads the retained exact assembly blob;
+no target set, compilation, admission or differential gain is measured.
+
+
 The [read-only object follow-up/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)
 changes eight arguments in WK's scalar-failure cluster. Its shared control gains
 an actual typed BTF view, but the older outlined-reader ABI also passes 64 native
