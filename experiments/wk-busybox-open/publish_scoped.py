@@ -348,9 +348,10 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
            for s, c in ranked for o in sorted(o for ss, cc, o in groups if (ss, cc) == (s, c))])
     blockers = coverage['blocking_callees']
     table(output / 'blocking-callees.csv', ['callee', 'functions', 'state', 'cause', 'owner'], blockers)
+    uncompiled = uncompiled_blockers(blockers, by_name)
     table(output / 'uncompiled-callees.csv',
           ['callee', 'functions', 'cause', 'owner', 'source_edge_state'],
-          uncompiled_blockers(blockers, by_name))
+          uncompiled)
     counts = dict(roots=1012, compiled=result['compiled'], own_body_admitted=result['admitted'],
         closure_complete=result['closure_complete'], failed_own_bodies=1012-result['admitted'],
         admitted_but_unclosed=result['admitted']-result['closure_complete'],
@@ -413,9 +414,14 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         line += ' Path blockers (overlapping): ' + '; '.join(
             f"`{row['callee']}` {row['functions']} ({row['state']})"
             for row in blockers[:3]) + '.'
+    if uncompiled:
+        line += ' Uncompiled callees: ' + '; '.join(
+            f"`{row['callee']}` {row['functions']} ({row['owner']})"
+            for row in uncompiled[:3]) + '.'
     status = ROOT / 'experiments/wk-whole-kernel/STATUS.md'
     lines = [text for text in status.read_text().splitlines()
-             if not text.startswith(('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:'))]
+             if not text.startswith(('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
+                                     'Path blockers (overlapping):'))]
     # Fit the one-page status by sharing an existing prose paragraph separator.
     position = next(i for i, text in enumerate(lines) if text.startswith('BusyBox worklist'))
     lines.insert(position, line)

@@ -1,0 +1,15 @@
+metric,value
+scoped_label_present_before,True
+scoped_label_at_line_start_before,False
+scoped_label_at_line_start_after,True
+initial_module_only_tests,0
+hub_board_controls,4
+publisher_controls,18
+host_controls,22
+host_clang_btf_fixture_compiles,1
+kvm_calls,0
+status_lines_after,40
+status_words_after,699
+previous_publisher_pid,1877048
+publisher_pid,1919487
+compiler_inputs_unchanged,True

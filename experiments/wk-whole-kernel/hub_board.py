@@ -4,6 +4,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
+MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:', 'BusyBox worklist')
 HUBS = {
     '_copy_from_user': 'P',
     'copy_from_kernel_nofault': 'V (U storage)',
@@ -52,7 +53,9 @@ def merge(text, board):
         for i in range(1, len(lines)-1):
             if (not lines[i] and lines[i-1] and lines[i+1]
                     and not lines[i-1].startswith(('#', '|', '<'))
-                    and not lines[i+1].startswith(('#', '|', '<'))):
+                    and not lines[i+1].startswith(('#', '|', '<'))
+                    and not lines[i-1].startswith(MEASUREMENT_LABELS)
+                    and not lines[i+1].startswith(MEASUREMENT_LABELS)):
                 lines[i-1:i+2] = [lines[i-1]+' '+lines[i+1]]
                 break
         else: break

@@ -39,3 +39,19 @@ class HubBoard(unittest.TestCase):
         self.assertIn('| cause 0 | 20 | U |', result)
         self.assertNotIn('| cause 9 |', result)
         self.assertIn('| codegen: unimplemented opcode | 0 | U |', result)
+
+    def test_compaction_keeps_measurement_labels_available_to_later_publishers(self):
+        board = dict(rows=[], note='Scoped only.')
+        text = '# Batch\n\n| Field | Value |\n|---|---|\n'
+        text += '\n'.join(f'| field {n} | observed |' for n in range(32))
+        text += ('\n\nFrozen checkpoint remains pending.\n\n'
+                 'Scoped open boundary BusyBox: measured 78/1012.\n\n'
+                 'Pending scoped BusyBox: next image running.\n\n'
+                 'BusyBox worklist: full union and owner counts.\n')
+        result = merge(text, board)
+        lines = result.splitlines()
+        self.assertTrue(any(line.startswith('Scoped open boundary BusyBox:') for line in lines))
+        self.assertTrue(any(line.startswith('Pending scoped BusyBox:') for line in lines))
+        self.assertTrue(any(line.startswith('BusyBox worklist:') for line in lines))
+        self.assertNotIn('Frozen checkpoint remains pending. Scoped open', result)
+        self.assertEqual(result.count(START), 1)

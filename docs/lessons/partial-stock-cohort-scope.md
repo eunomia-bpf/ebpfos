@@ -310,3 +310,13 @@ metadata uses `input.image`, with `input.image.bzImage` added in the final phase
 All 18 host controls pass; saved real-root replay recovers 756/783 compilations
 and all 27 V losses without compiler or KVM calls. Compressed evidence is in
 `results/wk-busybox-open-scope-20261014T125904Z/root-publish-controls/`.
+
+The [STATUS label regression/CSV](../history/wk-runs/wk-status-labels-20261014.md)
+recurs at report retention: visual compaction merged a measured BusyBox result
+into the preceding paragraph, so prefix-based publishers could no longer find
+it. Keep result, pending-scope and worklist labels on their own lines while
+compacting prose; cohort updates replace old blocker counts and retain the
+current uncompiled ranking. All 22 host controls pass. The first direct test
+module invocation executed no tests; corrected unittest discovery executes the
+four hub controls. Actual before/after texts and both invocations are retained
+in `results/wk-busybox-open-scope-20261014T125904Z/status-marker-controls/`.

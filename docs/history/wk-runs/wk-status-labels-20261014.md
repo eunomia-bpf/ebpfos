@@ -1,0 +1,9 @@
+# Preserve measured STATUS labels during compaction
+
+The automatic joined-root report exposed an existing layout bug: the 40-line compactor merged the `Scoped open boundary BusyBox:` result into the preceding frozen-checkpoint paragraph. Its text remained visible, but the subsequent full/scoped publishers select that measurement by its line-start label and could no longer find it. The actual before/after STATUS texts are retained compressed under `results/wk-busybox-open-scope-20261014T125904Z/status-marker-controls/`.
+
+Compaction now keeps the result, pending-scope and BusyBox-worklist labels on their own lines. The restored current STATUS remains 40 lines and about 700 words. The final scoped publisher also replaces the previous separate blocker paragraph and includes the current uncompiled-callee rank alongside broader unchecked-body/binding blockers, avoiding stale counts after a cohort update. The whole-image and scoped counts, compiler inputs, guest limits and admission flags are unchanged.
+
+All **22 host controls pass**: four hub-board controls, including the crowded STATUS regression, plus the eighteen current publisher controls. One real Clang BTF fixture is compiled by the latter suite; **zero KVM calls**. The initial direct invocation only loaded the hub test module and ran no tests because that module has no script entry point; its empty output is preserved. Corrected unittest discovery executes all four controls. [Key counts](wk-status-labels-20261014.csv).
+
+Raw commands, source snapshots, observation, test output and waiting-publisher restart are in the cited controls directory. Only the waiting result publisher restarted. Both compilation controllers remain active, the next scope's root compilation remains **756/1,012 with 0 gains/0 losses**, and its own-body admission and closure are pending. This change protects report retention and adds no execution or admission claim.
