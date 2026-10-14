@@ -71,6 +71,12 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
                        check=True, capture_output=True)
         subprocess.run([work / 'differential'], check=True)
         checks.append('4096 generic host result-and-store comparisons')
+        assert 'metadata i64 poison,' in text and 'metadata ptr %0,' in text
+        check('killed erased debug value is not an argument value',
+              body=text.replace('metadata i64 poison,', 'metadata !{},'), exported=True)
+        killed = '\n'.join(line.replace('metadata ptr %0,', 'metadata !{},')
+                           if '@llvm.dbg.value(' in line else line for line in text.splitlines())
+        check('killed live debug value cannot establish a formal map', body=killed)
         check('live source argument contract remapped', definition=base+'NATIVE_ARG(helper, 1, "__nonnull")\n', exported=True)
         assert 'NATIVE_ARG(__ebpfos_native_abi_helper, 0, "__nonnull")' in (work / 'fragment.def').read_text()
         check('erased contracted formal refuses', definition=base+'NATIVE_ARG(helper, 0, "__scalar")\n')

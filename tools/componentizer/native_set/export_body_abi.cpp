@@ -187,7 +187,8 @@ int main(int argc, char **argv) {
     if (mapping) for (Instruction &instruction : instructions(*body))
       if (auto *value = dyn_cast<DbgValueInst>(&instruction)) {
         auto *variable = value->getVariable();
-        if (variable->getScope() != scope || !variable->getArg() || value->getNumVariableLocationOps() != 1) continue;
+        if (variable->getScope() != scope || !variable->getArg() ||
+            value->getNumVariableLocationOps() != 1 || !value->getValue()) continue;
         auto *argument = dyn_cast<Argument>(value->getValue()); uint64_t mask = ~uint64_t(0);
         if (!value->getExpression()->getElements().empty()) {
           if (!native->getDataLayout().isLittleEndian() || !registerFragment(*value, argument, mask)) continue;

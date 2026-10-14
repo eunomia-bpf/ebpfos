@@ -4,6 +4,15 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [retained scalar-formal bulk/CSVs](../../experiments/p-asm-files/native-live-inputs-20261014.md)
+finds a killed debug location with a single metadata operand but no LLVM value:
+`va_alloc` crashed in `dyn_cast<Argument>`. Check the actual value before
+collecting an argument or register fragment; a killed live formal cannot supply
+a mapping. Two generic controls distinguish an erased killed value from a
+missing live input. Raw: `results/p-native-live-inputs-20261014/`;29 host controls
+pass. The existing export rule registers3 entries, gains2 of3 scoped compilations,
+and leaves caller admission to WK.
+
 The [completed WK preparation/CSV](../history/wk-runs/wk-load-preparation-20261013.md)
 records the sole remaining linked preparation stop: the independently emitted
 `ebpfos_kprog_component_filter` reaches real six-argument KOperation emitter

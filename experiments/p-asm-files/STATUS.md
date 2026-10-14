@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Retained scalar-formal bulk/CSVs](native-live-inputs-20261014.md):3 exports/3 BusyBox
+callers, compilation0→2/no losses; leading blocker244 paths. KVM5,628 IDs
+register, all5,625 prior BTF graphs/native payloads unchanged. No per-entry
+differentials;29 generic host controls. Admission WK pending. WK image
+`.build/p-native-binding-bulk-20261014/live-inputs/image`,
+`native-live-inputs-20261014.def`; use queued concrete-formal compiler.
+V keeps caller/pointee typing;SC keeps code-value/indirect closure.
+
 [Constant native formals/CSVs](native-constant-formals-20261014.md):13 complete source
 interfaces/17 BusyBox callers, compilation0→7/no losses; leading crng path244.
 One generic ABI family24,576 KVM pairs/24 host controls pass; admission WK pending.

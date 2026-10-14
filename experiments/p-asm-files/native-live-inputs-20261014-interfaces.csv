@@ -1,0 +1,7 @@
+function,status,native_symbol,source_arguments,physical_arguments,reason
+alloc_from_pcs,exported,__ebpfos_native_abi_alloc_from_pcs,3,1,
+free_to_pcs,exported,__ebpfos_native_abi_free_to_pcs,3,2,
+switch_hrtimer_base,exported,__ebpfos_native_abi_switch_hrtimer_base,3,2,
+sched_use_asym_prio,refused,,,,no complete live-formal mapping with only erased scalar formals
+va_alloc,refused,,,,no complete live-formal mapping with only erased scalar formals
+__tlb_remove_folio_pages_size,refused,,,,no complete live-formal mapping with only erased scalar formals

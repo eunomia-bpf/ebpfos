@@ -1,0 +1,27 @@
+metric,value
+screened_interfaces,6
+registered_exports,3
+affected_callers,3
+compiled_before,0
+compiled_after,2
+newly_compiled,2
+compilation_losses,0
+newly_admitted,WK pending
+busybox_denominator,1012
+leading_overlapping_busybox_paths,244
+host_controls,29
+existing_generic_host_pairs,8192
+native_entry_tests,0
+new_family_differentials,0
+original_native_definitions_unchanged,3
+previous_native_btf_graphs_unchanged,5625
+native_ids,5628
+kvm_family_pairs,0
+kvm_rc,0
+bpf_execution,False
+entry_tests,0
+original_alloc_sections,26115
+original_alloc_sections_unchanged,True
+bzImage,1bf055bf419e975d51968ff08dfe23eab55c4cce79d70614ea479be1a3c34af7
+vmlinux,d1a259a8d98ca2c6ae923bd822dec1742b4c76f7ac6d4d8ef21652e4c0aebacd
+definition,59e68b6bb5495c6ff48d04b322748d9a7c530d865ed2d8fad6db6b82ba0d4c22

@@ -1,0 +1,4 @@
+function,busybox_paths_blocked,compiled_before,compiled_after,newly_compiled,bpf_instructions,remaining_stop,newly_admitted
+hrtimer_start_range_ns,243,False,False,False,,LLVM ERROR: native function __traceiter_hrtimer_start: unmaterialized native function address in global initializer __tracepoint_hrtimer_start,WK pending
+slab_free,1,False,True,True,20,,WK pending
+slab_alloc_node,244,False,True,True,67,,WK pending
