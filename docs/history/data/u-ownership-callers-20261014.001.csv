@@ -1,0 +1,587 @@
+member,line_in_preview,record,key,value
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions.length,19
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[0].arguments.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[0].arguments[0].calls.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[0].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[0].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[0].arguments[0].reason,open-call-uses
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[0].function,____fput
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls.length,9
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[0].caller,kmem_cache_alloc_bulk_noprof
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[0].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[0].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[0].source_guard,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[1].caller,kmem_cache_alloc_bulk_noprof
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[1].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[1].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[1].source_guard,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[2].caller,rcu_free_sheaf_nobarn
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[2].operand,"  %3 = load ptr, ptr %2, align 8, !dbg !2839121"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[3].caller,kmem_cache_prefill_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[3].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[4].caller,__kmem_cache_alloc_bulk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[4].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[4].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[4].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[5].caller,kmem_cache_return_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[5].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[5].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[5].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[5].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[6].caller,kmem_cache_return_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[6].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[6].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[6].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[6].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[7].caller,rcu_free_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[7].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[7].operand,"  %3 = load ptr, ptr %2, align 8, !dbg !2839130"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[7].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[7].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[8].caller,barn_shrink
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[8].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[8].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[8].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].calls[8].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[0].reason,unproved-caller
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls.length,9
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[0].caller,kmem_cache_alloc_bulk_noprof
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[0].operand,"  %90 = getelementptr ptr, ptr %3, i64 %86, !dbg !2839375"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[1].caller,kmem_cache_alloc_bulk_noprof
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[1].operand,ptr %3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[2].caller,rcu_free_sheaf_nobarn
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[2].operand,"  %10 = getelementptr inbounds %struct.slab_sheaf, ptr %0, i64 0, i32 4, !dbg !2839136"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[3].caller,kmem_cache_prefill_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[3].operand,"  %129 = getelementptr inbounds %struct.slab_sheaf, ptr %115, i64 0, i32 4, !dbg !2839526"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[4].caller,__kmem_cache_alloc_bulk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[4].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[4].operand,ptr %3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[4].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[5].caller,kmem_cache_return_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[5].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[5].operand,"  %18 = getelementptr inbounds %struct.slab_sheaf, ptr %2, i64 0, i32 4, !dbg !2839174"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[5].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[5].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[6].caller,kmem_cache_return_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[6].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[6].operand,"  %67 = getelementptr inbounds %struct.slab_sheaf, ptr %38, i64 0, i32 4, !dbg !2839281"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[6].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[6].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[7].caller,rcu_free_sheaf
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[7].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[7].operand,"  %28 = getelementptr inbounds %struct.slab_sheaf, ptr %0, i64 0, i32 4, !dbg !2839173"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[7].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[7].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[8].caller,barn_shrink
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[8].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[8].operand,"  %39 = getelementptr inbounds %struct.slab_sheaf, ptr %32, i64 0, i32 4, !dbg !2839275"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[8].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].calls[8].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].index,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].arguments[1].reason,unproved-caller
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[1].function,__kmem_cache_free_bulk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls.length,9
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[0].caller,do_wait
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[0].operand,"  %15 = getelementptr inbounds %struct.signal_struct, ptr %14, i64 0, i32 5, !dbg !2839197"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[1].caller,__request_region
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[1].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[1].operand,"@muxed_resource_wait = internal global %struct.wait_queue_head { %struct.spinlock zeroinitializer, %struct.list_head { ptr getelementptr (i8, ptr @muxed_resource_wait, i64 8), ptr getelementptr (i8, ptr @muxed_resource_wait, i64 8) } }, align 8, !dbg !80735"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[2].caller,ebpfos_fops_bridge_poll
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[2].operand,ptr %1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[3].caller,__pollwait
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[3].operand,ptr %1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[4].caller,d_alloc_parallel
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[4].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[4].operand,"  %193 = load ptr, ptr %192, align 8, !dbg !2839718"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[4].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[5].caller,n_tty_read
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[5].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[5].operand,"  %127 = getelementptr inbounds %struct.tty_struct, ptr %0, i64 0, i32 28, !dbg !2839506"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[5].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[5].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[6].caller,n_tty_write
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[6].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[6].operand,"  %29 = getelementptr inbounds %struct.tty_struct, ptr %0, i64 0, i32 27, !dbg !2839209"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[6].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[6].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[7].caller,paste_selection
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[7].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[7].operand,"  %15 = getelementptr inbounds %struct.vc_data, ptr %4, i64 0, i32 36, !dbg !2839159"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[7].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[7].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[8].caller,uart_ioctl
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[8].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[8].operand,"  %181 = getelementptr inbounds %struct.tty_port, ptr %6, i64 0, i32 9, !dbg !2839851"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[8].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].calls[8].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls.length,9
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[0].caller,do_wait
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[0].operand,"  %8 = getelementptr inbounds %struct.wait_opts, ptr %0, i64 0, i32 6, !dbg !2839164"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[1].caller,__request_region
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[1].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[1].operand,"  %6 = alloca %struct.wait_queue_entry, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[2].caller,ebpfos_fops_bridge_poll
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[2].operand,"  %26 = getelementptr inbounds %struct.ebpfos_fops_bridge, ptr %20, i64 0, i32 2, !dbg !2839200"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[3].caller,__pollwait
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[3].operand,"  %49 = getelementptr inbounds %struct.poll_table_entry, ptr %40, i64 0, i32 2, !dbg !2839262"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[4].caller,d_alloc_parallel
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[4].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[4].operand,"  %4 = alloca %struct.wait_queue_entry, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[4].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[5].caller,n_tty_read
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[5].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[5].operand,"  %11 = alloca %struct.wait_queue_entry, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[5].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[5].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[6].caller,n_tty_write
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[6].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[6].operand,"  %5 = alloca %struct.wait_queue_entry, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[6].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[6].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[7].caller,paste_selection
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[7].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[7].operand,"  %2 = alloca %struct.wait_queue_entry, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[7].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[7].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[8].caller,uart_ioctl
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[8].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[8].operand,"  %4 = alloca %struct.wait_queue_entry, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[8].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].calls[8].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].arguments[1].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[2].function,add_wait_queue
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[3].arguments.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[3].arguments[0].calls.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[3].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[3].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[3].arguments[0].reason,open-call-uses
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[3].function,delayed_put_pid
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[0].caller,open_exec
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[0].operand,"  %2 = tail call fastcc ptr @do_getname_kernel(ptr noundef %0) #293, !dbg !2839137"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[1].caller,alloc_bprm
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[1].operand,ptr %1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].arguments[0].reason,unproved-caller
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[4].function,do_open_execat
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments.length,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls.length,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[0].caller,vfs_truncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[0].operand,"  %13 = load volatile ptr, ptr %12, align 8, !dbg !2839142"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[1].caller,do_ftruncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[1].operand,"  %54 = load volatile ptr, ptr %53, align 8, !dbg !2839273"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[2].caller,path_openat
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[2].operand,"  %235 = load volatile ptr, ptr %234, align 8, !dbg !2839600"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls.length,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[0].caller,vfs_truncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[0].operand,"  %39 = load ptr, ptr %3, align 8, !dbg !2839234"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[1].caller,do_ftruncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[1].operand,"  %5 = load ptr, ptr %4, align 8, !dbg !2839131"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[2].caller,path_openat
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[2].operand,"  %359 = load ptr, ptr %342, align 8, !dbg !2842423"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[1].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls.length,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[0].caller,vfs_truncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[0].operand,ptr null
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[0].source_origin,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[1].caller,do_ftruncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[1].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[2].caller,path_openat
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[2].operand,"  %9 = tail call ptr @alloc_empty_file(i32 noundef %4, ptr noundef %8) #294, !dbg !2839159"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].index,4
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].arguments[2].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[5].function,do_truncate
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[6].arguments.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[6].function,flush_thread
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls.length,9
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[0].caller,__x64_sys_setpriority
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[0].operand,"  %83 = phi ptr [ %72, %76 ], [ %79, %78 ], [ %72, %70 ], !dbg !2839318"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[1].caller,__x64_sys_getpriority
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[1].operand,"  %85 = phi ptr [ %74, %78 ], [ %81, %80 ], [ %74, %72 ], !dbg !2839341"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[2].caller,set_user
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[2].operand,"  %8 = load ptr, ptr %7, align 8, !dbg !2839125"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[3].caller,put_cred_rcu
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[3].operand,"  %21 = load ptr, ptr %20, align 8, !dbg !2839308"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[4].caller,bpf_prog_load
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[4].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[4].operand,"  %408 = load ptr, ptr %407, align 8, !dbg !2839976"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[4].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[5].caller,__bpf_prog_put_rcu
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[5].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[5].operand,"  %35 = load ptr, ptr %34, align 8, !dbg !2839182"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[5].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[5].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[6].caller,rb_free_rcu
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[6].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[6].operand,"  %4 = load ptr, ptr %3, align 8, !dbg !2839122"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[6].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[6].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[7].caller,alloc_pipe_info
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[7].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[7].operand,"  %6 = load ptr, ptr %5, align 8, !dbg !2839132"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[7].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[7].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[8].caller,free_pipe_info
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[8].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[8].operand,"  %10 = load ptr, ptr %2, align 8, !dbg !2839175"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[8].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].calls[8].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[7].function,free_uid
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls.length,4
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[0].caller,pid_getattr
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[0].operand,"  %13 = load ptr, ptr %12, align 16, !dbg !2839149"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[1].caller,proc_pid_permission
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[1].operand,"  %7 = load ptr, ptr %6, align 16, !dbg !2839138"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[2].caller,proc_pid_lookup
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[2].operand,"  %10 = load ptr, ptr %9, align 16, !dbg !2839148"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[3].caller,proc_pid_readdir
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[3].operand,"  %9 = load ptr, ptr %8, align 16, !dbg !2839155"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[0].reason,unproved-caller
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls.length,4
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[0].caller,pid_getattr
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[0].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[0].operand,"  %23 = getelementptr i8, ptr %21, i64 -1208, !dbg !2839223"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[0].source_guard,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[1].caller,proc_pid_permission
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[1].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[1].operand,"  %10 = tail call ptr @get_pid_task(ptr noundef %9, i32 noundef 0) #293, !dbg !2839167"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[1].source_guard,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[2].caller,proc_pid_lookup
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[2].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[2].operand,"  %12 = tail call ptr @find_task_by_pid_ns(i32 noundef %4, ptr noundef %11) #293, !dbg !2839173"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[2].source_guard,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[3].caller,proc_pid_readdir
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[3].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[3].operand,"  %34 = phi ptr [ %56, %53 ], [ %32, %27 ]"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].inferred,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].arguments[1].reason,all-callers-nonnull
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[8].function,has_pid_permissions
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[9].arguments.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[9].function,invoke_rcu_core
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[10].arguments.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[10].function,irq_exit_rcu
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls.length,5
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[0].caller,mt_destroy_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[0].operand,"  %87 = load ptr, ptr @maple_node_cache, align 8, !dbg !2839396"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[1].caller,mt_destroy_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[1].operand,"  %203 = load ptr, ptr @maple_node_cache, align 8, !dbg !2839570"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[2].caller,mt_free_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[2].operand,"  %26 = load ptr, ptr @maple_node_cache, align 8, !dbg !2839183"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[3].caller,mt_free_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[3].operand,"  %84 = load ptr, ptr @maple_node_cache, align 8, !dbg !2839264"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[4].caller,mas_dup_free
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[4].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[4].operand,"  %186 = load ptr, ptr @maple_node_cache, align 8, !dbg !2839481"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].calls[4].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls.length,5
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[0].caller,mt_destroy_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[0].operand,"  %54 = phi ptr [ %168, %.loopexit12 ], [ %30, %44 ], !dbg !2839308"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[0].source_origin,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[1].caller,mt_destroy_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[1].operand,"  %.lcssa49 = phi ptr [ %168, %.loopexit12 ], !dbg !2839310"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[1].source_origin,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[2].caller,mt_free_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[2].operand,"  %22 = phi ptr [ %14, %7 ], [ %67, %.backedge ], !dbg !2839125"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[2].source_origin,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[3].caller,mt_free_walk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[3].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[3].operand,"  %82 = phi ptr [ %0, %80 ], [ %79, %78 ], [ %77, %76 ], [ %75, %74 ], [ null, %72 ], !dbg !2839251"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[3].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[3].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[4].caller,mas_dup_free
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[4].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[4].operand,"  %184 = phi ptr [ %169, %168 ], [ %175, %177 ]"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[4].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].calls[4].source_origin,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].index,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].arguments[1].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[11].function,kmem_cache_free_bulk
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].calls.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].calls[0].caller,notify_change
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].calls[0].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].calls.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].calls[0].caller,notify_change
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].calls[0].operand,"  %6 = load ptr, ptr %5, align 8, !dbg !2839131"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].arguments[1].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[12].function,may_setattr
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[13].arguments.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[13].function,mlock_drain_local
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[14].arguments.length,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[14].function,perf_event_task_tick
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls.length,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[0].caller,release_task
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[0].operand,"  %266 = getelementptr inbounds %struct.pid, ptr %30, i64 0, i32 5, !dbg !2839915"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[1].caller,proc_flush_pid
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[1].operand,"  %2 = getelementptr inbounds %struct.pid, ptr %0, i64 0, i32 5, !dbg !2839119"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[2].caller,drop_sysctl_table
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[2].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[2].operand,"  %23 = getelementptr inbounds %struct.ctl_table_header, ptr %0, i64 0, i32 7, !dbg !2839210"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls.length,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[0].caller,release_task
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[0].operand,"  %267 = getelementptr inbounds %struct.pid, ptr %30, i64 0, i32 2, !dbg !2839916"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[1].caller,proc_flush_pid
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[1].operand,"  %3 = getelementptr inbounds %struct.pid, ptr %0, i64 0, i32 2, !dbg !2839120"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[2].caller,drop_sysctl_table
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[2].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[2].operand,"@sysctl_lock = internal global %struct.spinlock zeroinitializer, align 4, !dbg !1993222"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[2].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].calls[2].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].arguments[1].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[15].function,proc_invalidate_siblings_dcache
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[0].caller,serial8250_default_handle_irq
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[0].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[1].caller,serial8250_tx_threshold_handle_irq
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[1].operand,ptr %0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].index,0
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].arguments[0].reason,open-physical-callers
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[16].function,serial8250_handle_irq
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments.length,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[0].caller,ksys_unshare
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[0].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[0].operand,"  %2 = alloca ptr, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[1].caller,unshare_files
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[1].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[1].operand,"  %1 = alloca ptr, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].inferred,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].arguments[0].reason,all-callers-nonnull
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[17].function,unshare_fd
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[0].caller,vfs_fstatat
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[0].operand,"  %14 = phi ptr [ %12, %11 ], [ %8, %7 ], [ null, %9 ], !dbg !2839150"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[1].caller,do_statx
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[1].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[1].operand,ptr %1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].index,1
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[0].reason,unproved-caller
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls.length,2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[0].caller,vfs_fstatat
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[0].nonnull,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[0].operand,ptr %2
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[0].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[0].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[1].caller,do_statx
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[1].nonnull,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[1].operand,"  %6 = alloca %struct.kstat, align 8"
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[1].source_guard,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].calls[1].source_origin,true
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].index,3
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].inferred,false
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].arguments[1].reason,unproved-caller
+u-ownership-callers-20261014/source-callers.json.gz,0,json,functions[18].function,vfs_statx
+u-ownership-callers-20261014/source-callers.json.gz,0,json,inferred,1224
+u-ownership-callers-20261014/source-callers.json.gz,0,json,rounds,12
+u-ownership-callers-20261014:artifact-counts,0,json,regular_files,3
+u-ownership-callers-20261014:artifact-counts,0,json,member_bytes,2402
+u-ownership-callers-20261014:artifact-counts,0,json,extensions..gz,3

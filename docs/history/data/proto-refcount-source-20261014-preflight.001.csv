@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+proto-refcount-source-20261014-preflight/refcount_inc_not_zero-strip.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-refcount-source-20261014-preflight/work/raw.bc"", ""-o"", ""results/proto-refcount-source-20261014-preflight/work/source.bc""], ""rc"": 0}"
+proto-refcount-source-20261014-preflight/refcount_inc_not_zero-strip.log.gz,1,json_log_field,rc,0
+proto-refcount-source-20261014-preflight/refcount_inc_not_zero-strip.log.gz,1,field,passes,"globaldce"","
+proto-refcount-source-20261014-preflight/try_get_uprobe-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=try_get_uprobe"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-refcount-source-20261014-preflight/work/raw.bc""], ""rc"": 0}"
+proto-refcount-source-20261014-preflight/try_get_uprobe-extract.log.gz,1,json_log_field,rc,0
+proto-refcount-source-20261014-preflight/try_get_uprobe-extract.log.gz,1,field,func,"try_get_uprobe"","
+proto-refcount-source-20261014-preflight/refcount_inc_not_zero-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--recursive"", ""--func=refcount_inc_not_zero"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-refcount-source-20261014-preflight/work/raw.bc""], ""rc"": 0}"
+proto-refcount-source-20261014-preflight/refcount_inc_not_zero-extract.log.gz,1,json_log_field,rc,0
+proto-refcount-source-20261014-preflight/refcount_inc_not_zero-extract.log.gz,1,field,func,"refcount_inc_not_zero"","
+proto-refcount-source-20261014-preflight/try_get_uprobe-strip.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-refcount-source-20261014-preflight/work/raw.bc"", ""-o"", ""results/proto-refcount-source-20261014-preflight/work/source.bc""], ""rc"": 0}"
+proto-refcount-source-20261014-preflight/try_get_uprobe-strip.log.gz,1,json_log_field,rc,0
+proto-refcount-source-20261014-preflight/try_get_uprobe-strip.log.gz,1,field,passes,"globaldce"","
+proto-refcount-source-20261014-preflight:artifact-counts,0,json,regular_files,8
+proto-refcount-source-20261014-preflight:artifact-counts,0,json,member_bytes,10695
+proto-refcount-source-20261014-preflight:artifact-counts,0,json,extensions..gz,8

@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,original_raw,results/proto-acpi-argument-steps-20261014-02
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,scope,exact existing controller/objects and native oracle;serial-export timeout600 seconds;no rebuild or native rerun
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,artifacts.control,38896dd2af148a45ed6711ad8a69096f2116f3de22aa9361217fd51d813c6a8e
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,artifacts.oracle.bin.z,c3aa986be5f2683ffa55c2965f49cee1100c1c6a323505485a509a2b22169df2
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,artifacts.0.o,a944b3591b23772e5b54f1c8259652946ff1c02b1dca2416a68e520d75341875
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,artifacts.1.o,904b77af3ac7975d353ec84ba71ad3879878a68b827df599a53331aacc7aa5c9
+proto-acpi-argument-steps-20261014-03/context.json.gz,0,json,artifacts.16.o,d2c2e71e01c7f3807d89e7910ffe3102e93fdf11822f4d4497d0e36fd439e089
+proto-acpi-argument-steps-20261014-03/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/acpi-argument-verified-steps/retry.py"", line 19, in main"
+proto-acpi-argument-steps-20261014-03/failure.log.gz,5,observation,text,"File ""/workspaces/repository/experiments/proto/acpi-argument-verified-steps/guest.py"", line 35, in guest"
+proto-acpi-argument-steps-20261014-03/failure.log.gz,8,observation,text,NameError: name 'hashlib' is not defined. Did you forget to import 'hashlib'
+proto-acpi-argument-steps-20261014-03:artifact-counts,0,json,regular_files,6
+proto-acpi-argument-steps-20261014-03:artifact-counts,0,json,member_bytes,6365
+proto-acpi-argument-steps-20261014-03:artifact-counts,0,json,extensions..gz,6

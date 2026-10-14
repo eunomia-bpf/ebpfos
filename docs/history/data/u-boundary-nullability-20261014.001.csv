@@ -1,0 +1,1252 @@
+member,line_in_preview,record,key,value
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,load_instructions,26
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,verifier_log_bytes,4273
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-2767-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,load_instructions,56
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,verifier_log_bytes,10525
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-10546-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,load_instructions,125
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,verifier_log_bytes,14969
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12619-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,load_instructions,75
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,verifier_log_bytes,13232
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12741-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,.length,40
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[0].id,1292
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[0].function,flush_thread
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[0].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[0].sha256,706bb1ca5f5b41dbbf77298d8e983ec32101de71a7d335dedfda5dc70255fdf8
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[1].id,1292
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[1].function,flush_thread
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[1].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[1].sha256,706bb1ca5f5b41dbbf77298d8e983ec32101de71a7d335dedfda5dc70255fdf8
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[2].id,2767
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[2].function,unshare_fd
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[2].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[2].sha256,1d245abbf95e84e4a5f0f3233d6adeff11949d87675922780f7ff3b81c9e57f0
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[3].id,2767
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[3].function,unshare_fd
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[3].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[3].sha256,1d245abbf95e84e4a5f0f3233d6adeff11949d87675922780f7ff3b81c9e57f0
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[4].id,3000
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[4].function,irq_exit_rcu
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[4].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[4].sha256,208160b5ca1ec86a731ef02a59fabf185b04d57b977697a67c7926a978fcff70
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[5].id,3000
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[5].function,irq_exit_rcu
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[5].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[5].sha256,208160b5ca1ec86a731ef02a59fabf185b04d57b977697a67c7926a978fcff70
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[6].id,3134
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[6].function,free_uid
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[6].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[6].sha256,0506bce8e9e3b1f5b4f820d9665d0165218dd5243bd26d1fbfc76572913e6cd5
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[7].id,3134
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[7].function,free_uid
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[7].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[7].sha256,0506bce8e9e3b1f5b4f820d9665d0165218dd5243bd26d1fbfc76572913e6cd5
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[8].id,3555
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[8].function,delayed_put_pid
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[8].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[8].sha256,cfe2f77c35013ff483cfddb1fef3fc8dd6a194d658f67c0c8e9658c836254759
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[9].id,3555
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[9].function,delayed_put_pid
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[9].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[9].sha256,cfe2f77c35013ff483cfddb1fef3fc8dd6a194d658f67c0c8e9658c836254759
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[10].id,4820
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[10].function,add_wait_queue
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[10].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[10].sha256,d0e48e0ce7f2845f1d12e9f49a1db7aca492a1b358cc7af19a3b669eed3d2582
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[11].id,4820
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[11].function,add_wait_queue
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[11].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[11].sha256,d0e48e0ce7f2845f1d12e9f49a1db7aca492a1b358cc7af19a3b669eed3d2582
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[12].id,5804
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[12].function,invoke_rcu_core
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[12].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[12].sha256,36d65447f9f413c0b68205889a214d98cf453431e1b42e9434cf12803413812c
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[13].id,5804
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[13].function,invoke_rcu_core
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[13].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[13].sha256,36d65447f9f413c0b68205889a214d98cf453431e1b42e9434cf12803413812c
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[14].id,10546
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[14].function,perf_event_task_tick
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[14].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[14].sha256,ee400d1f574a3f8464072a8ccec8196e51229c50abfb67dd5d7240c5c4a15960
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[15].id,10546
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[15].function,perf_event_task_tick
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[15].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[15].sha256,ee400d1f574a3f8464072a8ccec8196e51229c50abfb67dd5d7240c5c4a15960
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[16].id,12010
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[16].function,mlock_drain_local
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[16].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[16].sha256,0fa6d55e45a1f9039d2e259ff7e57aacf36bee024fe51d0d112766ec3b22115e
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[17].id,12010
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[17].function,mlock_drain_local
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[17].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[17].sha256,0fa6d55e45a1f9039d2e259ff7e57aacf36bee024fe51d0d112766ec3b22115e
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[18].id,12619
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[18].function,kmem_cache_free_bulk
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[18].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[18].sha256,3446388bb401ba31f0afd9acd3549a132f0324d2bf44dd9c46354fd35ce9d3f6
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[19].id,12619
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[19].function,kmem_cache_free_bulk
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[19].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[19].sha256,3446388bb401ba31f0afd9acd3549a132f0324d2bf44dd9c46354fd35ce9d3f6
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[20].id,12629
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[20].function,__kmem_cache_free_bulk
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[20].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[20].sha256,af0406d052d681943d791b83a6707af8d96dfbffbe103981cd3cce39e4ba2406
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[21].id,12629
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[21].function,__kmem_cache_free_bulk
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[21].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[21].sha256,af0406d052d681943d791b83a6707af8d96dfbffbe103981cd3cce39e4ba2406
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[22].id,12741
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[22].function,do_truncate
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[22].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[22].sha256,60f13800a5ac088a7a1655b581bf18c0bb1792059dd1255313a051927c66f854
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[23].id,12741
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[23].function,do_truncate
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[23].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[23].sha256,60f13800a5ac088a7a1655b581bf18c0bb1792059dd1255313a051927c66f854
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[24].id,12861
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[24].function,____fput
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[24].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[24].sha256,2ae9f4a990e9068a4b08fe683a87eccbfe7f3b331f987f05cc172076e76a3080
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[25].id,12861
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[25].function,____fput
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[25].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[25].sha256,2ae9f4a990e9068a4b08fe683a87eccbfe7f3b331f987f05cc172076e76a3080
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[26].id,12982
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[26].function,vfs_statx
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[26].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[26].sha256,15050082f523cdca7f0183ed261e34620387fb25baf994bf559a95d437f8b2c9
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[27].id,12982
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[27].function,vfs_statx
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[27].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[27].sha256,15050082f523cdca7f0183ed261e34620387fb25baf994bf559a95d437f8b2c9
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[28].id,13010
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[28].function,do_open_execat
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[28].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[28].sha256,2477d3e377a7c5cdef50bc8a4f327afa8fec5f0bf60dabe254e48ef16e7109d0
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[29].id,13010
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[29].function,do_open_execat
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[29].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[29].sha256,2477d3e377a7c5cdef50bc8a4f327afa8fec5f0bf60dabe254e48ef16e7109d0
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[30].id,13505
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[30].function,may_setattr
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[30].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[30].sha256,06c9e2836e46a561f1703c1dd35ed23b511dc4bd93b0c9b4ad5566d77ec36c08
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[31].id,13505
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[31].function,may_setattr
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[31].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[31].sha256,06c9e2836e46a561f1703c1dd35ed23b511dc4bd93b0c9b4ad5566d77ec36c08
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[32].id,14198
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[32].function,free_fs_struct
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[32].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[32].sha256,809a86b103a4667e5c791bf808139a17ec59c9cb4a7a6cf05a03c65404b75e94
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[33].id,14198
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[33].function,free_fs_struct
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[33].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[33].sha256,809a86b103a4667e5c791bf808139a17ec59c9cb4a7a6cf05a03c65404b75e94
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[34].id,14468
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[34].function,proc_invalidate_siblings_dcache
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[34].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[34].sha256,c61f3ed86b09266898c94db82bf41ac666b1817304ba27812f8ddc4dfc312dc4
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[35].id,14468
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[35].function,proc_invalidate_siblings_dcache
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[35].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[35].sha256,c61f3ed86b09266898c94db82bf41ac666b1817304ba27812f8ddc4dfc312dc4
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[36].id,14508
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[36].function,has_pid_permissions
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[36].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[36].sha256,2fcb69708bfe6aecfc4901392c232fa949c27fea13933664348b0a8cd488f108
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[37].id,14508
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[37].function,has_pid_permissions
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[37].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[37].sha256,1732eaba1f0f8cf212602454b20e068abaf07e73fef4860c80e1cc9a8b84a784
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[38].id,18278
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[38].function,serial8250_handle_irq
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[38].arm,before
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[38].sha256,5c869c40f32f9e6a4ded4c5c3fe99bada9c9a227efc52c32f0479257fce13743
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[39].id,18278
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[39].function,serial8250_handle_irq
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[39].arm,after
+u-boundary-nullability-20261014/measured-objects.json.gz,0,json,[39].sha256,5c869c40f32f9e6a4ded4c5c3fe99bada9c9a227efc52c32f0479257fce13743
+u-boundary-nullability-20261014/scope-18278-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-18278-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-18278-before.load.log.gz,5,observation,text,libbpf: failed to load object '/18278-before.o'
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,load_instructions,121
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,verifier_log_bytes,16513
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-14468-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12861-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12861-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12861-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12861-after.o'
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,load_instructions,62
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,verifier_log_bytes,12342
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12982-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,load_instructions,29
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,verifier_log_bytes,6173
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12010-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-2767-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-2767-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-2767-after.load.log.gz,5,observation,text,libbpf: failed to load object '/2767-after.o'
+u-boundary-nullability-20261014/scope-12741-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12741-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12741-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12741-after.o'
+u-boundary-nullability-20261014/scope-1292-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-1292-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-1292-before.load.log.gz,5,observation,text,libbpf: failed to load object '/1292-before.o'
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,load_instructions,65
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,verifier_log_bytes,12223
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-3000-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14198-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-boundary-nullability-20261014/scope-14198-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-boundary-nullability-20261014/scope-14198-before.load.log.gz,5,observation,text,libbpf: failed to load object '/14198-before.o'
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,load_instructions,65
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,verifier_log_bytes,12223
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-3000-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,load_instructions,86
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,verifier_log_bytes,10588
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-13010-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-original-0.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/controls-original-0.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/controls-original-0.load.log.gz,5,observation,text,libbpf: failed to load object '/original-0.o'
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,load_instructions,42
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,verifier_log_bytes,6254
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/controls-fixture-0.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,load_instructions,55
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,verifier_log_bytes,9755
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-5804-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,load_instructions,23
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,verifier_log_bytes,3232
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/controls-original-0.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-4820-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-4820-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-4820-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4820-before.o'
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,load_instructions,86
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,verifier_log_bytes,10588
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-13010-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14468-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-14468-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-14468-before.load.log.gz,5,observation,text,libbpf: failed to load object '/14468-before.o'
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,load_instructions,30
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,verifier_log_bytes,4680
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-1292-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-3134-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-boundary-nullability-20261014/scope-3134-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-boundary-nullability-20261014/scope-3134-after.load.log.gz,5,observation,text,libbpf: failed to load object '/3134-after.o'
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,load_instructions,37
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,verifier_log_bytes,6199
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12629-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,load_instructions,121
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,verifier_log_bytes,16513
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-14468-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-fixture-7.load.log.gz,3,observation,text,libbpf: prog 'guarded_entry': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/controls-fixture-7.load.log.gz,4,observation,text,libbpf: prog 'guarded_entry': failed to load: -EINVAL
+u-boundary-nullability-20261014/controls-fixture-7.load.log.gz,5,observation,text,libbpf: failed to load object '/fixture-7.o'
+u-boundary-nullability-20261014/scope-3134-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-boundary-nullability-20261014/scope-3134-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-boundary-nullability-20261014/scope-3134-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3134-before.o'
+u-boundary-nullability-20261014/scope-18278-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-18278-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-18278-after.load.log.gz,5,observation,text,libbpf: failed to load object '/18278-after.o'
+u-boundary-nullability-20261014/controls-serial.log.gz,69,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2219443 (timeout)
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv.length,16
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[2],-cpu
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[3],host
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[4],-smp
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[5],4
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[6],-m
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[7],1024
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[8],-kernel
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-unused-bulk-20261014/image/arch/x86/boot/bzImage
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[10],-initrd
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-boundary-nullability-20261014/guests/scope-initramfs.gz
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[12],-append
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[14],-nographic
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-boundary-nullability-20261014/scope-command.json.gz,0,json,image_sha256,c481874c98abc3bd365fe9127c825ab6fd5abfba7b9a40f6f1226c5addda618b
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,rc,-13
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,errno,13
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,load_instructions,17
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,verifier_log_bytes,2181
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-14198-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-5804-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-5804-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-5804-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5804-before.o'
+u-boundary-nullability-20261014/scope-12982-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12982-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12982-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12982-after.o'
+u-boundary-nullability-20261014/scope-10546-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-10546-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-10546-before.load.log.gz,5,observation,text,libbpf: failed to load object '/10546-before.o'
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,load_instructions,35
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,verifier_log_bytes,4848
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-4820-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12619-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12619-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12619-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12619-before.o'
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.record,8ae1b6d4ae3d7842eb60ee5d389c5daa9a7bc9ac28a1fa457460b76b258cd735
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.unit,c91282eff91294ed30e14ef27e5e0027c8312e8c1b5bac70f0294170b0225a9b
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12861/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12861.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12861/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.record,6cea4b3da248dcb6fc0d030fd89ed155618584168f85a2453f939056aea4dcd4
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.unit,752f7d827a030f8be5c8d1d46bcbc702fd04b1c09f1f8f2f6951611c4bc0eaa4
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/4820/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,4820.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/4820/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.record,14bd918be3658edbc5d55ab645a05c286dfabec1042aed171b202ecc1c9bb896
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.unit,b0e17d3d5d9bf6e4bb191e856db2d979ccfb8c3d9eb31012dca5069b6442c33b
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/2767/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,2767.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/2767/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.record,16076ea557d6b29ca093dd4f98fcfa4a64fbe391cffaa4191fb6806745fdf2f4
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.unit,4424e112a6cb2447c922203fa8a6923c148ad50c34447092ab77aab0c481d504
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12741/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12741.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12741/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.record,1cdeb645319cdce58591b05167db07fc75836b592eefad901f30319cdf39397e
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.unit,564749c4b95a97f8f6edc8ed9905540c53a55de8f8c498af3977a3070ad14f12
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/3555/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3555.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/3555/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.record,216b556cbf9e3f2f898ca53a479cdc65ddc3af3387ad9c88c9bf60215b05ae38
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.unit,eb0e24ab4512c9c142751f34d6efa34ba4cc00ecd874b21714765ffc9b589d15
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/10546/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,10546.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/10546/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.record,27fbef6faebcd89c255ea5741f50f618c180aaef9a290b76b863b92829704e48
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.unit,38fcc623925fe2db5d39ca3d88d2f42bf13df17b1f5d7d43f1eedd55480d84fd
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/3134/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3134.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/3134/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.record,ae53a55f935f431b2b5e96ba402a48fbdc9869586f84f90a42227552409bd5da
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.unit,116193c3ed521dd7681853ba5922c1ab60bb9e9b41f9ed2cca45fec65205996c
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/3000/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,3000.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/3000/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.record,e4a8921298a3f0483a74f4e54824415f224f2f13747c50771a765186b92457b4
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.unit,866bfe6c0e08d1bc3b8971dc8ac3f46105ccbd584b9f337cb5e072bfadf37658
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/14198/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14198.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/14198/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.record,c7342e8b4e062e513bfb977d21e4be20a2730e6dbf1aea6cdc8c9854f9aa6677
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.unit,9c5156eff99871cdb254577add06b01ac9ae1745252776228a4e185e2ab5b381
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/14468/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14468.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/14468/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.record,49e0c1c4f8925c6eee527949cd9b7fde1e8685694026dc48676564246c412f90
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.unit,8d55b63808db7a9eda82faadb97a62000717e78e084b2cf18a51f916d7afe9d0
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12619/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12619.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12619/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.record,4e7ebab42669564b2a5564a418d5ddff6ece0ea98a7348f986a25eef32c336d4
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.unit,64200d581044c468e2bf2b37b3bf67a09894bcdcf1fd4fa629e5c24a08c253a1
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12982/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12982.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12982/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.record,50f815782045a3897d77229654f25ff5d71caad4d7d86e44f411c99576f699b3
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.unit,9ed429827f3a7b7fd08f4362ba1a8f5796ea4988a88a7198432e4cc82fbeb996
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/14508/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,14508.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/14508/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.record,dcfc7968743f3df810aae4d5892e93a2fc2a3bce83519ba828c29313bc215f99
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.unit,5fcff05dfce1222ce9d0f7c13dc52df16c27ad26c154adbfb9c44d9981c68f7b
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/13010/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13010.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/13010/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.record,f1104421346ef567cd2801837e6c380846e01211651c19fd58436e3a31426e53
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.unit,473d492b42fc533e833a654176a53f2f41aa23dffe78d0b4e1139181421b98b3
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/13505/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,13505.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/13505/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.record,9a24a14a49d48ecde42711039f6a447ab059746a8d18888265177f8aeccfb656
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.unit,4878ebcd5191a31624a24ddca6771a26ba610d628f0f1e37996bd2cf253373a1
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12010/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12010.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12010/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.record,9e78df7ef888823606ffba62c63e750768279cd8efbe591b96e2fea2e2865cb3
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.unit,47384feb56ea348db56be1b1661fbab05ba274b9ae80ea74f87a745561d5b36d
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12629/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,12629.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/12629/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.record,85a8eb7148e11493284103dd661641a8a3522403f4bcd50a7697faf0715b74ff
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.unit,9457b042c1ecf3d2de03dc0e034e18d911c73d851aac352aa8e0a43298d1bb37
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/1292/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,1292.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/1292/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.record,a0df050ce472a21164db0d3d3a6cfe3989c1245df5bac2ca48667d819df9d8be
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.unit,855b5eb9a11882746d003573323c06913223de1be2434ced5fcdaf681f7bdfe1
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/18278/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,18278.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/18278/types.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.record,e7475f6c3090445f3519b2bfdcb57d66d7e20b1eeb17e9838b5cb4c192e13d5d
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.unit,29ba2b54965a0e001bc09cdd5f2dc111906be15e643022e1fc6af2778e219e5c
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.location,loads
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv.length,11
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[0],opt-18
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/types.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/abi.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/arg-packets.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/subprograms.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/fences.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/wide-integers.so
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/5804/refine.bc
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[9],-o
+u-boundary-nullability-20261014/prefixes.json.gz,0,json,5804.argv[10],/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loads/5804/types.bc
+u-boundary-nullability-20261014/scope-12629-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12629-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12629-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12629-after.o'
+u-boundary-nullability-20261014/scope-3555-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-3555-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-3555-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3555-before.o'
+u-boundary-nullability-20261014/scope-12619-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12619-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12619-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12619-after.o'
+u-boundary-nullability-20261014/scope-4820-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-4820-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-4820-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4820-after.o'
+u-boundary-nullability-20261014/scope-12629-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12629-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12629-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12629-before.o'
+u-boundary-nullability-20261014/scope-12982-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12982-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12982-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12982-before.o'
+u-boundary-nullability-20261014/scope-12861-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12861-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12861-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12861-before.o'
+u-boundary-nullability-20261014/scope-12010-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12010-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12010-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12010-before.o'
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,load_instructions,125
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,verifier_log_bytes,14969
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12619-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,rc,-13
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,errno,13
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,load_instructions,17
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,verifier_log_bytes,2181
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-14198-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,rc,0
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,errno,0
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,load_instructions,25
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,global_functions,2
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,verifier_log_bytes,5217
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-14508-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,load_instructions,8
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,verifier_log_bytes,1664
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12861-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/identity.json.gz,0,json,image.path,/workspaces/repository/.build/p-native-unused-bulk-20261014/image/arch/x86/boot/bzImage
+u-boundary-nullability-20261014/identity.json.gz,0,json,image.sha256,c481874c98abc3bd365fe9127c825ab6fd5abfba7b9a40f6f1226c5addda618b
+u-boundary-nullability-20261014/identity.json.gz,0,json,btf.path,/workspaces/repository/.build/p-native-unused-bulk-20261014/image/vmlinux
+u-boundary-nullability-20261014/identity.json.gz,0,json,btf.sha256,3685344d118b69e3f7d322fb32b11f8aac8c5f373292519fd1823f8bd56b3a7d
+u-boundary-nullability-20261014/identity.json.gz,0,json,native_image.path,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+u-boundary-nullability-20261014/identity.json.gz,0,json,native_image.sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+u-boundary-nullability-20261014/identity.json.gz,0,json,canonical_ir.path,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-boundary-nullability-20261014/identity.json.gz,0,json,canonical_ir.sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-boundary-nullability-20261014/identity.json.gz,0,json,before_plugin.path,/workspaces/repository/.build/u-boundary-nullability-20261014/before.so
+u-boundary-nullability-20261014/identity.json.gz,0,json,before_plugin.sha256,b30dc55eea40a068edf67d064cd5e7f1ebd7c435ec8f8844466b7513e96a16b5
+u-boundary-nullability-20261014/identity.json.gz,0,json,final_plugin.path,/workspaces/repository/.build/u-boundary-nullability-20261014/types.so
+u-boundary-nullability-20261014/identity.json.gz,0,json,final_plugin.sha256,0a7042e77619e64f224e4f56f17bb07b157847e1e53e4ddd2d1ad70b5201878d
+u-boundary-nullability-20261014/identity.json.gz,0,json,loader.path,/workspaces/repository/.build/wk-busybox-open-scope-20261014T144219Z/loader
+u-boundary-nullability-20261014/identity.json.gz,0,json,loader.sha256,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+u-boundary-nullability-20261014/identity.json.gz,0,json,driver.path,/workspaces/repository/.build/v-typed-entry-group-20261014/driver
+u-boundary-nullability-20261014/identity.json.gz,0,json,driver.sha256,b7349d9385f1ff1d7cf430d285ff6b5d6130e73221ad773ed7c4b9ab277bfa15
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,load_instructions,60
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,verifier_log_bytes,7977
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-18278-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-13010-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-13010-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-13010-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13010-after.o'
+u-boundary-nullability-20261014/scope-13010-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-13010-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-13010-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13010-before.o'
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,load_instructions,30
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,verifier_log_bytes,4680
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-1292-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-original-7.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/controls-original-7.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/controls-original-7.load.log.gz,5,observation,text,libbpf: failed to load object '/original-7.o'
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,load_instructions,26
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,verifier_log_bytes,4273
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-2767-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,load_instructions,35
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,verifier_log_bytes,4848
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-4820-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv.length,16
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[1],-enable-kvm
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[2],-cpu
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[3],host
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[4],-smp
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[5],4
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[6],-m
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[7],1024
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[8],-kernel
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-unused-bulk-20261014/image/arch/x86/boot/bzImage
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[10],-initrd
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-boundary-nullability-20261014/guests/controls-initramfs.gz
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[12],-append
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[14],-nographic
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,argv[15],-no-reboot
+u-boundary-nullability-20261014/controls-command.json.gz,0,json,image_sha256,c481874c98abc3bd365fe9127c825ab6fd5abfba7b9a40f6f1226c5addda618b
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,load_instructions,23
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,verifier_log_bytes,3232
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/controls-original-7.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,load_instructions,42
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,verifier_log_bytes,6254
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/controls-fixture-7.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,load_instructions,37
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,verifier_log_bytes,6199
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12629-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14198-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-boundary-nullability-20261014/scope-14198-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-boundary-nullability-20261014/scope-14198-after.load.log.gz,5,observation,text,libbpf: failed to load object '/14198-after.o'
+u-boundary-nullability-20261014/scope-14468-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-14468-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-14468-after.load.log.gz,5,observation,text,libbpf: failed to load object '/14468-after.o'
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,load_instructions,23
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,verifier_log_bytes,4577
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-14508-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,load_instructions,35
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,verifier_log_bytes,5942
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-13505-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,load_instructions,60
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,verifier_log_bytes,7977
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-18278-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,rc,-13
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,errno,13
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,load_instructions,37
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,verifier_log_bytes,4440
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-3134-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-3000-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-3000-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-3000-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3000-before.o'
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,load_instructions,35
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,verifier_log_bytes,5942
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-13505-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12010-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12010-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12010-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12010-after.o'
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,load_instructions,56
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,verifier_log_bytes,10525
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-10546-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv.length,16
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[1],-enable-kvm
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[2],-cpu
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[3],host
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[4],-smp
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[5],4
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[6],-m
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[7],1024
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[8],-kernel
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-unused-bulk-20261014/image/arch/x86/boot/bzImage
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[10],-initrd
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-boundary-nullability-20261014/guests/fixture-after-initramfs.gz
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[12],-append
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[14],-nographic
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,argv[15],-no-reboot
+u-boundary-nullability-20261014/fixture-after-command.json.gz,0,json,image_sha256,c481874c98abc3bd365fe9127c825ab6fd5abfba7b9a40f6f1226c5addda618b
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,load_instructions,75
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,verifier_log_bytes,13232
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12741-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,load_instructions,42
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,verifier_log_bytes,6309
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/controls-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-13505-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-13505-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-13505-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13505-before.o'
+u-boundary-nullability-20261014/scope-1292-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-1292-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-1292-after.load.log.gz,5,observation,text,libbpf: failed to load object '/1292-after.o'
+u-boundary-nullability-20261014/scope-5804-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-5804-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-5804-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5804-after.o'
+u-boundary-nullability-20261014/scope-2767-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-2767-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-2767-before.load.log.gz,5,observation,text,libbpf: failed to load object '/2767-before.o'
+u-boundary-nullability-20261014/objects.json.gz,0,json,.length,40
+u-boundary-nullability-20261014/objects.json.gz,0,json,[0].id,1292
+u-boundary-nullability-20261014/objects.json.gz,0,json,[0].function,flush_thread
+u-boundary-nullability-20261014/objects.json.gz,0,json,[0].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[0].sha256,706bb1ca5f5b41dbbf77298d8e983ec32101de71a7d335dedfda5dc70255fdf8
+u-boundary-nullability-20261014/objects.json.gz,0,json,[1].id,1292
+u-boundary-nullability-20261014/objects.json.gz,0,json,[1].function,flush_thread
+u-boundary-nullability-20261014/objects.json.gz,0,json,[1].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[1].sha256,706bb1ca5f5b41dbbf77298d8e983ec32101de71a7d335dedfda5dc70255fdf8
+u-boundary-nullability-20261014/objects.json.gz,0,json,[2].id,2767
+u-boundary-nullability-20261014/objects.json.gz,0,json,[2].function,unshare_fd
+u-boundary-nullability-20261014/objects.json.gz,0,json,[2].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[2].sha256,1d245abbf95e84e4a5f0f3233d6adeff11949d87675922780f7ff3b81c9e57f0
+u-boundary-nullability-20261014/objects.json.gz,0,json,[3].id,2767
+u-boundary-nullability-20261014/objects.json.gz,0,json,[3].function,unshare_fd
+u-boundary-nullability-20261014/objects.json.gz,0,json,[3].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[3].sha256,1d245abbf95e84e4a5f0f3233d6adeff11949d87675922780f7ff3b81c9e57f0
+u-boundary-nullability-20261014/objects.json.gz,0,json,[4].id,3000
+u-boundary-nullability-20261014/objects.json.gz,0,json,[4].function,irq_exit_rcu
+u-boundary-nullability-20261014/objects.json.gz,0,json,[4].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[4].sha256,208160b5ca1ec86a731ef02a59fabf185b04d57b977697a67c7926a978fcff70
+u-boundary-nullability-20261014/objects.json.gz,0,json,[5].id,3000
+u-boundary-nullability-20261014/objects.json.gz,0,json,[5].function,irq_exit_rcu
+u-boundary-nullability-20261014/objects.json.gz,0,json,[5].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[5].sha256,208160b5ca1ec86a731ef02a59fabf185b04d57b977697a67c7926a978fcff70
+u-boundary-nullability-20261014/objects.json.gz,0,json,[6].id,3134
+u-boundary-nullability-20261014/objects.json.gz,0,json,[6].function,free_uid
+u-boundary-nullability-20261014/objects.json.gz,0,json,[6].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[6].sha256,0506bce8e9e3b1f5b4f820d9665d0165218dd5243bd26d1fbfc76572913e6cd5
+u-boundary-nullability-20261014/objects.json.gz,0,json,[7].id,3134
+u-boundary-nullability-20261014/objects.json.gz,0,json,[7].function,free_uid
+u-boundary-nullability-20261014/objects.json.gz,0,json,[7].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[7].sha256,0506bce8e9e3b1f5b4f820d9665d0165218dd5243bd26d1fbfc76572913e6cd5
+u-boundary-nullability-20261014/objects.json.gz,0,json,[8].id,3555
+u-boundary-nullability-20261014/objects.json.gz,0,json,[8].function,delayed_put_pid
+u-boundary-nullability-20261014/objects.json.gz,0,json,[8].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[8].sha256,cfe2f77c35013ff483cfddb1fef3fc8dd6a194d658f67c0c8e9658c836254759
+u-boundary-nullability-20261014/objects.json.gz,0,json,[9].id,3555
+u-boundary-nullability-20261014/objects.json.gz,0,json,[9].function,delayed_put_pid
+u-boundary-nullability-20261014/objects.json.gz,0,json,[9].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[9].sha256,cfe2f77c35013ff483cfddb1fef3fc8dd6a194d658f67c0c8e9658c836254759
+u-boundary-nullability-20261014/objects.json.gz,0,json,[10].id,4820
+u-boundary-nullability-20261014/objects.json.gz,0,json,[10].function,add_wait_queue
+u-boundary-nullability-20261014/objects.json.gz,0,json,[10].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[10].sha256,d0e48e0ce7f2845f1d12e9f49a1db7aca492a1b358cc7af19a3b669eed3d2582
+u-boundary-nullability-20261014/objects.json.gz,0,json,[11].id,4820
+u-boundary-nullability-20261014/objects.json.gz,0,json,[11].function,add_wait_queue
+u-boundary-nullability-20261014/objects.json.gz,0,json,[11].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[11].sha256,d0e48e0ce7f2845f1d12e9f49a1db7aca492a1b358cc7af19a3b669eed3d2582
+u-boundary-nullability-20261014/objects.json.gz,0,json,[12].id,5804
+u-boundary-nullability-20261014/objects.json.gz,0,json,[12].function,invoke_rcu_core
+u-boundary-nullability-20261014/objects.json.gz,0,json,[12].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[12].sha256,36d65447f9f413c0b68205889a214d98cf453431e1b42e9434cf12803413812c
+u-boundary-nullability-20261014/objects.json.gz,0,json,[13].id,5804
+u-boundary-nullability-20261014/objects.json.gz,0,json,[13].function,invoke_rcu_core
+u-boundary-nullability-20261014/objects.json.gz,0,json,[13].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[13].sha256,36d65447f9f413c0b68205889a214d98cf453431e1b42e9434cf12803413812c
+u-boundary-nullability-20261014/objects.json.gz,0,json,[14].id,10546
+u-boundary-nullability-20261014/objects.json.gz,0,json,[14].function,perf_event_task_tick
+u-boundary-nullability-20261014/objects.json.gz,0,json,[14].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[14].sha256,ee400d1f574a3f8464072a8ccec8196e51229c50abfb67dd5d7240c5c4a15960
+u-boundary-nullability-20261014/objects.json.gz,0,json,[15].id,10546
+u-boundary-nullability-20261014/objects.json.gz,0,json,[15].function,perf_event_task_tick
+u-boundary-nullability-20261014/objects.json.gz,0,json,[15].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[15].sha256,ee400d1f574a3f8464072a8ccec8196e51229c50abfb67dd5d7240c5c4a15960
+u-boundary-nullability-20261014/objects.json.gz,0,json,[16].id,12010
+u-boundary-nullability-20261014/objects.json.gz,0,json,[16].function,mlock_drain_local
+u-boundary-nullability-20261014/objects.json.gz,0,json,[16].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[16].sha256,0fa6d55e45a1f9039d2e259ff7e57aacf36bee024fe51d0d112766ec3b22115e
+u-boundary-nullability-20261014/objects.json.gz,0,json,[17].id,12010
+u-boundary-nullability-20261014/objects.json.gz,0,json,[17].function,mlock_drain_local
+u-boundary-nullability-20261014/objects.json.gz,0,json,[17].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[17].sha256,0fa6d55e45a1f9039d2e259ff7e57aacf36bee024fe51d0d112766ec3b22115e
+u-boundary-nullability-20261014/objects.json.gz,0,json,[18].id,12619
+u-boundary-nullability-20261014/objects.json.gz,0,json,[18].function,kmem_cache_free_bulk
+u-boundary-nullability-20261014/objects.json.gz,0,json,[18].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[18].sha256,3446388bb401ba31f0afd9acd3549a132f0324d2bf44dd9c46354fd35ce9d3f6
+u-boundary-nullability-20261014/objects.json.gz,0,json,[19].id,12619
+u-boundary-nullability-20261014/objects.json.gz,0,json,[19].function,kmem_cache_free_bulk
+u-boundary-nullability-20261014/objects.json.gz,0,json,[19].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[19].sha256,3446388bb401ba31f0afd9acd3549a132f0324d2bf44dd9c46354fd35ce9d3f6
+u-boundary-nullability-20261014/objects.json.gz,0,json,[20].id,12629
+u-boundary-nullability-20261014/objects.json.gz,0,json,[20].function,__kmem_cache_free_bulk
+u-boundary-nullability-20261014/objects.json.gz,0,json,[20].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[20].sha256,af0406d052d681943d791b83a6707af8d96dfbffbe103981cd3cce39e4ba2406
+u-boundary-nullability-20261014/objects.json.gz,0,json,[21].id,12629
+u-boundary-nullability-20261014/objects.json.gz,0,json,[21].function,__kmem_cache_free_bulk
+u-boundary-nullability-20261014/objects.json.gz,0,json,[21].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[21].sha256,af0406d052d681943d791b83a6707af8d96dfbffbe103981cd3cce39e4ba2406
+u-boundary-nullability-20261014/objects.json.gz,0,json,[22].id,12741
+u-boundary-nullability-20261014/objects.json.gz,0,json,[22].function,do_truncate
+u-boundary-nullability-20261014/objects.json.gz,0,json,[22].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[22].sha256,60f13800a5ac088a7a1655b581bf18c0bb1792059dd1255313a051927c66f854
+u-boundary-nullability-20261014/objects.json.gz,0,json,[23].id,12741
+u-boundary-nullability-20261014/objects.json.gz,0,json,[23].function,do_truncate
+u-boundary-nullability-20261014/objects.json.gz,0,json,[23].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[23].sha256,60f13800a5ac088a7a1655b581bf18c0bb1792059dd1255313a051927c66f854
+u-boundary-nullability-20261014/objects.json.gz,0,json,[24].id,12861
+u-boundary-nullability-20261014/objects.json.gz,0,json,[24].function,____fput
+u-boundary-nullability-20261014/objects.json.gz,0,json,[24].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[24].sha256,2ae9f4a990e9068a4b08fe683a87eccbfe7f3b331f987f05cc172076e76a3080
+u-boundary-nullability-20261014/objects.json.gz,0,json,[25].id,12861
+u-boundary-nullability-20261014/objects.json.gz,0,json,[25].function,____fput
+u-boundary-nullability-20261014/objects.json.gz,0,json,[25].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[25].sha256,2ae9f4a990e9068a4b08fe683a87eccbfe7f3b331f987f05cc172076e76a3080
+u-boundary-nullability-20261014/objects.json.gz,0,json,[26].id,12982
+u-boundary-nullability-20261014/objects.json.gz,0,json,[26].function,vfs_statx
+u-boundary-nullability-20261014/objects.json.gz,0,json,[26].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[26].sha256,15050082f523cdca7f0183ed261e34620387fb25baf994bf559a95d437f8b2c9
+u-boundary-nullability-20261014/objects.json.gz,0,json,[27].id,12982
+u-boundary-nullability-20261014/objects.json.gz,0,json,[27].function,vfs_statx
+u-boundary-nullability-20261014/objects.json.gz,0,json,[27].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[27].sha256,15050082f523cdca7f0183ed261e34620387fb25baf994bf559a95d437f8b2c9
+u-boundary-nullability-20261014/objects.json.gz,0,json,[28].id,13010
+u-boundary-nullability-20261014/objects.json.gz,0,json,[28].function,do_open_execat
+u-boundary-nullability-20261014/objects.json.gz,0,json,[28].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[28].sha256,2477d3e377a7c5cdef50bc8a4f327afa8fec5f0bf60dabe254e48ef16e7109d0
+u-boundary-nullability-20261014/objects.json.gz,0,json,[29].id,13010
+u-boundary-nullability-20261014/objects.json.gz,0,json,[29].function,do_open_execat
+u-boundary-nullability-20261014/objects.json.gz,0,json,[29].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[29].sha256,2477d3e377a7c5cdef50bc8a4f327afa8fec5f0bf60dabe254e48ef16e7109d0
+u-boundary-nullability-20261014/objects.json.gz,0,json,[30].id,13505
+u-boundary-nullability-20261014/objects.json.gz,0,json,[30].function,may_setattr
+u-boundary-nullability-20261014/objects.json.gz,0,json,[30].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[30].sha256,06c9e2836e46a561f1703c1dd35ed23b511dc4bd93b0c9b4ad5566d77ec36c08
+u-boundary-nullability-20261014/objects.json.gz,0,json,[31].id,13505
+u-boundary-nullability-20261014/objects.json.gz,0,json,[31].function,may_setattr
+u-boundary-nullability-20261014/objects.json.gz,0,json,[31].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[31].sha256,06c9e2836e46a561f1703c1dd35ed23b511dc4bd93b0c9b4ad5566d77ec36c08
+u-boundary-nullability-20261014/objects.json.gz,0,json,[32].id,14198
+u-boundary-nullability-20261014/objects.json.gz,0,json,[32].function,free_fs_struct
+u-boundary-nullability-20261014/objects.json.gz,0,json,[32].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[32].sha256,809a86b103a4667e5c791bf808139a17ec59c9cb4a7a6cf05a03c65404b75e94
+u-boundary-nullability-20261014/objects.json.gz,0,json,[33].id,14198
+u-boundary-nullability-20261014/objects.json.gz,0,json,[33].function,free_fs_struct
+u-boundary-nullability-20261014/objects.json.gz,0,json,[33].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[33].sha256,809a86b103a4667e5c791bf808139a17ec59c9cb4a7a6cf05a03c65404b75e94
+u-boundary-nullability-20261014/objects.json.gz,0,json,[34].id,14468
+u-boundary-nullability-20261014/objects.json.gz,0,json,[34].function,proc_invalidate_siblings_dcache
+u-boundary-nullability-20261014/objects.json.gz,0,json,[34].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[34].sha256,c61f3ed86b09266898c94db82bf41ac666b1817304ba27812f8ddc4dfc312dc4
+u-boundary-nullability-20261014/objects.json.gz,0,json,[35].id,14468
+u-boundary-nullability-20261014/objects.json.gz,0,json,[35].function,proc_invalidate_siblings_dcache
+u-boundary-nullability-20261014/objects.json.gz,0,json,[35].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[35].sha256,c61f3ed86b09266898c94db82bf41ac666b1817304ba27812f8ddc4dfc312dc4
+u-boundary-nullability-20261014/objects.json.gz,0,json,[36].id,14508
+u-boundary-nullability-20261014/objects.json.gz,0,json,[36].function,has_pid_permissions
+u-boundary-nullability-20261014/objects.json.gz,0,json,[36].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[36].sha256,2fcb69708bfe6aecfc4901392c232fa949c27fea13933664348b0a8cd488f108
+u-boundary-nullability-20261014/objects.json.gz,0,json,[37].id,14508
+u-boundary-nullability-20261014/objects.json.gz,0,json,[37].function,has_pid_permissions
+u-boundary-nullability-20261014/objects.json.gz,0,json,[37].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[37].sha256,1732eaba1f0f8cf212602454b20e068abaf07e73fef4860c80e1cc9a8b84a784
+u-boundary-nullability-20261014/objects.json.gz,0,json,[38].id,18278
+u-boundary-nullability-20261014/objects.json.gz,0,json,[38].function,serial8250_handle_irq
+u-boundary-nullability-20261014/objects.json.gz,0,json,[38].arm,before
+u-boundary-nullability-20261014/objects.json.gz,0,json,[38].sha256,5c869c40f32f9e6a4ded4c5c3fe99bada9c9a227efc52c32f0479257fce13743
+u-boundary-nullability-20261014/objects.json.gz,0,json,[39].id,18278
+u-boundary-nullability-20261014/objects.json.gz,0,json,[39].function,serial8250_handle_irq
+u-boundary-nullability-20261014/objects.json.gz,0,json,[39].arm,after
+u-boundary-nullability-20261014/objects.json.gz,0,json,[39].sha256,5c869c40f32f9e6a4ded4c5c3fe99bada9c9a227efc52c32f0479257fce13743
+u-boundary-nullability-20261014/scope-3555-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-3555-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-3555-after.load.log.gz,5,observation,text,libbpf: failed to load object '/3555-after.o'
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,load_instructions,8
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,verifier_log_bytes,1664
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12861-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv.length,16
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[2],-cpu
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[3],host
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[4],-smp
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[5],4
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[6],-m
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[7],1024
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[8],-kernel
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[10],-initrd
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-boundary-nullability-20261014/guests/fixture-native-initramfs.gz
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[12],-append
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[14],-nographic
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,argv[15],-no-reboot
+u-boundary-nullability-20261014/fixture-native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+u-boundary-nullability-20261014/scope-10546-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-10546-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-10546-after.load.log.gz,5,observation,text,libbpf: failed to load object '/10546-after.o'
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,rc,-13
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,errno,13
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,load_instructions,37
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,verifier_log_bytes,4440
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-3134-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-12741-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-12741-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-12741-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12741-before.o'
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,load_instructions,8
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,verifier_log_bytes,1746
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-3555-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,load_instructions,8
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,verifier_log_bytes,1746
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-3555-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-3000-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-3000-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-3000-after.load.log.gz,5,observation,text,libbpf: failed to load object '/3000-after.o'
+u-boundary-nullability-20261014/scope-13505-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-13505-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-13505-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13505-after.o'
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,load_instructions,29
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,verifier_log_bytes,6173
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12010-after.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,load_instructions,55
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,verifier_log_bytes,9755
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-5804-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/controls-before.load.log.gz,3,observation,text,libbpf: prog 'guarded_entry': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/controls-before.load.log.gz,4,observation,text,libbpf: prog 'guarded_entry': failed to load: -EINVAL
+u-boundary-nullability-20261014/controls-before.load.log.gz,5,observation,text,libbpf: failed to load object '/before.o'
+u-boundary-nullability-20261014/controls-fixture-0.load.log.gz,3,observation,text,libbpf: prog 'guarded_entry': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/controls-fixture-0.load.log.gz,4,observation,text,libbpf: prog 'guarded_entry': failed to load: -EINVAL
+u-boundary-nullability-20261014/controls-fixture-0.load.log.gz,5,observation,text,libbpf: failed to load object '/fixture-0.o'
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,rc,-22
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,errno,22
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,stage,load
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,load_instructions,62
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,global_functions,0
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,verifier_log_capacity,8388608
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,verifier_log_bytes,12342
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,verifier_log_full,false
+u-boundary-nullability-20261014/scope-12982-before.json.gz,0,json,verifier_log_level,2
+u-boundary-nullability-20261014/scope-14508-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-boundary-nullability-20261014/scope-14508-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-boundary-nullability-20261014/scope-14508-before.load.log.gz,5,observation,text,libbpf: failed to load object '/14508-before.o'
+u-boundary-nullability-20261014:artifact-counts,0,json,regular_files,458
+u-boundary-nullability-20261014:artifact-counts,0,json,member_bytes,108461392
+u-boundary-nullability-20261014:artifact-counts,0,json,extensions..gz,458

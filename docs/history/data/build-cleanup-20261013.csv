@@ -294,3 +294,10 @@ p-native-global-reads-20261013,2026-10-14T16:35Z
 p-native-pmu-callers-20261013,2026-10-14T16:35Z
 sc-open-loop-regression-20261013,2026-10-14T16:35Z
 u-allocator-publication,2026-10-14T16:35Z
+p-native-global-reads-fixed-20261013,2026-10-14T17:36Z
+sc-constant-record-effects-20261013,2026-10-14T17:36Z
+sc-record-view-effects-20261013,2026-10-14T17:36Z
+sc-target-checkpoint-20261013,2026-10-14T17:36Z
+sc-write-domain-diagnostic-20261013,2026-10-14T17:36Z
+v-vma-field-authority-20261013,2026-10-14T17:36Z
+v-vma-real-callers-20261013,2026-10-14T17:36Z

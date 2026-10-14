@@ -1,0 +1,281 @@
+member,line_in_preview,record,key,value
+proto-acpi-argument-steps-20261014-06/codegen-65.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/65.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/65.o""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/codegen-65.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/codegen-65.log.gz,1,field,mtriple,"bpf"","
+proto-acpi-argument-steps-20261014-06/codegen-65.log.gz,1,field,mcpu,"v3"","
+proto-acpi-argument-steps-20261014-06/codegen-65.log.gz,1,field,filetype,"obj"","
+proto-acpi-argument-steps-20261014-06/shape-65.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/shape"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/combined.bc"", ""bpf"", ""65"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/65-full.bc""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/shape-65.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/control""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/control-build.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/control-build.log.gz,1,field,std,"c++17"","
+proto-acpi-argument-steps-20261014-06/compiled-host-guest.json.gz,0,json,returncode,0
+proto-acpi-argument-steps-20261014-06/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-acpi-argument-steps-20261014-06/codegen-17.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/17.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/17.o""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/codegen-17.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/codegen-17.log.gz,1,field,mtriple,"bpf"","
+proto-acpi-argument-steps-20261014-06/codegen-17.log.gz,1,field,mcpu,"v3"","
+proto-acpi-argument-steps-20261014-06/codegen-17.log.gz,1,field,filetype,"obj"","
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv.length,16
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[3],host
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[4],-smp
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[5],4
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[6],-m
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[7],1024
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/compiled-guest/initramfs.gz
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[12],-append
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-acpi-argument-steps-20261014-06/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-acpi-argument-steps-20261014-06/report-preflight-note.txt.gz,1,observation,text,A controls-only report invocation omitted --fused-raw while current sources already contained bounded loops. It stopped at the expected shape.cpp source mismatch before auditing or extracting CSVs. The final audit must specify both control and bounded raw roots; no KVM rerun is needed.
+proto-acpi-argument-steps-20261014-06/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/reader.bc""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/reader-build.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/17.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,556,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,776,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,811,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !9, splitDebugInlining: false, nameTableKind: None)"
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,812,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c8472c0b3d50668312d16c4b1b021073"")"
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,816,observation,text,"!7 = !DIFile(filename: ""results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1736e52ede97331fd7a4ae7e702870a7"")"
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,821,observation,text,"!12 = !DIFile(filename: ""results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c8472c0b3d50668312d16c4b1b021073"")"
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,845,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-argument-steps-20261014-06/ir-17.log.gz,858,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-acpi-argument-steps-20261014-06/prune-65.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/65-full.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/65.bc""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/prune-65.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/prune-65.log.gz,1,field,passes,"globaldce"","
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/65.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,556,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,776,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,811,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !9, splitDebugInlining: false, nameTableKind: None)"
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,812,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c8472c0b3d50668312d16c4b1b021073"")"
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,816,observation,text,"!7 = !DIFile(filename: ""results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""1736e52ede97331fd7a4ae7e702870a7"")"
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,821,observation,text,"!12 = !DIFile(filename: ""results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""c8472c0b3d50668312d16c4b1b021073"")"
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,845,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-acpi-argument-steps-20261014-06/ir-65.log.gz,858,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-acpi-argument-steps-20261014-06/shape-17.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/shape"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/combined.bc"", ""bpf"", ""17"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/17-full.bc""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/shape-17.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[3],2230091
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[7],600s
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/compiled-guest/initramfs.gz
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-acpi-argument-steps-20261014-06/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-acpi-argument-steps-20261014-06/context.json.gz,0,json,original_raw,results/proto-acpi-argument-steps-20261014-02
+proto-acpi-argument-steps-20261014-06/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-acpi-argument-steps-20261014-06/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-acpi-argument-steps-20261014-06/context.json.gz,0,json,scope,bounded local dispatch budgets16/64;source algorithm and cases unchanged;completed separate native oracle reused;no whole-image batch
+proto-acpi-argument-steps-20261014-06/context.json.gz,0,json,reused_native_object_sha256,a31922eb0799938af74f914ba58b7a12fe9efb936bf158738f5f6e7c15cc510c
+proto-acpi-argument-steps-20261014-06/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/scope.bc"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/combined.bc""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/reader-link.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/prune-17.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/17-full.bc"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/17.bc""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/prune-17.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/prune-17.log.gz,1,field,passes,"globaldce"","
+proto-acpi-argument-steps-20261014-06/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/shape""], ""rc"": 0}"
+proto-acpi-argument-steps-20261014-06/shape-build.log.gz,1,json_log_field,rc,0
+proto-acpi-argument-steps-20261014-06/shape-build.log.gz,1,field,std,"c++17"","
+proto-acpi-argument-steps-20261014-06/shape-build.log.gz,1,field,std,"c++17"","
+proto-acpi-argument-steps-20261014-06/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/shape.cpp:4:
+proto-acpi-argument-steps-20261014-06/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-acpi-argument-steps-20261014-06/work/snapshot/experiments/proto/acpi-argument-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-acpi-argument-steps-20261014-06/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-acpi-argument-steps-20261014-06/compiled-serial.log.gz,173445,observation,text,PROTO_RESULTS_END
+proto-acpi-argument-steps-20261014-06/compiled-serial.log.gz,173448,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2230186 (timeout)
+proto-acpi-argument-steps-20261014-06/compiled/65-verifier.log.gz,44211,observation,text,stack depth 0+0+0+0+0+0
+proto-acpi-argument-steps-20261014-06/compiled/65-verifier.log.gz,44212,observation,text,processed 13406 insns (limit 1000000) max_states_per_insn 13 total_states 762 peak_states 152 mark_read 0
+proto-acpi-argument-steps-20261014-06/compiled/17-verifier.log.gz,12184,observation,text,stack depth 0+0+0+0+0+0
+proto-acpi-argument-steps-20261014-06/compiled/17-verifier.log.gz,12185,observation,text,processed 3576 insns (limit 1000000) max_states_per_insn 12 total_states 205 peak_states 138 mark_read 0
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,rows,10129
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns.length,15
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,preface.length,0
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,schema_known,false
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-acpi-argument-steps-20261014-06/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-acpi-argument-steps-20261014-06/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-acpi-argument-steps-20261014-06/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-acpi-argument-steps-20261014-06/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,rows,3
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns.length,6
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,preface.length,0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,schema_known,false
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1][0],17
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1][3],417
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1][4],2171
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[1][5],121376
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2][0],65
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2][3],417
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2][4],2171
+proto-acpi-argument-steps-20261014-06/compiled/admission.csv.gz,0,json,small_rows[2][5],121376
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,rows,2
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[1][0],10128
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-acpi-argument-steps-20261014-06/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-acpi-argument-steps-20261014-06/compiled/control.log.gz,94,observation,text,"libbpf: object '17': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-acpi-argument-steps-20261014-06/compiled/control.log.gz,208,observation,text,"libbpf: object '65': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,rows,1945
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns.length,68
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[0],column_1
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[1],column_2
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[2],column_3
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[3],column_4
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[4],column_5
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[5],column_6
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[6],column_7
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[7],column_8
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[8],column_9
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[9],column_10
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[10],column_11
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[11],column_12
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[12],column_13
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[13],column_14
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[14],column_15
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[15],column_16
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[16],column_17
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[17],column_18
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[18],column_19
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[19],column_20
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[20],column_21
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[21],column_22
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[22],column_23
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[23],column_24
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[24],column_25
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[25],column_26
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[26],column_27
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[27],column_28
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[28],column_29
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[29],column_30
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[30],column_31
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[31],column_32
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[32],column_33
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[33],column_34
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[34],column_35
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[35],column_36
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[36],column_37
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[37],column_38
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[38],column_39
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[39],column_40
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[40],column_41
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[41],column_42
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[42],column_43
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[43],column_44
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[44],column_45
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[45],column_46
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[46],column_47
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[47],column_48
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[48],column_49
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[49],column_50
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[50],column_51
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[51],column_52
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[52],column_53
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[53],column_54
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[54],column_55
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[55],column_56
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[56],column_57
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[57],column_58
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[58],column_59
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[59],column_60
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[60],column_61
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[61],column_62
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[62],column_63
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[63],column_64
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[64],column_65
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[65],column_66
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[66],column_67
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,columns[67],column_68
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,malformed_rows,0
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,header_recognized,false
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,preface.length,0
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,schema_known,false
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,schema_source,unknown
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,outcomes.length,0
+proto-acpi-argument-steps-20261014-06/compiled/pending.csv.gz,0,json,small_rows.length,0
+proto-acpi-argument-steps-20261014-06:artifact-counts,0,json,regular_files,47
+proto-acpi-argument-steps-20261014-06:artifact-counts,0,json,member_bytes,32268713
+proto-acpi-argument-steps-20261014-06:artifact-counts,0,json,extensions..gz,47

@@ -1,0 +1,356 @@
+member,line_in_preview,record,key,value
+rt-dcache-group-20261014-01/native-select-pid_delete_dentry.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=pid_delete_dentry"", ""--recursive"", ""/workspaces/repository/.build/p-native-count-bulk-20261014/objects/17/base.o"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/pid_delete_dentry.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-select-pid_delete_dentry.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-pid_delete_dentry.log.gz,1,field,func,"pid_delete_dentry"","
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.abi.so,fdcd5dd7b4d99c770086b3a357a5f889d9a0f3fab83cec057c0c4a433aefd738
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.asm-files.so,3c124fa72dea5e28dc12e2925b4362553aaf8d30a7af3203a32e9e700adc2771
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.assembly.so,76e2fff09faf1dac82d358cb15572bf2f9b1c2285233dd99845acf6d0f1e2cda
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.bindings.so,58749594826c252b7c00bdc4211aba8322d72e6b7ac57b1294dd0e342d5176b8
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.compiled-calls,d87ea351f9a885aa6db98f4ba1e6fb1d8e8094a549a12f2337d1fcc11a00f107
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.driver,7da38c3cb997eefb8655993babe44cb585955654a5847820ec73fba1e0241aa6
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.field-tool,40bbf430d8336c206f1095e528fa2df34cf5e5cc4f57359bdbf1873c6eb621f6
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.inventory-reader,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.kop-bindings.so,ecd519ce016ee632479fc16f5f87933f2183d9d781e95bc7c0850a1f5d947f40
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.linker,146fa8d645f0bfada879d9bd10b3872fb04b9b0b88a7a3aff8991059a556e6fe
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.loop-counts.so,bf18632e73ea107a12093662bb8ab787557838649cc8dc27cdb582790914d5e1
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.types.so,a57c00d5a5d1e559fca19ef13867e5cbd49abcd7dff0f315b752a24a8c53d1b1
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.units,b0afb7e8050c604e83bf7f8c1b91b863c4c22b16234f0ff977416a1cab11d8ef
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,entries_executed,false
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,git,bd50987d7b379309b147975c57983934649b2d8e
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,guest_cpus,4
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,guest_memory_mb,4096
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.btf,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.image,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.image.bzImage,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.libbpf,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.native-inline.bc,82ea9a9534c1b78b16807ae86f4ee4450ce2cd62a10c161fafb3282850d00edb
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.native_set,f1d3eeea7e9790e0737ffa8552aaa502a8c87108c8ea75ab8925fc1aac47f314
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.preparation_native_set,2fb0a210b487d19047c6143452950733130b995f584cff3a64d7acea47b225e3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,input.vmlinux.btf,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,inventory_reader.path,/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,inventory_reader.sha256,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/p-busybox-open-20261014/image
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1].length,4
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][0],loop-counts
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][1],sections
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][2],clamp
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][1][3],fences
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[0][2],"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1].length,9
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][1][8],arg-packets
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,native_set,/workspaces/repository/.build/p-busybox-open-20261014/image/native-list/linux/ebpfos_native_set.def
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,scope,1012 original BusyBox roots and necessary real callee units
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,source_key,695fcacdc83236e6f1268343912483c2d7f8ae616064b4302ccb1e66ecc3472d
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,runtime_scope,"Actual ELF binaries from WK open-boundary build with its recorded seven-stage recipe. Build/*.gz are command logs, not binary archives; the preceding bundle construction failure is retained."
+rt-dcache-group-20261014-01/compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/rt-rseq-remove-20261014-02/work.tar.gz
+rt-dcache-group-20261014-01/native-select-d_op_flags.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=d_op_flags"", ""--recursive"", ""/var/tmp/sc-native-inline-cr4-20261012/image/fs/dcache.o"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/d_op_flags.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-select-d_op_flags.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-d_op_flags.log.gz,1,field,func,"d_op_flags"","
+rt-dcache-group-20261014-01/native-select-inode_just_drop.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=inode_just_drop"", ""--recursive"", ""/var/tmp/sc-native-inline-cr4-20261012/image/fs/inode.o"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/inode_just_drop.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-select-inode_just_drop.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-inode_just_drop.log.gz,1,field,func,"inode_just_drop"","
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,functions.length,5
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,functions[0],inode_just_drop
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,functions[1],pid_delete_dentry
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,functions[2],shmem_file_open
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,functions[3],d_op_flags
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,functions[4],d_flags_for_inode
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units.length,6
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units[0],/var/tmp/sc-native-inline-cr4-20261012/image/fs/inode.o
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units[1],/workspaces/repository/.build/p-native-count-bulk-20261014/objects/17/base.o
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units[2],/workspaces/repository/.build/p-native-unused-followup-20261014/objects/0/shmem.o
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units[3],/var/tmp/sc-native-inline-cr4-20261012/image/fs/open.o
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units[4],/var/tmp/sc-native-inline-cr4-20261012/image/fs/dcache.o
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,units[5],/var/tmp/sc-native-inline-cr4-20261012/image/fs/dcache.o
+rt-dcache-group-20261014-01/source-selection.json.gz,0,json,reason,same configured original bodies and layouts as execution image; canonical file differs by CONFIG_EPOLL
+rt-dcache-group-20261014-01/controller.log.gz,10,observation,text,RuntimeError: types: LLVM ERROR: write has no exact argument/extent contract
+rt-dcache-group-20261014-01/native-source-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/inode_just_drop.bc"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/pid_delete_dentry.bc"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/shmem_file_open.bc"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/generic_file_open.bc"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/d_op_flags.bc"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/d_flags_for_inode.bc"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/native-selected.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-source-link.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-generic_file_open.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=generic_file_open"", ""--recursive"", ""/var/tmp/sc-native-inline-cr4-20261012/image/fs/open.o"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/generic_file_open.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-select-generic_file_open.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-generic_file_open.log.gz,1,field,func,"generic_file_open"","
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,source_key,b2bffcd53844efed27fe59b021d1e4e48a343a46d40293f8082fa5b34a1fd6b5
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,input.vmlinux.btf,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,input.image.bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.types.so,6c9f278d728eb248ecf1b57973511f251180e1872d2f2d52b9dfd8dfc908a81e
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.memory.so,bdb9ca624b6cc340c8946a3b82f500a14c24a151bb5430cf9c3f95c342ec2e78
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.kop-bindings.so,33f55bcfef28e9c45050eddbb8eb965b3abb9c53e207a92e76c6151d469035fe
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.loader,6be5a101c51e3813572aa8bfa15ecead39776d5799f31563e3277048d98e4968
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.linker,c953dab536fc4bfe5400aa1035c14c3d199fb84674d538229ef8d923b3be3036
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.asm-files.so,c97f169b46c44b4510611cccedae1a08f7bc53664fa44ea0ef351f3e206d3a3a
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.compiled-calls,8fc1a3421a1d6d3fb5b99d8f6a95868d2fd976f0d6c1256afedbe543fea64997
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.loop-counts.so,39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.cttz.so,9f7addfca70fa0d468611bedfbd2ac78e626949571b6c0d869f125935d3b9451
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.bindings.so,022ff2e58a4c60b9c0c9632e06ee7f1a4b93555b6c77bf7768ca5205612d6719
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.arg-packets.so,e2ee8500fd455115c3d97cee7096abfc0a03a6d2b0de12ef748bc09fd3741a56
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.abi.so,a1c9fc61894d377dd7d8a0224fab76826e98882d224c920a4660e811c4c832e4
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.field_authority.o,dce4c80a8a62cd6d62b2cc7e02989b56793ff206f700709745d76e237287f6ff
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.units,a00098483e605743c523655fe1251401f4a3b8bfb0cb63a0507819319faf4b93
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.driver,e496d2068c25cb2aa37cca2270c336c3182e058e7d376da2df2b171e1506266e
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.assembly.so,7de9ccd666a95f64019932fddfc525783afc93e854c91f483b2b74b8b81a3ab6
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.field-tool,7f6b344af40dd080cc5153325cb252c10d5eddbd27a51be25c1a56b92688c9be
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,git,88fc8c5140a0a1d7357b0bb516d4eae481ab1396
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,measurement_protocol.verifier_log_level,2
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,measurement_protocol.section_layout,ordinary BPF sections
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,compiler_snapshot,null
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,stock_baseline,null
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1][0],sections
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1][1],clamp
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][1][2],fences
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1].length,8
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-scalar-shift-counts,verify"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-dcache-group-20261014-01/runtime-compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/rt-rseq-remove-20261014-02/work.tar.gz
+rt-dcache-group-20261014-01/native-component.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-dcache-group-20261014-01/work/select-group"", ""--input"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/native-selected.bc"", ""--members"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/members"", ""--entry"", ""inode_just_drop"", ""--entry"", ""pid_delete_dentry"", ""--entry"", ""shmem_file_open"", ""--entry"", ""d_op_flags"", ""--entry"", ""d_flags_for_inode"", ""--data-symbols"", ""/workspaces/canonical/20261006-2d3e88d9f/native-symbols.tsv"", ""--out"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/native-component.bc"", ""--graph"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/calls.tsv""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-component.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+rt-dcache-group-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/source-ir.log.gz,277,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !2, retainedTypes: !1128, globals: !1689, splitDebugInlining: false, nameTableKind: None)"
+rt-dcache-group-20261014-01/source-ir.log.gz,1231,observation,text,"!954 = !DIEnumerator(name: ""___GFP_RETRY_MAYFAIL_BIT"", value: 14)"
+rt-dcache-group-20261014-01/source-ir.log.gz,1232,observation,text,"!955 = !DIEnumerator(name: ""___GFP_NOFAIL_BIT"", value: 15)"
+rt-dcache-group-20261014-01/source-ir.log.gz,2070,observation,text,"!1793 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !1790, file: !1701, line: 625, baseType: !72, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,4612,observation,text,"!4335 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !4332, file: !516, line: 1813, baseType: !55, size: 64, offset: 64)"
+rt-dcache-group-20261014-01/source-ir.log.gz,4757,observation,text,"!4480 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !4471, file: !417, line: 1722, baseType: !1202, size: 32, offset: 288)"
+rt-dcache-group-20261014-01/source-ir.log.gz,5725,observation,text,"!5448 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !5435, file: !516, line: 1334, baseType: !1605, size: 8, offset: 392)"
+rt-dcache-group-20261014-01/source-ir.log.gz,5742,observation,text,"!5465 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !5460, file: !516, line: 1803, baseType: !1605, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-dcache-group-20261014-01/source-ir.log.gz,6287,observation,text,"!6010 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !1617, file: !17, line: 100, baseType: !6011, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,8274,observation,text,"!7997 = distinct !DICompileUnit(language: DW_LANG_C11, file: !7998, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !7999, retainedTypes: !8302, globals: !1689, splitDebugInlining: false, nameTableKind: None)"
+rt-dcache-group-20261014-01/source-ir.log.gz,8465,observation,text,"!8188 = !DIEnumerator(name: ""FS_CONTEXT_FAILED"", value: 6)"
+rt-dcache-group-20261014-01/source-ir.log.gz,9206,observation,text,"!8929 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !8926, file: !1701, line: 625, baseType: !72, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,9713,observation,text,"!9436 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !9426, line: 54, size: 128, elements: !9437)"
+rt-dcache-group-20261014-01/source-ir.log.gz,11447,observation,text,"!11170 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !8770, file: !17, line: 100, baseType: !11171, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,12759,observation,text,"!12482 = distinct !DICompileUnit(language: DW_LANG_C11, file: !12483, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !12484, retainedTypes: !13111, globals: !1689, splitDebugInlining: false, nameTableKind: None)"
+rt-dcache-group-20261014-01/source-ir.log.gz,13050,observation,text,"!12773 = !DIEnumerator(name: ""MTHP_STAT_SPLIT_FAILED"", value: 13)"
+rt-dcache-group-20261014-01/source-ir.log.gz,14065,observation,text,"!13788 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !13785, file: !13696, line: 625, baseType: !72, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,16521,observation,text,"!16244 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !16241, file: !12709, line: 1813, baseType: !55, size: 64, offset: 64)"
+rt-dcache-group-20261014-01/source-ir.log.gz,16666,observation,text,"!16389 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !16380, file: !12706, line: 1722, baseType: !13246, size: 32, offset: 288)"
+rt-dcache-group-20261014-01/source-ir.log.gz,17630,observation,text,"!17353 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !17340, file: !12709, line: 1334, baseType: !13612, size: 8, offset: 392)"
+rt-dcache-group-20261014-01/source-ir.log.gz,17647,observation,text,"!17370 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !17365, file: !12709, line: 1803, baseType: !13612, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-dcache-group-20261014-01/source-ir.log.gz,18195,observation,text,"!17918 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !13623, file: !12490, line: 100, baseType: !17919, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,19397,observation,text,"!19120 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: ""fs_parse_result"", file: !19110, line: 54, size: 128, elements: !19121)"
+rt-dcache-group-20261014-01/source-ir.log.gz,20394,observation,text,"!20117 = distinct !DICompileUnit(language: DW_LANG_C11, file: !20118, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !20119, retainedTypes: !20314, globals: !26801, splitDebugInlining: false, nameTableKind: None)"
+rt-dcache-group-20261014-01/source-ir.log.gz,21158,observation,text,"!20881 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !20878, file: !1701, line: 625, baseType: !72, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,23854,observation,text,"!23577 = !DIDerivedType(tag: DW_TAG_member, name: ""tailcall_bypass"", scope: !23574, file: !516, line: 1813, baseType: !55, size: 64, offset: 64)"
+rt-dcache-group-20261014-01/source-ir.log.gz,23999,observation,text,"!23722 = !DIDerivedType(tag: DW_TAG_member, name: ""duration"", scope: !23713, file: !417, line: 1722, baseType: !1202, size: 32, offset: 288)"
+rt-dcache-group-20261014-01/source-ir.log.gz,24856,observation,text,"!24579 = !DIDerivedType(tag: DW_TAG_member, name: ""opt_failed"", scope: !24571, file: !516, line: 1334, baseType: !1605, size: 8, offset: 392)"
+rt-dcache-group-20261014-01/source-ir.log.gz,24873,observation,text,"!24596 = !DIDerivedType(tag: DW_TAG_member, name: ""verified"", scope: !24591, file: !516, line: 1803, baseType: !1605, size: 1, offset: 25, flags: DIFlagBitField, extraData: i64 24)"
+rt-dcache-group-20261014-01/source-ir.log.gz,25358,observation,text,"!25081 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !20708, file: !17, line: 100, baseType: !25082, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,27083,observation,text,"!26806 = distinct !DICompileUnit(language: DW_LANG_C11, file: !26807, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !26808, retainedTypes: !26986, globals: !30944, splitDebugInlining: false, nameTableKind: None)"
+rt-dcache-group-20261014-01/source-ir.log.gz,27813,observation,text,"!27536 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !27533, file: !1701, line: 625, baseType: !72, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,30140,observation,text,"!29863 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !27373, file: !17, line: 100, baseType: !29864, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,31225,observation,text,"!30948 = distinct !DICompileUnit(language: DW_LANG_C11, file: !26807, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !30949, retainedTypes: !31116, globals: !35054, splitDebugInlining: false, nameTableKind: None)"
+rt-dcache-group-20261014-01/source-ir.log.gz,31939,observation,text,"!31662 = !DIDerivedType(tag: DW_TAG_member, name: ""timeout"", scope: !31659, file: !1701, line: 625, baseType: !72, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,34265,observation,text,"!33988 = !DIDerivedType(tag: DW_TAG_member, name: ""memory_failure"", scope: !31499, file: !17, line: 100, baseType: !33989, size: 64, offset: 128)"
+rt-dcache-group-20261014-01/source-ir.log.gz,35335,observation,text,"!35058 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+rt-dcache-group-20261014-01/types.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-dcache-group-20261014-01/work/write-contract"", ""--input"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/source.bc"", ""--out"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/audit.bc"", ""--report"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/writes.tsv"", ""--btf"", ""/workspaces/repository/.build/rt-native-entry-20261014-01/image-final/vmlinux"", ""--header"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/fs_types.h"", ""--type"", ""inode"", ""--type"", ""file"", ""--type"", ""dentry"", ""--type"", ""dentry_operations""], ""rc"": -6}"
+rt-dcache-group-20261014-01/types.log.gz,1,json_log_field,rc,-6
+rt-dcache-group-20261014-01/types.log.gz,2,observation,text,LLVM ERROR: write has no exact argument/extent contract
+rt-dcache-group-20261014-01/native-select-d_flags_for_inode.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=d_flags_for_inode"", ""--recursive"", ""/var/tmp/sc-native-inline-cr4-20261012/image/fs/dcache.o"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/d_flags_for_inode.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-select-d_flags_for_inode.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-d_flags_for_inode.log.gz,1,field,func,"d_flags_for_inode"","
+rt-dcache-group-20261014-01/failure.log.gz,7,observation,text,RuntimeError: types: LLVM ERROR: write has no exact argument/extent contract
+rt-dcache-group-20261014-01/native-source-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-dcache-group-20261014-01/work/export-abi"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/native-component.bc"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/source.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-source-abi.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-shmem_file_open.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=shmem_file_open"", ""--recursive"", ""/workspaces/repository/.build/p-native-unused-followup-20261014/objects/0/shmem.o"", ""-o"", ""/workspaces/repository/results/rt-dcache-group-20261014-01/work/shmem_file_open.bc""], ""rc"": 0}"
+rt-dcache-group-20261014-01/native-select-shmem_file_open.log.gz,1,json_log_field,rc,0
+rt-dcache-group-20261014-01/native-select-shmem_file_open.log.gz,1,field,func,"shmem_file_open"","
+rt-dcache-group-20261014-01:artifact-counts,0,json,regular_files,31
+rt-dcache-group-20261014-01:artifact-counts,0,json,member_bytes,9793192
+rt-dcache-group-20261014-01:artifact-counts,0,json,extensions..gz,31
