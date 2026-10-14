@@ -2,6 +2,7 @@
 // Project optimized-away formals from retained private Linux bodies. The
 // original body stays intact; the C entry copies its executable instructions.
 #include "declarations.h"
+#include "debug_scalar_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
@@ -40,24 +41,8 @@ static bool registerType(DIType *type, Type *physical) {
       (basic->getSizeInBits() == physical->getIntegerBitWidth() ||
        (physical->isIntegerTy(1) && encoding == dwarf::DW_ATE_boolean));
 }
-// Clang describes a C _Bool register through an unsigned i1-to-byte debug
-// conversion. It changes no executable bits: the native register is still i1.
-static bool booleanDescription(DbgValueInst &value, Argument &argument) {
-  if (!argument.getType()->isIntegerTy(1)) return false;
-  auto operations = value.getExpression()->getElements();
-  if (operations.size() != 7 || operations[0] != dwarf::DW_OP_LLVM_convert ||
-      operations[1] != 1 || operations[2] != dwarf::DW_ATE_unsigned ||
-      operations[3] != dwarf::DW_OP_LLVM_convert || operations[4] != 8 ||
-      operations[5] != dwarf::DW_ATE_unsigned || operations[6] != dwarf::DW_OP_stack_value) return false;
-  DIType *type = value.getVariable()->getType(); std::set<DIType *> seen;
-  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
-    if (!seen.insert(type).second || (derived->getTag() != dwarf::DW_TAG_typedef &&
-        derived->getTag() != dwarf::DW_TAG_const_type)) return false;
-    type = derived->getBaseType();
-  }
-  auto *basic = dyn_cast_or_null<DIBasicType>(type);
-  return basic && basic->getEncoding() == dwarf::DW_ATE_boolean && basic->getSizeInBits() == 8;
-}
+using ebpfos::native_set::booleanDescription;
+
 int main(int argc, char **argv) {
   if (argc != 6) { errs() << "usage: export-unused-formals MEMBER BASE_DEF FUNCTIONS OUTPUT_BC FRAGMENT\n"; return 2; }
   LLVMContext context; SMDiagnostic error;

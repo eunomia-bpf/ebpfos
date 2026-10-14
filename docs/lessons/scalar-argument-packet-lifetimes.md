@@ -42,3 +42,5 @@ Inspect packet count and stack offsets after unrolling, not just each temporary'
 ## Related lessons
 
 [Static helper scratch](static-helper-scratch-allocation.md), [BPF call ABI](bpf-call-abi.md), [call-live spills](px2-call-live-value-spills.md), [stack boundary diagnostics](px2-stack-diagnostic-boundary.md).
+
+The [native scalar-tail rule/CSV](../../experiments/v-verifier/NATIVE-REGISTER-PACKETS-20261014.md) applies the same call-scoped lifetime to packets sent to generated native C entries. The wrapper only reads scalar cells and passes integer values onward, so the packet ends immediately after its call. Pointer tails and tail argument contracts refuse; first-four contracts remain in place. The complete27 regression roots and the4,096-record separate-native comparison use this rule. Source and failed attempts remain in `results/v-native-register-packets-20261014/`.

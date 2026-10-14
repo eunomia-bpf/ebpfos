@@ -39,6 +39,7 @@
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/forwarded_trusted_arguments.h"
+#include "native_set/scalar_packet_calls.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
@@ -811,6 +812,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned nativeScalarPackets=ebpfos::native_set::bindScalarPacketCalls(module,list,types,
+        [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
+    if(nativeScalarPackets)outs()<<"{\"native_scalar_packets\":"<<nativeScalarPackets<<"}\n";
     unsigned variadicWords=ebpfos::native_set::bindVariadicWordCalls(module,list);
     if(variadicWords)outs()<<"{\"native_variadic_word_calls\":"<<variadicWords<<"}\n";
     unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);

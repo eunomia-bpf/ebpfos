@@ -64,3 +64,5 @@ Matching the source ABI repairs the link; source module flags remain intact.
 six-edge construction. No guest runs on the failed attempt. The regular
 runner includes the matching flag, and its two successful KVM executions are
 recorded separately under `results/proto-fair-dequeue-20261013/`.
+
+The [native scalar-tail comparison/CSV](../../experiments/v-verifier/NATIVE-REGISTER-PACKETS-20261014.md) repeats the wchar-size mismatch when a generic native test object uses host defaults. Compile that unchanged C arithmetic family with the retained kernel target, short-wchar and non-PIC flags before native linking. Its first attempt never boots. A later link also loses a shared encoder path; rebuilding pinned upstream pahole1.31 (`1f2805b6`) restores it. Both failures remain compressed under `results/v-native-register-packets-20261014/`; final4,096 separate-native nine-word records match. No kernel or verifier rule changes.
