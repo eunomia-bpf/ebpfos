@@ -36,6 +36,7 @@
 #include "native_set/user_write_results.h"
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
+#include "native_set/forwarded_trusted_arguments.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
@@ -1884,6 +1885,12 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Finish retained parameter nodes before annotating ordinary BPF calls.
     // Otherwise a second pass sees parameters absent on the first pass.
     debug.finalize();
+    DIBuilder trustedDebug(module,true);
+    DebugTypes trustedTypes(types,trustedDebug,file,true);
+    unsigned trustedArguments=objectModel ? ebpfos::native_set::describeForwardedTrustedArguments(module,types,
+        [&](unsigned id)->DIType * {auto *type=trustedTypes.get(id);return trustedTypes.supported ? type : nullptr;}) : 0;
+    trustedDebug.finalize();
+    changed |= trustedArguments!=0;
     unsigned objectParameters=objectModel ? typedObjectParameters(module,types) : 0;
     changed |= objectParameters!=0;
     unsigned pointerDifferences=ebpfos::lowerSameObjectPointerDifferences(module);
@@ -1916,7 +1923,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
+        {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"forwarded_trusted_arguments",trustedArguments},
         {"native_global_identities",globalIdentities},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';

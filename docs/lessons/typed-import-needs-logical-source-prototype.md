@@ -86,3 +86,7 @@ canonical pointer frame must remain unchanged rather than abort preparation
 or become an integer-to-trusted-pointer cast. Three host controls record old
 abort, byte-preserved refusal and checked direct pointer call; actual canonical
 frames remain refused under `results/p-native-cpu-getters-20261013/`.
+
+## Opaque forwarding into a trusted global, 2026-10-14
+
+[U's typed-input comparison/CSV](../../experiments/u-imports/native-trust-contracts-20261014/analysis.md) recurs at the verifier ABI: an address-only source pointer kept a FWD after gaining a checked trusted contract. The stock resolver rejected it with `reference type('FWD task_struct') has no matches`. Completing that parameter through the matching native prototype and existing BTF importer retains its original executable operands; source field accesses cannot use this opaque case. A host regression control checks the complete emitted record, and the representative admits in thirty processed instructions with2,048 separate-native records. This is not a field-lifetime or whole-image caller proof; all29 original loads still reject. Initial missing component permission and owned-map update refusals remain recorded too: the final fixture uses the existing component loader and a scalar syscall context, preserving both protections.

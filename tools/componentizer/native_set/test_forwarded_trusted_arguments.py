@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Actual native-import and compiled-global BTF contract controls."""
+from pathlib import Path
+import argparse,os,subprocess,json,struct,sys,re
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from test_abi_frame_types import btf_types
+NATIVE=r'''
+struct item { long value; struct item *next; };
+__attribute__((btf_decl_tag("bpf_kfunc"))) long consume(struct item *p) { return p->value; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long optional(struct item *p__nullable) { return p__nullable ? p__nullable->value : 0; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long probe(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p->value; }
+'''
+SOURCE=r'''
+struct item { long value; struct item *next; };
+extern long consume(struct item *p);
+extern long probe(struct item *p);
+extern long optional(struct item *p);
+__attribute__((noinline)) long outer(struct item *p) { return inner(p); }
+__attribute__((noinline)) long inner(struct item *p) { return consume(p); }
+long direct(struct item *p) { return consume(p); }
+long load_field(struct item *p) { return consume(p->next); }
+long conditional(struct item *p) { return p ? consume(p) : 3; }
+long selected(struct item *p,struct item *q,int which) { return consume(which ? p : q); }
+long explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return consume(p); }
+long readonly(struct item *p) { return probe(p); }
+long optional_forward(struct item *p) { return optional(p); }
+long integer(unsigned long p) { return consume((struct item *)p); }
+long interior(struct item *p) { return consume(p+1); }
+long wrong_type(long *p) { return consume((struct item *)p); }
+'''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer')
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ commands=[]
+ def run(label,args,env=None):
+  args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env);(a.out/(label+'.log')).write_text(r.stdout+r.stderr);commands.append(dict(label=label,argv=args,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands));r.check_returncode();return r.stdout
+ for name,source in [('native',NATIVE),('source',SOURCE)]:
+  (a.out/(name+'.c')).write_text(source);run(name+'-cc',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',a.out/(name+'.c'),'-o',a.out/(name+'.bc')])
+ run('native-object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'native.bc','-o',a.out/'native.o'])
+ (a.out/'native.def').write_text('NATIVE_FUNCTION(consume, consume, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(probe, probe, 0)\nNATIVE_FUNCTION(optional, optional, 0)\nNATIVE_ARG(probe, 0, "arg:untrusted")\n')
+ env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve()),'EBPFOS_NATIVE_SET':str((a.out/'native.def').resolve())}
+ plugin='-load-pass-plugin='+str(a.plugin.resolve())
+ run('imports',['opt-18',plugin,'-passes=ebpfos-native-set,verify',a.out/'source.bc','-o',a.out/'imports.bc'],env)
+ before=run('before',['llvm-dis-18',a.out/'imports.bc','-o','-'])
+ run('types',['opt-18',plugin,'-passes=ebpfos-btf-object-types,verify',a.out/'imports.bc','-o',a.out/'types.bc'],env)
+ after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
+ run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
+ types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
+ positive={'direct','inner','outer'};negative={'load_field','conditional','selected','explicit','readonly','integer','interior','wrong_type','optional_forward'}
+ for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
+ assert ('explicit','arg:untrusted',0) in tags
+ # The rule emits debug contracts; source instructions and operands survive.
+ for name in positive:
+  def body(s):return re.search(r'^define[^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',s,re.M|re.S)[1]
+  def normalize(s):return re.sub(r'!\d+','!slot',s)
+  assert normalize(body(before))==normalize(body(after)),name
+ opaque='struct item; extern long consume(struct item *); long opaque_forward(struct item *p){return consume(p);}'
+ (a.out/'opaque.c').write_text(opaque)
+ run('opaque-cc',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',a.out/'opaque.c','-o',a.out/'opaque.bc'])
+ run('opaque-import',['opt-18',plugin,'-passes=ebpfos-native-set,verify',a.out/'opaque.bc','-o',a.out/'opaque-import.bc'],env)
+ run('opaque-types',['opt-18',plugin,'-passes=ebpfos-btf-object-types,verify',a.out/'opaque-import.bc','-o',a.out/'opaque-types.bc'],env)
+ run('opaque-object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'opaque-types.bc','-o',a.out/'opaque.o'])
+ emitted=btf_types(a.out/'opaque.o');fid=next(i for i,t in emitted.items() if t['kind']==12 and t['name']=='opaque_forward')
+ assert any(t['kind']==17 and t['target']==fid and t['name']=='arg:trusted' for t in emitted.values())
+ proto=emitted[emitted[fid]['target']];argument=struct.unpack('<II',proto['payload'])[1]
+ pointer=emitted[argument];record=emitted[pointer['target']]
+ assert record['kind']==4 and record['name']=='item' and record['target']==16,record
+ print(json.dumps(dict(controls=len(positive|negative)+1,trusted=len(positive)+1,forwarder_bodies_unchanged=True,opaque_record_completed=True)))
+if __name__=='__main__':main()

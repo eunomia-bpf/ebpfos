@@ -321,6 +321,8 @@ registered as real kfuncs. The bulk copy in `_copy_from_user` and
 with a `dst, src, len__sz` contract. Like the typed-store rule, it only adds
 checks, is generic and upstreamable, and changes no verifier budget.
 
+[Required typed native inputs/CSV](../../experiments/u-imports/native-trust-contracts-20261014/analysis.md) carry an unchanged formal's unconditional native consumer requirement into checked global `arg:trusted` contracts, then through global forwarders. This is a precondition that every caller must prove, not an all-caller trust inference. Address-only opaque inputs receive the actual native record description; field reads, qualified/optional inputs and explicit source contracts retain their existing checks. The29-function BusyBox group adds14 contracts in11 objects, zero admissions and zero safety annotations; source field/lifetime and typed caller proofs remain open. A thirty-instruction representative and2,048 separate-native records pass; NULL, scalar and explicitly untrusted callers reject.
+
 [Global scalar maxima/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
 extend this same paired contract with `arg:max:N` on 32/64-bit integers:
 every ordinary caller proves the complete physical register lies in `0..N`,
