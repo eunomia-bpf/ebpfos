@@ -894,6 +894,17 @@ define i1 @caller(i64 %n) {
                 ('integer', '@slot = global i64 ptrtoint (ptr @native_bool to i64)')):
             path = work / ('native-initializer-' + name + '.ll')
             path.write_text(identity_prefix + initializer + '\n')
+            # Source lowering may remove the last runtime use without importing
+            # any other global. Keep its initializer as non-emitting evidence.
+            run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', path,
+                '-o', work / 'unused-initializer.bc', env=env)
+            unused_ir = run('llvm-dis', work / 'unused-initializer.bc', '-o', '-').stdout
+            assert re.search(r'^@slot = available_externally ', unused_ir, re.M), unused_ir
+            assert '!ebpfos.percpu.initializer.witness' in unused_ir, unused_ir
+            print('native_initializer_' + name + '_unused_witness PASS')
+            # Explicit source retention keeps the emitted-data obligation.
+            path.write_text(identity_prefix + initializer + '\n' +
+                '@llvm.used = appending global [1 x ptr] [ptr @slot], section "llvm.metadata"\n')
             failed = run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types', path,
                          '-disable-output', env=env, good=False)
             assert 'unmaterialized native function address in global initializer slot' in failed.stderr, failed.stderr
@@ -926,6 +937,31 @@ define i1 @caller(i64 %n) {
             assert 'section ".ksyms"' not in ir and '!ebpfos.native.entry' not in ir, ir
             assert '"ebpfos.native.pending-initializer"="native_bool"' in ir, ir
             print('static_initializer_' + name + '_declaration_deferred PASS')
+        for name, initializers in (
+                ('chain', '@slot = global ptr @native_bool\n@outer = global ptr @slot\n'),
+                ('cycle', '@slot = global {ptr, ptr} {ptr @native_bool, ptr @outer}\n@outer = global ptr @slot\n@root = global ptr @outer\n')):
+            path = work / ('witness-' + name + '.ll')
+            path.write_text(identity_prefix + initializers)
+            run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', path,
+                '-o', work / 'witness-graph.bc', env=env)
+            witness_ir = run('llvm-dis', work / 'witness-graph.bc', '-o', '-').stdout
+            for symbol in ('slot', 'outer'):
+                assert re.search(r'^@' + symbol + r' = available_externally ', witness_ir, re.M), witness_ir
+            print('native_initializer_' + name + '_non_emitting_graph PASS')
+            if name == 'cycle':
+                path.write_text(identity_prefix + initializers.replace('@root = global ptr @outer\n', ''))
+                failed = run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', path,
+                             '-disable-output', env=env, good=False)
+                assert 'unmaterialized native function address in global initializer slot' in failed.stderr, failed.stderr
+                print('native_initializer_unmarked_cycle_refusal PASS')
+            for use_name, use in (
+                    ('retained', '@llvm.used = appending global [1 x ptr] [ptr @outer], section "llvm.metadata"\n'),
+                    ('loaded', 'define ptr @read_outer() { %p = load ptr, ptr @outer\nret ptr %p }\n')):
+                path.write_text(identity_prefix + initializers + use)
+                failed = run('opt', plugin, '-passes=ebpfos-native-set,ebpfos-btf-types,verify', path,
+                             '-disable-output', env=env, good=False)
+                assert 'unmaterialized native function address in global initializer slot' in failed.stderr, failed.stderr
+                print('native_initializer_' + name + '_' + use_name + '_refusal PASS')
         for name in ('llvm.used', 'llvm.compiler.used'):
             path = work / ('native-retention-' + name + '.ll')
             path.write_text(identity_prefix + '@' + name +

@@ -682,3 +682,7 @@ loading regression passes with the original component executable unchanged.
 The image build also retains its executed thin-link recipe and uses an
 explicit available pahole1.31 after a retired encoder path stops preparation.
 These are recovery and reporting fixes, not new execution identities or gates.
+
+## Final-liveness replay repeats the mixed-header trap, October 14
+
+The [SC 24-body replay/CSV](../../experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md) initially puts the current `btf_type_pass.cpp` into a preceding compiler snapshot; its newer `btf_debug_types.h` include is absent and compilation fails before checking a body. The corrected pair changes only the liveness rule in the complete frozen snapshot. A separate complete current `git archive` with the three owned overlays also builds. Failed command, both coherent sources, build results and scoped commands are retained under `results/sc-global-read-regressions-20261014b/`. The failed build supplies no compilation, KVM or admission evidence.

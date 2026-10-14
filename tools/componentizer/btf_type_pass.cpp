@@ -1519,9 +1519,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
     unsigned globalReads=ebpfos::native_set::importNativeGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
-    // Binding an allocation can leave its initializer dependencies unused.
-    // Reapply the existing witness-liveness rule before checking emitted data.
-    if(globalReads)ebpfos::retainUnitInitializerWitnesses(module);
+    // Earlier source lowering can remove an allocation's last executable use,
+    // even when this pass imports no global reads. Recompute witness liveness
+    // before checking emitted data; live and source-retained objects stay live.
+    unsigned initializerWitnesses=ebpfos::retainUnitInitializerWitnesses(module);
     // Callback encoding and source lowering may materialize an initializer.
     // Refuse only native addresses still present at the final type stage.
     SmallVector<StringRef> metadataKinds;module.getContext().getMDKindNames(metadataKinds);
@@ -1537,7 +1538,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0;unsigned loopPointers=0;
+    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -1844,6 +1845,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"indexed_object_arguments",indexedObjects},
         {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"forwarded_trusted_arguments",trustedArguments},
         {"native_global_identities",globalIdentities},
+        {"initializer_witnesses",initializerWitnesses},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

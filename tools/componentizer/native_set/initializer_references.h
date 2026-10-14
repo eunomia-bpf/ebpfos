@@ -111,6 +111,23 @@ inline unsigned discardNativeAddressability(llvm::Module &module,
 // global data. LLVM can omit its FUNC BTF when only a data initializer uses it;
 // libbpf also skips the resulting .rel.data. Preserve that initialization
 // obligation instead of importing a symbol whose stored value becomes zero.
+// A non-emitting source initializer may still have constant users from other
+// non-emitting witnesses. Follow their complete use graph, including cycles;
+// any executable use, alias, retention request or emitted owner stays live.
+inline bool nonEmittingInitializerWitness(llvm::GlobalVariable &root) {
+  using namespace llvm;
+  SmallVector<User *,16> pending{&root};SmallPtrSet<User *,32> seen;
+  while(!pending.empty()) {
+    auto *user=pending.pop_back_val();if(!seen.insert(user).second)continue;
+    if(auto *global=dyn_cast<GlobalVariable>(user)) {
+      if(!global->hasAvailableExternallyLinkage() ||
+         !initializerWitnessEligible(*global) || !initializerWitnessInfo(*global))return false;
+    } else if(isa<GlobalValue>(user) || !isa<Constant>(user))return false;
+    pending.append(user->user_begin(),user->user_end());
+  }
+  return true;
+}
+
 inline llvm::GlobalVariable *nativeDataInitializer(llvm::Function &source) {
   llvm::SmallVector<llvm::User *, 16> pending(source.users());
   llvm::SmallPtrSet<llvm::User *, 32> seen;
@@ -123,11 +140,9 @@ inline llvm::GlobalVariable *nativeDataInitializer(llvm::Function &source) {
       if (global->getName() == "llvm.used" ||
           global->getName() == "llvm.compiler.used")
         continue;
-      // An unused initializer witness is source evidence with no emitted
-      // allocation. It creates no data relocation to materialize. A live
-      // witness still has users and retains the original obligation.
-      if(global->hasAvailableExternallyLinkage() && global->hasZeroLiveUses() &&
-         ebpfos::initializerWitnessInfo(*global))continue;
+      // Witness-only dependency graphs emit no data relocations. A live
+      // user anywhere in that graph retains the original obligation.
+      if(nonEmittingInitializerWitness(*global))continue;
       return global;
     }
     // Follow nested aggregate/cast/alias constants. Instructions consume
