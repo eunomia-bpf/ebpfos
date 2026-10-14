@@ -1,0 +1,57 @@
+member,line_in_preview,record,key,value
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,rows,135055
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,columns.length,4
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,columns[0],function
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,columns[1],btf_id
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,columns[2],offset
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,columns[3],size
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,malformed_rows,0
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,header_recognized,true
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,preface.length,0
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,schema_known,true
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,schema_source,named header
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,outcomes.length,0
+sc-initializer-witness-driver-20261014/field-authority.tsv.gz,0,json,small_rows.length,0
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.rc,-2
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.errno,2
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.stage,open
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.load_instructions,0
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.global_functions,0
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.verifier_log_capacity,8388608
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.verifier_log_bytes,0
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.verifier_log_full,false
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.verifier_log_level,2
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.verifier_log,
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,0.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'init_top_pgt': -2
+"
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.rc,0
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.errno,0
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.stage,load
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.load_instructions,9
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.global_functions,2
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.verifier_log_capacity,8388608
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.verifier_log_bytes,1904
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.verifier_log_full,false
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.verifier_log_level,2
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_666c7573685f746c625f6f6e655f75736572
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_666c7573685f746c625f6f6e655f75736572') is safe for any args that match its prototype
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+sc-initializer-witness-driver-20261014/load-results.json.gz,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+"
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,.length,2
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,[0].label,before
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,[0].rc,0
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,[0].message,
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,[1].label,after
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,[1].rc,0
+sc-initializer-witness-driver-20261014/preparations.json.gz,0,json,[1].message,
+sc-initializer-witness-driver-20261014:artifact-counts,0,json,regular_files,14
+sc-initializer-witness-driver-20261014:artifact-counts,0,json,member_bytes,427495
+sc-initializer-witness-driver-20261014:artifact-counts,0,json,extensions..gz,14
