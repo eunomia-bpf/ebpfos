@@ -48,6 +48,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "allocator_control.h"
 #ifdef RT_BUSYBOX_WAIT
 #include "wait_control.h"
+#ifdef RT_BUSYBOX_FAULT
+#include "fault_control.h"
+#endif
 #endif
 #endif
 #endif
@@ -62,7 +65,14 @@ int main(int argc,char **argv){
 #ifdef RT_BUSYBOX_WAIT
  // Keep diagnostic release independent of the parent's wait/signal locks.
  // The launcher performs no experiment operation and waits for this child.
- sigset_t blocked;sigemptyset(&blocked);for(unsigned i=0;i<8;++i)sigaddset(&blocked,SIGRTMIN+i);need(!pthread_sigmask(SIG_BLOCK,&blocked,nullptr),"block launcher diagnostic signals");
+ sigset_t blocked;sigemptyset(&blocked);
+#ifdef RT_BUSYBOX_FAULT
+ constexpr unsigned blocked_count=16;
+#else
+ constexpr unsigned blocked_count=8;
+#endif
+ for(unsigned i=0;i<blocked_count;++i)sigaddset(&blocked,SIGRTMIN+i);
+ need(!pthread_sigmask(SIG_BLOCK,&blocked,nullptr),"block launcher diagnostic signals");
  pid_t experiment=fork();need(experiment>=0,"wait experiment fork");if(experiment){int status=0;need(waitpid(experiment,&status,0)==experiment,"wait experiment completion");return WIFEXITED(status)?WEXITSTATUS(status):128+WTERMSIG(status);}
 #endif
  bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
@@ -94,6 +104,10 @@ int main(int argc,char **argv){
 #ifdef RT_MULTIPLE_COMPONENTS
 #ifdef RT_BUSYBOX_ALLOCATOR
 #ifdef RT_BUSYBOX_WAIT
+#ifdef RT_BUSYBOX_FAULT
+ FaultGroup fault_group(compiled);
+ struct rlimit core_limit={0,0};need(!setrlimit(RLIMIT_CORE,&core_limit),"disable fault case cores");
+#endif
  WaitGroup wait_group(compiled);
 #endif
  AllocatorGroup allocator_group(compiled);
@@ -229,6 +243,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_BUSYBOX_WAIT
  wait_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,3);wait_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';wait_group.operations.flush();return result;});
 #endif
+#ifdef RT_BUSYBOX_FAULT
+ fault_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,4);fault_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';fault_group.operations.flush();return result;});
+#endif
 #ifdef RT_STEPPED_UPDATE
 #ifdef RT_RECOVERY_STEPS
  if(compiled){RecoverySteps recovery(manager,state,write,raw_call);recovery.run(fds[1]);}
@@ -261,6 +278,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   allocator_group.switch_version(trial,journal,secondary.journal);
 #ifdef RT_BUSYBOX_WAIT
   wait_group.switch_version(trial,journal,secondary.journal,allocator_group.journal);
+#ifdef RT_BUSYBOX_FAULT
+  fault_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal);
+#endif
 #endif
 #endif
 #ifdef RT_BUSYBOX_WHEEL
@@ -401,6 +421,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #ifdef RT_MULTIPLE_COMPONENTS
 #ifdef RT_BUSYBOX_ALLOCATOR
 #ifdef RT_BUSYBOX_WAIT
+#ifdef RT_BUSYBOX_FAULT
+ fault_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal);
+#endif
  wait_group.remove(journal,secondary.journal,allocator_group.journal);
 #endif
  allocator_group.remove(journal,secondary.journal);

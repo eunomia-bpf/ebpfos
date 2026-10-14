@@ -2449,3 +2449,5 @@ prefixes recover, seven typed inverse refusals retain their cursor, and all
 64 completed file writes/outputs match separate native Linux. The attempted
 original zone-watermark entry rejects its unbounded index and receives no
 replacement credit. Complete source effects and all-user migration stay open.
+
+The [original BusyBox page-fault entry](native-entry/fault-analysis.md), with [reproduction](native-entry/fault-README.md), extends real replacement to fourteen Linux entries in five groups. Separate native/compiled KVM passes 293 current checks, including eight whole-call classifier switches, 96 address/result/signal matches, 256 retained page values and nine BusyBox outputs. Both versions run actual BusyBox faults and the inverse preserves the other four journals. A native Boolean observer initially misread upper register bits; its corrected width and raw return words retain the 32-case counterexample. The fresh preceding four-group cancellation run passes 409 checks. No new KOperation, kernel/compiler rule, native registration or whole-image batch.

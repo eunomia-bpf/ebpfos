@@ -1,0 +1,7 @@
+run,scope,outcome
+results/rt-busybox-fault-20261014-01,host build,ambiguous task_struct debug name; no KVM
+results/rt-busybox-fault-20261014-02,host build,Boolean return zeroext ABI mismatch; no KVM
+results/rt-busybox-fault-20261014-03,host build,diagnostic signal-loop indentation rejected by Werror; no KVM
+results/rt-busybox-fault-20261014-04,KVM native/compiled pair,both controllers complete; 32 of 96 classifier differentials fail because native observer reads whole return word
+results/rt-busybox-fault-20261014-05,KVM native/compiled pair,correct Boolean byte; all current differentials pass
+results/rt-fault-recovery-regression-20261014-01,fresh preceding four-component KVM pair,all 409 recovery/publication checks pass

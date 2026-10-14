@@ -1,0 +1,3 @@
+caller,callee,kind
+can_vma_merge_left,is_mergeable_anon_vma,compiled_direct
+can_vma_merge_right,is_mergeable_anon_vma,compiled_direct

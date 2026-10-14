@@ -1,0 +1,2 @@
+function,wk_run,compiled,own_body,closure,native_btf_id,native_proto,args,source,unit,reason
+fault_in_kernel_space,20261014T200028Z,1,1,1,44921,20134,1,arch/x86/mm/fault.c,/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/mm/fault.o,BusyBox faults; scalar leaf; no external source call or mutable field; actual entry context

@@ -1,0 +1,2 @@
+run,cases,mismatches,meaningful_native_bits,observed_native_bits,repair,original_algorithm_changed
+results/rt-busybox-fault-20261014-04,96,32,8,64,read declared Boolean byte; retain full register word,0

@@ -6,9 +6,9 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path.insert(0,str(
 from run_minmax import command,packed,restore_compiler,retained_work_members,CANONICAL
 MEMBERS=['inode_just_drop','pid_delete_dentry','shmem_file_open']
 def main():
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');mode.add_argument('--busybox-load',action='store_true');mode.add_argument('--busybox-bootstrap',action='store_true');mode.add_argument('--busybox-merge',action='store_true');mode.add_argument('--busybox-multi',action='store_true');mode.add_argument('--busybox-prepare',action='store_true');mode.add_argument('--busybox-allocator',action='store_true');mode.add_argument('--busybox-wait',action='store_true');mode.add_argument('--busybox-stepped',action='store_true');mode.add_argument('--busybox-recovery',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');mode.add_argument('--busybox-load',action='store_true');mode.add_argument('--busybox-bootstrap',action='store_true');mode.add_argument('--busybox-merge',action='store_true');mode.add_argument('--busybox-multi',action='store_true');mode.add_argument('--busybox-prepare',action='store_true');mode.add_argument('--busybox-allocator',action='store_true');mode.add_argument('--busybox-wait',action='store_true');mode.add_argument('--busybox-stepped',action='store_true');mode.add_argument('--busybox-recovery',action='store_true');mode.add_argument('--busybox-fault',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
  a.busybox_stepped=a.busybox_stepped or a.busybox_recovery
- a.busybox_wait=a.busybox_wait or a.busybox_stepped
+ a.busybox_wait=a.busybox_wait or a.busybox_stepped or a.busybox_fault
  a.busybox_allocator=a.busybox_allocator or a.busybox_wait
  a.busybox_wheel=a.busybox_prepare
  a.busybox_multi=a.busybox_multi or a.busybox_wheel or a.busybox_allocator
@@ -29,6 +29,7 @@ def main():
   if a.busybox_wheel:paths += [HERE/'wheel_entries.c',HERE/'wheel_samples.h']
   if a.busybox_allocator:paths += [HERE/n for n in ['allocator_entries.c','allocator_samples.h','allocator_control.h','build_allocator.py']]
   if a.busybox_wait:paths += [HERE/n for n in ['wait_entries.c','wait_control.h','build_wait.py']]
+  if a.busybox_fault:paths += [HERE/n for n in ['fault_entries.c','fault_cases.h','fault_control.h','build_fault.py']]
   if a.busybox_stepped:paths.append(HERE/'stepped_control.h')
   if a.busybox_recovery:paths.append(HERE/'recovery_control.h')
   if a.busybox_prepare:paths += [ROOT/'runtime/compiled/program_batch.h',ROOT/'runtime/compiled/program_batch.c']
@@ -72,7 +73,7 @@ def main():
   if a.busybox_merge:
    command(out,[work/'write-contract','--input',work/'source.bc','--out',work/'merge-audit.bc','--report',work/'merge-writes.tsv','--btf',a.kernel_build/'vmlinux','--header',work/'merge_types.h','--type','vma_merge_struct'],'merge-types');packed(out/'merge_types.h.gz',(work/'merge_types.h').read_bytes())
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
-  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])+(['-DRT_BUSYBOX_LOAD'] if a.busybox_load else [])+(['-DRT_BOOTSTRAP_TEST'] if a.busybox_bootstrap else [])+(['-DRT_BUSYBOX_MERGE'] if a.busybox_merge else [])+(['-DRT_MULTIPLE_COMPONENTS'] if a.busybox_multi else [])+(['-DRT_BUSYBOX_WHEEL','-DRT_PREPARE_TEST'] if a.busybox_wheel else [])+(['-DRT_BUSYBOX_ALLOCATOR'] if a.busybox_allocator else [])+(['-DRT_BUSYBOX_WAIT'] if a.busybox_wait else [])+(['-DRT_STEPPED_UPDATE'] if a.busybox_stepped else [])+(['-DRT_RECOVERY_STEPS'] if a.busybox_recovery else [])
+  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])+(['-DRT_BUSYBOX_LOAD'] if a.busybox_load else [])+(['-DRT_BOOTSTRAP_TEST'] if a.busybox_bootstrap else [])+(['-DRT_BUSYBOX_MERGE'] if a.busybox_merge else [])+(['-DRT_MULTIPLE_COMPONENTS'] if a.busybox_multi else [])+(['-DRT_BUSYBOX_WHEEL','-DRT_PREPARE_TEST'] if a.busybox_wheel else [])+(['-DRT_BUSYBOX_ALLOCATOR'] if a.busybox_allocator else [])+(['-DRT_BUSYBOX_WAIT'] if a.busybox_wait else [])+(['-DRT_STEPPED_UPDATE'] if a.busybox_stepped else [])+(['-DRT_RECOVERY_STEPS'] if a.busybox_recovery else [])+(['-DRT_BUSYBOX_FAULT'] if a.busybox_fault else [])
   common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*feature]
   def lower(name,current,runtime=False):
    for stage,plugins,passes in (rr if runtime else record)['lowering_stages']:
@@ -106,6 +107,9 @@ def main():
   if a.busybox_wait:
    from build_wait import build_wait
    build_wait(out,work,a.kernel_build,common[:-len(feature)],lower,emit)
+  if a.busybox_fault:
+   from build_fault import build_fault
+   build_fault(out,work,a.kernel_build,common[:-len(feature)],env,lower,emit)
   units=[]
   for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in ['load','tracing','tracing_set',*(['program_batch'] if a.busybox_prepare else [])]]+[('manager',HERE/'manager.c')]:
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
@@ -143,6 +147,7 @@ done
    if a.busybox_multi:files.update({n:work/n for n in ['component3.o','component4.o','fields3.tsv','fields4.tsv']})
    if a.busybox_allocator:files.update({n:work/n for n in ['component5.o','component6.o','fields5.tsv','fields6.tsv','allocator-workload']})
    if a.busybox_wait:files.update({n:work/n for n in ['component7.o','component8.o','fields7.tsv','fields8.tsv','wait-workload']})
+   if a.busybox_fault:files.update({n:work/n for n in ['component9.o','component10.o','fields9.tsv','fields10.tsv']})
    if a.busybox_allocator and mode=='compiled':
     oracle=work/'allocator-oracle.csv';oracle.write_bytes(gzip.decompress((out/'native/allocator-samples.csv.gz').read_bytes()));files['allocator-oracle.csv']=oracle
    if a.busybox_load and mode=='compiled':

@@ -25,3 +25,9 @@ Compare the declared result type and extension attributes with the consumer's AB
 ## Related lessons
 
 [Independent scalar inputs](scalar-entry-extension.md), [physical void result BTF](physical-void-result-btf.md), [narrow scalar diagnostic coverage](narrow-scalar-differential-driver.md), [immutable record predicates](immutable-record-sentinel-predicates.md).
+
+## Native tracing return word, 2026-10-14
+
+The [RT page-fault differential](../../experiments/rt-component-runtime/native-entry/fault-analysis.md) reaches a related observation boundary in real KVM. Both original C declarations correctly retain `zeroext i1`, but a native fexit observer reads its 64-bit context word as a Boolean. The native `fault_in_kernel_space` sequence loads the task limit into RAX and then uses `setbe %al`; false results can retain RAX=140737488351232 with AL=0. Reading the whole word makes 32 of 96 comparisons wrong although the compiled source predicate agrees with Linux's declared Boolean value.
+
+The corrected observer reads the declared eight-bit return and separately records the entire word. All 96 classifier/signal results then match separate native/compiled KVM, with all 32 nonzero-word/false-byte observations retained. The import checker also correctly refuses a BPF-target declaration that drops the native return-extension attribute: both units now start with the same C ABI and use the existing target lowering before checked linking. No source, prototype check or verifier condition is weakened. Raw failed/corrected pairs: `results/rt-busybox-fault-20261014-04/` and `-05/`; [return records](../../experiments/rt-component-runtime/native-entry/fault-data/fault-return-words.csv). This is declared native return-width handling; the older raw-i1/FFI byte case remains distinct.

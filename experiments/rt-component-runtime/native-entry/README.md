@@ -103,3 +103,5 @@ retained append effects. The separate zone candidate compiles but its actual
 entry rejects after 213 verifier instructions; it is not attached or executed.
 Fresh preceding publication and initial-binding-failure modes also pass 323
 and 83 checks, including actual EMFILE prefix reversal and descriptor reuse.
+
+The [fifth component](fault-README.md) is original `fault_in_kernel_space`, selected from WK's completed BusyBox-admitted set and entered by real page faults. [Analysis and CSVs](fault-analysis.md) record fourteen originals in five groups, eight held switches, an independent entry inverse, 96 exact native fault results and 256 preserved mapped-page values. Current KVM checks total 293; a fresh preceding cancellation pair retains 409. The failed whole-word Boolean observer, its width repair and full native register words remain visible. All four earlier components retain their source modules and eight authority tables.

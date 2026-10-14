@@ -1,0 +1,131 @@
+check,passed
+native exit and verdict,1
+native explicit cases,1
+native held calls,1
+native all returned ENOSYS,1
+native stable exit observer,1
+native retains original implementation,1
+compiled exit and verdict,1
+compiled explicit cases,1
+compiled held calls,1
+compiled all returned ENOSYS,1
+compiled stable exit observer,1
+eight synchronous switches and forty refusals,1
+all trial records,1
+trial 0 held old whole call,1
+trial 0 publication precedes drain,1
+trial 0 compiled journal commits after drain,1
+trial 1 held old whole call,1
+trial 1 publication precedes drain,1
+trial 1 compiled journal commits after drain,1
+trial 2 held old whole call,1
+trial 2 publication precedes drain,1
+trial 2 compiled journal commits after drain,1
+trial 3 held old whole call,1
+trial 3 publication precedes drain,1
+trial 3 compiled journal commits after drain,1
+trial 4 held old whole call,1
+trial 4 publication precedes drain,1
+trial 4 compiled journal commits after drain,1
+trial 5 held old whole call,1
+trial 5 publication precedes drain,1
+trial 5 compiled journal commits after drain,1
+trial 6 held old whole call,1
+trial 6 publication precedes drain,1
+trial 6 compiled journal commits after drain,1
+trial 7 held old whole call,1
+trial 7 publication precedes drain,1
+trial 7 compiled journal commits after drain,1
+failure leaves complete journal unchanged,1
+stale-epoch-refusal,1
+stale-old-refusal,1
+wrong-context-refusal,1
+wrong-target-refusal,1
+sleepable-refusal,1
+one original per actual syscall exit,1
+trial 0 conserved explicit/probe/workload calls,1
+trial 1 conserved explicit/probe/workload calls,1
+trial 2 conserved explicit/probe/workload calls,1
+trial 3 conserved explicit/probe/workload calls,1
+trial 4 conserved explicit/probe/workload calls,1
+trial 5 conserved explicit/probe/workload calls,1
+trial 6 conserved explicit/probe/workload calls,1
+trial 7 conserved explicit/probe/workload calls,1
+version 1 original independently checked,1
+version 1 unchanged whole return domain,1
+version 2 original independently checked,1
+version 2 unchanged whole return domain,1
+explicit differential,1
+BusyBox output 0,1
+BusyBox output 1,1
+BusyBox output 2,1
+BusyBox output 3,1
+BusyBox output 4,1
+BusyBox output 5,1
+BusyBox output 6,1
+BusyBox output 7,1
+native removal verdict,1
+native eight inverse trials,1
+native 512 inverse-window cases,1
+compiled removal verdict,1
+compiled eight inverse trials,1
+compiled 512 inverse-window cases,1
+inverse 0 waits for whole callback,1
+inverse 0 journals quiescence before cleanup,1
+inverse 0 stops new entries before return,1
+inverse 0 retained descriptor cannot resurrect binding,1
+inverse 0 stale inverse cannot remove new incarnation,1
+inverse 1 waits for whole callback,1
+inverse 1 journals quiescence before cleanup,1
+inverse 1 stops new entries before return,1
+inverse 1 retained descriptor cannot resurrect binding,1
+inverse 1 stale inverse cannot remove new incarnation,1
+inverse 2 waits for whole callback,1
+inverse 2 journals quiescence before cleanup,1
+inverse 2 stops new entries before return,1
+inverse 2 retained descriptor cannot resurrect binding,1
+inverse 2 stale inverse cannot remove new incarnation,1
+inverse 3 waits for whole callback,1
+inverse 3 journals quiescence before cleanup,1
+inverse 3 stops new entries before return,1
+inverse 3 retained descriptor cannot resurrect binding,1
+inverse 3 stale inverse cannot remove new incarnation,1
+inverse 4 waits for whole callback,1
+inverse 4 journals quiescence before cleanup,1
+inverse 4 stops new entries before return,1
+inverse 4 retained descriptor cannot resurrect binding,1
+inverse 4 stale inverse cannot remove new incarnation,1
+inverse 5 waits for whole callback,1
+inverse 5 journals quiescence before cleanup,1
+inverse 5 stops new entries before return,1
+inverse 5 retained descriptor cannot resurrect binding,1
+inverse 5 stale inverse cannot remove new incarnation,1
+inverse 6 waits for whole callback,1
+inverse 6 journals quiescence before cleanup,1
+inverse 6 stops new entries before return,1
+inverse 6 retained descriptor cannot resurrect binding,1
+inverse 6 stale inverse cannot remove new incarnation,1
+inverse 7 waits for whole callback,1
+inverse 7 journals quiescence before cleanup,1
+inverse 7 stops new entries before return,1
+inverse 7 retained descriptor cannot resurrect binding,1
+inverse 7 stale inverse cannot remove new incarnation,1
+wrong-link-detach-refusal,1
+stale-remove-refusal,1
+initial-incarnation-inverse-refusal,1
+preceding-incarnation-inverse-refusal,1
+final-registration-inverse,1
+filesystem return-modification refusal retained,1
+complete source/native exit conservation,1
+all completed originals and entries agree,1
+inverse-window case differential,1
+inverse BusyBox output 0,1
+inverse BusyBox output 1,1
+inverse BusyBox output 2,1
+inverse BusyBox output 3,1
+inverse BusyBox output 4,1
+inverse BusyBox output 5,1
+inverse BusyBox output 6,1
+inverse BusyBox output 7,1
+component1.o preceding source executable unchanged,1
+component2.o preceding source executable unchanged,1

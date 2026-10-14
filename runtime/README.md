@@ -630,3 +630,5 @@ A refused inverse retains its prefix and recovery state. The synchronous API
 uses the same inverse steps. Eight cancelled prefixes, seven actual typed
 inverse refusals and 64 native-matching completed file effects pass in KVM;
 source layouts and ordinary component executable sections remain unchanged.
+
+The [fifth BusyBox component measurement](../experiments/rt-component-runtime/native-entry/fault-analysis.md) applies the existing compiled loader/tracing-set runtime to original `fault_in_kernel_space`: fourteen actual entries in five groups. Separate KVM matches 96 boundary/vsyscall faults, 256 mapped-page values and nine BusyBox outputs; eight held switches preserve four other journals and removal reaches ABSENT epoch ten. The ordinary source path reads no publication journal; diagnostic timings do not establish zero total overhead. Full source effects and joint all-user migration remain open.
