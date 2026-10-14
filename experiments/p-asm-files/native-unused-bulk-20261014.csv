@@ -1,0 +1,22 @@
+kind,name,value
+group,BusyBox roots with native ABI stop,79
+group,interfaces examined,56
+export,provided,2
+export,refused,54
+group,affected roots,3
+compile,before,0
+compile,after,1
+compile,newly compiled,1
+compile,losses,0
+admission,new Linux admission,WK pending
+registration,IDs,1595
+registration,return,0
+btf,legacy graphs unchanged,1595
+native,original functions/declarations unchanged,1040
+execution,programs and original entries executed,0
+identity,image SHA256,c481874c98abc3bd365fe9127c825ab6fd5abfba7b9a40f6f1226c5addda618b
+identity,kernel,215e4ffe8
+load,string-valid,0
+load,string-invalid,-13
+load,store-valid,0
+load,store-invalid,-22

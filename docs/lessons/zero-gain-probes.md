@@ -447,3 +447,5 @@ The 942-name source query likewise finds delay storage already indexable;
 4375 retention cells are not runtime bindings, and native symbol lookup still
 prevents an escape proof. Neither result closes a target set or admits code.
 Raw: `results/sc-target-prerequisites-20261014/`.
+
+The [bulk native unused-formal report/CSVs](../../experiments/p-asm-files/native-unused-bulk-20261014.md) separates a79-root ABI class from the three callers of its two exportable interfaces. Initial commentary incorrectly assigns175/177 broad closure counts to those helpers; actual `reach-readback.json.gz` in `results/p-native-unused-bulk-20261014/` lists `__sched_fork` at2 paths and no separate perf-event helper row. Use named-source matches and the measured three-root cohort, not neighboring rank counts. All three initial ABI stops clear, but two expose later ABI/global-address stops; compilation gains one and admission remains for WK.

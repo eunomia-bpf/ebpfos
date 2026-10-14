@@ -1,0 +1,4 @@
+function,before_compiled,after_compiled,newly_compiled,before_reason,after_reason
+sched_fork,0,0,0,LLVM ERROR: native-set __sched_fork: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+perf_event_exec,0,0,0,LLVM ERROR: native-set perf_event_exit_event: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO
+perf_event_exit_task_context,0,1,1,LLVM ERROR: native-set perf_event_exit_event: source ABI differs from matching-image FUNC_PROTO,

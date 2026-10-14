@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Bulk unused native formals/CSVs](native-unused-bulk-20261014.md): 56 native
+interfaces on79 BusyBox roots examined;2 exports affect3 roots, compilation0→1,
+no losses. Linux admission WK pending; no per-entry tests or new rule.
+KVM1,595 IDs/register0, existing load controls pass. WK next
+`.build/p-native-unused-bulk-20261014/image`, `native-unused-bulk-20261014.def`.
+P takes native addresses in fair_sched_class; V keeps perf_event_stop/live ABI;
+SC keeps indirect target sets. All54 export refusals and later stops are listed.
+
 [Fixed-prefix formatted calls/CSVs](formatted-prefix-20261014.md): 11 BusyBox
 roots censused,3 affected;7 new native bindings, compilation1→1/losses0,
 admission WK pending. Generic8,192 host pairs match; KVM1,595 IDs/register0,
