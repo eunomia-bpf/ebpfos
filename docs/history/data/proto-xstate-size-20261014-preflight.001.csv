@@ -1,0 +1,50 @@
+member,line_in_preview,record,key,value
+proto-xstate-size-20261014-preflight/array-layout.log.gz,1,observation,text,"{""argv"": [""results/proto-xstate-size-20261014-preflight/layout-work/shape"", ""results/proto-xstate-size-20261014-preflight/layout-work/source.bc"", ""source"", ""0"", ""results/proto-xstate-size-20261014-preflight/layout-work/copy.bc""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/array-layout.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/closure-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-xstate-size-20261014-preflight/work/reduced.bc"", ""-o"", ""results/proto-xstate-size-20261014-preflight/work/source.bc""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/closure-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/closure-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-xstate-size-20261014-preflight/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-xstate-size-20261014-preflight/work/reduced.bc"", ""-o"", ""results/proto-xstate-size-20261014-preflight/work/source.bc""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-xstate-size-20261014-preflight/closure-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""results/proto-xstate-size-20261014-preflight/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/closure-ir.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/closure-ir.log.gz,150,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xstate-size-20261014-preflight/closure-layout.log.gz,1,observation,text,"{""argv"": [""results/proto-xstate-size-20261014-preflight/work/shape"", ""results/proto-xstate-size-20261014-preflight/work/focused.bc"", ""source"", ""0"", ""results/proto-xstate-size-20261014-preflight/work/reduced.bc""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/closure-layout.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/layout-shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/xstate-size-verified-steps/shape.cpp"", ""-o"", ""results/proto-xstate-size-20261014-preflight/layout-work/shape""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/layout-shape-build.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/layout-shape-build.log.gz,1,field,std,"c++17"","
+proto-xstate-size-20261014-preflight/layout-shape-build.log.gz,1,field,std,"c++17"","
+proto-xstate-size-20261014-preflight/layout-shape-build.log.gz,2,observation,text,In file included from experiments/proto/xstate-size-verified-steps/shape.cpp:3:
+proto-xstate-size-20261014-preflight/layout-shape-build.log.gz,3,observation,text,experiments/proto/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-xstate-size-20261014-preflight/source-extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-xstate-size-20261014-preflight/work/members"", ""--entry"", ""xstate_calculate_size"", ""--out"", ""results/proto-xstate-size-20261014-preflight/work/focused.bc"", ""--graph"", ""results/proto-xstate-size-20261014-preflight/work/graph.tsv""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/source-extraction.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""results/proto-xstate-size-20261014-preflight/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/source-ir.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/source-ir.log.gz,88,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xstate-size-20261014-preflight/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/xstate-size-verified-steps/shape.cpp"", ""-o"", ""results/proto-xstate-size-20261014-preflight/work/shape""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/shape-build.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-xstate-size-20261014-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-xstate-size-20261014-preflight/shape-build.log.gz,2,observation,text,In file included from experiments/proto/xstate-size-verified-steps/shape.cpp:3:
+proto-xstate-size-20261014-preflight/shape-build.log.gz,3,observation,text,experiments/proto/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-xstate-size-20261014-preflight/source-layout.log.gz,1,observation,text,"{""argv"": [""results/proto-xstate-size-20261014-preflight/work/shape"", ""results/proto-xstate-size-20261014-preflight/work/focused.bc"", ""source"", ""0"", ""results/proto-xstate-size-20261014-preflight/work/reduced.bc""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/source-layout.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/closure-shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/xstate-size-verified-steps/shape.cpp"", ""-o"", ""results/proto-xstate-size-20261014-preflight/work/shape""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/closure-shape-build.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/closure-shape-build.log.gz,1,field,std,"c++17"","
+proto-xstate-size-20261014-preflight/closure-shape-build.log.gz,1,field,std,"c++17"","
+proto-xstate-size-20261014-preflight/closure-shape-build.log.gz,2,observation,text,In file included from experiments/proto/xstate-size-verified-steps/shape.cpp:3:
+proto-xstate-size-20261014-preflight/closure-shape-build.log.gz,3,observation,text,experiments/proto/xstate-size-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-xstate-size-20261014-preflight/closure-extraction.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-xstate-size-20261014-preflight/work/members"", ""--entry"", ""xstate_calculate_size"", ""--out"", ""results/proto-xstate-size-20261014-preflight/work/focused.bc"", ""--graph"", ""results/proto-xstate-size-20261014-preflight/work/graph.tsv""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/closure-extraction.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", "".build/wk-whole-kernel/20261013T221458Z/assembly.so"", ""-passes=p-x86-lower"", ""results/proto-xstate-size-20261014-preflight/layout-work/source.bc"", ""-o"", ""results/proto-xstate-size-20261014-preflight/layout-work/machine.bc""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-xstate-size-20261014-preflight/machine-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""results/proto-xstate-size-20261014-preflight/layout-work/machine.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xstate-size-20261014-preflight/machine-ir.log.gz,1,json_log_field,rc,0
+proto-xstate-size-20261014-preflight/machine-ir.log.gz,185,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xstate-size-20261014-preflight:artifact-counts,0,json,regular_files,20
+proto-xstate-size-20261014-preflight:artifact-counts,0,json,member_bytes,29914
+proto-xstate-size-20261014-preflight:artifact-counts,0,json,extensions..gz,20

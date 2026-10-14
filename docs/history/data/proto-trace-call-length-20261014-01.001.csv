@@ -1,0 +1,432 @@
+member,line_in_preview,record,key,value
+proto-trace-call-length-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/1.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-trace-call-length-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-trace-call-length-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-trace-call-length-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/shape"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/shape"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/0.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/clean.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-trace-call-length-20261014-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/native-ir.log.gz,178,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-trace-call-length-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/control.cpp"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/control""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/control-build.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-trace-call-length-20261014-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/ir-16.log.gz,400,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-trace-call-length-20261014-01/ir-16.log.gz,599,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-trace-call-length-20261014-01/ir-16.log.gz,759,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-trace-call-length-20261014-01/ir-16.log.gz,760,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9fb06a3b9d28ffabc532acea8517ef4b"")"
+proto-trace-call-length-20261014-01/ir-16.log.gz,764,observation,text,"!7 = !DIFile(filename: ""results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9fb06a3b9d28ffabc532acea8517ef4b"")"
+proto-trace-call-length-20261014-01/ir-16.log.gz,770,observation,text,"!13 = !DIFile(filename: ""results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f14e41e963ead8dccf8c7247eb9d5ba7"")"
+proto-trace-call-length-20261014-01/ir-16.log.gz,792,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-trace-call-length-20261014-01/ir-16.log.gz,805,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-trace-call-length-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/shape"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-trace-call-length-20261014-01/compiled-host-guest.json.gz,0,json,host_reclaimed,false
+proto-trace-call-length-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/ir-1.log.gz,400,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-trace-call-length-20261014-01/ir-1.log.gz,599,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-trace-call-length-20261014-01/ir-1.log.gz,632,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-trace-call-length-20261014-01/ir-1.log.gz,633,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9fb06a3b9d28ffabc532acea8517ef4b"")"
+proto-trace-call-length-20261014-01/ir-1.log.gz,637,observation,text,"!7 = !DIFile(filename: ""results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9fb06a3b9d28ffabc532acea8517ef4b"")"
+proto-trace-call-length-20261014-01/ir-1.log.gz,643,observation,text,"!13 = !DIFile(filename: ""results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f14e41e963ead8dccf8c7247eb9d5ba7"")"
+proto-trace-call-length-20261014-01/ir-1.log.gz,665,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-trace-call-length-20261014-01/ir-1.log.gz,678,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-trace-call-length-20261014-01/existing-count-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/cttz.so"", ""-passes=ebpfos-lower-cttz"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/machine.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/integer.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/existing-count-lowering.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/existing-count-lowering.log.gz,1,field,passes,"ebpfos-lower-cttz"","
+proto-trace-call-length-20261014-01/stack-16.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/16.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/stack-16.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv.length,16
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[3],host
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[5],4
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-trace-call-length-20261014-01/work/compiled-guest/initramfs.gz
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-trace-call-length-20261014-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-trace-call-length-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/ir-0.log.gz,374,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !218"
+proto-trace-call-length-20261014-01/ir-0.log.gz,475,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-trace-call-length-20261014-01/ir-0.log.gz,481,observation,text,"switch i64 %4, label %invalid ["
+proto-trace-call-length-20261014-01/ir-0.log.gz,510,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-trace-call-length-20261014-01/ir-0.log.gz,511,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9fb06a3b9d28ffabc532acea8517ef4b"")"
+proto-trace-call-length-20261014-01/ir-0.log.gz,515,observation,text,"!7 = !DIFile(filename: ""results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""9fb06a3b9d28ffabc532acea8517ef4b"")"
+proto-trace-call-length-20261014-01/ir-0.log.gz,521,observation,text,"!13 = !DIFile(filename: ""results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""f14e41e963ead8dccf8c7247eb9d5ba7"")"
+proto-trace-call-length-20261014-01/ir-0.log.gz,543,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-trace-call-length-20261014-01/ir-0.log.gz,556,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-trace-call-length-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/0.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-trace-call-length-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-trace-call-length-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[3],1635348
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native-guest/initramfs.gz
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-trace-call-length-20261014-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[3],1635348
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-trace-call-length-20261014-01/work/compiled-guest/initramfs.gz
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-trace-call-length-20261014-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-trace-call-length-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-trace-call-length-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-trace-call-length-20261014-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-trace-call-length-20261014-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-trace-call-length-20261014-01/context.json.gz,0,json,source,results/proto-trace-call-length-20261014-preflight/source.bc.gz
+proto-trace-call-length-20261014-01/context.json.gz,0,json,function,get_call_len
+proto-trace-call-length-20261014-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-trace-call-length-20261014-01/context.json.gz,0,json,wk_image_scope,latest WK completed on its recorded L1 image; this uses existing diagnostic image
+proto-trace-call-length-20261014-01/context.json.gz,0,json,scope,"Original event-call padding calculation and both actual Linux string scans; private read observations, no whole-image batch"
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv.length,16
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[3],host
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[4],-smp
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[5],4
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[6],-m
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[7],1024
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native-guest/initramfs.gz
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[12],-append
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-trace-call-length-20261014-01/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-trace-call-length-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/integer.bc"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/source-ir.log.gz,82,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-trace-call-length-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/shape""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-trace-call-length-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-trace-call-length-20261014-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/shape.cpp:3:
+proto-trace-call-length-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-trace-call-length-20261014-01/work/sources/trace-call-length-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-trace-call-length-20261014-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/16.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-trace-call-length-20261014-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-trace-call-length-20261014-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-trace-call-length-20261014-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-trace-call-length-20261014-01/native-serial.log.gz,1500,observation,text,PROTO_RESULTS_END
+proto-trace-call-length-20261014-01/native-host-guest.json.gz,0,json,returncode,0
+proto-trace-call-length-20261014-01/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-trace-call-length-20261014-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-trace-call-length-20261014-01/compiled-serial.log.gz,645,observation,text,PROTO_RESULTS_END
+proto-trace-call-length-20261014-01/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/machine.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-trace-call-length-20261014-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/shape"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/16.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.function,get_call_len
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.compiled,true
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.admitted,false
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.failure_cause,blocked_subprogram: verifier_limit
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.failure_owner,U
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,per_function.own_body_verdict,not_checked
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,blocker.callee,get_call_len
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,blocker.functions,841
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,blocker.state,not_checked
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,blocker.cause,blocked_subprogram: verifier_limit
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,blocker.owner,U
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-trace-call-length-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-trace-call-length-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/shape"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-trace-call-length-20261014-01/work/1.o""], ""rc"": 0}"
+proto-trace-call-length-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-trace-call-length-20261014-01/compiled/1-verifier.log.gz,1457,observation,text,stack depth 0+0+24+0+0+0
+proto-trace-call-length-20261014-01/compiled/1-verifier.log.gz,1458,observation,text,processed 363 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+proto-trace-call-length-20261014-01/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+8+0+0+0+0
+proto-trace-call-length-20261014-01/compiled/0-verifier.log.gz,4,observation,text,processed 98326 insns (limit 1000000) max_states_per_insn 4 total_states 1645 peak_states 1645 mark_read 0
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,rows,737
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns.length,79
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[18],column_19
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[19],column_20
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[20],column_21
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[21],column_22
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[22],column_23
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[23],column_24
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[24],column_25
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[25],column_26
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[26],column_27
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[27],column_28
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[28],column_29
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[29],column_30
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[30],column_31
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[31],column_32
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[32],column_33
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[33],column_34
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[34],column_35
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[35],column_36
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[36],column_37
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[37],column_38
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[38],column_39
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[39],column_40
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[40],column_41
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[41],column_42
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[42],column_43
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[43],column_44
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[44],column_45
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[45],column_46
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[46],column_47
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[47],column_48
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[48],column_49
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[49],column_50
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[50],column_51
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[51],column_52
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[52],column_53
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[53],column_54
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[54],column_55
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[55],column_56
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[56],column_57
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[57],column_58
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[58],column_59
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[59],column_60
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[60],column_61
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[61],column_62
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[62],column_63
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[63],column_64
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[64],column_65
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[65],column_66
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[66],column_67
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[67],column_68
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[68],column_69
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[69],column_70
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[70],column_71
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[71],column_72
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[72],column_73
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[73],column_74
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[74],column_75
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[75],column_76
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[76],column_77
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[77],column_78
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,columns[78],column_79
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-trace-call-length-20261014-01/compiled/cases.csv.gz,0,json,small_rows.length,737
+proto-trace-call-length-20261014-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-trace-call-length-20261014-01/compiled/kernel.log.gz,350,observation,text,"[    1.243927] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-trace-call-length-20261014-01/compiled/kernel.log.gz,357,observation,text,[    1.258773] busybox (69) used greatest stack depth: 13848 bytes left
+proto-trace-call-length-20261014-01/compiled/kernel.log.gz,358,observation,text,[    1.264993] busybox (70) used greatest stack depth: 13816 bytes left
+proto-trace-call-length-20261014-01/compiled/kernel.log.gz,359,observation,text,[    1.268747] busybox (71) used greatest stack depth: 13808 bytes left
+proto-trace-call-length-20261014-01/compiled/kernel.log.gz,365,observation,text,[    7.196021] control (74) used greatest stack depth: 12904 bytes left
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,rows,4
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][3],292
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1467
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][5],205856
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][0],16
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][3],355
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][4],1752
+proto-trace-call-length-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][5],205856
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],736
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-trace-call-length-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-trace-call-length-20261014-01/compiled/control.log.gz,82,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-trace-call-length-20261014-01/compiled/control.log.gz,110,observation,text,libbpf: prog 'call_length_entry': BPF program load failed: -E2BIG
+proto-trace-call-length-20261014-01/compiled/control.log.gz,111,observation,text,libbpf: prog 'call_length_entry': failed to load: -E2BIG
+proto-trace-call-length-20261014-01/compiled/control.log.gz,112,observation,text,libbpf: failed to load object '/0.o'
+proto-trace-call-length-20261014-01/compiled/control.log.gz,194,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-trace-call-length-20261014-01/compiled/control.log.gz,320,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-trace-call-length-20261014-01/compiled/16-verifier.log.gz,1795,observation,text,stack depth 0+0+0+24+0+0+0
+proto-trace-call-length-20261014-01/compiled/16-verifier.log.gz,1796,observation,text,processed 426 insns (limit 1000000) max_states_per_insn 0 total_states 37 peak_states 37 mark_read 0
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,rows,368
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns.length,14
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[0],id
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[1],system_length
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[2],event_length
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[3],selector
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[4],alias
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[5],original
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[6],result
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[7],expected
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[8],events
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[9],phase1
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[10],phase2
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[11],input_errors
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[12],access_errors
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,columns[13],errors
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,preface.length,0
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,schema_known,true
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.31,4
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.30,12
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.17,8
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.16,16
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.2,16
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.1,296
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.29,4
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.15,8
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,counts.result.3,4
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,outcomes.length,368
+proto-trace-call-length-20261014-01/native/cases.csv.gz,0,json,small_rows.length,368
+proto-trace-call-length-20261014-01/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-trace-call-length-20261014-01/native/kernel.log.gz,350,observation,text,"[    1.510999] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-trace-call-length-20261014-01/native/kernel.log.gz,357,observation,text,[    1.524929] busybox (68) used greatest stack depth: 13848 bytes left
+proto-trace-call-length-20261014-01/native/kernel.log.gz,358,observation,text,[    1.539767] busybox (71) used greatest stack depth: 13808 bytes left
+proto-trace-call-length-20261014-01:artifact-counts,0,json,regular_files,85
+proto-trace-call-length-20261014-01:artifact-counts,0,json,member_bytes,3323405
+proto-trace-call-length-20261014-01:artifact-counts,0,json,extensions..gz,85
