@@ -106,6 +106,7 @@ struct Analysis {
   // Source inputs also retain calls redirected to specializations: otherwise
   // the retained private definition gains spurious unknown registration inputs.
   std::map<Function *,std::vector<CallBase *>> effectCallers;
+  std::set<Function *> incompleteSourceInputs;
   std::map<std::pair<CallBase *,Function *>,SmallVector<Value *>> sourceInputs;
   std::map<Function *,unsigned> prototypes;
   std::unique_ptr<ImageTypes> sourceTypes;
@@ -1488,23 +1489,41 @@ struct Analysis {
   }
   void indexSourceInputs(CallBase *call,Function *callee) {
     SmallVector<Value *> actuals(call->args());std::set<Function *> seen;
-    // Operand zero encodes this compiled CALL's target, not formal zero.
     if(ebpfos::protectedCallTarget(*call)==callee)actuals.erase(actuals.begin());
-    while(seen.insert(callee).second) {
+    auto openChain=[&](Function *source) {
+      std::set<Function *> chain;
+      while(source && chain.insert(source).second) {
+        incompleteSourceInputs.insert(source);
+        sourceInputs.erase({call,source});
+        auto *node=sourceInputsKind==~0U ? nullptr : source->getMetadata(sourceInputsKind);
+        auto *value=node && node->getNumOperands()==2 ? dyn_cast_or_null<ValueAsMetadata>(node->getOperand(0)) : nullptr;
+        source=value ? dyn_cast<Function>(value->getValue()) : nullptr;
+      }
+    };
+    while(true) {
+      if(!seen.insert(callee).second){openChain(callee);break;}
       effectCallers[callee].push_back(call);sourceInputs[{call,callee}]=actuals;
       auto *inputs=sourceInputsKind==~0U ? nullptr : callee->getMetadata(sourceInputsKind);if(!inputs)break;
-      auto *original=cast<Function>(cast<ValueAsMetadata>(inputs->getOperand(0))->getValue());
-      auto *mapping=cast<MDNode>(inputs->getOperand(1));SmallVector<Value *> restored;
-      for(auto &operand:mapping->operands()) {
-        auto *entry=cast<MDNode>(operand);
-        bool bound=cast<ConstantInt>(cast<ConstantAsMetadata>(entry->getOperand(0))->getValue())->isOne();
-        if(bound)restored.push_back(cast<ValueAsMetadata>(entry->getOperand(1))->getValue());
-        else {
-          unsigned index=cast<ConstantInt>(cast<ConstantAsMetadata>(entry->getOperand(1))->getValue())->getZExtValue();
-          assert(index<actuals.size() && "specialization input outside reduced ABI");
-          restored.push_back(actuals[index]);
+      auto *value=inputs->getNumOperands()==2 ? dyn_cast_or_null<ValueAsMetadata>(inputs->getOperand(0)) : nullptr;
+      auto *original=value ? dyn_cast<Function>(value->getValue()) : nullptr;
+      auto *mapping=inputs->getNumOperands()==2 ? dyn_cast_or_null<MDNode>(inputs->getOperand(1)) : nullptr;
+      SmallVector<Value *> restored;bool complete=original && mapping && mapping->getNumOperands()==original->arg_size();
+      if(complete)for(auto &operand:mapping->operands()) {
+        auto *entry=dyn_cast_or_null<MDNode>(operand);
+        auto *bound=entry && entry->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(entry->getOperand(0)) : nullptr;
+        if(!bound || (!bound->isZero() && !bound->isOne())){complete=false;break;}
+        if(bound->isOne()) {
+          auto *fixed=dyn_cast_or_null<ValueAsMetadata>(entry->getOperand(1));
+          if(!fixed){complete=false;break;}restored.push_back(fixed->getValue());
+        } else {
+          auto *index=mdconst::dyn_extract<ConstantInt>(entry->getOperand(1));
+          if(!index || index->getValue().getActiveBits()>32 || index->getZExtValue()>=actuals.size()) {complete=false;break;}
+          restored.push_back(actuals[index->getZExtValue()]);
         }
       }
+      if(complete)for(unsigned index=0;index<restored.size();++index)
+        if(restored[index]->getType()!=original->getArg(index)->getType()){complete=false;break;}
+      if(!complete) {openChain(original ? original : callee);break;}
       actuals=std::move(restored);callee=original;
     }
   }
@@ -1588,7 +1607,7 @@ struct Analysis {
     return true;
   }
   bool closedInputs(Function *f) {
-    return !registeredObjects.unindexedAssemblyCallers &&
+    return !incompleteSourceInputs.count(f) && !registeredObjects.unindexedAssemblyCallers &&
       f->hasLocalLinkage() && directCallerUses(f) && !effectCallers[f].empty();
   }
   struct ObjectAddresses {

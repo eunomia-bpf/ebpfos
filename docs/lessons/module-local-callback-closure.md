@@ -62,3 +62,13 @@ Link a caller that supplies a callback from another unit. Track escape and mutat
 ## Related lessons
 
 [Indirect callx](indirect-callx.md), [static-call bindings](static-call-bindings.md), [callable-storage effects](callable-storage-derived-pointers.md).
+
+## Grouped source queries and field summaries, 2026-10-14
+
+The [942-body SC query/CSV](../../experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md)
+initially calls field-aware sourceFlow before the field fixed point exists,
+throwing `map::at`. The final partial reader uses ordinary value flow for
+call shapes; it supplies no whole-field closure fact. All selected bodies
+remain unchanged and unread source bodies stay outside this diagnostic.
+The failed recipe/output and final scope remain compressed in
+`results/sc-greedy-input-maps-20261014/evidence.tar.gz`.

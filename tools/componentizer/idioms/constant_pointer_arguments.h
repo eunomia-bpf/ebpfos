@@ -13,6 +13,53 @@
 #include <vector>
 
 namespace ebpfos {
+// A second specialization must compose the first one's source-argument map.
+// CloneFunction copies metadata unchanged even when physical arguments vanish.
+inline bool specializeSourceInputMetadata(llvm::Function &original,llvm::Function &copy,
+    const std::map<unsigned,llvm::Constant *> &constants) {
+  using namespace llvm;
+  SmallVector<Metadata *> parameters;
+  if(auto *source=original.getMetadata("ebpfos.source.parameters")) {
+    if(source->getNumOperands()!=original.arg_size())return false;
+    for(auto &argument:original.args())if(!constants.count(argument.getArgNo()))
+      parameters.push_back(source->getOperand(argument.getArgNo()));
+  }
+  SmallVector<Metadata *> inputs;
+  auto *source=original.getMetadata("ebpfos.specialization.inputs");
+  if(source) {
+    auto *value=source->getNumOperands()==2 ? dyn_cast_or_null<ValueAsMetadata>(source->getOperand(0)) : nullptr;
+    auto *function=value ? dyn_cast<Function>(value->getValue()) : nullptr;
+    auto *mapping=source->getNumOperands()==2 ? dyn_cast_or_null<MDNode>(source->getOperand(1)) : nullptr;
+    if(!function || !mapping || mapping->getNumOperands()!=function->arg_size())return false;
+    auto integer=[&](unsigned value)->Metadata * {
+      return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(copy.getContext()),value));
+    };
+    for(auto &operand:mapping->operands()) {
+      auto *entry=dyn_cast_or_null<MDNode>(operand);
+      auto *bound=entry && entry->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(entry->getOperand(0)) : nullptr;
+      if(!bound || (!bound->isZero() && !bound->isOne()))return false;
+      if(bound->isOne()) {
+        if(!isa_and_nonnull<ValueAsMetadata>(entry->getOperand(1)))return false;
+        inputs.push_back(entry);continue;
+      }
+      auto *index=mdconst::dyn_extract<ConstantInt>(entry->getOperand(1));
+      if(!index || index->getValue().getActiveBits()>32 || index->getZExtValue()>=original.arg_size())return false;
+      unsigned position=index->getZExtValue();auto fixed=constants.find(position);
+      if(fixed!=constants.end())inputs.push_back(MDNode::get(copy.getContext(),
+        {integer(1),ValueAsMetadata::get(fixed->second)}));
+      else {
+        unsigned retained=position;
+        for(auto &constant:constants)if(constant.first<position)--retained;
+        inputs.push_back(MDNode::get(copy.getContext(),{integer(0),integer(retained)}));
+      }
+    }
+  }
+  if(original.getMetadata("ebpfos.source.parameters"))
+    copy.setMetadata("ebpfos.source.parameters",MDNode::get(copy.getContext(),parameters));
+  if(source)copy.setMetadata("ebpfos.specialization.inputs",MDNode::get(copy.getContext(),
+    {source->getOperand(0),MDNode::get(copy.getContext(),inputs)}));
+  return true;
+}
 inline bool fixedArgumentAddress(llvm::Constant *value) {
   using namespace llvm;
   // Preserve exactly the source global and constant byte offset. Do not bind
@@ -189,6 +236,9 @@ inline unsigned specializeConstantPointerArguments(llvm::Module &module, bool in
         suffix += "_" + std::to_string(index);
       }
       copy = CloneFunction(original, values);
+      if(!specializeSourceInputMetadata(*original,*copy,std::map<unsigned,Constant *>(constants.begin(),constants.end()))) {
+        copy->dropAllReferences();copy->eraseFromParent();continue;
+      }
       bool nullOnly = llvm::all_of(constants, [](const auto &entry) {
         return isa<ConstantPointerNull>(entry.second);
       });

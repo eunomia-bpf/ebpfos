@@ -61,3 +61,16 @@ obligations remain in [design](../design.md) and [AGENTS.md](../../AGENTS.md).
 [Constant scalar specialization](px2-global-loop-caller-bounds.md),
 [unused pointers still impose global checks](unused-pointer-prototype-checks.md),
 [physical void results](physical-void-result-btf.md).
+
+## Successive source argument maps, 2026-10-14
+
+The [SC greedy_80 check/CSV](../../experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md)
+finds a constant-argument clone inheriting its callback clone's source map.
+Six physical arguments became three; retained indices 3/4/5 now exceed the
+actual list, aborting the 942-body query. The creator composes bound values
+and renumbers retained inputs, including the BTF parameter map. The reader
+keeps stale, malformed or cyclic projections open instead of inferring values.
+Thirteen controls include the actual creator; 86 existing groups pass. All
+942 prepared bodies then audit with identical operands; the old projection
+remains unknown. Raw failures and final scope are compressed in
+`results/sc-greedy-input-maps-20261014/evidence.tar.gz`. No admission or KVM.
