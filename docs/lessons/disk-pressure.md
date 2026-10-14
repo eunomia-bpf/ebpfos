@@ -289,3 +289,13 @@ Rebuilt inputs live under the durable workspace image directory. Moving a
 member also requires building a fresh thin archive: updating the old archive
 first dereferences its now-missing member names. Neither step copies canonical
 IR/BTF/images or changes a verifier rule or budget.
+
+The [original-source boundary retention/CSVs](../../experiments/p-asm-files/native-body-retention-20261014.md)
+repeats this trap: the live 1,524-ID image's thin archive consumes the deleted
+`sc-global-scalar-20261013/kernel-objects/verifier.o`; its old raw archive has
+also been retired. The other archive members are present. Rebuild this one
+checker from the current pinned source (`7af5260561fe45c691062d9cf0e7e7d908318614cc5c496e467657cdaf83345b`),
+whose recorded source identity matches, retaining current rules and budgets;
+never substitute the old base verifier. The replacement is durable under
+`.build/p-native-body-retention-20261014/objects/`. Missing-member census and
+compile command/output remain compressed in the cited raw directory.

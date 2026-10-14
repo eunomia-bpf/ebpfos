@@ -439,3 +439,22 @@ eBPF executables stay byte-identical after that controller-only correction.
 retains 144 matching original calls per guest across eight quiescent switches.
 Compiler-generated ABI entries preserve original bodies; source-call prototypes,
 calling conventions and attributes still require checks at the actual stage.
+
+## Native private C ABI and duplicate header FUNCs, 2026-10-14
+
+The [bulk original-source retention/CSVs](../../experiments/p-asm-files/native-body-retention-20261014.md)
+finds real private code with `DW_CC_nocall`: noinline and a direct
+`llvm.compiler.used` function do not always preserve the original native C
+interface. An allocated, used typed address record does, in four O2/Os/LTO
+controls. Linux's `optimized_func,consistent_func` pahole flags are necessary
+in those controls; default pahole alone accepts specialized signatures.
+The first final native link then drops a duplicate header FUNC when tagging
+kfuncs. Capture `__typeof__(&function)` in the original translation unit's
+single-pointer record; the existing resolver consumes that exact source type
+when FUNC is absent, while ambiguous FUNCs remain errors. Do not duplicate
+private bodies into separate units with separate statics, infer signatures
+from DWARF, or invent missing formals. Rebuilding the complete original unit
+retains shared state; the generic control checks it. All 25 final prototype
+graphs match captured source records. Four retain more than five BPF arguments;
+registration does not remove that call limit. Initial missing-bpftool and
+omitted-VAR control failures remain alongside the final libbpf/VAR readback.

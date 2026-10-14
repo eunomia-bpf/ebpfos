@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
+native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
+units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one
+owned KVM boot registers 1,549 IDs (return 0). Four interfaces retain >5-argument
+call stops. **Own-body admissions unmeasured**, no entry differential.
+WK next scoped image: `.build/p-native-body-retention-20261014/image`;
+SC keeps indirect sets, V keeps pointer contracts. P regressions 0.
+
 [Boundary reasons/CSV](boundary-reasons-20261014.md): all **97 unavailable**
 entries lack exact BTF prototypes; 61 also lack code and 15 also need aliases.
 Generic host controls pass; generated definition and image unchanged, **no

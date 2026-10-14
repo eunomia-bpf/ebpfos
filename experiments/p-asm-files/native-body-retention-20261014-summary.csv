@@ -1,0 +1,23 @@
+metric,value
+requested_boundary,1480
+provided_before,1383
+provided_after,1408
+new_native_entries,25
+unavailable_after,72
+registered_ids,1549
+registration_return,0
+selected_distinct_busybox_paths,39
+rebuilt_original_units,16
+original_source_byte_equal_units,16
+original_source_btf_matches,25
+over_five_argument_interfaces,4
+generic_optimization_abi_controls,4
+legacy_single_capture_control,1
+bulk_source_btf_control,1
+entry_execution,False
+own_body_admissions,unmeasured; WK owns scoped check
+guest_elapsed_seconds,8.54029350914061
+guest_host_reclaimed,True
+guest_timeout_seconds,240
+image_sha256,e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184
+verifier_source_sha256,7af5260561fe45c691062d9cf0e7e7d908318614cc5c496e467657cdaf83345b

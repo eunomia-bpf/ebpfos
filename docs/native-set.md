@@ -62,6 +62,16 @@ filter, KOperation and per-program limits remain. WK scoped image:
 `experiments/p-asm-files/busybox-open-20261014.def`. No entry differential or
 caller admission claim. The 1,012-function check precedes full adoption.
 
+P's [original-source ABI retention/CSVs](../experiments/p-asm-files/native-body-retention-20261014.md)
+adds **25** original native entries across 16 unchanged source units, covering
+39 distinct BusyBox paths: boundary **1,408 / 1,480**, 72 unavailable with
+reasons. One owned KVM boot registers **1,549 IDs, return 0**. Four original
+interfaces remain above five BPF arguments; no call checker is relaxed.
+WK next scoped image: `.build/p-native-body-retention-20261014/image`;
+definition: `experiments/p-asm-files/native-body-retention-20261014.def`.
+No per-entry test or caller admission claim; SC keeps indirect target closure,
+V keeps pointer contracts, and WK measures the callers before full adoption.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code
