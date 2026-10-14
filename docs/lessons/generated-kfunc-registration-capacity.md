@@ -4,6 +4,15 @@ Generating a native argument accessor for each routable function and slot made t
 
 ## What happened
 
+The [deeper BusyBox boundary/CSVs](../../experiments/p-asm-files/native-next-layer-bulk-20261014.md)
+registers5,526 ordinary syscall kfunc IDs in one KVM image with return0;
+all5,526 original BTF graphs remain identical. No hook table, checker or budget
+limit changes. An extra guest-script check for an initcall-debug line returned1
+because debug logging was not enabled; the complete guest's actual registry
+log still reports5526/0. Retain both observations and remove that unnecessary
+postcondition. Raw: `results/p-native-next-layer-bulk-20261014/`; no program load,
+entry differential, caller admission or capacity claim about another hook.
+
 On 2026-10-04 [07efa1d9](https://github.com/eunomia-bpf/ebpfos/commit/07efa1d9) records `R_ARG_KFUNC_INIT rc=-7 count=213`; restricting generation to 110 built candidates reduced the argument IDs to 166. Later [b2adc465](https://github.com/eunomia-bpf/ebpfos/commit/b2adc465) pruned unused accessors for 141 candidates, 217→209 total generated entries. This still exceeded the remaining capacity under the stock 256-entry per-hook limit after other sets; typed accessor calls were denied and only eight pointer-free providers enabled. Equal BusyBox output did not make that incomplete 141-object trial pass. [345e86ac](https://github.com/eunomia-bpf/ebpfos/commit/345e86ac) shared accessors only by matching BTF pointer type and argument slot: a 129-candidate route went from 166→87 argument accessors and 195→116 total registrations. The final KVM run enabled 25 providers, with no compiled/admitted/composed count gain. Evidence: [complete capacity and sharing record](../history/runtime-before-end-state/composed-canonical.md), `results/r-uv-composed-20261004/diagnostic141/`, and `results/r-shared-route-20261004/{diagnostic129,final25-selected}/`.
 
 ## Root cause

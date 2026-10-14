@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Deeper generated native boundary/CSVs](native-next-layer-bulk-20261014.md):
+all4,142 WK uncompiled dependencies outside roots/admitted support/current mappings;
+3,746 register,396 refusals listed. Leading entries159 overlapping paths; no
+new direct executed-root caller or predicted compilation gain. KVM5,526 IDs/
+registration0; all1,780 old and3,746 new BTF graphs unchanged. No entry tests,
+program loads or separate batch. WK next `.build/p-native-next-layer-bulk-20261014/image`
+SHA51a53f1c3344, `native-next-layer-bulk-20261014.def`; capture separate.
+SC keeps indirect targets/stored values; V keeps caller contracts. Closure WK pending.
+
 [Remaining native bindings/CSVs](remaining-bindings-bulk-20261014.md): complete
 40-name screen;2 register,31 lack original BTF FUNC,7 other bindings wait at
 zero paths. The2 each reach173 overlapping paths.18 direct callers add32 native
