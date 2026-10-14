@@ -1,0 +1,2 @@
+layouts,observed_c_cpp_drift_reproduced,source_flexible_bound_roundtrip,previous_zero_bound_refused,explicit_zero_bound_retained,source_bitfield_allocation_units_retained,bitfield_only_previous_refused,removed_bitfield_barriers_refused,scope
+"{""previous_c"": [0, 24, 0, 4, 4, 4], ""previous_c++"": [1, 24, 4, 4, 4, 4], ""current_c"": [0, 24, 0, 4, 4, 4], ""current_c++"": [0, 24, 0, 4, 4, 4]}",True,True,True,True,True,True,True,host header and import diagnostics; no KVM claim

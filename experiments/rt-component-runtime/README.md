@@ -2289,3 +2289,32 @@ python3 experiments/rt-component-runtime/run_fileref.py --out results/NEW-FILERE
 python3 experiments/rt-component-runtime/run_protection.py --out results/NEW-FILEREF-REGRESSION
 python3 experiments/rt-component-runtime/extract_fileref.py --run results/NEW-FILEREF --regression results/NEW-FILEREF-REGRESSION
 ```
+
+
+### File-reference record layout migration
+
+The component now migrates a live192-byte reference record into its 256-byte
+replacement and back, keeping 576 file/credential bytes stable. The existing
+BTF generator preserves the counter and rebases four typed aliases; no active
+credential union is reinterpreted. Original Linux types and bodies stay unchanged.
+
+Separate native/eBPF KVM alongside BusyBox matches 152 requests,456 original
+calls, 24 copies, eight cancellations, eight switches, eight publication
+rollbacks and 133 expected refusals with zero failures per guest. All35
+comparisons pass, including full768-byte reconstruction and an unchanged
+fresh code-only regression. An independently verified observer detects eight
+stale alias sets that still normalize equal, across72 probes per guest.
+The complete runtime verifies at 8679 processed instructions; no compiler,
+kernel/verifier, native binding or KOperation is added.
+
+[Analysis and55 CSVs](fileref-layout-analysis.md) retain the host refusal,
+first passing pair and final observer counterexample. Final compiled publication
+transport median is34.370µs and final copy35.580µs, with substantial variation
+across unchanged executable objects; no isolated overhead claim. Live Linux
+routes replaced remain zero; real BusyBox caller routing is next.
+
+```sh
+python3 experiments/rt-component-runtime/run_fileref.py --layout --out results/NEW-FILEREF-LAYOUT
+python3 experiments/rt-component-runtime/run_fileref.py --out results/NEW-FILEREF-REGRESSION
+python3 experiments/rt-component-runtime/extract_fileref_layout.py --run results/NEW-FILEREF-LAYOUT --regression results/NEW-FILEREF-REGRESSION
+```

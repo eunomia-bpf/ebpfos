@@ -294,3 +294,31 @@ VMA/dentry output changes only where the mutable numeric views are selected,
 without a new execution claim for those earlier migration objects. These
 remain explicit private roots: live routing, all aliases/producers, lock
 handover and physical reclamation are not established.
+
+## Self-derived normalization can hide stale aliases, October14
+
+[RT's file-reference layout analysis and55 CSVs](../../experiments/rt-component-runtime/fileref-layout-analysis.md)
+moves a 192-byte owned reference record 64 bytes into its 256-byte replacement,
+while keeping 576 file/credential bytes and their active union state in stable
+storage. The existing BTF generator copies fourteen scalars and rebuilds four
+typed aliases, without pointer-byte copies or a new phase interpretation.
+
+An actual diagnostic counterexample then installs all four old aliases in the
+copied inactive object. Deriving the report's base from that same stale anchor
+normalizes its complete record equal to the correct copy in all eight trials.
+An independently admitted C observer compares each alias against the actual
+map-relative destination and reports all four wrong; restoring the typed copy
+reports all four right. Both separate native/eBPF guests execute72 probes,
+including 48 post-copy checks and 24 stale/restored checks. This is a report
+false positive, not a generated-migration failure. Normalized scalar/selector
+agreement alone cannot establish that an alias reached the new allocation.
+
+The first passing pair and final explicit-counterexample pair keep all three
+eBPF executable objects and twelve complete histories unchanged. Final guests
+match152 requests/456 original calls/24 copies/eight cancellations/eight switches/
+eight publication rollbacks/zero failures; a fresh code-only pair also retains
+its preceding objects/histories. The complete runtime verifies at 8679 processed
+instructions and the independent observer at 131 under the unchanged limit.
+These remain private roots: preserving unchanged credential storage avoids
+unnecessary union conversion, but supplies no Linux alias discovery, live
+routing, general lifetime transfer or physical-reclamation proof.

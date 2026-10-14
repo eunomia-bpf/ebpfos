@@ -23,6 +23,7 @@ typedef bool rt_fileref_bool;
 #pragma pop_macro("private")
 }
 using rt_fileref_source::file;
+using rt_fileref_source::file_ref_t;
 using rt_fileref_source::cred;
 using rt_fileref_source::file_ra_state;
 using rt_fileref_source::mutex;

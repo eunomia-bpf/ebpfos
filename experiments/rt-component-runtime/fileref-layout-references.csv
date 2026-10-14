@@ -1,0 +1,5 @@
+destination_offset,field,source_offset,targets
+72,.state.target,8,['.state.reference']
+80,.state.const_target,16,['.state.reference']
+88,.state.opaque_target,24,"['.state', '.state.reference', '.state.reference.refcnt', '.state.reference.refcnt.counter', '.state.target', '.state.const_target', '.state.opaque_target', '.state.anchor', '.state.view', '.state.view.calls', '.state.view.batches', '.state.view.flags', '.state.view.mode', '.state.view.cred0', '.state.view.cred1', '.state.view.selected', '.state.view.before_count', '.state.view.after_count', '.state.view.first', '.state.view.last', '.state.view.initialized_count', '.state.marker']"
+96,.state.anchor,32,['.state.reference']

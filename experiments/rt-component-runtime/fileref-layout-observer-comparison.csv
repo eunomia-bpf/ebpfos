@@ -1,0 +1,16 @@
+artifact,result,mode
+component1.o,executable sections unchanged by observer reporting,
+component2.o,executable sections unchanged by observer reporting,
+manager.o,executable sections unchanged by observer reporting,
+cases.csv,complete history unchanged by observer reporting,native
+ownership.csv,complete history unchanged by observer reporting,native
+held.csv,complete history unchanged by observer reporting,native
+verdict.csv,complete history unchanged by observer reporting,native
+layout.csv,complete history unchanged by observer reporting,native
+migrations.csv,complete history unchanged by observer reporting,native
+cases.csv,complete history unchanged by observer reporting,compiled
+ownership.csv,complete history unchanged by observer reporting,compiled
+held.csv,complete history unchanged by observer reporting,compiled
+verdict.csv,complete history unchanged by observer reporting,compiled
+layout.csv,complete history unchanged by observer reporting,compiled
+migrations.csv,complete history unchanged by observer reporting,compiled

@@ -1,0 +1,5 @@
+run,stage,result
+rt-fileref-layout-20261014-01,host ELF storage contract,missing component hold definition refuses before KVM; corrected
+rt-fileref-layout-20261014-02,initial passing native/compiled KVM,all migration/state checks and stale-alias observer pass; final run also records the normalized false-positive control
+rt-fileref-layout-20261014-03,final separate native/compiled KVM,152 requests/456 direct calls/24 copies/eight cancellations/eight switches/eight rollbacks/133 expected refusals/72 alias probes/eight stale alias sets detected/zero failures each
+rt-fileref-layout-regression-20261014-01,code-only regression separate KVM,144 requests/432 direct calls each; complete histories and three executable objects retained

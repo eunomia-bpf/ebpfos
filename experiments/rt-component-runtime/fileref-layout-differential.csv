@@ -1,0 +1,36 @@
+check,rows,result
+cases.csv,152,equal complete histories from separate native and compiled guests
+ownership.csv,166,equal complete histories from separate native and compiled guests
+held.csv,8,equal complete histories from separate native and compiled guests
+verdict.csv,1,equal complete histories from separate native and compiled guests
+layout.csv,34,equal complete histories from separate native and compiled guests
+migrations.csv,166,equal complete histories from separate native and compiled guests
+C/C++/BTF layouts,34,all source observer extents and offsets agree with emitted BTF
+native complete source state,152,all768 normalized active bytes reconstructed:576 stable plus192 migrating;32 flags/five credential cases/eight count cases;101 repairs;non-RCU union state retained;no initializer result consumed
+native complete migration rollback,166,24 copies/eight cancellations/24 external mutable/void/const reference refusals/four inverse-default refusals;88 full-record unchanged checks; rebased active references and completed source progress retained
+native shared original storage,27,two owned layout maps and all original mutable global sections retain their own map IDs and extents
+native actual rebased aliases,72,eight actually stale alias sets normalize equal yet the independent map-relative observer detects all;48 post-copy/24 negative-and-restored probes
+compiled complete source state,152,all768 normalized active bytes reconstructed:576 stable plus192 migrating;32 flags/five credential cases/eight count cases;101 repairs;non-RCU union state retained;no initializer result consumed
+compiled complete migration rollback,166,24 copies/eight cancellations/24 external mutable/void/const reference refusals/four inverse-default refusals;88 full-record unchanged checks; rebased active references and completed source progress retained
+compiled shared original storage,27,two owned layout maps and all original mutable global sections retain their own map IDs and extents
+compiled actual rebased aliases,72,eight actually stale alias sets normalize equal yet the independent map-relative observer detects all;48 post-copy/24 negative-and-restored probes
+complete BTF reference plan,4,four retained pointer cells and live counter move64 bytes; file and credential maps stay stable with their original types
+actual BTF publication contracts,2,"same callable interface, two complete owned layouts bound to the generated migration"
+code-only fileref regression cases.csv,144,fresh separate guests retain preceding complete code-only histories
+code-only fileref regression ownership.csv,34,fresh separate guests retain preceding complete code-only histories
+code-only fileref regression held.csv,8,fresh separate guests retain preceding complete code-only histories
+code-only fileref regression verdict.csv,1,fresh separate guests retain preceding complete code-only histories
+code-only fileref regression layout.csv,21,fresh separate guests retain preceding complete code-only histories
+code-only executable component1.o,1,all preceding executable sections remain identical
+code-only executable component2.o,1,all preceding executable sections remain identical
+code-only executable manager.o,1,all preceding executable sections remain identical
+retained original selected inputs,2,both source groups unchanged; no native import or substituted source function
+WK selected roots,2,"completed112157 reference verdicts; actual source from125904 separately frozen and freshly admitted here, not an isolated WK delta"
+host-c-layout,1,"existing source-layout, unwind or prototype host regression passed"
+host-unwind-test,1,"existing source-layout, unwind or prototype host regression passed"
+host-enum-test,1,"existing source-layout, unwind or prototype host regression passed"
+host-discarded-result,1,"existing source-layout, unwind or prototype host regression passed"
+host-mutable-union,128,existing host migration and pre-store refusal controls pass
+host-contained-graph,160,existing host migration and pre-store refusal controls pass
+host-empty-union,128,existing host migration and pre-store refusal controls pass
+observer report preserves measured program,15,all three executable objects and twelve complete histories match the first passing pair; normalized equality now independently exposes the stale-alias false positive
