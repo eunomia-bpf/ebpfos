@@ -1904,3 +1904,24 @@ object/user discovery remain open.
 python3 experiments/rt-component-runtime/run_fair.py --out results/NEW-RUN
 python3 experiments/rt-component-runtime/extract_fair.py --run results/NEW-RUN
 ```
+
+## Fair-scheduler owned-record migration
+
+`run_fair.py --layout` moves the runqueue/entity state from a 640-byte record
+into a 704-byte record with a reserved field. The BTF-generated migration
+rebases the real current-entity pointer after both functions quiesce. Compiled
+C publishes code, both entry registrations and layout in one epoch, retaining
+old progress through cancellation and partial-publication rollback.
+
+[Analysis and twenty-two CSVs](fair-layout-analysis.md) retain four passing KVM
+guests: the separate native/eBPF layout pair and unchanged preceding-switch
+regression. Each layout guest passes 152 requests, 24 copies, eight external
+reference refusals, four reverse-default refusals and eight registration
+rollbacks. Live scheduler routing and complete user/reference discovery remain
+open; both allocations remain resident.
+
+```sh
+python3 experiments/rt-component-runtime/run_fair.py --layout --out results/NEW-LAYOUT
+python3 experiments/rt-component-runtime/run_fair.py --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_fair_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
+```

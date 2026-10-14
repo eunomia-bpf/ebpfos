@@ -98,3 +98,30 @@ unchanged for other components. Raw `results/rt-segcblist-layout-20261014-{01,02
 and the linked analysis retain the first stale candidate-contract refusal and
 final execution; this is a contained-graph conversion, not general reference
 migration or a global ownership proof.
+
+## Anonymous records and numeric union storage, October 14
+
+[RT's fair-scheduler layout analysis/CSV](../../experiments/rt-component-runtime/fair-layout-analysis.md)
+records a generator abort before KVM: a named field's nested struct type was
+anonymous, so looking it up by global name failed. Walking actual BTF member
+IDs retains that complete layout. The same source layout contains anonymous
+lock-union alternatives. Unchanged complete pointer-free numeric storage is
+now copied without choosing an active member; every alternative is checked
+for pointer-free storage. Pointer unions, standalone bitfields, flexible
+extents and root anonymous unions without retained enclosing members refuse.
+Union interiors supply no pointer target selector.
+
+The generated fair migration rebases eight pointer fields in 640/704-byte
+owned records. KVM copies a real current-entity pointer in both directions,
+refuses references into the other allocation before stores, and preserves old
+progress through cancellation/rollback. Numeric lock storage is zero in these
+guests; host controls separately copy nonzero union/bitfield representations.
+No live lock-ownership transfer, escaped-alias discovery or scheduler routing
+is established. The preceding RCU generated C remains byte-identical.
+
+A second pre-guest refusal caught a different context mistake: using storage
+schema BTF for the original read-only provider changed its physical ABI. The
+logical signature still matched. Provider lowering keeps canonical callable
+BTF, while owned entries and migration use their storage schema. Both physical
+and logical contracts remain checked; no adapter coerces the mismatch. Four
+passing KVM guests include an unchanged switch-only regression.

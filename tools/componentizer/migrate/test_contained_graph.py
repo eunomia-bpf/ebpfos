@@ -45,12 +45,17 @@ int main(void){
 }
 ''')
   run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);counts=json.loads(run([d/'test']));assert counts==dict(successful_copies=160,pre_store_refusals=320)
+  header.write_text('typedef unsigned long u64;\nstruct lock {union {unsigned word;struct {unsigned low:8,high:24;};};};\nunion numeric {u64 word;unsigned char bytes[8];};\nstruct old_record {struct {struct lock lock;unsigned generation;} nested;union numeric value;};\nstruct new_record {u64 reserved;struct {struct lock lock;unsigned generation;} nested;union numeric value;};\n')
+  run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o']);run(argv)
+  numeric=json.loads((d/'plan.json').read_text());assert numeric['numeric_storage_leaves']==2 and numeric['numeric_storage_bytes']==12 and not numeric['pointer_leaves']
+  source.write_text('#include <assert.h>\n#include <string.h>\n#include "generated.c"\nint main(void){for(unsigned i=0;i<64;++i){struct old_record a={0};struct new_record z;\na.nested.lock.word=0xfedc0000U+i;a.nested.generation=i;a.value.word=0x123456789abcdef0UL+i;\nmemset(&z,0xa5,sizeof(z));assert(!rt_migrate_forward(&a,&z));\nassert(!memcmp(&a.nested,&z.nested,sizeof(a.nested)) && !memcmp(&a.value,&z.value,sizeof(a.value)));\nz.nested.lock.word^=0x87654321U;z.value.word+=7;memset(&a,0x5a,sizeof(a));assert(!rt_migrate_reverse(&z,&a));\nassert(!memcmp(&a.nested,&z.nested,sizeof(a.nested)) && !memcmp(&a.value,&z.value,sizeof(a.value)));}return 0;}\n')
+  run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);run([d/'test'])
   negatives=0
-  for field in ('unsigned bits:3;','union {u64 a;u64 b;} overlap;','u64 flexible[];'):
+  for field in ('unsigned bits:3;','union {u64 a;void *pointer;} overlap;','u64 flexible[];','union {u64 a;u64 b;};'):
    header.write_text('struct old_record {unsigned long value;'+field+'};\nstruct new_record {unsigned long reserved;unsigned long value;'+field+'};\n')
-   # Supply the name for union alternatives without admitting their overlap.
+   # Pointer union alternatives and unaddressable root overlap remain unsupported.
    header.write_text('typedef unsigned long u64;\n'+header.read_text())
    run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o'])
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert r.returncode and r.stderr;negatives+=1
- print(json.dumps(dict(**counts,unsupported_layouts_refused=negatives,scope='host generator diagnostics; no KVM admission claim')))
+ print(json.dumps(dict(**counts,unsupported_layouts_refused=negatives,numeric_storage_copies=128,numeric_storage_bytes=12,scope='host generator diagnostics; no KVM admission claim')))
 if __name__=='__main__':main()

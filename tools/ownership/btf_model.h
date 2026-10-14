@@ -43,6 +43,7 @@ public:
   uint32_t typeCount() const { return btf__type_cnt(data); }
   const btf_type *type(uint32_t id) const;
   std::string name(uint32_t id) const;
+  std::string memberName(uint32_t id, unsigned index) const;
   uint32_t resolve(uint32_t id) const;
   int64_t size(uint32_t id) const;
   std::string shape(uint32_t id, bool callable = false);

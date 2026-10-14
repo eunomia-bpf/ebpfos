@@ -1,0 +1,33 @@
+check,rows,result
+rt-fair-layout-20261014-03 cases.csv,152,equal complete native/eBPF histories
+rt-fair-layout-20261014-03 ownership.csv,118,equal complete native/eBPF histories
+rt-fair-layout-20261014-03 held.csv,8,equal complete native/eBPF histories
+rt-fair-layout-20261014-03 verdict.csv,1,equal complete native/eBPF histories
+rt-fair-layout-20261014-03 migrations.csv,118,equal complete native/eBPF histories
+rt-fair-layout-20261014-03 native state progression,152,"all scheduler observations and returned state; 40 batches, negative sums, 36 wrapped probes and continuous source progress"
+native graph copies and refusals,118,24 current-state copies rebase real pointers; 8 external references and 4 reverse prefixes refuse; 56 full-record source/untouched comparisons inside controller
+rt-fair-layout-20261014-03 compiled state progression,152,"all scheduler observations and returned state; 40 batches, negative sums, 36 wrapped probes and continuous source progress"
+compiled graph copies and refusals,118,24 current-state copies rebase real pointers; 8 external references and 4 reverse prefixes refuse; 56 full-record source/untouched comparisons inside controller
+rt-fair-layout-regression-20261014-01 cases.csv,144,equal complete native/eBPF histories
+prior passing cases.csv,144,unchanged complete preceding differential history
+rt-fair-layout-regression-20261014-01 ownership.csv,34,equal complete native/eBPF histories
+prior passing ownership.csv,34,unchanged complete preceding differential history
+rt-fair-layout-regression-20261014-01 held.csv,8,equal complete native/eBPF histories
+prior passing held.csv,8,unchanged complete preceding differential history
+rt-fair-layout-regression-20261014-01 verdict.csv,1,equal complete native/eBPF histories
+prior passing verdict.csv,1,unchanged complete preceding differential history
+rt-fair-layout-regression-20261014-01 native state progression,144,"all scheduler observations and returned state; 40 batches, negative sums, 36 wrapped probes and continuous source progress"
+rt-fair-layout-regression-20261014-01 compiled state progression,144,"all scheduler observations and returned state; 40 batches, negative sums, 36 wrapped probes and continuous source progress"
+BTF plan and emitted storage,2,actual old/new storage versions equal migration plan; fixed callable ABI and changed owned layout
+preceding executable component1.o,1,unchanged complete executable sections
+preceding executable component2.o,1,unchanged complete executable sections
+preceding executable v1.o,1,unchanged complete executable sections
+preceding executable v2.o,1,unchanged complete executable sections
+preceding executable manager.o,1,unchanged complete executable sections
+layout original provider v1.o,1,unchanged complete Linux provider executable sections
+layout original provider v2.o,1,unchanged complete Linux provider executable sections
+layout source closure 1,2,both original members retained as static subprograms and called directly once each
+layout source closure 2,2,both original members retained as static subprograms and called directly once each
+host-tested generator executable,1,host controls used byte-identical generator to final schema build; disambiguates overlapping source edit/tool build
+preceding RCU migration generator,61418,complete regenerated C unchanged on preceding actual RCU schema; host diagnostic only
+generic generator host control,612,"160 graph copies plus 128 numeric storage copies, 320 pre-store refusals and four unsupported layouts; host diagnostics only"

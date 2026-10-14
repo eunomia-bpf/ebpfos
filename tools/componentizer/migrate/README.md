@@ -248,8 +248,12 @@ all pointers before any target store, copies scalar members, and assigns each
 pointer to the corresponding actual destination member. It preserves aliases,
 cycles and pointer-to-pointer links through typed C selectors; no address bits
 or integer offsets are copied as pointers. Non-NULL function pointers, external
-or one-past addresses, unions, bitfields, unsized arrays and tagged pointer
-domains are unsupported. Reverse migration also checks the current added
+or one-past addresses, pointer-containing unions, standalone bitfields,
+unsized arrays and tagged pointer domains are unsupported. Unchanged complete
+pointer-free numeric unions can be copied as storage without selecting an
+active alternative. An anonymous union needs a retained enclosing member;
+its interiors are not enumerated as pointer targets. Named fields with
+anonymous struct types are walked by actual BTF member IDs. Reverse migration also checks the current added
 field's declared default before writing. The caller must supply disjoint,
 stable roots, quiesced users and complete ownership of the contained graph;
 this does not enumerate escaped aliases or heap allocations.
@@ -261,3 +265,10 @@ publication rollback. `test_contained_graph.py --tool /path/to/contained-graph`
 checks cycles, aliases, pointer-to-pointer links, NULL, external/one-past/function
 addresses and unsupported layouts on the host; those host checks establish no
 verifier admission.
+
+[Fair-scheduler layout analysis and CSVs](../../../experiments/rt-component-runtime/fair-layout-analysis.md)
+cover eight pointer fields, 65 scalars and four bytes of numeric union storage
+in 640/704-byte records. Both directions, external references, reverse-default
+refusal, cancellation with source progress and partial-publication rollback
+match separate native/eBPF KVM. This moves the owned container; original Linux
+runqueue/entity types stay unchanged. It supplies no live lock-transfer protocol.

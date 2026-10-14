@@ -1,0 +1,9 @@
+destination_offset,field,source_offset,targets
+128,.state.rq.tasks_timeline.rb_root.rb_node,64,['.state.entity.run_node']
+136,.state.rq.tasks_timeline.rb_leftmost,72,['.state.entity.run_node']
+144,.state.rq.curr,80,['.state.entity']
+152,.state.rq.next,88,['.state.entity']
+344,.state.entity.run_node.rb_right,280,['.state.entity.run_node']
+352,.state.entity.run_node.rb_left,288,['.state.entity.run_node']
+392,.state.entity.group_node.next,328,['.state.entity.group_node']
+400,.state.entity.group_node.prev,336,['.state.entity.group_node']

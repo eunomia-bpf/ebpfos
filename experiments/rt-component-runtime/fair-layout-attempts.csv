@@ -1,0 +1,5 @@
+run,guests,result
+rt-fair-layout-20261014-01,0,original generator aborts on anonymous nested record; generalized BTF-ID walk and unchanged pointer-free numeric union storage
+rt-fair-layout-20261014-02,0,"logical source matches, physical ABI differs because storage schema lacks original callable contract; provider lowering now uses canonical BTF"
+rt-fair-layout-20261014-03,2,full native/eBPF graph migration and rollback pass
+rt-fair-layout-regression-20261014-01,2,preceding group unchanged; all five executables and four histories match prior passing result

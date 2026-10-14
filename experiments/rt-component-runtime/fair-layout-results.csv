@@ -1,0 +1,5 @@
+run,mode,loads,closes,publications,requests,source_average,source_eligible,held_calls,refusals,rollbacks,failures
+rt-fair-layout-20261014-03,native,9,9,9,152,152,152,8,117,8,0
+rt-fair-layout-20261014-03,compiled,9,9,9,152,152,152,8,117,8,0
+rt-fair-layout-regression-20261014-01,native,9,9,9,144,144,144,8,49,8,0
+rt-fair-layout-regression-20261014-01,compiled,9,9,9,144,144,144,8,49,8,0

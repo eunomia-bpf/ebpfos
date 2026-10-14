@@ -88,6 +88,12 @@ std::string BtfModel::name(uint32_t id) const {
   auto *text = btf__name_by_offset(data, type(id)->name_off);
   return text && *text ? text : "(anon)";
 }
+std::string BtfModel::memberName(uint32_t id, unsigned index) const {
+  auto *t=type(id);
+  if (!btf_is_composite(t) || index>=btf_vlen(t)) fail("invalid BTF member");
+  auto *text=btf__name_by_offset(data,btf_members(t)[index].name_off);
+  return text ? text : "";
+}
 uint32_t BtfModel::resolve(uint32_t id) const {
   std::set<uint32_t> seen;
   while (id && seen.insert(id).second) {
