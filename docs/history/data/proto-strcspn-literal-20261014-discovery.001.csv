@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+proto-strcspn-literal-20261014-discovery/prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""results/proto-strcspn-literal-20261014-discovery/work/selected.bc"", ""-o"", ""results/proto-strcspn-literal-20261014-discovery/work/source.bc""], ""rc"": 0}"
+proto-strcspn-literal-20261014-discovery/prune.log.gz,1,json_log_field,rc,0
+proto-strcspn-literal-20261014-discovery/prune.log.gz,1,field,passes,"globaldce"","
+proto-strcspn-literal-20261014-discovery/build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""experiments/proto/strcspn-literal-inner-bound/discover.cpp"", ""-o"", ""results/proto-strcspn-literal-20261014-discovery/work/discover""], ""rc"": 0}"
+proto-strcspn-literal-20261014-discovery/build.log.gz,1,json_log_field,rc,0
+proto-strcspn-literal-20261014-discovery/build.log.gz,1,field,std,"c++17"","
+proto-strcspn-literal-20261014-discovery/build.log.gz,1,field,std,"c++17"","
+proto-strcspn-literal-20261014-discovery/discover.log.gz,1,observation,text,"{""argv"": [""results/proto-strcspn-literal-20261014-discovery/work/discover"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc""], ""rc"": 0}"
+proto-strcspn-literal-20261014-discovery/discover.log.gz,1,json_log_field,rc,0
+proto-strcspn-literal-20261014-discovery/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""results/proto-strcspn-literal-20261014-discovery/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-strcspn-literal-20261014-discovery/source-ir.log.gz,1,json_log_field,rc,0
+proto-strcspn-literal-20261014-discovery/source-ir.log.gz,64,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-strcspn-literal-20261014-discovery/extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=strcspn"", ""--glob=.str.25243"", ""--glob=.str.3.24830"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""results/proto-strcspn-literal-20261014-discovery/work/selected.bc""], ""rc"": 0}"
+proto-strcspn-literal-20261014-discovery/extract.log.gz,1,json_log_field,rc,0
+proto-strcspn-literal-20261014-discovery/extract.log.gz,1,field,func,"strcspn"","
+proto-strcspn-literal-20261014-discovery/extract.log.gz,1,field,glob,".str.25243"","
+proto-strcspn-literal-20261014-discovery/extract.log.gz,1,field,glob,".str.3.24830"","
+proto-strcspn-literal-20261014-discovery:artifact-counts,0,json,regular_files,8
+proto-strcspn-literal-20261014-discovery:artifact-counts,0,json,member_bytes,7373
+proto-strcspn-literal-20261014-discovery:artifact-counts,0,json,extensions..gz,8

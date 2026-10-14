@@ -1,0 +1,745 @@
+member,line_in_preview,record,key,value
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,.length,74
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].compiler_message,LLVM ERROR: native function __traceiter_mm_page_alloc: unmaterialized native function address in global initializer __tracepoint_mm_page_alloc
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].function,__alloc_frozen_pages_noprof
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].id,12405
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].input_ir_hash,c25babbd9331ac46d12d9533fc360d2997dd0af136609bc559f6243e0c979ce6
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[0].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].compiler_message,LLVM ERROR: native function __traceiter_signal_generate: unmaterialized native function address in global initializer __tracepoint_signal_generate
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].function,__send_signal_locked
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].id,3165
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].input_ir_hash,f78cc7a7d117caf0d5e4545d2e9eaa1c556b18b336b4a5fbdc83f970258ec275
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[1].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].compiler_message,LLVM ERROR: native function __traceiter_task_rename: unmaterialized native function address in global initializer __tracepoint_task_rename
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].function,__set_task_comm
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].id,13019
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].input_ir_hash,5a5b2db76cd1e368bac3df4bdd212d1b81cbe0c3aa5b895c4fa3290692b9c8ff
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[2].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].compiler_message,LLVM ERROR: native function __traceiter_pelt_se_tp: unmaterialized native function address in global initializer __tracepoint_pelt_se_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].function,__update_load_avg_blocked_se
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].id,4619
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].input_ir_hash,c8216132fa277b276d322ef25c305506ee42f2303274dc7b6b469f1d9f1bf78e
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[3].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].compiler_message,LLVM ERROR: native function __traceiter_pelt_cfs_tp: unmaterialized native function address in global initializer __tracepoint_pelt_cfs_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].function,__update_load_avg_cfs_rq
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].id,4622
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].input_ir_hash,c21e00a5cd9d27f1028ed2ed5bc140409b95daed9ea60ff8259ad7e26bfabe6d
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[4].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].compiler_message,LLVM ERROR: native function __traceiter_pelt_se_tp: unmaterialized native function address in global initializer __tracepoint_pelt_se_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].function,__update_load_avg_se
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].id,4621
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].input_ir_hash,ea8044b97c42d4f8c4f0b3ca331b443840252603a48aa6a7e99d32485e4fed7d
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[5].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].function,__vma_start_exclude_readers
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].id,11897
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].input_ir_hash,7ed2a772d9bae40061b63a419f087b48daf4996bf71165fbb3035024df546627
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[6].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].compiler_message,LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __tracepoint_task_prctl_unknown
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].function,__x64_sys_prctl
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].id,3326
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].input_ir_hash,b42219b999e44a7d7498b5b93b7ddbccb795a8c766a5e6805450a1b3def8d3a2
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[7].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].compiler_message,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].function,acct_arg_size
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].id,13008
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].input_ir_hash,f9479909b283f81048b0e408ee47a511d173a6eb1afaf3b1081efdba7278ea44
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[8].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].compiler_message,LLVM ERROR: native function __traceiter_read_msr: unmaterialized native function address in global initializer __tracepoint_read_msr
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].function,arch_scale_freq_tick
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].id,1648
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].input_ir_hash,44b6523777c03a6437abe12e49860ad286fbc2be3300e6b5d299103f918ce8f6
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[9].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].compiler_message,LLVM ERROR: native function __traceiter_sched_prepare_exec: unmaterialized native function address in global initializer __tracepoint_sched_prepare_exec
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].function,begin_new_exec
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].id,13014
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].input_ir_hash,3ba8c892052624657225602043a89b15e82f67ce9161263d5144b8278c594f75
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[10].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].compiler_message,LLVM ERROR: native function __traceiter_sched_wake_idle_without_ipi: unmaterialized native function address in global initializer __tracepoint_sched_wake_idle_without_ipi
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].function,call_function_single_prep_ipi
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].id,4377
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].input_ir_hash,b2018256d20e7bdc0c1bd02688c82c7b7a6aecb3c2bce241b0b702153a36398c
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[11].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].compiler_message,LLVM ERROR: native function __traceiter_cap_capable: unmaterialized native function address in global initializer __tracepoint_cap_capable
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].function,cap_capable
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].id,15032
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].input_ir_hash,f2529b577947a50f494d1ca91c80438be74769e114f58d1db1acaba620195266
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[12].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].compiler_message,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].function,copy_page_range
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].id,11989
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].input_ir_hash,6be53a38ff6cec4e638ccc1271154e5ddb9220f41dddea41e7c6eb7402d95295
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[13].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].compiler_message,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].function,create_init_stack_vma
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].id,12395
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].input_ir_hash,8df8ca2f53bfc0a1de118229763167037398ff20d32b7e41a91fcec41fcc4acf
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[14].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].function,d_alloc_parallel
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].id,13357
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].input_ir_hash,3aa520418e9946396b1e0ed0885d7d44bd2b6e530deda5821cf3d8c5204d09b7
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[15].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].compiler_message,LLVM ERROR: native function __traceiter_sched_process_free: unmaterialized native function address in global initializer __tracepoint_sched_process_free
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].function,delayed_put_task_struct
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].id,2919
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].input_ir_hash,2244adc955567a1481a7b19a495243038605e73a1a34418520763b10ee0737af
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[16].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].compiler_message,LLVM ERROR: native function __traceiter_sched_util_est_cfs_tp: unmaterialized native function address in global initializer __tracepoint_sched_util_est_cfs_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].function,dequeue_task_fair
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].id,4452
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].input_ir_hash,6d063e706030b41bf7d2af4b151512d726068e4fb84db30a57fc05471a131c1e
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[17].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].compiler_message,LLVM ERROR: native function __traceiter_timer_cancel: unmaterialized native function address in global initializer __tracepoint_timer_cancel
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].function,detach_if_pending
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].id,6288
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].input_ir_hash,5b2e3d96068a796c4c4d1370c1cf716322d0a5b48a7bd24772b842b90c24c86d
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[18].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].compiler_message,LLVM ERROR: native function __traceiter_sched_process_exit: unmaterialized native function address in global initializer __tracepoint_sched_process_exit
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].function,do_exit
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].id,2912
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].input_ir_hash,1c62457b0400ec2f89f0574f63d274cb474bd04789e10e96375cf2f5ea2ab455
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[19].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].function,do_task_dead
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].id,4408
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].input_ir_hash,8e2e023e0ad6687df272938fc60bb23dd1eb2d1188bf39ff9481ea9bd48b9fbf
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[20].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].compiler_message,LLVM ERROR: native function __traceiter_sched_process_wait: unmaterialized native function address in global initializer __tracepoint_sched_process_wait
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].function,do_wait
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].id,2938
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].input_ir_hash,c8853f77be9accbcddecb3adc056c745ca5546bb3b3d2a485408da17ac4eac4f
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[21].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].compiler_message,LLVM ERROR: native function __traceiter_timer_start: unmaterialized native function address in global initializer __tracepoint_timer_start
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].function,enqueue_timer
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].id,6295
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].input_ir_hash,87a9c51729ea333ab30aa7b28d48c645f0508142cd8c50286b5e36582143498a
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[22].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].compiler_message,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].function,exec_mmap
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].id,13016
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].input_ir_hash,546bf24d03fa63c51511a40e9bfa36313c58cc217f9294f824830381f68eea78
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[23].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].compiler_message,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].function,exit_mmap
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].id,12073
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].input_ir_hash,79cc65d3240425ffea73e9a5f523e5d6532e3f9c4cabac4ef02fc2af18bdd0ce
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[24].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].compiler_message,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].function,exit_tasks_rcu_finish
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].id,5720
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].input_ir_hash,31f233335f03c915f03adf099f38707559b2e63b8f678e3d5ea79826987cca31
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[25].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].compiler_message,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].function,exit_tasks_rcu_start
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].id,5719
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].input_ir_hash,99709f64351be424c7613e796dd21f7e4c6719372286d5ea5c72c9cdc81e44fe
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[26].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].compiler_message,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].function,filemap_map_pages
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].id,10868
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].input_ir_hash,c848f315c147402995ce60853a7a7c6f204a400ee8ac615bf713e63d5b73c83a
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[27].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].compiler_message,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].function,finish_fault
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].id,11965
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].input_ir_hash,162172bbf4a876d2c1340f403c9ff0df55e38434544af14fe9d0aa40f8421668
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[28].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].function,finish_rcuwait
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].id,5701
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].input_ir_hash,264e0d74122ce8f344eaeaa98afecbdc5326c89f9d4553f06898dfc41edaf128
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[29].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].function,finish_swait
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].id,4804
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].input_ir_hash,fa98e01d4dc3788b3c1fc4fea17753d5d2f694cb5c7e0d7459c5e660f1878647
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[30].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].function,finish_wait
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].id,4789
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].input_ir_hash,74bc3f64947d936e228c0b2da804bcc27b223f30068742c01fa3a9fc6c3eec1d
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[31].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].compiler_message,LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __tracepoint_x86_fpu_regs_activated
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].function,fpregs_mark_activate
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].id,1359
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].input_ir_hash,30d964865dc10590fb25a24c7f19d47e1855221d3d993360d5b0da4cc8ff8f02
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[32].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].compiler_message,LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __tracepoint_x86_fpu_regs_activated
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].function,fpu_clone
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].id,1351
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].input_ir_hash,8299a43be686eca3ba09ebdc399b99a704ff76f5a8584e0c348c93dd6e3f3db8
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[33].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].compiler_message,LLVM ERROR: native function __traceiter_percpu_free_percpu: unmaterialized native function address in global initializer __tracepoint_percpu_free_percpu
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].function,free_percpu
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].id,11678
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].input_ir_hash,7d69820d7cd74c04fdfd3130d550f7e2339b1d574249bfd8911dc3901ef6e579
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[34].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].compiler_message,LLVM ERROR: native function __traceiter_signal_deliver: unmaterialized native function address in global initializer __tracepoint_signal_deliver
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].function,get_signal
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].id,3222
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].input_ir_hash,9c88966c7704728ac1dc085a8f3922d2f15a096f7994495d870a74f92d552247
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[35].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].compiler_message,LLVM ERROR: native function __traceiter_softirq_raise: unmaterialized native function address in global initializer __tracepoint_softirq_raise
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].function,hrtimer_run_queues
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].id,6357
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].input_ir_hash,c8e85186c624142dc965e0d792a33c4e8b9263ea61a7775499dcd58d8549d2b6
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[36].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].compiler_message,LLVM ERROR: native function __traceiter_hrtimer_setup: unmaterialized native function address in global initializer __tracepoint_hrtimer_setup
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].function,hrtimer_setup
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].id,6348
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].input_ir_hash,ec7f6bd45d0ce0afd80e436f061591b2dfb09d4815ccff899b95a08b846f88e9
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[37].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].compiler_message,LLVM ERROR: native function __traceiter_hrtimer_cancel: unmaterialized native function address in global initializer __tracepoint_hrtimer_cancel
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].function,hrtimer_try_to_cancel
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].id,6325
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].input_ir_hash,4dbfee7f7d02529b255be50c65763714e5296f6452285baf94a29c6aecd55e0d
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[38].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].compiler_message,LLVM ERROR: native function __traceiter_inode_set_ctime_to_ts: unmaterialized native function address in global initializer __tracepoint_inode_set_ctime_to_ts
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].function,inode_set_ctime_to_ts
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].id,13416
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].input_ir_hash,97013acd43e53a49f07689670deb102b2b1c26998f62556c938bbdd746c90974
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[39].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].compiler_message,LLVM ERROR: native function __traceiter_sched_process_fork: unmaterialized native function address in global initializer __tracepoint_sched_process_fork
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].function,kernel_clone
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].id,2752
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].input_ir_hash,77cf9ae3bc930edfe398db236fdb12df5bb171241f15a6b4ea75e3c2f91c9a21
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[40].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].compiler_message,LLVM ERROR: native function __traceiter_kfree: unmaterialized native function address in global initializer __tracepoint_kfree
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].function,kfree
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].id,12599
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].input_ir_hash,9ac8a3d921248b9b6db5bada0bd097aaf1938db8ae9d079bd9a63ca99d607621
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[41].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].compiler_message,LLVM ERROR: native function __traceiter_softirq_raise: unmaterialized native function address in global initializer __tracepoint_softirq_raise
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].function,kick_pool
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].id,3385
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].input_ir_hash,674809b9e060e9e5fee2d08a1e8dde0bf6103ed8469a82d641ebaad21400dbf2
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[42].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].compiler_message,LLVM ERROR: native function __traceiter_kmem_cache_alloc: unmaterialized native function address in global initializer __tracepoint_kmem_cache_alloc
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].function,kmem_cache_alloc_from_sheaf_noprof
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].id,12653
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].input_ir_hash,3c8838505a00dde09a28050448c17c50646e998761b9ca664b30dd75ad595f27
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[43].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].compiler_message,LLVM ERROR: native function __traceiter_kmem_cache_alloc: unmaterialized native function address in global initializer __tracepoint_kmem_cache_alloc
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].function,kmem_cache_alloc_lru_noprof
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].id,12627
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].input_ir_hash,b929385ea945ca78d7e4d76eff18f5537a40648f7a81fabd71ed7c91c6c1ef58
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[44].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].compiler_message,LLVM ERROR: native function __traceiter_kmem_cache_alloc: unmaterialized native function address in global initializer __tracepoint_kmem_cache_alloc
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].function,kmem_cache_alloc_node_noprof
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].id,12626
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].input_ir_hash,1b1c1ca81f16be66b240ab65dbcd9fdb3976edf458186f93dcabb166eae5a17e
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[45].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].compiler_message,LLVM ERROR: native function __traceiter_kmem_cache_alloc: unmaterialized native function address in global initializer __tracepoint_kmem_cache_alloc
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].function,kmem_cache_alloc_noprof
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].id,12624
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].input_ir_hash,8ef2ac0aea2086bce50ddeefed0ed482383032f153fa1a2f04f4a83157b95528
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[46].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].compiler_message,LLVM ERROR: native function __traceiter_kmem_cache_free: unmaterialized native function address in global initializer __tracepoint_kmem_cache_free
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].function,kmem_cache_free
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].id,12621
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].input_ir_hash,13891b82162dea986c091b4ded8a344416b1e430f595e8c740471f030eb1987a
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[47].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].function,ldsem_down_read
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].id,17772
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].input_ir_hash,d38adccaa9a24aab6a20c04d6a9d3157cf865452da8cd5ccb3939725e0c71e78
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[48].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].compiler_message,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].function,lock_mm_and_find_vma
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].id,11910
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].input_ir_hash,075948220fa90bab6aad6c56aea3f3ad5bbd29ef911b0ecc0e9c471ff69f6fa9
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[49].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].compiler_message,LLVM ERROR: native function __traceiter_mm_lru_activate: unmaterialized native function address in global initializer __tracepoint_mm_lru_activate
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].function,lru_activate
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].id,11145
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].input_ir_hash,78ea396213696acf41d0f9d11d7cba04b21c209c003a95bb2b70296c8ae8617f
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[50].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].compiler_message,LLVM ERROR: native function __traceiter_mm_lru_insertion: unmaterialized native function address in global initializer __tracepoint_mm_lru_insertion
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].function,lru_add
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].id,11148
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].input_ir_hash,6de9bb8e73c34a798442a76a61082ec7b67fedf2d2847dcea8fe005da46bff57
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[51].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].compiler_message,LLVM ERROR: native function __traceiter_rss_stat: unmaterialized native function address in global initializer __tracepoint_rss_stat
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].function,map_anon_folio_pte_pf
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].id,11963
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].input_ir_hash,b092851e5a436eb04762826a6d59b6849eb42c1ed93faee9c6098e84ba0f5624
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[52].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].compiler_message,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].function,mmap_read_lock_maybe_expand
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].id,12086
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].input_ir_hash,7225c2af5010869fd4fd50be906d1c874bed9a1a4313f21cc0b80cb0535ca821
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[53].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].function,prepare_to_swait_event
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].id,4786
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].input_ir_hash,5b8e0e5723f285b44fbed5c2da2ca6bfe5a0b2086913d05780ce638a911f4a54
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[54].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].function,prepare_to_wait_event
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].id,4783
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].input_ir_hash,a7faef08332426c061b26f839595ec083f30e06e309b977a9d408b28d66b60a3
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[55].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].compiler_message,LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].function,proc_pid_instantiate
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].id,14578
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].input_ir_hash,5eb3c6a6b055baa27e81942dd28926df48b6ef173349cd7af2b7edf99695358f
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[56].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].compiler_message,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].function,psmouse_apply_defaults
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].id,19440
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].input_ir_hash,c821b7b72d531bce6ab95886501964226f8af9d3b949d7a719f697b488ba1df7
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[57].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].compiler_message,LLVM ERROR: native function __traceiter_contention_begin: unmaterialized native function address in global initializer __tracepoint_contention_begin
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].function,queued_spin_lock_slowpath
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].id,5052
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].input_ir_hash,ba29d4c0e1bcec30e627bc67aeaf3bc8764fbe52bd86af2c2d1649bb6935804c
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[58].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].compiler_message,LLVM ERROR: native function __traceiter_softirq_raise: unmaterialized native function address in global initializer __tracepoint_softirq_raise
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].function,raise_softirq
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].id,3004
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].input_ir_hash,5ceff5eb9f3def7d306cc41d5252c04491a7097d5d8f39351fbd6c88a8fbb397
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[59].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].compiler_message,LLVM ERROR: native function __traceiter_rcu_utilization: unmaterialized native function address in global initializer __tracepoint_rcu_utilization
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].function,rcu_note_context_switch
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].id,5825
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].input_ir_hash,18320f689678d7ac2034be68f21238ca2c198bdb397088aef879fe2f6fec964a
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[60].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].compiler_message,LLVM ERROR: native function __traceiter_rcu_utilization: unmaterialized native function address in global initializer __tracepoint_rcu_utilization
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].function,rcu_sched_clock_irq
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].id,5878
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].input_ir_hash,b930a31c80476048087ac666b82fda453b774bb30ab187b9fe50383f89bb1a0e
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[61].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].compiler_message,LLVM ERROR: native function __traceiter_timer_cancel: unmaterialized native function address in global initializer __tracepoint_timer_cancel
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].function,run_timer_softirq
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].id,6320
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].input_ir_hash,8cee38fabea5706a2be4a9f58e553c32839c2322e147210de14afb986afda85d
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[62].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].compiler_message,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_state_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].function,schedule_timeout
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].id,6372
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].input_ir_hash,481f4cc810157d3209eac16c996fbe7ce4e257d0b5e8ff52f66160e33d76d787
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[63].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].compiler_message,LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __tracepoint_x86_fpu_regs_activated
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].function,switch_fpu_return
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].id,1361
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].input_ir_hash,2ca31ae593a7a577568773f48b173d40fcfd074e2226633bd7f0deac32a0954f
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[64].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].compiler_message,LLVM ERROR: native function __traceiter_read_msr: unmaterialized native function address in global initializer __tracepoint_read_msr
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].function,tsc_verify_tsc_adjust
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].id,1944
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].input_ir_hash,5efc92481a9bc4d7b8d01c4ec6313171bd30593cb1514101f559a2f2d5f2f585
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[65].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].compiler_message,LLVM ERROR: native function __traceiter_sched_dl_replenish_tp: unmaterialized native function address in global initializer __tracepoint_sched_dl_replenish_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].function,update_curr_dl_se
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].id,4649
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].input_ir_hash,fc1b2d54e1e2d88ad9c5c4d46c7f8d60aeb2394056e4a13dec85e402d90bc2ad
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[66].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].compiler_message,LLVM ERROR: native function __traceiter_pelt_dl_tp: unmaterialized native function address in global initializer __tracepoint_pelt_dl_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].function,update_dl_rq_load_avg
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].id,4624
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].input_ir_hash,f6ca68116b8a2e51086dbbc6646a913a6ce0f8d36641f5956626c99b5df0930e
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[67].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].compiler_message,LLVM ERROR: native function __traceiter_sched_cpu_capacity_tp: unmaterialized native function address in global initializer __tracepoint_sched_cpu_capacity_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].function,update_group_capacity
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].id,4498
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].input_ir_hash,6f8162dce81d4215b07027e8357162c50f05ea452931a9578d7e69ea79697ffd
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[68].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].compiler_message,LLVM ERROR: native function __traceiter_softirq_raise: unmaterialized native function address in global initializer __tracepoint_softirq_raise
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].function,update_process_times
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].id,6315
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].input_ir_hash,53c873489c3c621492bb79703af58ab9b1bc5ea5b1b3a8ff148980ddf515e590
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[69].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].compiler_message,LLVM ERROR: native function __traceiter_pelt_rt_tp: unmaterialized native function address in global initializer __tracepoint_pelt_rt_tp
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].function,update_rt_rq_load_avg
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].id,4601
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].input_ir_hash,b537424b4aae7965f1d5060be7f90ee9de29770e42851d223656b873656c19d4
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[70].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].compiler_message,LLVM ERROR: native function __traceiter_sched_stat_runtime: unmaterialized native function address in global initializer __tracepoint_sched_stat_runtime
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].function,update_se
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].id,4476
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].input_ir_hash,47cb95fee1ea67dea54a54f2b004c234173296f953c05cb57c0442aa1ac6c7c0
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[71].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].compiler_message,LLVM ERROR: native function __traceiter_vm_unmapped_area: unmaterialized native function address in global initializer __tracepoint_vm_unmapped_area
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].function,vm_unmapped_area
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].id,12059
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].input_ir_hash,9fc9552ff63cb29089ef44f6975c35b1d56d795d46bfe05a6c622909fe39d500
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[72].verification,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].admitted,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].compiled,false
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].compiler_message,LLVM ERROR: native function __traceiter_mmap_lock_acquire_returned: unmaterialized native function address in global initializer __tracepoint_mmap_lock_acquire_returned
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].compiler_stage,types
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].function,vms_complete_munmap_vmas
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].id,12359
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].input_ir_hash,d7855fce7e5d3819b630d0f08ea97890ea45be838d6badf1f304757f9e823e76
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].instructions,null
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].own_body_verdict,not_compiled
+sc-native-descriptor-reads-20261014/scope.json.gz,0,json,[73].verification,not_compiled
+sc-native-descriptor-reads-20261014:artifact-counts,0,json,regular_files,75
+sc-native-descriptor-reads-20261014:artifact-counts,0,json,member_bytes,39584959
+sc-native-descriptor-reads-20261014:artifact-counts,0,json,extensions..gz,75
