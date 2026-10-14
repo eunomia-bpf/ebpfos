@@ -483,3 +483,14 @@ interfaces, compilation stays65→65, and the rule is withdrawn. Two actual KVM
 control loads retain the same admitted body. Raw:
 `results/sc-discarded-pointer-reads-20261014/`; follow the complete use graph
 before deriving a rule or an expected gain from a partial instruction window.
+
+The [current SC writer-group check/CSV](../../experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md)
+checks all 298 writers behind the largest saved unmapped-effect group, rather
+than choosing a small closure. Across 2,800 current stores, 42 pointer-select
+occurrences yield no proved constant selector and no excluded PHI input.
+The 20-function per-CPU follow-up still leaves the integer-loaded chunk
+producer unproved. MC parsing succeeds but retains ordinary executable writes
+outside static-call bindings; parse success alone cannot close storage.
+Both candidate shortcuts are withheld before product edits or KVM. The
+compressed sources and complete ranking are in
+`results/sc-core-call-domains-20261014/evidence.tar.gz`; new admissions remain zero.
