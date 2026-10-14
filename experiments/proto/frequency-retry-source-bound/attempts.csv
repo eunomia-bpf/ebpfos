@@ -1,0 +1,6 @@
+attempt,shape_2_rc,native_rc,compiled_rc,native_calls,compiled_comparisons,outcome,raw
+preflight,-6,,,0,0,implication query does not prove the source guard;no KVM,results/proto-frequency-retry-20261014-preflight
+preflight-02,-6,,,0,0,diagnostic IR confirms Boolean guard;query remains unknown;no KVM,results/proto-frequency-retry-20261014-preflight-02
+preflight-03,0,,,0,0,explicit Boolean proof and peel/fold emit;before read adapters;no KVM,results/proto-frequency-retry-20261014-preflight-03
+01,0,0,4,3270,0,TC program type unavailable in selected image;no compiled execution,results/proto-frequency-retry-20261014-01
+02,0,0,0,3270,6540,configured syscall program type;complete separate KVM pair,results/proto-frequency-retry-20261014-02

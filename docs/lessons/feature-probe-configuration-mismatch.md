@@ -27,6 +27,18 @@ compiled field stores. Raw `results/proto-pte-preserve-jit-20261011-{08,09}/`
 retains the configuration-dependent setup failure and successful execution;
 this is not a verifier repair or reason to alter the kernel configuration.
 
+The October 14 [Boolean retry prototype](../../experiments/proto/frequency-retry-source-bound/analysis.md)
+reuses a TC entry from its older NET-enabled fixture on the current NET-disabled
+image. Raw `results/proto-frequency-retry-20261014-01/` records EINVAL for both
+attempted loads with BTF output only, no instruction-verification verdict and
+no compiled execution. Selecting the configured syscall entry and its size-only
+test-run interface in `-02/` completes 6,540 comparisons against 3,270 separate
+native originals. All three function-code sections and entry instruction
+sections are byte-identical across attempts; only section/program type and
+controller invocation options change. Image configuration and verifier budgets
+stay unchanged. Diagnose registration/configuration before counting a load
+errno as the intended source-loop rejection.
+
 ## Root cause
 
 The October 11 [complete GCD steps](../../experiments/proto/gcd-compiled-steps/README.md)

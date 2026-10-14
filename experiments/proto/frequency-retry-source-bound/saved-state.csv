@@ -1,0 +1,327 @@
+variant,word,byte_offset,meaning,stored_values,raw
+1,0,0,policy argument,,results/proto-frequency-retry-20261014-02
+1,1,8,requested frequency,,results/proto-frequency-retry-20261014-02
+1,2,16,minimum,,results/proto-frequency-retry-20261014-02
+1,3,24,maximum low32; relation high32,,results/proto-frequency-retry-20261014-02
+1,4,32,entry/resume/complete phase,1; 2; 3; 4; 5; 6; 7; 8; 9,results/proto-frequency-retry-20261014-02
+1,5,40,completed source result,reload word 107,results/proto-frequency-retry-20261014-02
+1,6,48,source SSA/PHI spill; see defining instruction,%capture.v0,results/proto-frequency-retry-20261014-02
+1,7,56,source SSA/PHI spill; see defining instruction,%capture.v3,results/proto-frequency-retry-20261014-02
+1,8,64,source SSA/PHI spill; see defining instruction,%capture.v6,results/proto-frequency-retry-20261014-02
+1,9,72,source SSA/PHI spill; see defining instruction,%capture.v9,results/proto-frequency-retry-20261014-02
+1,10,80,source SSA/PHI spill; see defining instruction,%capture.v13,results/proto-frequency-retry-20261014-02
+1,11,88,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.0.v2,results/proto-frequency-retry-20261014-02
+1,12,96,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.0.v5,results/proto-frequency-retry-20261014-02
+1,13,104,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.1.v0,results/proto-frequency-retry-20261014-02
+1,14,112,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.1.v3,results/proto-frequency-retry-20261014-02
+1,15,120,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.2.v2,results/proto-frequency-retry-20261014-02
+1,16,128,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.2.v3,results/proto-frequency-retry-20261014-02
+1,17,136,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.3.v7,results/proto-frequency-retry-20261014-02
+1,18,144,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.4.v2,results/proto-frequency-retry-20261014-02
+1,19,152,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.4.i.v8,results/proto-frequency-retry-20261014-02
+1,20,160,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.9.i.v1,results/proto-frequency-retry-20261014-02
+1,21,168,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.9.i.v2,results/proto-frequency-retry-20261014-02
+1,22,176,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.10.i.v1,results/proto-frequency-retry-20261014-02
+1,23,184,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.10.i.v2,results/proto-frequency-retry-20261014-02
+1,24,192,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.12.i.v1,results/proto-frequency-retry-20261014-02
+1,25,200,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.12.i.v2,results/proto-frequency-retry-20261014-02
+1,26,208,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.13.i.v1,results/proto-frequency-retry-20261014-02
+1,27,216,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.13.i.v2,results/proto-frequency-retry-20261014-02
+1,28,224,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.14.i.v1,results/proto-frequency-retry-20261014-02
+1,29,232,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.18.i.v4,results/proto-frequency-retry-20261014-02
+1,30,240,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.18.i.v5,results/proto-frequency-retry-20261014-02
+1,31,248,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.exit.v4,results/proto-frequency-retry-20261014-02
+1,32,256,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.7.v5,results/proto-frequency-retry-20261014-02
+1,33,264,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.11.v1,results/proto-frequency-retry-20261014-02
+1,34,272,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.11.v2,results/proto-frequency-retry-20261014-02
+1,35,280,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.12.v5,results/proto-frequency-retry-20261014-02
+1,36,288,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.17.v3,results/proto-frequency-retry-20261014-02
+1,37,296,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.18.v1,results/proto-frequency-retry-20261014-02
+1,38,304,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.18.v2,results/proto-frequency-retry-20261014-02
+1,39,312,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.20.v5,results/proto-frequency-retry-20261014-02
+1,40,320,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.25.v3,results/proto-frequency-retry-20261014-02
+1,41,328,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.26.v1,results/proto-frequency-retry-20261014-02
+1,42,336,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.26.v2,results/proto-frequency-retry-20261014-02
+1,43,344,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.27.v5,results/proto-frequency-retry-20261014-02
+1,44,352,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.31.v1,results/proto-frequency-retry-20261014-02
+1,45,360,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.31.v2,results/proto-frequency-retry-20261014-02
+1,46,368,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.33.v5,results/proto-frequency-retry-20261014-02
+1,47,376,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.39.v8,results/proto-frequency-retry-20261014-02
+1,48,384,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.40.v1,results/proto-frequency-retry-20261014-02
+1,49,392,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.40.v2,results/proto-frequency-retry-20261014-02
+1,50,400,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.41.v5,results/proto-frequency-retry-20261014-02
+1,51,408,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.47.v8,results/proto-frequency-retry-20261014-02
+1,52,416,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.48.v1,results/proto-frequency-retry-20261014-02
+1,53,424,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.48.v2,results/proto-frequency-retry-20261014-02
+1,54,432,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.50.v8,results/proto-frequency-retry-20261014-02
+1,55,440,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.52.v12,results/proto-frequency-retry-20261014-02
+1,56,448,source SSA/PHI spill; see defining instruction,0; 4294967295,results/proto-frequency-retry-20261014-02
+1,57,456,source SSA/PHI spill; see defining instruction,0; 4294967295,results/proto-frequency-retry-20261014-02
+1,58,464,source SSA/PHI spill; see defining instruction,0; reload word 30,results/proto-frequency-retry-20261014-02
+1,59,472,source SSA/PHI spill; see defining instruction,reload word 18; reload word 29,results/proto-frequency-retry-20261014-02
+1,60,480,source SSA/PHI spill; see defining instruction,4294967295; reload word 64,results/proto-frequency-retry-20261014-02
+1,61,488,source SSA/PHI spill; see defining instruction,reload word 56; reload word 65,results/proto-frequency-retry-20261014-02
+1,62,496,source SSA/PHI spill; see defining instruction,4294967295; reload word 66,results/proto-frequency-retry-20261014-02
+1,63,504,source SSA/PHI spill; see defining instruction,reload word 57; reload word 67,results/proto-frequency-retry-20261014-02
+1,64,512,source SSA/PHI spill; see defining instruction,reload word 111; reload word 22; reload word 26,results/proto-frequency-retry-20261014-02
+1,65,520,source SSA/PHI spill; see defining instruction,reload word 110; reload word 23; reload word 27,results/proto-frequency-retry-20261014-02
+1,66,528,source SSA/PHI spill; see defining instruction,reload word 109; reload word 113; reload word 20; reload word 24,results/proto-frequency-retry-20261014-02
+1,67,536,source SSA/PHI spill; see defining instruction,reload word 108; reload word 21; reload word 25; reload word 28,results/proto-frequency-retry-20261014-02
+1,68,544,source SSA/PHI spill; see defining instruction,reload word 109; reload word 113,results/proto-frequency-retry-20261014-02
+1,69,552,source SSA/PHI spill; see defining instruction,0; reload word 17,results/proto-frequency-retry-20261014-02
+1,70,560,source SSA/PHI spill; see defining instruction,reload word 12; reload word 33,results/proto-frequency-retry-20261014-02
+1,71,568,source SSA/PHI spill; see defining instruction,0; reload word 34,results/proto-frequency-retry-20261014-02
+1,72,576,source SSA/PHI spill; see defining instruction,4294967295; reload word 73,results/proto-frequency-retry-20261014-02
+1,73,584,source SSA/PHI spill; see defining instruction,reload word 115; reload word 116,results/proto-frequency-retry-20261014-02
+1,74,592,source SSA/PHI spill; see defining instruction,reload word 12; reload word 37,results/proto-frequency-retry-20261014-02
+1,75,600,source SSA/PHI spill; see defining instruction,0; reload word 38,results/proto-frequency-retry-20261014-02
+1,76,608,source SSA/PHI spill; see defining instruction,4294967295; reload word 79,results/proto-frequency-retry-20261014-02
+1,77,616,source SSA/PHI spill; see defining instruction,reload word 119,results/proto-frequency-retry-20261014-02
+1,78,624,source SSA/PHI spill; see defining instruction,reload word 118,results/proto-frequency-retry-20261014-02
+1,79,632,source SSA/PHI spill; see defining instruction,reload word 118; reload word 119,results/proto-frequency-retry-20261014-02
+1,80,640,source SSA/PHI spill; see defining instruction,reload word 12; reload word 41,results/proto-frequency-retry-20261014-02
+1,81,648,source SSA/PHI spill; see defining instruction,0; reload word 42,results/proto-frequency-retry-20261014-02
+1,82,656,source SSA/PHI spill; see defining instruction,4294967295; reload word 85,results/proto-frequency-retry-20261014-02
+1,83,664,source SSA/PHI spill; see defining instruction,reload word 122,results/proto-frequency-retry-20261014-02
+1,84,672,source SSA/PHI spill; see defining instruction,reload word 121,results/proto-frequency-retry-20261014-02
+1,85,680,source SSA/PHI spill; see defining instruction,reload word 121; reload word 122,results/proto-frequency-retry-20261014-02
+1,86,688,source SSA/PHI spill; see defining instruction,reload word 12; reload word 44,results/proto-frequency-retry-20261014-02
+1,87,696,source SSA/PHI spill; see defining instruction,0; reload word 45,results/proto-frequency-retry-20261014-02
+1,88,704,source SSA/PHI spill; see defining instruction,4294967295; reload word 89,results/proto-frequency-retry-20261014-02
+1,89,712,source SSA/PHI spill; see defining instruction,reload word 124; reload word 125,results/proto-frequency-retry-20261014-02
+1,90,720,source SSA/PHI spill; see defining instruction,reload word 12; reload word 48,results/proto-frequency-retry-20261014-02
+1,91,728,source SSA/PHI spill; see defining instruction,0; reload word 49,results/proto-frequency-retry-20261014-02
+1,92,736,source SSA/PHI spill; see defining instruction,4294967295; reload word 96,results/proto-frequency-retry-20261014-02
+1,93,744,source SSA/PHI spill; see defining instruction,reload word 128,results/proto-frequency-retry-20261014-02
+1,94,752,source SSA/PHI spill; see defining instruction,reload word 127,results/proto-frequency-retry-20261014-02
+1,95,760,source SSA/PHI spill; see defining instruction,reload word 46,results/proto-frequency-retry-20261014-02
+1,96,768,source SSA/PHI spill; see defining instruction,reload word 127; reload word 128,results/proto-frequency-retry-20261014-02
+1,97,776,source SSA/PHI spill; see defining instruction,reload word 12; reload word 52,results/proto-frequency-retry-20261014-02
+1,98,784,source SSA/PHI spill; see defining instruction,0; reload word 53,results/proto-frequency-retry-20261014-02
+1,99,792,source SSA/PHI spill; see defining instruction,4294967295; reload word 103,results/proto-frequency-retry-20261014-02
+1,100,800,source SSA/PHI spill; see defining instruction,reload word 134,results/proto-frequency-retry-20261014-02
+1,101,808,source SSA/PHI spill; see defining instruction,reload word 133,results/proto-frequency-retry-20261014-02
+1,102,816,source SSA/PHI spill; see defining instruction,reload word 50,results/proto-frequency-retry-20261014-02
+1,103,824,source SSA/PHI spill; see defining instruction,reload word 133; reload word 134,results/proto-frequency-retry-20261014-02
+1,104,832,source SSA/PHI spill; see defining instruction,reload word 115; reload word 116; reload word 118; reload word 119; reload word 121; reload word 122; reload word 124; reload word 125; reload word 127; reload word 128; reload word 132; reload word 133; reload word 134; reload word 138; reload word 36; reload word 40; reload word 47; reload word 51,results/proto-frequency-retry-20261014-02
+1,105,840,source SSA/PHI spill; see defining instruction,0; reload word 54,results/proto-frequency-retry-20261014-02
+1,106,848,source SSA/PHI spill; see defining instruction,0; reload word 139; reload word 31,results/proto-frequency-retry-20261014-02
+1,107,856,source SSA/PHI spill; see defining instruction,reload word 11; reload word 55,results/proto-frequency-retry-20261014-02
+1,108,864,source SSA/PHI spill; see defining instruction,reload word 63,results/proto-frequency-retry-20261014-02
+1,109,872,source SSA/PHI spill; see defining instruction,reload word 62,results/proto-frequency-retry-20261014-02
+1,110,880,source SSA/PHI spill; see defining instruction,reload word 61,results/proto-frequency-retry-20261014-02
+1,111,888,source SSA/PHI spill; see defining instruction,reload word 60,results/proto-frequency-retry-20261014-02
+1,112,896,source SSA/PHI spill; see defining instruction,reload word 59,results/proto-frequency-retry-20261014-02
+1,113,904,source SSA/PHI spill; see defining instruction,reload word 58,results/proto-frequency-retry-20261014-02
+1,114,912,source SSA/PHI spill; see defining instruction,reload word 69,results/proto-frequency-retry-20261014-02
+1,115,920,source SSA/PHI spill; see defining instruction,reload word 72,results/proto-frequency-retry-20261014-02
+1,116,928,source SSA/PHI spill; see defining instruction,reload word 71,results/proto-frequency-retry-20261014-02
+1,117,936,source SSA/PHI spill; see defining instruction,reload word 70,results/proto-frequency-retry-20261014-02
+1,118,944,source SSA/PHI spill; see defining instruction,reload word 76,results/proto-frequency-retry-20261014-02
+1,119,952,source SSA/PHI spill; see defining instruction,reload word 75,results/proto-frequency-retry-20261014-02
+1,120,960,source SSA/PHI spill; see defining instruction,reload word 74,results/proto-frequency-retry-20261014-02
+1,121,968,source SSA/PHI spill; see defining instruction,reload word 82,results/proto-frequency-retry-20261014-02
+1,122,976,source SSA/PHI spill; see defining instruction,reload word 81,results/proto-frequency-retry-20261014-02
+1,123,984,source SSA/PHI spill; see defining instruction,reload word 80,results/proto-frequency-retry-20261014-02
+1,124,992,source SSA/PHI spill; see defining instruction,reload word 88,results/proto-frequency-retry-20261014-02
+1,125,1000,source SSA/PHI spill; see defining instruction,reload word 87,results/proto-frequency-retry-20261014-02
+1,126,1008,source SSA/PHI spill; see defining instruction,reload word 86,results/proto-frequency-retry-20261014-02
+1,127,1016,source SSA/PHI spill; see defining instruction,reload word 92,results/proto-frequency-retry-20261014-02
+1,128,1024,source SSA/PHI spill; see defining instruction,reload word 91,results/proto-frequency-retry-20261014-02
+1,129,1032,source SSA/PHI spill; see defining instruction,reload word 90,results/proto-frequency-retry-20261014-02
+1,130,1040,source SSA/PHI spill; see defining instruction,reload word 95,results/proto-frequency-retry-20261014-02
+1,131,1048,source SSA/PHI spill; see defining instruction,reload word 94,results/proto-frequency-retry-20261014-02
+1,132,1056,source SSA/PHI spill; see defining instruction,reload word 93,results/proto-frequency-retry-20261014-02
+1,133,1064,source SSA/PHI spill; see defining instruction,reload word 99,results/proto-frequency-retry-20261014-02
+1,134,1072,source SSA/PHI spill; see defining instruction,reload word 98,results/proto-frequency-retry-20261014-02
+1,135,1080,source SSA/PHI spill; see defining instruction,reload word 97,results/proto-frequency-retry-20261014-02
+1,136,1088,source SSA/PHI spill; see defining instruction,reload word 102,results/proto-frequency-retry-20261014-02
+1,137,1096,source SSA/PHI spill; see defining instruction,reload word 101,results/proto-frequency-retry-20261014-02
+1,138,1104,source SSA/PHI spill; see defining instruction,reload word 100,results/proto-frequency-retry-20261014-02
+1,139,1112,source SSA/PHI spill; see defining instruction,reload word 104,results/proto-frequency-retry-20261014-02
+2,0,0,policy argument,,results/proto-frequency-retry-20261014-02
+2,1,8,requested frequency,,results/proto-frequency-retry-20261014-02
+2,2,16,minimum,,results/proto-frequency-retry-20261014-02
+2,3,24,maximum low32; relation high32,,results/proto-frequency-retry-20261014-02
+2,4,32,entry/resume/complete phase,1; 10; 11; 12; 13; 14; 2; 3; 4; 5; 6; 7; 8; 9,results/proto-frequency-retry-20261014-02
+2,5,40,completed source result,reload word 143,results/proto-frequency-retry-20261014-02
+2,6,48,source SSA/PHI spill; see defining instruction,%capture.v0,results/proto-frequency-retry-20261014-02
+2,7,56,source SSA/PHI spill; see defining instruction,%capture.v3,results/proto-frequency-retry-20261014-02
+2,8,64,source SSA/PHI spill; see defining instruction,%capture.v6,results/proto-frequency-retry-20261014-02
+2,9,72,source SSA/PHI spill; see defining instruction,%capture.v9,results/proto-frequency-retry-20261014-02
+2,10,80,source SSA/PHI spill; see defining instruction,%capture.v13,results/proto-frequency-retry-20261014-02
+2,11,88,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.0.v2,results/proto-frequency-retry-20261014-02
+2,12,96,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.0.v5,results/proto-frequency-retry-20261014-02
+2,13,104,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.1.v0,results/proto-frequency-retry-20261014-02
+2,14,112,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.1.v3,results/proto-frequency-retry-20261014-02
+2,15,120,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.2.v2,results/proto-frequency-retry-20261014-02
+2,16,128,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.2.v3,results/proto-frequency-retry-20261014-02
+2,17,136,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.3.v7,results/proto-frequency-retry-20261014-02
+2,18,144,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.27.peel.v5,results/proto-frequency-retry-20261014-02
+2,19,152,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.31.peel.v1,results/proto-frequency-retry-20261014-02
+2,20,160,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.31.peel.v2,results/proto-frequency-retry-20261014-02
+2,21,168,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.20.peel.v5,results/proto-frequency-retry-20261014-02
+2,22,176,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.25.peel.v1,results/proto-frequency-retry-20261014-02
+2,23,184,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.26.peel.v1,results/proto-frequency-retry-20261014-02
+2,24,192,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.26.peel.v2,results/proto-frequency-retry-20261014-02
+2,25,200,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.12.peel.v5,results/proto-frequency-retry-20261014-02
+2,26,208,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.17.peel.v1,results/proto-frequency-retry-20261014-02
+2,27,216,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.18.peel.v1,results/proto-frequency-retry-20261014-02
+2,28,224,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.18.peel.v2,results/proto-frequency-retry-20261014-02
+2,29,232,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.7.peel.v5,results/proto-frequency-retry-20261014-02
+2,30,240,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.11.peel.v1,results/proto-frequency-retry-20261014-02
+2,31,248,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.11.peel.v2,results/proto-frequency-retry-20261014-02
+2,32,256,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.41.peel.v5,results/proto-frequency-retry-20261014-02
+2,33,264,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.47.peel.v8,results/proto-frequency-retry-20261014-02
+2,34,272,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.48.peel.v1,results/proto-frequency-retry-20261014-02
+2,35,280,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.48.peel.v2,results/proto-frequency-retry-20261014-02
+2,36,288,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.33.peel.v5,results/proto-frequency-retry-20261014-02
+2,37,296,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.39.peel.v8,results/proto-frequency-retry-20261014-02
+2,38,304,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.40.peel.v1,results/proto-frequency-retry-20261014-02
+2,39,312,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.40.peel.v2,results/proto-frequency-retry-20261014-02
+2,40,320,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.50.peel.v8,results/proto-frequency-retry-20261014-02
+2,41,328,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.4.v2,results/proto-frequency-retry-20261014-02
+2,42,336,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.4.i.v8,results/proto-frequency-retry-20261014-02
+2,43,344,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.9.i.v1,results/proto-frequency-retry-20261014-02
+2,44,352,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.9.i.v2,results/proto-frequency-retry-20261014-02
+2,45,360,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.10.i.v1,results/proto-frequency-retry-20261014-02
+2,46,368,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.10.i.v2,results/proto-frequency-retry-20261014-02
+2,47,376,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.12.i.v1,results/proto-frequency-retry-20261014-02
+2,48,384,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.12.i.v2,results/proto-frequency-retry-20261014-02
+2,49,392,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.13.i.v1,results/proto-frequency-retry-20261014-02
+2,50,400,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.13.i.v2,results/proto-frequency-retry-20261014-02
+2,51,408,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.14.i.v1,results/proto-frequency-retry-20261014-02
+2,52,416,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.18.i.v4,results/proto-frequency-retry-20261014-02
+2,53,424,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.bb.18.i.v5,results/proto-frequency-retry-20261014-02
+2,54,432,source SSA/PHI spill; see defining instruction,%cpufreq_table_index_unsorted.exit.v4,results/proto-frequency-retry-20261014-02
+2,55,440,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.7.v5,results/proto-frequency-retry-20261014-02
+2,56,448,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.11.v1,results/proto-frequency-retry-20261014-02
+2,57,456,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.11.v2,results/proto-frequency-retry-20261014-02
+2,58,464,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.12.v5,results/proto-frequency-retry-20261014-02
+2,59,472,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.17.v1,results/proto-frequency-retry-20261014-02
+2,60,480,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.18.v1,results/proto-frequency-retry-20261014-02
+2,61,488,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.18.v2,results/proto-frequency-retry-20261014-02
+2,62,496,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.20.v5,results/proto-frequency-retry-20261014-02
+2,63,504,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.25.v1,results/proto-frequency-retry-20261014-02
+2,64,512,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.26.v1,results/proto-frequency-retry-20261014-02
+2,65,520,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.26.v2,results/proto-frequency-retry-20261014-02
+2,66,528,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.27.v5,results/proto-frequency-retry-20261014-02
+2,67,536,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.31.v1,results/proto-frequency-retry-20261014-02
+2,68,544,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.31.v2,results/proto-frequency-retry-20261014-02
+2,69,552,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.33.v5,results/proto-frequency-retry-20261014-02
+2,70,560,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.39.v8,results/proto-frequency-retry-20261014-02
+2,71,568,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.40.v1,results/proto-frequency-retry-20261014-02
+2,72,576,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.40.v2,results/proto-frequency-retry-20261014-02
+2,73,584,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.41.v5,results/proto-frequency-retry-20261014-02
+2,74,592,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.47.v8,results/proto-frequency-retry-20261014-02
+2,75,600,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.48.v1,results/proto-frequency-retry-20261014-02
+2,76,608,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.48.v2,results/proto-frequency-retry-20261014-02
+2,77,616,source SSA/PHI spill; see defining instruction,%__resolve_freq.bb.52.v12,results/proto-frequency-retry-20261014-02
+2,78,624,source SSA/PHI spill; see defining instruction,reload word 12; reload word 19,results/proto-frequency-retry-20261014-02
+2,79,632,source SSA/PHI spill; see defining instruction,0; reload word 20,results/proto-frequency-retry-20261014-02
+2,80,640,source SSA/PHI spill; see defining instruction,4294967295; reload word 81,results/proto-frequency-retry-20261014-02
+2,81,648,source SSA/PHI spill; see defining instruction,reload word 144; reload word 145,results/proto-frequency-retry-20261014-02
+2,82,656,source SSA/PHI spill; see defining instruction,reload word 12; reload word 23,results/proto-frequency-retry-20261014-02
+2,83,664,source SSA/PHI spill; see defining instruction,0; reload word 24,results/proto-frequency-retry-20261014-02
+2,84,672,source SSA/PHI spill; see defining instruction,4294967295; reload word 85,results/proto-frequency-retry-20261014-02
+2,85,680,source SSA/PHI spill; see defining instruction,reload word 147; reload word 148,results/proto-frequency-retry-20261014-02
+2,86,688,source SSA/PHI spill; see defining instruction,reload word 12; reload word 27,results/proto-frequency-retry-20261014-02
+2,87,696,source SSA/PHI spill; see defining instruction,0; reload word 28,results/proto-frequency-retry-20261014-02
+2,88,704,source SSA/PHI spill; see defining instruction,4294967295; reload word 89,results/proto-frequency-retry-20261014-02
+2,89,712,source SSA/PHI spill; see defining instruction,reload word 150; reload word 151,results/proto-frequency-retry-20261014-02
+2,90,720,source SSA/PHI spill; see defining instruction,reload word 12; reload word 30,results/proto-frequency-retry-20261014-02
+2,91,728,source SSA/PHI spill; see defining instruction,0; reload word 31,results/proto-frequency-retry-20261014-02
+2,92,736,source SSA/PHI spill; see defining instruction,4294967295; reload word 93,results/proto-frequency-retry-20261014-02
+2,93,744,source SSA/PHI spill; see defining instruction,reload word 153; reload word 154,results/proto-frequency-retry-20261014-02
+2,94,752,source SSA/PHI spill; see defining instruction,reload word 12; reload word 34,results/proto-frequency-retry-20261014-02
+2,95,760,source SSA/PHI spill; see defining instruction,0; reload word 35,results/proto-frequency-retry-20261014-02
+2,96,768,source SSA/PHI spill; see defining instruction,4294967295; reload word 97,results/proto-frequency-retry-20261014-02
+2,97,776,source SSA/PHI spill; see defining instruction,reload word 156; reload word 157,results/proto-frequency-retry-20261014-02
+2,98,784,source SSA/PHI spill; see defining instruction,reload word 12; reload word 38,results/proto-frequency-retry-20261014-02
+2,99,792,source SSA/PHI spill; see defining instruction,0; reload word 39,results/proto-frequency-retry-20261014-02
+2,100,800,source SSA/PHI spill; see defining instruction,4294967295; reload word 101,results/proto-frequency-retry-20261014-02
+2,101,808,source SSA/PHI spill; see defining instruction,reload word 159; reload word 160,results/proto-frequency-retry-20261014-02
+2,102,816,source SSA/PHI spill; see defining instruction,reload word 144; reload word 145; reload word 147; reload word 148; reload word 150; reload word 151; reload word 153; reload word 154; reload word 156; reload word 157; reload word 159; reload word 160; reload word 22; reload word 26; reload word 33; reload word 37,results/proto-frequency-retry-20261014-02
+2,103,824,source SSA/PHI spill; see defining instruction,0; reload word 40,results/proto-frequency-retry-20261014-02
+2,104,832,source SSA/PHI spill; see defining instruction,0; 4294967295,results/proto-frequency-retry-20261014-02
+2,105,840,source SSA/PHI spill; see defining instruction,0; 4294967295,results/proto-frequency-retry-20261014-02
+2,106,848,source SSA/PHI spill; see defining instruction,0; reload word 53,results/proto-frequency-retry-20261014-02
+2,107,856,source SSA/PHI spill; see defining instruction,reload word 41; reload word 52,results/proto-frequency-retry-20261014-02
+2,108,864,source SSA/PHI spill; see defining instruction,4294967295; reload word 112,results/proto-frequency-retry-20261014-02
+2,109,872,source SSA/PHI spill; see defining instruction,reload word 104; reload word 113,results/proto-frequency-retry-20261014-02
+2,110,880,source SSA/PHI spill; see defining instruction,4294967295; reload word 114,results/proto-frequency-retry-20261014-02
+2,111,888,source SSA/PHI spill; see defining instruction,reload word 105; reload word 115,results/proto-frequency-retry-20261014-02
+2,112,896,source SSA/PHI spill; see defining instruction,reload word 166; reload word 45; reload word 49,results/proto-frequency-retry-20261014-02
+2,113,904,source SSA/PHI spill; see defining instruction,reload word 165; reload word 46; reload word 50,results/proto-frequency-retry-20261014-02
+2,114,912,source SSA/PHI spill; see defining instruction,reload word 164; reload word 168; reload word 43; reload word 47,results/proto-frequency-retry-20261014-02
+2,115,920,source SSA/PHI spill; see defining instruction,reload word 163; reload word 44; reload word 48; reload word 51,results/proto-frequency-retry-20261014-02
+2,116,928,source SSA/PHI spill; see defining instruction,reload word 164; reload word 168,results/proto-frequency-retry-20261014-02
+2,117,936,source SSA/PHI spill; see defining instruction,reload word 12; reload word 56,results/proto-frequency-retry-20261014-02
+2,118,944,source SSA/PHI spill; see defining instruction,0; reload word 57,results/proto-frequency-retry-20261014-02
+2,119,952,source SSA/PHI spill; see defining instruction,4294967295; reload word 120,results/proto-frequency-retry-20261014-02
+2,120,960,source SSA/PHI spill; see defining instruction,reload word 119; reload word 169,results/proto-frequency-retry-20261014-02
+2,121,968,source SSA/PHI spill; see defining instruction,reload word 12; reload word 60,results/proto-frequency-retry-20261014-02
+2,122,976,source SSA/PHI spill; see defining instruction,0; reload word 61,results/proto-frequency-retry-20261014-02
+2,123,984,source SSA/PHI spill; see defining instruction,4294967295; reload word 124,results/proto-frequency-retry-20261014-02
+2,124,992,source SSA/PHI spill; see defining instruction,reload word 171; reload word 172,results/proto-frequency-retry-20261014-02
+2,125,1000,source SSA/PHI spill; see defining instruction,reload word 12; reload word 64,results/proto-frequency-retry-20261014-02
+2,126,1008,source SSA/PHI spill; see defining instruction,0; reload word 65,results/proto-frequency-retry-20261014-02
+2,127,1016,source SSA/PHI spill; see defining instruction,4294967295; reload word 128,results/proto-frequency-retry-20261014-02
+2,128,1024,source SSA/PHI spill; see defining instruction,reload word 174; reload word 175,results/proto-frequency-retry-20261014-02
+2,129,1032,source SSA/PHI spill; see defining instruction,reload word 12; reload word 67,results/proto-frequency-retry-20261014-02
+2,130,1040,source SSA/PHI spill; see defining instruction,0; reload word 68,results/proto-frequency-retry-20261014-02
+2,131,1048,source SSA/PHI spill; see defining instruction,4294967295; reload word 132,results/proto-frequency-retry-20261014-02
+2,132,1056,source SSA/PHI spill; see defining instruction,reload word 131; reload word 177,results/proto-frequency-retry-20261014-02
+2,133,1064,source SSA/PHI spill; see defining instruction,reload word 12; reload word 71,results/proto-frequency-retry-20261014-02
+2,134,1072,source SSA/PHI spill; see defining instruction,0; reload word 72,results/proto-frequency-retry-20261014-02
+2,135,1080,source SSA/PHI spill; see defining instruction,4294967295; reload word 136,results/proto-frequency-retry-20261014-02
+2,136,1088,source SSA/PHI spill; see defining instruction,reload word 179; reload word 180,results/proto-frequency-retry-20261014-02
+2,137,1096,source SSA/PHI spill; see defining instruction,reload word 12; reload word 75,results/proto-frequency-retry-20261014-02
+2,138,1104,source SSA/PHI spill; see defining instruction,0; reload word 76,results/proto-frequency-retry-20261014-02
+2,139,1112,source SSA/PHI spill; see defining instruction,4294967295; reload word 140,results/proto-frequency-retry-20261014-02
+2,140,1120,source SSA/PHI spill; see defining instruction,reload word 182; reload word 183,results/proto-frequency-retry-20261014-02
+2,141,1128,source SSA/PHI spill; see defining instruction,reload word 119; reload word 131; reload word 169; reload word 171; reload word 172; reload word 174; reload word 175; reload word 177; reload word 179; reload word 180; reload word 182; reload word 183; reload word 59; reload word 63; reload word 70; reload word 74,results/proto-frequency-retry-20261014-02
+2,142,1136,source SSA/PHI spill; see defining instruction,0; reload word 162; reload word 185; reload word 54,results/proto-frequency-retry-20261014-02
+2,143,1144,source SSA/PHI spill; see defining instruction,reload word 11; reload word 77,results/proto-frequency-retry-20261014-02
+2,144,1152,source SSA/PHI spill; see defining instruction,reload word 80,results/proto-frequency-retry-20261014-02
+2,145,1160,source SSA/PHI spill; see defining instruction,reload word 79,results/proto-frequency-retry-20261014-02
+2,146,1168,source SSA/PHI spill; see defining instruction,reload word 78,results/proto-frequency-retry-20261014-02
+2,147,1176,source SSA/PHI spill; see defining instruction,reload word 84,results/proto-frequency-retry-20261014-02
+2,148,1184,source SSA/PHI spill; see defining instruction,reload word 83,results/proto-frequency-retry-20261014-02
+2,149,1192,source SSA/PHI spill; see defining instruction,reload word 82,results/proto-frequency-retry-20261014-02
+2,150,1200,source SSA/PHI spill; see defining instruction,reload word 88,results/proto-frequency-retry-20261014-02
+2,151,1208,source SSA/PHI spill; see defining instruction,reload word 87,results/proto-frequency-retry-20261014-02
+2,152,1216,source SSA/PHI spill; see defining instruction,reload word 86,results/proto-frequency-retry-20261014-02
+2,153,1224,source SSA/PHI spill; see defining instruction,reload word 92,results/proto-frequency-retry-20261014-02
+2,154,1232,source SSA/PHI spill; see defining instruction,reload word 91,results/proto-frequency-retry-20261014-02
+2,155,1240,source SSA/PHI spill; see defining instruction,reload word 90,results/proto-frequency-retry-20261014-02
+2,156,1248,source SSA/PHI spill; see defining instruction,reload word 96,results/proto-frequency-retry-20261014-02
+2,157,1256,source SSA/PHI spill; see defining instruction,reload word 95,results/proto-frequency-retry-20261014-02
+2,158,1264,source SSA/PHI spill; see defining instruction,reload word 94,results/proto-frequency-retry-20261014-02
+2,159,1272,source SSA/PHI spill; see defining instruction,reload word 100,results/proto-frequency-retry-20261014-02
+2,160,1280,source SSA/PHI spill; see defining instruction,reload word 99,results/proto-frequency-retry-20261014-02
+2,161,1288,source SSA/PHI spill; see defining instruction,reload word 98,results/proto-frequency-retry-20261014-02
+2,162,1296,source SSA/PHI spill; see defining instruction,reload word 102,results/proto-frequency-retry-20261014-02
+2,163,1304,source SSA/PHI spill; see defining instruction,reload word 111,results/proto-frequency-retry-20261014-02
+2,164,1312,source SSA/PHI spill; see defining instruction,reload word 110,results/proto-frequency-retry-20261014-02
+2,165,1320,source SSA/PHI spill; see defining instruction,reload word 109,results/proto-frequency-retry-20261014-02
+2,166,1328,source SSA/PHI spill; see defining instruction,reload word 108,results/proto-frequency-retry-20261014-02
+2,167,1336,source SSA/PHI spill; see defining instruction,reload word 107,results/proto-frequency-retry-20261014-02
+2,168,1344,source SSA/PHI spill; see defining instruction,reload word 106,results/proto-frequency-retry-20261014-02
+2,169,1352,source SSA/PHI spill; see defining instruction,reload word 118,results/proto-frequency-retry-20261014-02
+2,170,1360,source SSA/PHI spill; see defining instruction,reload word 117,results/proto-frequency-retry-20261014-02
+2,171,1368,source SSA/PHI spill; see defining instruction,reload word 123,results/proto-frequency-retry-20261014-02
+2,172,1376,source SSA/PHI spill; see defining instruction,reload word 122,results/proto-frequency-retry-20261014-02
+2,173,1384,source SSA/PHI spill; see defining instruction,reload word 121,results/proto-frequency-retry-20261014-02
+2,174,1392,source SSA/PHI spill; see defining instruction,reload word 127,results/proto-frequency-retry-20261014-02
+2,175,1400,source SSA/PHI spill; see defining instruction,reload word 126,results/proto-frequency-retry-20261014-02
+2,176,1408,source SSA/PHI spill; see defining instruction,reload word 125,results/proto-frequency-retry-20261014-02
+2,177,1416,source SSA/PHI spill; see defining instruction,reload word 130,results/proto-frequency-retry-20261014-02
+2,178,1424,source SSA/PHI spill; see defining instruction,reload word 129,results/proto-frequency-retry-20261014-02
+2,179,1432,source SSA/PHI spill; see defining instruction,reload word 135,results/proto-frequency-retry-20261014-02
+2,180,1440,source SSA/PHI spill; see defining instruction,reload word 134,results/proto-frequency-retry-20261014-02
+2,181,1448,source SSA/PHI spill; see defining instruction,reload word 133,results/proto-frequency-retry-20261014-02
+2,182,1456,source SSA/PHI spill; see defining instruction,reload word 139,results/proto-frequency-retry-20261014-02
+2,183,1464,source SSA/PHI spill; see defining instruction,reload word 138,results/proto-frequency-retry-20261014-02
+2,184,1472,source SSA/PHI spill; see defining instruction,reload word 137,results/proto-frequency-retry-20261014-02
+2,185,1480,source SSA/PHI spill; see defining instruction,reload word 141,results/proto-frequency-retry-20261014-02

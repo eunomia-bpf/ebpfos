@@ -1,0 +1,8 @@
+variant,before_section,after_section,bytes,equal,sha256,before_raw,after_raw
+0,.text,.text,4584,1,efa7fa28dba003f94cdf759c19fff6066c519da4a0e724a8e0d6cdc93d6fc948,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
+0,tc,syscall,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
+1,.text,.text,9416,1,e2aee7f8084fb7a86f7779a745ae51c3854526fd96f1d76319cbf98cd4ca5037,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
+1,tc,syscall,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
+2,.text,.text,12592,1,012f7da9e2c0b208b3a8c4735954fbb06ed0ba7fb355a02a395ce31eb9cfea01,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
+2,tc,syscall,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
+native,whole object,whole object,44016,1,2658827a029704126a45506b61b12ec0a157f3dd00632070d5c619de572aa4ef,results/proto-frequency-retry-20261014-01,results/proto-frequency-retry-20261014-02
