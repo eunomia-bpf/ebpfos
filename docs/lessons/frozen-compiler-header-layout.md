@@ -608,3 +608,15 @@ in `results/v-private-integer-state-20261013/`.
 The [complete BusyBox loop group](../../experiments/u-imports/busybox-loop-group-20261014/analysis.md) repeats the fixture-path trap: the frozen compiler test script resolves its root inside the snapshot, but that tree omitted bounded_loop_source.c and nested_loop_source.c. The failed host setup remains recorded; the corrected test uses the unchanged repository fixtures. Retain those fixture inputs with the compiler snapshot as well as its relative headers. All33 source controls and the existing callback suite then pass; the setup failure is not a kernel rejection.
 
 The October 14 [native-boundary audit/CSV](../../experiments/v-verifier/NATIVE-POINTER-BOUNDARY-20261014.md) also catches a moving-checkout snapshot: parser captured before WK's repair plus tests captured afterwards gives one failure in each of two 75-test host runs. Read both from one immutable commit; all 75 then pass. The failed/coherent logs remain compressed in `results/v-native-pointer-boundary-20261014/`. Capture tests with their implementation, as well as headers with their compiler.
+
+## Python pipeline shadowed frozen native ABI check, 2026-10-14
+
+The [native ABI caller check/CSVs](../../experiments/p-asm-files/native-physical-abi-20261014.md)
+imports a definition-subsetting helper from the live checkout; that import
+prepends the live whole-kernel Python directory. The next lowering therefore
+uses a new `ebpfos-source-loop-iterators` pass with WK's older frozen plugin,
+producing an unknown-pass stop. Those are tooling failures, not source or
+verifier verdicts. Restore the frozen Python directory before importing the
+pipeline and repeat the complete 22-caller scope. The frozen recipe yields
+12 compilations; raw keeps the mixed attempt separately. Relative C++ headers
+alone do not freeze dynamically imported Python helpers.

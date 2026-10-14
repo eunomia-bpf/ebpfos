@@ -474,3 +474,28 @@ controls cover changed logical types, callee/data identity, effects, attributes,
 source, address exposure and provider ambiguity. Thirteen original non-matches
 remain refused. V retains the physical-versus-logical import diagnostic;
 this step changes no verifier rule or budget.
+
+## Export the actual optimized native ABI, 2026-10-14
+
+The [native body ABI export/CSVs](../../experiments/p-asm-files/native-physical-abi-20261014.md)
+finds `__mutex_unlock_slowpath` taking one actual pointer while retained source
+BTF describes a second, erased instruction-pointer scalar. All 22 scoped
+BusyBox callers refuse that source prototype. A generated C entry calls the
+unchanged actual implementation with its real convention and retained live
+formal descriptions; BTF comes from that entry. No missing scalar value is
+invented. Erased pointer capabilities, erased contracted formals, missing or
+ambiguous argument records and differing physical return types refuse; live
+contracts are reindexed. Thirteen generic controls and 4,096 host comparisons
+pass; KVM registers the image, with no native Linux entry test required.
+Twelve caller bodies newly compile; six indirect and four other prototype
+stops remain, with stock body admission still WK's measurement.
+
+Complete caller type compatibility is a separate obligation: the diagnostic
+finds WK's `file.f_ebpfos_route` extension (168 bytes) absent from the retained
+native type (160). The exporter keeps native descriptions and certifies no
+cross-image heap-layout equivalence; V retains that diagnostic. An initial
+unchanged-code audit parses several modules into one LLVMContext and gets
+renamed identified struct types despite identical instructions. Separate
+contexts for printed code, and a shared context for the retained debug-graph
+comparison, confirm all 78 original functions/declarations unchanged. Raw
+retains both false comparisons and the final audit.

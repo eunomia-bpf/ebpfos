@@ -81,6 +81,16 @@ IDs stay unchanged**. WK's compiler definition adds only two source aliases:
 Scoped image-ABI imports add one native call to each affected caller;
 stock caller admissions remain for WK, with no new native-entry test or guest.
 
+P's [native body C ABI entry/CSVs](../experiments/p-asm-files/native-physical-abi-20261014.md)
+clears the largest current native-ABI stop: **22 BusyBox caller roots, 12
+newly compile**; body admission awaits WK. The entry calls the actual optimized
+original implementation with its retained live-formal types, never guessed
+values. Final owned KVM registration: **1,549 IDs, return 0**. WK's next scoped
+image is `.build/p-native-physical-abi-20261014/image`, with
+`experiments/p-asm-files/native-physical-abi-20261014.def`.
+Six remaining indirect stops are SC's; four other prototypes are P/V's.
+Availability stays **1,410 / 1,480**, and caller layout/extent obligations remain.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code

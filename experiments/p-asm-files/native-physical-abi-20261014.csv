@@ -1,0 +1,23 @@
+function,baseline_native_import,candidate_native_import,candidate_full_import,newly_compiled,remaining_stage,remaining_diagnostic,instructions,body_admission
+anon_pipe_read,refused: physical source1 vs BTF2,pass,pass,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,unmeasured
+anon_pipe_write,refused: physical source1 vs BTF2,pass,pass,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,unmeasured
+copy_oom_score_adj,refused: physical source1 vs BTF2,pass,pass,1,compiled,,57,unmeasured
+file_tty_write,refused: physical source1 vs BTF2,pass,pass,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,unmeasured
+free_bprm,refused: physical source1 vs BTF2,pass,pass,1,compiled,,58,unmeasured
+futex_exec_release,refused: physical source1 vs BTF2,pass,pass,1,compiled,,20,unmeasured
+futex_exit_release,refused: physical source1 vs BTF2,pass,pass,1,compiled,,20,unmeasured
+kobj_lookup,refused: physical source1 vs BTF2,pass,pass,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,unmeasured
+ksys_read,refused: physical source1 vs BTF2,pass,refused,0,native-boundary,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO,,unmeasured
+ksys_write,refused: physical source1 vs BTF2,pass,refused,0,native-boundary,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO,,unmeasured
+n_tty_write,refused: physical source1 vs BTF2,pass,pass,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,unmeasured
+pcpu_alloc_noprof,refused: physical source1 vs BTF2,pass,pass,1,compiled,,624,unmeasured
+perf_event_exec,refused: physical source1 vs BTF2,pass,refused,0,native-boundary,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO,,unmeasured
+perf_event_exit_task,refused: physical source1 vs BTF2,pass,pass,1,compiled,,50,unmeasured
+perf_event_exit_task_context,refused: physical source1 vs BTF2,pass,pass,1,compiled,,161,unmeasured
+pipe_release,refused: physical source1 vs BTF2,pass,pass,1,compiled,,76,unmeasured
+pipe_unlock,refused: physical source1 vs BTF2,pass,pass,1,compiled,,15,unmeasured
+process_echoes,refused: physical source1 vs BTF2,pass,pass,0,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,unmeasured
+ps2_command,refused: physical source1 vs BTF2,pass,pass,1,compiled,,40,unmeasured
+setup_new_exec,refused: physical source1 vs BTF2,pass,pass,1,compiled,,44,unmeasured
+uprobe_clear_state,refused: physical source1 vs BTF2,pass,pass,1,compiled,,59,unmeasured
+uprobe_mmap,refused: physical source1 vs BTF2,pass,refused,0,native-boundary,LLVM ERROR: native-set try_get_uprobe: source ABI differs from matching-image FUNC_PROTO,,unmeasured

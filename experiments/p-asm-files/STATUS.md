@@ -13,6 +13,16 @@ unmeasured**; same 1,549-ID image, no new guest or native-entry differential.
 WK compiler definition: `native-equivalent-aliases-20261014.def`; SC keeps
 indirect sets, V keeps pointer/extent contracts.
 
+[Native C ABI entry/CSVs](native-physical-abi-20261014.md): largest native ABI
+stop, **22 BusyBox caller roots → 12 newly compile**, admissions for WK.
+One generic C entry calls the actual optimized original body; missing values
+are never invented. 13 generic controls/4,096 host comparisons, 22 paired
+imports and owned KVM registration pass. Image **1,549 IDs, return 0**;
+availability **1,410 / 1,480** stays. Six indirect stops go to SC; four other
+native prototypes remain P/V work. WK image:
+`.build/p-native-physical-abi-20261014/image`, `native-physical-abi-20261014.def`.
+No native-entry differential, verifier change or new KOperation.
+
 [Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
 native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
 units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one
