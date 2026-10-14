@@ -1,0 +1,2 @@
+failed_bind,state,epoch,applied,failure,empty_members,temporary_binding_epoch,restored_slots,active_state,active_epoch,active_members,active_binding_epoch,stale_inverse,unchanged
+-24,4,0,0,-24,6,1,1,0,1,6,2,-116,1

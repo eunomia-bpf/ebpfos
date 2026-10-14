@@ -1,0 +1,6 @@
+run,execution,stage,result,kvm
+results/rt-busybox-vma-20261014-01,host,recursive roots linked separately,multiply defined is_mergeable_anon_vma,0
+results/rt-busybox-vma-20261014-02,host,shared helper omitted from selected members,closure has an external implementation,0
+results/rt-busybox-vma-20261014-03,host,combined BTF header,incompatible logical source prototype,0
+results/rt-busybox-vma-20261014-04,KVM native and compiled,eight original entries and closed shared helper,88 checks pass,1
+results/rt-vma-bootstrap-regression-20261014-01,KVM native and compiled,fresh six-entry initialization failure and retry,83 checks pass,1

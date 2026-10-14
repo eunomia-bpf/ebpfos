@@ -2413,3 +2413,8 @@ the first binding sequence into the compiled activation journal. Real EMFILE
 after one registration now reverses that prefix and permits a complete retry;
 the previous group inverse refused its partially initialized set. All83 checks
 and a fresh119-check filesystem lifecycle pass, with unchanged Linux bodies.
+
+[Original VMA merge decisions](native-entry/merge-README.md) extends the BusyBox
+group to eight published entries with a shared original helper. Real KVM
+passes 88 checks and a fresh 83-check six-entry initialization regression;
+source types and write authority retain their existing checks.

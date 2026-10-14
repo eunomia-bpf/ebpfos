@@ -2,7 +2,9 @@
 #ifndef RT_NATIVE_MANAGER_H
 #define RT_NATIVE_MANAGER_H
 #include "../../../runtime/compiled/tracing_set.h"
-#ifdef RT_BUSYBOX_LOAD
+#ifdef RT_BUSYBOX_MERGE
+#define RT_ENTRY_COUNT 8
+#elif defined(RT_BUSYBOX_LOAD)
 #define RT_ENTRY_COUNT 6
 #elif defined(RT_BUSYBOX_SCHED)
 #define RT_ENTRY_COUNT 5

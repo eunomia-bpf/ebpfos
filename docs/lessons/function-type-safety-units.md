@@ -34,3 +34,12 @@ for C ABI normalization repairs an earlier adapter-name write-contract stop,
 without granting an inode writer extra fields or non-null pointers. The final
 new group keeps exact source contexts and per-function mm authority; neither
 its grouping nor WK own-body admission supplies missing entry pointer facts.
+
+The October 14 [RT VMA group/CSVs](../../experiments/rt-component-runtime/native-entry/merge-analysis.md)
+repeats the combined-header problem with `vma_merge_struct`: its pointee graph
+receives distinct libbpf names while the original source retains its own
+tags. The existing source-type comparison refuses despite matching registers
+and outer size. Separate BTF-generated adapter source units retain their
+original graphs and pass the same comparison before linking into one
+component object. Eight-entry KVM execution and mapping differentials pass;
+no type comparison or field authority is relaxed.

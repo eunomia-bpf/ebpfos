@@ -62,3 +62,9 @@ missing-native-BTF-entry refusal and receives no execution credit.
 counterexample in the first binding sequence. Fresh groups start ABSENT and
 publish through the compiled group ledger, so a partial initial activation
 can reverse and retry while retaining binding epochs.
+
+[VMA merge decisions](merge-README.md) adds original left/right predicates and
+their shared compiled helper to the eight-entry group. Separate native/eBPF
+KVM matches 256 mapping split/merge cases and passes 88 checks, plus a fresh
+83-check initial-publication regression. Distinct source BTF graphs stay in
+separate adapter source units before linking into one object.

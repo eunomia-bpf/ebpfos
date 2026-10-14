@@ -1,0 +1,4 @@
+function,compiled,own_body_admitted,closure_complete,measurement,native_btf_func,role,source_unit
+can_vma_merge_left,True,True,True,wk-busybox-open-scope-20261014T163005Z,39627,published original entry,/var/tmp/sc-native-inline-cr4-20261012/image/mm/vma.o
+can_vma_merge_right,True,True,True,wk-busybox-open-scope-20261014T163005Z,39628,published original entry,/var/tmp/sc-native-inline-cr4-20261012/image/mm/vma.o
+is_mergeable_anon_vma,True,True,True,wk-busybox-open-scope-20261014T163005Z,48941,retained local helper,/var/tmp/sc-native-inline-cr4-20261012/image/mm/vma.o

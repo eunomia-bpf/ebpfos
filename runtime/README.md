@@ -593,3 +593,8 @@ shows why initialization must enter the same journal as reactivation: real
 descriptor exhaustion after the first member otherwise left a partial set
 that the group inverse could not remove. Reversal preserves binding epochs;
 the initializer is never applied to used storage.
+
+The [eight-entry BusyBox VMA run](../experiments/rt-component-runtime/native-entry/merge-analysis.md)
+uses the existing compiled publication ledger for two more original Linux
+entries and their local helper. Mapping split/merge results match separate
+native Linux; layouts and publication semantics stay compatible.

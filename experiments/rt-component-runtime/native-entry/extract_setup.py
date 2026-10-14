@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Report original process/file setup groups against separate native KVM."""
-import argparse,csv,gzip,json,re,statistics,subprocess,sys,tempfile
+import argparse,csv,gzip,io,json,re,statistics,subprocess,sys,tarfile,tempfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from extract import raw,rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');a=p.parse_args();a.load=a.load or a.bootstrap;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=6 if a.load else 5 if a.sched else 3 if a.exec else 2
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');p.add_argument('--merge',action='store_true');a=p.parse_args();a.load=a.load or a.bootstrap or a.merge;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=8 if a.merge else 6 if a.load else 5 if a.sched else 3 if a.exec else 2
  def check(name,condition):
   assert condition,name
   checks.append(dict(check=name,passed=1))
@@ -53,6 +53,24 @@ def main():
   check('both exec versions return success and source E2BIG',all(int(x['zero'])>0 and int(x['nonzero'])>0 for x in selected))
  check('both versions update actual nonzero page counts',[x['version'] for x in final if x['entry']=='vm_stat_account' and int(x['work'])>0]==['1','2'])
  controls=rows(c,'controls');control_count=21 if a.sched else 19;check(str(control_count)+' refusal/return controls',len(controls)==control_count and all(x['passed']=='1' and x['result']==x['expected'] for x in controls))
+ if a.merge:
+  for mode in ['native','compiled']:
+   cases=rows(a.run/mode,'merge-cases');tables.setdefault('merge-cases',[]).extend(dict(x,implementation=mode) for x in cases)
+   check(mode+' 256 actual mapping split/merge cases',len(cases)==256 and all(x['protect']==x['restore']==x['unmap']=='0' and x['misaligned_errno']=='22' and x['content_equal']=='1' for x in cases))
+  check('mapping results and retained data match native',raw(a.run/'native','merge-cases.csv')==raw(c,'merge-cases.csv'))
+  merge=[x for x in complete if x['entry'] in ['can_vma_merge_left','can_vma_merge_right']]
+  check('both merge predicates execute both results in both versions',len(merge)==4 and all(int(x['zero'])>0 and int(x['nonzero'])>0 for x in merge))
+  with tarfile.open(a.run/'work.tar.gz') as archive:
+   edges=list(csv.DictReader(io.StringIO(archive.extractfile('work/calls.tsv').read().decode()),delimiter='\t'))
+  tables['source-edges']=edges
+  check('both VMA roots retain their compiled shared helper',len(edges)==2 and {x['caller'] for x in edges}=={'can_vma_merge_left','can_vma_merge_right'} and all(x['callee']=='is_mergeable_anon_vma' and x['kind']=='compiled_direct' for x in edges))
+  tables['source-regression']=[]
+  for name in ['fields1.tsv','fields2.tsv']:
+   previous=Path('results/rt-bootstrap-ledger-20261014-02')/(name+'.gz')
+   equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress(previous.read_bytes())
+   check(name+' keeps preceding source write authority',equal)
+   tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(previous.parent)))
+
  if a.bootstrap:
   first=rows(c,'bootstrap');tables['bootstrap']=first;check('one initial resource-failure history',len(first)==1);b=first[0]
   check('EMFILE initial prefix reverses to absent epoch zero',b['failed_bind']==b['failure']=='-24' and b['state']=='4' and b['epoch']==b['applied']=='0' and b['empty_members']=='6')
@@ -67,7 +85,7 @@ def main():
  tables['timings']=[]
  def timing(name,values,unit='ns'):
   tables['timings'].append(dict(metric=name,samples=len(values),minimum=min(values),median=statistics.median(values),maximum=max(values),unit=unit))
- timing('six_entry_update' if a.load else 'five_entry_update' if a.sched else 'three_entry_update' if a.exec else 'two_entry_update',[int(x['update_ns']) for x in data])
+ timing('eight_entry_update' if a.merge else 'six_entry_update' if a.load else 'five_entry_update' if a.sched else 'three_entry_update' if a.exec else 'two_entry_update',[int(x['update_ns']) for x in data])
  timing('failed_update_and_reverse',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['operation']=='6' and x['result']=='-22'])
  if a.bootstrap:
   timing('initial_EMFILE_and_prefix_reverse',[int(x['elapsed_ns']) for x in rows(c,'operations') if x['trial']=='-3' and x['operation']=='12' and x['result']=='-24'])
@@ -85,5 +103,5 @@ def main():
   with (a.out/(name+'.csv')).open('w',newline='') as f:
    w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n');w.writeheader();w.writerows(data)
   assert (a.out/(name+'.csv')).stat().st_size<=1000000
- print(json.dumps({('bootstrap_checks' if a.bootstrap else 'load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
+ print(json.dumps({('vma_merge_checks' if a.merge else 'bootstrap_checks' if a.bootstrap else 'load_decay_checks' if a.load else 'scheduler_checks' if a.sched else 'exec_checks' if a.exec else 'setup_checks'):len(checks),'filesystem_regression_checks':119,'reused_rseq_checks':130,'failures':0}))
 if __name__=='__main__':main()

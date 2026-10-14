@@ -43,7 +43,9 @@ static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
-#ifdef RT_BUSYBOX_LOAD
+#ifdef RT_BUSYBOX_MERGE
+ const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible","__accumulate_pelt_segments","can_vma_merge_left","can_vma_merge_right"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible","rt_pelt","rt_left","rt_right"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible",".data.pelt",".data.left",".data.right"};const char *variables[]={"ops","exec","flags","avg","eligible","pelt","left","right"};
+#elif defined(RT_BUSYBOX_LOAD)
  const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible","__accumulate_pelt_segments"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible","rt_pelt"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible",".data.pelt"};const char *variables[]={"ops","exec","flags","avg","eligible","pelt"};
 #elif defined(RT_BUSYBOX_SCHED)
  const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible"};const char *variables[]={"ops","exec","flags","avg","eligible"};
@@ -168,6 +170,9 @@ done[i].store(true);});
  std::ofstream exec_cases("/output/exec-cases.csv");exec_cases<<"trial,index,stack_limit,argument_count,argument_bytes,exec_errno,wait_status\n";
  std::ofstream exec_times("/output/exec-times.csv");exec_times<<"trial,index,elapsed_ns\n";
 #endif
+#ifdef RT_BUSYBOX_MERGE
+ std::ofstream merge_cases("/output/merge-cases.csv");merge_cases<<"trial,index,protect,restore,misaligned_errno,content_equal,unmap\n";
+#endif
  unsigned current=0;
  for(unsigned trial=0;trial<8;++trial){unsigned next=current^1;int rollback=0;ebpfos_tracing_set rolled={};
   if(compiled){ebpfos_tracing_set before={},after={};journal.read(&before,sizeof(before));int stale=operation(trial,6,0,0,0);journal.read(&after,sizeof(after));bool same=!memcmp(&before,&after,sizeof(before));controls<<"stale-group-epoch-"<<trial<<','<<stale<<','<<-ESTALE<<','<<(stale==-ESTALE&&same)<<'\n';failures+=stale!=-ESTALE||!same;}
@@ -196,6 +201,20 @@ done[i].store(true);});
    exec_times<<trial<<','<<i<<','<<ns(exec_start)<<'\n';
    exec_cases<<trial<<','<<i<<','<<limit<<','<<number<<','<<number*length<<','<<error<<','<<status<<'\n';
   }exec_cases.flush();exec_times.flush();
+#endif
+#ifdef RT_BUSYBOX_MERGE
+  // Real anonymous mappings split and merge under mprotect, retaining data.
+  for(unsigned i=0;i<32;++i){
+   auto *area=(volatile unsigned char *)mmap(nullptr,6*4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);need(area!=MAP_FAILED,"merge mapping");
+   for(unsigned page=0;page<6;++page)area[page*4096]=(unsigned char)(trial*32+i+page);
+   unsigned first=1+i%3,pages=1+i%2;void *middle=(void *)(area+first*4096);
+   int protected_result=mprotect(middle,pages*4096,i%2?PROT_READ:PROT_NONE);
+   int restored=mprotect(middle,pages*4096,PROT_READ|PROT_WRITE);
+   errno=0;int invalid=mprotect((void *)(area+1),4096,PROT_READ),error=invalid<0?errno:0;
+   bool same=true;for(unsigned page=0;page<6;++page)same&=area[page*4096]==(unsigned char)(trial*32+i+page);
+   int unmapped=munmap((void *)area,6*4096);failures+=protected_result||restored||error!=EINVAL||!same||unmapped;
+   merge_cases<<trial<<','<<i<<','<<protected_result<<','<<restored<<','<<error<<','<<same<<','<<unmapped<<'\n';
+  }merge_cases.flush();
 #endif
   Observation retired[RT_ENTRY_COUNT];for(unsigned e=0;e<RT_ENTRY_COUNT;++e)retired[e]=read(current,e);
   auto ordinary_start=Clock::now();

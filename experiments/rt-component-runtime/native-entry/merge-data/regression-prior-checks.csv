@@ -1,0 +1,49 @@
+check,passed
+native controller completed,1
+native full differential completed,1
+native 256 successful live file cases,1
+compiled controller completed,1
+compiled full differential completed,1
+compiled 256 successful live file cases,1
+explicit file differential,1
+BusyBox output 0,1
+BusyBox output 1,1
+BusyBox output 2,1
+BusyBox output 3,1
+BusyBox output 4,1
+BusyBox output 5,1
+BusyBox output 6,1
+BusyBox output 7,1
+eight switches and reversals,1
+publication 0 waits for old whole call,1
+publication 0 and rollback journal,1
+publication 1 waits for old whole call,1
+publication 1 and rollback journal,1
+publication 2 waits for old whole call,1
+publication 2 and rollback journal,1
+publication 3 waits for old whole call,1
+publication 3 and rollback journal,1
+publication 4 waits for old whole call,1
+publication 4 and rollback journal,1
+publication 5 waits for old whole call,1
+publication 5 and rollback journal,1
+publication 6 waits for old whole call,1
+publication 6 and rollback journal,1
+publication 7 waits for old whole call,1
+publication 7 and rollback journal,1
+all observation exits conserved,1
+three actual entries execute in both versions,1
+eight held callbacks finish in their original version,1
+nineteen refusal/return controls,1
+twenty-seven group registration inverses,1
+manager-verifier.log.gz completed at unchanged budget,1
+v1-inode_just_drop-verifier.log.gz completed at unchanged budget,1
+v1-pid_delete_dentry-verifier.log.gz completed at unchanged budget,1
+v1-shmem_file_open-verifier.log.gz completed at unchanged budget,1
+v2-inode_just_drop-verifier.log.gz completed at unchanged budget,1
+v2-pid_delete_dentry-verifier.log.gz completed at unchanged budget,1
+v2-shmem_file_open-verifier.log.gz completed at unchanged budget,1
+zero-control-verifier.log.gz completed at unchanged budget,1
+native eight ordinary open-close batches,1
+compiled eight ordinary open-close batches,1
+earlier inverse/switch 130 checks,1
