@@ -1,0 +1,42 @@
+check,rows,result
+C and C++ observer layouts,41,all C producer and actual C++ KVM reader size/offset facts equal; empty C records retain zero extent
+emitted BTF layouts,33,all directly addressable facts and record extents agree with actual emitted component BTF; anonymous mm counters also use source offset assertions
+cases.csv,152,equal complete separate native/eBPF histories
+ownership.csv,142,equal complete separate native/eBPF histories
+held.csv,8,equal complete separate native/eBPF histories
+verdict.csv,1,equal complete separate native/eBPF histories
+layout.csv,41,equal complete separate native/eBPF histories
+migrations.csv,142,equal complete separate native/eBPF histories
+native cross-side anonymous compatibility,11,both individual anonymous checks pass; right merge refuses distinct left/right anonymous roots when left succeeds
+native source state,152,"all 2944 normalized bytes reconstructed; 760 direct entry calls plus original nested helpers; sixteen patterns, four merge outcomes, all accounting classes and 8 unsigned wraps"
+native migration rollback,142,"24 copies, eight cancellations, eight external and eight operations-pointer refusals, four reverse-default refusals; 72 complete-record unchanged checks"
+compiled cross-side anonymous compatibility,11,both individual anonymous checks pass; right merge refuses distinct left/right anonymous roots when left succeeds
+compiled source state,152,"all 2944 normalized bytes reconstructed; 760 direct entry calls plus original nested helpers; sixteen patterns, four merge outcomes, all accounting classes and 8 unsigned wraps"
+compiled migration rollback,142,"24 copies, eight cancellations, eight external and eight operations-pointer refusals, four reverse-default refusals; 72 complete-record unchanged checks"
+actual BTF contracts,2,same callable ABI; both exact owned layouts match generated plan; all retained references preserve their typed targets
+VMA code-only regression cases.csv,144,complete separate guest histories equal preceding VMA group
+VMA code-only regression ownership.csv,34,complete separate guest histories equal preceding VMA group
+VMA code-only regression held.csv,8,complete separate guest histories equal preceding VMA group
+VMA code-only regression verdict.csv,1,complete separate guest histories equal preceding VMA group
+VMA code-only executable component1.o,1,all executable sections unchanged after C header correction
+VMA code-only executable component2.o,1,all executable sections unchanged after C header correction
+VMA code-only executable manager.o,1,all executable sections unchanged after C header correction
+C source and C++ layout host controls,4,old drift and typed-import refusal reproduced; corrected bounds and offsets pass; host diagnostics only
+existing enum/prototype host controls,15,"eight signedness/width cases, complete prototype roundtrip and six strict refusals remain passing"
+existing unwind/link host controls,5,normal link and unchanged executable sections pass; actual exception path still refuses
+WK selected originals,4,four actual open-boundary admissions; no new WK admission or live-route claim
+preceding dentry migration,1,"same schema produces byte-identical generated C; preceding KVM inputs unchanged, host diagnostic only"
+bitfield and numeric-cover host controls,384,"128 bidirectional copies, 256 pre-store refusals, and previous-tool refusal; host diagnostics only"
+existing migration host controls,2,contained graph and empty union regressions pass; host diagnostics only
+unchanged layout history cases.csv,152,both newer-checker guests equal preceding complete execution history
+unchanged layout history ownership.csv,142,both newer-checker guests equal preceding complete execution history
+unchanged layout history held.csv,8,both newer-checker guests equal preceding complete execution history
+unchanged layout history verdict.csv,1,both newer-checker guests equal preceding complete execution history
+unchanged layout history migrations.csv,142,both newer-checker guests equal preceding complete execution history
+unchanged layout history layout.csv,41,both newer-checker guests equal preceding complete execution history
+unchanged executable component1.o,1,all executable sections equal preceding admitted objects
+unchanged executable component2.o,1,all executable sections equal preceding admitted objects
+unchanged executable manager.o,1,all executable sections equal preceding admitted objects
+unchanged contract 1,1,exact symbol/prototype/type-version publication contract unchanged
+unchanged contract 2,1,exact symbol/prototype/type-version publication contract unchanged
+newer generic checker image,2,both paired experiments consume the published 215e4ffe8 checker image; budgets unchanged

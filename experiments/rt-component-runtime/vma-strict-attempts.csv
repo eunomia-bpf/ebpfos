@@ -1,0 +1,3 @@
+run,guests,scope,result
+rt-vma-strict-20261014-01,2,"layout migration, cancellation and rollback",separate native and compiled guests pass
+rt-vma-strict-regression-20261014-01,2,preceding code-only switching regression,separate native and compiled guests pass

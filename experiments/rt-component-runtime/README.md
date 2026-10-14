@@ -2104,3 +2104,16 @@ python3 experiments/rt-component-runtime/run_vma.py --out results/NEW-REGRESSION
 python3 experiments/rt-component-runtime/extract_vma_layout.py \
   --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
 ```
+
+### VMA recheck on the newer verifier
+
+The VMA runner now selects WK's published generic-checker image `215e4ffe8`.
+Four fresh native/compiled KVM guests repeat layout migration and the preceding
+switching-only regression. All41 comparisons pass, including unchanged executable
+sections, contracts and complete normalized layout histories. The full compiled
+layout runtime still admits at156,782 processed instructions under unchanged
+limits. [Analysis and eight CSVs](vma-strict-analysis.md) retain current image,
+admission, execution and timing evidence. Four private BusyBox originals are
+rechecked; sixteen of the earlier twenty await recheck, and live Linux routes
+replaced remain zero. Use `extract_vma_strict.py` after the two runner commands
+above to reproduce this comparison.

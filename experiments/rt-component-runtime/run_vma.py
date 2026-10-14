@@ -16,7 +16,7 @@ def main():
  p.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-dentry-selection-20261014-01')
  p.add_argument('--selection-run',type=Path,default=ROOT/'results/rt-dentry-selection-20261014-01')
  p.add_argument('--runtime-compiler-run',type=Path,default=ROOT/'results/rt-vm-registered-direct-20261013-02')
- p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/p-busybox-open-20261014/image')
+ p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/wk-typed-store-20261014T092314Z/image')
  a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  try:
   runtime=('load','program','execution','drain','link','effects','execution_effects','program_effects','registered_entry')+(('migration','program_migration') if a.layout else ())

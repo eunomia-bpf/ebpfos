@@ -7,6 +7,7 @@ from extract_hrtimer import raw,rows
 from extract_parking_handover import executable
 NAMES=('calls','batches','total_vm','data_vm','exec_vm','stack_vm','left','right','anon_left','anon_right','pattern','account_flags')
 MASK=(1<<64)-1
+EXTRACT_DIR=HERE
 MEMBERS=('vm_stat_account','can_vma_merge_left','can_vma_merge_right','is_mergeable_anon_vma')
 def view(s):return dict(zip(NAMES,struct.unpack('<6Q6I',bytes.fromhex(s))))
 def write(name,data):
@@ -14,7 +15,7 @@ def write(name,data):
  fields=list(dict.fromkeys(k for r in data for k in r))
  parts=[data[i:i+20] for i in range(0,len(data),20)] if name in ('ownership','migrations') else [data]
  for i,part in enumerate(parts):
-  path=HERE/('vma-layout-'+name+('-'+str(i+1) if len(parts)>1 else '')+'.csv')
+  path=EXTRACT_DIR/('vma-layout-'+name+('-'+str(i+1) if len(parts)>1 else '')+'.csv')
   with path.open('w',newline='') as f:
    w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(part)
   assert path.stat().st_size<=1000000,path
@@ -36,7 +37,8 @@ def previous_migration(run):
  packed(run/'prior-generated-c.json.gz',json.dumps(report,indent=2).encode());return report
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',required=True,type=Path);p.add_argument('--regression',required=True,type=Path);p.add_argument('--baseline',type=Path,default=Path('results/rt-vma-group-20261014-04'));a=p.parse_args()
+ global EXTRACT_DIR
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',required=True,type=Path);p.add_argument('--regression',required=True,type=Path);p.add_argument('--baseline',type=Path,default=Path('results/rt-vma-group-20261014-04'));p.add_argument('--extract-dir',type=Path,default=HERE);a=p.parse_args();EXTRACT_DIR=a.extract_dir;EXTRACT_DIR.mkdir(parents=True,exist_ok=True)
  checks=[];results=[];programs=[];timings=[];verifier=[];decoded=[];traces=[]
  def check(name,count,result):checks.append(dict(check=name,rows=count,result=result))
  facts=rows(a.run/'compiled','layout.csv');f={(r['type'],r['field']):(int(r['offset']),int(r['size'])) for r in facts}
