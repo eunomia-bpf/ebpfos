@@ -129,6 +129,24 @@ class Transition(unittest.TestCase):
                 execute.assert_not_called()
             self.assertTrue(marker.exists())
 
+    def test_per_function_boundary_and_real_support_follow_the_queued_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner, args, baseline, image, marker = self.setup(directory, alternate=True)
+            marker = self.refresh_request(runner, marker)
+            requested = dict(kernel_build=str(image))
+            for name in ('native_set', 'native_preparation_set', 'native_boundary_data', 'native_support'):
+                requested[name] = str(runner.ROOT/('new-'+name))
+                setattr(args, name, runner.ROOT/('old-'+name))
+            marker.write_text(json.dumps(requested))
+            with patch.object(kernel_transition.os, 'execv') as execute:
+                kernel_transition.refresh(args, runner)
+            argv = execute.call_args.args[1]
+            for name in ('native_set', 'native_preparation_set', 'native_boundary_data', 'native_support'):
+                self.assertEqual(argv[argv.index('--'+name.replace('_', '-'))+1], requested[name])
+                self.assertNotIn(str(getattr(args, name)), argv)
+            self.assertNotIn('--resume', argv)
+            self.assertNotIn('--limit', argv)
+
     def test_queued_archive_replaces_prior_guest_override(self):
         with tempfile.TemporaryDirectory() as directory:
             runner, args, baseline, image, marker = self.setup(directory, alternate=True)

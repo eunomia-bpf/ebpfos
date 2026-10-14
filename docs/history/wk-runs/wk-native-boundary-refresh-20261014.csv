@@ -1,0 +1,9 @@
+metric,value,raw_source
+old_boundary_option_control_errors,1,before-boundary-argv-control.log.gz
+repaired_boundary_option_control_errors,0,after-boundary-argv-control.log.gz
+transition_controls_passed,13,test_kernel_transition.py.log.gz
+per_function_native_controls_passed,2,test_per_function_native.py.log.gz
+explicit_native_input_options,4,kernel_transition.py.gz
+compiler_calls,0,control-result.json.gz
+kvm_calls,0,control-result.json.gz
+live_inputs_changed,False,control-result.json.gz

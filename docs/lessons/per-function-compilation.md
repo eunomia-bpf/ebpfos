@@ -568,3 +568,5 @@ edges. Ninety-four host controls pass; this gives no new admission or KVM
 claim. The first negative control lacked required native inline IR and hit
 that earlier stop; its original output is retained separately. Raw controls:
 `results/wk-20261014T112148Z/per-function-native-control/`.
+
+The [completed-boundary refresh control/CSV](../history/wk-runs/wk-native-boundary-refresh-20261014.md) catches the same root-marking separation at the next-image handoff: the refresher forwarded the native set but dropped its preparation list, per-function declaration data and actual eBPF support. The old-function host control errors on the missing option; all four explicit new-image paths survive after repair. Thirteen transition/two per-function controls pass without compiler or KVM calls. Preserve those inputs together at the completed full-run boundary, rather than inheriting an older guest's marking. Active recipes stay frozen, and no refresh is queued before a scoped result is published.
