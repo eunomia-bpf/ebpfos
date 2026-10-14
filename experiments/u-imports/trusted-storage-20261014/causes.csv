@@ -1,0 +1,16 @@
+arm,body,cause,functions
+after,admitted,admitted,9
+after,not_checked,load_entry,77
+after,rejected,btf_metadata,1
+after,rejected,btf_prototype,3
+after,rejected,field_authority,4
+after,rejected,other,4
+after,rejected,ownership,2
+after,rejected,pointer_provenance,17
+before,admitted,admitted,8
+before,not_checked,load_entry,83
+before,rejected,btf_prototype,1
+before,rejected,field_authority,4
+before,rejected,other,4
+before,rejected,ownership,2
+before,rejected,pointer_provenance,15

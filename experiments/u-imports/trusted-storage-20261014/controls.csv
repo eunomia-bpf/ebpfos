@@ -1,0 +1,6 @@
+control,cases,result
+native storage metadata candidates,17,4 accepted; 13 excluded
+pointer target rejected,1,pass
+post-load userspace write,1,EPERM; original counter preserved
+before entry uses map instead of native object,1,rejected before original body
+separate native functional records,512,equal

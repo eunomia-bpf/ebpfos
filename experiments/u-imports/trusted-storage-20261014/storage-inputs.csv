@@ -1,0 +1,12 @@
+id,function,arm,argument,variable,btf_variable,per_cpu
+3565,find_task_by_pid_ns,after,1,init_pid_ns,45887,0
+4739,wakeup_preempt_idle,after,0,runqueues,55228,1
+4741,put_prev_task_idle,after,0,runqueues,55228,1
+4744,task_tick_idle,after,0,runqueues,55228,1
+13431,dentry_needs_remove_privs,after,0,invalid_mnt_idmap,46569,0
+13499,setattr_should_drop_suidgid,after,0,invalid_mnt_idmap,46569,0
+13603,mnt_add_to_ns,after,0,init_mnt_ns,45876,0
+13863,simple_setattr,after,0,invalid_mnt_idmap,46569,0
+14198,free_fs_struct,after,0,init_fs,45849,0
+14979,tracefs_permission,after,0,invalid_mnt_idmap,46569,0
+14980,tracefs_setattr,after,0,invalid_mnt_idmap,46569,0
