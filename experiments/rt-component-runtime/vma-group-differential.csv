@@ -1,0 +1,27 @@
+check,rows,result
+C and C++ observer layouts,41,all C producer and actual C++ KVM reader size/offset facts equal; empty C records retain zero extent
+emitted BTF layouts,33,all directly addressable facts and record extents agree with actual emitted component BTF; anonymous mm counters also use source offset assertions
+cases.csv,144,equal complete separate native/eBPF histories
+ownership.csv,34,equal complete separate native/eBPF histories
+held.csv,8,equal complete separate native/eBPF histories
+verdict.csv,1,equal complete separate native/eBPF histories
+layout.csv,41,equal complete separate native/eBPF histories
+native cross-side anonymous compatibility,10,both individual anonymous checks pass; right merge refuses distinct left/right anonymous roots when left succeeds
+native source state,144,"all 2944 normalized bytes reconstructed; 720 direct entry calls plus original nested helpers; sixteen patterns, four merge outcomes, all accounting classes and 10 unsigned wraps"
+native whole-call switch,8,held accounting/merge call blocks publication and release; failed second registration reverses first; current counters and graph survive
+compiled cross-side anonymous compatibility,10,both individual anonymous checks pass; right merge refuses distinct left/right anonymous roots when left succeeds
+compiled source state,144,"all 2944 normalized bytes reconstructed; 720 direct entry calls plus original nested helpers; sixteen patterns, four merge outcomes, all accounting classes and 10 unsigned wraps"
+compiled whole-call switch,8,held accounting/merge call blocks publication and release; failed second registration reverses first; current counters and graph survive
+typed publication contracts,2,"same symbol, callable prototype and complete owned-storage type versions"
+dentry regression cases.csv,144,complete separate guest histories equal preceding dentry group
+dentry regression ownership.csv,34,complete separate guest histories equal preceding dentry group
+dentry regression held.csv,8,complete separate guest histories equal preceding dentry group
+dentry regression verdict.csv,1,complete separate guest histories equal preceding dentry group
+dentry executable component1.o,1,all executable sections unchanged after C header correction
+dentry executable component2.o,1,all executable sections unchanged after C header correction
+dentry executable manager.o,1,all executable sections unchanged after C header correction
+compiled manager,1,runtime executable sections unchanged from preceding verified group
+C source and C++ layout host controls,4,old drift and typed-import refusal reproduced; corrected bounds and offsets pass; host diagnostics only
+existing enum/prototype host controls,15,"eight signedness/width cases, complete prototype roundtrip and six strict refusals remain passing"
+existing unwind/link host controls,5,normal link and unchanged executable sections pass; actual exception path still refuses
+WK selected originals,4,four actual open-boundary admissions; no new WK admission or live-route claim

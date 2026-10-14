@@ -1,0 +1,10 @@
+run,mode,requests,control_rc,result
+rt-vma-group-20261014-01,host,0,,host import refuses flexible-array declaration mismatch; no KVM
+rt-vma-group-20261014-02,native,144,0,two passing guests; earlier list-construction fixture
+rt-vma-group-20261014-02,compiled,144,0,two passing guests; earlier list-construction fixture
+rt-vma-group-20261014-03,native,144,0,NULL anonymous VMA has an empty chain; two passing guests
+rt-vma-group-20261014-03,compiled,144,0,NULL anonymous VMA has an empty chain; two passing guests
+rt-vma-group-20261014-04,native,144,0,final cross-side incompatibility case; two passing guests
+rt-vma-group-20261014-04,compiled,144,0,final cross-side incompatibility case; two passing guests
+rt-vma-dentry-regression-20261014-01,native,144,0,two passing preceding-group regression guests
+rt-vma-dentry-regression-20261014-01,compiled,144,0,two passing preceding-group regression guests

@@ -1,0 +1,15 @@
+id,function,callees,indirect,assembly,native_callees,native_entry,selected,reason
+2931,pid_child_should_wake,,0,0,,,0,"diagnostic alternative, not used or credited in the group"
+3158,recalc_sigpending_tsk,,0,1,,,0,"diagnostic alternative, not used or credited in the group"
+3252,sigaction_compat_abi,,0,0,,,0,"diagnostic alternative, not used or credited in the group"
+4877,calc_global_load,,0,0,,,0,"diagnostic alternative, not used or credited in the group"
+4878,calc_global_load_tick,,0,1,,,0,"diagnostic alternative, not used or credited in the group"
+6183,set_normalized_timespec64,,0,2,,,0,"diagnostic alternative, not used or credited in the group"
+12077,vm_stat_account,,0,0,,,1,one VMA update group: accounting writes owned counters; left/right policy shares the anonymous-memory helper
+12347,can_vma_merge_left,is_mergeable_anon_vma,0,0,,,1,one VMA update group: accounting writes owned counters; left/right policy shares the anonymous-memory helper
+12348,can_vma_merge_right,is_mergeable_anon_vma,0,0,,,1,one VMA update group: accounting writes owned counters; left/right policy shares the anonymous-memory helper
+12355,is_mergeable_anon_vma,,0,0,,,1,one VMA update group: accounting writes owned counters; left/right policy shares the anonymous-memory helper
+13311,d_op_flags,,0,0,,,0,"diagnostic alternative, not used or credited in the group"
+13415,timestamp_truncate,,0,0,,,0,"diagnostic alternative, not used or credited in the group"
+13452,inode_just_drop,,0,0,,,0,"diagnostic alternative, not used or credited in the group"
+13556,sane_fdtable_size,_find_last_bit,0,0,,,0,"diagnostic alternative, not used or credited in the group"

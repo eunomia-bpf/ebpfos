@@ -112,3 +112,32 @@ so positive spelling differences match but minus one differs from unsigned
 all-ones. Fifteen host enum/argument-role controls pass. No source body, verifier
 rule or budget is weakened; general boundary composition still needs its actual
 source and physical contracts.
+
+
+## Flexible source bounds and C++ observers, October 14
+
+[RT's VMA group/CSVs](../../experiments/rt-component-runtime/vma-group-analysis.md)
+first refuses a typed import of `vm_stat_account`: BTF's zero array count
+makes the header printer spell the memory descriptor's flexible `[]` as `[0]`,
+while the provider retains source count minus one. The same fixed record size
+cannot erase the declaration difference. The C++ printer now preserves the
+bound from matching named-record/member source debug information, checking the
+BTF size and offset; conflicting descriptions refuse. Explicit zero-element
+arrays stay zero. C++ report readers use a zero-element view and never access
+flexible payload. This supplies no extra allocation extent or lifetime.
+
+Host diagnostics separately expose a C++ observation error: an empty C record
+occupies one byte in ordinary C++, shifting the merge/VMA records from136/192
+to144/200 bytes. Named empty definitions gain a zero-element member only for
+C++ observers; C definitions and emitted BTF stay unchanged. Forty-one actual
+C/C++ size/offset facts agree after repair, with33 direct facts checked against
+component BTF. Old flexible-bound imports still refuse, and the corrected C
+prototype links without relaxing source or physical ABI checks.
+
+The first attempt stops before KVM. Final separate native/eBPF guests match144
+requests and720 direct calls through four independently checked originals,
+including ten cases where individually compatible neighbors cannot merge with
+each other. A separate dentry regression retains all three executable objects
+and complete histories. The raw attempts distinguish header-contract failure,
+observer-layout drift and passing execution; neither a matching BTF extent nor
+a host C++ report alone establishes execution of the proper source contract.

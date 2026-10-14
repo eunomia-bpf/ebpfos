@@ -13,6 +13,7 @@
 #include "bitfield_writes.h"
 #include "debug_parameters.h"
 #include "../../ownership/btf_c_enums.h"
+#include "../../ownership/btf_c_layouts.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
@@ -802,6 +803,7 @@ int main(int argc,char **argv) {
           (unsigned long long)btf__resolve_size(image,type->type));
     }
     e2::retainNamedEnumTypes(image,printer,printing,Header);
+    e2::retainSourceCLayouts(image,printer,printing,Header,*module);
     btf_dump__free(printer); fclose(header);
   }
   if (image && !libbpf_get_error(image)) btf__free(image);

@@ -2059,3 +2059,27 @@ The extractor also checks the retained log-capacity and older-generator
 counterexamples recorded in the analysis. The final generic anonymous-storage
 repair emits the same dentry C and plan as the passing KVM inputs; supplementary
 host checks retain that comparison. No new native import or KOperation.
+
+
+## VMA merge policy and accounting, October 14
+
+[Analysis](vma-group-analysis.md) and the `vma-group-*.csv` extracts cover
+`vm_stat_account`, `can_vma_merge_left`, `can_vma_merge_right` and
+`is_mergeable_anon_vma`, all admitted in WK's open-boundary BusyBox cohort.
+Separate native/eBPF KVM matches 144 requests, 720 direct calls, eight held
+calls, eight switches and eight registration rollbacks with zero failures.
+Twenty-six checks reconstruct every normalized byte of the 2944-byte graph
+and compare all accounting classes, sixteen patterns and ten cross-side
+anonymous-memory incompatibilities. The preceding dentry regression preserves
+all executable sections and complete histories. Source flexible bounds and
+zero-sized C records stay faithful through header generation and C++ test
+observation. Private coverage rises to twenty originals; live routing stays zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_vma.py --out results/NEW-VMA
+python3 experiments/rt-component-runtime/run_dentry.py --out results/NEW-DENTRY-REGRESSION
+python3 experiments/rt-component-runtime/extract_vma.py --run results/NEW-VMA --regression results/NEW-DENTRY-REGRESSION
+```
+
+No new native boundary or KOperation; complete live route/user/reference
+inventory, source effects and this group's layout migration remain open.
