@@ -1,0 +1,7 @@
+# Result receipt and shared publication scopes
+
+The completed `181433Z` result is pushed in `eb81cd3cf`: ten result analysis/CSV paths plus `experiments/wk-whole-kernel/STATUS.md`. Its retirement receipt deliberately names the ten result paths needed before deleting generated units. The first independent readback compared that smaller map to all eleven commit paths and failed an assertion. The following readback used the counts-table label `exact_cache_receipts` against the audit record, whose key is `exact_receipts`, and raised `KeyError`.
+
+Reading the declared scopes and audit fields corrects both host diagnostics. All eleven commit/origin file bytes match; all CSV extracts are at most 1 MB. Every one of the 1,012 roots has unchanged compiled/own-body/closure flags against `163005Z`; all 776 complete triplets, exact receipts and physical loaded-object readbacks match. Ten generated paths have retired after the result evidence was pushed. Published totals remain 778/93/78. These readbacks add zero compiler/KVM calls and no admission credit.
+
+Raw failed assumptions, actual receipt/audit schema and successful readback: `results/wk-busybox-open-scope-20261014T181433Z/readback-schema.json.gz` and `result-publication-readback.json.gz`. [Key CSV](wk-result-retirement-receipt-scope-20261014.csv). The existing shared-checkout publication lesson records this scope distinction; production receipt/publication code and safety checks are unchanged.

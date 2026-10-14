@@ -407,3 +407,17 @@ receipt lookup also stops before any push. Explicit LF preserves all 2,129
 parsed data records; the corrected explicit-path commit is pushed.
 `results/sc-erased-producers-20261014/publication-check-repair.json.gz`
 retains the comparison. The producer/admission data are unchanged.
+
+## Result retirement receipts cover a narrower scope, 2026-10-14
+
+WK's [result readback/CSV](../history/wk-runs/wk-result-retirement-receipt-scope-20261014.md)
+first compares ten retirement-evidence paths to the eleven-file shared commit
+and fails: STATUS belongs to the publication phase, while retirement waits on
+the result analysis and CSVs. A second lookup uses the counts-table label
+`exact_cache_receipts`; the audit JSON declares `exact_receipts`. Read each
+record's declared scope and field names before comparing it. The corrected
+readback verifies all eleven pushed files, 776 exact receipts/physical objects
+and unchanged flags for all 1,012 roots. Failed assumptions and actual schemas
+remain in `results/wk-busybox-open-scope-20261014T181433Z/readback-schema.json.gz`.
+Production code and measured admission flags are unchanged; no new compiler
+or KVM call follows from this host diagnostic.

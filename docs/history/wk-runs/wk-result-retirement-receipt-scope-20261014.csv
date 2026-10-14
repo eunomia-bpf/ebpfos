@@ -1,0 +1,17 @@
+metric,value,scope
+commit,eb81cd3cf738ba9b48422c8f1ee3dfb003672848,shared WK phase
+commit_paths,11,result files plus STATUS
+retirement_evidence_paths,10,result analysis and CSVs
+initial_scope_assertion,failed,11 commit paths compared to 10 retirement evidence paths
+initial_counter_key,exact_cache_receipts,absent from audit JSON
+audit_counter_key,exact_receipts,present in audit JSON
+complete_triplets,776,actual KVM evidence
+exact_receipts,776,actual object/protocol keys
+physical_objects,776,actual loaded ELF readback
+named_root_flags_unchanged,1012,compiled/own-body/closure against 163005Z
+retired_paths,10,removed after pushed result files
+compiled,778,completed scoped KVM cohort
+own_body_admitted,93,completed scoped KVM cohort
+closure_complete,78,completed scoped KVM cohort
+readback_compiler_calls,0,this host readback
+readback_KVM_calls,0,this host readback

@@ -1,0 +1,19 @@
+metric,value
+revision,140dbc3c1c87defca84ca6d5ec7dbf4557c69599
+kernel_build,/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image
+native_set,/workspaces/repository/experiments/p-asm-files/native-next-layer-bulk-20261014.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261014T181433Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/kernel/ebpfos/native_inline.o,b78f73757dd1150957f20e682bbade87bd7b5fb8a28bcf49a685c923001ccc69
+/workspaces/repository/experiments/p-asm-files/native-next-layer-bulk-20261014.def,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+/workspaces/repository/results/wk-busybox-open-scope-20261014T163005Z/next-deeper-boundary/candidate-definition.json.gz,ca522bc9b385fbe738d0f8359f9760f480a2405468db28db75de2e3493b71deb
+/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
