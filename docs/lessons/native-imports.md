@@ -228,6 +228,19 @@ ordinary DCE after the write closes. Two original callers compile; their
 ordinary dependencies and WK admission remain open. Raw initial/final compiler
 logs and the owned registration boot: `results/p-native-user-write-20261013/`.
 
+The [aggregate-status follow-up/CSVs](../../experiments/p-asm-files/native-status-transports-20261014.md)
+finds the same stack-fact loss after an existing register-call projection:
+Clang reconstructs status plus RSP in a tuple before extracting the defined
+low word. Follow that exact leaf through nested insert/extract, SSA joins and
+freezes, refusing whole-value escapes and wider observations. Carry the
+already-proved returning stack fact onto the new call until merged hints close.
+Two checked-store callers gain imports; one newly compiles in the six-caller
+scope.49 consumer controls,14 read regressions and4,096 modeled host pairs
+pass; Linux admission remains WK work. An initial duplicated RSP/DF case is
+withdrawn after its failed build; the actual trace separates this binding stop
+from unrelated hardware/exception effects. Raw:
+`results/p-native-assembly-frontier-20261014/`.
+
 ## Prefer an existing image function before retaining its header body, 2026-10-13
 
 The [BusyBox APIC bulk check/CSVs](../../experiments/p-asm-files/native-busybox-ipi-20261013.md)

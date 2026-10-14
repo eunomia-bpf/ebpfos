@@ -1,0 +1,13 @@
+arm,function,id,compiled,stage,message,instructions,native_store_calls
+before,do_arch_prctl_64,744,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2158744936,,2
+before,fpu__drop,1355,False,assembly-requirements,"error: unlowered x86 assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1 in fpu__drop",,0
+before,flush_tlb_mm_range,2518,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_mm_range at line 2157338617,,0
+before,flush_tlb_kernel_range,2522,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_kernel_range at line 2148362566,,0
+before,copy_process,2738,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_process at line 2150980231,,0
+before,kernel_clone,2752,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in kernel_clone at line 2150980231,,0
+after,do_arch_prctl_64,744,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in do_arch_prctl_64 at line 2158744936,,2
+after,fpu__drop,1355,False,assembly-requirements,"error: unlowered x86 assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1 in fpu__drop",,0
+after,flush_tlb_mm_range,2518,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_mm_range at line 2157338617,,0
+after,flush_tlb_kernel_range,2522,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in flush_tlb_kernel_range at line 2148362566,,0
+after,copy_process,2738,False,assembly-requirements,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_process at line 2150980231,,1
+after,kernel_clone,2752,True,compiled,,201,1

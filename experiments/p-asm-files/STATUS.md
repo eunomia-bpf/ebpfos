@@ -4,6 +4,13 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native status transports/CSVs](native-status-transports-20261014.md): two
+checked-store callers on183 overlapping paths each; six-caller scope0→1 compiled,
+`kernel_clone`201 slots, no losses. Linux admission WK pending.49 controls,
+14 read regressions and4,096 modeled host pairs pass; no new guest/native entry.
+WK candidate `.build/p-native-assembly-frontier-20261014/types.so`, current
+1,595-entry unused-bulk image/definition. V keeps caller types, SC target sets.
+
 [Native operations-table diagnostic/CSV](native-ops-census-20261014.md): six
 selected callers/41 table instances, physical storage matches but complete
 type graphs do not. Broad escaping import withheld; new admissions0, no guest.

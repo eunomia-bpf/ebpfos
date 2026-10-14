@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Host controls for the generic caller binding, not native-body differentials.
 #include "user_write_results.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Support/FileSystem.h"
 #include <cassert>
 using namespace llvm;
 using namespace ebpfos::native_set;
 #ifndef EXPECT_STATUS_SHIFTS
 #define EXPECT_STATUS_SHIFTS 1
 #endif
-int main() {
+int main(int argc,char **argv) {
  LLVMContext context;unsigned controls=0;
  auto check=[&](unsigned width,StringRef variant,bool expected) {
   Module module("checked-user-write",context);
@@ -97,17 +99,88 @@ int main() {
   if (variant!="unbound-stack") source->addFnAttr("ebpfos.asm.stack-identity");
   auto *caller=Function::Create(FunctionType::get(Type::getInt32Ty(context),{pointer,value},false),GlobalValue::ExternalLinkage,"caller",module);
   IRBuilder<> b(BasicBlock::Create(context,"entry",caller));auto *call=b.CreateCall(source,{caller->getArg(0),caller->getArg(1)});
-  if (variant=="pointer-status") b.CreateLoad(b.getInt32Ty(),call);
-  auto *integer=b.CreatePtrToInt(call,b.getInt64Ty());
-  if (variant=="wide-status") b.CreateICmpEQ(integer,b.getInt64(1ull<<40));
+  Value *status=call;
+  if (variant.starts_with("aggregate-")) {
+   auto *tuple=StructType::get(context,{pointer,b.getInt64Ty()});
+   Value *transport=b.CreateInsertValue(PoisonValue::get(tuple),call,0);
+   transport=b.CreateInsertValue(transport,b.getInt64(7),1);
+   if (variant=="aggregate-nested") {
+    auto *outer=StructType::get(context,{b.getInt64Ty(),tuple});
+    transport=b.CreateInsertValue(PoisonValue::get(outer),transport,1);
+    transport=b.CreateExtractValue(transport,1);
+   }
+   if (variant=="aggregate-select")
+    transport=b.CreateSelect(b.CreateICmpEQ(caller->getArg(1),Constant::getNullValue(value)),transport,Constant::getNullValue(tuple));
+   if (variant=="aggregate-phi") {
+    auto *left=BasicBlock::Create(context,"left",caller),*right=BasicBlock::Create(context,"right",caller),*join=BasicBlock::Create(context,"join",caller);
+    b.CreateCondBr(b.CreateICmpEQ(caller->getArg(1),Constant::getNullValue(value)),left,right);
+    b.SetInsertPoint(left);b.CreateBr(join);b.SetInsertPoint(right);b.CreateBr(join);b.SetInsertPoint(join);
+    auto *phi=b.CreatePHI(tuple,2);phi->addIncoming(transport,left);phi->addIncoming(Constant::getNullValue(tuple),right);transport=phi;
+   }
+   if (variant=="aggregate-freeze")transport=b.CreateFreeze(transport);
+   if (variant=="aggregate-escape")b.CreateStore(transport,b.CreateAlloca(tuple));
+   if (variant=="aggregate-disjoint") {
+    b.CreatePtrToInt(b.CreateIntToPtr(b.CreateExtractValue(transport,1),pointer),b.getInt64Ty());
+    transport=b.CreateInsertValue(transport,ConstantPointerNull::get(pointer),0);
+   }
+   if (variant=="aggregate-overwrite")transport=b.CreateInsertValue(transport,ConstantPointerNull::get(pointer),0);
+   status=b.CreateExtractValue(transport,0);
+  }
+  if (variant=="pointer-status" || variant=="aggregate-pointer-status")b.CreateLoad(b.getInt32Ty(),status);
+  auto *integer=b.CreatePtrToInt(status,b.getInt64Ty());
+  if (variant=="wide-status" || variant=="aggregate-wide-status") b.CreateICmpEQ(integer,b.getInt64(1ull<<40));
   b.CreateRet(b.CreateTrunc(integer,b.getInt32Ty()));
   List list;std::string native="ebpfos_native_put_user_"+std::to_string(width);list.sources[native]=native;
   unsigned bound=bindUserWriteResults(module,list);
   if (bool(bound)!=expected || verifyModule(module,&errs())) {errs()<<"projected control failed "<<variant<<"\n";std::abort();}
+  if (expected)for (auto &instruction:instructions(caller))
+   if (auto *c=dyn_cast<CallInst>(&instruction);c && c->getCalledFunction() && c->getCalledFunction()->getName()==native)
+    assert(c->hasFnAttr("ebpfos.asm.stack-identity"));
   ++controls;
  };
  for (unsigned width:{1,2,4,8}) projected(width,"ordinary-abi",true);
  projected(4,"alias",true);
+ for (StringRef variant:{"aggregate-ordinary","aggregate-nested","aggregate-select","aggregate-phi","aggregate-freeze","aggregate-disjoint","aggregate-overwrite"})projected(4,variant,true);
+ for (StringRef variant:{"aggregate-escape","aggregate-wide-status","aggregate-pointer-status"})projected(4,variant,false);
  for (StringRef variant:{"ordinary","unbound-stack","nocheck","wrong-width","pointer-status","wide-status"}) projected(4,variant,false);
+ // One optional executable family diagnostic. Upper status bits vary while
+ // the source only observes its defined low word through nested SSA tuples.
+ // These host callees model the register/C surfaces, not Linux native bodies.
+ if (argc==2) {
+  Module module("user-status-transport",context);
+  module.setTargetTriple("x86_64-pc-linux-gnu");
+  module.setDataLayout("e-m:e-p:64:64-i64:64-n8:16:32:64-S128");
+  IRBuilder<> b(context);auto *pointer=b.getPtrTy();
+  auto *word=new GlobalVariable(module,b.getInt64Ty(),false,GlobalValue::ExternalLinkage,b.getInt64(0),"status_word");
+  auto *counter=new GlobalVariable(module,b.getInt64Ty(),false,GlobalValue::ExternalLinkage,b.getInt64(0),"call_count");
+  auto *source=Function::Create(FunctionType::get(pointer,{pointer,b.getInt32Ty()},false),GlobalValue::ExternalLinkage,"__ebpfos_asm_role___put_user_4_u_s_",module);
+  source->addFnAttr("ebpfos.asm.register-abi");source->addFnAttr("ebpfos.asm.stack-identity");
+  b.SetInsertPoint(BasicBlock::Create(context,"entry",source));
+  b.CreateStore(source->getArg(1),source->getArg(0));
+  b.CreateStore(b.CreateAdd(b.CreateLoad(b.getInt64Ty(),counter),b.getInt64(1)),counter);
+  b.CreateRet(b.CreateIntToPtr(b.CreateLoad(b.getInt64Ty(),word),pointer));
+  auto *caller=Function::Create(FunctionType::get(b.getInt32Ty(),{pointer,b.getInt32Ty(),b.getInt1Ty()},false),GlobalValue::ExternalLinkage,"subject",module);
+  b.SetInsertPoint(BasicBlock::Create(context,"entry",caller));auto *status=b.CreateCall(source,{caller->getArg(0),caller->getArg(1)});
+  auto *tuple=StructType::get(context,{pointer,b.getInt64Ty()});
+  Value *transport=b.CreateInsertValue(PoisonValue::get(tuple),status,0);
+  transport=b.CreateInsertValue(transport,b.getInt64(7),1);
+  auto *outer=StructType::get(context,{b.getInt64Ty(),tuple});
+  transport=b.CreateInsertValue(PoisonValue::get(outer),transport,1);
+  transport=b.CreateSelect(caller->getArg(2),transport,Constant::getNullValue(outer));
+  auto *inner=b.CreateExtractValue(transport,1);
+  b.CreateRet(b.CreateTrunc(b.CreatePtrToInt(b.CreateExtractValue(inner,0),b.getInt64Ty()),b.getInt32Ty()));
+  auto save=[&](StringRef suffix) {
+   if (verifyModule(module,&errs()))std::abort();
+   std::error_code error;raw_fd_ostream out((Twine(argv[1])+suffix).str(),error,sys::fs::OF_None);
+   if (error)std::abort();WriteBitcodeToFile(module,out);
+  };
+  save("-before.bc");List list;list.sources["ebpfos_native_put_user_4"]="ebpfos_native_put_user_4";
+  if (bindUserWriteResults(module,list)!=1)std::abort();
+  auto *native=module.getFunction("ebpfos_native_put_user_4");
+  b.SetInsertPoint(BasicBlock::Create(context,"entry",native));
+  b.CreateStore(native->getArg(0),native->getArg(1));
+  b.CreateStore(b.CreateAdd(b.CreateLoad(b.getInt64Ty(),counter),b.getInt64(1)),counter);
+  b.CreateRet(b.CreateTrunc(b.CreateLoad(b.getInt64Ty(),word),b.getInt32Ty()));save("-after.bc");
+ }
  outs()<<controls<<" checked-user-write caller controls passed\n";
 }

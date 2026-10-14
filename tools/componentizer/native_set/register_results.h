@@ -44,15 +44,48 @@ inline bool status32Consumers(llvm::Value &status) {
   }
   return true;
  };
- for (User *use:status.users()) {
-  if (isa<DbgInfoIntrinsic>(use)) continue;
-  if (auto *compare=dyn_cast<ICmpInst>(use);compare && compare->isEquality() &&
-      (isa<ConstantPointerNull>(compare->getOperand(0)) ||
-       isa<ConstantPointerNull>(compare->getOperand(1)))) continue;
-  auto *integer=dyn_cast<PtrToIntInst>(use);
-  if (!integer || (integer->getType()->getIntegerBitWidth()>32 && !integerUses(integer))) return false;
- }
- return true;
+ // Clang can reassemble a projected status and stack result, then transport
+ // that aggregate through SSA joins. Track the exact status leaf; a whole
+ // aggregate escape still observes its undefined upper bits and refuses.
+ using Path=std::vector<unsigned>;
+ std::map<Value *,std::set<Path>> transported;
+ auto prefix=[](const Path &a,const Path &b) {
+  return a.size()<=b.size() && std::equal(a.begin(),a.end(),b.begin());
+ };
+ std::function<bool(Value *,Path)> uses=[&](Value *value,Path path) {
+  if (!transported[value].insert(path).second)return true;
+  for (User *use:value->users()) {
+   if (isa<DbgInfoIntrinsic>(use))continue;
+   if (auto *insert=dyn_cast<InsertValueInst>(use)) {
+    Path indices(insert->idx_begin(),insert->idx_end());
+    if (insert->getInsertedValueOperand()==value) {
+     indices.insert(indices.end(),path.begin(),path.end());
+     if (!uses(insert,std::move(indices)))return false;
+    } else if (!prefix(indices,path) && !uses(insert,path))return false;
+    continue;
+   }
+   if (auto *extract=dyn_cast<ExtractValueInst>(use)) {
+    Path indices(extract->idx_begin(),extract->idx_end());
+    if (prefix(indices,path)) {
+     if (!uses(extract,Path(path.begin()+indices.size(),path.end())))return false;
+    } else if (prefix(path,indices))return false;
+    continue;
+   }
+   if (isa<PHINode>(use) || isa<FreezeInst>(use) ||
+       (isa<SelectInst>(use) && cast<SelectInst>(use)->getCondition()!=value)) {
+    if (!uses(cast<Value>(use),path))return false;
+    continue;
+   }
+   if (!path.empty())return false;
+   if (auto *compare=dyn_cast<ICmpInst>(use);compare && compare->isEquality() &&
+       (isa<ConstantPointerNull>(compare->getOperand(0)) ||
+        isa<ConstantPointerNull>(compare->getOperand(1))))continue;
+   auto *integer=dyn_cast<PtrToIntInst>(use);
+   if (!integer || (integer->getType()->getIntegerBitWidth()>32 && !integerUses(integer)))return false;
+  }
+  return true;
+ };
+ return uses(&status,{});
 }
 inline bool registerStatus32(llvm::CallInst &call) {
  using namespace llvm;

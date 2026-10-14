@@ -45,6 +45,10 @@ inline unsigned bindUserWriteResults(llvm::Module &module,const List &list) {
    if (!target) target=Function::Create(signature,GlobalValue::ExternalLinkage,native,module);
    IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
    auto *status=builder.CreateCall(target,{call->getArgOperand(1),call->getArgOperand(0)},"user.write.status");
+   // The projected register call already proved its complete returning stack
+   // identity. Keep that fact while its aggregate transports are still live.
+   status->addFnAttr(Attribute::get(module.getContext(),"ebpfos.asm.stack-identity"));
+   stackIdentities.push_back(status);
    status->copyMetadata(*call);status->setMetadata("srcloc",nullptr);
    auto *result=builder.CreateIntToPtr(builder.CreateZExt(status,builder.getInt64Ty()),call->getType());
    call->replaceAllUsesWith(result);call->eraseFromParent();++count;continue;
