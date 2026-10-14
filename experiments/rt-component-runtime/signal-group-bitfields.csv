@@ -1,0 +1,8 @@
+record,field,field_bit_offset,old_header_storage_bit_offset,source_storage_bit_offset,repaired_storage_bit_offset,result
+task_struct,sched_remote_wakeup,8256,8224,8256,8256,strict original import passes after source separator retained
+task_struct,sched_rt_mutex,8257,8224,8256,8256,strict original import passes after source separator retained
+task_struct,user_dumpable,8258,8224,8256,8256,strict original import passes after source separator retained
+task_struct,in_execve,8259,8224,8256,8256,strict original import passes after source separator retained
+task_struct,in_iowait,8260,8224,8256,8256,strict original import passes after source separator retained
+task_struct,restore_sigmask,8261,8224,8256,8256,strict original import passes after source separator retained
+task_struct,in_nf_duplicate,8262,8224,8256,8256,strict original import passes after source separator retained

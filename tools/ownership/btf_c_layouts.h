@@ -17,10 +17,21 @@ inline void retainSourceCLayouts(const btf *image,btf_dump *printer,
  DebugInfoFinder finder;finder.processModule(module);
  using Key=std::tuple<std::string,std::string,uint64_t,uint64_t>;
  std::map<Key,std::set<bool>> bounds;
+ std::map<Key,std::set<bool>> bitfieldBarriers;
  for(auto *raw:finder.types())if(auto *record=dyn_cast<DICompositeType>(raw)){
   if(record->getTag()!=dwarf::DW_TAG_structure_type || record->getName().empty() || record->isForwardDecl())continue;
+  DIDerivedType *previous=nullptr;
   for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element)){
    if(member->getTag()!=dwarf::DW_TAG_member || member->getName().empty())continue;
+   Key key{record->getName().str(),member->getName().str(),record->getSizeInBits(),member->getOffsetInBits()};
+   // BTF retains field bits but omits zero-width separators. libbpf's
+   // unnamed padding can consequently join two separately accessed words.
+   // Recover a new allocation unit only where the source records its start.
+   if(member->isBitField())bitfieldBarriers[key].insert(previous && previous->isBitField() &&
+    previous->getStorageOffsetInBits()!=member->getStorageOffsetInBits() &&
+    isa_and_nonnull<ConstantInt>(member->getStorageOffsetInBits()) &&
+    member->getOffsetInBits()==cast<ConstantInt>(member->getStorageOffsetInBits())->getZExtValue());
+   previous=member;
    auto *type=member->getBaseType();std::set<DIType *> seen;
    while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)){
     if(!seen.insert(type).second)break;type=derived->getBaseType();}
@@ -48,9 +59,20 @@ inline void retainSourceCLayouts(const btf *image,btf_dump *printer,
   // are indented. Stay within this exact emitted definition.
   auto finish=text.find("\n};",start);if(finish==std::string::npos)continue;
   for(unsigned i=0;i<btf_vlen(record);++i){auto &member=btf_members(record)[i];unsigned type=member.type;
+   std::string field=btf__name_by_offset(image,member.name_off);
+   Key key{btf__name_by_offset(image,record->name_off),field,uint64_t(record->size)*8,btf_member_bit_offset(record,i)};
+   if(auto barrier=bitfieldBarriers.find(key);barrier!=bitfieldBarriers.end()){
+    if(barrier->second.size()!=1)report_fatal_error("conflicting source bitfield allocation units");
+    if(*barrier->second.begin()){
+     auto at=text.find(field+":",start);if(at==std::string::npos||at>=finish)report_fatal_error("missing source bitfield declaration");
+     auto line=text.rfind('\n',at);if(line==std::string::npos)report_fatal_error("incomplete source bitfield declaration");
+     std::string separator="\t"+declaration(member.type)+" :0;\n";
+     text.insert(line+1,separator);finish+=separator.size();changed=true;
+    }
+   }
    while(type){auto *t=btf__type_by_id(image,type);if(!btf_is_mod(t)&&!btf_is_typedef(t))break;type=t->type;}
    auto *array=btf__type_by_id(image,type);if(!array||!btf_is_array(array)||btf_array(array)->nelems)continue;
-   std::string field=btf__name_by_offset(image,member.name_off);if(field.empty())continue;
+   if(field.empty())continue;
    auto found=bounds.find({btf__name_by_offset(image,record->name_off),field,uint64_t(record->size)*8,btf_member_bit_offset(record,i)});
    if(found==bounds.end())continue;
    if(found->second.size()!=1)report_fatal_error("conflicting source zero/flexible array bounds");

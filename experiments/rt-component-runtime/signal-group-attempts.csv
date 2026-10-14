@@ -1,0 +1,5 @@
+run,stage,guests,result
+rt-signal-selection-20261014-01,scoped selection and host controls,0,two current-checker WK originals retained; source bitfield mismatch diagnosed; first repair build has Constant pointer/value comparison error; corrected build and isolated strict controls pass; preceding VMA/load-average headers identical
+rt-signal-group-20261014-01,host C fixture compile,0,copied uppercase variant macros still named for preceding component; repaired before next run; C++ observer syntax separately passes
+rt-signal-group-20261014-02,host typed import,0,"strict original task prototype refuses; BTF header lost source zero-width separator and merged bitfield allocation words; source C++ header printer repaired, type comparison unchanged"
+rt-signal-group-20261014-03,final separate native and compiled KVM,2,20 comparisons;144 requests432 source calls8 held calls8 switches8 publication rollbacks49 refusals0 failures per guest; all5952 normalized bytes reconstructed

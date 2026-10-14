@@ -141,3 +141,28 @@ each other. A separate dentry regression retains all three executable objects
 and complete histories. The raw attempts distinguish header-contract failure,
 observer-layout drift and passing execution; neither a matching BTF extent nor
 a host C++ report alone establishes execution of the proper source contract.
+
+## Bitfield allocation words omitted by BTF, October 14
+
+[RT's signal/wait group and CSVs](../../experiments/rt-component-runtime/signal-group-analysis.md)
+recurs in a strict task-pointer import. The generated header preserves seven
+field bit positions but starts their storage at8224 instead of the original
+8256 bits: libbpf's unnamed padding joined two words that Linux separates with
+`unsigned :0`. BTF omits that separator. Equal field offsets and opaque pointer
+registers therefore do not establish the source declaration's access units.
+
+The C++ header printer retains allocation-unit starts from complete matching
+source record/member descriptions and emits the actual member type's
+zero-width separator. Source prototype checks remain strict. A bitfield-only
+host control isolates the defect from flexible arrays: old output refuses,
+repaired output links, and removing separators refuses again. Exact original
+imports pass; preceding VMA/load-average headers remain byte-identical. An
+initial repair build confused LLVM's storage-offset Constant with its integer
+value and stops before execution; that failure is retained too.
+
+Final separate native/eBPF KVM matches144 requests/432 original calls with held
+calls, switches and partial-publication rollback. Full5952-byte reconstruction
+covers sticky pending flags and neighboring bits. These execution checks do
+not make BTF offsets a complete description of C allocation, synchronization
+or native calling conventions; preserve missing source facts rather than
+relaxing compatibility. Live Linux route integration remains open.

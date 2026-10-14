@@ -2175,3 +2175,23 @@ Linux routes replaced. [Analysis and 51 CSVs](loadavg-layout-analysis.md)
 retain failures, logging correction, actual scope and reproduction commands.
 Use `run_loadavg.py --layout`, then a code-only run and
 `extract_loadavg_layout.py` with the same retained selected inputs above.
+
+### Signal-pending and child-wait component
+
+`recalc_sigpending_tsk` and `pid_child_should_wake`, both admitted in WK's
+current open-boundary table, now switch together over a 5952-byte private
+owned graph. Separate native/eBPF KVM matches 144 requests, 432 source calls,
+eight held calls, eight switches, eight publication rollbacks and 49 expected
+refusals per guest. Twenty comparisons reconstruct all owned bytes and cover
+sticky signal flags, blocked masks and all five PID selector kinds.
+
+A strict import refusal exposed a lost zero-width bitfield separator in the
+BTF-generated header. C++ generation now retains the original allocation-word
+boundary from source types; old and deliberately broken declarations still
+refuse. Preceding VMA/load-average headers and the compiled runtime's executable
+sections remain unchanged. Compiled publication transport median is 6.905 µs;
+ordinary three-call request median is 2.595 µs, including test transport.
+Current-checker private coverage reaches eight originals, historical coverage
+24, with zero live Linux routes replaced. [Analysis and 29 CSVs](signal-group-analysis.md)
+retain scope, failed attempts and reproduction. Use `run_signal.py` and
+`extract_signal.py`; this new group's layout migration remains open.

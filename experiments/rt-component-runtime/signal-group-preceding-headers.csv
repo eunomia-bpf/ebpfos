@@ -1,0 +1,3 @@
+component,prior_run,header,bytes,sha256,equal
+loadavg,rt-loadavg-layout-20261014-05,loadavg_types.h,8988,5148b118946153398fc1904e889bc2c002a45d19826c81406b73674658b52c8c,True
+vma,rt-vma-strict-20261014-01,vma_types.h,13322,7e867f340bd4350267bc50cc3365483cf46f0986400f3573802edc3f3fc0ef69,True

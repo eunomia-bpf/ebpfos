@@ -1,0 +1,21 @@
+check,rows,result
+cases.csv,144,equal separate native/compiled complete histories
+ownership.csv,34,equal separate native/compiled complete histories
+held.csv,8,equal separate native/compiled complete histories
+verdict.csv,1,equal separate native/compiled complete histories
+layout.csv,32,equal separate native/compiled complete histories
+C/C++/BTF layouts,32,all source observer sizes and offsets agree with emitted BTF
+native complete source state,144,"all5952 normalized owned bytes reconstructed;32 patterns/five PID types; sticky nonclear=65, blocked masks=48, job/local/shared positives=68/36/36, parent-scope refusals=19, any-PID cases=28"
+native whole-call replacement,8,held first pending call blocks drain/publication/release; failed second registration reverses first; current owned graph and sticky pending flags survive
+native shared original storage,18,every mutable section keeps one map ID and extent across all nine versions
+compiled complete source state,144,"all5952 normalized owned bytes reconstructed;32 patterns/five PID types; sticky nonclear=65, blocked masks=48, job/local/shared positives=68/36/36, parent-scope refusals=19, any-PID cases=28"
+compiled whole-call replacement,8,held first pending call blocks drain/publication/release; failed second registration reverses first; current owned graph and sticky pending flags survive
+compiled shared original storage,18,every mutable section keeps one map ID and extent across all nine versions
+typed publication contracts,2,"same symbol, callable prototype, complete owned type versions and all mutable section layouts"
+compiled runtime unchanged,1,all executable sections equal the preceding admitted4990-instruction runtime; no new regression guest claimed
+WK selected originals,2,"current-checker open-boundary-admitted BusyBox functions, both freshly admitted/executed here; no WK gain"
+host-c-layout,3,existing host regression controls pass
+host-unwind-test,2,existing host regression controls pass
+enum and prototype host controls,15,"width/sign, full prototype and strict mismatch controls pass"
+isolated bitfield word host controls,3,repaired source units link; old header and removed separators refuse with strict type comparison
+preceding VMA and load-average headers,2,byte-identical under the new C++ source-layout printer; no new regression guest claimed
