@@ -32,3 +32,13 @@ metadata saved around body deletion is restored only after deleting a body.
 The retained before/after control and final idempotence checks pass without
 removing prototype debug information. Raw:
 `results/sc-native-inline-cr4-20261012/idempotence-before-after.log.gz`.
+
+The [October 14 period-counter prototype/CSV](../../experiments/proto/perf-period-verified-steps/analysis.md)
+repeats the declaration-to-definition failure before KVM: defining the private
+adapter for an already emitted operation retained Clang's declaration scope.
+LLVM refuses `function definition may only have a distinct !dbg attachment`.
+Clear the obsolete declaration scope before materializing and immediately
+inlining that adapter; the surviving checked functions keep their own actual
+definitions. Raw `results/proto-perf-period-20261014-01/` retains the refusal;
+`-04/` contains the repaired separate KVM pair,1332 originals/2664 compiled
+comparisons with zero errors. No operation or verifier rule is added.

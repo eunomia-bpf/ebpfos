@@ -1,0 +1,7 @@
+raw,stage,result
+results/proto-perf-period-20261014-preflight,focused canonical extraction,existing descriptor missing;changed=0 unmapped=1;no KVM
+results/proto-perf-period-binding-20261014-preflight,existing image binding preflight,existing local_cmpxchg64 ID31730;changed=1 unmapped=0;no KVM
+results/proto-perf-period-20261014-01,host transformation,failed before KVM:declaration debug metadata attached to definition
+results/proto-perf-period-20261014-02,host transformation,failed before KVM:aggregate result must be scalarized before saving
+results/proto-perf-period-20261014-03,host controller build,failed before KVM:unused function under Werror
+results/proto-perf-period-20261014-04,separate native and compiled KVM,1332 originals;2664 compiled comparisons;zero errors

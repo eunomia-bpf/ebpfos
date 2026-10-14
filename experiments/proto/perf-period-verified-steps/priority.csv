@@ -1,0 +1,3 @@
+wk_run,function,cause,overlapping_busybox_paths,scope,original_admission_gain
+wk-20261013T221458Z,perf_swevent_set_period,verifier_limit: The sequence of # jumps is too complex.,841,complete body over private storage;live perf paths/ownership/SMP unexecuted,0
+wk-20261013T184705Z-busybox-worklist,perf_swevent_set_period,verifier_limit: The sequence of # jumps is too complex.,841,recorded shared closure;not direct trace executions,0

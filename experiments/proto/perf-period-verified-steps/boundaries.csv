@@ -1,0 +1,2 @@
+phase,original_latch,header,cut_edge,condition,edge_copy,resume,outputs
+1,period.bb.2,period.bb.1,source.edge.1 -> period.bb.1,exchange failed and returned signed-nonnegative counter,word11 -> word12;reset exit word13=0;then phase1,recompute quotient using saved entry period word7 and returned counter word12;no initial reads/store repeated,winning quotient on success;zero for initial/returned negative counter;word5 only on completion

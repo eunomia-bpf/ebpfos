@@ -1,0 +1,15 @@
+word,bytes,definition
+0,8,event address argument
+1,8,unused
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 retry;2 complete
+5,8,completed winning quotient or zero;sentinel pending
+6,8,capture.v1 original event address
+7,8,period.bb.0.v2 entry last_period;immutable across retries
+8,8,period.bb.0.v8 period_left address
+9,8,period.bb.0.v10 initial volatile counter
+10,8,period.bb.1.v2 quotient from latest attempted expected value
+11,8,period.bb.1.v7 observed counter returned by existing exchange
+12,8,period.bb.1.v0 retry PHI;initial word9;edge word11
+13,8,period.bb.3.v0 exit PHI;zero on failed-exchange branch

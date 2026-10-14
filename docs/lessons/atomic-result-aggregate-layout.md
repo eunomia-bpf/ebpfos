@@ -40,3 +40,15 @@ The [October 1 successor removal](https://github.com/eunomia-bpf/ebpfos/commit/6
 ## Notice it early
 
 Check returned flags and old values independently of final memory, with successful/failed comparison and packed/sret result cases. Derive offsets and access alignment from the actual source type.
+
+The [October 14 period-counter prototype/CSV](../../experiments/proto/perf-period-verified-steps/analysis.md)
+repeats the unsupported-carried-aggregate boundary in
+`results/proto-perf-period-20261014-02/`, before KVM. Here the aggregate is
+constructed from known scalar insertions, so LLVM's existing inserted-value
+and instruction simplification can expose the success flag and returned old
+counter separately before saving cross-block values. Both source predicates
+remain; this is not general packed or aggregate-PHI support. The existing
+unlocked operation is retained exactly. The final separate KVM pair (`-04/`)
+matches1332 originals/2664 compiled calls, including270 failed exchanges that
+return a negative counter and must return zero rather than the failed
+quotient. Every saved record is reconstructed; no source cap or budget changes.
