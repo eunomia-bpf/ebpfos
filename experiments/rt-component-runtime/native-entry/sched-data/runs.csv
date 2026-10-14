@@ -1,0 +1,5 @@
+run,phase,mode,controller_rc,failures,file_cases,type_cases,exec_cases,workloads
+results/rt-busybox-sched-20261014-01,new scheduler pair in five-entry group,native,0,0,256,256,256,8
+results/rt-busybox-sched-20261014-01,new scheduler pair in five-entry group,compiled,0,0,256,256,256,8
+results/rt-sched-exec-regression-20261014-01,fresh preceding three-entry exec group,native,0,0,256,256,256,8
+results/rt-sched-exec-regression-20261014-01,fresh preceding three-entry exec group,compiled,0,0,256,256,256,8

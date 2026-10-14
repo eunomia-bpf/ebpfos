@@ -47,3 +47,8 @@ attribution, live mm counter readbacks and the previous lifecycle retained.
 to that group. Actual exec calls remain in one version while switching;
 successful exec and E2BIG results match separate native Linux at three stack
 limits, including many-small-argument pointer-space refusals.
+
+[Fair-scheduler state and eligibility](sched-README.md) extends the same group
+with original `avg_vruntime` and `vruntime_eligible`. Both versions execute on
+live run queues under BusyBox, with source field authority, synchronous
+publication and post-removal call conservation.

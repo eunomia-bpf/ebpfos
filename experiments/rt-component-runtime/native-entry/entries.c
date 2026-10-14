@@ -34,6 +34,10 @@ static unsigned long long spin_work __attribute__((section(".data.hold")))=0;
 #ifdef RT_BUSYBOX_EXEC
 static struct observation exec __attribute__((section(".data.exec")))={0};
 #endif
+#ifdef RT_BUSYBOX_SCHED
+static struct observation avg __attribute__((section(".data.avg")))={0};
+static struct observation eligible __attribute__((section(".data.eligible")))={0};
+#endif
 #endif
 static const volatile struct setting setting __attribute__((section(".data.setting")))={0};
 #ifdef RT_BUSYBOX_SETUP
@@ -81,6 +85,28 @@ __attribute__((section("fentry/shmem_file_open"),used)) long rt_open(unsigned lo
 #else
 extern unsigned d_op_flags(const struct dentry_operations *);
 extern void vm_stat_account(struct mm_struct *,unsigned long,long);
+#ifdef RT_BUSYBOX_SCHED
+extern unsigned long long avg_vruntime(struct cfs_rq *);
+extern int vruntime_eligible(struct cfs_rq *,unsigned long long);
+__attribute__((section("fentry/avg_vruntime"),used)) long rt_avg(unsigned long long *ctx)
+{
+ RECORD_BUSYBOX(avg);__sync_fetch_and_add(&avg.entered,1);
+ struct cfs_rq *rq=(struct cfs_rq *)ctx[0];unsigned long long old=rq->zero_vruntime;
+ unsigned long long r=avg_vruntime(rq);
+ if(r!=rq->zero_vruntime)__sync_fetch_and_add(&avg.bad,1);
+ if(r!=old)__sync_fetch_and_add(&avg.work,1);
+ if(r)__sync_fetch_and_add(&avg.nonzero,1);else __sync_fetch_and_add(&avg.zero,1);
+ __sync_fetch_and_add(&avg.completed,1);return (long)r;
+}
+__attribute__((section("fentry/vruntime_eligible"),used)) long rt_eligible(unsigned long long *ctx)
+{
+ RECORD_BUSYBOX(eligible);__sync_fetch_and_add(&eligible.entered,1);
+ int r=vruntime_eligible((struct cfs_rq *)ctx[0],ctx[1]);
+ if(r!=0 && r!=1)__sync_fetch_and_add(&eligible.bad,1);
+ if(r)__sync_fetch_and_add(&eligible.nonzero,1);else __sync_fetch_and_add(&eligible.zero,1);
+ __sync_fetch_and_add(&eligible.completed,1);return r;
+}
+#endif
 #ifdef RT_BUSYBOX_EXEC
 extern int bprm_stack_limits(struct linux_binprm *);
 __attribute__((section("fentry/bprm_stack_limits"),used)) long rt_exec(unsigned long long *ctx)

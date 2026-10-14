@@ -6,9 +6,11 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path.insert(0,str(
 from run_minmax import command,packed,restore_compiler,retained_work_members,CANONICAL
 MEMBERS=['inode_just_drop','pid_delete_dentry','shmem_file_open']
 def main():
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ a.busybox_exec=a.busybox_exec or a.busybox_sched
  a.busybox_setup=a.busybox_setup or a.busybox_exec
  members=(['d_op_flags','bprm_stack_limits','vm_stat_account'] if a.busybox_exec else ['d_op_flags','vm_stat_account']) if a.busybox_setup else MEMBERS
+ if a.busybox_sched:members+=['avg_vruntime','vruntime_eligible']
  try:
   paths=[Path(__file__),HERE/'entries.c',HERE/'manager.h',HERE/'manager.c',HERE/'control.cpp',HERE.parent/'time_transport.h']+[ROOT/'runtime/compiled'/(n+s) for n in ['load','tracing','tracing_set'] for s in ['.h','.c']]
   for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
@@ -29,6 +31,7 @@ def main():
    originals=[Path('/var/tmp/sc-native-inline-cr4-20261012/image/fs/inode.o'),ROOT/'.build/p-native-count-bulk-20261014/objects/17/base.o',ROOT/'.build/p-native-unused-followup-20261014/objects/0/shmem.o',Path('/var/tmp/sc-native-inline-cr4-20261012/image/fs/open.o')]
    if a.busybox_setup:originals=[Path('/var/tmp/sc-native-inline-cr4-20261012/image/fs/dcache.o'),Path('/var/tmp/sc-native-inline-cr4-20261012/image/mm/mmap.o')]
    if a.busybox_exec:originals.insert(1,Path('/var/tmp/sc-native-inline-cr4-20261012/image/fs/exec.o'))
+   if a.busybox_sched:originals += [Path('/var/tmp/sc-native-inline-cr4-20261012/image/kernel/sched/fair.o')]*2
    names=members if a.busybox_setup else [*members,'generic_file_open']
    selected=[]
    for name,obj in zip(names,originals):
@@ -41,9 +44,9 @@ def main():
    packed(out/'source-selection.json.gz',json.dumps(dict(functions=members,units=list(map(str,originals)),reason='same configured original bodies and layouts as execution image; canonical file differs by CONFIG_EPOLL'),indent=2).encode())
   packed(out/'source.bc.gz',(work/'source.bc').read_bytes())
   packed(out/'source.ll.gz',command(out,['llvm-dis-18',work/'source.bc','-o','-'],'source-ir'))
-  command(out,[work/'write-contract','--input',work/'source.bc','--out',work/'audit.bc','--report',work/'writes.tsv','--btf',a.kernel_build/'vmlinux','--header',work/'fs_types.h',*(['--type','mm_struct','--type','dentry_operations'] if a.busybox_setup else ['--type','inode','--type','file','--type','dentry']),*(['--type','linux_binprm'] if a.busybox_exec else [])],'types');packed(out/'fs_types.h.gz',(work/'fs_types.h').read_bytes())
+  command(out,[work/'write-contract','--input',work/'source.bc','--out',work/'audit.bc','--report',work/'writes.tsv','--btf',a.kernel_build/'vmlinux','--header',work/'fs_types.h',*(['--type','mm_struct','--type','dentry_operations'] if a.busybox_setup else ['--type','inode','--type','file','--type','dentry']),*(['--type','linux_binprm'] if a.busybox_exec else []),*(['--type','cfs_rq'] if a.busybox_sched else [])],'types');packed(out/'fs_types.h.gz',(work/'fs_types.h').read_bytes())
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
-  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])
+  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])
   common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*feature]
   def lower(name,current,runtime=False):
    for stage,plugins,passes in (rr if runtime else record)['lowering_stages']:
@@ -62,7 +65,7 @@ def main():
    command(out,[*common,f'-DRT_VERSION={v}','-emit-llvm','-c',HERE/'entries.c','-o',work/f'entries{v}.bc'],f'entries{v}-source')
    command(out,[work/'imports',work/f'entries{v}.bc',work/f'bound{v}.bc',source],f'imports{v}')
    command(out,['llvm-link-18',source,work/f'bound{v}.bc','-o',work/f'linked{v}.bc'],f'link{v}');lowered=lower(f'closure{v}',work/f'linked{v}.bc')
-   command(out,[work/'context',lowered,work/f'private{v}.bc','--scalar-computations','rt_zero_control',*(['rt_ops','rt_flags'] if a.busybox_setup else ['rt_drop','rt_delete','rt_open']),*(['rt_exec'] if a.busybox_exec else [])],f'context{v}')
+   command(out,[work/'context',lowered,work/f'private{v}.bc','--scalar-computations','rt_zero_control',*(['rt_ops','rt_flags'] if a.busybox_setup else ['rt_drop','rt_delete','rt_open']),*(['rt_exec'] if a.busybox_exec else []),*(['rt_avg','rt_eligible'] if a.busybox_sched else [])],f'context{v}')
    command(out,['opt-18','-load-pass-plugin='+str(work/'compiler/subprograms.so'),'-passes=globaldce,ebpfos-component-subprograms,verify',work/f'private{v}.bc','-o',work/f'context{v}.bc'],f'subprograms{v}');emit(f'component{v}',work/f'context{v}.bc')
   units=[]
   for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in ['load','tracing','tracing_set']]+[('manager',HERE/'manager.c')]:

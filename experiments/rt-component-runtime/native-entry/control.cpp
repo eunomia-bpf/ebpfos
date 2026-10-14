@@ -40,7 +40,9 @@ static void need(bool yes,const char *name){if(!yes){fprintf(stderr,"%s errno=%d
 static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-t).count();}
 int main(int argc,char **argv){
  need(argc==2,"mode");bool compiled=!strcmp(argv[1],"compiled");need(compiled||!strcmp(argv[1],"native"),"mode value");unsigned failures=0;
-#ifdef RT_BUSYBOX_EXEC
+#ifdef RT_BUSYBOX_SCHED
+ const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account","avg_vruntime","vruntime_eligible"};const char *entries[]={"rt_ops","rt_exec","rt_flags","rt_avg","rt_eligible"};const char *sections[]={".data.ops",".data.exec",".data.flags",".data.avg",".data.eligible"};const char *variables[]={"ops","exec","flags","avg","eligible"};
+#elif defined(RT_BUSYBOX_EXEC)
  const char *symbols[]={"d_op_flags","bprm_stack_limits","vm_stat_account"};const char *entries[]={"rt_ops","rt_exec","rt_flags"};const char *sections[]={".data.ops",".data.exec",".data.flags"};const char *variables[]={"ops","exec","flags"};
 #elif defined(RT_BUSYBOX_SETUP)
  const char *symbols[]={"d_op_flags","vm_stat_account"};const char *entries[]={"rt_ops","rt_flags"};const char *sections[]={".data.ops",".data.flags"};const char *variables[]={"ops","flags"};
@@ -94,7 +96,7 @@ done[i].store(true);});
    memcpy(state.instructions,bpf_program__insns(p),state.description.instructions*sizeof(bpf_insn));memcpy(state.functions,bpf_program__func_info(p),state.description.functions*sizeof(bpf_func_info));
    bpf_prog_load_opts auth={};auth.sz=sizeof(auth);auth.func_info=bpf_program__func_info(p);auth.func_info_cnt=bpf_program__func_info_cnt(p);auth.func_info_rec_size=sizeof(bpf_func_info);need(!ebpfos_field_authority_prepare(bpf_object__btf(objects[v]),&auth,authority),"bind source write authority");state.count=auth.ebpfos_field_access_cnt;need(state.count<=128,"field count");if(state.count)memcpy(state.fields,auth.ebpfos_field_accesses,state.count*sizeof(state.fields[0]));write();
    if(v==0){
-    auto deny=[&](const char *label,int expected){std::string full=std::string(label)+(RT_ENTRY_COUNT==2 && e==1?"-accounting":"");const char *name=full.c_str();write();memset(log.data(),0,log.size());int r=operation(-2,1,e);std::ofstream(std::string("/output/control-")+name+".log")<<log.data();controls<<name<<','<<r<<','<<expected<<','<<(r==expected)<<'\n';controls.flush();need(r==expected,name);};
+    auto deny=[&](const char *label,int expected){std::string full=std::string(label)+(RT_ENTRY_COUNT==2 && e==1?"-accounting":"")+(e>=3?std::string("-")+symbols[e]:"");const char *name=full.c_str();write();memset(log.data(),0,log.size());int r=operation(-2,1,e);std::ofstream(std::string("/output/control-")+name+".log")<<log.data();controls<<name<<','<<r<<','<<expected<<','<<(r==expected)<<'\n';controls.flush();need(r==expected,name);};
     if(e==0){
      state.description.flags=0;deny("missing-component-contract",-EPERM);state.description.flags=BPF_F_EBPFOS_COMPONENT|BPF_F_SLEEPABLE;deny("sleepable-entry",-EINVAL);state.description.flags=BPF_F_EBPFOS_COMPONENT;
      state.attachment.btf_id=btf__find_by_name_kind(types,"inode",BTF_KIND_STRUCT);deny("nonfunction-target",-EINVAL);
@@ -102,6 +104,9 @@ done[i].store(true);});
      state.attachment.btf_id=target;state.attachment.expected_type=BPF_MODIFY_RETURN;state.description.flags=0;deny("legacy-modification-policy",-EINVAL);state.attachment.expected_type=BPF_TRACE_REPLACE;state.description.flags=BPF_F_EBPFOS_COMPONENT;
     }
     if(e==HELD_ENTRY){unsigned n=state.count;need(n>0,"actual source write declaration");state.count=0;deny("missing-field-authority",-EACCES);state.count=n;unsigned owner=state.fields[0].func_info_idx;state.fields[0].func_info_idx=0;deny("wrong-function-field-authority",-EACCES);state.fields[0].func_info_idx=owner;}
+#ifdef RT_BUSYBOX_SCHED
+    if(e==3){unsigned n=state.count;need(n>0,"scheduler source write declaration");state.count=0;deny("missing-field-authority",-EACCES);state.count=n;unsigned owner=state.fields[0].func_info_idx;state.fields[0].func_info_idx=0;deny("wrong-function-field-authority",-EACCES);state.fields[0].func_info_idx=owner;}
+#endif
    }
    write();memset(log.data(),0,log.size());fds[v][e]=operation(-1,1,e);std::ofstream("/output/v"+std::to_string(v+1)+"-"+symbols[e]+"-verifier.log")<<log.data();need(fds[v][e]>=0,"compiled original entry load");
    obs[v][e].locate(objects[v],bpf_object__find_map_by_name(objects[v],sections[e]),sections[e],variables[e],sizeof(Observation));bpf_prog_info info={};unsigned size=sizeof(info);need(!bpf_prog_get_info_by_fd(fds[v][e],&info,&size),"program readback");programs<<v+1<<','<<symbols[e]<<','<<info.id<<','<<info.attach_btf_id<<','<<info.xlated_prog_len/8<<','<<info.nr_func_info<<','<<info.jited_prog_len<<'\n';programs.flush();
@@ -175,7 +180,13 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #else
  <<','<<0
 #endif
- <<'\n';if(compiled)failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}
+ <<'\n';if(compiled){
+#ifdef RT_BUSYBOX_SCHED
+  // Scheduler entries remain active on other CPUs while this map is read.
+  // Their conserved totals are checked only after the final synchronous inverse.
+  if(e>=3)failures+=x.bad;else
+#endif
+  failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}}
   counts.flush();current=next;
  }
 #ifdef RT_LIFECYCLE
@@ -252,6 +263,10 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
  for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8,4,e,0,last.bindings[e].epoch),"registration inverse");
 #endif
 for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e)need(!operation(8,5,e,fds[v][e]),"source descriptor close");}
+#ifdef RT_BUSYBOX_SCHED
+ std::ofstream final_counts("/output/final-counts.csv");final_counts<<"version,entry,entered,completed,zero,nonzero,bad,work,busybox\n";
+ for(unsigned v=0;v<2;++v)for(unsigned e=0;e<RT_ENTRY_COUNT;++e){auto x=read(v,e);final_counts<<v+1<<','<<symbols[e]<<','<<x.entered<<','<<x.completed<<','<<x.zero<<','<<x.nonzero<<','<<x.bad<<','<<x.work<<','<<x.busybox<<'\n';if(compiled)failures+=x.entered!=x.completed||x.entered!=x.zero+x.nonzero||x.bad;}
+#endif
  #endif
 #ifdef RT_BUSYBOX_SETUP
  for(unsigned i=0;i<WORKERS;++i)if(held_areas[i])need(!munmap(held_areas[i],4096),"retained mapping cleanup");

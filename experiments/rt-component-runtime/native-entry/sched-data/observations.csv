@@ -1,0 +1,3 @@
+phase,rows,unequal_entry_exit
+active scheduler snapshots,32,2
+all entries after synchronous inverse,10,0

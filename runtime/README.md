@@ -574,3 +574,9 @@ authority permits only the source's live `linux_binprm.argmin` write. Actual
 held execs finish in one version, and success/E2BIG results match separate
 native Linux. This uses the existing compiled runtime and compatible layouts;
 it does not close all live layout users or general source registrations.
+
+The [scheduler-state differential](../experiments/rt-component-runtime/native-entry/sched-analysis.md)
+uses the same compiled runtime for five entries, adding original virtual-time
+average and eligibility bodies over live run queues. Only the average's two
+source-written fields gain authority. Scheduler calls remain active on other
+CPUs, so final conservation is checked after synchronous registration removal.

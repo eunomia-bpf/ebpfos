@@ -2394,3 +2394,10 @@ Separate KVM matches256 exec results,256 file/type cases each and eight BusyBox
 outputs;61 checks and a fresh48-check preceding setup regression pass. Source
 E2BIG returns are exercised directly. Layouts and the runtime algorithms stay
 unchanged; full migration and preparation remain open.
+
+The [BusyBox scheduler pair](native-entry/sched-README.md) adds original
+`avg_vruntime` and `vruntime_eligible` to the five-entry group. Both versions
+execute on live run queues, with actual virtual-time writes and both
+eligibility decisions. All68 checks and a fresh61-check exec regression pass
+against separate native KVM. Scheduler call totals conserve after synchronous
+removal; active observations may catch a call between entry and return.
