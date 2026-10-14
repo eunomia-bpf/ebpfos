@@ -336,6 +336,18 @@ space and lifetime checks; no field read is promoted. The
 gains two independent bodies/full loads with unchanged ELFs and2,048 matching
 separate-native records; containing WK acceptance remains pending. Annotations+0.
 
+A missing or optimized native function signature does not remove the source
+function's writes. Its physical formal may instead identify one complete,
+matching source record layout. This recovery describes destinations only;
+pointer-field inference keeps that writer's lifetime and nullability unresolved.
+The compiler also retains separate ordinary scalar stores when combining them
+would cross a native BTF field boundary. It preserves their existing widths
+with LLVM volatile stores, without adding accesses, fences, atomicity or pointer
+facts; existing atomic/volatile operations remain intact. Widening the authority
+row alone is insufficient: the stock field-boundary check still rejects the
+coalesced access. The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
+records the original narrow-store repair and its remaining obligations.
+
 ## Second extension: kfunc-style contracts for global functions
 
 Approved by the operator on 2026-10-12 ("去做"). Calls between compiled

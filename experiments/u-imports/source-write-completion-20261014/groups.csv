@@ -1,0 +1,3 @@
+group,functions,before,after,new_scoped,new_distinct,lost
+storage-exposed7,7,0,1,1,1,0
+WK-field3,3,0,2,2,0,0

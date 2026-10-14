@@ -14,6 +14,7 @@
 #include "image_nonnull_assembly.h"
 #include "image_global_pointer_cells.h"
 #include "container_argument_contracts.h"
+#include "source_argument_storage.h"
 #include "../plan/asm_lifter.h"
 #include "../plan/mc_locked_bit_update.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -402,6 +403,13 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       auto *type=image.type(image.strip(btf_params(signature)[result.argument].type));
       if (type && btf_is_ptr(type)) result.root=image.strip(type->type);
     }
+    if (!signature && StorageTypes && formal->getParent()==&function)
+      if (unsigned root=ebpfos::sourceArgumentStorage(*formal,*StorageTypes)) {
+        result.root=root;result.origin="source_argument_layout";
+        // The declared layout names writes only. Preserve unknown writer
+        // lifetime/nullability in the pointer-field inference table.
+        result.unresolvedStorage=true;
+      }
     result.reason=result.root?"":"missing_or_changed_prototype";
   } else if (auto *global=dyn_cast<GlobalVariable>(base)) {
     result.origin="global";

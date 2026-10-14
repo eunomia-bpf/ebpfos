@@ -219,3 +219,18 @@ WK's matching L1 archive delivers the existing table before verification.
 The first loads execute no body; bound-row prints, both archive hashes and
 corrected execution remain in `results/v-embedded-inputs-20261014/`. Check
 the executing archive as well as the callback/header before blaming rights.
+
+## Optimized signatures and widened stores, 2026-10-14
+
+The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
+finds that `__sched_fork` lacks a matching native FUNC signature while its
+physical source formal still has a complete matching record. Recovering its
+write destinations clears the first stop, then LLVM's two adjacent halfword
+stores become one word access. Joining writer rows clears authority but the
+stock BTF checker rejects the access across the `on_rq` boundary. That attempt
+is withdrawn. Retaining the original scalar widths admits the body with
+37 processed instructions; padding in `mm_init` remains refused. The
+[memory model](../idioms/memory-model.md) holds the rule. Raw before,
+source-layout, widened-span and final receipts remain compressed under
+`results/u-source-write-completion-20261014/`; no budget or verifier semantics
+change.

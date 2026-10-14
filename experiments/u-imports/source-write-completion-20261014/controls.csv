@@ -1,0 +1,9 @@
+control,cases,result
+source argument layouts,12,pass;old tool fails positive
+field widths,9,4 source stores retained;other IR operations identical;second run changes0
+existing scalar source spans,18,pass
+final writer tables,10,exact final-tool readback
+original lowered inputs,10,baseline ELFs reproduced exactly
+compiler integration,1,actual __sched_fork prefix;2 widths retained;LLVM verify passes
+private field records,2048,before and after equal separate native Linux;guards retained
+private source effects,2048,fresh separate-native comparison equal

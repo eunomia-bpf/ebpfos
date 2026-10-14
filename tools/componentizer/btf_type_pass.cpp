@@ -21,6 +21,7 @@
 #include "idioms/indexed_object_arguments.h"
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/container_argument_contracts.h"
+#include "idioms/typed_scalar_store_widths.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
@@ -1521,6 +1522,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     ImageTypes types(path,module.getDataLayout());
     unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
+    unsigned fieldStoreWidths=objectModel ? ebpfos::preserveTypedScalarStoreWidths(module,types):0;
+    if(fieldStoreWidths)outs()<<"{\"preserved_scalar_store_widths\":"<<fieldStoreWidths<<"}\n";
     unsigned globalReads=ebpfos::native_set::importNativeGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
     // Earlier source lowering can remove an allocation's last executable use,
@@ -1542,7 +1545,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
+    bool changed=fieldStoreWidths!=0 || indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0 || globalReads!=0 || initializerWitnesses!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
