@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Original private C providers/CSVs](native-source-alias-bulk-20261014.md):
+whole232-name group,73 C candidates/40 units;8 providers in5 retained members,
+224 refusals listed. Leading group124 overlapping paths. Owning-unit/file/line
+checks pass8 controls; original bodies/ABI retained. KVM5,534 IDs/register0,
+all5,526 old graphs unchanged; new word ABIs match, linked FWD completion differs.
+No direct callers or predicted compilation gain; no entry tests/program loads.
+WK next `.build/p-native-source-alias-bulk-20261014/image` SHA351475e5dc93,
+`native-source-alias-bulk-20261014.def`; SC keeps code values/targets, V contracts.
+
 [Current-image refusal correction/CSVs](native-next-layer-bulk-20261014.md):
 all4,142 entries re-read with the current selector:3,746 existing,396 refused,
 new admissions0. All26 dotted-name cases on124 overlapping paths also lack exact

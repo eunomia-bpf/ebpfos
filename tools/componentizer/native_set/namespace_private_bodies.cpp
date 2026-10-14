@@ -8,14 +8,65 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/MemoryBuffer.h"
+#include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <fstream>
 using namespace llvm;
 int main(int argc,char **argv) {
-  if(argc!=4){errs()<<"usage: namespace-private-bodies MEMBER NAME_MAP_TSV OUTPUT_BC\n";return 2;}
+  if(argc!=4 && argc!=6){errs()<<"usage: namespace-private-bodies MEMBER NAME_MAP_TSV OUTPUT_BC [SOURCE_IR ORIGINS_JSON]\n";return 2;}
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 1;}
+  std::unique_ptr<Module> source;
+  std::map<std::string,std::vector<std::pair<std::string,std::string>>> origins;
+  if(argc==6) {
+    source=getLazyIRFileModule(argv[4],error,context);
+    if(!source){error.print(argv[0],errs());return 1;}
+    auto file=MemoryBuffer::getFile(argv[5]);if(!file)return 1;
+    auto parsed=json::parse((*file)->getBuffer());
+    if(!parsed){errs()<<toString(parsed.takeError());return 1;}
+    auto *rows=parsed->getAsArray();if(!rows)return 1;
+    for(auto &value:*rows) {
+      auto *row=value.getAsObject();if(!row)return 1;
+      auto name=row->getString("native_symbol"),function=row->getString("function"),unit=row->getString("relative_unit");
+      if(!name || !function || !unit || unit->empty() || unit->starts_with("/") ||
+          unit->contains(".."))return 1;
+      origins[name->str()].emplace_back(function->str(),unit->str());
+    }
+  }
+  auto path=[](DIFile *file) {
+    SmallString<256> name(file ? file->getFilename() : StringRef());
+    if(file && !sys::path::is_absolute(name)) {
+      name=file->getDirectory();sys::path::append(name,file->getFilename());
+    }
+    sys::path::remove_dots(name,true);return name.str().str();
+  };
+  // Numeric linker suffixes and a common header name do not establish a
+  // private function's identity. Both its owning C unit and definition must
+  // match across the two original compiler modules. Later BTF import still
+  // checks the complete callable ABI and every call's argument contracts.
+  auto originalOrigin=[&](StringRef name,DISubprogram *native) {
+    auto found=origins.find(name.str());
+    if(found==origins.end() || !native || !native->getUnit())return false;
+    for(auto &[function,unit]:found->second) {
+      auto *body=source->getFunction(function);if(!body)return false;
+      if(auto error=body->materialize()){consumeError(std::move(error));return false;}
+      auto *scope=body->getSubprogram();
+      if(body->isDeclaration() || !scope || !scope->getUnit() || scope->getName()!=name ||
+          scope->getLine()!=native->getLine())return false;
+      std::string suffix="/"+unit;
+      std::string sourceUnit=path(scope->getUnit()->getFile()),nativeUnit=path(native->getUnit()->getFile());
+      if(!StringRef(sourceUnit).ends_with(suffix) || !StringRef(nativeUnit).ends_with(suffix))return false;
+      std::string sourceRoot=sourceUnit.substr(0,sourceUnit.size()-unit.size());
+      std::string nativeRoot=nativeUnit.substr(0,nativeUnit.size()-unit.size());
+      std::string sourceFile=path(scope->getFile()),nativeFile=path(native->getFile());
+      if(!StringRef(sourceFile).starts_with(sourceRoot) || !StringRef(nativeFile).starts_with(nativeRoot) ||
+          sourceFile.substr(sourceRoot.size())!=nativeFile.substr(nativeRoot.size()))return false;
+    }
+    return true;
+  };
   std::ifstream names(argv[2]);if(!names)return 1;std::string line;json::Array rows;
   while(std::getline(names,line)){
     if(line.empty())continue;auto split=StringRef(line).split('\t');
@@ -28,7 +79,9 @@ int main(int argc,char **argv) {
       !body->hasFnAttribute(Attribute::Naked);
     auto word=[](Type*t){return t->isPointerTy()||(t->isIntegerTy()&&t->getIntegerBitWidth()<=64);};
     if(body){supported &= body->getReturnType()->isVoidTy()||word(body->getReturnType());for(Argument&a:body->args())supported &= word(a.getType());}
-    if(!supported){row["status"]="refused";row["reason"]="no private original C body with a complete register prototype";}
+    bool origin=!source || originalOrigin(split.first,scope);
+    if(!supported || !origin){row["status"]="refused";row["reason"]=origin ?
+      "no private original C body with a complete register prototype" : "owning C unit or definition differs from original source";}
     else{
       if(module->getNamedValue(split.second)){errs()<<"native export collision\n";return 1;}
       body->setName(split.second);body->setLinkage(GlobalValue::ExternalLinkage);body->setVisibility(GlobalValue::DefaultVisibility);
@@ -38,6 +91,7 @@ int main(int argc,char **argv) {
         scope->getSPFlags()&~DISubprogram::SPFlagLocalToUnit,scope->getUnit(),scope->getTemplateParams(),
         scope->getDeclaration(),nullptr,scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName());
       ebpfos::rebaseDebugSubprogram(*body,renamed);
+      if(source)appendToCompilerUsed(*module,{body});
       row["status"]="exported";row["arguments"]=body->arg_size();row["returns_pointer"]=body->getReturnType()->isPointerTy();
     }
     rows.push_back(std::move(row));

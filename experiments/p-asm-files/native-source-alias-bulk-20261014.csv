@@ -1,0 +1,233 @@
+function,busybox_paths,source_unit,native_symbol,status,arguments,reason
+__ebpfos_callback_43,136,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_asm_role___get_user_nocheck_8_u_,126,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_170,125,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_180,125,,,refused,,"no original C body, prototype or compilation unit"
+__do_trace_contention_begin,124,kernel/locking/mutex.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_begin.5427,124,kernel/locking/semaphore.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_begin.5457,124,kernel/locking/percpu-rwsem.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_begin.5522,124,kernel/locking/qrwlock.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_end,124,kernel/locking/mutex.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_end.5428,124,kernel/locking/semaphore.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_end.5458,124,kernel/locking/percpu-rwsem.c,,refused,,no private original C body with a complete register prototype
+__do_trace_contention_end.5523,124,kernel/locking/qrwlock.c,,refused,,no private original C body with a complete register prototype
+__do_trace_cpu_idle,124,kernel/sched/build_policy.c,,refused,,no private original C body with a complete register prototype
+__do_trace_cpu_idle.24438,124,drivers/cpuidle/cpuidle.c,,refused,,no private original C body with a complete register prototype
+__do_trace_initcall_finish,124,init/main.c,,refused,,no private original C body with a complete register prototype
+__do_trace_initcall_level,124,init/main.c,,refused,,no private original C body with a complete register prototype
+__do_trace_initcall_start,124,init/main.c,,refused,,no private original C body with a complete register prototype
+__do_trace_ipi_send_cpu.7212,124,kernel/smp.c,,refused,,no unambiguous original archive member for owning C unit
+__ebpfos_asm_role___get_user_8_u_,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_11,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_111,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_112,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_114,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_119,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_12,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_126,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_127,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_128,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_13,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_131,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_143,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_150,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_16,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_174,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_178,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_179,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_18,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_183,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_184,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_185,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_189,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_190,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_191,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_192,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_194,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_240,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_241,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_255,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_256,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_262,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_263,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_264,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_27,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_289,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_290,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_291,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_292,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_293,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_294,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_296,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_297,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_298,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_299,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_30,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_31,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_310,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_32,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_324,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_327,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_332,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_333,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_334,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_335,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_344,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_347,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_348,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_35,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_359,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_36,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_365,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_366,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_37,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_38,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_388,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_401,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_44,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_45,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_46,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_5,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_51,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_52,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_54,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_55,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_56,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_57,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_58,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_59,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_60,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_61,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_62,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_68,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_71,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_72,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_73,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_74,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_75,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_76,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_77,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_78,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_82,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_88,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_89,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_93,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args___ebpfos_callback_193_2_3_5_20,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_acpi_ds_init_buffer_field_0_14,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_1,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_16,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_19,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_2,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_21,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_22,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_23,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_24,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_25,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_27,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_29,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_30,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_1_4_7_4,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_perf_trace_run_bpf_submit_4_7_5,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_proc_get_long_4_5_0,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_constant_args_rt_mutex_adjust_prio_chain_1_2_4_45,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs__dev_crit,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_bios_error,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_bios_exception,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_bios_warning,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_debug_print,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_debug_print_raw,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_error,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_exception,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_info,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_os_printf,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_acpi_warning,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_alloc_workqueue_noprof,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_dev_err_probe,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_kobject_add,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_kobject_init_and_add,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_kobject_set_name,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_kthread_create_on_node,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_kthread_create_worker_on_node,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_seq_buf_printf,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_seq_printf,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_set_worker_desc,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_sscanf,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_sysfs_emit,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_sysfs_emit_at,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs_trace_seq_printf,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_dispatch_2,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_dispatch_5,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_null_args_acpi_ds_init_buffer_field_4,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_null_args_call_usermodehelper_setup_4_5_6,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_null_args_do_proc_dointvec_5,124,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_null_args_perf_trace_run_bpf_submit_7,124,,,refused,,"no original C body, prototype or compilation unit"
+__get_user_8,124,,,refused,,"no original C body, prototype or compilation unit"
+__list_lru_walk_one,124,mm/list_lru.c,,refused,,no private original C body with a complete register prototype
+__memblock_find_range_bottom_up,124,mm/memblock.c,,refused,,no private original C body with a complete register prototype
+__memblock_find_range_top_down,124,mm/memblock.c,,refused,,no private original C body with a complete register prototype
+__perf_pmu_remove,124,kernel/events/core.c,,refused,,no unambiguous original archive member for owning C unit
+__set_pfnblock_flags_mask,124,mm/page_alloc.c,,refused,,no private original C body with a complete register prototype
+_cpu_down,124,kernel/cpu.c,,refused,,no private original C body with a complete register prototype
+_cpu_up,124,kernel/cpu.c,,refused,,no private original C body with a complete register prototype
+acpi_ns_check_package_list,124,drivers/acpi/acpica/nsprepkg.c,,refused,,no private original C body with a complete register prototype
+acpi_power_off.17496,124,drivers/acpi/power.c,,refused,,no private original C body with a complete register prototype
+alloc_cpu_data,124,kernel/trace/ring_buffer.c,,refused,,no private original C body with a complete register prototype
+alloc_isa_irq_from_domain,124,arch/x86/kernel/apic/io_apic.c,,refused,,no private original C body with a complete register prototype
+alloc_name,124,kernel/irq/irqdomain.c,,refused,,no private original C body with a complete register prototype
+cpu_show_common,124,arch/x86/kernel/cpu/bugs.c,,refused,,no private original C body with a complete register prototype
+cpupri_find_fitness,124,kernel/sched/build_utility.c,,refused,,no private original C body with a complete register prototype
+do_move_mount,124,fs/namespace.c,,refused,,owning C unit or definition differs from original source
+event_function.11313,124,kernel/events/core.c,,refused,,no unambiguous original archive member for owning C unit
+fetch_store_strlen.8814,124,kernel/trace/trace_uprobe.c,,refused,,no private original C body with a complete register prototype
+find_fetch_type,124,kernel/trace/trace_probe.c,,refused,,no private original C body with a complete register prototype
+first_valid_pfn,124,arch/x86/mm/ioremap.c,,refused,,no private original C body with a complete register prototype
+first_valid_pfn.13795,124,mm/memblock.c,,refused,,no private original C body with a complete register prototype
+llc_populate_cpu_shard_id,124,kernel/workqueue.c,,refused,,no private original C body with a complete register prototype
+m_next,124,fs/namespace.c,,refused,,owning C unit or definition differs from original source
+m_next.15456,124,fs/proc/task_mmu.c,__ebpfos_native_unit_cb79e2d6ea6f_m_next,registered,3,
+m_start,124,fs/namespace.c,,refused,,owning C unit or definition differs from original source
+m_start.15454,124,fs/proc/task_mmu.c,__ebpfos_native_unit_cb79e2d6ea6f_m_start,registered,2,
+m_stop,124,fs/namespace.c,,refused,,owning C unit or definition differs from original source
+m_stop.15455,124,fs/proc/task_mmu.c,__ebpfos_native_unit_cb79e2d6ea6f_m_stop,registered,2,
+memblock_add_range,124,mm/memblock.c,,refused,,no private original C body with a complete register prototype
+memblock_find_in_range_node,124,mm/memblock.c,,refused,,no private original C body with a complete register prototype
+memblock_insert_region,124,mm/memblock.c,,refused,,no private original C body with a complete register prototype
+mmap_read_unlock.15496,124,fs/proc/task_mmu.c,,refused,,no private original C body with a complete register prototype
+mmap_read_unlock.15622,124,fs/proc/base.c,,refused,,no unambiguous original archive member for owning C unit
+mmap_write_unlock.15495,124,fs/proc/task_mmu.c,,refused,,no private original C body with a complete register prototype
+modalias_show.22595,124,drivers/base/platform.c,__ebpfos_native_unit_f436d2c0b4f5_modalias_show,registered,3,
+name_show,124,kernel/irq/irqdesc.c,__ebpfos_native_unit_17d99ed9e77c_name_show,registered,3,
+parse_probe_arg,124,kernel/trace/trace_probe.c,,refused,,no private original C body with a complete register prototype
+print_array,124,kernel/trace/trace_output.c,,refused,,no private original C body with a complete register prototype
+print_cpu.6970,124,kernel/time/timer_list.c,,refused,,no private original C body with a complete register prototype
+proc_single_open,124,fs/proc/base.c,,refused,,no unambiguous original archive member for owning C unit
+proc_single_open.15657,124,fs/proc/generic.c,__ebpfos_native_unit_8c7f8f2275cd_proc_single_open,registered,2,
+process_fetch_insn,124,kernel/trace/trace_uprobe.c,,refused,,no private original C body with a complete register prototype
+queue_stop_cpus_work,124,kernel/stop_machine.c,,refused,,no private original C body with a complete register prototype
+rb_range_buffer,124,kernel/trace/ring_buffer.c,,refused,,no private original C body with a complete register prototype
+rb_range_meta,124,kernel/trace/ring_buffer.c,,refused,,no private original C body with a complete register prototype
+remove_nodes,124,drivers/base/devres.c,,refused,,no private original C body with a complete register prototype
+replace_pin_at_irq_node,124,arch/x86/kernel/apic/io_apic.c,,refused,,no private original C body with a complete register prototype
+set_ps_flags,124,mm/util.c,,refused,,no private original C body with a complete register prototype
+sha256_ni_transform,124,,,refused,,"no original C body, prototype or compilation unit"
+sha256_transform_avx,124,,,refused,,"no original C body, prototype or compilation unit"
+sha256_transform_rorx,124,,,refused,,"no original C body, prototype or compilation unit"
+sha256_transform_ssse3,124,,,refused,,"no original C body, prototype or compilation unit"
+status_show.22297,124,drivers/base/core.c,,refused,,no unambiguous original archive member for owning C unit
+stop_cpus,124,kernel/stop_machine.c,,refused,,no private original C body with a complete register prototype
+task_rq_unlock,124,kernel/sched/core.c,,refused,,no unambiguous original archive member for owning C unit
+task_rq_unlock.4934,124,kernel/sched/build_policy.c,,refused,,no private original C body with a complete register prototype
+tk_setup_internals,124,kernel/time/timekeeping.c,,refused,,owning C unit or definition differs from original source
+trace_cpu_idle,124,kernel/sched/build_policy.c,,refused,,no private original C body with a complete register prototype
+trace_cpu_idle.24437,124,drivers/cpuidle/cpuidle.c,,refused,,no private original C body with a complete register prototype
+type_show.5726,124,kernel/irq/irqdesc.c,__ebpfos_native_unit_17d99ed9e77c_type_show,registered,3,
+uevent_store,124,drivers/base/core.c,,refused,,no unambiguous original archive member for owning C unit
+uevent_store.22475,124,drivers/base/bus.c,__ebpfos_native_unit_d8cdc6b0838d_uevent_store,registered,3,
+visit_groups_merge,124,kernel/events/core.c,,refused,,no unambiguous original archive member for owning C unit
+__ebpfos_callback_309,4,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_399,4,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_direct_varargs__dev_notice,4,,,refused,,"no original C body, prototype or compilation unit"
+alps_report_mt_data,4,drivers/input/mouse/alps.c,,refused,,no private original C body with a complete register prototype
+__ebpfos_callback_279,2,,,refused,,"no original C body, prototype or compilation unit"
+__ebpfos_callback_362,1,,,refused,,"no original C body, prototype or compilation unit"

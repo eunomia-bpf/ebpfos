@@ -4,6 +4,17 @@ Instrumenting a native runtime can renumber local LLVM functions. Reusing a nume
 
 ## What happened
 
+The [private C provider bulk/CSVs](../../experiments/p-asm-files/native-source-alias-bulk-20261014.md)
+uses the owning C unit plus definition file/line/name to distinguish73 source
+candidates across40 units;8 retained bodies gain stable namespaces and register,
+while224 entries retain explicit refusals. Eight generic controls refuse other
+units/header definitions/lines even when names/prototypes coincide. New-unit
+BTF has FWD pointees that the linked image completes (for example `ns_common`);
+word ABIs match but full new graphs do not, so no graph-equivalence claim.
+All5,526 previous graphs match. Raw `results/p-native-source-alias-bulk-20261014/`
+retains those differences, original-object export receipts and5,534/0 KVM
+registration. No body entry/differential or caller-admission claim.
+
 On 2026-10-05, the frozen c58 runtime's instrumentation left **44 dispatch-link failures** from renamed local symbols. [edf8f346](https://github.com/eunomia-bpf/ebpfos/commit/edf8f346) resolved source declarations using name, file/line and compilation unit against actual ELF function entries and DWARF, including header-local definitions. **5,232 definitions** resolved uniquely with **69 source-origin aliases**. Rebuilding the 44 failures cleared link; 21 then failed codegen, giving **743→766 compiled**, while retaining the prior objects unchanged. Raw: `results/i-native-identity-20261005/`. [I report](../history/toolchain-before-end-state/retired-takeover/experiments/i-indirect/typed-entry/README.md)
 
 The matching-image four-vCPU KVM census attempted all 766 objects and still admitted ten. Those ten ran together with **637 compiled calls /zero fallbacks** and matching BusyBox output. The 23 newly emitted functions remained rejected at later BTF/import/open stages, so admission and running gains were zero. The recorded broader orchestration suite also retained five failures and one error; its focused test successes did not erase them. [I report](../history/toolchain-before-end-state/retired-takeover/experiments/i-indirect/typed-entry/README.md)
