@@ -5,6 +5,7 @@
 #include "btf_function_names.h"
 #include "trusted_field_inputs.h"
 #include "native_storage_inputs.h"
+#include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
 #include "../idioms/container_argument_contracts.h"
@@ -210,8 +211,10 @@ int main(int argc, char **argv) {
   DenseMap<Argument *,ebpfos::ContainerArgument> nativeInputs;
   DenseMap<Argument *,std::vector<ebpfos::TrustedInputField>> fieldInputs;
   DenseMap<Argument *,unsigned> embeddedInputs;
-  DenseMap<Argument *,std::pair<ebpfos::NativeStorageInput,DICompositeType *>> storageInputs;
+  struct StorageInput { ebpfos::NativeStorageInput storage; DIType *description; unsigned offset=0; };
+  DenseMap<Argument *,StorageInput> storageInputs;
   std::set<std::string> selectedStorageNames;
+  SmallPtrSet<Argument *,4> storageObjectArguments;
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
@@ -223,7 +226,7 @@ int main(int argc, char **argv) {
       if(!scope || !scope->getUnit() || !scope->getType() || scope->getType()->getTypeArray().size()!=root->arg_size()+1)
         return std::nullopt;
       auto *source=dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[argument.getArgNo()+1]);
-      bool observed=false,valid=true;
+      bool observed=false,valid=true,trusted=false,untrusted=false;
       auto inspect=[&](DILocalVariable *variable) {
         if(!variable || variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
         if(variable->getType()!=source){valid=false;return;}
@@ -236,6 +239,7 @@ int main(int argc, char **argv) {
           if(!kind || kind->getString()!="btf_decl_tag" || !value){valid=false;continue;}
           StringRef tag=value->getString();
           typed |= tag=="arg:trusted" || tag=="arg:untrusted";
+          trusted |= tag=="arg:trusted";untrusted |= tag=="arg:untrusted";
           if(tag!="arg:trusted" && tag!="arg:untrusted" && tag!="arg:nullable")valid=false;
         }
         observed |= typed;
@@ -280,8 +284,10 @@ int main(int argc, char **argv) {
         auto *pointee=image.image.type(target);
         observed=pointee && btf_is_struct(pointee) &&
             ebpfos::objectParameterLayout(image,target,record);
+        trusted=observed;
       }
       if(!observed)return std::nullopt;
+      if(trusted && !untrusted)storageObjectArguments.insert(&argument);
       return ebpfos::ContainerArgument{pointer,record,0};
     };
     if(image.image.data && ebpfos::hasContainerArgumentContracts(image.image))
@@ -324,7 +330,34 @@ int main(int argc, char **argv) {
                       !declaration->use_empty() || declaration->getAddressSpace() ||
                       declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
                   selectedStorageNames.insert(storage.name);
-                  storageInputs.insert({&argument,{std::move(storage),input->record}});break;
+                  storageInputs.insert({&argument,{std::move(storage),input->record,0}});break;
+                }
+                if(storageInputs.count(&argument))break;
+              }
+            // An untrusted record may instead carry a fixed-memory ABI.
+            // Only a checked object contract accepts a containing native
+            // allocation; output-only storage keeps its caller-memory role.
+            // This exclusion grants no contract from optimization attributes.
+            if(!fieldInputs.count(&argument) && !storageInputs.count(&argument) &&
+                storageObjectArguments.contains(&argument) && !argument.hasAttribute(Attribute::WriteOnly))
+              for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
+                if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
+                for(auto member:ebpfos::nativeStorageMembers(image.image,target)) {
+                  auto &storage=member.storage;
+                  auto *existing=m->getNamedValue(storage.name);
+                  auto *declaration=dyn_cast_or_null<GlobalVariable>(existing);
+                  if((existing && (!declaration || !declaration->isDeclaration() ||
+                      !declaration->use_empty() || declaration->getAddressSpace() ||
+                      declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
+                  // Import the allocation's actual description, rather than
+                  // declaring a child type at its parent's native symbol.
+                  DIBuilder debug(*m,true);
+                  ebpfos::DebugTypes descriptions(image,debug,root->getSubprogram()->getFile(),true);
+                  auto *description=descriptions.get(storage.type);debug.finalize();
+                  if(!descriptions.supported || !description ||
+                      !ebpfos::objectParameterLayout(image,storage.type,description))continue;
+                  selectedStorageNames.insert(storage.name);
+                  storageInputs.insert({&argument,{std::move(storage),description,member.offset}});break;
                 }
                 if(storageInputs.count(&argument))break;
               }
@@ -387,7 +420,7 @@ int main(int argc, char **argv) {
   for (Argument &arg : root->args()) {
     Type *type = arg.getType();
     if(auto found=storageInputs.find(&arg);found!=storageInputs.end()) {
-      auto &storage=found->second.first;
+      auto &storage=found->second.storage;
       auto *global=m->getNamedGlobal(storage.name);
       if(!global)global=new GlobalVariable(*m,ArrayType::get(builder.getInt8Ty(),storage.bytes),
           false,GlobalValue::ExternalLinkage,nullptr,storage.name);
@@ -398,7 +431,7 @@ int main(int argc, char **argv) {
       auto *scope=root->getSubprogram();
       global->addDebugInfo(description.createGlobalVariableExpression(scope->getUnit(),
           storage.name,storage.name,scope->getFile(),scope->getLine(),
-          found->second.second,false,false));
+          found->second.description,false,false));
       description.finalize();
       Value *address=global;
       if(storage.perCpu) {
@@ -406,9 +439,11 @@ int main(int argc, char **argv) {
         address=builder.CreateCall(FunctionType::get(builder.getPtrTy(),{builder.getPtrTy()},false),
             helper,{address},"native.cpu.storage");
       }
+      if(found->second.offset)
+        address=builder.CreateGEP(builder.getInt8Ty(),address,builder.getInt64(found->second.offset),"native.storage.member");
       args.push_back(address);
       outs()<<"native_storage_input\t"<<arg.getArgNo()<<'\t'<<storage.name<<'\t'
-          <<storage.variable<<'\t'<<storage.perCpu<<'\n';
+          <<storage.variable<<'\t'<<storage.perCpu<<'\t'<<found->second.offset<<'\n';
     } else if(auto found=embeddedInputs.find(&arg);found!=embeddedInputs.end()) {
       args.push_back(builder.CreateGEP(builder.getInt8Ty(),nativeTask,builder.getInt64(found->second),"native.embedded"));
     } else if(auto found=fieldInputs.find(&arg);found!=fieldInputs.end()) {

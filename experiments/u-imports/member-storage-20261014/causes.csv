@@ -1,0 +1,9 @@
+body,cause,functions
+admitted,admitted,9
+not_checked,load_entry,76
+rejected,btf_metadata,1
+rejected,btf_prototype,3
+rejected,field_authority,4
+rejected,other,4
+rejected,ownership,2
+rejected,pointer_provenance,18

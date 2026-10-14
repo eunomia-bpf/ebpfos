@@ -1,0 +1,9 @@
+control,cases,result
+whole-storage metadata,17,4 accepted;13 excluded;pointer target refused
+embedded metadata paths,3,"ordinary member,array element,CPU member"
+embedded metadata exclusions,8,"const,tag,pointer,union,crossing,alignment,flexible,empty"
+imported allocation layout,1,full layout matches
+shared importer refactor,13,before/after typed bitcode identical
+output-only source storage,2,proc_exe_link and user_path_at ELF unchanged
+component ownership,1,userspace write EPERM
+separate native records,512,equal

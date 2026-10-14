@@ -1,0 +1,3 @@
+id,function,argument,variable,variable_btf_id,per_cpu,offset
+6328,__remove_hrtimer,1,hrtimer_bases,45248,1,64
+12983,vfs_statx_path,0,init_fs,45849,0,24
