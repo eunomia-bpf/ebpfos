@@ -1,0 +1,4 @@
+phase,original_latch,original_header,cut,edge_copy,resume
+1,.preheader / name.bb.7,.preheader / name.bb.7,after parent-count store and next-byte read;next byte is caret,word14->21;word15->22;join words23/24/25 assigned before cut,increment saved count once;write it;advance saved already-read caret pointer;read following byte
+2,17 / name.bb.6,17 / name.bb.6,after next-byte read;next byte is root slash,word12->20;join words23/24/25 assigned before cut,advance saved already-read root pointer;read following byte;do not repeat fully_qualified store
+3,41 / name.bb.12,33 / name.bb.10,after optional dot-count store and byte-index increment,word35->26;word18->27,read byte at saved postprefix base31 plus next index27;retain segment count26 and carat count32

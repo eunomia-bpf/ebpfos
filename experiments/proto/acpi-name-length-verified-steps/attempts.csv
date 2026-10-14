@@ -1,0 +1,7 @@
+raw,stage,result
+results/proto-acpi-name-length-20261013-preflight,historical source-only inspection,no compiler cut or KVM;original stack object identified
+results/proto-acpi-name-length-20261014-01,host snapshot,LLVM system header mistaken for repository-relative dependency;no compilation or KVM
+results/proto-acpi-name-length-20261014-02,selection assertion,historical cause is verifier_limit;no compilation or KVM
+results/proto-acpi-name-length-20261014-03,first KVM pair,432 native/864 compiled comparisons zero errors;uncut earlier NULL-record rejection;native branch check subsequently made explicit
+results/proto-acpi-name-length-20261014-04,host control codegen,new NULL guard made original alloca non-entry;fixed allocation moved to physical entry;no KVM
+results/proto-acpi-name-length-20261014-05,final separate KVM pair,432 native/864 compiled comparisons zero errors;guarded uncut loop refusal

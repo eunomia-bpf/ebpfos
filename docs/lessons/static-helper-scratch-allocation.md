@@ -186,3 +186,15 @@ falls 819/917→792/890 with unchanged budgets. Only the loop machine body chang
 This is private transport layout, not permission to narrow source temporaries.
 The repeated successful guest run adds no corpus coverage; the storage series
 ends here in favor of the real nofault-copy compiler barrier.
+
+The [October 14 ACPI name parser/CSVs](../../experiments/proto/acpi-name-length-verified-steps/analysis.md)
+repeats the placement trap while repairing its negative control. Adding the
+cut form's NULL guard to the uncut fixture displaces its original eight-byte
+alloca from the physical entry; LLVM BPF codegen refuses
+`unsupported dynamic stack allocation` before KVM in
+`results/proto-acpi-name-length-20261014-04/`. Move only that original static
+object into the new entry, keeping source lifetime/address effects on their
+original path. Final `-05/` reaches the real uncut jump limit and matches432
+originals/864 compiled comparisons. Native and admitted step/group executable
+sections remain identical to the preceding passing pair; no storage encoding,
+source bound or verifier budget is changed.

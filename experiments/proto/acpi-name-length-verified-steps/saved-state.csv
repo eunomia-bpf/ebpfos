@@ -1,0 +1,37 @@
+word,bytes,definition,source_spill,original_type
+0,8,info argument,,
+1,8,unused,,
+2,8,unused,,
+3,8,unused,,
+4,8,phase:0 initial;1 parents;2 roots;3 segments;4 complete,,
+5,8,completed void payload zero;sentinel pending,,
+6,8,captured info pointer,capture.v1.reg2mem,ptr
+7,8,initial nesting level,name.bb.2.v1.reg2mem,i32
+8,8,external_name pointer,name.bb.4.v3.reg2mem,ptr
+9,8,num_carats address,name.bb.4.v4.reg2mem,ptr
+10,8,num_segments address,name.bb.4.v5.reg2mem,ptr
+11,8,initial name byte,name.bb.4.v10.reg2mem,i8
+12,8,root-loop next pointer,name.bb.6.v1.reg2mem,ptr
+13,8,root-loop next byte,name.bb.6.v4.reg2mem,i8
+14,8,incremented parent count,name.bb.7.v2.reg2mem,i32
+15,8,parent-loop next pointer,name.bb.7.v6.reg2mem,ptr
+16,8,parent-loop next byte,name.bb.7.v9.reg2mem,i8
+17,8,incremented segment count on dot,name.bb.11.v0.reg2mem,i32
+18,8,next segment byte index,name.bb.12.v1.reg2mem,i32
+19,8,four times final segment count plus four,name.bb.13.v2.reg2mem,i32
+20,8,root cursor PHI,name.bb.6.v0.reg2mem,ptr
+21,8,parent count PHI,name.bb.7.v0.reg2mem,i32
+22,8,parent cursor PHI,name.bb.7.v1.reg2mem,ptr
+23,8,selected postprefix carat count,name.bb.8.v0.reg2mem,i32
+24,8,selected postprefix byte,name.bb.8.v1.reg2mem,i8
+25,8,selected postprefix pointer,name.bb.8.v2.reg2mem,ptr
+26,8,segment count PHI,name.bb.10.v0.reg2mem,i32
+27,8,segment byte-index PHI,name.bb.10.v1.reg2mem,i32
+28,8,segment latch count PHI,name.bb.12.v0.reg2mem,i32
+29,8,segment final count PHI,name.bb.13.v0.reg2mem,i32
+30,8,length subtotal exit PHI,name.bb.14.v0.reg2mem,i32
+31,8,postprefix-pointer PHI reload,name.bb.8.v2.reload.reg2mem,ptr
+32,8,postprefix-count PHI reload,name.bb.8.v0.reload.reg2mem,i32
+33,8,segment-index PHI reload,name.bb.10.v1.reload.reg2mem,i32
+34,8,segment-count PHI reload,name.bb.10.v0.reload.reg2mem,i32
+35,8,segment-latch-count PHI reload,name.bb.12.v0.reload.reg2mem,i32

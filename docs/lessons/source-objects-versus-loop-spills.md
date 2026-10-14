@@ -43,3 +43,15 @@ The first reader attempt in that repair rejects an unbounded map offset at
 183/262 processed instructions. The fixture now uses an exact 32-bit offset
 with truncation rejection for its smaller-than 32-bit array, then passes; this
 is a diagnostic reader calculation, with no pointer or field permission.
+
+The [October 14 ACPI name parser/CSVs](../../experiments/proto/acpi-name-length-verified-steps/README.md)
+uses that unchanged landed `prefixLocal` predicate for a second source body.
+Its original eight-byte stack object and bookkeeping remain on the initial
+path, separately from30 demoted values across three root/parent/segment cuts.
+The conservative record is288 bytes. Separate KVM matches432 native originals
+and864 compiled comparisons, including every one of55360 pending records.
+The postprefix pointer remains distinct from the final scan position, while
+count writes stay before suspension. Stack values remain opaque observations
+at0/all-ones thresholds, not numerical cross-guest equality or live-pointer
+authority. Raw `results/proto-acpi-name-length-20261014-05/` retains that scope;
+no product predicate, original admission or live replacement gain is added.

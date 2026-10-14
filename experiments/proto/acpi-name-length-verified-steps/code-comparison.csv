@@ -1,0 +1,11 @@
+object,section,bytes,attempt03_to05
+1.o,.text,4032,identical
+1.o,.rel.text,640,identical
+1.o,syscall,32,identical
+1.o,.relsyscall,32,identical
+16.o,.text,4536,identical
+16.o,.rel.text,896,identical
+16.o,syscall,32,identical
+16.o,.relsyscall,32,identical
+native.o,.text,834,identical
+native.o,.rela.text,528,identical
