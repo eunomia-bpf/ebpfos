@@ -4,6 +4,16 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [native ABI export composition/CSVs](../../experiments/p-asm-files/native-adapter-compose-20261014.md)
+finds17 previously verified V interfaces absent from P's newer registry.
+Replay their existing exporters on current retained members, preserving993
+original functions and P's later private exports. Registration alone does not
+adapt a wide C call to BPF's five registers.36 root pairs compile1→8 with no
+losses; all5,577 prior and17 contributed graphs match. Raw
+`results/p-native-adapter-compose-20261014/` retains the complete group;
+original admission stays WK pending. Earlier159-path prioritization is corrected
+to the actual125 leading memberships in WK181433Z.
+
 The [original-C retention bulk/CSVs](../../experiments/p-asm-files/native-retain-frontier-20261014.md)
 finds that registration and import readiness differ: full C prototypes expose
 20 caller compilation losses against optimized source ABIs. Eleven source

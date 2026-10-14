@@ -4,6 +4,16 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native ABI export composition/CSVs](native-adapter-compose-20261014.md):
+17 interfaces (15 packets/2 results),10 current members/993 original functions
+unchanged. Leading entries125 overlapping WK181433Z BusyBox paths;
+36 affected roots compile1→8 (+7), no losses; admissions WK pending.
+KVM5,594 IDs/register0/script0; all5,577 prior and17 contributed graphs match.
+Existing V differential families reused; no entry tests or new KOperation.
+WK `.build/p-native-adapter-compose-20261014/image` SHAa7dcea679b9c,
+`native-adapter-compose-20261014.def`; capture preserves previous registrations.
+P owns167 unresolved bindings/63 ABI stops; SC keeps indirect targets.
+
 [Unused formals in retained providers/CSVs](native-live-retain-20261014.md):
 complete11-entry group on124 overlapping WK181433Z BusyBox paths;
 3 usable interfaces,8 ABI barriers. Four callers compile4→4, gain/loss0,

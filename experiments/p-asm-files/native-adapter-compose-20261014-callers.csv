@@ -1,0 +1,37 @@
+function,before_compiled,after_compiled,before_stop,after_stop,after_message
+__free_frozen_pages,False,False,types,types,LLVM ERROR: native function __traceiter_mm_page_free: unmaterialized native function address in global initializer __tracepoint_mm_page_free
+__get_unmapped_area,False,False,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__get_vm_area_node,False,False,codegen,native-boundary,LLVM ERROR: native-set alloc_vmap_area: source ABI differs from matching-image FUNC_PROTO
+__kmalloc_cache_node_noprof,False,False,types,types,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+__kmalloc_cache_noprof,False,False,types,types,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+__kmalloc_node_noprof,False,False,types,types,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+__kmalloc_node_track_caller_noprof,False,False,types,types,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+__kmalloc_noprof,False,False,types,types,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+__kvmalloc_node_noprof,False,False,native-boundary,native-boundary,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+__vm_munmap,False,False,types,native-boundary,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_mmap,False,True,codegen,compiled,
+atime_needs_update,True,True,compiled,compiled,
+check_brk_limits,False,True,codegen,compiled,
+create_pipe_files,False,False,native-boundary,types,LLVM ERROR: native function pipe_poll: unmaterialized native function address in global initializer pipeanon_fops
+do_mmap,False,False,codegen,codegen,"error: kernel-src/mm/mmap.c:560:9: in function do_mmap i64 (ptr, ptr, ptr, i64, ptr): 0x61abe3598820: i64 = GlobalAddress<ptr @mmap_region> 0, kernel-src/mm/mmap.c:560:9 too many arguments"
+elf_load,False,True,codegen,compiled,
+free_unref_folios,False,False,types,types,LLVM ERROR: native function __traceiter_mm_page_free: unmaterialized native function address in global initializer __tracepoint_mm_page_free
+get_arg_page,False,False,types,native-boundary,LLVM ERROR: native-set get_user_pages_remote: source ABI differs from matching-image FUNC_PROTO
+get_page_from_freelist,False,False,types,native-boundary,LLVM ERROR: native-set __rmqueue_pcplist: source ABI differs from matching-image FUNC_PROTO
+get_user_pages_remote,False,False,types,native-boundary,LLVM ERROR: native-set __get_user_pages: source ABI differs from matching-image FUNC_PROTO
+inode_update_time,False,True,native-boundary,compiled,
+ksys_mmap_pgoff,False,True,codegen,compiled,
+load_elf_binary,False,False,native-boundary,native-boundary,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO
+map_vdso,False,False,types,native-boundary,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+mm_get_unmapped_area_vmflags,False,False,codegen,codegen,"error: kernel-src/mm/mmap.c:809:9: in function mm_get_unmapped_area_vmflags i64 (ptr, i64, i64, i64, ptr): 0x63e41d1e4da0: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/mm/mmap.c:809:9 too many arguments"
+mmap_action_complete,False,False,native-boundary,native-boundary,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+mprotect_fixup,False,False,codegen,native-boundary,LLVM ERROR: native-set vma_modify_flags: source ABI differs from matching-image FUNC_PROTO
+notify_change,False,False,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+proc_pid_make_inode,False,True,native-boundary,compiled,
+setattr_copy,False,False,native-boundary,native-boundary,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+shmem_get_inode,False,False,native-boundary,types,LLVM ERROR: native function pipe_poll: unmaterialized native function address in global initializer pipefifo_fops
+shmem_get_unmapped_area,False,True,codegen,compiled,
+shmem_symlink,False,False,native-boundary,native-boundary,LLVM ERROR: native-set shmem_get_inode: source ABI differs from matching-image FUNC_PROTO
+simple_offset_add,False,False,codegen,native-boundary,LLVM ERROR: native-set mtree_alloc_cyclic: source ABI differs from matching-image FUNC_PROTO
+vm_brk_flags,False,False,native-boundary,native-boundary,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+vm_mmap_pgoff,False,False,types,native-boundary,LLVM ERROR: native-set do_mmap: source ABI differs from matching-image FUNC_PROTO
