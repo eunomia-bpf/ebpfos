@@ -1,0 +1,31 @@
+function,before_compiled,after_compiled,before_stop,after_stop,after_message
+__init_page_from_nid,True,True,compiled,compiled,
+acpi_disable_wakeup_device_power,True,True,compiled,compiled,
+alloc_buffer,True,True,compiled,compiled,
+cpuhp_smt_disable,True,True,compiled,compiled,
+cpuhp_smt_enable,True,True,compiled,compiled,
+cpupri_find,True,True,compiled,compiled,
+devres_release_group,True,True,compiled,compiled,
+do_initcall_level,False,False,types,types,LLVM ERROR: native function __traceiter_initcall_level: unmaterialized native function address in global initializer __tracepoint_initcall_level
+do_one_initcall,False,False,types,types,LLVM ERROR: native function __traceiter_initcall_start: unmaterialized native function address in global initializer __tracepoint_initcall_start
+do_pre_smp_initcalls,False,False,types,types,LLVM ERROR: native function __traceiter_initcall_level: unmaterialized native function address in global initializer __tracepoint_initcall_level
+find_lowest_rq,True,True,compiled,compiled,
+ftrace_run_stop_machine,True,True,compiled,compiled,
+init_pageblock_migratetype,True,True,compiled,compiled,
+list_lru_walk_node,True,True,compiled,compiled,
+list_lru_walk_one,True,True,compiled,compiled,
+list_lru_walk_one_irq,True,True,compiled,compiled,
+memmap_init_range,True,True,compiled,compiled,
+memmap_init_reserved_range,True,True,compiled,compiled,
+move_freepages_block,True,True,compiled,compiled,
+mp_alloc_timer_irq,True,True,compiled,compiled,
+rb_allocate_cpu_buffer,True,True,compiled,compiled,
+ring_buffer_alloc_read_page,True,True,compiled,compiled,
+scan_shadow_nodes,True,True,compiled,compiled,
+smp_shutdown_nonboot_cpus,True,True,compiled,compiled,
+stop_core_cpuslocked,True,True,compiled,compiled,
+stop_machine_cpuslocked,False,False,types,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+stop_machine_from_inactive_cpu,True,True,compiled,compiled,
+timer_list_show,False,False,native-boundary,native-boundary,LLVM ERROR: native-set SEQ_printf: source ABI differs from matching-image FUNC_PROTO
+unreserve_highatomic_pageblock,True,True,compiled,compiled,
+wakeup_preempt_rt,True,True,compiled,compiled,

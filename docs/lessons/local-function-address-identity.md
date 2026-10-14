@@ -4,6 +4,14 @@ Instrumenting a native runtime can renumber local LLVM functions. Reusing a nume
 
 ## What happened
 
+The [original-C retention bulk/CSVs](../../experiments/p-asm-files/native-retain-frontier-20261014.md)
+keeps public providers under their original external names while private bodies
+receive unit namespaces.13 generic controls cover source origins, public-name
+preservation and complete six-argument metadata; the call checker still limits
+BPF arguments.62 candidates produce37 registered providers with25 refusals.
+Raw `results/p-native-retain-frontier-20261014/` preserves actual source/member
+selection and post-LTO inventory. No body-entry or differential claim.
+
 The [retained-member bulk/CSVs](../../experiments/p-asm-files/native-retained-aliases-20261014.md)
 resolves9 previously unmatched source candidates through the exact prior archive
 replacement recipes, preserving older exports. Three complete providers register;

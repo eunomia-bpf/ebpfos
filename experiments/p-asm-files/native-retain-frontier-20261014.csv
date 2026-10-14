@@ -1,0 +1,63 @@
+function,native_symbol,relative_unit,exported_name,status,reason,source_import,arguments,busybox_paths
+alloc_isa_irq_from_domain,alloc_isa_irq_from_domain,arch/x86/kernel/apic/io_apic.c,__ebpfos_native_unit_ed56c4b8b1ff_alloc_isa_irq_from_domain,selected,,withheld: optimized source ABI differs from full C prototype,5,124
+replace_pin_at_irq_node,replace_pin_at_irq_node,arch/x86/kernel/apic/io_apic.c,__ebpfos_native_unit_ed56c4b8b1ff_replace_pin_at_irq_node,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,6,124
+cpu_show_common,cpu_show_common,arch/x86/kernel/cpu/bugs.c,__ebpfos_native_unit_17bd24a7a785_cpu_show_common,selected,,bound,4,124
+first_valid_pfn,first_valid_pfn,arch/x86/mm/ioremap.c,__ebpfos_native_unit_6608a3d80ed8_first_valid_pfn,selected,,bound,2,124
+acpi_ns_check_package_list,acpi_ns_check_package_list,drivers/acpi/acpica/nsprepkg.c,__ebpfos_native_unit_7a76f865557d_acpi_ns_check_package_list,refused,post-LTO: no unique FUNC prototype in linked BTF,,4,124
+acpi_power_off.17496,acpi_power_off,drivers/acpi/power.c,__ebpfos_native_unit_132306d72af6_acpi_power_off,selected,,bound,1,124
+remove_nodes,remove_nodes,drivers/base/devres.c,__ebpfos_native_unit_6d5f5aff07e7_remove_nodes,selected,,withheld: optimized source ABI differs from full C prototype,4,124
+__do_trace_cpu_idle.24438,__do_trace_cpu_idle,drivers/cpuidle/cpuidle.c,__ebpfos_native_unit_0fdddf3e97bc___do_trace_cpu_idle,selected,,bound,2,124
+trace_cpu_idle.24437,trace_cpu_idle,drivers/cpuidle/cpuidle.c,__ebpfos_native_unit_0fdddf3e97bc_trace_cpu_idle,selected,,bound,2,124
+alps_report_mt_data,alps_report_mt_data,drivers/input/mouse/alps.c,__ebpfos_native_unit_8c39fc7c3589_alps_report_mt_data,selected,,bound,2,4
+do_move_mount,do_move_mount,fs/namespace.c,__ebpfos_native_unit_26b064824bfa_do_move_mount,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+m_next,m_next,fs/namespace.c,__ebpfos_native_unit_26b064824bfa_m_next,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+m_start,m_start,fs/namespace.c,__ebpfos_native_unit_26b064824bfa_m_start,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+m_stop,m_stop,fs/namespace.c,__ebpfos_native_unit_26b064824bfa_m_stop,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+mmap_read_unlock.15622,mmap_read_unlock,fs/proc/base.c,__ebpfos_native_unit_0877705e2568_mmap_read_unlock,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+mmap_read_unlock.15496,mmap_read_unlock,fs/proc/task_mmu.c,__ebpfos_native_unit_cb79e2d6ea6f_mmap_read_unlock,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+mmap_write_unlock.15495,mmap_write_unlock,fs/proc/task_mmu.c,__ebpfos_native_unit_cb79e2d6ea6f_mmap_write_unlock,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+__do_trace_initcall_finish,__do_trace_initcall_finish,init/main.c,__ebpfos_native_unit_1d14a574e857___do_trace_initcall_finish,selected,,bound,2,124
+__do_trace_initcall_level,__do_trace_initcall_level,init/main.c,__ebpfos_native_unit_1d14a574e857___do_trace_initcall_level,selected,,bound,1,124
+__do_trace_initcall_start,__do_trace_initcall_start,init/main.c,__ebpfos_native_unit_1d14a574e857___do_trace_initcall_start,selected,,bound,1,124
+_cpu_down,_cpu_down,kernel/cpu.c,__ebpfos_native_unit_52e4b09f63a0__cpu_down,selected,,withheld: optimized source ABI differs from full C prototype,3,124
+_cpu_up,_cpu_up,kernel/cpu.c,__ebpfos_native_unit_52e4b09f63a0__cpu_up,selected,,withheld: optimized source ABI differs from full C prototype,3,124
+__perf_pmu_remove,__perf_pmu_remove,kernel/events/core.c,__ebpfos_native_unit_23af3b843c74___perf_pmu_remove,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+event_function.11313,event_function,kernel/events/core.c,__ebpfos_native_unit_23af3b843c74_event_function,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+visit_groups_merge,visit_groups_merge,kernel/events/core.c,__ebpfos_native_unit_23af3b843c74_visit_groups_merge,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+alloc_name,alloc_name,kernel/irq/irqdomain.c,__ebpfos_native_unit_f16237e50663_alloc_name,selected,,bound,3,124
+__do_trace_contention_begin,__do_trace_contention_begin,kernel/locking/mutex.c,__ebpfos_native_unit_a3b5dc4cb485___do_trace_contention_begin,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+__do_trace_contention_end,__do_trace_contention_end,kernel/locking/mutex.c,__ebpfos_native_unit_a3b5dc4cb485___do_trace_contention_end,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+__do_trace_contention_begin.5457,__do_trace_contention_begin,kernel/locking/percpu-rwsem.c,__ebpfos_native_unit_ae18ef8158aa___do_trace_contention_begin,selected,,bound,2,124
+__do_trace_contention_end.5458,__do_trace_contention_end,kernel/locking/percpu-rwsem.c,__ebpfos_native_unit_ae18ef8158aa___do_trace_contention_end,selected,,bound,2,124
+__do_trace_contention_begin.5522,__do_trace_contention_begin,kernel/locking/qrwlock.c,__ebpfos_native_unit_524ff505bb9b___do_trace_contention_begin,selected,,bound,2,124
+__do_trace_contention_end.5523,__do_trace_contention_end,kernel/locking/qrwlock.c,__ebpfos_native_unit_524ff505bb9b___do_trace_contention_end,selected,,bound,2,124
+__do_trace_contention_begin.5427,__do_trace_contention_begin,kernel/locking/semaphore.c,__ebpfos_native_unit_87ffcff41867___do_trace_contention_begin,selected,,bound,2,124
+__do_trace_contention_end.5428,__do_trace_contention_end,kernel/locking/semaphore.c,__ebpfos_native_unit_87ffcff41867___do_trace_contention_end,selected,,bound,2,124
+__do_trace_cpu_idle,__do_trace_cpu_idle,kernel/sched/build_policy.c,__ebpfos_native_unit_1ba232f83f37___do_trace_cpu_idle,selected,,bound,2,124
+task_rq_unlock.4934,task_rq_unlock,kernel/sched/build_policy.c,__ebpfos_native_unit_1ba232f83f37_task_rq_unlock,selected,,bound,3,124
+trace_cpu_idle,trace_cpu_idle,kernel/sched/build_policy.c,__ebpfos_native_unit_1ba232f83f37_trace_cpu_idle,selected,,bound,2,124
+cpupri_find_fitness,cpupri_find_fitness,kernel/sched/build_utility.c,cpupri_find_fitness,refused,post-LTO: no unique FUNC prototype in linked BTF,,4,124
+task_rq_unlock,task_rq_unlock,kernel/sched/core.c,__ebpfos_native_unit_cc1a82129952_task_rq_unlock,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+__do_trace_ipi_send_cpu.7212,__do_trace_ipi_send_cpu,kernel/smp.c,__ebpfos_native_unit_e4c238a75e79___do_trace_ipi_send_cpu,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+queue_stop_cpus_work,queue_stop_cpus_work,kernel/stop_machine.c,__ebpfos_native_unit_749872de2358_queue_stop_cpus_work,selected,,withheld: optimized source ABI differs from full C prototype,4,124
+stop_cpus,stop_cpus,kernel/stop_machine.c,__ebpfos_native_unit_749872de2358_stop_cpus,selected,,withheld: optimized source ABI differs from full C prototype,3,124
+tk_setup_internals,tk_setup_internals,kernel/time/timekeeping.c,__ebpfos_native_unit_2278494fe0e3_tk_setup_internals,refused,retained member already contains prior exports; original-unit replay is not applied,,,124
+print_cpu.6970,print_cpu,kernel/time/timer_list.c,__ebpfos_native_unit_dbb7b1eafba0_print_cpu,selected,,bound,3,124
+alloc_cpu_data,alloc_cpu_data,kernel/trace/ring_buffer.c,__ebpfos_native_unit_446a57a3a878_alloc_cpu_data,selected,,withheld: optimized source ABI differs from full C prototype,2,124
+rb_range_buffer,rb_range_buffer,kernel/trace/ring_buffer.c,__ebpfos_native_unit_446a57a3a878_rb_range_buffer,selected,,withheld: optimized source ABI differs from full C prototype,2,124
+rb_range_meta,rb_range_meta,kernel/trace/ring_buffer.c,__ebpfos_native_unit_446a57a3a878_rb_range_meta,selected,,withheld: optimized source ABI differs from full C prototype,3,124
+print_array,print_array,kernel/trace/trace_output.c,__ebpfos_native_unit_d7962d480d65_print_array,selected,,bound,3,124
+find_fetch_type,find_fetch_type,kernel/trace/trace_probe.c,__ebpfos_native_unit_3f3195ea219d_find_fetch_type,refused,post-LTO: no unique FUNC prototype in linked BTF,,2,124
+parse_probe_arg,parse_probe_arg,kernel/trace/trace_probe.c,__ebpfos_native_unit_3f3195ea219d_parse_probe_arg,selected,,bound,5,124
+fetch_store_strlen.8814,fetch_store_strlen,kernel/trace/trace_uprobe.c,__ebpfos_native_unit_582c348ac6dd_fetch_store_strlen,selected,,bound,1,124
+process_fetch_insn,process_fetch_insn,kernel/trace/trace_uprobe.c,__ebpfos_native_unit_582c348ac6dd_process_fetch_insn,selected,,bound,5,124
+llc_populate_cpu_shard_id,llc_populate_cpu_shard_id,kernel/workqueue.c,__ebpfos_native_unit_c8c8fcffa13a_llc_populate_cpu_shard_id,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,3,124
+__list_lru_walk_one,__list_lru_walk_one,mm/list_lru.c,__ebpfos_native_unit_54e0450de0ff___list_lru_walk_one,selected,,withheld: optimized source ABI differs from full C prototype,7,124
+__memblock_find_range_bottom_up,__memblock_find_range_bottom_up,mm/memblock.c,__ebpfos_native_unit_706978dfdc72___memblock_find_range_bottom_up,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,6,124
+__memblock_find_range_top_down,__memblock_find_range_top_down,mm/memblock.c,__ebpfos_native_unit_706978dfdc72___memblock_find_range_top_down,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,6,124
+first_valid_pfn.13795,first_valid_pfn,mm/memblock.c,__ebpfos_native_unit_706978dfdc72_first_valid_pfn,selected,,bound,2,124
+memblock_add_range,memblock_add_range,mm/memblock.c,__ebpfos_native_unit_706978dfdc72_memblock_add_range,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,5,124
+memblock_find_in_range_node,memblock_find_in_range_node,mm/memblock.c,__ebpfos_native_unit_706978dfdc72_memblock_find_in_range_node,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,6,124
+memblock_insert_region,memblock_insert_region,mm/memblock.c,__ebpfos_native_unit_706978dfdc72_memblock_insert_region,refused,"not live executable code (data, zero extent, or init/exit lifetime)",,6,124
+__set_pfnblock_flags_mask,__set_pfnblock_flags_mask,mm/page_alloc.c,__ebpfos_native_unit_cef95765dfd7___set_pfnblock_flags_mask,selected,,withheld: optimized source ABI differs from full C prototype,4,124
+set_ps_flags,set_ps_flags,mm/util.c,__ebpfos_native_unit_fa19cdd9c336_set_ps_flags,selected,,bound,3,124

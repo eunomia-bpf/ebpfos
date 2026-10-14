@@ -73,8 +73,11 @@ int main(int argc,char **argv) {
     if(split.second.empty() || split.second.contains('\t'))return 2;
     auto *body=module->getFunction(split.first);json::Object row{{"original",split.first.str()},{"native_symbol",split.second.str()}};
     auto *scope=body?body->getSubprogram():nullptr;
-    bool supported=body && !body->isDeclaration() && body->hasLocalLinkage() && !body->isVarArg() &&
-      body->getCallingConv()==CallingConv::C && body->arg_size()<=5 && scope && scope->getType() &&
+    // An original public C function must keep the name used by other units.
+    // Retention can recover its missing BTF without making a private alias.
+    bool publicName=source && body && body->hasExternalLinkage() && split.first==split.second;
+    bool supported=body && !body->isDeclaration() && (body->hasLocalLinkage() || publicName) && !body->isVarArg() &&
+      body->getCallingConv()==CallingConv::C && (source || body->arg_size()<=5) && scope && scope->getType() &&
       scope->getName()==split.first && scope->getType()->getTypeArray().size()==body->arg_size()+1 &&
       !body->hasFnAttribute(Attribute::Naked);
     auto word=[](Type*t){return t->isPointerTy()||(t->isIntegerTy()&&t->getIntegerBitWidth()<=64);};
@@ -83,7 +86,8 @@ int main(int argc,char **argv) {
     if(!supported || !origin){row["status"]="refused";row["reason"]=origin ?
       "no private original C body with a complete register prototype" : "owning C unit or definition differs from original source";}
     else{
-      if(module->getNamedValue(split.second)){errs()<<"native export collision\n";return 1;}
+      if(module->getNamedValue(split.second) && module->getNamedValue(split.second)!=body){errs()<<"native export collision\n";return 1;}
+      if(!publicName) {
       body->setName(split.second);body->setLinkage(GlobalValue::ExternalLinkage);body->setVisibility(GlobalValue::DefaultVisibility);
       auto *renamed=DISubprogram::getDistinct(context,scope->getScope(),split.second,split.second,
         scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getContainingType(),
@@ -91,6 +95,7 @@ int main(int argc,char **argv) {
         scope->getSPFlags()&~DISubprogram::SPFlagLocalToUnit,scope->getUnit(),scope->getTemplateParams(),
         scope->getDeclaration(),nullptr,scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName());
       ebpfos::rebaseDebugSubprogram(*body,renamed);
+      } else row["original_external_name"]=true;
       if(source)appendToCompilerUsed(*module,{body});
       row["status"]="exported";row["arguments"]=body->arg_size();row["returns_pointer"]=body->getReturnType()->isPointerTy();
     }

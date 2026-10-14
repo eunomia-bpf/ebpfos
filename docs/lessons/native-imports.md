@@ -4,6 +4,20 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [original-C retention bulk/CSVs](../../experiments/p-asm-files/native-retain-frontier-20261014.md)
+finds that registration and import readiness differ: full C prototypes expose
+20 caller compilation losses against optimized source ABIs. Eleven source
+aliases are withheld while retaining all37 native providers and their exact
+flags/contracts;30 caller checks recover25→25, no admission claim. Retain old
+registered bodies defined in each original member before optimization: no
+retention loses `fetch_store_strlen_user`; blanket header-name retention makes
+`native_read_msr_safe` ambiguous. The existing matcher stays strict, and the
+post-LTO inventory refuses3 new missing FUNCs.14 premature pre-link candidate
+rows and37 re-selection tag refusals are withdrawn: the latter incorrectly
+used an old base to reselect already-declared kfuncs. Read their current
+own declarations without replacing flags. Compressed evidence is under
+`results/p-native-retain-frontier-20261014/`, with each invalid arm named.
+
 The [retained-member audit/CSVs](../../experiments/p-asm-files/native-retained-aliases-20261014.md)
 initially stops before comparisons/KVM because definition-dump `entries` contain
 `macro`/`arguments`, whereas mapped `sources` contain `source`/`native`.

@@ -4,6 +4,14 @@ A convenient existing kernel build can have incompatible object layouts when its
 
 ## What happened
 
+The [original-C retention bulk/CSVs](../../experiments/p-asm-files/native-retain-frontier-20261014.md)
+uses newer headers initially, producing two760-byte `x86_pmu` records whose full
+graphs differ; the existing native resolver refuses them. The relevant
+`include/linux/bpf.h` hashes differ from the retained source tree. Replay uses
+the retained image's original source/include tree; all5,537 previous graphs
+then match. Raw `results/p-native-retain-frontier-20261014/` retains both records,
+header hashes and the failed build. Equal sizes do not authorize deduplication.
+
 On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) retained early typed-memory attempts using a NET-enabled L1 build against the NET-disabled canonical cohort. The final control used identical configuration hashes; earlier missing field descriptions are excluded from model verdicts. [The report](../../tests/typed-kernel-memory/README.md) records canonical native `2d3e88d9f`, candidate base `fa4111f7` plus the diagnostic patch, LLVM 18.1.3 and pahole 1.31. Evidence: failed attempts, configs and corrected identities in `results/u-typed-memory-20261010.tar.gz`.
 
 ## Root cause

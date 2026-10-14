@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Original C retention bulk/CSVs](native-retain-frontier-20261014.md):62 candidates,
+37 new native providers;26 ABI-ready aliases,11 self-only/ABI barriers,25 refusals.
+Leading group124 overlapping paths. Owned KVM5,574 IDs/register0/script0;
+all5,537 prior graphs unchanged,37 new word ABIs unchanged;13 generic controls.
+30 affected callers compile25→25, all20 initial losses recover; admission WK pending.
+WK `.build/p-native-retain-frontier-20261014/image-usable` SHA177602bd52b6,
+`native-retain-frontier-20261014.def`; capture separate. SC keeps code values/
+indirect sets; V/P keep source ABI/extent work. No per-entry test or new KOperation.
+
 [Retained-member provider bulk/CSVs](native-retained-aliases-20261014.md):
 complete9-name/5-unit group on124 overlapping WK163005Z BusyBox paths;
 3 complete original providers register,6 refusals stay. Owned KVM5,537 IDs/
