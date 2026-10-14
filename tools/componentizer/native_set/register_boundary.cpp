@@ -125,7 +125,8 @@ int main(int argc, char **argv) {
     else if (existing.count(name)) {
       auto mapped = baseList.sources.find(source);
       if (mapped != baseList.sources.end() && mapped->second != name) {
-        row["status"] = "failed"; row["reason"] = "source already binds another native symbol"; ++failed;
+        row["status"] = "failed"; row["reason"] = "source already binds another native symbol";
+        row["reasons"] = json::Array{"source already binds another native symbol"}; ++failed;
       } else {
         if (mapped == baseList.sources.end())
           out << "NATIVE_ALIAS(" << formatv("{0}", json::Value(source)).str() << ", " << name << ")\n";
@@ -133,18 +134,28 @@ int main(int argc, char **argv) {
       }
     }
     else {
-      if (!std::regex_match(name, identifier)) why = "symbol needs an import alias";
-      else if (ids.empty()) why = "no original BTF FUNC prototype (missing or inline-only)";
-      else if (ids.size() != 1) why = "ambiguous original BTF FUNC prototype";
+      // Eligibility failures overlap. A symbol spelling cannot establish a
+      // prototype or executable body, so retain every failed condition.
+      json::Array reasons;
+      auto reject = [&](StringRef reason) {
+        if (!why.empty()) why += "; ";
+        why += reason.str(); reasons.push_back(reason.str());
+      };
+      if (ids.empty()) reject("no original BTF FUNC prototype (missing or inline-only)");
+      else if (ids.size() != 1) reject("ambiguous original BTF FUNC prototype");
       else if (!image.type(image.type(ids.front())->type) ||
                !btf_is_func_proto(image.type(image.type(ids.front())->type)))
-        why = "invalid original FUNC_PROTO";
+        reject("invalid original FUNC_PROTO");
       else if (originalKfuncs.count(ids.front()))
-        why = "existing kfunc flags must be retained by its original registration";
-      else if (!code.count(name)) why = "no original executable symbol (missing or inline-only)";
-      else if (code[name].count != 1) why = "ambiguous original executable symbol";
-      else if (!code[name].live) why = "not live executable code (data, zero extent, or init/exit lifetime)";
-      if (!why.empty()) { row["status"] = "failed"; row["reason"] = why; ++failed; }
+        reject("existing kfunc flags must be retained by its original registration");
+      if (!code.count(name)) reject("no original executable symbol (missing or inline-only)");
+      else if (code[name].count != 1) reject("ambiguous original executable symbol");
+      else if (!code[name].live) reject("not live executable code (data, zero extent, or init/exit lifetime)");
+      if (!std::regex_match(name, identifier)) reject("symbol needs an import alias");
+      if (!why.empty()) {
+        row["status"] = "failed"; row["reason"] = why;
+        row["reasons"] = std::move(reasons); ++failed;
+      }
       else {
         unsigned proto = image.type(ids.front())->type;
         auto *p = image.type(proto);

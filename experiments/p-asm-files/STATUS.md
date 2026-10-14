@@ -4,6 +4,11 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Boundary reasons/CSV](boundary-reasons-20261014.md): all **97 unavailable**
+entries lack exact BTF prototypes; 61 also lack code and 15 also need aliases.
+Generic host controls pass; generated definition and image unchanged, **no
+new registration or admission claim**. WK's 1,012-function check remains pending.
+
 [Open BusyBox boundary/CSV](busybox-open-20261014.md): **1,480 requested**, **1,383
 provided** (1,338 new / 45 existing), **97 unavailable** with reasons. One image
 registers 1,524 distinct IDs in bounded, owned KVM. Generic allocation supports

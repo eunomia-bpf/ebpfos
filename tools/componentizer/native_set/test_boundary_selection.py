@@ -51,6 +51,8 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) void original_kfunc(void) {}
         assert rows['many']['call_limit'] == 'more than five BPF argument registers'
         assert 'init/exit lifetime' in rows['freed']['reason']
         assert 'original registration' in rows['original_kfunc']['reason']
+        assert len(rows['bad.name']['reasons']) == 3
+        assert rows['bad.name']['reasons'][0].startswith('no original BTF FUNC')
         definition = (w / 'out.def').read_text()
         assert definition.count('NATIVE_FUNCTION(') == 5004
         assert 'NATIVE_FUNCTION("pointer", pointer, KF_DESTRUCTIVE | KF_RET_NULL)' in definition
@@ -91,6 +93,7 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) void original_kfunc(void) {}
         assert result['failed'] == 2
         assert 'ambiguous' in result['entries'][0]['reason']
         assert 'executable symbol' in result['entries'][1]['reason']
+        assert len(result['entries'][0]['reasons']) == len(result['entries'][1]['reasons']) == 1
         print('ambiguous BTF and missing original code refused PASS')
 
 

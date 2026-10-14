@@ -34,3 +34,7 @@ It includes initial failed image preparation (archive suffix and obsolete
 `KF_TRUSTED_ARGS`), unavailable clang ASan runtimes, corrected host checks,
 selection, image build, ID/FUNC_PROTO readback and the registration boot.
 The exploratory 4,096-name metadata selection produced no booted image.
+
+[Complete overlapping reasons](boundary-reasons-20261014.md) supersede the
+first-failure grouping above: all 97 lack exact BTF prototypes, 61 also lack
+code, and 15 also need aliases. Registration definition and image are unchanged.

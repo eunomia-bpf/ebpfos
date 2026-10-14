@@ -31,3 +31,15 @@ rejections. Original source placement does not itself supply a typed native
 export, so no binding, value or ownership is guessed. Four other callers retain
 real compiled-dependency obligations. Raw full triplets and the comparable
 seven compiler pairs remain in `results/p-native-iret-callers-20261013/`.
+
+## Native eligibility conditions overlap, 2026-10-14
+
+The [P boundary correction/CSV](../../experiments/p-asm-files/boundary-reasons-20261014.md)
+finds that all 15 spelling-first alias refusals also lack exact BTF FUNC
+prototypes. All 97 unavailable entries lack prototypes; 61 additionally lack
+code. The bulk selector now retains every failed eligibility condition, so
+renaming cannot be mistaken for completing the native binding. These counts
+overlap and are not independent failure totals. Raw host diagnostics:
+`results/p-boundary-reasons-20261014/`. The 5,009-row generic controls pass,
+and the 1,480-request definition is byte-identical; no image, contract or
+admission changes follow from this reporting correction.

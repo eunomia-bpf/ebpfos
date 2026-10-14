@@ -1,0 +1,103 @@
+row_type,function,busybox_paths,missing_btf,missing_code,needs_alias,reason,value,verdict
+unavailable,__ebpfos_direct_varargs__printk,40,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,slab_alloc_node,9,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_asm_role___put_user_4_u_s_,6,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs_logfc,5,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,shmem_get_folio_gfp,4,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__do_trace_x86_fpu_regs_activated,3,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs__dev_warn,3,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__do_trace_ipi_send_cpu,2,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,2,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_asm_role___get_user_nocheck_8_u_,2,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_rss_stat,2,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_134,2,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_151,2,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs__dev_err,2,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__free_slab,2,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__get_user_8,2,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,flush_sigqueue_mask,2,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,mmap_write_unlock.13340,2,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,perf_event_exit_event,2,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,set_root.14227,2,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__do_trace_contention_begin.5500,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__do_trace_contention_end.5501,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__do_trace_ipi_send_cpu.7212,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__do_trace_irq_handler_entry,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__do_trace_irq_handler_exit,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__do_trace_pelt_cfs_tp,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__do_trace_pelt_cfs_tp.4967,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__do_trace_x86_fpu_regs_activated.1377,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__do_trace_x86_fpu_regs_deactivated.1364,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,__ebpfos_asm_role___get_user_1_u_,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_asm_role___get_user_8_u_,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_asm_role___get_user_nocheck_4_u_,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_asm_role___put_user_nocheck_4_u_s_,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_csd_queue_cpu,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_hrtimer_expire_entry,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_hrtimer_expire_exit,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_sched_set_state_tp,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_softirq_entry,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_softirq_exit,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_bound_tp_func_timer_cancel,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_122,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_123,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_124,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_125,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_135,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_136,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_137,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_138,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_139,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_140,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_141,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_148,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_152,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_153,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_154,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_157,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_158,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_160,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_170,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_171,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_173,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_43,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_53,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_63,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_64,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_callback_65,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs__dev_info,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs_kasprintf,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs_panic,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs_scnprintf,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_direct_varargs_sprintf,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__ebpfos_dispatch_3,1,1,1,0,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only),,failed eligibility
+unavailable,__sched_fork,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,__timekeeping_advance,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,blake2s_compress_avx512,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,blake2s_compress_ssse3,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,class_fd_prepare_destructor,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,cpu_util,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,crng_fast_key_erasure,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,do_change_type,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,file_tty_write,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,inherit_task_group,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,llist_add.15339,1,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,mmap_read_unlock,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,mmap_read_unlock.13258,1,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,mmap_write_unlock,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,mmap_write_unlock.13622,1,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,pcpu_block_refresh_hint,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,pmd_lock,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,preload_this_cpu_lock,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,ptrace_report_syscall_exit.1307,1,1,0,1,no original BTF FUNC prototype (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,put_task_struct,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,rht_unlock.15334,1,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,timekeeping_update_from_shadow,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,va_alloc,1,1,0,0,no original BTF FUNC prototype (missing or inline-only),,failed eligibility
+unavailable,vma_end_read.13207,1,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+unavailable,vma_end_read.13255,1,1,1,1,no original BTF FUNC prototype (missing or inline-only); no original executable symbol (missing or inline-only); symbol needs an import alias,,failed eligibility
+control,metadata_requests,,,,,,1480,1338 selected; 45 existing; 97 failed
+control,generic_host_rows,,,,,,5009,PASS
+control,native_definition_equal,,,,,,1,byte-identical
+control,new_native_registrations,,,,,,0,unchanged
+control,new_kvm_guests,,,,,,0,not run
