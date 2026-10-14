@@ -1,0 +1,549 @@
+member,line_in_preview,record,key,value
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,.length,2
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[0].load_id,315149
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[0].function,uuid_parse
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[0].arm,one-byte
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[0].sha256,6f9476952f9b8b0b2b315d959985f7c1892452fad753caea62abbbe83ce0f08c
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[1].load_id,415149
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[1].function,uuid_parse
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[1].arm,null
+v-contract-regressions-20261014/objects-controls.json.gz,0,json,[1].sha256,e1cf828f78e5a8050411eeebed9c55393d5dc274deeb3d4d06791af9d22fa93a
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,entry,observe_bytes
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,paired_cases,2048
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,differences,0
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,writer_address_input_mask,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,scalar_input_limit,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,observation_start,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,observation_selector,false
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,writer_view,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,verifier_entry,__wk_btf_6f6273657276655f6279746573
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,distinct_results.length,2048
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,first_argument_range.length,2
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,first_argument_range[0],1
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,first_argument_range[1],64
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,vcpus,4
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,input_seed_stride,1
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,scalar_global_words.length,0
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,linker_map,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,linker_map_sha256,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/record-byte-forward-control.c
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-contract-regressions-20261014/differential-final/source.bc
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,bpf_unit,null
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-contract-regressions-20261014/differential-final/types.bc
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-contract-regressions-20261014/differential-final/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,.length,8
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].label,native-source
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].argv.length,4
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].argv[0],opt-18
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/native.bc
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[0].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].label,bpf-source
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].argv.length,4
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].argv[0],opt-18
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/bpf.bc
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[1].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv.length,8
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[0],opt-18
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-contract-regressions-20261014/subprograms.so
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/bpf.bc
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[6],-o
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/fixed.bc
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[2].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].label,bpf-object
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv.length,7
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[0],llc-18
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/fixed.bc
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[5],-o
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/program.o
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[3].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].label,native-runner
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv.length,8
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[0],clang-18
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[1],-O2
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[2],-static
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/native.bc
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[6],-o
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/native
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[4].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].label,bpf-runner
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv.length,14
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[0],clang-18
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[1],-O2
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[2],-static
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[4],-I
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[6],-I
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[9],-lelf
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[10],-lz
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[12],-o
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/bpf
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[5].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].label,native-kvm
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv.length,16
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[2],-cpu
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[3],host
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[4],-smp
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[5],4
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[6],-m
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[7],1024
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[8],-kernel
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[10],-initrd
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/native-initramfs.gz
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[12],-append
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[14],-nographic
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[6].host_reclaimed,true
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].label,bpf-kvm
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv.length,16
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[2],-cpu
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[3],host
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[4],-smp
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[5],4
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[6],-m
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[7],1024
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[8],-kernel
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[10],-initrd
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution-final/bpf-initramfs.gz
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[12],-append
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[14],-nographic
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].returncode,0
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-contract-regressions-20261014/differential-final/commands.json.gz,0,json,[7].host_reclaimed,true
+v-contract-regressions-20261014/differential-final/stock-verifier.log.gz,3282,observation,text,processed 495 insns (limit 1000000) max_states_per_insn 2 total_states 30 peak_states 30 mark_read 0
+v-contract-regressions-20261014/differential-final/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=12 globals=10 instructions=235
+v-contract-regressions-20261014/differential-final/bpf-kvm.log.gz,13,field,btf,13
+v-contract-regressions-20261014/differential-final/bpf-kvm.log.gz,13,field,functions,12
+v-contract-regressions-20261014/differential-final/bpf-kvm.log.gz,13,field,globals,10
+v-contract-regressions-20261014/differential-final/bpf-kvm.log.gz,13,field,instructions,235
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,.length,9
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].label,native-source
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].argv.length,4
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/native.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[0].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].argv.length,4
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/bpf.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[1].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].label,bpf-argument-types
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv.length,7
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[1],-load-pass-plugin
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/v-contract-regressions-20261014/types.so
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[3],"-passes=ebpfos-btf-call-types,verify"
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/bpf.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[5],-o
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].argv[6],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/argument-types.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[2].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].label,bpf-export-linkage
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv.length,8
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[0],opt-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[2],-load-pass-plugin
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/v-contract-regressions-20261014/subprograms.so
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[5],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/argument-types.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[6],-o
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].argv[7],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/fixed.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[3].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].label,bpf-object
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv.length,7
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[0],llc-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[1],-mtriple=bpf
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[2],-mcpu=v3
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[3],-filetype=obj
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/fixed.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[5],-o
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].argv[6],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/program.o
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[4].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].label,native-runner
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv.length,8
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/native.bc
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[6],-o
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/native
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[5].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].label,bpf-runner
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv.length,14
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[0],clang-18
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[1],-O2
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[2],-static
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[4],-I
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[6],-I
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[9],-lelf
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[10],-lz
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[11],-lzstd
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[12],-o
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].argv[13],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/bpf
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[6].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].label,native-kvm
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv.length,16
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[3],host
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[5],4
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/native-initramfs.gz
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[7].host_reclaimed,true
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].label,bpf-kvm
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv.length,16
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[0],qemu-system-x86_64
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[1],-enable-kvm
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[2],-cpu
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[3],host
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[4],-smp
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[5],4
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[6],-m
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[7],1024
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[8],-kernel
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[10],-initrd
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[11],/workspaces/repository/.build/v-contract-regressions-20261014/differential-execution/bpf-initramfs.gz
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[12],-append
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[14],-nographic
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].argv[15],-no-reboot
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].returncode,0
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].stopped_after_marker,true
+v-contract-regressions-20261014/differential/commands.json.gz,0,json,[8].host_reclaimed,true
+v-contract-regressions-20261014/differential/native-kvm.log.gz,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1092928 (timeout)
+v-contract-regressions-20261014/differential/stock-verifier.log.gz,1732,observation,text,R3 invalid mem access 'scalar'
+v-contract-regressions-20261014/differential/stock-verifier.log.gz,1733,observation,text,processed 202 insns (limit 1000000) max_states_per_insn 1 total_states 18 peak_states 18 mark_read 0
+v-contract-regressions-20261014/differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-contract-regressions-20261014/differential/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-contract-regressions-20261014/differential/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-contract-regressions-20261014/differential/bpf-kvm.log.gz,163,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1093138 (timeout)
+v-contract-regressions-20261014/records.json.gz,0,json,15149.rc,-22
+v-contract-regressions-20261014/records.json.gz,0,json,15149.errno,22
+v-contract-regressions-20261014/records.json.gz,0,json,15149.stage,load
+v-contract-regressions-20261014/records.json.gz,0,json,15149.load_instructions,370
+v-contract-regressions-20261014/records.json.gz,0,json,15149.global_functions,0
+v-contract-regressions-20261014/records.json.gz,0,json,15149.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records.json.gz,0,json,15149.verifier_log_bytes,76282
+v-contract-regressions-20261014/records.json.gz,0,json,15149.verifier_log_full,false
+v-contract-regressions-20261014/records.json.gz,0,json,15149.verifier_log_level,2
+v-contract-regressions-20261014/records.json.gz,0,json,15149.verifier_log,"Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31')
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-contract-regressions-20261014/records.json.gz,0,json,15149.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15149.o'
+"
+v-contract-regressions-20261014/records.json.gz,0,json,115149.rc,-22
+v-contract-regressions-20261014/records.json.gz,0,json,115149.errno,22
+v-contract-regressions-20261014/records.json.gz,0,json,115149.stage,load
+v-contract-regressions-20261014/records.json.gz,0,json,115149.load_instructions,370
+v-contract-regressions-20261014/records.json.gz,0,json,115149.global_functions,0
+v-contract-regressions-20261014/records.json.gz,0,json,115149.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records.json.gz,0,json,115149.verifier_log_bytes,76282
+v-contract-regressions-20261014/records.json.gz,0,json,115149.verifier_log_full,false
+v-contract-regressions-20261014/records.json.gz,0,json,115149.verifier_log_level,2
+v-contract-regressions-20261014/records.json.gz,0,json,115149.verifier_log,"Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31')
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-contract-regressions-20261014/records.json.gz,0,json,115149.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/115149.o'
+"
+v-contract-regressions-20261014/records.json.gz,0,json,15153.rc,-22
+v-contract-regressions-20261014/records.json.gz,0,json,15153.errno,22
+v-contract-regressions-20261014/records.json.gz,0,json,15153.stage,load
+v-contract-regressions-20261014/records.json.gz,0,json,15153.load_instructions,370
+v-contract-regressions-20261014/records.json.gz,0,json,15153.global_functions,0
+v-contract-regressions-20261014/records.json.gz,0,json,15153.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records.json.gz,0,json,15153.verifier_log_bytes,76282
+v-contract-regressions-20261014/records.json.gz,0,json,15153.verifier_log_full,false
+v-contract-regressions-20261014/records.json.gz,0,json,15153.verifier_log_level,2
+v-contract-regressions-20261014/records.json.gz,0,json,15153.verifier_log,"Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30')
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-contract-regressions-20261014/records.json.gz,0,json,15153.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15153.o'
+"
+v-contract-regressions-20261014/records.json.gz,0,json,115153.rc,-22
+v-contract-regressions-20261014/records.json.gz,0,json,115153.errno,22
+v-contract-regressions-20261014/records.json.gz,0,json,115153.stage,load
+v-contract-regressions-20261014/records.json.gz,0,json,115153.load_instructions,370
+v-contract-regressions-20261014/records.json.gz,0,json,115153.global_functions,0
+v-contract-regressions-20261014/records.json.gz,0,json,115153.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records.json.gz,0,json,115153.verifier_log_bytes,76282
+v-contract-regressions-20261014/records.json.gz,0,json,115153.verifier_log_full,false
+v-contract-regressions-20261014/records.json.gz,0,json,115153.verifier_log_level,2
+v-contract-regressions-20261014/records.json.gz,0,json,115153.verifier_log,"Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30')
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-contract-regressions-20261014/records.json.gz,0,json,115153.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/115153.o'
+"
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.rc,0
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.errno,0
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.stage,load
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.load_instructions,358
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.global_functions,5
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.verifier_log_bytes,478477
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.verifier_log_full,false
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.verifier_log_level,2
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.verifier_log,processed 1606 insns (limit 1000000) max_states_per_insn 4 total_states 86 peak_states 55 mark_read 0
+v-contract-regressions-20261014/records-final.json.gz,0,json,215149.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.rc,0
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.errno,0
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.stage,load
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.load_instructions,358
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.global_functions,5
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.verifier_log_bytes,478477
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.verifier_log_full,false
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.verifier_log_level,2
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.verifier_log,processed 1606 insns (limit 1000000) max_states_per_insn 4 total_states 86 peak_states 55 mark_read 0
+v-contract-regressions-20261014/records-final.json.gz,0,json,215153.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+v-contract-regressions-20261014/objects-final.json.gz,0,json,.length,2
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[0].load_id,215149
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[0].function,uuid_parse
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[0].arm,final
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[0].sha256,c1059661b96c12abd30e1dfe62ec9e46141a7fd36c9764bdd56d386eb448cd8e
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[1].load_id,215153
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[1].function,guid_parse
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[1].arm,final
+v-contract-regressions-20261014/objects-final.json.gz,0,json,[1].sha256,5f1e710609114c50009f65ff83d01b5bf03553970012774e02791c99402716a9
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.rc,-22
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.errno,22
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.stage,load
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.load_instructions,370
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.global_functions,0
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.verifier_log_bytes,75596
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.verifier_log_full,false
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.verifier_log_level,2
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.verifier_log,"invalid access to map value, value_size=1 off=0 size=16
+Caller passes invalid args into func#1 ('__wk_btf_757569645f7061727365')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-contract-regressions-20261014/records-controls.json.gz,0,json,315149.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/315149.o'
+"
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.rc,-22
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.errno,22
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.stage,load
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.load_instructions,369
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.global_functions,0
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.verifier_log_capacity,8388608
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.verifier_log_bytes,75451
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.verifier_log_full,false
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.verifier_log_level,2
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_757569645f7061727365')
+processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-contract-regressions-20261014/records-controls.json.gz,0,json,415149.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/415149.o'
+"
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/compiler.tar.gz,37804a911115e55d9acc9f45818456472f6e38709729837f35dfb9585911655f
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/bpf-export-linkage.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/bpf-kvm.log.gz,c99c7c8e7f1f35c5a9afcb5e33bca5a086491b66a08f5e458d8e6319475a6f46
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/bpf-object.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/bpf-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/commands.json.gz,c5a7e3232f272be6d2a30dd392c80d1d40b8ad048150754d4e324e01e582df81
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/comparison.json.gz,830ac739dcdc1b9fa349a6c62ed0ac773f1665c92a90bc6a112053a30feb1b9e
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/native-kvm.log.gz,b4afc5996088dfef0bd1e1858ba1a13791db1b9b494d15a656dfad1468e92a88
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/native-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential-final/stock-verifier.log.gz,b85c5d2c8eab44c712d89807aad6b47632c29e3850038025aa3947aed5a42010
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/bpf-argument-types.log.gz,f9d9dccf8fd1904baf834036e34d852e5c32536568521596397f0603f66eae86
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/bpf-export-linkage.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/bpf-kvm.log.gz,dc730894ea2b4c28eaee358fba44553f678eefa992f90441802130a0a728c972
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/bpf-object.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/bpf-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/bpf-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/commands.json.gz,4fe18d75848e977c8fe4e0598849e70a60601c74d0de11fd6028abc952dff5f1
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/native-kvm.log.gz,52043ba5b44cdf8b576d95c863aa3289b58832f8a059c9a4e29dc7c297e1f3ae
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/native-runner.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/native-source.log.gz,f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/differential/stock-verifier.log.gz,8fb82555768c96fee46f0bf80a8b9cbf2a26a14d2c4e1cb71544886106203cba
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/kvm/1.serial.gz,f64e7d45e255a6405c86f7278a71dd808e61cc7024f339967499c0b804dba33a
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/kvm/1.tar.gz,8733c8c607c1b8cfed98a53a4b22b354a1acb2d4726bc65e43a5ec09c25b95d8
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/kvm/2.serial.gz,5e20efb4b7e2a0318d3a9da0480f12beec40b94cf1e2900e87b3857f57a77d2d
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/kvm/2.tar.gz,dc09471d952fa89d327b453f9e56bd0b281237d5beeaa95a3f2ef8d303f1a4b4
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/kvm/3.serial.gz,99c1e847cdd4b0c3054534c1a717ad7a1fe5cfadfba8f7a372cac94eb94e1420
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/kvm/3.tar.gz,db5a8d0cf0b04f3c00000004dafaa8936b3564cc33b2a2b5780ac2de950bd0a6
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/115149.o.gz,95679ecf7525619bc28279eafc803707bd85c09ddb706c7ab26613a034dd556e
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/115153.o.gz,5ce998b8dca68bc765ab12835c67df9f7daf78e7e328314df1d667b9991fb509
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/15149.o.gz,95679ecf7525619bc28279eafc803707bd85c09ddb706c7ab26613a034dd556e
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/15153.o.gz,5ce998b8dca68bc765ab12835c67df9f7daf78e7e328314df1d667b9991fb509
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/215149.o.gz,6833d4acebe0cb7109ebac8685d3e4707741741d90633943a64c8e48a0fb4952
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/215153.o.gz,9277b85a3b3951a0da0398dfcbb63147a1eb8d11314a87e8c8c9741877da0f87
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/315149.o.gz,b9a6fe483852542e879b3872471a3f55472e7bad160da24654cc6f37c41631f2
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/load-objects/415149.o.gz,f54e58cc16c098d7051fe9400b6093e8cb81128bfcf1c039ab37e6b77af65f9c
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/objects-controls.json.gz,90cd6a120d137e9c9973c17a48d19a399357f0bb7c0ad47552c37ab2c27263fc
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/objects-final.json.gz,eb3ce0621f95e0ddab1181c0427411c0b5de876f5e19c6507c8d48e2f0ef9b46
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/objects.json.gz,9c4fc7cb89d19179b87e43b0fcf527b20ea96458fe6914d6e39cd63d3172051d
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/records-controls.json.gz,7e08c0a2c09cc0a92ffe8e8b3f1269f7e9ae25787060b89e2763971123ae8e74
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/records-final.json.gz,82f801b06133cd6f68c384822d5a8bef4731ba5b3076dba1a0e59d5a80af5167
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/records.json.gz,734a6db394865d9e9c741137838945441f0388f967057fc3526a269c196dd473
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/saved-receipts.tar.gz,41d19f115ce8c08b7affcfcb66497f2036ee3c88e74169c55f82662ca1425f51
+v-contract-regressions-20261014/artifact-hashes.json.gz,0,json,results/v-contract-regressions-20261014/sources-and-diagnostics.tar.gz,ee52b83bf9964bfcd8e82bd03ee0d8781008c22f7d8b0a5ccee85cb87e3889f9
+v-contract-regressions-20261014/objects.json.gz,0,json,.length,4
+v-contract-regressions-20261014/objects.json.gz,0,json,[0].load_id,15149
+v-contract-regressions-20261014/objects.json.gz,0,json,[0].function,uuid_parse
+v-contract-regressions-20261014/objects.json.gz,0,json,[0].arm,candidate
+v-contract-regressions-20261014/objects.json.gz,0,json,[0].sha256,82520351ac80cfd99a978efaa290a85ed035aa18c6c07a30fff8864c5f950f62
+v-contract-regressions-20261014/objects.json.gz,0,json,[1].load_id,115149
+v-contract-regressions-20261014/objects.json.gz,0,json,[1].function,uuid_parse
+v-contract-regressions-20261014/objects.json.gz,0,json,[1].arm,baseline
+v-contract-regressions-20261014/objects.json.gz,0,json,[1].sha256,82520351ac80cfd99a978efaa290a85ed035aa18c6c07a30fff8864c5f950f62
+v-contract-regressions-20261014/objects.json.gz,0,json,[2].load_id,15153
+v-contract-regressions-20261014/objects.json.gz,0,json,[2].function,guid_parse
+v-contract-regressions-20261014/objects.json.gz,0,json,[2].arm,candidate
+v-contract-regressions-20261014/objects.json.gz,0,json,[2].sha256,6e1e70b8c23a235548be3031f7b7d39699a8a1782d37a0707a99deab88dfa367
+v-contract-regressions-20261014/objects.json.gz,0,json,[3].load_id,115153
+v-contract-regressions-20261014/objects.json.gz,0,json,[3].function,guid_parse
+v-contract-regressions-20261014/objects.json.gz,0,json,[3].arm,baseline
+v-contract-regressions-20261014/objects.json.gz,0,json,[3].sha256,6e1e70b8c23a235548be3031f7b7d39699a8a1782d37a0707a99deab88dfa367
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,10,observation,text,"+UUID caller regressions,uuid_parse,candidate_stop,""10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"",results/v-contract-regressions-20261014/records.json.gz"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,10,field,R1,"mem_or_null(id=1,sz=16)"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,10,field,R3,"mem_or_null(id=1,sz=16);"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,18,observation,text,"+UUID caller regressions,uuid_parse,baseline_stop,""10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f31'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"",results/v-contract-regressions-20261014/records.json.gz"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,18,field,R1,"mem_or_null(id=1,sz=16)"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,18,field,R3,"mem_or_null(id=1,sz=16);"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,26,observation,text,"+UUID caller regressions,guid_parse,candidate_stop,""10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"",results/v-contract-regressions-20261014/records.json.gz"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,26,field,R1,"mem_or_null(id=1,sz=16)"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,26,field,R3,"mem_or_null(id=1,sz=16);"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,34,observation,text,"+UUID caller regressions,guid_parse,baseline_stop,""10: (bf) r1 = r3                      ; R1=mem_or_null(id=1,sz=16) R3=mem_or_null(id=1,sz=16); 11: (85) call pc+1; arg#0 is expected to be non-NULL; Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f636f6e7374616e745f617267735f5f5f757569645f70617273655f325f30'); processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"",results/v-contract-regressions-20261014/records.json.gz"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,34,field,R1,"mem_or_null(id=1,sz=16)"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,34,field,R3,"mem_or_null(id=1,sz=16);"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,70,observation,text,"+UUID caller regressions,uuid_parse,one-byte_stop,""4: (85) call pc+1; invalid access to map value, value_size=1 off=0 size=16; R2 min value is outside of the allowed memory range; Caller passes invalid args into func#1 ('__wk_btf_757569645f7061727365'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"",results/v-contract-regressions-20261014/records-controls.json.gz"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,70,field,value_size,1
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,70,field,off,0
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,70,field,size,16;
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,78,observation,text,"+UUID caller regressions,uuid_parse,null_stop,2: (b7) r2 = 0                        ; R2=0; 3: (85) call pc+1; arg#1 is expected to be non-NULL; Caller passes invalid args into func#1 ('__wk_btf_757569645f7061727365'); processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/v-contract-regressions-20261014/records-controls.json.gz"
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,78,field,R2,0;
+v-contract-regressions-20261014/csv-whitespace-failure.log.gz,86,observation,text,"+representative differential,observe_bytes,distinct_results,2048,results/v-contract-regressions-20261014/differential-final"
+v-contract-regressions-20261014.tar.gz:artifact-counts,0,json,regular_files,49
+v-contract-regressions-20261014.tar.gz:artifact-counts,0,json,member_bytes,10705035
+v-contract-regressions-20261014.tar.gz:artifact-counts,0,json,extensions..gz,49
