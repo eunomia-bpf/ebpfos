@@ -1,0 +1,732 @@
+member,line_in_preview,record,key,value
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,rows,136140
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,columns.length,4
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,columns[0],function
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,columns[1],btf_id
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,columns[2],offset
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,columns[3],size
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,malformed_rows,0
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,header_recognized,true
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,preface.length,0
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,schema_known,true
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,schema_source,named header
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,outcomes.length,0
+sc-static-allocation-identities-20261014/field-authority.tsv.gz,0,json,small_rows.length,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.rc,-2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.errno,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.stage,open
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.load_instructions,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.global_functions,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.verifier_log_capacity,8388608
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.verifier_log_bytes,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.verifier_log_full,false
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.verifier_log_level,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.verifier_log,
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2294.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(29) .eh_frame
+libbpf: elf: skipping relo section(30) .rel.eh_frame for section(29) .eh_frame
+libbpf: failed to find BTF for extern 'handle_syscall_uprobe' [164] section: -2
+"
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.rc,-2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.errno,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.stage,open
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.load_instructions,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.global_functions,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.verifier_log_capacity,8388608
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.verifier_log_bytes,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.verifier_log_full,false
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.verifier_log_level,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.verifier_log,
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,2297.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(29) .eh_frame
+libbpf: elf: skipping relo section(30) .rel.eh_frame for section(29) .eh_frame
+libbpf: failed to find BTF for extern 'copy_from_vaddr' [172] section: -2
+"
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.rc,-2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.errno,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.stage,open
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.load_instructions,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.global_functions,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.verifier_log_capacity,8388608
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.verifier_log_bytes,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.verifier_log_full,false
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.verifier_log_level,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.verifier_log,
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,126.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping relo section(9) .rel.data.rel.ro for section(8) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(31) .eh_frame
+libbpf: elf: skipping relo section(32) .rel.eh_frame for section(31) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_mmap_lock_start_locking': -2
+"
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.rc,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.errno,0
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.stage,load
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.load_instructions,30
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.global_functions,3
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.verifier_log_capacity,8388608
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.verifier_log_bytes,5880
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.verifier_log_full,false
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.verifier_log_level,2
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.verifier_log,"func#0 @0
+func#1 @6
+func#2 @28
+topo_order[0] = __wk_btf_5f5f656270666f735f726561645f36345f6138
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype
+processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0"
+sc-static-allocation-identities-20261014/load-results.json.gz,0,json,12078.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+sc-static-allocation-identities-20261014/push-receipt.json.gz,0,json,commit,70b0ae5c30aa06d87b90367637a9362456eca3d9
+sc-static-allocation-identities-20261014/push-receipt.json.gz,0,json,remote,bba1340b22f7070077dd73a63730a6d7510372ea
+sc-static-allocation-identities-20261014/push-receipt.json.gz,0,json,pushed,true
+sc-static-allocation-identities-20261014/push-receipt.json.gz,0,json,analysis,experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md
+sc-static-allocation-identities-20261014/push-receipt.json.gz,0,json,extract,experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.csv
+sc-static-allocation-identities-20261014/push-receipt.json.gz,0,json,raw_retained,true
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,rows,38
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns.length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[0],column_1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[1],column_2
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[2],column_3
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[3],column_4
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[4],column_5
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[5],column_6
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[6],column_7
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[7],column_8
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[8],column_9
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[9],column_10
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[10],column_11
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[11],column_12
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[12],column_13
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,columns[13],column_14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,malformed_rows,0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,header_recognized,false
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,preface.length,0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,schema_known,false
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,schema_source,unknown
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,outcomes.length,0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows.length,38
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][0],group
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][1],group_size
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][2],function
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][3],id
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][4],baseline_compiled
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][5],candidate_compiled
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][6],newly_compiled
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][7],scoped_admitted
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][8],stock_load_stage
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][9],stock_errno
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][10],core_reach
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][11],image_reach
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][12],busybox_reach
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[0][13],differential_test
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][2],__irq_msi_compose_msg
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][3],2051
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][11],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[1][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][2],__sched_setscheduler
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][3],4533
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[2][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][2],__setscheduler_class
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][3],4412
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][11],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[3][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][2],__x64_sys_uprobe
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][3],2294
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][5],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][6],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][8],open
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][9],2
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][11],3
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[4][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][2],_install_special_mapping
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][3],12084
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[5][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][2],acpi_parse_mp_wake
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][3],1850
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][11],7
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[6][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][2],alloc_mnt_ns
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][3],13601
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[7][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][2],apic_install_driver
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][3],2152
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[8][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][2],apic_setup_apic_calls
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][3],2150
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][11],5
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[9][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][2],chr_dev_init
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][3],18343
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][11],2
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[10][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][2],devtmpfs_init
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][3],19102
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[11][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][2],end_local_APIC_setup
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][3],2027
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[12][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][2],init_mount_tree
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][3],13726
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][11],6
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[13][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][2],init_tracer_tracefs
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][3],7152
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[14][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][2],is_optimized
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][3],2297
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][5],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][6],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][8],open
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][9],2
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[15][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][2],map_vdso_once
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][3],126
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][5],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][6],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][8],open
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][9],2
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][11],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[16][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][2],mem_devnode
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][3],18358
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][11],3
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[17][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][2],perf_event_namespaces
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][3],10565
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][4],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][5],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[18][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][2],proc_ns_dir_lookup
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][3],14693
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[19][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][2],proc_tgid_base_lookup
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][3],14579
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[20][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][2],proc_tgid_base_readdir
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][3],14513
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[21][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][2],proc_tid_base_lookup
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][3],14571
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[22][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][2],proc_tid_base_readdir
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][3],14569
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[23][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][2],restore_override_callbacks
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][3],2153
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][11],14852
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[24][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][2],serial8250_init_port
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][3],18286
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][11],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[25][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][2],serial8250_setup_port
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][3],18218
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][11],22
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[26][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][2],serial8250_unregister_port
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][3],18213
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][11],8
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[27][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][2],shmem_init
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][3],11424
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][11],6
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[28][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][2],tty_cdev_add
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][3],17578
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][11],30
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[29][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][2],tty_default_fops
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][3],17629
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][11],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[30][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][2],tty_init
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][3],17631
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][11],3
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[31][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][2],uart_register_driver
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][3],18106
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][11],3
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[32][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][2],unix98_pty_init
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][3],17802
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][11],2
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[33][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][2],update_static_calls
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][3],2151
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][10],1577
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][11],14851
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][12],839
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[34][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][2],vma_is_special_mapping
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][3],12078
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][5],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][6],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][7],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][8],load
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][9],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][11],1
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[35][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][2],x86_vector_msi_compose_msg
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][3],2137
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][11],7
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[36][13],not run
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37].length,14
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][0],native initializer compilation losses
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][1],37
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][2],x86_vector_select
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][3],2110
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][4],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][5],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][6],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][7],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][8],not loaded
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][9],
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][10],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][11],6
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][12],0
+sc-static-allocation-identities-20261014/key-data.csv.gz,0,json,small_rows[37][13],not run
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,commit,70b0ae5c30aa06d87b90367637a9362456eca3d9
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,prior_head,f8bc345d93487b9030762db876d4d1424a57a978
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths.length,8
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[1],docs/lessons/native-imports.md
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.csv
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[4],tools/componentizer/btf_type_pass.cpp
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[5],tools/componentizer/native_set/global_identities.h
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[6],tools/componentizer/native_set/test_global_identities.cpp
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,paths[7],tools/componentizer/native_set/test_global_identities.py
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,7ca4904f6e31d976854ed0b8a4f995b390463a15063e84cacf1756ca3f0a3b7f
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/global_identities.h,a6498a2d98ffc3615de8ffab37af07fbeae9b97a00ff1789b6f2ba0f05fab69e
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_global_identities.cpp,0facb104d1f30e25a80f017c4b9d584b4df89c16fb18d69f7b57920caba1072c
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_global_identities.py,ac26d7c9288c010edcbe82868bef7c61b2ec3085e1f447368a3199d0b67de2ad
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md,0d1790a48aa17431b0a8cc70eec704b3207d5a31f5438a6bc4a5b33b17c49ef9
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.csv,5bf42410b2334d179b5196992306709f105d1817e03f1d8b9ccdee0e9ad827c7
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/native-imports.md,f4dc0dc30cccc9f33183db4816fd269726616742af72f1314f9130466c3a5efe
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,80be4203238e72cd3aa52960d669b7c2b7e4bf4d0fc20fe6be8fdfc567216768
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-static-allocation-identities-20261014/parent-publication.json.gz,0,json,kernel_gitlink,215e4ffe8eb0f7010d3cd4d690b90ca9b2668526
+sc-static-allocation-identities-20261014/preparation/2297/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261014T114931Z/driver"", ""--input"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2297/candidate/types.bc"", ""--entry"", ""is_optimized"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2297/candidate/driver.bc""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/2297/driver.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/2297/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2297/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2297/candidate/load.o""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/2297/codegen.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/2297/codegen.gz,1,field,mtriple,"bpf"","
+sc-static-allocation-identities-20261014/preparation/2297/codegen.gz,1,field,mcpu,"v3"","
+sc-static-allocation-identities-20261014/preparation/2297/codegen.gz,1,field,filetype,"obj"","
+sc-static-allocation-identities-20261014/preparation/2294/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261014T114931Z/driver"", ""--input"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2294/candidate/types.bc"", ""--entry"", ""__x64_sys_uprobe"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2294/candidate/driver.bc""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/2294/driver.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/2294/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2294/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/2294/candidate/load.o""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/2294/codegen.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/2294/codegen.gz,1,field,mtriple,"bpf"","
+sc-static-allocation-identities-20261014/preparation/2294/codegen.gz,1,field,mcpu,"v3"","
+sc-static-allocation-identities-20261014/preparation/2294/codegen.gz,1,field,filetype,"obj"","
+sc-static-allocation-identities-20261014/preparation/126/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261014T114931Z/driver"", ""--input"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/126/candidate/types.bc"", ""--entry"", ""map_vdso_once"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/126/candidate/driver.bc""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/126/driver.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/126/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/126/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/126/candidate/load.o""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/126/codegen.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/126/codegen.gz,1,field,mtriple,"bpf"","
+sc-static-allocation-identities-20261014/preparation/126/codegen.gz,1,field,mcpu,"v3"","
+sc-static-allocation-identities-20261014/preparation/126/codegen.gz,1,field,filetype,"obj"","
+sc-static-allocation-identities-20261014/preparation/12078/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/wk-whole-kernel/20261014T114931Z/driver"", ""--input"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/12078/candidate/types.bc"", ""--entry"", ""vma_is_special_mapping"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/12078/candidate/driver.bc""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/12078/driver.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/12078/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/12078/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-caller-object-returns-20261014/group/12078/candidate/load.o""], ""rc"": 0}"
+sc-static-allocation-identities-20261014/preparation/12078/codegen.gz,1,json_log_field,rc,0
+sc-static-allocation-identities-20261014/preparation/12078/codegen.gz,1,field,mtriple,"bpf"","
+sc-static-allocation-identities-20261014/preparation/12078/codegen.gz,1,field,mcpu,"v3"","
+sc-static-allocation-identities-20261014/preparation/12078/codegen.gz,1,field,filetype,"obj"","
+sc-static-allocation-identities-20261014:artifact-counts,0,json,regular_files,21
+sc-static-allocation-identities-20261014:artifact-counts,0,json,member_bytes,134017960
+sc-static-allocation-identities-20261014:artifact-counts,0,json,extensions..gz,21

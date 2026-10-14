@@ -1,0 +1,538 @@
+member,line_in_preview,record,key,value
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,additional,1
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,declared,1
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries.length,1
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].call_abi_preview,variable buffer/string extent has no BTF contract
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].field,sha256_blocks_generic
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].function,__SCT__sha256_blocks_x86
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].prototype_id,20494
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].record,BTF_FUNC
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].source,__ebpfos_bound_sha256_blocks_x86
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].static_call,true
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,entries[0].status,selected
+p-remaining-bindings-bulk-20261014/initial-selection.json.gz,0,json,failed,0
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,.length,6
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[0].stage,retain-original-declarations
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[0].argv.length,121
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[0].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[0].rc,0
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].stage,namespace-prior-private-body
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].argv.length,4
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/captured.o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/9/names.tsv
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/named.o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[1].rc,0
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].stage,declaration-machine-diagnostic
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].argv.length,5
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].argv[0],llc-18
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].argv[1],-filetype=obj
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/captured.o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].argv[3],-o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/prototype-btf.o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[2].rc,0
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].stage,declaration-btf
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].argv.length,4
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].argv[0],/workspaces/repository/.build/v-native-register-packets-20261014/pahole-build/pahole
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].argv[1],-J
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].argv[2],"--btf_features=var,global_var"
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/prototype-btf.o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[3].rc,0
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].stage,selector-build
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv.length,19
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[0],clang++-18
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[1],-O2
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/tools/componentizer/native_set/register_declared.cpp
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[3],-o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[4],/tmp/p-remaining-bindings-bulk-20261014/register-declared
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[5],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[6],-I/usr/lib/llvm-18/include
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[7],-std=c++17
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[8],-fno-exceptions
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[9],-funwind-tables
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[10],-D_GNU_SOURCE
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[11],-D__STDC_CONSTANT_MACROS
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[12],-D__STDC_FORMAT_MACROS
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[13],-D__STDC_LIMIT_MACROS
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[14],-L/usr/lib/llvm-18/lib
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[15],-lLLVM-18
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[16],-l:libbpf.so.1
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[17],-lelf
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].argv[18],-lz
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].cwd,/workspaces/repository
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[4].rc,0
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].stage,bulk-selection
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv.length,11
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[0],/tmp/p-remaining-bindings-bulk-20261014/register-declared
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[1],--register-static-prototypes
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[2],/tmp/p-remaining-bindings-bulk-20261014/plan.md
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/p-asm-files/trace-bindings-bulk-20261014.def
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[4],/tmp/p-remaining-bindings-bulk-20261014/capture.c
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[6],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[8],/tmp/p-remaining-bindings-bulk-20261014/native.def
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[9],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/prototype-btf.o
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].argv[10],/tmp/p-remaining-bindings-bulk-20261014/static-bindings.tsv
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].cwd,/workspaces/repository
+p-remaining-bindings-bulk-20261014/commands.json.gz,0,json,[5].rc,0
+p-remaining-bindings-bulk-20261014/bulk-selection.log.gz,24,observation,text,"""failed"": 0"
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,.length,11
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[0],/tmp/p-remaining-bindings-bulk-20261014/register-declared
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[1],--register-static-prototypes
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[2],/tmp/p-remaining-bindings-bulk-20261014/plan.md
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[3],/workspaces/repository/experiments/p-asm-files/trace-bindings-bulk-20261014.def
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[4],/tmp/p-remaining-bindings-bulk-20261014/capture.c
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[5],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[6],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[7],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/vmlinux
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[8],/tmp/p-remaining-bindings-bulk-20261014/native.def
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[9],/workspaces/repository/.build/p-remaining-bindings-bulk-20261014/objects/prototype-btf.o
+p-remaining-bindings-bulk-20261014/bulk-selection-command.json.gz,0,json,[10],/tmp/p-remaining-bindings-bulk-20261014/static-bindings.tsv
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,.length,40
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].function,__WARN_trap
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].cause,assembly_abi: unsupported declared ABI
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].owner,V
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[0].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].function,__ebpfos_bound_amd_pmu_branch_add
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[1].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].function,__ebpfos_bound_amd_pmu_branch_del
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[2].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].function,__ebpfos_bound_intel_pmu_disable_event_ext
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[3].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].function,__ebpfos_bound_intel_pmu_enable_acr_event
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[4].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].function,__ebpfos_bound_intel_pmu_enable_event_ext
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[5].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].function,__ebpfos_bound_sha256_blocks_x86
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[6].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].function,__ebpfos_bound_x86_idle
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[7].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].function,__ebpfos_bound_x86_pmu_filter
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[8].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].function,__ebpfos_bound_x86_pmu_schedule_events
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[9].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].function,__switch_to_asm
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].cause,assembly_lifting: function reads incoming state not bound by its caller ABI: unbound.register.4
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].owner,P
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[10].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].function,asm_exc_general_protection
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[11].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].function,asm_exc_invalid_op
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[12].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].function,asm_exc_page_fault
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[13].current_paths,0
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].function,asm_sysvec_apic_timer_interrupt
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[14].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].function,asm_sysvec_call_function
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[15].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].function,asm_sysvec_call_function_single
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[16].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].function,asm_sysvec_error_interrupt
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[17].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].function,asm_sysvec_irq_work
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[18].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].function,asm_sysvec_reboot
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[19].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].function,asm_sysvec_reschedule_ipi
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[20].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].function,asm_sysvec_spurious_apic_interrupt
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[21].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].function,asm_sysvec_thermal
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[22].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].function,asm_sysvec_x86_platform_ipi
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[23].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].function,entry_SYSCALL32_ignore
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[24].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].function,entry_SYSCALL_64
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[25].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].function,ftrace_call
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[26].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].function,ftrace_caller
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].cause,assembly_lifting: symbolic data relocation requires typed data binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].owner,P
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[27].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].function,ftrace_caller_end
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[28].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].function,ftrace_caller_op_ptr
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[29].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].function,ftrace_ops_list_func
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[30].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].function,ftrace_regs_call
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[31].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].function,ftrace_regs_caller
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].cause,assembly_lifting: symbolic data relocation requires typed data binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].owner,P
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[32].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].function,ftrace_regs_caller_end
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[33].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].function,ftrace_regs_caller_jmp
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[34].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].function,ftrace_regs_caller_op_ptr
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[35].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].function,ibt_selftest
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].cause,assembly_lifting: symbolic data relocation requires typed data binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].owner,P
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[36].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].function,ret_from_fork_asm
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[37].current_paths,174
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].function,return_to_handler
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[38].current_paths,173
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].function,rewind_stack_and_make_dead
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].cause,unavailable body or binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].owner,SC
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].paths_blocked,841
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].own_body_state,unavailable
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].kind,external binding
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].greedy_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].mandatory_80,1
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].closure_cause,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].closure_owner,
+p-remaining-bindings-bulk-20261014/remaining.json.gz,0,json,[39].current_paths,173
+p-remaining-bindings-bulk-20261014:artifact-counts,0,json,regular_files,10
+p-remaining-bindings-bulk-20261014:artifact-counts,0,json,member_bytes,7322
+p-remaining-bindings-bulk-20261014:artifact-counts,0,json,extensions..gz,10
