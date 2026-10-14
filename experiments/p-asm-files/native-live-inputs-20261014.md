@@ -13,3 +13,5 @@ A killed debug location has no LLVM value. Skip it; it cannot establish a live-f
 WK: use `.build/p-native-binding-bulk-20261014/live-inputs/image`, `native-live-inputs-20261014.def`, with the queued concrete-formal compiler. V retains caller/pointee typing; SC retains code-value/indirect closure.
 
 Raw: `results/p-native-live-inputs-20261014/` (compressed). Adjacent [callers](native-live-inputs-20261014-callers.csv), [interfaces](native-live-inputs-20261014-interfaces.csv), [counts](native-live-inputs-20261014-counts.csv) and [registrations](native-live-inputs-20261014-registrations.csv) retain key data.
+
+After push, retired 339 MiB of build intermediates; image inputs and complete machine object remain unchanged. Raw retained.
