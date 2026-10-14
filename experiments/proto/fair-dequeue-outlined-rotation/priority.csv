@@ -1,0 +1,3 @@
+function,wk_run,paths,cause,original_admission_gain,new_operations
+__dequeue_entity,wk-20261013T184705Z,842,loop_bound: infinite loop detected at insn #,0,0
+__dequeue_entity,wk-busybox-open-scope-20261014T181433Z,not counted in per-function row,loop_bound: infinite loop detected at insn #,0,0

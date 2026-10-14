@@ -16,6 +16,18 @@ remain unmeasured. Raw failed/final snapshots and attempts stay in the
 prototype's analysis and CSV; limit and fixture-memory obligations are not
 supplied by this metadata repair.
 
+The October 14 [retained-rotation prototype](../../experiments/proto/fair-dequeue-outlined-rotation/analysis.md)
+repeats this missing-function-info failure through module-wide debug removal:
+source layout checks finish, then `StripDebugInfo` also removes the already-linked
+reader's description. Libbpf reports `probe_read: missing .BTF.ext function info`
+and ENOENT before instruction analysis in `results/proto-fair-rotation-20261014-01/`.
+Preserve the fixture compile unit, callable helper records and storage debug
+metadata while removing unrelated source units; generate new types afterward.
+The `-02/` pair then matches 1,734 compiled comparisons against 867 separate
+native originals. All three function/entry instruction sections and both native
+code sections are byte-identical across attempts. This repairs packaging;
+limits and source effects are unchanged, and the failed loads earn no verdict.
+
 On 2026-10-05, `cputime_adjust` failed libbpf relocation with **-4005**, `no .text section found yet sub-program call exists`. `.text` existed, but the MC division helper lacked an ELF FUNC at its target. [02a0bf60](https://github.com/eunomia-bpf/ebpfos/commit/02a0bf60) retained helpers with internal/static linkage and named BTF parameters describing their actual lowered ABI. Unsupported helper signatures still required producer metadata. Raw: `results/lk-private-subprograms-20261005/`. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
 The component build already ran that finalizer; the prepared per-function recipe omitted it. [0552ab5e](https://github.com/eunomia-bpf/ebpfos/commit/0552ab5e) froze and ran it after lowering/map finalization and before ABI validation/codegen. A cached replay reproduced the original ELF exactly; finalization added local `p.lift.div64` and static BTF with **byte-identical executable sections**. Matching-image four-vCPU KVM cleared relocation, then rejected **R3 type=scalar expected=fp** at the typed entry. Zero cohort programs were admitted or invoked. Raw: `results/lk-unified-subprograms-20261005.tar.gz`. [LK unified-recipe report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)

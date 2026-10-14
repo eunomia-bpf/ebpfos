@@ -1,0 +1,463 @@
+variant,word,byte_offset,stored_values,raw
+1,0,0,,results/proto-fair-rotation-20261014-02
+1,1,8,,results/proto-fair-rotation-20261014-02
+1,2,16,,results/proto-fair-rotation-20261014-02
+1,3,24,,results/proto-fair-rotation-20261014-02
+1,4,32,1; 2; 3; 4; 5; 6; 7,results/proto-fair-rotation-20261014-02
+1,5,40,0,results/proto-fair-rotation-20261014-02
+1,6,48,%capture.v1,results/proto-fair-rotation-20261014-02
+1,7,56,%capture.v4,results/proto-fair-rotation-20261014-02
+1,8,64,%__dequeue_entity.bb.0.v0,results/proto-fair-rotation-20261014-02
+1,9,72,%__dequeue_entity.bb.0.v1,results/proto-fair-rotation-20261014-02
+1,10,80,%__dequeue_entity.bb.0.v2,results/proto-fair-rotation-20261014-02
+1,11,88,%__dequeue_entity.bb.2.v2,results/proto-fair-rotation-20261014-02
+1,12,96,%__dequeue_entity.bb.3.v3,results/proto-fair-rotation-20261014-02
+1,13,104,%__dequeue_entity.bb.4.v3,results/proto-fair-rotation-20261014-02
+1,14,112,%__dequeue_entity.bb.7.v2,results/proto-fair-rotation-20261014-02
+1,15,120,%__dequeue_entity.bb.7.v4,results/proto-fair-rotation-20261014-02
+1,16,128,%__dequeue_entity.bb.7.v6,results/proto-fair-rotation-20261014-02
+1,17,136,%__dequeue_entity.bb.8.v1,results/proto-fair-rotation-20261014-02
+1,18,144,%__dequeue_entity.bb.8.v2,results/proto-fair-rotation-20261014-02
+1,19,152,%__dequeue_entity.bb.9.v6,results/proto-fair-rotation-20261014-02
+1,20,160,%__dequeue_entity.bb.12.v2,results/proto-fair-rotation-20261014-02
+1,21,168,%__dequeue_entity.bb.14.v4,results/proto-fair-rotation-20261014-02
+1,22,176,%__dequeue_entity.bb.15.v6,results/proto-fair-rotation-20261014-02
+1,23,184,%__dequeue_entity.bb.17.v2,results/proto-fair-rotation-20261014-02
+1,24,192,%__dequeue_entity.bb.18.v2,results/proto-fair-rotation-20261014-02
+1,25,200,reload word 14,results/proto-fair-rotation-20261014-02
+1,26,208,%__dequeue_entity.bb.19.v4,results/proto-fair-rotation-20261014-02
+1,27,216,%__dequeue_entity.bb.20.v4,results/proto-fair-rotation-20261014-02
+1,28,224,reload word 254,results/proto-fair-rotation-20261014-02
+1,29,232,%__dequeue_entity.bb.21.v1,results/proto-fair-rotation-20261014-02
+1,30,240,%__dequeue_entity.bb.21.v3,results/proto-fair-rotation-20261014-02
+1,31,248,%__dequeue_entity.bb.21.v4,results/proto-fair-rotation-20261014-02
+1,32,256,%__dequeue_entity.bb.21.v6,results/proto-fair-rotation-20261014-02
+1,33,264,%__dequeue_entity.bb.21.v7,results/proto-fair-rotation-20261014-02
+1,34,272,%__dequeue_entity.bb.21.v9,results/proto-fair-rotation-20261014-02
+1,35,280,%__dequeue_entity.bb.21.v12,results/proto-fair-rotation-20261014-02
+1,36,288,%__dequeue_entity.bb.21.v17,results/proto-fair-rotation-20261014-02
+1,37,296,%__dequeue_entity.bb.21.v19,results/proto-fair-rotation-20261014-02
+1,38,304,%__dequeue_entity.bb.22.v2,results/proto-fair-rotation-20261014-02
+1,39,312,%__dequeue_entity.bb.24.v3,results/proto-fair-rotation-20261014-02
+1,40,320,%__dequeue_entity.bb.24.v5,results/proto-fair-rotation-20261014-02
+1,41,328,%__dequeue_entity.bb.25.v2,results/proto-fair-rotation-20261014-02
+1,42,336,%__dequeue_entity.bb.27.v3,results/proto-fair-rotation-20261014-02
+1,43,344,%__dequeue_entity.bb.28.v2,results/proto-fair-rotation-20261014-02
+1,44,352,%__dequeue_entity.bb.31.v2,results/proto-fair-rotation-20261014-02
+1,45,360,%__dequeue_entity.bb.34.v2,results/proto-fair-rotation-20261014-02
+1,46,368,%__dequeue_entity.bb.37.v2,results/proto-fair-rotation-20261014-02
+1,47,376,%__dequeue_entity.bb.40.v2,results/proto-fair-rotation-20261014-02
+1,48,384,%__dequeue_entity.bb.41.v18,results/proto-fair-rotation-20261014-02
+1,49,392,%__dequeue_entity.bb.41.v19,results/proto-fair-rotation-20261014-02
+1,50,400,%__dequeue_entity.bb.42.v7,results/proto-fair-rotation-20261014-02
+1,51,408,%__dequeue_entity.bb.45.v4,results/proto-fair-rotation-20261014-02
+1,52,416,%__dequeue_entity.bb.48.v1,results/proto-fair-rotation-20261014-02
+1,53,424,%__dequeue_entity.bb.48.v3,results/proto-fair-rotation-20261014-02
+1,54,432,%__dequeue_entity.bb.48.v4,results/proto-fair-rotation-20261014-02
+1,55,440,%__dequeue_entity.bb.48.v6,results/proto-fair-rotation-20261014-02
+1,56,448,%__dequeue_entity.bb.48.v7,results/proto-fair-rotation-20261014-02
+1,57,456,%__dequeue_entity.bb.48.v9,results/proto-fair-rotation-20261014-02
+1,58,464,%__dequeue_entity.bb.48.v12,results/proto-fair-rotation-20261014-02
+1,59,472,%__dequeue_entity.bb.48.v17,results/proto-fair-rotation-20261014-02
+1,60,480,%__dequeue_entity.bb.48.v19,results/proto-fair-rotation-20261014-02
+1,61,488,%__dequeue_entity.bb.49.v2,results/proto-fair-rotation-20261014-02
+1,62,496,%__dequeue_entity.bb.51.v3,results/proto-fair-rotation-20261014-02
+1,63,504,%__dequeue_entity.bb.51.v5,results/proto-fair-rotation-20261014-02
+1,64,512,%__dequeue_entity.bb.52.v2,results/proto-fair-rotation-20261014-02
+1,65,520,%__dequeue_entity.bb.54.v3,results/proto-fair-rotation-20261014-02
+1,66,528,%__dequeue_entity.bb.55.v2,results/proto-fair-rotation-20261014-02
+1,67,536,%__dequeue_entity.bb.58.v2,results/proto-fair-rotation-20261014-02
+1,68,544,%__dequeue_entity.bb.61.v2,results/proto-fair-rotation-20261014-02
+1,69,552,%__dequeue_entity.bb.64.v2,results/proto-fair-rotation-20261014-02
+1,70,560,%__dequeue_entity.bb.67.v2,results/proto-fair-rotation-20261014-02
+1,71,568,%__rb_erase_color.bb.1.i.v2,results/proto-fair-rotation-20261014-02
+1,72,576,%__rb_erase_color.bb.1.i.v4,results/proto-fair-rotation-20261014-02
+1,73,584,%__rb_erase_color.bb.3.i.v2,results/proto-fair-rotation-20261014-02
+1,74,592,%__rb_erase_color.bb.3.i.v16,results/proto-fair-rotation-20261014-02
+1,75,600,%__rb_erase_color.bb.4.i.v7,results/proto-fair-rotation-20261014-02
+1,76,608,%__rb_erase_color.bb.5.i.v4,results/proto-fair-rotation-20261014-02
+1,77,616,%__rb_erase_color.bb.5.i.v10,results/proto-fair-rotation-20261014-02
+1,78,624,%__rb_erase_color.bb.5.i.v11,results/proto-fair-rotation-20261014-02
+1,79,632,%__rb_erase_color.bb.5.i.v14,results/proto-fair-rotation-20261014-02
+1,80,640,%__rb_erase_color.bb.5.i.v19,results/proto-fair-rotation-20261014-02
+1,81,648,%__rb_erase_color.bb.5.i.v21,results/proto-fair-rotation-20261014-02
+1,82,656,%min_vruntime_cb_rotate.bb.1.i73.v2,results/proto-fair-rotation-20261014-02
+1,83,664,%min_vruntime_cb_rotate.bb.3.i74.v3,results/proto-fair-rotation-20261014-02
+1,84,672,%min_vruntime_cb_rotate.bb.3.i74.v5,results/proto-fair-rotation-20261014-02
+1,85,680,%min_vruntime_cb_rotate.bb.4.i75.v2,results/proto-fair-rotation-20261014-02
+1,86,688,%min_vruntime_cb_rotate.bb.6.i76.v2,results/proto-fair-rotation-20261014-02
+1,87,696,%min_vruntime_cb_rotate.bb.7.i77.v2,results/proto-fair-rotation-20261014-02
+1,88,704,%min_vruntime_cb_rotate.bb.10.i79.v2,results/proto-fair-rotation-20261014-02
+1,89,712,%min_vruntime_cb_rotate.bb.13.i81.v2,results/proto-fair-rotation-20261014-02
+1,90,720,%min_vruntime_cb_rotate.bb.16.i83.v2,results/proto-fair-rotation-20261014-02
+1,91,728,%__rb_erase_color.bb.6.i.v3,results/proto-fair-rotation-20261014-02
+1,92,736,%__rb_erase_color.bb.8.i.v2,results/proto-fair-rotation-20261014-02
+1,93,744,%__rb_erase_color.bb.10.i.v4,results/proto-fair-rotation-20261014-02
+1,94,752,%__rb_erase_color.bb.12.i.v0,results/proto-fair-rotation-20261014-02
+1,95,760,reload word 228,results/proto-fair-rotation-20261014-02
+1,96,768,%__rb_erase_color.bb.14.i.v3,results/proto-fair-rotation-20261014-02
+1,97,776,%__rb_erase_color.bb.16.i.v0,results/proto-fair-rotation-20261014-02
+1,98,784,%__rb_erase_color.bb.16.i.v6,results/proto-fair-rotation-20261014-02
+1,99,792,%__rb_erase_color.bb.16.i.v7,results/proto-fair-rotation-20261014-02
+1,100,800,%__rb_erase_color.bb.16.i.v10,results/proto-fair-rotation-20261014-02
+1,101,808,%__rb_erase_color.bb.16.i.v15,results/proto-fair-rotation-20261014-02
+1,102,816,%__rb_erase_color.bb.16.i.v17,results/proto-fair-rotation-20261014-02
+1,103,824,%min_vruntime_cb_rotate.bb.1.i55.v2,results/proto-fair-rotation-20261014-02
+1,104,832,%min_vruntime_cb_rotate.bb.3.i56.v3,results/proto-fair-rotation-20261014-02
+1,105,840,%min_vruntime_cb_rotate.bb.3.i56.v5,results/proto-fair-rotation-20261014-02
+1,106,848,%min_vruntime_cb_rotate.bb.4.i57.v2,results/proto-fair-rotation-20261014-02
+1,107,856,%min_vruntime_cb_rotate.bb.6.i58.v2,results/proto-fair-rotation-20261014-02
+1,108,864,%min_vruntime_cb_rotate.bb.7.i59.v2,results/proto-fair-rotation-20261014-02
+1,109,872,%min_vruntime_cb_rotate.bb.10.i61.v2,results/proto-fair-rotation-20261014-02
+1,110,880,%min_vruntime_cb_rotate.bb.13.i63.v2,results/proto-fair-rotation-20261014-02
+1,111,888,%min_vruntime_cb_rotate.bb.16.i65.v2,results/proto-fair-rotation-20261014-02
+1,112,896,%__rb_erase_color.bb.17.i.v4,results/proto-fair-rotation-20261014-02
+1,113,904,%__rb_erase_color.bb.17.i.v13,results/proto-fair-rotation-20261014-02
+1,114,912,%__rb_erase_color.bb.19.i.v2,results/proto-fair-rotation-20261014-02
+1,115,920,%__rb_erase_color.bb.20.i.v7,results/proto-fair-rotation-20261014-02
+1,116,928,%__rb_erase_color.bb.21.i.v4,results/proto-fair-rotation-20261014-02
+1,117,936,%__rb_erase_color.bb.21.i.v10,results/proto-fair-rotation-20261014-02
+1,118,944,%__rb_erase_color.bb.21.i.v11,results/proto-fair-rotation-20261014-02
+1,119,952,%__rb_erase_color.bb.21.i.v14,results/proto-fair-rotation-20261014-02
+1,120,960,%__rb_erase_color.bb.21.i.v19,results/proto-fair-rotation-20261014-02
+1,121,968,%__rb_erase_color.bb.21.i.v21,results/proto-fair-rotation-20261014-02
+1,122,976,%min_vruntime_cb_rotate.bb.1.i37.v2,results/proto-fair-rotation-20261014-02
+1,123,984,%min_vruntime_cb_rotate.bb.3.i38.v3,results/proto-fair-rotation-20261014-02
+1,124,992,%min_vruntime_cb_rotate.bb.3.i38.v5,results/proto-fair-rotation-20261014-02
+1,125,1000,%min_vruntime_cb_rotate.bb.4.i39.v2,results/proto-fair-rotation-20261014-02
+1,126,1008,%min_vruntime_cb_rotate.bb.6.i40.v2,results/proto-fair-rotation-20261014-02
+1,127,1016,%min_vruntime_cb_rotate.bb.7.i41.v2,results/proto-fair-rotation-20261014-02
+1,128,1024,%min_vruntime_cb_rotate.bb.10.i43.v2,results/proto-fair-rotation-20261014-02
+1,129,1032,%min_vruntime_cb_rotate.bb.13.i45.v2,results/proto-fair-rotation-20261014-02
+1,130,1040,%min_vruntime_cb_rotate.bb.16.i47.v2,results/proto-fair-rotation-20261014-02
+1,131,1048,%__rb_erase_color.bb.22.i.v0,results/proto-fair-rotation-20261014-02
+1,132,1056,%__rb_erase_color.bb.22.i.v2,results/proto-fair-rotation-20261014-02
+1,133,1064,%__rb_erase_color.bb.23.i.v2,results/proto-fair-rotation-20261014-02
+1,134,1072,%__rb_erase_color.bb.23.i.v16,results/proto-fair-rotation-20261014-02
+1,135,1080,%__rb_erase_color.bb.24.i.v7,results/proto-fair-rotation-20261014-02
+1,136,1088,%__rb_erase_color.bb.25.i.v4,results/proto-fair-rotation-20261014-02
+1,137,1096,%__rb_erase_color.bb.25.i.v10,results/proto-fair-rotation-20261014-02
+1,138,1104,%__rb_erase_color.bb.25.i.v11,results/proto-fair-rotation-20261014-02
+1,139,1112,%__rb_erase_color.bb.25.i.v14,results/proto-fair-rotation-20261014-02
+1,140,1120,%__rb_erase_color.bb.25.i.v19,results/proto-fair-rotation-20261014-02
+1,141,1128,%__rb_erase_color.bb.25.i.v21,results/proto-fair-rotation-20261014-02
+1,142,1136,%min_vruntime_cb_rotate.bb.1.i19.v2,results/proto-fair-rotation-20261014-02
+1,143,1144,%min_vruntime_cb_rotate.bb.3.i20.v3,results/proto-fair-rotation-20261014-02
+1,144,1152,%min_vruntime_cb_rotate.bb.3.i20.v5,results/proto-fair-rotation-20261014-02
+1,145,1160,%min_vruntime_cb_rotate.bb.4.i21.v2,results/proto-fair-rotation-20261014-02
+1,146,1168,%min_vruntime_cb_rotate.bb.6.i22.v2,results/proto-fair-rotation-20261014-02
+1,147,1176,%min_vruntime_cb_rotate.bb.7.i23.v2,results/proto-fair-rotation-20261014-02
+1,148,1184,%min_vruntime_cb_rotate.bb.10.i25.v2,results/proto-fair-rotation-20261014-02
+1,149,1192,%min_vruntime_cb_rotate.bb.13.i27.v2,results/proto-fair-rotation-20261014-02
+1,150,1200,%min_vruntime_cb_rotate.bb.16.i29.v2,results/proto-fair-rotation-20261014-02
+1,151,1208,%__rb_erase_color.bb.26.i.v3,results/proto-fair-rotation-20261014-02
+1,152,1216,%__rb_erase_color.bb.28.i.v2,results/proto-fair-rotation-20261014-02
+1,153,1224,%__rb_erase_color.bb.30.i.v4,results/proto-fair-rotation-20261014-02
+1,154,1232,%__rb_erase_color.bb.32.i.v0,results/proto-fair-rotation-20261014-02
+1,155,1240,%__rb_erase_color.bb.33.i.v3,results/proto-fair-rotation-20261014-02
+1,156,1248,%__rb_erase_color.bb.35.i.v0,results/proto-fair-rotation-20261014-02
+1,157,1256,%__rb_erase_color.bb.35.i.v6,results/proto-fair-rotation-20261014-02
+1,158,1264,%__rb_erase_color.bb.35.i.v7,results/proto-fair-rotation-20261014-02
+1,159,1272,%__rb_erase_color.bb.35.i.v10,results/proto-fair-rotation-20261014-02
+1,160,1280,%__rb_erase_color.bb.35.i.v15,results/proto-fair-rotation-20261014-02
+1,161,1288,%__rb_erase_color.bb.35.i.v17,results/proto-fair-rotation-20261014-02
+1,162,1296,%min_vruntime_cb_rotate.bb.1.i1.v2,results/proto-fair-rotation-20261014-02
+1,163,1304,%min_vruntime_cb_rotate.bb.3.i2.v3,results/proto-fair-rotation-20261014-02
+1,164,1312,%min_vruntime_cb_rotate.bb.3.i2.v5,results/proto-fair-rotation-20261014-02
+1,165,1320,%min_vruntime_cb_rotate.bb.4.i3.v2,results/proto-fair-rotation-20261014-02
+1,166,1328,%min_vruntime_cb_rotate.bb.6.i4.v2,results/proto-fair-rotation-20261014-02
+1,167,1336,%min_vruntime_cb_rotate.bb.7.i5.v2,results/proto-fair-rotation-20261014-02
+1,168,1344,%min_vruntime_cb_rotate.bb.10.i7.v2,results/proto-fair-rotation-20261014-02
+1,169,1352,%min_vruntime_cb_rotate.bb.13.i9.v2,results/proto-fair-rotation-20261014-02
+1,170,1360,%min_vruntime_cb_rotate.bb.16.i11.v2,results/proto-fair-rotation-20261014-02
+1,171,1368,%__rb_erase_color.bb.36.i.v4,results/proto-fair-rotation-20261014-02
+1,172,1376,%__rb_erase_color.bb.36.i.v13,results/proto-fair-rotation-20261014-02
+1,173,1384,%__rb_erase_color.bb.38.i.v2,results/proto-fair-rotation-20261014-02
+1,174,1392,%__rb_erase_color.bb.39.i.v7,results/proto-fair-rotation-20261014-02
+1,175,1400,%__rb_erase_color.bb.40.i.v4,results/proto-fair-rotation-20261014-02
+1,176,1408,%__rb_erase_color.bb.40.i.v10,results/proto-fair-rotation-20261014-02
+1,177,1416,%__rb_erase_color.bb.40.i.v11,results/proto-fair-rotation-20261014-02
+1,178,1424,%__rb_erase_color.bb.40.i.v14,results/proto-fair-rotation-20261014-02
+1,179,1432,%__rb_erase_color.bb.40.i.v19,results/proto-fair-rotation-20261014-02
+1,180,1440,%__rb_erase_color.bb.40.i.v21,results/proto-fair-rotation-20261014-02
+1,181,1448,%min_vruntime_cb_rotate.bb.1.i.v2,results/proto-fair-rotation-20261014-02
+1,182,1456,%min_vruntime_cb_rotate.bb.3.i.v3,results/proto-fair-rotation-20261014-02
+1,183,1464,%min_vruntime_cb_rotate.bb.3.i.v5,results/proto-fair-rotation-20261014-02
+1,184,1472,%min_vruntime_cb_rotate.bb.4.i.v2,results/proto-fair-rotation-20261014-02
+1,185,1480,%min_vruntime_cb_rotate.bb.6.i.v2,results/proto-fair-rotation-20261014-02
+1,186,1488,%min_vruntime_cb_rotate.bb.7.i.v2,results/proto-fair-rotation-20261014-02
+1,187,1496,%min_vruntime_cb_rotate.bb.10.i.v2,results/proto-fair-rotation-20261014-02
+1,188,1504,%min_vruntime_cb_rotate.bb.13.i.v2,results/proto-fair-rotation-20261014-02
+1,189,1512,%min_vruntime_cb_rotate.bb.16.i.v2,results/proto-fair-rotation-20261014-02
+1,190,1520,reload word 11; reload word 12,results/proto-fair-rotation-20261014-02
+1,191,1528,reload word 13; reload word 8,results/proto-fair-rotation-20261014-02
+1,192,1536,0; reload word 13; reload word 190,results/proto-fair-rotation-20261014-02
+1,193,1544,reload word 19; reload word 9,results/proto-fair-rotation-20261014-02
+1,194,1552,reload word 22; reload word 9,results/proto-fair-rotation-20261014-02
+1,195,1560,reload word 23; reload word 26,results/proto-fair-rotation-20261014-02
+1,196,1568,reload word 14; reload word 195,results/proto-fair-rotation-20261014-02
+1,197,1576,reload word 195,results/proto-fair-rotation-20261014-02
+1,198,1584,reload word 196,results/proto-fair-rotation-20261014-02
+1,199,1592,reload word 253; reload word 47,results/proto-fair-rotation-20261014-02
+1,200,1600,reload word 35; reload word 38,results/proto-fair-rotation-20261014-02
+1,201,1608,reload word 256; reload word 41,results/proto-fair-rotation-20261014-02
+1,202,1616,reload word 42; reload word 43,results/proto-fair-rotation-20261014-02
+1,203,1624,reload word 258; reload word 44,results/proto-fair-rotation-20261014-02
+1,204,1632,reload word 42; reload word 45,results/proto-fair-rotation-20261014-02
+1,205,1640,reload word 260; reload word 46,results/proto-fair-rotation-20261014-02
+1,206,1648,reload word 25; reload word 28,results/proto-fair-rotation-20261014-02
+1,207,1656,reload word 14; reload word 253; reload word 254,results/proto-fair-rotation-20261014-02
+1,208,1664,reload word 14; reload word 254,results/proto-fair-rotation-20261014-02
+1,209,1672,reload word 24; reload word 27,results/proto-fair-rotation-20261014-02
+1,210,1680,reload word 50; reload word 9,results/proto-fair-rotation-20261014-02
+1,211,1688,0; reload word 51,results/proto-fair-rotation-20261014-02
+1,212,1696,reload word 18; reload word 21; reload word 262,results/proto-fair-rotation-20261014-02
+1,213,1704,0; reload word 20; reload word 211,results/proto-fair-rotation-20261014-02
+1,214,1712,reload word 212; reload word 70,results/proto-fair-rotation-20261014-02
+1,215,1720,reload word 58; reload word 61,results/proto-fair-rotation-20261014-02
+1,216,1728,reload word 266; reload word 64,results/proto-fair-rotation-20261014-02
+1,217,1736,reload word 65; reload word 66,results/proto-fair-rotation-20261014-02
+1,218,1744,reload word 268; reload word 67,results/proto-fair-rotation-20261014-02
+1,219,1752,reload word 65; reload word 68,results/proto-fair-rotation-20261014-02
+1,220,1760,reload word 270; reload word 69,results/proto-fair-rotation-20261014-02
+1,221,1768,reload word 264; reload word 95,results/proto-fair-rotation-20261014-02
+1,222,1776,0; reload word 271,results/proto-fair-rotation-20261014-02
+1,223,1784,reload word 75; reload word 9,results/proto-fair-rotation-20261014-02
+1,224,1792,reload word 79; reload word 82,results/proto-fair-rotation-20261014-02
+1,225,1800,reload word 86; reload word 87,results/proto-fair-rotation-20261014-02
+1,226,1808,reload word 86; reload word 89,results/proto-fair-rotation-20261014-02
+1,227,1816,reload word 72; reload word 73,results/proto-fair-rotation-20261014-02
+1,228,1824,reload word 154; reload word 94,results/proto-fair-rotation-20261014-02
+1,229,1832,reload word 100; reload word 103,results/proto-fair-rotation-20261014-02
+1,230,1840,reload word 107; reload word 108,results/proto-fair-rotation-20261014-02
+1,231,1848,reload word 107; reload word 110,results/proto-fair-rotation-20261014-02
+1,232,1856,reload word 275; reload word 92,results/proto-fair-rotation-20261014-02
+1,233,1864,reload word 275; reload word 91,results/proto-fair-rotation-20261014-02
+1,234,1872,reload word 115; reload word 9,results/proto-fair-rotation-20261014-02
+1,235,1880,reload word 119; reload word 122,results/proto-fair-rotation-20261014-02
+1,236,1888,reload word 126; reload word 127,results/proto-fair-rotation-20261014-02
+1,237,1896,reload word 126; reload word 129,results/proto-fair-rotation-20261014-02
+1,238,1904,reload word 135; reload word 9,results/proto-fair-rotation-20261014-02
+1,239,1912,reload word 139; reload word 142,results/proto-fair-rotation-20261014-02
+1,240,1920,reload word 146; reload word 147,results/proto-fair-rotation-20261014-02
+1,241,1928,reload word 146; reload word 149,results/proto-fair-rotation-20261014-02
+1,242,1936,reload word 132; reload word 133,results/proto-fair-rotation-20261014-02
+1,243,1944,reload word 159; reload word 162,results/proto-fair-rotation-20261014-02
+1,244,1952,reload word 166; reload word 167,results/proto-fair-rotation-20261014-02
+1,245,1960,reload word 166; reload word 169,results/proto-fair-rotation-20261014-02
+1,246,1968,reload word 152; reload word 286,results/proto-fair-rotation-20261014-02
+1,247,1976,reload word 151; reload word 286,results/proto-fair-rotation-20261014-02
+1,248,1984,reload word 174; reload word 9,results/proto-fair-rotation-20261014-02
+1,249,1992,reload word 178; reload word 181,results/proto-fair-rotation-20261014-02
+1,250,2000,reload word 185; reload word 186,results/proto-fair-rotation-20261014-02
+1,251,2008,reload word 185; reload word 188,results/proto-fair-rotation-20261014-02
+1,252,2016,reload word 191,results/proto-fair-rotation-20261014-02
+1,253,2024,reload word 198,results/proto-fair-rotation-20261014-02
+1,254,2032,reload word 197,results/proto-fair-rotation-20261014-02
+1,255,2040,reload word 199,results/proto-fair-rotation-20261014-02
+1,256,2048,reload word 200,results/proto-fair-rotation-20261014-02
+1,257,2056,reload word 201,results/proto-fair-rotation-20261014-02
+1,258,2064,reload word 202,results/proto-fair-rotation-20261014-02
+1,259,2072,reload word 203,results/proto-fair-rotation-20261014-02
+1,260,2080,reload word 204,results/proto-fair-rotation-20261014-02
+1,261,2088,reload word 209,results/proto-fair-rotation-20261014-02
+1,262,2096,reload word 208,results/proto-fair-rotation-20261014-02
+1,263,2104,reload word 207,results/proto-fair-rotation-20261014-02
+1,264,2112,reload word 213,results/proto-fair-rotation-20261014-02
+1,265,2120,reload word 214,results/proto-fair-rotation-20261014-02
+1,266,2128,reload word 215,results/proto-fair-rotation-20261014-02
+1,267,2136,reload word 216,results/proto-fair-rotation-20261014-02
+1,268,2144,reload word 217,results/proto-fair-rotation-20261014-02
+1,269,2152,reload word 218,results/proto-fair-rotation-20261014-02
+1,270,2160,reload word 219,results/proto-fair-rotation-20261014-02
+1,271,2168,reload word 221,results/proto-fair-rotation-20261014-02
+1,272,2176,reload word 224,results/proto-fair-rotation-20261014-02
+1,273,2184,reload word 225,results/proto-fair-rotation-20261014-02
+1,274,2192,reload word 226,results/proto-fair-rotation-20261014-02
+1,275,2200,reload word 227,results/proto-fair-rotation-20261014-02
+1,276,2208,reload word 229,results/proto-fair-rotation-20261014-02
+1,277,2216,reload word 230,results/proto-fair-rotation-20261014-02
+1,278,2224,reload word 231,results/proto-fair-rotation-20261014-02
+1,279,2232,reload word 232,results/proto-fair-rotation-20261014-02
+1,280,2240,reload word 235,results/proto-fair-rotation-20261014-02
+1,281,2248,reload word 236,results/proto-fair-rotation-20261014-02
+1,282,2256,reload word 237,results/proto-fair-rotation-20261014-02
+1,283,2264,reload word 239,results/proto-fair-rotation-20261014-02
+1,284,2272,reload word 240,results/proto-fair-rotation-20261014-02
+1,285,2280,reload word 241,results/proto-fair-rotation-20261014-02
+1,286,2288,reload word 242,results/proto-fair-rotation-20261014-02
+1,287,2296,reload word 243,results/proto-fair-rotation-20261014-02
+1,288,2304,reload word 244,results/proto-fair-rotation-20261014-02
+1,289,2312,reload word 245,results/proto-fair-rotation-20261014-02
+1,290,2320,reload word 246,results/proto-fair-rotation-20261014-02
+1,291,2328,reload word 249,results/proto-fair-rotation-20261014-02
+1,292,2336,reload word 250,results/proto-fair-rotation-20261014-02
+1,293,2344,reload word 251,results/proto-fair-rotation-20261014-02
+2,0,0,,results/proto-fair-rotation-20261014-02
+2,1,8,,results/proto-fair-rotation-20261014-02
+2,2,16,,results/proto-fair-rotation-20261014-02
+2,3,24,,results/proto-fair-rotation-20261014-02
+2,4,32,1; 2; 3; 4; 5; 6; 7,results/proto-fair-rotation-20261014-02
+2,5,40,0,results/proto-fair-rotation-20261014-02
+2,6,48,%capture.v1,results/proto-fair-rotation-20261014-02
+2,7,56,%capture.v4,results/proto-fair-rotation-20261014-02
+2,8,64,%__dequeue_entity.bb.0.v0,results/proto-fair-rotation-20261014-02
+2,9,72,%__dequeue_entity.bb.0.v1,results/proto-fair-rotation-20261014-02
+2,10,80,%__dequeue_entity.bb.0.v2,results/proto-fair-rotation-20261014-02
+2,11,88,%__dequeue_entity.bb.2.v2,results/proto-fair-rotation-20261014-02
+2,12,96,%__dequeue_entity.bb.3.v3,results/proto-fair-rotation-20261014-02
+2,13,104,%__dequeue_entity.bb.4.v3,results/proto-fair-rotation-20261014-02
+2,14,112,%__dequeue_entity.bb.7.v2,results/proto-fair-rotation-20261014-02
+2,15,120,%__dequeue_entity.bb.7.v4,results/proto-fair-rotation-20261014-02
+2,16,128,%__dequeue_entity.bb.7.v6,results/proto-fair-rotation-20261014-02
+2,17,136,%__dequeue_entity.bb.8.v1,results/proto-fair-rotation-20261014-02
+2,18,144,%__dequeue_entity.bb.8.v2,results/proto-fair-rotation-20261014-02
+2,19,152,%__dequeue_entity.bb.9.v6,results/proto-fair-rotation-20261014-02
+2,20,160,%__dequeue_entity.bb.12.v2,results/proto-fair-rotation-20261014-02
+2,21,168,%__dequeue_entity.bb.14.v4,results/proto-fair-rotation-20261014-02
+2,22,176,%__dequeue_entity.bb.15.v6,results/proto-fair-rotation-20261014-02
+2,23,184,%__dequeue_entity.bb.17.v2,results/proto-fair-rotation-20261014-02
+2,24,192,%__dequeue_entity.bb.18.v2,results/proto-fair-rotation-20261014-02
+2,25,200,reload word 14,results/proto-fair-rotation-20261014-02
+2,26,208,%__dequeue_entity.bb.19.v4,results/proto-fair-rotation-20261014-02
+2,27,216,%__dequeue_entity.bb.20.v4,results/proto-fair-rotation-20261014-02
+2,28,224,reload word 146,results/proto-fair-rotation-20261014-02
+2,29,232,%__dequeue_entity.bb.21.v1,results/proto-fair-rotation-20261014-02
+2,30,240,%__dequeue_entity.bb.21.v3,results/proto-fair-rotation-20261014-02
+2,31,248,%__dequeue_entity.bb.21.v4,results/proto-fair-rotation-20261014-02
+2,32,256,%__dequeue_entity.bb.21.v6,results/proto-fair-rotation-20261014-02
+2,33,264,%__dequeue_entity.bb.21.v7,results/proto-fair-rotation-20261014-02
+2,34,272,%__dequeue_entity.bb.21.v9,results/proto-fair-rotation-20261014-02
+2,35,280,%__dequeue_entity.bb.21.v12,results/proto-fair-rotation-20261014-02
+2,36,288,%__dequeue_entity.bb.21.v17,results/proto-fair-rotation-20261014-02
+2,37,296,%__dequeue_entity.bb.21.v19,results/proto-fair-rotation-20261014-02
+2,38,304,%__dequeue_entity.bb.22.v2,results/proto-fair-rotation-20261014-02
+2,39,312,%__dequeue_entity.bb.24.v3,results/proto-fair-rotation-20261014-02
+2,40,320,%__dequeue_entity.bb.24.v5,results/proto-fair-rotation-20261014-02
+2,41,328,%__dequeue_entity.bb.25.v2,results/proto-fair-rotation-20261014-02
+2,42,336,%__dequeue_entity.bb.27.v3,results/proto-fair-rotation-20261014-02
+2,43,344,%__dequeue_entity.bb.28.v2,results/proto-fair-rotation-20261014-02
+2,44,352,%__dequeue_entity.bb.31.v2,results/proto-fair-rotation-20261014-02
+2,45,360,%__dequeue_entity.bb.34.v2,results/proto-fair-rotation-20261014-02
+2,46,368,%__dequeue_entity.bb.37.v2,results/proto-fair-rotation-20261014-02
+2,47,376,%__dequeue_entity.bb.40.v2,results/proto-fair-rotation-20261014-02
+2,48,384,%__dequeue_entity.bb.41.v18,results/proto-fair-rotation-20261014-02
+2,49,392,%__dequeue_entity.bb.41.v19,results/proto-fair-rotation-20261014-02
+2,50,400,%__dequeue_entity.bb.42.v7,results/proto-fair-rotation-20261014-02
+2,51,408,%__dequeue_entity.bb.45.v4,results/proto-fair-rotation-20261014-02
+2,52,416,%__dequeue_entity.bb.48.v1,results/proto-fair-rotation-20261014-02
+2,53,424,%__dequeue_entity.bb.48.v3,results/proto-fair-rotation-20261014-02
+2,54,432,%__dequeue_entity.bb.48.v4,results/proto-fair-rotation-20261014-02
+2,55,440,%__dequeue_entity.bb.48.v6,results/proto-fair-rotation-20261014-02
+2,56,448,%__dequeue_entity.bb.48.v7,results/proto-fair-rotation-20261014-02
+2,57,456,%__dequeue_entity.bb.48.v9,results/proto-fair-rotation-20261014-02
+2,58,464,%__dequeue_entity.bb.48.v12,results/proto-fair-rotation-20261014-02
+2,59,472,%__dequeue_entity.bb.48.v17,results/proto-fair-rotation-20261014-02
+2,60,480,%__dequeue_entity.bb.48.v19,results/proto-fair-rotation-20261014-02
+2,61,488,%__dequeue_entity.bb.49.v2,results/proto-fair-rotation-20261014-02
+2,62,496,%__dequeue_entity.bb.51.v3,results/proto-fair-rotation-20261014-02
+2,63,504,%__dequeue_entity.bb.51.v5,results/proto-fair-rotation-20261014-02
+2,64,512,%__dequeue_entity.bb.52.v2,results/proto-fair-rotation-20261014-02
+2,65,520,%__dequeue_entity.bb.54.v3,results/proto-fair-rotation-20261014-02
+2,66,528,%__dequeue_entity.bb.55.v2,results/proto-fair-rotation-20261014-02
+2,67,536,%__dequeue_entity.bb.58.v2,results/proto-fair-rotation-20261014-02
+2,68,544,%__dequeue_entity.bb.61.v2,results/proto-fair-rotation-20261014-02
+2,69,552,%__dequeue_entity.bb.64.v2,results/proto-fair-rotation-20261014-02
+2,70,560,%__dequeue_entity.bb.67.v2,results/proto-fair-rotation-20261014-02
+2,71,568,%__rb_erase_color.bb.1.i.v2,results/proto-fair-rotation-20261014-02
+2,72,576,%__rb_erase_color.bb.1.i.v4,results/proto-fair-rotation-20261014-02
+2,73,584,%__rb_erase_color.bb.3.i.v2,results/proto-fair-rotation-20261014-02
+2,74,592,%__rb_erase_color.bb.3.i.v16,results/proto-fair-rotation-20261014-02
+2,75,600,%__rb_erase_color.bb.4.i.v7,results/proto-fair-rotation-20261014-02
+2,76,608,%__rb_erase_color.bb.6.i.v3,results/proto-fair-rotation-20261014-02
+2,77,616,%__rb_erase_color.bb.8.i.v2,results/proto-fair-rotation-20261014-02
+2,78,624,%__rb_erase_color.bb.10.i.v4,results/proto-fair-rotation-20261014-02
+2,79,632,%__rb_erase_color.bb.12.i.v0,results/proto-fair-rotation-20261014-02
+2,80,640,reload word 135,results/proto-fair-rotation-20261014-02
+2,81,648,%__rb_erase_color.bb.14.i.v3,results/proto-fair-rotation-20261014-02
+2,82,656,%__rb_erase_color.bb.17.i.v4,results/proto-fair-rotation-20261014-02
+2,83,664,%__rb_erase_color.bb.17.i.v13,results/proto-fair-rotation-20261014-02
+2,84,672,%__rb_erase_color.bb.19.i.v2,results/proto-fair-rotation-20261014-02
+2,85,680,%__rb_erase_color.bb.20.i.v7,results/proto-fair-rotation-20261014-02
+2,86,688,%__rb_erase_color.bb.22.i.v0,results/proto-fair-rotation-20261014-02
+2,87,696,%__rb_erase_color.bb.22.i.v2,results/proto-fair-rotation-20261014-02
+2,88,704,%__rb_erase_color.bb.23.i.v2,results/proto-fair-rotation-20261014-02
+2,89,712,%__rb_erase_color.bb.23.i.v16,results/proto-fair-rotation-20261014-02
+2,90,720,%__rb_erase_color.bb.24.i.v7,results/proto-fair-rotation-20261014-02
+2,91,728,%__rb_erase_color.bb.26.i.v3,results/proto-fair-rotation-20261014-02
+2,92,736,%__rb_erase_color.bb.28.i.v2,results/proto-fair-rotation-20261014-02
+2,93,744,%__rb_erase_color.bb.30.i.v4,results/proto-fair-rotation-20261014-02
+2,94,752,%__rb_erase_color.bb.32.i.v0,results/proto-fair-rotation-20261014-02
+2,95,760,%__rb_erase_color.bb.33.i.v3,results/proto-fair-rotation-20261014-02
+2,96,768,%__rb_erase_color.bb.36.i.v4,results/proto-fair-rotation-20261014-02
+2,97,776,%__rb_erase_color.bb.36.i.v13,results/proto-fair-rotation-20261014-02
+2,98,784,%__rb_erase_color.bb.38.i.v2,results/proto-fair-rotation-20261014-02
+2,99,792,%__rb_erase_color.bb.39.i.v7,results/proto-fair-rotation-20261014-02
+2,100,800,reload word 11; reload word 12,results/proto-fair-rotation-20261014-02
+2,101,808,reload word 13; reload word 8,results/proto-fair-rotation-20261014-02
+2,102,816,0; reload word 100; reload word 13,results/proto-fair-rotation-20261014-02
+2,103,824,reload word 19; reload word 9,results/proto-fair-rotation-20261014-02
+2,104,832,reload word 22; reload word 9,results/proto-fair-rotation-20261014-02
+2,105,840,reload word 23; reload word 26,results/proto-fair-rotation-20261014-02
+2,106,848,reload word 105; reload word 14,results/proto-fair-rotation-20261014-02
+2,107,856,reload word 105,results/proto-fair-rotation-20261014-02
+2,108,864,reload word 106,results/proto-fair-rotation-20261014-02
+2,109,872,reload word 145; reload word 47,results/proto-fair-rotation-20261014-02
+2,110,880,reload word 35; reload word 38,results/proto-fair-rotation-20261014-02
+2,111,888,reload word 148; reload word 41,results/proto-fair-rotation-20261014-02
+2,112,896,reload word 42; reload word 43,results/proto-fair-rotation-20261014-02
+2,113,904,reload word 150; reload word 44,results/proto-fair-rotation-20261014-02
+2,114,912,reload word 42; reload word 45,results/proto-fair-rotation-20261014-02
+2,115,920,reload word 152; reload word 46,results/proto-fair-rotation-20261014-02
+2,116,928,reload word 25; reload word 28,results/proto-fair-rotation-20261014-02
+2,117,936,reload word 14; reload word 145; reload word 146,results/proto-fair-rotation-20261014-02
+2,118,944,reload word 14; reload word 146,results/proto-fair-rotation-20261014-02
+2,119,952,reload word 24; reload word 27,results/proto-fair-rotation-20261014-02
+2,120,960,reload word 50; reload word 9,results/proto-fair-rotation-20261014-02
+2,121,968,0; reload word 51,results/proto-fair-rotation-20261014-02
+2,122,976,reload word 154; reload word 18; reload word 21,results/proto-fair-rotation-20261014-02
+2,123,984,0; reload word 121; reload word 20,results/proto-fair-rotation-20261014-02
+2,124,992,reload word 122; reload word 70,results/proto-fair-rotation-20261014-02
+2,125,1000,reload word 58; reload word 61,results/proto-fair-rotation-20261014-02
+2,126,1008,reload word 158; reload word 64,results/proto-fair-rotation-20261014-02
+2,127,1016,reload word 65; reload word 66,results/proto-fair-rotation-20261014-02
+2,128,1024,reload word 160; reload word 67,results/proto-fair-rotation-20261014-02
+2,129,1032,reload word 65; reload word 68,results/proto-fair-rotation-20261014-02
+2,130,1040,reload word 162; reload word 69,results/proto-fair-rotation-20261014-02
+2,131,1048,reload word 156; reload word 80,results/proto-fair-rotation-20261014-02
+2,132,1056,0; reload word 163,results/proto-fair-rotation-20261014-02
+2,133,1064,reload word 75; reload word 9,results/proto-fair-rotation-20261014-02
+2,134,1072,reload word 72; reload word 73,results/proto-fair-rotation-20261014-02
+2,135,1080,reload word 79; reload word 94,results/proto-fair-rotation-20261014-02
+2,136,1088,reload word 164; reload word 77,results/proto-fair-rotation-20261014-02
+2,137,1096,reload word 164; reload word 76,results/proto-fair-rotation-20261014-02
+2,138,1104,reload word 85; reload word 9,results/proto-fair-rotation-20261014-02
+2,139,1112,reload word 9; reload word 90,results/proto-fair-rotation-20261014-02
+2,140,1120,reload word 87; reload word 88,results/proto-fair-rotation-20261014-02
+2,141,1128,reload word 166; reload word 92,results/proto-fair-rotation-20261014-02
+2,142,1136,reload word 166; reload word 91,results/proto-fair-rotation-20261014-02
+2,143,1144,reload word 9; reload word 99,results/proto-fair-rotation-20261014-02
+2,144,1152,reload word 101,results/proto-fair-rotation-20261014-02
+2,145,1160,reload word 108,results/proto-fair-rotation-20261014-02
+2,146,1168,reload word 107,results/proto-fair-rotation-20261014-02
+2,147,1176,reload word 109,results/proto-fair-rotation-20261014-02
+2,148,1184,reload word 110,results/proto-fair-rotation-20261014-02
+2,149,1192,reload word 111,results/proto-fair-rotation-20261014-02
+2,150,1200,reload word 112,results/proto-fair-rotation-20261014-02
+2,151,1208,reload word 113,results/proto-fair-rotation-20261014-02
+2,152,1216,reload word 114,results/proto-fair-rotation-20261014-02
+2,153,1224,reload word 119,results/proto-fair-rotation-20261014-02
+2,154,1232,reload word 118,results/proto-fair-rotation-20261014-02
+2,155,1240,reload word 117,results/proto-fair-rotation-20261014-02
+2,156,1248,reload word 123,results/proto-fair-rotation-20261014-02
+2,157,1256,reload word 124,results/proto-fair-rotation-20261014-02
+2,158,1264,reload word 125,results/proto-fair-rotation-20261014-02
+2,159,1272,reload word 126,results/proto-fair-rotation-20261014-02
+2,160,1280,reload word 127,results/proto-fair-rotation-20261014-02
+2,161,1288,reload word 128,results/proto-fair-rotation-20261014-02
+2,162,1296,reload word 129,results/proto-fair-rotation-20261014-02
+2,163,1304,reload word 131,results/proto-fair-rotation-20261014-02
+2,164,1312,reload word 134,results/proto-fair-rotation-20261014-02
+2,165,1320,reload word 136,results/proto-fair-rotation-20261014-02
+2,166,1328,reload word 140,results/proto-fair-rotation-20261014-02
+2,167,1336,reload word 141,results/proto-fair-rotation-20261014-02

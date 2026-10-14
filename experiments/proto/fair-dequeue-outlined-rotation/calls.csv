@@ -1,0 +1,7 @@
+caller_block,callee,old_node_value,new_node_value,result,callee_resume_state_bytes,raw
+__rb_erase_color.bb.5.i,rotation_complete,%__rb_erase_color.bb.5.i.v4,%__rb_erase_color.bb.5.i.v5,void,0,results/proto-fair-rotation-20261014-02
+__rb_erase_color.bb.16.i,rotation_complete,%__rb_erase_color.bb.16.i.v0,%__rb_erase_color.bb.16.i.v1,void,0,results/proto-fair-rotation-20261014-02
+__rb_erase_color.bb.21.i,rotation_complete,%__rb_erase_color.bb.21.i.v4,%__rb_erase_color.bb.21.i.v5,void,0,results/proto-fair-rotation-20261014-02
+__rb_erase_color.bb.25.i,rotation_complete,%__rb_erase_color.bb.25.i.v4,%__rb_erase_color.bb.25.i.v5,void,0,results/proto-fair-rotation-20261014-02
+__rb_erase_color.bb.35.i,rotation_complete,%__rb_erase_color.bb.35.i.v0,%__rb_erase_color.bb.35.i.v1,void,0,results/proto-fair-rotation-20261014-02
+__rb_erase_color.bb.40.i,rotation_complete,%__rb_erase_color.bb.40.i.v4,%__rb_erase_color.bb.40.i.v5,void,0,results/proto-fair-rotation-20261014-02

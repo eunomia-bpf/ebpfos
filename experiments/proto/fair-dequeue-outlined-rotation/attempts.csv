@@ -1,0 +1,4 @@
+attempt,native_calls,compiled_comparisons,outcome,raw
+preflight,0,0,fresh selected source closure;all objects emit;no KVM;unrelated source debug units retained,results/proto-fair-rotation-20261014-preflight
+01,867,0,native passes;module-wide debug stripping removes reader BTF function info;libbpf ENOENT before verification;no compiled execution,results/proto-fair-rotation-20261014-01
+02,867,1734,preserve fixture compile unit/helper metadata while dropping unrelated source units;complete separate KVM pair,results/proto-fair-rotation-20261014-02

@@ -1,0 +1,4 @@
+variant,load_rc,processed,limit,total_states,peak_states,max_states_per_insn,record_bytes,spills,cuts,bpf_slots,jit_bytes,map_bytes,comparisons,events,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,71,1000000,6,6,1,48,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 39,results/proto-fair-rotation-20261014-02
+1,0,3826,1000000,312,312,1,2352,288,6,2622,13928,119840,867,67920,17852,1985,10,0,,results/proto-fair-rotation-20261014-02
+2,0,2590,1000000,212,212,3,1344,162,6,1705,8931,119840,867,67920,17852,1985,10,0,,results/proto-fair-rotation-20261014-02

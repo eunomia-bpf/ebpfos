@@ -1,0 +1,64 @@
+value,instruction,raw
+%0,inttoptr i64 %old_node_address to ptr,results/proto-fair-rotation-20261014-02
+%1,inttoptr i64 %new_node_address to ptr,results/proto-fair-rotation-20261014-02
+%2,"getelementptr i8, ptr %0, i64 32",results/proto-fair-rotation-20261014-02
+%3,ptrtoint ptr %2 to i64,results/proto-fair-rotation-20261014-02
+%4,"call i64 @probe_read(i64 %3, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%5,"getelementptr i8, ptr %1, i64 32",results/proto-fair-rotation-20261014-02
+%6,ptrtoint ptr %5 to i64,results/proto-fair-rotation-20261014-02
+%7,"getelementptr i8, ptr %0, i64 40",results/proto-fair-rotation-20261014-02
+%8,"getelementptr i8, ptr %0, i64 48",results/proto-fair-rotation-20261014-02
+%9,"getelementptr i8, ptr %0, i64 104",results/proto-fair-rotation-20261014-02
+%10,ptrtoint ptr %9 to i64,results/proto-fair-rotation-20261014-02
+%11,"call i64 @probe_read(i64 %10, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%12,ptrtoint ptr %2 to i64,results/proto-fair-rotation-20261014-02
+%13,"getelementptr i8, ptr %0, i64 8",results/proto-fair-rotation-20261014-02
+%14,ptrtoint ptr %13 to i64,results/proto-fair-rotation-20261014-02
+%15,"call i64 @probe_read(i64 %14, i64 8, i64 1)",results/proto-fair-rotation-20261014-02
+%16,inttoptr i64 %15 to ptr,results/proto-fair-rotation-20261014-02
+%17,"icmp eq ptr %16, null",results/proto-fair-rotation-20261014-02
+%18,"getelementptr i8, ptr %16, i64 32",results/proto-fair-rotation-20261014-02
+%19,ptrtoint ptr %18 to i64,results/proto-fair-rotation-20261014-02
+%20,"call i64 @probe_read(i64 %19, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%21,"sub i64 %11, %20",results/proto-fair-rotation-20261014-02
+%22,"icmp sgt i64 %21, 0",results/proto-fair-rotation-20261014-02
+%23,ptrtoint ptr %2 to i64,results/proto-fair-rotation-20261014-02
+%24,"phi i64 [ %11, %min_vruntime_cb_rotate.bb.0 ], [ %11, %min_vruntime_cb_rotate.bb.1 ], [ %20, %min_vruntime_cb_rotate.bb.2 ]",results/proto-fair-rotation-20261014-02
+%25,"getelementptr i8, ptr %0, i64 16",results/proto-fair-rotation-20261014-02
+%26,ptrtoint ptr %25 to i64,results/proto-fair-rotation-20261014-02
+%27,"call i64 @probe_read(i64 %26, i64 8, i64 1)",results/proto-fair-rotation-20261014-02
+%28,inttoptr i64 %27 to ptr,results/proto-fair-rotation-20261014-02
+%29,"icmp eq ptr %28, null",results/proto-fair-rotation-20261014-02
+%30,"getelementptr i8, ptr %28, i64 32",results/proto-fair-rotation-20261014-02
+%31,ptrtoint ptr %30 to i64,results/proto-fair-rotation-20261014-02
+%32,"call i64 @probe_read(i64 %31, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%33,"sub i64 %24, %32",results/proto-fair-rotation-20261014-02
+%34,"icmp sgt i64 %33, 0",results/proto-fair-rotation-20261014-02
+%35,ptrtoint ptr %2 to i64,results/proto-fair-rotation-20261014-02
+%36,"getelementptr i8, ptr %0, i64 128",results/proto-fair-rotation-20261014-02
+%37,ptrtoint ptr %36 to i64,results/proto-fair-rotation-20261014-02
+%38,"call i64 @probe_read(i64 %37, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%39,ptrtoint ptr %7 to i64,results/proto-fair-rotation-20261014-02
+%40,"getelementptr i8, ptr %16, i64 40",results/proto-fair-rotation-20261014-02
+%41,ptrtoint ptr %40 to i64,results/proto-fair-rotation-20261014-02
+%42,"call i64 @probe_read(i64 %41, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%43,"icmp ult i64 %42, %38",results/proto-fair-rotation-20261014-02
+%44,ptrtoint ptr %7 to i64,results/proto-fair-rotation-20261014-02
+%45,"phi i64 [ %38, %min_vruntime_cb_rotate.bb.6 ], [ %38, %min_vruntime_cb_rotate.bb.7 ], [ %42, %min_vruntime_cb_rotate.bb.8 ]",results/proto-fair-rotation-20261014-02
+%46,"getelementptr i8, ptr %28, i64 40",results/proto-fair-rotation-20261014-02
+%47,ptrtoint ptr %46 to i64,results/proto-fair-rotation-20261014-02
+%48,"call i64 @probe_read(i64 %47, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%49,"icmp ult i64 %48, %45",results/proto-fair-rotation-20261014-02
+%50,ptrtoint ptr %7 to i64,results/proto-fair-rotation-20261014-02
+%51,ptrtoint ptr %8 to i64,results/proto-fair-rotation-20261014-02
+%52,"getelementptr i8, ptr %16, i64 48",results/proto-fair-rotation-20261014-02
+%53,ptrtoint ptr %52 to i64,results/proto-fair-rotation-20261014-02
+%54,"call i64 @probe_read(i64 %53, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%55,"icmp ugt i64 %54, %38",results/proto-fair-rotation-20261014-02
+%56,ptrtoint ptr %8 to i64,results/proto-fair-rotation-20261014-02
+%57,"phi i64 [ %38, %min_vruntime_cb_rotate.bb.12 ], [ %38, %min_vruntime_cb_rotate.bb.13 ], [ %54, %min_vruntime_cb_rotate.bb.14 ]",results/proto-fair-rotation-20261014-02
+%58,"getelementptr i8, ptr %28, i64 48",results/proto-fair-rotation-20261014-02
+%59,ptrtoint ptr %58 to i64,results/proto-fair-rotation-20261014-02
+%60,"call i64 @probe_read(i64 %59, i64 8, i64 0)",results/proto-fair-rotation-20261014-02
+%61,"icmp ugt i64 %60, %57",results/proto-fair-rotation-20261014-02
+%62,ptrtoint ptr %8 to i64,results/proto-fair-rotation-20261014-02

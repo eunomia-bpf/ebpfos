@@ -1,0 +1,9 @@
+object,section,bytes,equal,sha256,before_raw,after_raw
+0,.text,16944,1,29d05b31e9068dc263d6543f0075cd064e851abf6163f14d51d16567ba89ac46,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+0,syscall,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+1,.text,20976,1,1824f7dfb2273e83a4ab8761f6f9b51030293e2368d0c69c02e91486b2287b4f,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+1,syscall,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+2,.text,13640,1,97bb0ea225abba11ef3216a481fba16ac78ce712bd6d343b677a03b9958e873c,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+2,syscall,32,1,35f874c98ed931b6f11012f584ba093653a59140c9169f2531036911b6cdb603,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+native,.text,1627,1,6cf7e1a6e44d8e2b3167f0d33047d3ba2fbf7fdedc8c52fb30eb20000ac388d4,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
+traced,.text,7739,1,c29ec78453e5bf999110d6653366cb32ae8b7927b1a192317527d454cde459fa,results/proto-fair-rotation-20261014-01,results/proto-fair-rotation-20261014-02
