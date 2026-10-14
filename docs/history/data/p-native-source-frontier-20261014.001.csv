@@ -1,0 +1,509 @@
+member,line_in_preview,record,key,value
+p-native-source-frontier-20261014/commands.json.gz,0,json,.length,24
+p-native-source-frontier-20261014/commands.json.gz,0,json,[0].label,capture-0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[0].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[0].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[0].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].label,namespace-0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/0/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/0/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/0/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[1].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[2].label,capture-1
+p-native-source-frontier-20261014/commands.json.gz,0,json,[2].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[2].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[2].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].label,namespace-1
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[3].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].label,reapply-abi-1
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv.length,6
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv[0],/tmp/p-native-physical-abi-20261014/export-body-abi
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/previous.def
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/previous.names
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/final.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/1/previous-fragment.def
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[4].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[5].label,capture-2
+p-native-source-frontier-20261014/commands.json.gz,0,json,[5].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[5].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[5].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].label,namespace-2
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/2/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/2/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/2/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[6].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[7].label,capture-3
+p-native-source-frontier-20261014/commands.json.gz,0,json,[7].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[7].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[7].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].label,namespace-3
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/3/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/3/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/3/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[8].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[9].label,capture-4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[9].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[9].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[9].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].label,namespace-4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/4/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/4/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/4/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[10].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[11].label,capture-5
+p-native-source-frontier-20261014/commands.json.gz,0,json,[11].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[11].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[11].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].label,namespace-5
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/5/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/5/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/5/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[12].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[13].label,capture-6
+p-native-source-frontier-20261014/commands.json.gz,0,json,[13].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[13].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[13].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].label,namespace-6
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[14].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].label,reapply-abi-6
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv.length,6
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv[0],/tmp/p-native-physical-abi-20261014/export-body-abi
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/previous.def
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/previous.names
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv[4],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/final.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].argv[5],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/6/previous-fragment.def
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[15].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[16].label,capture-7
+p-native-source-frontier-20261014/commands.json.gz,0,json,[16].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[16].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[16].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].label,namespace-7
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/7/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/7/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/7/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[17].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[18].label,capture-8
+p-native-source-frontier-20261014/commands.json.gz,0,json,[18].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[18].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[18].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].label,namespace-8
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/8/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/8/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/8/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[19].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[20].label,capture-9
+p-native-source-frontier-20261014/commands.json.gz,0,json,[20].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[20].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[20].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].label,namespace-9
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/9/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/9/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/9/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[21].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[22].label,capture-10
+p-native-source-frontier-20261014/commands.json.gz,0,json,[22].argv.length,120
+p-native-source-frontier-20261014/commands.json.gz,0,json,[22].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[22].rc,0
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].label,namespace-10
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].argv.length,4
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].argv[0],/tmp/p-native-source-frontier-20261014/namespace-private-bodies
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].argv[1],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/10/captured.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].argv[2],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/10/names.tsv
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].argv[3],/workspaces/repository/.build/p-native-source-frontier-20261014/objects/10/named.o
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-source-frontier-20261014/commands.json.gz,0,json,[23].rc,0
+p-native-source-frontier-20261014/results.json.gz,0,json,.length,14
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].function,mmap_write_unlock.13340
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].native_symbol,mmap_write_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/mmap.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].relative_unit,mm/mmap.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].exported_name,__ebpfos_native_unit_a9481ff7c4e8_mmap_write_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[0].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].function,set_root.14227
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].native_symbol,set_root
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/fs/namei.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].relative_unit,fs/namei.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].exported_name,__ebpfos_native_unit_1107c1cca76c_set_root
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[1].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].function,__do_trace_contention_begin.5500
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].native_symbol,__do_trace_contention_begin
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].relative_unit,kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].exported_name,__ebpfos_native_unit_3fa10b612476___do_trace_contention_begin
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].arguments,2
+p-native-source-frontier-20261014/results.json.gz,0,json,[2].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].function,__do_trace_contention_end.5501
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].native_symbol,__do_trace_contention_end
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].relative_unit,kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].exported_name,__ebpfos_native_unit_3fa10b612476___do_trace_contention_end
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].arguments,2
+p-native-source-frontier-20261014/results.json.gz,0,json,[3].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].function,__do_trace_ipi_send_cpu.7212
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].native_symbol,__do_trace_ipi_send_cpu
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/smp.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].relative_unit,kernel/smp.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].exported_name,__ebpfos_native_unit_e4c238a75e79___do_trace_ipi_send_cpu
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].arguments,3
+p-native-source-frontier-20261014/results.json.gz,0,json,[4].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].function,__do_trace_x86_fpu_regs_deactivated.1364
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].native_symbol,__do_trace_x86_fpu_regs_deactivated
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].relative_unit,arch/x86/kernel/fpu/core.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].exported_name,__ebpfos_native_unit_20549bcacb33___do_trace_x86_fpu_regs_deactivated
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[5].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].function,llist_add.15339
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].native_symbol,llist_add
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/fs/pidfs.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].relative_unit,fs/pidfs.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].exported_name,__ebpfos_native_unit_54498b246558_llist_add
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].arguments,2
+p-native-source-frontier-20261014/results.json.gz,0,json,[6].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].function,rht_unlock.15334
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].native_symbol,rht_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/fs/pidfs.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].relative_unit,fs/pidfs.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].exported_name,__ebpfos_native_unit_54498b246558_rht_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].arguments,3
+p-native-source-frontier-20261014/results.json.gz,0,json,[7].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].function,mmap_read_unlock.13258
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].native_symbol,mmap_read_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/memory.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].relative_unit,mm/memory.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].exported_name,__ebpfos_native_unit_be50e0413fa8_mmap_read_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[8].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].function,vma_end_read.13255
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].native_symbol,vma_end_read
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/memory.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].relative_unit,mm/memory.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].exported_name,__ebpfos_native_unit_be50e0413fa8_vma_end_read
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[9].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].function,mmap_write_unlock.13622
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].native_symbol,mmap_write_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/vma.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].relative_unit,mm/vma.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].exported_name,__ebpfos_native_unit_6e446c743814_mmap_write_unlock
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[10].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].function,pmd_lock
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].native_symbol,pmd_lock
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/gup.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].relative_unit,mm/gup.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].exported_name,__ebpfos_native_unit_b7746cf0f2ab_pmd_lock
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].arguments,2
+p-native-source-frontier-20261014/results.json.gz,0,json,[11].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].function,ptrace_report_syscall_exit.1307
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].native_symbol,ptrace_report_syscall_exit
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/process.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].relative_unit,arch/x86/kernel/process.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].exported_name,__ebpfos_native_unit_4dd434086fa3_ptrace_report_syscall_exit
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].arguments,2
+p-native-source-frontier-20261014/results.json.gz,0,json,[12].reason,
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].function,vma_end_read.13207
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].native_symbol,vma_end_read
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].status,source candidate
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/mmap_lock.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].relative_unit,mm/mmap_lock.c
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].exported_name,__ebpfos_native_unit_b725f8ceaf1c_vma_end_read
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].namespace_status,exported
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].arguments,1
+p-native-source-frontier-20261014/results.json.gz,0,json,[13].reason,
+p-native-source-frontier-20261014/selection.json.gz,0,json,.length,70
+p-native-source-frontier-20261014/selection.json.gz,0,json,[0].function,__ebpfos_direct_varargs__printk
+p-native-source-frontier-20261014/selection.json.gz,0,json,[0].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[1].function,__ebpfos_asm_role___put_user_4_u_s_
+p-native-source-frontier-20261014/selection.json.gz,0,json,[1].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[2].function,__ebpfos_direct_varargs_logfc
+p-native-source-frontier-20261014/selection.json.gz,0,json,[2].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[3].function,__ebpfos_direct_varargs__dev_warn
+p-native-source-frontier-20261014/selection.json.gz,0,json,[3].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[4].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001
+p-native-source-frontier-20261014/selection.json.gz,0,json,[4].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[5].function,__ebpfos_asm_role___get_user_nocheck_8_u_
+p-native-source-frontier-20261014/selection.json.gz,0,json,[5].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[6].function,__ebpfos_bound_tp_func_rss_stat
+p-native-source-frontier-20261014/selection.json.gz,0,json,[6].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[7].function,__ebpfos_callback_134
+p-native-source-frontier-20261014/selection.json.gz,0,json,[7].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[8].function,__ebpfos_callback_151
+p-native-source-frontier-20261014/selection.json.gz,0,json,[8].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[9].function,__ebpfos_direct_varargs__dev_err
+p-native-source-frontier-20261014/selection.json.gz,0,json,[9].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[10].function,__get_user_8
+p-native-source-frontier-20261014/selection.json.gz,0,json,[10].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].function,mmap_write_unlock.13340
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].native_symbol,mmap_write_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/mmap.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].relative_unit,mm/mmap.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[11].exported_name,__ebpfos_native_unit_a9481ff7c4e8_mmap_write_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].function,set_root.14227
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].native_symbol,set_root
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/fs/namei.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].relative_unit,fs/namei.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[12].exported_name,__ebpfos_native_unit_1107c1cca76c_set_root
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].function,__do_trace_contention_begin.5500
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].native_symbol,__do_trace_contention_begin
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].relative_unit,kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[13].exported_name,__ebpfos_native_unit_3fa10b612476___do_trace_contention_begin
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].function,__do_trace_contention_end.5501
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].native_symbol,__do_trace_contention_end
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].relative_unit,kernel/locking/qspinlock.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[14].exported_name,__ebpfos_native_unit_3fa10b612476___do_trace_contention_end
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].function,__do_trace_ipi_send_cpu.7212
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].native_symbol,__do_trace_ipi_send_cpu
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/smp.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].relative_unit,kernel/smp.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[15].exported_name,__ebpfos_native_unit_e4c238a75e79___do_trace_ipi_send_cpu
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].function,__do_trace_x86_fpu_regs_deactivated.1364
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].native_symbol,__do_trace_x86_fpu_regs_deactivated
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].relative_unit,arch/x86/kernel/fpu/core.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[16].exported_name,__ebpfos_native_unit_20549bcacb33___do_trace_x86_fpu_regs_deactivated
+p-native-source-frontier-20261014/selection.json.gz,0,json,[17].function,__ebpfos_asm_role___get_user_1_u_
+p-native-source-frontier-20261014/selection.json.gz,0,json,[17].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[18].function,__ebpfos_asm_role___get_user_8_u_
+p-native-source-frontier-20261014/selection.json.gz,0,json,[18].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[19].function,__ebpfos_asm_role___get_user_nocheck_4_u_
+p-native-source-frontier-20261014/selection.json.gz,0,json,[19].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[20].function,__ebpfos_asm_role___put_user_nocheck_4_u_s_
+p-native-source-frontier-20261014/selection.json.gz,0,json,[20].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[21].function,__ebpfos_bound_tp_func_csd_queue_cpu
+p-native-source-frontier-20261014/selection.json.gz,0,json,[21].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[22].function,__ebpfos_bound_tp_func_hrtimer_expire_entry
+p-native-source-frontier-20261014/selection.json.gz,0,json,[22].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[23].function,__ebpfos_bound_tp_func_hrtimer_expire_exit
+p-native-source-frontier-20261014/selection.json.gz,0,json,[23].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[24].function,__ebpfos_bound_tp_func_sched_set_state_tp
+p-native-source-frontier-20261014/selection.json.gz,0,json,[24].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[25].function,__ebpfos_bound_tp_func_softirq_entry
+p-native-source-frontier-20261014/selection.json.gz,0,json,[25].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[26].function,__ebpfos_bound_tp_func_softirq_exit
+p-native-source-frontier-20261014/selection.json.gz,0,json,[26].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[27].function,__ebpfos_bound_tp_func_timer_cancel
+p-native-source-frontier-20261014/selection.json.gz,0,json,[27].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[28].function,__ebpfos_callback_122
+p-native-source-frontier-20261014/selection.json.gz,0,json,[28].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[29].function,__ebpfos_callback_123
+p-native-source-frontier-20261014/selection.json.gz,0,json,[29].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[30].function,__ebpfos_callback_124
+p-native-source-frontier-20261014/selection.json.gz,0,json,[30].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[31].function,__ebpfos_callback_125
+p-native-source-frontier-20261014/selection.json.gz,0,json,[31].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[32].function,__ebpfos_callback_135
+p-native-source-frontier-20261014/selection.json.gz,0,json,[32].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[33].function,__ebpfos_callback_136
+p-native-source-frontier-20261014/selection.json.gz,0,json,[33].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[34].function,__ebpfos_callback_137
+p-native-source-frontier-20261014/selection.json.gz,0,json,[34].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[35].function,__ebpfos_callback_138
+p-native-source-frontier-20261014/selection.json.gz,0,json,[35].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[36].function,__ebpfos_callback_139
+p-native-source-frontier-20261014/selection.json.gz,0,json,[36].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[37].function,__ebpfos_callback_140
+p-native-source-frontier-20261014/selection.json.gz,0,json,[37].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[38].function,__ebpfos_callback_141
+p-native-source-frontier-20261014/selection.json.gz,0,json,[38].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[39].function,__ebpfos_callback_148
+p-native-source-frontier-20261014/selection.json.gz,0,json,[39].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[40].function,__ebpfos_callback_152
+p-native-source-frontier-20261014/selection.json.gz,0,json,[40].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[41].function,__ebpfos_callback_153
+p-native-source-frontier-20261014/selection.json.gz,0,json,[41].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[42].function,__ebpfos_callback_154
+p-native-source-frontier-20261014/selection.json.gz,0,json,[42].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[43].function,__ebpfos_callback_157
+p-native-source-frontier-20261014/selection.json.gz,0,json,[43].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[44].function,__ebpfos_callback_158
+p-native-source-frontier-20261014/selection.json.gz,0,json,[44].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[45].function,__ebpfos_callback_160
+p-native-source-frontier-20261014/selection.json.gz,0,json,[45].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[46].function,__ebpfos_callback_170
+p-native-source-frontier-20261014/selection.json.gz,0,json,[46].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[47].function,__ebpfos_callback_171
+p-native-source-frontier-20261014/selection.json.gz,0,json,[47].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[48].function,__ebpfos_callback_173
+p-native-source-frontier-20261014/selection.json.gz,0,json,[48].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[49].function,__ebpfos_callback_43
+p-native-source-frontier-20261014/selection.json.gz,0,json,[49].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[50].function,__ebpfos_callback_53
+p-native-source-frontier-20261014/selection.json.gz,0,json,[50].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[51].function,__ebpfos_callback_63
+p-native-source-frontier-20261014/selection.json.gz,0,json,[51].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[52].function,__ebpfos_callback_64
+p-native-source-frontier-20261014/selection.json.gz,0,json,[52].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[53].function,__ebpfos_callback_65
+p-native-source-frontier-20261014/selection.json.gz,0,json,[53].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[54].function,__ebpfos_direct_varargs__dev_info
+p-native-source-frontier-20261014/selection.json.gz,0,json,[54].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[55].function,__ebpfos_direct_varargs_kasprintf
+p-native-source-frontier-20261014/selection.json.gz,0,json,[55].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[56].function,__ebpfos_direct_varargs_panic
+p-native-source-frontier-20261014/selection.json.gz,0,json,[56].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[57].function,__ebpfos_direct_varargs_scnprintf
+p-native-source-frontier-20261014/selection.json.gz,0,json,[57].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[58].function,__ebpfos_direct_varargs_sprintf
+p-native-source-frontier-20261014/selection.json.gz,0,json,[58].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[59].function,__ebpfos_dispatch_3
+p-native-source-frontier-20261014/selection.json.gz,0,json,[59].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[60].function,blake2s_compress_avx512
+p-native-source-frontier-20261014/selection.json.gz,0,json,[60].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[61].function,blake2s_compress_ssse3
+p-native-source-frontier-20261014/selection.json.gz,0,json,[61].reason,"no original C body, prototype or compilation unit"
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].function,llist_add.15339
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].native_symbol,llist_add
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/fs/pidfs.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].relative_unit,fs/pidfs.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[62].exported_name,__ebpfos_native_unit_54498b246558_llist_add
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].function,mmap_read_unlock.13258
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].native_symbol,mmap_read_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/memory.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].relative_unit,mm/memory.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[63].exported_name,__ebpfos_native_unit_be50e0413fa8_mmap_read_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].function,mmap_write_unlock.13622
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].native_symbol,mmap_write_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/vma.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].relative_unit,mm/vma.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[64].exported_name,__ebpfos_native_unit_6e446c743814_mmap_write_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].function,pmd_lock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].native_symbol,pmd_lock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/gup.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].relative_unit,mm/gup.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[65].exported_name,__ebpfos_native_unit_b7746cf0f2ab_pmd_lock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].function,ptrace_report_syscall_exit.1307
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].native_symbol,ptrace_report_syscall_exit
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/process.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].relative_unit,arch/x86/kernel/process.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[66].exported_name,__ebpfos_native_unit_4dd434086fa3_ptrace_report_syscall_exit
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].function,rht_unlock.15334
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].native_symbol,rht_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/fs/pidfs.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].relative_unit,fs/pidfs.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[67].exported_name,__ebpfos_native_unit_54498b246558_rht_unlock
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].function,vma_end_read.13207
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].native_symbol,vma_end_read
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/mmap_lock.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].relative_unit,mm/mmap_lock.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[68].exported_name,__ebpfos_native_unit_b725f8ceaf1c_vma_end_read
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].directory,/workspaces/repository/.build/m2-canonical-de109/build
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].function,vma_end_read.13255
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].native_symbol,vma_end_read
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].status,source candidate
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].unit,/workspaces/repository/.build/m2-canonical-de109/kernel-src/mm/memory.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].relative_unit,mm/memory.c
+p-native-source-frontier-20261014/selection.json.gz,0,json,[69].exported_name,__ebpfos_native_unit_be50e0413fa8_vma_end_read
+p-native-source-frontier-20261014:artifact-counts,0,json,regular_files,28
+p-native-source-frontier-20261014:artifact-counts,0,json,member_bytes,50159
+p-native-source-frontier-20261014:artifact-counts,0,json,extensions..gz,28
