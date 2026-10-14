@@ -20,6 +20,8 @@ def main():
     parser.add_argument('--units', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--implicit-callers-only', action='store_true')
+    parser.add_argument('--numeric-readers-only', action='store_true')
+    parser.add_argument('--packets', type=Path)
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -39,6 +41,30 @@ def main():
     lower = ['opt-18', '-mtriple=bpf', '-load-pass-plugin=' + str(a.plugin.resolve()),
              '-passes=ebpfos-abi-debug,verify']
     fixture = Path(__file__).parent / 'fixtures/integer_result.c'
+    if a.numeric_readers_only:
+        assert a.packets
+        run('source', ['clang-18', '-DINTEGER_RESULT_CALLER_BINDINGS',
+                       '-DINTEGER_RESULT_DISTANCE_READS', '-O2', '-g',
+                       '-fno-delete-null-pointer-checks', '-fno-unroll-loops',
+                       '-emit-llvm', '-c', fixture, '-o', a.out/'source.bc'])
+        run('result-abi', [*lower, a.out/'source.bc', '-o', a.out/'result.bc'])
+        original=run('result-ir', ['llvm-dis-18', a.out/'result.bc', '-o', '-'])
+        body=re.search(r'^define[^\n]*@integer_reader\(.*?^}',original,re.M|re.S)
+        difference=re.search(r'(%\d+) = sub i64 %\d+, %\d+[^\n]*',body[0])
+        assert difference
+        location=re.search(r'!dbg (!\d+)',difference[0])[1]
+        inserted='  %bad_address = inttoptr i64 '+difference[1]+' to ptr, !dbg '+location+'\n  store volatile i8 1, ptr %bad_address, !dbg '+location
+        write=original.replace(difference[0],difference[0]+'\n'+inserted)
+        escape=original.replace(difference[0],difference[0]+'\n  call void @unknown_distance(i64 '+difference[1]+'), !dbg '+location)+'\ndeclare void @unknown_distance(i64)\n'
+        for name,text,expected in [('closed',original,True),('write',write,False),('escape',escape,False)]:
+            path=a.out/(name+'.ll');path.write_text(text)
+            run(name,['opt-18','-load-pass-plugin='+str(a.packets.resolve()),
+                      '-passes=ebpfos-scalar-arg-packets,verify',path,'-o',a.out/(name+'.bc')])
+            revised=run(name+'-ir',['llvm-dis-18',a.out/(name+'.bc'),'-o','-'])
+            prototype=next(line for line in revised.splitlines() if line.startswith('define ') and '@integer_reader(' in line)
+            assert ('%scalar_tail' in prototype)==expected,(name,prototype)
+        summary=dict(readers=1,refusals=2,stock_admission_claim=False,kvm_execution_claim=False)
+        (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary));return
     if a.implicit_callers_only:
         run('source', ['clang-18', '-DINTEGER_RESULT_CALLER_BINDINGS', '-O2', '-g',
                        '-fno-delete-null-pointer-checks', '-emit-llvm', '-c', fixture,

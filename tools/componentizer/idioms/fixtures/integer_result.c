@@ -15,9 +15,30 @@ struct large_result { u64 low, high, effect; };
 static __attribute__((noinline)) struct large_result integer_large(u64 a,u64 b) {
   return (struct large_result){a+b, (a*257)^b, (a<<17)|(b>>47)};
 }
+#ifdef INTEGER_RESULT_DISTANCE_READS
+static __attribute__((noinline)) struct large_result integer_reader(const u64 *src,u64 count) {
+  const u64 *cursor=src;
+  u64 value=0, steps=0;
+  count=(count&3)+1;
+  while(count--) {
+    value^=*cursor;
+    ++steps;
+    if(!count)break;
+    cursor+=(*cursor&3)+1;
+  }
+  return (struct large_result){value, (u64)((const char *)cursor-(const char *)src), steps};
+}
+#endif
 __attribute__((noinline)) u64 integer_large_observe(u64 a,u64 b) {
   const struct large_result result=integer_large(a,b);
-  return result.low^(result.high*65537)^(result.effect*8191);
+  u64 observed=result.low^(result.high*65537)^(result.effect*8191);
+#ifdef INTEGER_RESULT_DISTANCE_READS
+  u64 data[16];
+  for(unsigned i=0;i<16;++i)data[i]=(a+i*257)^(b+i*65537);
+  const struct large_result read=integer_reader(data+(a&3),b);
+  observed^=read.low^(read.high*65537)^(read.effect*8191);
+#endif
+  return observed;
 }
 #endif
 static u64 configured;

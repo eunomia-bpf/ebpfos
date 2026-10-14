@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "numeric_pointer_reads.h"
+#include "writable_byte_arguments.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 
@@ -122,6 +123,14 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
   bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false,observed=false,indexed=false;
   auto numericReadIndices=[&](Value &bits,bool incoming=false) {
     return numericAddressUses(bits,[&](User &user,Value &value,Use &use) {
+      // A reader can report a cursor distance in its integer result object.
+      // Close both address conversions and every numeric result observer;
+      // transport incoming addresses as bits before a callee packet rewrite.
+      // The result storage still needs its ordinary writable call contract.
+      if(auto *difference=dyn_cast<BinaryOperator>(&user);
+          difference && numericByteAddressDifference(*difference)) {
+        wordAddress=true;indexed|=incoming;return true;
+      }
       // A scalar output observes the incoming address bits. Transport that
       // address in the existing argument record, then check its reads; a
       // ptrtoint in a register would still have the verifier's pointer type.
