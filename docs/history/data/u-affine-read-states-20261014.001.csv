@@ -1,0 +1,1411 @@
+member,line_in_preview,record,key,value
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-before-initramfs.gz
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/fixture-before-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/scope-4480-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-4480-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-4480-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4480-before.o'
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,load_instructions,57
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,verifier_log_bytes,513
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-6424-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-4480-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-4480-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-4480-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4480-after.o'
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,load_instructions,33
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,verifier_log_bytes,441
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-13018-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-5002-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-5002-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-5002-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5002-after.o'
+u-affine-read-states-20261014/scope-4322-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-4322-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-4322-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4322-after.o'
+u-affine-read-states-20261014/scope-5002-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-5002-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-5002-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5002-before.o'
+u-affine-read-states-20261014/fixture-before-serial.log.gz,3256,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1733415 (timeout)
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,load_instructions,56
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,verifier_log_bytes,350
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-6437-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,load_instructions,57
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,verifier_log_bytes,513
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-6424-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-13018-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-13018-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-13018-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13018-after.o'
+u-affine-read-states-20261014/scope-6424-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-6424-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-6424-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6424-after.o'
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/scope-initramfs.gz
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/scope-command.json.gz,0,json,image_sha256,e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,load_instructions,647
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,verifier_log_bytes,464
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-4480-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-13018-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-13018-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-13018-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13018-before.o'
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4480.refine.bc.record,2217b398d2d62e5cb2cc05b9667e149439c23f5455c82aa7d47b1107532eba29
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4480.refine.bc.input,110f195f97979d8a926a4f493b3c62a2ce2c588aa55d7cfbc5d2065e200b2994
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4480.memory-lowering.bc.record,f1f908a6b7bcf7c03ad8c82ee1809d43d15dcac8892f03213fb0a4dfba1dd8cc
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4480.memory-lowering.bc.input,c55f3d84dad2932ada70623a8c60beb4bc70d9b76ec22e0667ae93aedbf8cd16
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13599.codegen.bc.record,37fddf73c0c1febce0b793a1455a77ba69657c19986a7c3afb7bc6469dd1204f
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13599.codegen.bc.input,ea4aedbb43c42f623a755fc99a692f82cdee8886ba818339ba9af228f31a96cf
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13789.memory-lowering.bc.record,68a945772cc1ed6138eb62a5bc0c1db92b83c10cd13cb978949908391440ba3c
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13789.memory-lowering.bc.input,f0f25b7ab6c2a988221e9cd918f8fc24e1fd2bc2ddfcf330c4c951d316bca72a
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13789.refine.bc.record,ff6dd10a0ba2a34a733e4de48a405b9f2cbb97ae6451756f5aa56201aef8a578
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13789.refine.bc.input,4e283460914eed8aecc0eeb7e38d77352922526749080824a4488ea7a746248d
+u-affine-read-states-20261014/prefixes.json.gz,0,json,5002.memory-lowering.bc.record,807e992d662c4a7cdc53643046a71ce3d7b7ea3221d0aa204948b84139d31661
+u-affine-read-states-20261014/prefixes.json.gz,0,json,5002.memory-lowering.bc.input,5c9c13e1d051f6d8e0965914f209dde433bbc11ababb554121106281cf4f0f87
+u-affine-read-states-20261014/prefixes.json.gz,0,json,5002.refine.bc.record,f6b46e4beca989c1ed52949021afe0145761ba85f3fbe34768dfe03337f52f66
+u-affine-read-states-20261014/prefixes.json.gz,0,json,5002.refine.bc.input,93aa584d267b2693b47a61ef71851dd39c8e7f92cb87132e7ca6faf6b08aaac2
+u-affine-read-states-20261014/prefixes.json.gz,0,json,6437.codegen.bc.record,9990b1b6ff59ed750158504d0fc3c0fdf5a9daf23633f1f73b3269c3867481b7
+u-affine-read-states-20261014/prefixes.json.gz,0,json,6437.codegen.bc.input,9eea0d91edb2f1d9aee949539e14723c2ba681687d3157dd22b2925b0f442940
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4322.memory-lowering.bc.record,a56322b865ff5d07f6aa565ee5812ec7212d3e51b460e408a4d1a5924a443bce
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4322.memory-lowering.bc.input,4e85125b0b5eccfa6e0710b46573921fc3b749df1786bab4f92770480f7f312a
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4322.refine.bc.record,b0b1f2f9902ff1af9925ad1a1d6a8760dbca49dc4a8c0ee96bbdfb449a9348ed
+u-affine-read-states-20261014/prefixes.json.gz,0,json,4322.refine.bc.input,7bb8eef7e16fc327abce3cbde7a2addd97a193b2b772c04369af2342f06f4f4b
+u-affine-read-states-20261014/prefixes.json.gz,0,json,6424.codegen.bc.record,ba8027cb1877d99243df6553dbc0f7d1f57b4836a160b120d17c6d8cfd8ec650
+u-affine-read-states-20261014/prefixes.json.gz,0,json,6424.codegen.bc.input,43cf9644b7d9d56be77430bf7eb76b7eeb0713a977914bd47505a8f71ec0bc33
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13018.codegen.bc.record,d21c96a4890f6a52a107baae87db102b13eb9de88a4503140846a4927ec6f71e
+u-affine-read-states-20261014/prefixes.json.gz,0,json,13018.codegen.bc.input,f76210c04a3d2f118bdb0fed612294f0a8666114ebae9ba649a11ba99da42bbb
+u-affine-read-states-20261014/fixture-after-verifier.log.gz,2,observation,text,processed 4142 insns (limit 1000000) max_states_per_insn 18 total_states 227 peak_states 227 mark_read 0
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,rc,-7
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,errno,7
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,load_instructions,296
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,verifier_log_bytes,209
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-13789-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,load_instructions,49
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,verifier_log_bytes,354
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-5002-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,load_instructions,56
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,verifier_log_bytes,351
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-6437-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,load_instructions,33
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,verifier_log_bytes,441
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-13018-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-4322-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-4322-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-4322-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4322-before.o'
+u-affine-read-states-20261014/identity.json.gz,0,json,before_plugin.path,/workspaces/repository/.build/u-current-loops-20261014/after.so
+u-affine-read-states-20261014/identity.json.gz,0,json,before_plugin.sha256,0b7e815776b9d124ee3cf68a0baa0e8a8e3c24368ab4dd0fc6a789c2f1142636
+u-affine-read-states-20261014/identity.json.gz,0,json,after_plugin.path,/workspaces/repository/.build/u-affine-read-states-20261014/after.so
+u-affine-read-states-20261014/identity.json.gz,0,json,after_plugin.sha256,3c0dae2d2812b3fb8ba91bd153d83771a9bcf9c6fc544993bfa878d1d4e5ef7d
+u-affine-read-states-20261014/identity.json.gz,0,json,compact_loader.path,/workspaces/repository/.build/u-loop-regressions-20261014/stats-loader
+u-affine-read-states-20261014/identity.json.gz,0,json,compact_loader.sha256,96c781d8ab2091b01c8697d62e28be5c89f0fd522e3e62b3ef269388be844145
+u-affine-read-states-20261014/identity.json.gz,0,json,scope_image.path,/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/identity.json.gz,0,json,scope_image.sha256,e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184
+u-affine-read-states-20261014/identity.json.gz,0,json,fixture_image.path,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/identity.json.gz,0,json,fixture_image.sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/identity.json.gz,0,json,native_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-affine-read-states-20261014/identity.json.gz,0,json,native_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,load_instructions,34
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,verifier_log_bytes,290
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-4322-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-6437-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-6437-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-6437-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6437-before.o'
+u-affine-read-states-20261014/scope-13599-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-13599-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-13599-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13599-before.o'
+u-affine-read-states-20261014/scope-13789-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-affine-read-states-20261014/scope-13789-after.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-affine-read-states-20261014/scope-13789-after.load.log.gz,6,observation,text,libbpf: failed to load object '/13789-after.o'
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,load_instructions,647
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,verifier_log_bytes,465
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-4480-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-6424-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-6424-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-6424-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6424-before.o'
+u-affine-read-states-20261014/scope-13789-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-affine-read-states-20261014/scope-13789-before.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-affine-read-states-20261014/scope-13789-before.load.log.gz,6,observation,text,libbpf: failed to load object '/13789-before.o'
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-after-initramfs.gz
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/fixture-after-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,load_instructions,49
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,verifier_log_bytes,353
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-5002-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,load_instructions,34
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,verifier_log_bytes,290
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-4322-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,load_instructions,84
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,verifier_log_bytes,324
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-13599-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/objects.json.gz,0,json,.length,8
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].function,__dequeue_entity
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].id,4480
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].original_object_sha256,600cde12310523ae41ed5ad8e1122ce3abda3d416c0a5ef501c7775fabe49d0f
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].iterator_log.length,0
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].before_sha256,600cde12310523ae41ed5ad8e1122ce3abda3d416c0a5ef501c7775fabe49d0f
+u-affine-read-states-20261014/objects.json.gz,0,json,[0].after_sha256,600cde12310523ae41ed5ad8e1122ce3abda3d416c0a5ef501c7775fabe49d0f
+u-affine-read-states-20261014/objects.json.gz,0,json,[1].function,__lookup_mnt
+u-affine-read-states-20261014/objects.json.gz,0,json,[1].id,13599
+u-affine-read-states-20261014/objects.json.gz,0,json,[1].original_object_sha256,5fed1e5bb2622af1d5955682542dcaf5ddc439c6c1a39a0173966999c97d2be4
+u-affine-read-states-20261014/objects.json.gz,0,json,[1].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[1].before_sha256,5fed1e5bb2622af1d5955682542dcaf5ddc439c6c1a39a0173966999c97d2be4
+u-affine-read-states-20261014/objects.json.gz,0,json,[1].after_sha256,5fed1e5bb2622af1d5955682542dcaf5ddc439c6c1a39a0173966999c97d2be4
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].function,down_read_trylock
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].id,5002
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].original_object_sha256,3140c3db91212ee965eaea58a62570f6505c1e03ee92972384534453a46fbd29
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].iterator_log.length,0
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].before_sha256,3140c3db91212ee965eaea58a62570f6505c1e03ee92972384534453a46fbd29
+u-affine-read-states-20261014/objects.json.gz,0,json,[2].after_sha256,3140c3db91212ee965eaea58a62570f6505c1e03ee92972384534453a46fbd29
+u-affine-read-states-20261014/objects.json.gz,0,json,[3].function,ktime_expiry_to_cycles
+u-affine-read-states-20261014/objects.json.gz,0,json,[3].id,6424
+u-affine-read-states-20261014/objects.json.gz,0,json,[3].original_object_sha256,36ae03fb7540638a6ec4cc588cfd1ca1dddd637f09d4c47cd0be89e840f8ec23
+u-affine-read-states-20261014/objects.json.gz,0,json,[3].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[3].before_sha256,36ae03fb7540638a6ec4cc588cfd1ca1dddd637f09d4c47cd0be89e840f8ec23
+u-affine-read-states-20261014/objects.json.gz,0,json,[3].after_sha256,36ae03fb7540638a6ec4cc588cfd1ca1dddd637f09d4c47cd0be89e840f8ec23
+u-affine-read-states-20261014/objects.json.gz,0,json,[4].function,ktime_get_coarse_real_ts64_mg
+u-affine-read-states-20261014/objects.json.gz,0,json,[4].id,6437
+u-affine-read-states-20261014/objects.json.gz,0,json,[4].original_object_sha256,ed507e8a65dc2e627e24e8ff7968c3a295cbce54d6ec1904182a70d8a5664381
+u-affine-read-states-20261014/objects.json.gz,0,json,[4].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[4].before_sha256,ed507e8a65dc2e627e24e8ff7968c3a295cbce54d6ec1904182a70d8a5664381
+u-affine-read-states-20261014/objects.json.gz,0,json,[4].after_sha256,ed507e8a65dc2e627e24e8ff7968c3a295cbce54d6ec1904182a70d8a5664381
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].function,schedule
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].id,4322
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].original_object_sha256,83170fd104fd9c9b904a823bd9a72181ade3a343a8eb65c050067a6caa9b7fbf
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].iterator_log.length,0
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].before_sha256,83170fd104fd9c9b904a823bd9a72181ade3a343a8eb65c050067a6caa9b7fbf
+u-affine-read-states-20261014/objects.json.gz,0,json,[5].after_sha256,83170fd104fd9c9b904a823bd9a72181ade3a343a8eb65c050067a6caa9b7fbf
+u-affine-read-states-20261014/objects.json.gz,0,json,[6].function,set_dumpable
+u-affine-read-states-20261014/objects.json.gz,0,json,[6].id,13018
+u-affine-read-states-20261014/objects.json.gz,0,json,[6].original_object_sha256,a4a28a40c0b63e5f1b930591442bb72f0b8c644682eb4ef717d2d424fb339274
+u-affine-read-states-20261014/objects.json.gz,0,json,[6].transformed,false
+u-affine-read-states-20261014/objects.json.gz,0,json,[6].before_sha256,a4a28a40c0b63e5f1b930591442bb72f0b8c644682eb4ef717d2d424fb339274
+u-affine-read-states-20261014/objects.json.gz,0,json,[6].after_sha256,a4a28a40c0b63e5f1b930591442bb72f0b8c644682eb4ef717d2d424fb339274
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].function,xattr_resolve_name
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].id,13789
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].original_object_sha256,35f1866e52dbcc750e4314953b33ac23abba48a2de1387b5b989693e442fb823
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].transformed,true
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].iterator_log.length,2
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].iterator_log[0],finite_memory_loop_iterator xattr_resolve_name state_bits=65 digits=3
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].iterator_log[1],finite_memory_loop_iterator xattr_resolve_name state_bits=62 digits=3
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].before_sha256,35f1866e52dbcc750e4314953b33ac23abba48a2de1387b5b989693e442fb823
+u-affine-read-states-20261014/objects.json.gz,0,json,[7].after_sha256,2c1b1c5f876cc3fc18671a1978939d1a11d50882365c65033536a8e6d8206e87
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,rc,-7
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,errno,7
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,load_instructions,522
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,verifier_log_bytes,210
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-13789-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,load_instructions,84
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,verifier_log_bytes,323
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/scope-13599-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-native-initramfs.gz
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/fixture-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-affine-read-states-20261014/selection.json.gz,0,json,.length,8
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].failed_subprogram,__dequeue_entity
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].function,__dequeue_entity
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].id,4480
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].input_ir_hash,3abbb2c22c1bb92b5d622e79abd9d72df2c350bdc522b08783cffd01731185cd
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].instructions,366
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].load_instructions,647
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].load_verifier_instruction,28
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].load_verifier_message,infinite loop detected at insn 19
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted.length,6
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[0],__dequeue_entity
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[1],__ebpfos_callback_64
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[2],__ebpfos_read_64_a16
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[3],__ebpfos_read_64_a64
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[4],__ebpfos_read_64_a8
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[5],min_vruntime_cb_rotate
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.function,__dequeue_entity
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.instruction,28
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.load_id,4480
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.message,infinite loop detected at insn 19
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.raw_function,__wk_btf_5f5f646571756575655f656e74697479
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].function,__dequeue_entity
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].instruction,28
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].message,infinite loop detected at insn 19
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_5f5f646571756575655f656e74697479
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verdict_cache_key,2544249ace21bd5bfe979f4d1c8dc58d1ac255f0d60080f95eb1eed6aa0947b3
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verdict_cache_origin.archive,0.tar.gz
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verdict_cache_origin.load_id,4480
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T082624Z
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verdict_cached,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_instruction,28
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_log_bytes,65497
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[0].verifier_message,infinite loop detected at insn 19
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].failed_subprogram,__lookup_mnt
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].function,__lookup_mnt
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].id,13599
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].input_ir_hash,da9c61f670e0e04a22b107e2959988020fbb441e4a5eea154f6fd0b72944f0b9
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].instructions,76
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].load_instructions,84
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].load_verifier_instruction,75
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].load_verifier_message,infinite loop detected at insn 76
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted.length,3
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[0],__ebpfos_read_64_a8
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[1],__ebpfos_read_64_a8_volatile
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[2],__lookup_mnt
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.function,__lookup_mnt
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.instruction,75
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.load_id,13599
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.message,infinite loop detected at insn 76
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.raw_function,__wk_btf_5f5f6c6f6f6b75705f6d6e74
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].function,__lookup_mnt
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].instruction,75
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].message,infinite loop detected at insn 76
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_5f5f6c6f6f6b75705f6d6e74
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verdict_cache_key,8d7b3787ce391df555c6f5b8142e32f0347665794650d74474c33c357fccd3b5
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verdict_cache_origin.archive,0.tar.gz
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verdict_cache_origin.load_id,13599
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T090400Z
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verdict_cached,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_instruction,75
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_log_bytes,17341
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[1].verifier_message,infinite loop detected at insn 76
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].failed_subprogram,down_read_trylock
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].function,down_read_trylock
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].id,5002
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].input_ir_hash,ab72701892c9d7a24157fd307b4a88b1fff1329653758911a9b7e6212f1e6a0b
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].instructions,45
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].load_instructions,49
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].load_verifier_instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].load_verifier_message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted.length,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted[1],down_read_trylock
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.function,down_read_trylock
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.load_id,5002
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.raw_function,__wk_btf_646f776e5f726561645f7472796c6f636b
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].function,down_read_trylock
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].raw_function,__wk_btf_646f776e5f726561645f7472796c6f636b
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verdict_cache_key,16f6713cba695e60c652bbac67f9048fb8c7b7b318a6d3dc99f87d65b7dfaf9b
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verdict_cache_origin.archive,0.tar.gz
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verdict_cache_origin.load_id,5002
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T082624Z
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verdict_cached,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_log_bytes,11590
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[2].verifier_message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].failed_subprogram,ktime_expiry_to_cycles
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].function,ktime_expiry_to_cycles
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].id,6424
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].input_ir_hash,fdf8666e382b095ea570289120d98e383ec24c849ad8ce6723c291ec7b7b7c38
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].instructions,47
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].load_instructions,57
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].load_verifier_instruction,23
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].load_verifier_message,infinite loop detected at insn 24
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].loaded_global_bodies_not_admitted.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].loaded_global_bodies_not_admitted[0],ktime_expiry_to_cycles
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.function,ktime_expiry_to_cycles
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.instruction,23
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.load_id,6424
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.message,infinite loop detected at insn 24
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.raw_function,__wk_btf_6b74696d655f6578706972795f746f5f6379636c6573
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts[0].function,ktime_expiry_to_cycles
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts[0].instruction,23
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts[0].message,infinite loop detected at insn 24
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts[0].raw_function,__wk_btf_6b74696d655f6578706972795f746f5f6379636c6573
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verdict_cache_key,fb89d598479774866df5f587cc77d90719665e06e75bb384fca160391feb734c
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verdict_cache_origin.archive,0.tar.gz
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verdict_cache_origin.load_id,6424
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T084947Z
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verdict_cached,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_instruction,23
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_log_bytes,13674
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[3].verifier_message,infinite loop detected at insn 24
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].failed_subprogram,ktime_get_coarse_real_ts64_mg
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].function,ktime_get_coarse_real_ts64_mg
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].id,6437
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].input_ir_hash,14051223b2dc2de7075fc299e68c6d08952da95b8a6414ed88df3b176949fa1c
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].instructions,51
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].load_instructions,56
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].load_verifier_instruction,43
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].load_verifier_message,infinite loop detected at insn 10
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].loaded_global_bodies_not_admitted.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].loaded_global_bodies_not_admitted[0],ktime_get_coarse_real_ts64_mg
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.function,ktime_get_coarse_real_ts64_mg
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.instruction,43
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.load_id,6437
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.message,infinite loop detected at insn 10
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.raw_function,__wk_btf_6b74696d655f6765745f636f617273655f7265616c5f747336345f6d67
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts[0].function,ktime_get_coarse_real_ts64_mg
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts[0].instruction,43
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts[0].message,infinite loop detected at insn 10
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts[0].raw_function,__wk_btf_6b74696d655f6765745f636f617273655f7265616c5f747336345f6d67
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verdict_cache_key,75436be35dee17e0d17b0b27c15ab3e0f92043a5e196bf8a635546c0c536bc78
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verdict_cache_origin.archive,0.tar.gz
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verdict_cache_origin.load_id,6437
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verdict_cache_origin.run,/workspaces/repository/results/wk-busybox-prepared-20261014T084947Z
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verdict_cached,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_instruction,43
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_log_bytes,12418
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[4].verifier_message,infinite loop detected at insn 10
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].failed_subprogram,schedule
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].function,schedule
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].id,4322
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].input_ir_hash,1840cec76505eaefde9fc76a63c27d916d46a1f67ee241562c15b0f1c0aea563
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].instructions,31
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].load_instructions,34
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].load_verifier_instruction,24
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].load_verifier_message,infinite loop detected at insn 25
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted.length,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].loaded_global_bodies_not_admitted[1],schedule
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.function,schedule
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.instruction,24
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.load_id,4322
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.message,infinite loop detected at insn 25
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.raw_function,__wk_btf_7363686564756c65
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts[0].function,schedule
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts[0].instruction,24
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts[0].message,infinite loop detected at insn 25
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts[0].raw_function,__wk_btf_7363686564756c65
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verdict_cache_key,9c973f939be9f96adbe71b1cbd118bc5e83c11b6d6b0373d65d84e552aff9f6f
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_instruction,24
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_log_bytes,9357
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[5].verifier_message,infinite loop detected at insn 25
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].failed_subprogram,set_dumpable
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].function,set_dumpable
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].id,13018
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].input_ir_hash,5b977c21c827d1c20d296d118c89bcc9ef5792a9a15a8652bc5203afbfd73ddd
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].instructions,25
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].load_instructions,33
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].load_verifier_instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].load_verifier_message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].loaded_global_bodies_not_admitted.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].loaded_global_bodies_not_admitted[0],set_dumpable
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.function,set_dumpable
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.load_id,13018
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.raw_function,__wk_btf_7365745f64756d7061626c65
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts[0].function,set_dumpable
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts[0].instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts[0].message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts[0].raw_function,__wk_btf_7365745f64756d7061626c65
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verdict_cache_key,8c4c106d90bf505bb4651263dcc673e312785adce7185593ba4535994fe835db
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_instruction,29
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_log_bytes,8645
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[6].verifier_message,infinite loop detected at insn 30
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].admitted,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].blocking_callees.length,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].closure_complete,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].compiled,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].compiler_message,
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].compiler_stage,compiled
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].errno,22
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].failed_subprogram,xattr_resolve_name
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].function,xattr_resolve_name
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].global_functions,0
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].global_root_verified,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].id,13789
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].input_ir_hash,4dd9401a428fe6d01b45942997fbb9bd0c8086b915870ea2e6d8a4ca3cd36e70
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].instructions,510
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].load_instructions,151
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].load_verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].load_verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].load_verifier_instruction,124
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].load_verifier_message,infinite loop detected at insn 125
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted.length,28
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[0],__ebpfos_read_16_a2
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[1],__ebpfos_read_64_a8
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[2],__ebpfos_read_8_a1
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[3],bad_inode_atomic_open
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[4],bad_inode_create
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[5],bad_inode_fiemap
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[6],bad_inode_get_acl
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[7],bad_inode_get_link
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[8],bad_inode_getattr
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[9],bad_inode_link
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[10],bad_inode_listxattr
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[11],bad_inode_lookup
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[12],bad_inode_mkdir
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[13],bad_inode_mknod
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[14],bad_inode_permission
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[15],bad_inode_readlink
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[16],bad_inode_rename2
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[17],bad_inode_rmdir
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[18],bad_inode_set_acl
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[19],bad_inode_setattr
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[20],bad_inode_symlink
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[21],bad_inode_tmpfile
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[22],bad_inode_unlink
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[23],bad_inode_update_time
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[24],bpf_iter_num_destroy
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[25],bpf_iter_num_new
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[26],bpf_iter_num_next
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].loaded_global_bodies_not_admitted[27],xattr_resolve_name
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].normalized_cause,loop_bound: infinite loop detected at insn #
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.function,xattr_resolve_name
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.instruction,124
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.load_id,13789
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.message,infinite loop detected at insn 125
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.raw_function,__wk_btf_78617474725f7265736f6c76655f6e616d65
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_evidence.verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].own_body_verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].owner,U
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].rc,-22
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].stage,load
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].stock_verifier_attempted,true
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts.length,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts[0].function,xattr_resolve_name
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts[0].instruction,124
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts[0].message,infinite loop detected at insn 125
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts[0].raw_function,__wk_btf_78617474725f7265736f6c76655f6e616d65
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts[0].subprogram,1
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].subprogram_verdicts[0].verdict,rejected
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verdict_cache_key,5b33e9bff7de35296563b97616f54cddead9d46d0abcee4020755c9cdf50ed92
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verification,verifier_failure
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_class,loop_bound
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_instruction,124
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_log_bytes,96541
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_log_capacity,8388608
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_log_full,false
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_log_level,2
+u-affine-read-states-20261014/selection.json.gz,0,json,[7].verifier_message,infinite loop detected at insn 125
+u-affine-read-states-20261014/fixture-before-verifier.log.gz,66397,observation,text,BPF program is too large. Processed 1000001 insn
+u-affine-read-states-20261014/fixture-before-verifier.log.gz,66398,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 65 total_states 42828 peak_states 40314 mark_read 0
+u-affine-read-states-20261014/scope-6437-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-6437-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-6437-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6437-after.o'
+u-affine-read-states-20261014/scope-13599-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/scope-13599-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/scope-13599-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13599-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4480-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,load_instructions,57
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,verifier_log_bytes,513
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4480-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,load_instructions,33
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,verifier_log_bytes,441
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5002-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4322-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5002-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,load_instructions,56
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,verifier_log_bytes,351
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,load_instructions,57
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,verifier_log_bytes,513
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13018-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6424-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/scope-initramfs.gz
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/strict-image-diagnostic/scope-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,load_instructions,647
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,verifier_log_bytes,465
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13018-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,rc,-7
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,errno,7
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,load_instructions,297
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,verifier_log_bytes,209
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,rc,-2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,errno,2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,load_instructions,49
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,verifier_log_bytes,192
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,load_instructions,56
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,verifier_log_bytes,351
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,load_instructions,33
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,verifier_log_bytes,441
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13018-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -ENOENT
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4322-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,rc,-2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,errno,2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,load_instructions,34
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,verifier_log_bytes,192
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6437-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13599-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-after.load.log.gz,6,observation,text,libbpf: failed to load object '/13789-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,load_instructions,647
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,verifier_log_bytes,464
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4480-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6424-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6424-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.load.log.gz,6,observation,text,libbpf: failed to load object '/13789-before.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,rc,-2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,errno,2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,load_instructions,49
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,verifier_log_bytes,193
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-5002-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,rc,-2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,errno,2
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,load_instructions,34
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,verifier_log_bytes,192
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-4322-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,load_instructions,84
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,verifier_log_bytes,324
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,rc,-7
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,errno,7
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,load_instructions,522
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,verifier_log_bytes,210
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13789-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,load_instructions,84
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,verifier_log_bytes,323
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-6437-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6437-after.o'
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/strict-image-diagnostic/scope-13599-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13599-after.o'
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-before-initramfs.gz
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-verifier.log.gz,74764,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 65 total_states 45526 peak_states 45353 mark_read 0
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-after-initramfs.gz
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-after-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-native-initramfs.gz
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-affine-read-states-20261014/initial-eight-bit-fixture/fixture-before-verifier.log.gz,74764,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 65 total_states 45526 peak_states 45353 mark_read 0
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-before-initramfs.gz
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-serial.log.gz,2146,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1725929 (timeout)
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-verifier.log.gz,66397,observation,text,BPF program is too large. Processed 1000001 insn
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-verifier.log.gz,66398,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 65 total_states 42828 peak_states 40314 mark_read 0
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-after-initramfs.gz
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-after-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-native-initramfs.gz
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-verifier.log.gz,66397,observation,text,BPF program is too large. Processed 1000001 insn
+u-affine-read-states-20261014/initial-four-bit-fixture/fixture-before-verifier.log.gz,66398,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 65 total_states 42828 peak_states 40314 mark_read 0
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-before-initramfs.gz
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-verifier.log.gz,86594,observation,text,processed 176273 insns (limit 1000000) max_states_per_insn 65 total_states 12301 peak_states 12301 mark_read 0
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-after-initramfs.gz
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-after-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/fixture-native-initramfs.gz
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-affine-read-states-20261014/initial-promoted-byte-fixture/fixture-before-verifier.log.gz,86594,observation,text,processed 176273 insns (limit 1000000) max_states_per_insn 65 total_states 12301 peak_states 12301 mark_read 0
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4480-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,load_instructions,57
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,verifier_log_bytes,514
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4480-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,load_instructions,33
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,verifier_log_bytes,441
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5002-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4322-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5002-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,load_instructions,56
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,verifier_log_bytes,350
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,load_instructions,57
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,verifier_log_bytes,513
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13018-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6424-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv.length,16
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[2],-cpu
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[3],host
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[4],-smp
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[5],4
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[6],-m
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[7],1024
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[8],-kernel
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-body-retention-20261014/image/arch/x86/boot/bzImage
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[10],-initrd
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-affine-read-states-20261014/guests/scope-initramfs.gz
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[12],-append
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[14],-nographic
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-affine-read-states-20261014/before-canonical-scope/scope-command.json.gz,0,json,image_sha256,e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,load_instructions,647
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,verifier_log_bytes,465
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13018-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,rc,-7
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,errno,7
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,load_instructions,297
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,verifier_log_bytes,209
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,load_instructions,49
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,verifier_log_bytes,353
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,load_instructions,56
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,verifier_log_bytes,350
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,load_instructions,33
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,verifier_log_bytes,441
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-13018-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4322-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,load_instructions,34
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,verifier_log_bytes,290
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6437-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13599-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-after.load.log.gz,6,observation,text,libbpf: failed to load object '/13789-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,load_instructions,647
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,verifier_log_bytes,465
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-4480-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6424-before.load.log.gz,5,observation,text,libbpf: failed to load object '/6424-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -E2BIG
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.load.log.gz,6,observation,text,libbpf: failed to load object '/13789-before.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,load_instructions,49
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,verifier_log_bytes,353
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-5002-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,load_instructions,34
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,verifier_log_bytes,290
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-4322-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,load_instructions,84
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,verifier_log_bytes,323
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,rc,-7
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,errno,7
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,load_instructions,522
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,verifier_log_bytes,210
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-13789-before.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,rc,-22
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,errno,22
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,stage,load
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,load_instructions,84
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,global_functions,0
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,verifier_log_capacity,8388608
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,verifier_log_bytes,323
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,verifier_log_full,false
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.json.gz,0,json,verifier_log_level,4
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-6437-after.load.log.gz,5,observation,text,libbpf: failed to load object '/6437-after.o'
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-affine-read-states-20261014/before-canonical-scope/scope-13599-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13599-after.o'
+u-affine-read-states-20261014:artifact-counts,0,json,regular_files,365
+u-affine-read-states-20261014:artifact-counts,0,json,member_bytes,9987396
+u-affine-read-states-20261014:artifact-counts,0,json,extensions..gz,365

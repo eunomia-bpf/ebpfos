@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+rt-signal-layout-probe-20261014-01/layout-schema.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-I"", ""experiments/rt-component-runtime"", ""-I"", ""results/rt-signal-layout-probe-20261014-01/work"", ""-c"", ""experiments/rt-component-runtime/signal_layout_schema.c"", ""-o"", ""results/rt-signal-layout-probe-20261014-01/work/schema.o""], ""rc"": 0}"
+rt-signal-layout-probe-20261014-01/layout-schema.log.gz,1,json_log_field,rc,0
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,added,reserved
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,bitfield_leaves,113
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,copy_helper_leaf_limit,16
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,default,0
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,empty_flexible_tails,2
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,empty_records,18
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,empty_union_leaves,30
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,empty_union_views,2
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,external_references_refuse_before_stores,true
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,from,bbb013128a348281473ba11635c6e2306294d0097455ddec8c8c4025599b2436
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,inverse_requires_current_default,true
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,new_size,6016
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,new_type,rt_signal_record_v2
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,numeric_storage_bytes,148
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,numeric_storage_leaves,29
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,old_size,5952
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,old_type,rt_signal_record
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,pointer_leaves,326
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,readonly_leaves,0
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,references.length,316
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,scalar_leaves,619
+rt-signal-layout-probe-20261014-01/migration.json.gz,0,json,to,a6d18201c0be97d2eaa78844a86d9b49b51120bd679bc53b7ca4f2fd0e059827
+rt-signal-layout-probe-20261014-01/generate-migration.log.gz,1,observation,text,"{""argv"": [""results/rt-signal-layout-probe-20261014-01/work/contained-graph"", ""results/rt-signal-layout-probe-20261014-01/work/schema.o"", ""rt_signal_record"", ""results/rt-signal-layout-probe-20261014-01/work/schema.o"", ""rt_signal_record_v2"", ""signal_layout_types.h"", ""reserved=0"", ""results/rt-signal-layout-probe-20261014-01/work/generated.c"", ""results/rt-signal-layout-probe-20261014-01/work/migration.json"", ""--empty-unions""], ""rc"": 0}"
+rt-signal-layout-probe-20261014-01/generate-migration.log.gz,1,json_log_field,rc,0
+rt-signal-layout-probe-20261014-01/generate-migration.log.gz,1,field,reserved,"0"","
+rt-signal-layout-probe-20261014-01:artifact-counts,0,json,regular_files,9
+rt-signal-layout-probe-20261014-01:artifact-counts,0,json,member_bytes,1567253
+rt-signal-layout-probe-20261014-01:artifact-counts,0,json,extensions..gz,9
