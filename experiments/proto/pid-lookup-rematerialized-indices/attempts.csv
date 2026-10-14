@@ -1,0 +1,5 @@
+attempt,raw,outcome
+preflight,results/proto-pid-rematerialize-20261014-preflight,"First source extraction, pure setup rebuilding and all emission pass; no KVM"
+preflight-02,results/proto-pid-rematerialize-20261014-preflight-02,Use fixed insertion anchors instead of generated-name ordering; executable sections unchanged; no KVM
+01,results/proto-pid-rematerialize-20261014-01,Separate native/BPF KVM passes; same cuts/source effects with three fewer saved cells
+preflight-03,results/proto-pid-rematerialize-20261014-preflight-03,Narrow selector to deterministic integer operations/casts and GEP; all actual setup operations qualify; emitted sections match KVM inputs

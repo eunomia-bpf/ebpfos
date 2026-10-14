@@ -1,0 +1,4 @@
+variant,load_rc,instructions,jit_bytes,map_bytes,record_bytes,saved_source_cells,cuts,remaining_loops,processed,limit,total_states,peak_states,max_states_per_insn,backend_stack_bytes,independently_verified_step,cases,reads,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,2,202,1000000,18,18,1,112,0,0,0,0,0,0,infinite loop detected at insn 39,results/proto-pid-rematerialize-20261014-01
+1,0,471,2181,115840,160,14,2,0,1771,1000000,81,67,4,80,1,1594,62062,35470,135,0,,results/proto-pid-rematerialize-20261014-01
+2,0,465,2131,115840,136,11,2,0,1765,1000000,81,67,4,80,1,1594,62062,35470,135,0,,results/proto-pid-rematerialize-20261014-01

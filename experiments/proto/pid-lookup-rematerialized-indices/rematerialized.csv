@@ -1,0 +1,9 @@
+original_value,original_block,source_expression,new_block,new_value,raw
+trace_pid_list_is_set.bb.1.v0,trace_pid_list_is_set.bb.1,"lshr i32 %capture.v4, 22",trace_pid_list_is_set.bb.4,trace_pid_list_is_set.bb.1.v0.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v4,trace_pid_list_is_set.bb.1,zext nneg i32 %trace_pid_list_is_set.bb.1.v0 to i64,trace_pid_list_is_set.bb.4,trace_pid_list_is_set.bb.1.v4.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v5,trace_pid_list_is_set.bb.1,"getelementptr %struct.trace_pid_list, ptr %capture.v1, i64 0, i32 3, i64 %trace_pid_list_is_set.bb.1.v4",trace_pid_list_is_set.bb.4,trace_pid_list_is_set.bb.1.v5.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v1,trace_pid_list_is_set.bb.1,"lshr i32 %capture.v4, 14",trace_pid_list_is_set.bb.5,trace_pid_list_is_set.bb.1.v1.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v2,trace_pid_list_is_set.bb.1,"and i32 %trace_pid_list_is_set.bb.1.v1, 255",trace_pid_list_is_set.bb.5,trace_pid_list_is_set.bb.1.v2.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v6,trace_pid_list_is_set.bb.1,zext nneg i32 %trace_pid_list_is_set.bb.1.v2 to i64,trace_pid_list_is_set.bb.5,trace_pid_list_is_set.bb.1.v6.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v3,trace_pid_list_is_set.bb.1,"and i32 %capture.v4, 16383",trace_pid_list_is_set.bb.6,trace_pid_list_is_set.bb.1.v3.remat,results/proto-pid-rematerialize-20261014-01
+trace_pid_list_is_set.bb.1.v7,trace_pid_list_is_set.bb.1,zext nneg i32 %trace_pid_list_is_set.bb.1.v3 to i64,trace_pid_list_is_set.bb.6,trace_pid_list_is_set.bb.1.v7.remat,results/proto-pid-rematerialize-20261014-01

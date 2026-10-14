@@ -1,0 +1,5 @@
+variant,phase,latch,header,condition,predecessor_stored_words,header_loaded_words,source_edges,raw
+1,1,trace_pid_list_is_set.bb.7,trace_pid_list_is_set.bb.2,validation counter differs,18,6;11;11,4238,results/proto-pid-rematerialize-20261014-01
+1,2,trace_pid_list_is_set.bb.3,trace_pid_list_is_set.bb.3,repeated counter remains odd,12;16,6;12;12,31232,results/proto-pid-rematerialize-20261014-01
+2,1,trace_pid_list_is_set.bb.7,trace_pid_list_is_set.bb.2,validation counter differs,15,6;8;8,4238,results/proto-pid-rematerialize-20261014-01
+2,2,trace_pid_list_is_set.bb.3,trace_pid_list_is_set.bb.3,repeated counter remains odd,9;13,6;9;9,31232,results/proto-pid-rematerialize-20261014-01

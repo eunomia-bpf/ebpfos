@@ -1,0 +1,3 @@
+variant,record_load_sites,record_store_sites,reader_call_sites,source_inline_asm_sites,raw
+1,29,22,6,6,results/proto-pid-rematerialize-20261014-01
+2,25,19,6,6,results/proto-pid-rematerialize-20261014-01

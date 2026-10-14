@@ -1,0 +1,10 @@
+variant,function,backend_stack_bytes,raw
+0,probe_read,80,results/proto-pid-rematerialize-20261014-01
+0,pid_lookup_step,32,results/proto-pid-rematerialize-20261014-01
+0,pid_lookup_entry,0,results/proto-pid-rematerialize-20261014-01
+1,probe_read,80,results/proto-pid-rematerialize-20261014-01
+1,pid_lookup_step,0,results/proto-pid-rematerialize-20261014-01
+1,pid_lookup_entry,0,results/proto-pid-rematerialize-20261014-01
+2,probe_read,80,results/proto-pid-rematerialize-20261014-01
+2,pid_lookup_step,0,results/proto-pid-rematerialize-20261014-01
+2,pid_lookup_entry,0,results/proto-pid-rematerialize-20261014-01

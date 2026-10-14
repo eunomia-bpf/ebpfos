@@ -1,0 +1,21 @@
+original_word,rematerialized_word,byte_offset_original,source_value,removed,raw
+0,0,0,original list pointer,0,results/proto-pid-rematerialize-20261014-01
+1,1,8,original PID bits,0,results/proto-pid-rematerialize-20261014-01
+2,2,16,unused,0,results/proto-pid-rematerialize-20261014-01
+3,3,24,unused,0,results/proto-pid-rematerialize-20261014-01
+4,4,32,phase,0,results/proto-pid-rematerialize-20261014-01
+5,5,40,result,0,results/proto-pid-rematerialize-20261014-01
+6,6,48,captured list pointer,0,results/proto-pid-rematerialize-20261014-01
+7,7,56,captured u32 PID,0,results/proto-pid-rematerialize-20261014-01
+8,,64,upper-slot address,1,results/proto-pid-rematerialize-20261014-01
+9,,72,second-level index,1,results/proto-pid-rematerialize-20261014-01
+10,,80,low-bit index,1,results/proto-pid-rematerialize-20261014-01
+11,8,88,initial sequence,0,results/proto-pid-rematerialize-20261014-01
+12,9,96,repeated sequence,0,results/proto-pid-rematerialize-20261014-01
+13,10,104,upper chunk,0,results/proto-pid-rematerialize-20261014-01
+14,11,112,lower chunk,0,results/proto-pid-rematerialize-20261014-01
+15,12,120,bit result,0,results/proto-pid-rematerialize-20261014-01
+16,13,128,even-sequence PHI,0,results/proto-pid-rematerialize-20261014-01
+17,14,136,tentative Boolean PHI,0,results/proto-pid-rematerialize-20261014-01
+18,15,144,return Boolean PHI,0,results/proto-pid-rematerialize-20261014-01
+19,16,152,even-sequence cross-block reload,0,results/proto-pid-rematerialize-20261014-01
