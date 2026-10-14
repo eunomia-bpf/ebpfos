@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <memory>
 #include <string>
 #include <thread>
 #include <vector>
@@ -49,6 +50,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "wait_control.h"
 #endif
 #endif
+#endif
+#ifdef RT_STEPPED_UPDATE
+#include "stepped_control.h"
 #endif
 int main(int argc,char **argv){
  need(argc==2,"mode");
@@ -114,13 +118,28 @@ done[i].store(true);});
  operations<<"trial,operation,result,elapsed_ns\n";counts<<"trial,version,entry,entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work,busybox\n";trials<<"trial,old_version,new_version,held_in_flight,update_result,update_ns,epoch,state,rollback_result,rollback_epoch,rollback_applied,held_first,held_last\n";cases<<"trial,index,write_count,read_count,content_equal,open_error\n";programs<<"version,entry,id,btf_target,slots,functions,jit_bytes\n";
  if(compiled){manager=bpf_object__open_file("/manager.o",nullptr);need(!libbpf_get_error(manager),"manager open");auto *p=bpf_object__find_program_by_name(manager,"rt_native_manager");need(p,"manager program");bpf_program__set_log_buf(p,log.data(),log.size());bpf_program__set_log_level(p,2);int r=bpf_object__load(manager);std::ofstream("/output/manager-verifier.log")<<log.data();need(!r,"manager load");bpf_program__set_log_buf(p,nullptr,0);manager_fd=bpf_program__fd(p);memory.locate(manager,bpf_object__find_map_by_name(manager,".bss"),".bss","rt_native_state",sizeof(state));journal.locate(manager,bpf_object__find_map_by_name(manager,".data"),".data","rt_native_set",sizeof(ebpfos_tracing_set));}
  auto write=[&](){if(compiled)memory.write(&state,sizeof(state));};
- auto call=[&](unsigned operation,unsigned index=0,unsigned fd=0,unsigned epoch=0,unsigned group=0){rt_native_request req={};req.operation=operation;req.index=index;req.fd=fd;req.epoch=epoch;
+ auto raw_call=[&](unsigned operation,unsigned index,unsigned fd,unsigned epoch,unsigned group,ebpfos_u64 token){rt_native_request req={};req.operation=operation;req.index=index;req.fd=fd;req.epoch=epoch;
 #ifdef RT_MULTIPLE_COMPONENTS
  req.group=group;
 #else
  (void)group;
 #endif
-bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req.result;};
+#ifdef RT_STEPPED_UPDATE
+ req.token=token;
+#else
+ (void)token;
+#endif
+bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req;};
+#ifdef RT_STEPPED_UPDATE
+ std::unique_ptr<SteppedUpdates> stepped;
+ if(compiled)stepped.reset(new SteppedUpdates(manager,state,write,raw_call));else SteppedUpdates::workload(0);
+#endif
+ auto call=[&](unsigned operation,unsigned index=0,unsigned fd=0,unsigned epoch=0,unsigned group=0){
+#ifdef RT_STEPPED_UPDATE
+  if(operation==6)return stepped->update(epoch,group);
+#endif
+  return raw_call(operation,index,fd,epoch,group,0).result;
+ };
  auto operation=[&](int trial,unsigned op,unsigned index=0,unsigned fd=0,unsigned epoch=0){auto start=Clock::now();int r=call(op,index,fd,epoch);operations<<trial<<','<<op<<','<<r<<','<<ns(start)<<'\n';operations.flush();return r;};
  auto read=[&](unsigned v,unsigned e){Observation x={};if(compiled)obs[v][e].read(&x,sizeof(x));return x;};
  auto *types=btf__load_vmlinux_btf();need(!libbpf_get_error(types),"native BTF");
@@ -202,6 +221,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #endif
 #ifdef RT_BUSYBOX_WAIT
  wait_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,3);wait_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';wait_group.operations.flush();return result;});
+#endif
+#ifdef RT_STEPPED_UPDATE
+ if(compiled)stepped->failure_prefixes(fds[1]);
 #endif
 #ifdef RT_BUSYBOX_SETUP
  std::ofstream type_cases("/output/type-cases.csv");type_cases<<"trial,index,mkdir_result,symlink_result,directory_type,symlink_type,target_type\n";

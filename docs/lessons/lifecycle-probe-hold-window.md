@@ -72,3 +72,11 @@ records the waiting parent on 3. All eight final calls observe their distinct
 release signal and return after 447–1,240 callbacks, below the
 diagnostic bound of 8,388,608, with no expiry counts. The compiled runtime and
 ordinary source predicate need no new gate or kernel rule.
+
+The [resumable publication follow-up/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+adds an interval between group begin and the actual entry update. The wait
+diagnostic therefore observes both the group UPDATING state and the binding's
+UPDATING state before signalling release. Group reservation alone would allow
+the old call to finish before any L1 update starts. All eight explicit release
+records still require an in-flight old call, matching whole-call versions and
+completion before loop expiry. Ordinary component calls gain no journal test.

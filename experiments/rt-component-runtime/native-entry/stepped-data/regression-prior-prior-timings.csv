@@ -1,0 +1,4 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+three_entry_switch,8,1296075070,1346502860.0,1376116850
+three_entry_failed_update_and_reverse,8,899770670,907777795.0,931770230
+three_entry_removal,1,679655460,679655460,679655460

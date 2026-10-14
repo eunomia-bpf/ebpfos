@@ -1118,3 +1118,16 @@ refuse with every current byte unchanged, while fresh migrations still complete.
 This covers serial commands with a deliberately delayed predecessor, not parallel
 commands sharing one valid token, arbitrary task continuation discovery or code
 retirement. The design and frozen switching obligations remain the rule location.
+
+## Compatible publication re-entry, 2026-10-14
+
+The [compiled tracing-set continuation check/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+uses the same ownership rule for updates that return between entry bindings.
+Begin saves the target list and advances a transaction token even if the
+update later reverses. Steps and recovery carry that saved token. The group
+epoch advances only after the last entry, so epoch alone cannot distinguish
+an aborted update from its retry. The four-component KVM run records 24
+same-epoch retries, 112 stale-step/recovery refusals with unchanged journal
+bytes, and 32 complete switches. One cold owner serializes descriptor and
+journal access; this does not establish concurrent commands sharing a token
+or arbitrary saved source-frame transfer.

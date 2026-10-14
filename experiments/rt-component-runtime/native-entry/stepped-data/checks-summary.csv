@@ -1,0 +1,10 @@
+scope,checks,fresh_execution
+stepped_publication,93,1
+current_primary_and_verifier,100,1
+current_filesystem,44,1
+current_allocator,39,1
+current_wait,47,1
+regression_primary_and_verifier,100,1
+regression_filesystem,44,1
+regression_allocator,39,1
+regression_wait,47,1

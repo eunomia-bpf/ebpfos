@@ -34,6 +34,9 @@ struct rt_native_request {unsigned operation,index,fd,epoch;int result;
 #ifdef RT_MULTIPLE_COMPONENTS
  unsigned group;
 #endif
+#ifdef RT_STEPPED_UPDATE
+ ebpfos_u64 token;
+#endif
 };
 extern struct rt_native_state rt_native_state;
 extern struct ebpfos_tracing_set rt_native_set;

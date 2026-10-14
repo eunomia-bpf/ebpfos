@@ -1,0 +1,5 @@
+run,native_rc,compiled_rc,outcome,raw_retained
+results/rt-stepped-publication-20261014-01,0,7,manager nullable journal pointer refusal before publication,1
+results/rt-stepped-publication-20261014-02,0,7,manager combined stack 624 bytes refusal before publication,1
+results/rt-stepped-publication-20261014-03,0,0,323 checks; eight prefix failures; four components stepped,1
+results/rt-stepped-wait-regression-20261014-01,0,0,230 fresh synchronous API checks,1

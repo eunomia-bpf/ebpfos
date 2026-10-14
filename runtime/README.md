@@ -616,3 +616,10 @@ own typed registration and epoch. All three components run under BusyBox,
 with independent synchronous removal and unchanged live data layouts.
 
 The [four-component BusyBox wait step](../experiments/rt-component-runtime/native-entry/wait-analysis.md) adds original pid_child_should_wake as a fourth independent compiled registration set. Thirteen actual entries retain whole-call versions, three other journals and synchronous inverses. Separate native/compiled KVM passes 230 checks; fresh prior mode passes 181. Independent waiters and CPU roles repair observed diagnostic progress failures without weakening map ownership or adding an ordinary-call runtime gate. General source effects and all-user layout migration remain open.
+
+The [resumable BusyBox publication step](../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+adds compiled `tracing_set_update_begin/step/recover`. Begin owns a copied
+target list; token-bound invocations publish one compatible entry and retain
+recovery progress between requests. Four components pass 323 KVM checks,
+including every eight-entry failure prefix; the synchronous API passes a
+fresh 230-check regression. Individual grace periods remain synchronous.

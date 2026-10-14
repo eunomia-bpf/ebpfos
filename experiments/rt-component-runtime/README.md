@@ -2435,3 +2435,10 @@ Separate native/eBPF KVM passes181 checks, with eight allocator calls held
 through switching and64 complete native-state replay matches.
 
 The [BusyBox process-wait step](native-entry/wait-README.md) publishes thirteen originals in four independently switched components. Actual child waits exercise both predicate results, eight held switches, 256 matching native status/reaping cases and independent removal. The KVM pair passes 230 checks, with 181 fresh prior-mode checks; [analysis and 87 CSVs](native-entry/wait-analysis.md) retain the failed progress setups and corrected process/CPU roles.
+
+[Resumable publication across four BusyBox components](native-entry/stepped-analysis.md)
+retains targets, transaction tokens and failed prefixes in compiled C while
+returning between entry updates. Separate native/compiled KVM passes 323
+current checks and a fresh 230-check synchronous regression. All 116 paused
+prefix workloads match native; the thirteen originals' executable sections
+remain identical. Changed layouts and general source effects remain open.

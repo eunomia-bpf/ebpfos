@@ -36,6 +36,11 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  if(s->description.instructions>2048 || s->description.functions>64 || s->count>128)return -22;
  struct ebpfos_tracing_binding *b=&set->bindings[r->index];
  switch(r->operation){
+#ifdef RT_STEPPED_UPDATE
+ case 15:r->result=ebpfos_tracing_set_update_begin(set,s->next,r->epoch);r->token=set->update_token;break;
+ case 16:r->result=ebpfos_tracing_set_update_step(set,r->token);break;
+ case 17:r->result=ebpfos_tracing_set_update_recover(set,r->token);break;
+#endif
 #ifdef RT_PREPARE_TEST
  case 13:r->result=ebpfos_program_batch_load(&rt_candidates,r->epoch,&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
  case 14:r->result=ebpfos_program_batch_release(&rt_candidates,r->epoch);break;

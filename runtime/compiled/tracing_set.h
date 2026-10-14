@@ -15,6 +15,8 @@ struct ebpfos_tracing_set {
  unsigned count,state,applied;
  int failure;
  unsigned old_fds[EBPFOS_TRACING_SET_CAPACITY];
+ ebpfos_u64 update_token;
+ unsigned next_fds[EBPFOS_TRACING_SET_CAPACITY];
 };
 /* Fresh, exclusively owned storage starts absent at epoch zero. Its first
  * publication uses set_bind, including reversal of a failed initial prefix.
@@ -29,6 +31,18 @@ struct ebpfos_tracing_set {
  * retains its cursor and refuses another publication until recovery completes.
  * No ordinary source call reads this journal. */
 int ebpfos_tracing_set_update(struct ebpfos_tracing_set *,const unsigned *,ebpfos_u64);
+/* Compatible code-only updates may return between roots. Begin copies the
+ * prepared targets into the exclusively owned journal. Each step uses the
+ * retained token, publishes one root and waits for that root's old calls;
+ * 1 means another root remains, 0 means the set epoch committed. A failure
+ * retains RECOVERY and its prefix. Recover requires the same token. Tokens
+ * advance even on abort, so a delayed step cannot act on a same-epoch retry.
+ * The cold owner retains all old/new descriptors until commit or recovery.
+ * Independent roots may temporarily use different compatible versions; this
+ * does not provide atomic publication for changed layouts or shared policy. */
+int ebpfos_tracing_set_update_begin(struct ebpfos_tracing_set *,const unsigned *,ebpfos_u64);
+int ebpfos_tracing_set_update_step(struct ebpfos_tracing_set *,ebpfos_u64);
+int ebpfos_tracing_set_update_recover(struct ebpfos_tracing_set *,ebpfos_u64);
 int ebpfos_tracing_set_recover(struct ebpfos_tracing_set *);
 /* Removal proceeds in reverse registration order, one synchronous inverse
  * per step. Its cursor survives a refusal, including descriptor cleanup

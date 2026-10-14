@@ -85,3 +85,11 @@ published component. Twelve original entries run together under BusyBox;
 eight more held switches and64 native-state matches.
 
 [Process-wait component](wait-README.md): original pid_child_should_wake joins the preceding twelve entries as a fourth component, with two typed programs, eight explicit held-call releases, independent epochs and a synchronous inverse. Separate native/compiled KVM passes 230 checks, including 256 wait-status and single-reaping differentials; fresh preceding mode passes 181. [Analysis and 87 CSVs](wait-analysis.md) retain source, verifier, workload, timing and progress counterexamples.
+
+[Resumable publication](stepped-README.md), [analysis and 95 CSVs](stepped-analysis.md):
+`--busybox-stepped` drives token-bound compiled begin/step/recovery across all
+four existing groups. The 323 current checks include 32 commits, 24 recoveries,
+eight distinct failed prefixes, 248 unchanged-byte refusals and 116 BusyBox
+outputs matching separate native Linux. A fresh preceding synchronous mode
+passes 230 checks. Executable sections of all eight component objects remain
+identical; this adds runtime re-entry rather than another original function.

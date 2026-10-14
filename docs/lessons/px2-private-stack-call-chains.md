@@ -37,3 +37,17 @@ Measure emitted reachable frames and test the same chain with and without a visi
 ## Related lessons
 
 [px2 stack diagnostic boundary](px2-stack-diagnostic-boundary.md), [bpf call abi](bpf-call-abi.md), [privileged stack reads](privileged-stack-reads.md).
+
+## Compiled runtime publication frames, 2026-10-14
+
+The [resumable BusyBox runtime check/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+reaches a real combined-frame refusal in
+`results/rt-stepped-publication-20261014-02/`: three reachable calls total
+624 bytes. LLVM inlined the single-entry update's `union bpf_attr` into the
+synchronous wrapper, whose failure path then called recovery with its own
+attribute storage. Keeping that step as a C subprogram prevents the wrapper
+from retaining this allocation across recovery. The actual rebuilt manager
+admits at 4,964 processed instructions under the unchanged limit. Every call
+and argument remains visible; neither frame limits nor private-stack
+eligibility are changed. The fresh synchronous API regression is separate
+from the new re-entry interface's execution.

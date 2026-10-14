@@ -581,3 +581,12 @@ repeats the C++ tag hiding error in `results/rt-busybox-wait-20261014-01/`:
 `struct rt_native_state` repairs the controller after all component objects
 were emitted; that attempt ran no KVM guest. The actual source entry still
 passes the existing logical/physical ABI and BTF checks.
+
+The [resumable BusyBox publication check/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+retains another independent-function boundary refusal. In raw
+`results/rt-stepped-publication-20261014-01/`, the synchronous wrapper calls
+validated begin and then dereferences its journal. A successful integer
+return does not refine the wrapper's independently checked nullable formal;
+L1 rejects `R9 invalid mem access 'mem_or_null'` after 1,000 instructions.
+An explicit wrapper NULL check supplies its own source precondition. No
+interprocedural trust promise, verifier extension or budget change is added.
