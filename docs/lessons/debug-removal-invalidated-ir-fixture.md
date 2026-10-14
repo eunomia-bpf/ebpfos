@@ -7,6 +7,19 @@ A negative compiler fixture must remain valid input until the intended exclusion
 On 2026-10-10 the [509faa4fa recovery](https://github.com/eunomia-bpf/ebpfos/commit/509faa4fa) separated the initial malformed attempt from completed controls.
 The [integer structure-return run](../history/data/v-sret-results-20261010.tar.gz.md) retains an initial `host-sret/no-debug.log` failure: `store i64 %1, ptr %0, align 8,, !tbaa !24`. LLVM rejects the duplicate comma while parsing IR, before the pass can test missing debug information. The [attempt extract](../history/data/v-sret-results-20261010.tar.gz.attempts.csv) keeps that failure separate from completed host controls.
 
+## Cloned wrapper return type, 2026-10-14
+
+The [count-exit prototype/CSVs](../../experiments/proto/strnchr-exhaustion-before-cut/README.md)
+first runs LLVM loop rotation while its integer-return wrapper still contains
+the cloned source's pointer return. Function verification reports
+`Function return type does not match operand type of return inst!` before
+any KVM run. Convert the cloned returns to the wrapper's actual type before
+running ordinary function passes, rather than leaving the temporary mismatch
+until final module verification. The corrected preparation and final explicit
+exit-copy transformation keep this failure distinct from verifier admission.
+Raw `results/proto-strnchr-rotation-20261014-preflight/` retains the invalid
+construction; `-01/` supplies the separate native/BPF execution evidence.
+
 ## Root cause
 
 The input still contained an extra attachment separator. The actual LLVM 18 diagnostic is `expected metadata after comma`, which identifies a syntax error rather than the integer-record rule's exclusion. **Inference:** an unsuccessful `opt` exit alone would conflate input construction and intended rule behavior. The fixture's source-stage summary and archived malformed line identify which phase stopped. [Named attempt rows](../history/data/v-sret-results-20261010.tar.gz.attempts.csv).

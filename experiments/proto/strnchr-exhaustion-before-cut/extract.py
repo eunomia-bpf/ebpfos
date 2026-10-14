@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Audit counted-search effects and every saved word before and after exit copying."""
+import argparse,csv,gzip,io,json,re,struct
+from pathlib import Path
+from collections import Counter
+HERE=Path(__file__).resolve().parent
+BASE=0x100000000;MASK=(1<<64)-1;SENTINEL=0xa55a1234deadcafe
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);a=p.parse_args();raw=a.raw
+ def payload(name):
+  path=raw/(name+'.gz')
+  return gzip.decompress(path.read_bytes()) if path.exists() else gzip.decompress(gzip.decompress((raw/(name+'.gz.gz')).read_bytes()))
+ def text(name):return payload(name).decode()
+ def table(name):return list(csv.DictReader(io.StringIO(text(name))))
+ def write(name,rows):
+  with (HERE/name).open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n');w.writeheader();w.writerows(rows)
+  assert (HERE/name).stat().st_size<=1000000
+ assert all(text(mode+'/control.rc').strip()=='0' for mode in ('native','compiled'))
+ native=table('native/cases.csv');cases=table('compiled/cases.csv');assert len(native)==1004 and len(cases)==2008
+ assert table('compiled/verdict.csv')==[dict(cases='2008',admitted='2',errors='0')]
+ exits=[];traces=[];images=[]
+ for line,n in zip(text('native/oracle.txt').splitlines(),native,strict=True):
+  assert n['result']==n['traced_result']==n['model'] and n['errors']==n['input_errors']=='0'
+  values=list(map(int,line.split()));identity,result,count=values[:3];assert identity==int(n['id'])==len(exits) and result==int(n['result']) and count==int(n['reads']) and len(values)==3+count*2
+  trace=[values[i:i+2] for i in range(3,len(values),2)];traces.append(trace)
+  limit,start,target,pattern,early=(int(n[k]) for k in ('count','start','target','pattern','early'));byte_target=target&255
+  image=bytearray([1 if byte_target==255 else 255])*8192
+  if pattern in (8,9):image[start+early]=0 if pattern==8 else byte_target
+  else:
+   assert limit+start<8192
+   if limit:
+    if pattern==1:image[start]=0
+    if pattern==2:image[start+limit-1]=0
+    if pattern==3:image[start]=byte_target
+    if pattern==4:image[start+limit-1]=byte_target
+    if pattern==5:image[start+limit//2]=byte_target;image[start+limit//4]=0
+    if pattern==6:
+     for i in range(limit):image[start+i]=1+i%255
+   if pattern==7:image[start+limit]=byte_target
+  images.append(bytes(image));expected=[];wanted=0;reason='count'
+  for i in range(min(limit,8192-start)):
+   byte=image[start+i];expected.append([start+i,byte])
+   if byte==byte_target:wanted=BASE+start+i;reason='matching_nul' if byte==0 else 'match';break
+   if byte==0:reason='nul_miss';break
+  assert expected==trace and result==wanted
+  if reason=='count':assert count==limit
+  backedges=count if reason=='count' else count-1;changed=int(reason=='count' and count>0)
+  exits.append(dict(id=identity,count=limit,start=start,target=target,target_byte=byte_target,reads=count,result=result,exit=reason,source_backedges=backedges,control_pending=backedges,new_pending=backedges-changed,saved_entries=changed,raw=str(raw)))
+ case_map={}
+ for c in cases:
+  variant,identity=int(c['variant']),int(c['id']);assert variant in (1,2);assert all(v=='0' for k,v in c.items() if k.endswith('_errors'))
+  e=exits[identity];assert c['result']==c['oracle']==native[identity]['result'] and c['reads']==native[identity]['reads']
+  assert int(c['calls'])==int(c['pending'])+3 and int(c['pending'])==e['control_pending' if variant==1 else 'new_pending']
+  case_map[variant,identity]=c
+ assert len(case_map)==2008
+ # Independently derive all physical saved cells from source reads, not from
+ # an interpreter for emitted IR. PHI predecessor stores differ at a NUL exit.
+ def record(variant,identity,reads,status):
+  n=native[identity];e=exits[identity];limit,start,target=(int(n[k]) for k in ('count','start','target'));base=BASE+start;result=e['result'];frame=[0]*128
+  frame[:6]=[base,limit,target&MASK,0,1 if status==0 else 2,SENTINEL if status==0 else result]
+  frame[6:10]=[base,limit,target&0xffffffff,target&255]
+  if status==0:
+   assert reads>0 and reads<=e['reads'] and all(value and value!=(target&255) for _,value in traces[identity][:reads])
+   frame[10:17]=[(limit-reads)&MASK,traces[identity][reads-1][1],base+reads,base+reads,(limit-reads)&MASK,0,base+reads-1]
+   if variant==2:assert frame[14]>0
+  elif reads==0:
+   assert limit==0 and result==0;frame[10]=MASK;frame[13]=base;frame[16]=base
+  else:
+   assert reads==e['reads'];last=traces[identity][-1][1];frame[10]=(limit-reads)&MASK;frame[11]=last;frame[16]=base+reads-1
+   if e['exit'] in ('match','matching_nul'):
+    frame[12]=base+reads-1 if reads>1 else 0;frame[13]=base+reads-1;frame[14]=(limit-reads+1)&MASK;frame[15]=result
+   elif e['exit']=='nul_miss':
+    frame[12]=base+reads;frame[13]=base+reads if variant==1 else base+reads-1;frame[14]=(limit-reads+(variant==2))&MASK
+   else:
+    assert reads==limit;frame[12]=frame[13]=base+reads;frame[14]=0
+    if variant==1:frame[10]=MASK;frame[16]=base+reads
+  return frame
+ blob=payload('compiled/records.bin');stride=(4+128+2)*8;assert len(blob)%stride==0
+ seen=Counter();pending=Counter();completed=Counter();state_rows=[];prefixes={};completion_records={};empty_resume=Counter()
+ for pos in range(0,len(blob),stride):
+  values=struct.unpack_from('<134Q',blob,pos);variant,identity,call,status=values[:4];frame=list(values[4:132]);control=values[132:];assert (variant,identity) in case_map and status in (0,1)
+  seen[variant,identity]+=1;assert call==seen[variant,identity];reads=control[1];assert control[0]==0 and reads<=len(traces[identity])
+  assert frame==record(variant,identity,reads,status),(variant,identity,call,status,reads,[(i,x,y) for i,(x,y) in enumerate(zip(frame,record(variant,identity,reads,status))) if x!=y])
+  if status==0:
+   pending[variant,identity]+=1;key=(identity,reads);assert key not in prefixes or variant==2
+   if variant==1:prefixes[key]=frame
+   else:assert prefixes[key]==frame
+  else:
+   completed[variant,identity]+=1;completion_records[variant,identity]=frame
+   if variant==1 and reads>0 and reads==int(case_map[variant,identity]['pending']) and exits[identity]['exit']=='count':empty_resume[variant]+=1
+ for key,c in case_map.items():
+  assert pending[key]==int(c['pending']) and completed[key]==1 and seen[key]==pending[key]+1
+  state_rows.append(dict(variant=key[0],id=key[1],pending=pending[key],completed=1,modeled_words=128,active_words=17,control_words=2,errors=0,raw=str(raw)))
+ assert empty_resume[1]==sum(e['saved_entries'] for e in exits)==120
+ measurements=[];boundaries=[];saved=[];definitions=[]
+ for admission in table('compiled/admission.csv'):
+  variant=int(admission['variant']);log=text(f'compiled/{variant}-verifier.log');work,limit,maximum,total,peak=map(int,re.findall(r'processed (\d+) insns \(limit (\d+)\) max_states_per_insn (\d+) total_states (\d+) peak_states (\d+)',log)[-1]);assert limit==1000000
+  if variant:
+   assert admission['rc']=='0' and all("('"+name+"') is safe for any args" in log for name in ('search_step','probe_read'));rejection=''
+  else:assert int(admission['rc'])<0;rejection=next(l.strip() for l in log.splitlines() if 'too complex' in l or 'infinite loop' in l)
+  shape=text(f'shape-{variant}.log');m=re.search(r'slots,bytes,source_loops,step_loops,cuts,spill_values\n(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)',shape);assert m
+  slots,size,loops,remaining,cuts,spills=map(int,m.groups());assert (slots,size,loops,remaining,cuts,spills)==((17,136,1,0,1,11) if variant else (6,48,1,1,0,0))
+  selected=[c for c in cases if int(c['variant'])==variant]
+  measurements.append(dict(variant=variant,load_rc=admission['rc'],processed=work,limit=limit,total_states=total,peak_states=peak,max_states_per_insn=maximum,bpf_slots=admission['instructions'],jit_bytes=admission['jit_bytes'],map_bytes=admission['map_bytes'],record_bytes=size,spills=spills,cuts=cuts,comparisons=len(selected),reads=sum(int(c['reads']) for c in selected),pending=sum(int(c['pending']) for c in selected),maximum_pending=max([int(c['pending']) for c in selected] or [0]),errors=0,rejection=rejection,raw=str(raw)))
+  if not variant:continue
+  ir=text(f'{variant}.ll');body=re.search(r'^define[^\n]*@search_step\(.*?^}',ir,re.M|re.S).group();fields={n:int(i) for n,i in re.findall(r'(%state\.slot\w*) = getelementptr i64, ptr %state, i64 (\d+)',body)}
+  defs={n:expr.split(', !dbg')[0] for n,expr in re.findall(r'^  (%[\w.]+) = (.*)$',body,re.M)}
+  pre=shape.split('PRE_CUT_BEGIN\n')[1].split('PRE_CUT_END')[0];source_defs=dict(re.findall(r'^  (%[\w.]+) = (.*)$',pre,re.M));definitions.extend(dict(variant=variant,value=n,instruction=expr,raw=str(raw)) for n,expr in source_defs.items())
+  def origin(v):
+   if not v.startswith('%'):return v
+   expr=defs[v];cast=re.match(r'(?:zext|trunc|ptrtoint|inttoptr) \w+ (%[\w.]+) to \w+',expr)
+   if cast:return origin(cast[1])
+   reload=re.match(r'load i64, ptr (%state\.slot\w*)',expr)
+   return 'reload word '+str(fields[reload[1]]) if reload else v
+  stores={i:set() for i in range(slots)}
+  for v,field in re.findall(r'store i64 (-?[%\w.]+), ptr (%state\.slot\w*)',body):stores[fields[field]].add(origin(v))
+  saved.extend(dict(variant=variant,word=i,byte_offset=8*i,stored_values='; '.join(sorted(stores[i])),source_expressions='; '.join(source_defs.get(v,'') for v in sorted(stores[i]) if v in source_defs),raw=str(raw)) for i in range(slots))
+  edge=re.search(r'^source_edge,([^,]+),(.+)$',shape,re.M);assert edge
+  latch,header=edge.groups();assert header=='strnchr.bb.1' and latch==('strnchr.bb.3' if variant==1 else 'source.count.exit')
+  blocks=dict(re.findall(r'^([\w.]+):[^\n]*\n(.*?)(?=^[\w.]+:|\Z)',body,re.M|re.S))
+  boundaries.append(dict(variant=variant,phase=1,latch=latch,header=header,latch_stores='; '.join(f'{fields[f]} <- {origin(v)}' for v,f in re.findall(r'store i64 (-?[%\w.]+), ptr (%state\.slot\w*)',blocks[latch])),header_loaded_words='; '.join(str(fields[f]) for f in re.findall(r'load i64, ptr (%state\.slot\w*)',blocks[header])),pending=sum(int(c['pending']) for c in selected),zero_count_pending=sum(1 for (ident,reads),frame in prefixes.items() if frame[14]==0) if variant==1 else 0,raw=str(raw)))
+ coverage=[]
+ for category,predicate in [('match',lambda e:e['exit']=='match'),('matching_nul',lambda e:e['exit']=='matching_nul'),('nul_miss',lambda e:e['exit']=='nul_miss'),('count_exit',lambda e:e['exit']=='count'),('zero_count',lambda e:e['count']==0),('wide_count',lambda e:e['count']>0xffffffff),('negative_target',lambda e:e['target']<0),('target_above_byte',lambda e:e['target']>255),('count_exit_after_read',lambda e:e['exit']=='count' and e['reads']>0)]:
+  subset=[e for e in exits if predicate(e)];assert subset;coverage.append(dict(category=category,cases=len(subset),reads=sum(e['reads'] for e in subset),saved_entries=sum(e['saved_entries'] for e in subset),raw=str(raw)))
+ selection=json.loads(text('selection.json'));priority=[dict(function='strnchr',wk_run=selection['wk_run'],paths=selection['row']['paths_blocked'],cause=selection['row']['cause'],original_admission_gain=0,new_operations=0)]
+ # Preparation and final KVM consume the same emitted executable sections.
+ def sections(data):
+  assert data[:6]==b'\x7fELF\x02\x01';offset=struct.unpack_from('<Q',data,40)[0];size,count,names=struct.unpack_from('<HHH',data,58);hs=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*size) for i in range(count)];h=hs[names];strings=data[h[4]:h[4]+h[5]]
+  return {strings[h[0]:].split(b'\0')[0].decode():data[h[4]:h[4]+h[5]] for h in hs if h[1]!=8}
+ controls=[];before=raw.parent/'proto-strnchr-rotation-20261014-preflight-03'
+ for name in ('0','1','2','native'):
+  prior=sections(gzip.decompress((before/(name+'.o.gz')).read_bytes()));current=sections(payload(name+'.o'))
+  for section in ['.text']+(['syscall'] if name!='native' else []):
+   assert prior[section]==current[section];controls.append(dict(object=name,section=section,bytes=len(current[section]),equal=1,before_raw=str(before),after_raw=str(raw)))
+ write('code-control.csv',controls)
+ # The copied source block has no access or call, only the original i64
+ # condition translated through this predecessor's PHI inputs and a branch.
+ after=text('shape-2.log').split('EXIT_TEST_AFTER_BEGIN\n')[1].split('EXIT_TEST_AFTER_END')[0]
+ copied=re.search(r'^source.count.exit:[^\n]*\n(.*?)^}',after,re.M|re.S)[1]
+ assert 'icmp eq i64 ' in copied and not any(op in copied for op in ('call ','load ','store ','add '))
+ attempts=[dict(attempt='preflight',raw='results/proto-strnchr-rotation-20261014-preflight',outcome='LLVM function verification catches ret ptr in integer-return wrapper before KVM; convert returns before passes'),dict(attempt='preflight-02',raw='results/proto-strnchr-rotation-20261014-preflight-02',outcome='Default LLVM loop rotation leaves source loop unchanged; all objects emit; no KVM'),dict(attempt='preflight-03',raw='results/proto-strnchr-rotation-20261014-preflight-03',outcome='Explicit pure-header-exit copy yields new latch and valid IR; all objects emit; no KVM'),dict(attempt='01',raw=str(raw),outcome='Separate native and BPF KVM; source results and effects match; every pending/completed record independently modeled')]
+ for name,data in [('native.csv',native),('cases.csv',cases),('exits.csv',exits),('coverage.csv',coverage),('measurements.csv',measurements),('saved-state.csv',saved),('source-values.csv',definitions),('boundaries.csv',boundaries),('record-audit.csv',state_rows),('priority.csv',priority),('attempts.csv',attempts)]:write(name,data)
+ print(json.dumps(dict(original_calls=1004,compiled_comparisons=2008,reads=sum(int(c['reads']) for c in cases),pending_records=sum(pending.values()),completed_records=sum(completed.values()),saved_entries=sum(e['saved_entries'] for e in exits),errors=0,measurements=measurements),indent=2))
+if __name__=='__main__':main()

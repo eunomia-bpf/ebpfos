@@ -1,0 +1,4 @@
+variant,load_rc,processed,limit,total_states,peak_states,max_states_per_insn,bpf_slots,jit_bytes,map_bytes,record_bytes,spills,cuts,comparisons,reads,pending,maximum_pending,errors,rejection,raw
+0,-7,61461,1000000,826,826,4,0,0,0,48,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-strnchr-rotation-20261014-01
+1,0,140,1000000,8,8,0,103,544,74768,136,11,1,1004,96220,95352,2049,0,,results/proto-strnchr-rotation-20261014-01
+2,0,156,1000000,9,9,0,107,559,74768,136,11,1,1004,96220,95232,2048,0,,results/proto-strnchr-rotation-20261014-01

@@ -1,0 +1,5 @@
+attempt,raw,outcome
+preflight,results/proto-strnchr-rotation-20261014-preflight,LLVM function verification catches ret ptr in integer-return wrapper before KVM; convert returns before passes
+preflight-02,results/proto-strnchr-rotation-20261014-preflight-02,Default LLVM loop rotation leaves source loop unchanged; all objects emit; no KVM
+preflight-03,results/proto-strnchr-rotation-20261014-preflight-03,Explicit pure-header-exit copy yields new latch and valid IR; all objects emit; no KVM
+01,results/proto-strnchr-rotation-20261014-01,Separate native and BPF KVM; source results and effects match; every pending/completed record independently modeled
