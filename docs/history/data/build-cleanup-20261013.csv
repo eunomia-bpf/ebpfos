@@ -195,3 +195,12 @@ v-constant-record-screen-20261012,2026-10-13T21:18Z
 p-native-source-20261012,2026-10-13T21:49Z
 sc-native-inline-cr4,2026-10-13T21:49Z
 v-bound-graph-20261012,2026-10-13T21:49Z
+p-native-cr4-diff-20261012,2026-10-13T23:24Z
+p-native-irq-image-20261012,2026-10-13T23:24Z
+p-native-msr-20261012,2026-10-13T23:24Z
+sc-function-identities-20261012,2026-10-13T23:24Z
+sc-native-void-20261012,2026-10-13T23:24Z
+u-clock-regression,2026-10-13T23:24Z
+u-returning-steps,2026-10-13T23:24Z
+v-buffer-contract-20261012,2026-10-13T23:24Z
+v-container-20261012,2026-10-13T23:24Z

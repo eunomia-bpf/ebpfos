@@ -1,0 +1,829 @@
+member,line_in_preview,record,key,value
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,.length,2
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,[0].load_id,65118
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,[0].arm,short
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,[0].sha256,faba2f03cfd6c552e9722e8bad7cb5c3f2e44bba45ba9ef67e506b96fa1d6c1b
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,[1].load_id,75118
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,[1].arm,null
+v-private-integer-state-20261013/call-control-objects.json.gz,0,json,[1].sha256,0d815212e2f94d2b962ec687090a9d3141ef09f7de2379f3ae8608a98db9ef0b
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,.length,5
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[0].function,__bitmap_and
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[0].merged_ELF_identical_to_loaded,true
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[0].sha256,9ae62eeceec341ea69b0fd75ca7147296f9059cb3a677a1e5e9a9166c4b27392
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[1].function,__bitmap_andnot
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[1].merged_ELF_identical_to_loaded,true
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[1].sha256,62e174d980d72b52530aeb813f4169c4d4cef9951e138c50a7595814c1995bfe
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[2].function,__bitmap_weighted_or
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[2].merged_ELF_identical_to_loaded,true
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[2].sha256,1f87bbaf790130e0f13c242930e38feffe3b0ec62b6278b1d4404f50f5fd58f7
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[3].function,__bitmap_weighted_xor
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[3].merged_ELF_identical_to_loaded,true
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[3].sha256,9161ae1a1bbf392f99ded51abcfb273cbfd847d8fe9f2fde80a1f4efafb992dc
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[4].function,reader family
+v-private-integer-state-20261013/merged-equality.json.gz,0,json,[4].merged_ELF_identical_to_executed,true
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,.length,4
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[0].load_id,55118
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[0].function,__bitmap_and
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[0].arm,bits
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[0].sha256,9ae62eeceec341ea69b0fd75ca7147296f9059cb3a677a1e5e9a9166c4b27392
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[1].load_id,55117
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[1].function,__bitmap_andnot
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[1].arm,bits
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[1].sha256,62e174d980d72b52530aeb813f4169c4d4cef9951e138c50a7595814c1995bfe
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[2].load_id,55103
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[2].function,__bitmap_weighted_or
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[2].arm,bits
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[2].sha256,1f87bbaf790130e0f13c242930e38feffe3b0ec62b6278b1d4404f50f5fd58f7
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[3].load_id,55102
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[3].function,__bitmap_weighted_xor
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[3].arm,bits
+v-private-integer-state-20261013/bits-objects.json.gz,0,json,[3].sha256,9161ae1a1bbf392f99ded51abcfb273cbfd847d8fe9f2fde80a1f4efafb992dc
+v-private-integer-state-20261013/records.json.gz,0,json,115118.rc,-22
+v-private-integer-state-20261013/records.json.gz,0,json,115118.errno,22
+v-private-integer-state-20261013/records.json.gz,0,json,115118.stage,load
+v-private-integer-state-20261013/records.json.gz,0,json,115118.load_instructions,163
+v-private-integer-state-20261013/records.json.gz,0,json,115118.global_functions,0
+v-private-integer-state-20261013/records.json.gz,0,json,115118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/records.json.gz,0,json,115118.verifier_log_bytes,19210
+v-private-integer-state-20261013/records.json.gz,0,json,115118.verifier_log_full,false
+v-private-integer-state-20261013/records.json.gz,0,json,115118.verifier_log_level,2
+v-private-integer-state-20261013/records.json.gz,0,json,115118.verifier_log,"R3 unbounded memory access, make sure to bounds check any such access
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/records.json.gz,0,json,115118.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/115118.o'
+"
+v-private-integer-state-20261013/records.json.gz,0,json,15118.rc,-22
+v-private-integer-state-20261013/records.json.gz,0,json,15118.errno,22
+v-private-integer-state-20261013/records.json.gz,0,json,15118.stage,load
+v-private-integer-state-20261013/records.json.gz,0,json,15118.load_instructions,167
+v-private-integer-state-20261013/records.json.gz,0,json,15118.global_functions,0
+v-private-integer-state-20261013/records.json.gz,0,json,15118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/records.json.gz,0,json,15118.verifier_log_bytes,19555
+v-private-integer-state-20261013/records.json.gz,0,json,15118.verifier_log_full,false
+v-private-integer-state-20261013/records.json.gz,0,json,15118.verifier_log_level,2
+v-private-integer-state-20261013/records.json.gz,0,json,15118.verifier_log,"R3 unbounded memory access, make sure to bounds check any such access
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/records.json.gz,0,json,15118.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15118.o'
+"
+v-private-integer-state-20261013/records.json.gz,0,json,15117.rc,-22
+v-private-integer-state-20261013/records.json.gz,0,json,15117.errno,22
+v-private-integer-state-20261013/records.json.gz,0,json,15117.stage,load
+v-private-integer-state-20261013/records.json.gz,0,json,15117.load_instructions,167
+v-private-integer-state-20261013/records.json.gz,0,json,15117.global_functions,0
+v-private-integer-state-20261013/records.json.gz,0,json,15117.verifier_log_capacity,8388608
+v-private-integer-state-20261013/records.json.gz,0,json,15117.verifier_log_bytes,20044
+v-private-integer-state-20261013/records.json.gz,0,json,15117.verifier_log_full,false
+v-private-integer-state-20261013/records.json.gz,0,json,15117.verifier_log_level,2
+v-private-integer-state-20261013/records.json.gz,0,json,15117.verifier_log,"R3 unbounded memory access, make sure to bounds check any such access
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e646e6f74')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/records.json.gz,0,json,15117.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15117.o'
+"
+v-private-integer-state-20261013/records.json.gz,0,json,15103.rc,-22
+v-private-integer-state-20261013/records.json.gz,0,json,15103.errno,22
+v-private-integer-state-20261013/records.json.gz,0,json,15103.stage,load
+v-private-integer-state-20261013/records.json.gz,0,json,15103.load_instructions,210
+v-private-integer-state-20261013/records.json.gz,0,json,15103.global_functions,0
+v-private-integer-state-20261013/records.json.gz,0,json,15103.verifier_log_capacity,8388608
+v-private-integer-state-20261013/records.json.gz,0,json,15103.verifier_log_bytes,22357
+v-private-integer-state-20261013/records.json.gz,0,json,15103.verifier_log_full,false
+v-private-integer-state-20261013/records.json.gz,0,json,15103.verifier_log_level,2
+v-private-integer-state-20261013/records.json.gz,0,json,15103.verifier_log,"R3 unbounded memory access, make sure to bounds check any such access
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f77656967687465645f6f72')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/records.json.gz,0,json,15103.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15103.o'
+"
+v-private-integer-state-20261013/records.json.gz,0,json,15102.rc,-22
+v-private-integer-state-20261013/records.json.gz,0,json,15102.errno,22
+v-private-integer-state-20261013/records.json.gz,0,json,15102.stage,load
+v-private-integer-state-20261013/records.json.gz,0,json,15102.load_instructions,210
+v-private-integer-state-20261013/records.json.gz,0,json,15102.global_functions,0
+v-private-integer-state-20261013/records.json.gz,0,json,15102.verifier_log_capacity,8388608
+v-private-integer-state-20261013/records.json.gz,0,json,15102.verifier_log_bytes,22377
+v-private-integer-state-20261013/records.json.gz,0,json,15102.verifier_log_full,false
+v-private-integer-state-20261013/records.json.gz,0,json,15102.verifier_log_level,2
+v-private-integer-state-20261013/records.json.gz,0,json,15102.verifier_log,"R3 unbounded memory access, make sure to bounds check any such access
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f77656967687465645f786f72')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/records.json.gz,0,json,15102.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/15102.o'
+"
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.rc,-22
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.errno,22
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.stage,load
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.load_instructions,177
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.global_functions,0
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.verifier_log_bytes,26702
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.verifier_log_full,false
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.verifier_log_level,2
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.verifier_log,"invalid access to map value, value_size=1 off=0 size=536870912
+Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,65118.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/65118.o'
+"
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.rc,-22
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.errno,22
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.stage,load
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.load_instructions,176
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.global_functions,0
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.verifier_log_bytes,26550
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.verifier_log_full,false
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.verifier_log_level,2
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5f5f6269746d61705f616e64')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-private-integer-state-20261013/call-control-records.json.gz,0,json,75118.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/75118.o'
+"
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,.length,5
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[0].load_id,215118
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[0].function,__bitmap_and
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[0].arm,baseline
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[0].sha256,842f51c2b1ba865036a8e73d3594eb8560a308659f297675099c3670abc0b2ed
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[1].load_id,25118
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[1].function,__bitmap_and
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[1].arm,candidate
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[1].sha256,8d654db835d3ea639497310fa52176762bae825869e7c56386ff61b20faefed5
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[2].load_id,25117
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[2].function,__bitmap_andnot
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[2].arm,candidate
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[2].sha256,f1f71b9433eaec4f585ee9a9823f4dc46ae470c6e69fd8161be4d0234685eb60
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[3].load_id,25103
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[3].function,__bitmap_weighted_or
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[3].arm,candidate
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[3].sha256,15575650e95024f26f71e750ea961b4605c4499228ad119b53fe8e5939ebd3cb
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[4].load_id,25102
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[4].function,__bitmap_weighted_xor
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[4].arm,candidate
+v-private-integer-state-20261013/layout-objects.json.gz,0,json,[4].sha256,4abca6a6cf5547a91a353884ef756284ab05b65f8464ee54ac6f0e50a9b9d841
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.rc,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.errno,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.stage,load
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.load_instructions,212
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.global_functions,4
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.verifier_log_bytes,82159
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.verifier_log_full,false
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.verifier_log_level,2
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.verifier_log,processed 301 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55118.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.rc,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.errno,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.stage,load
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.load_instructions,211
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.global_functions,4
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.verifier_log_capacity,8388608
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.verifier_log_bytes,81623
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.verifier_log_full,false
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.verifier_log_level,2
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.verifier_log,processed 299 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55117.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.rc,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.errno,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.stage,load
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.load_instructions,254
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.global_functions,4
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.verifier_log_capacity,8388608
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.verifier_log_bytes,95271
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.verifier_log_full,false
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.verifier_log_level,2
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.verifier_log,processed 342 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55103.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.rc,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.errno,0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.stage,load
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.load_instructions,254
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.global_functions,4
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.verifier_log_capacity,8388608
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.verifier_log_bytes,95315
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.verifier_log_full,false
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.verifier_log_level,2
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.verifier_log,processed 342 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-private-integer-state-20261013/bits-records.json.gz,0,json,55102.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,loop-counts-read-qualification.so,3a792e50a144f953143422e1b5d78140985cebe4784f2a8a8045b6bdd87f070c
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,loop-counts-numeric.so,328b2efa1a01e04a0d74d4e3c1e6a679463d3f527bef94b0c0d14917662cb3a9
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,types.so,913b2cc7538e14a88a5ce0a2402bfa5bfa53b10b956173b76bfdb1609e8a2626
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,loop-counts-early-read.so,a8c6b73d0e53149ad2708be91c0227600193e2c9210ad52b56cf4f00807db377
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,kop-bindings.so,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,loop-counts-bits-verified.so,f61638f32409a8daa7752ffcbe2e7d8a7873be802bcb5900b2caf235de3a1a13
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,loop-counts.so,2ff06702e3019540e13c244ab26b5a23060acc5d4544255abbfbf0aebffacad4
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,abi.so,28b3c28e5bfe9f4bc96a736268c768215da5e0e440e1e74a9a28bb0edefbda0c
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,assembly.so,967c04c44ba4291bc787b687d6f5658bc012f95b44a450d57ce790576875d77a
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,driver,042dbe3a14866d7db9c409dbf600217bd063471aa5231ef7ad255c8fe0401a4f
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+v-private-integer-state-20261013/final-artifact-hashes.json.gz,0,json,result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,types.so,913b2cc7538e14a88a5ce0a2402bfa5bfa53b10b956173b76bfdb1609e8a2626
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,kop-bindings.so,f98cc65ebc78981fe3334851d7ce6392dc6192a063720426fb4887341c2e4569
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,loop-counts.so,328b2efa1a01e04a0d74d4e3c1e6a679463d3f527bef94b0c0d14917662cb3a9
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,abi.so,28b3c28e5bfe9f4bc96a736268c768215da5e0e440e1e74a9a28bb0edefbda0c
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,assembly.so,967c04c44ba4291bc787b687d6f5658bc012f95b44a450d57ce790576875d77a
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,driver,042dbe3a14866d7db9c409dbf600217bd063471aa5231ef7ad255c8fe0401a4f
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,l1_image,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-private-integer-state-20261013/artifact-hashes.json.gz,0,json,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-private-integer-state-20261013/objects.json.gz,0,json,.length,5
+v-private-integer-state-20261013/objects.json.gz,0,json,[0].load_id,115118
+v-private-integer-state-20261013/objects.json.gz,0,json,[0].function,__bitmap_and
+v-private-integer-state-20261013/objects.json.gz,0,json,[0].arm,baseline
+v-private-integer-state-20261013/objects.json.gz,0,json,[0].sha256,7d51a6ea81bee38bff854bf3acb74c149c88e173809624d354d170f1d862f76a
+v-private-integer-state-20261013/objects.json.gz,0,json,[1].load_id,15118
+v-private-integer-state-20261013/objects.json.gz,0,json,[1].function,__bitmap_and
+v-private-integer-state-20261013/objects.json.gz,0,json,[1].arm,candidate
+v-private-integer-state-20261013/objects.json.gz,0,json,[1].sha256,09f347c6a9600207017749ee4f9f0dc357944a28bc96b2e24157f86d00344d8d
+v-private-integer-state-20261013/objects.json.gz,0,json,[2].load_id,15117
+v-private-integer-state-20261013/objects.json.gz,0,json,[2].function,__bitmap_andnot
+v-private-integer-state-20261013/objects.json.gz,0,json,[2].arm,candidate
+v-private-integer-state-20261013/objects.json.gz,0,json,[2].sha256,83573a2fc3c33bf56c19770f1cfe4301aa2659cd363a3900c668ecc3bc9583d6
+v-private-integer-state-20261013/objects.json.gz,0,json,[3].load_id,15103
+v-private-integer-state-20261013/objects.json.gz,0,json,[3].function,__bitmap_weighted_or
+v-private-integer-state-20261013/objects.json.gz,0,json,[3].arm,candidate
+v-private-integer-state-20261013/objects.json.gz,0,json,[3].sha256,b4ecf91156693422b959af912ef4caf721df963d297a2feb4d2a57e65319c96c
+v-private-integer-state-20261013/objects.json.gz,0,json,[4].load_id,15102
+v-private-integer-state-20261013/objects.json.gz,0,json,[4].function,__bitmap_weighted_xor
+v-private-integer-state-20261013/objects.json.gz,0,json,[4].arm,candidate
+v-private-integer-state-20261013/objects.json.gz,0,json,[4].sha256,fe290fdaf7ed9b43c36ce3c8ed862f9b69d24c77b0e999d9335acc35d08a9b7c
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.rc,-28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.errno,28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.stage,load
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.load_instructions,163
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.global_functions,0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.verifier_log_bytes,8384086
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.verifier_log_full,false
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.verifier_log_level,1
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.verifier_log,"BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 29 total_states 76947 peak_states 112486 mark_read 0"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,215118.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/215118.o'"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.rc,-28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.errno,28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.stage,load
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.load_instructions,167
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.global_functions,0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.verifier_log_bytes,8386747
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.verifier_log_full,false
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.verifier_log_level,1
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.verifier_log,"BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 29 total_states 75168 peak_states 109885 mark_read 0"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25118.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/25118.o'"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.rc,-28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.errno,28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.stage,load
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.load_instructions,167
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.global_functions,0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.verifier_log_capacity,8388608
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.verifier_log_bytes,8386731
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.verifier_log_full,false
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.verifier_log_level,1
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.verifier_log,"BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 29 total_states 75168 peak_states 109885 mark_read 0"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25117.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/25117.o'"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.rc,-28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.errno,28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.stage,load
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.load_instructions,210
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.global_functions,0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.verifier_log_capacity,8388608
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.verifier_log_bytes,8380914
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.verifier_log_full,false
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.verifier_log_level,1
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.verifier_log,processed 1000001 insns (limit 1000000) max_states_per_insn 38 total_states 44980 peak_states 61862 mark_read 0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25103.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/25103.o'"
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.rc,-28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.errno,28
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.stage,load
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.load_instructions,210
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.global_functions,0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.verifier_log_capacity,8388608
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.verifier_log_bytes,8380914
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.verifier_log_full,false
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.verifier_log_level,1
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.verifier_log,processed 1000001 insns (limit 1000000) max_states_per_insn 38 total_states 44980 peak_states 61862 mark_read 0
+v-private-integer-state-20261013/layout-records.json.gz,0,json,25102.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/25102.o'"
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.rc,-28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.errno,28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.stage,load
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.load_instructions,167
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.global_functions,0
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.verifier_log_capacity,8388608
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.verifier_log_bytes,8386747
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.verifier_log_full,false
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.verifier_log_level,1
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.verifier_log,"BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 29 total_states 75168 peak_states 109885 mark_read 0"
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35118.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/35118.o'"
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.rc,-28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.errno,28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.stage,load
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.load_instructions,167
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.global_functions,0
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.verifier_log_capacity,8388608
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.verifier_log_bytes,8386731
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.verifier_log_full,false
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.verifier_log_level,1
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.verifier_log,"BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 29 total_states 75168 peak_states 109885 mark_read 0"
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35117.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/35117.o'"
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.rc,-28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.errno,28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.stage,load
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.load_instructions,210
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.global_functions,0
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.verifier_log_capacity,8388608
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.verifier_log_bytes,8380914
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.verifier_log_full,false
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.verifier_log_level,1
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.verifier_log,processed 1000001 insns (limit 1000000) max_states_per_insn 38 total_states 44980 peak_states 61862 mark_read 0
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35103.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/35103.o'"
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.rc,-28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.errno,28
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.stage,load
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.load_instructions,210
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.global_functions,0
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.verifier_log_capacity,8388608
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.verifier_log_bytes,8380914
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.verifier_log_full,false
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.verifier_log_level,1
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.verifier_log,processed 1000001 insns (limit 1000000) max_states_per_insn 38 total_states 44980 peak_states 61862 mark_read 0
+v-private-integer-state-20261013/independent-records.json.gz,0,json,35102.libbpf_log,"libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/35102.o'"
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,.length,4
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[0].load_id,35118
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[0].function,__bitmap_and
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[0].arm,independent
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[0].sha256,8d654db835d3ea639497310fa52176762bae825869e7c56386ff61b20faefed5
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[1].load_id,35117
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[1].function,__bitmap_andnot
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[1].arm,independent
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[1].sha256,f1f71b9433eaec4f585ee9a9823f4dc46ae470c6e69fd8161be4d0234685eb60
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[2].load_id,35103
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[2].function,__bitmap_weighted_or
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[2].arm,independent
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[2].sha256,15575650e95024f26f71e750ea961b4605c4499228ad119b53fe8e5939ebd3cb
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[3].load_id,35102
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[3].function,__bitmap_weighted_xor
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[3].arm,independent
+v-private-integer-state-20261013/independent-objects.json.gz,0,json,[3].sha256,4abca6a6cf5547a91a353884ef756284ab05b65f8464ee54ac6f0e50a9b9d841
+v-private-integer-state-20261013/differential/bpf-serial.log.gz,363,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1022214 (timeout)
+v-private-integer-state-20261013/differential/native-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-DNATIVE"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_loop_execute.cpp"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/native.o"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/native""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/native-executor.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/lowered.bc"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/entry.bc"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/linked.bc""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/link.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-private-integer-state-20261013/loop-counts.so"", ""-passes=ebpfos-bounded-loop-callbacks,verify"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/original.bc"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/lowered.bc""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/lowering.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/v-private-integer-state-20261013/loop-counts.so"","
+v-private-integer-state-20261013/differential/lowering.log.gz,1,field,passes,"ebpfos-bounded-loop-callbacks,verify"","
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv.length,16
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[1],-enable-kvm
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[2],-cpu
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[3],host
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[4],-smp
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[5],4
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[6],-m
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[7],1024
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[8],-kernel
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[10],-initrd
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/v-private-integer-state-20261013/differential/guests/bpf-initramfs.gz
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[12],-append
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[14],-nographic
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,argv[15],-no-reboot
+v-private-integer-state-20261013/differential/bpf-command.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-private-integer-state-20261013/differential/private.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=internalize,verify"", ""-internalize-public-api-list=bounded_entry,bounded_input,bounded_license"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/linked.bc"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/bpf.bc""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/private.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/private.log.gz,1,field,passes,"internalize,verify"","
+v-private-integer-state-20261013/differential/private.log.gz,1,field,internalize-public-api-list,"bounded_entry,bounded_input,bounded_license"","
+v-private-integer-state-20261013/differential/bpf-verifier.log.gz,1348,observation,text,processed 260 insns (limit 1000000) max_states_per_insn 1 total_states 26 peak_states 26 mark_read 0
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv.length,16
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[1],-enable-kvm
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[2],-cpu
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[3],host
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[4],-smp
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[5],4
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[6],-m
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[7],1024
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[8],-kernel
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[10],-initrd
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/v-private-integer-state-20261013/differential/guests/native-initramfs.gz
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[12],-append
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[14],-nographic
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,argv[15],-no-reboot
+v-private-integer-state-20261013/differential/native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-private-integer-state-20261013/differential/bpf-executor.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I/workspaces/repository/kernel/tools/lib"", ""-I/workspaces/repository/kernel/tools/include"", ""-I/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_loop_execute.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/bpf""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/bpf-executor.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/native-object.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-c"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/original.bc"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/native.o""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/native-object.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/object.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/bpf.bc"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/program.o""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/object.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/object.log.gz,1,field,mtriple,"bpf"","
+v-private-integer-state-20261013/differential/object.log.gz,1,field,mcpu,"v3"","
+v-private-integer-state-20261013/differential/object.log.gz,1,field,filetype,"obj"","
+v-private-integer-state-20261013/differential/entry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_loop_entry.c"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/entry.bc""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/entry.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/differential/source.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-g"", ""-fno-unroll-loops"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/tests/typed-kernel-memory/bounded_loop_source.c"", ""-o"", ""/workspaces/repository/.build/v-private-integer-state-20261013/differential/original.bc""], ""rc"": 0}"
+v-private-integer-state-20261013/differential/source.log.gz,1,json_log_field,rc,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,.length,8
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].label,native-source
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].argv.length,4
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/native.bc
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[0].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].label,bpf-source
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].argv.length,4
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/bpf.bc
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[1].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv.length,8
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-private-integer-state-20261013/subprograms.so
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/bpf.bc
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[6],-o
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/fixed.bc
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[2].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].label,bpf-object
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv.length,7
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/fixed.bc
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[5],-o
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/program.o
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[3].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].label,native-runner
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv.length,8
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[2],-static
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/native.bc
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[6],-o
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/native
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[4].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv.length,14
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[2],-static
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[4],-I
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[6],-I
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[12],-o
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/bpf
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[5].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].label,native-kvm
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv.length,16
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[3],host
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[5],4
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[6],-m
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[7],1024
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/native-initramfs.gz
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[12],-append
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[6].host_reclaimed,true
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv.length,16
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[3],host
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[5],4
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[6],-m
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[7],1024
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution/bpf-initramfs.gz
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[12],-append
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].returncode,0
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-private-integer-state-20261013/reader-differential/commands.json.gz,0,json,[7].host_reclaimed,true
+v-private-integer-state-20261013/reader-differential/native-kvm.log.gz,2062,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1056533 (timeout)
+v-private-integer-state-20261013/reader-differential/stock-verifier.log.gz,1312,observation,text,R2 bitwise operator &= on pointer prohibited
+v-private-integer-state-20261013/reader-differential/stock-verifier.log.gz,1313,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-private-integer-state-20261013/reader-differential/bpf-kvm.log.gz,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-private-integer-state-20261013/reader-differential/bpf-kvm.log.gz,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-private-integer-state-20261013/reader-differential/bpf-kvm.log.gz,15,observation,text,libbpf: failed to load object '/program.o'
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,entry,koperation_read_control
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,paired_cases,2048
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,differences,0
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,writer_address_input_mask,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,scalar_input_limit,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,observation_start,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,observation_selector,false
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,writer_view,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,verifier_entry,__wk_btf_6b6f7065726174696f6e5f726561645f636f6e74726f6c
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,distinct_results.length,1808
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,first_argument_range.length,2
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,first_argument_range[0],1
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,first_argument_range[1],64
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,vcpus,4
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,input_seed_stride,1
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,scalar_global_words.length,0
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,linker_map,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,linker_map_sha256,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,native_source,/workspaces/repository/experiments/v-verifier/koperation-scalar-read-control.c
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-private-integer-state-20261013/reader-differential-bits/original.bc
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,bpf_unit,null
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-private-integer-state-20261013/reader-differential-bits/types.bc
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-private-integer-state-20261013/reader-differential-bits/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,.length,8
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].label,native-source
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].argv.length,4
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].argv[0],opt-18
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/native.bc
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[0].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].label,bpf-source
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].argv.length,4
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].argv[0],opt-18
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/bpf.bc
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[1].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv.length,8
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[0],opt-18
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-private-integer-state-20261013/subprograms.so
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/bpf.bc
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[6],-o
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/fixed.bc
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[2].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].label,bpf-object
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv.length,7
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[0],llc-18
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/fixed.bc
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[5],-o
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/program.o
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[3].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].label,native-runner
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv.length,8
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[0],clang-18
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[1],-O2
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[2],-static
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/native.bc
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[6],-o
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/native
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[4].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].label,bpf-runner
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv.length,14
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[0],clang-18
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[1],-O2
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[2],-static
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[4],-I
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[6],-I
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[9],-lelf
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[10],-lz
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[12],-o
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/bpf
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[5].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].label,native-kvm
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv.length,16
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[2],-cpu
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[3],host
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[4],-smp
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[5],4
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[6],-m
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[7],1024
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[8],-kernel
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[10],-initrd
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/native-initramfs.gz
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[12],-append
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[14],-nographic
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[6].host_reclaimed,true
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].label,bpf-kvm
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv.length,16
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[2],-cpu
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[3],host
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[4],-smp
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[5],4
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[6],-m
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[7],1024
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[8],-kernel
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[10],-initrd
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-private-integer-state-20261013/reader-execution-bits/bpf-initramfs.gz
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[12],-append
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[14],-nographic
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].returncode,0
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-private-integer-state-20261013/reader-differential-bits/commands.json.gz,0,json,[7].host_reclaimed,true
+v-private-integer-state-20261013/reader-differential-bits/stock-verifier.log.gz,1874,observation,text,processed 345 insns (limit 1000000) max_states_per_insn 1 total_states 22 peak_states 22 mark_read 0
+v-private-integer-state-20261013/reader-differential-bits/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=6 globals=6 instructions=218
+v-private-integer-state-20261013/reader-differential-bits/bpf-kvm.log.gz,13,field,btf,13
+v-private-integer-state-20261013/reader-differential-bits/bpf-kvm.log.gz,13,field,functions,6
+v-private-integer-state-20261013/reader-differential-bits/bpf-kvm.log.gz,13,field,globals,6
+v-private-integer-state-20261013/reader-differential-bits/bpf-kvm.log.gz,13,field,instructions,218
+v-private-integer-state-20261013/reader-differential-bits/bpf-kvm.log.gz,2217,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1059864 (timeout)
+v-private-integer-state-20261013:artifact-counts,0,json,regular_files,90
+v-private-integer-state-20261013:artifact-counts,0,json,member_bytes,119366408
+v-private-integer-state-20261013:artifact-counts,0,json,extensions..gz,90
