@@ -738,6 +738,52 @@ call void @sink(ptr %p) ret void
   if (ebpfos::inferImageNonnullArguments(*module).inferred ||
       module->getFunction("sink")->getAttributes().hasParamAttr(0,ebpfos::InferredNonnullAttribute)) return 7;
   ++cases;
+  test("guarded aggregate return", R"(
+declare {i32,ptr} @producer()
+define internal void @sink(ptr %p) {ret void}
+define void @root() {
+ %r=call {i32,ptr} @producer()
+ %p=extractvalue {i32,ptr} %r,1
+ %ok=icmp ne ptr %p,null
+ br i1 %ok,label %live,label %done
+live: call void @sink(ptr %p)
+ br label %done
+done: ret void
+})", {"sink:0"});
+  test("unguarded aggregate return", R"(
+declare {i32,ptr} @producer()
+define internal void @sink(ptr %p) {ret void}
+define void @root() {
+ %r=call {i32,ptr} @producer()
+ %p=extractvalue {i32,ptr} %r,1
+ call void @sink(ptr %p)
+ ret void
+})", {});
+  test("guarded forged aggregate", R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(i64 %bits) {
+ %p=inttoptr i64 %bits to ptr
+ %r=insertvalue {i32,ptr} zeroinitializer,ptr %p,1
+ %q=extractvalue {i32,ptr} %r,1
+ %ok=icmp ne ptr %q,null
+ br i1 %ok,label %live,label %done
+live: call void @sink(ptr %q)
+ br label %done
+done: ret void
+})", {});
+  test("guarded nested aggregate return", R"(
+declare {i32,{i64,ptr}} @producer()
+define internal void @sink(ptr %p) {ret void}
+define void @root() {
+ %r=call {i32,{i64,ptr}} @producer()
+ %inner=extractvalue {i32,{i64,ptr}} %r,1
+ %p=extractvalue {i64,ptr} %inner,1
+ %ok=icmp ne ptr %p,null
+ br i1 %ok,label %live,label %done
+live: call void @sink(ptr %p)
+ br label %done
+done: ret void
+})", {"sink:0"});
   // Native source BTF declaration tags are distinct from LLVM's promise.
   LLVMContext diContext; SMDiagnostic diDiagnostic;
   auto diModule = parseAssemblyString(R"(

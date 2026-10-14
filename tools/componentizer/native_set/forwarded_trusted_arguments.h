@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image_types.h"
 #include "../btf_object_layout.h"
+#include "../idioms/image_nonnull_arguments.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -11,6 +12,24 @@
 #include <set>
 
 namespace ebpfos::native_set {
+// A pointer-bearing record cannot use the native scalar-memory alternative.
+// Retaining a source non-null fact must not force a plain scalar buffer into
+// a trusted-object interface that its native consumer did not require.
+inline bool nativeRecordHasPointer(ImageTypes &types,unsigned pointer) {
+  auto *type=types.image.type(types.image.strip(pointer));
+  if(!type || !btf_is_ptr(type))return false;
+  llvm::SmallVector<unsigned,16> pending{type->type};std::set<unsigned> seen;
+  while(!pending.empty()) {
+    unsigned id=types.image.strip(pending.pop_back_val());
+    if(!id || !seen.insert(id).second)continue;
+    auto *record=types.image.type(id);if(!record)return false;
+    if(btf_is_ptr(record))return true;
+    if(btf_is_struct(record) || btf_is_union(record))
+      for(unsigned i=0;i<btf_vlen(record);++i)pending.push_back(btf_members(record)[i].type);
+    else if(btf_is_array(record))pending.push_back(btf_array(record)->type);
+  }
+  return false;
+}
 // A constant member address retains its enclosing source allocation. Walk
 // ordinary embedded records only; offsets never authorize a pointer field,
 // array element, union arm, padding byte or a qualified subobject.
@@ -211,7 +230,9 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           auto *argument=exact && !offset.isNegative() && offset.isIntN(31) ? dyn_cast<Argument>(value) : nullptr;
           if(argument && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
-              (call->getParent()==&function.getEntryBlock() || sourceRequiresNonNull(argument)))
+              (call->getParent()==&function.getEntryBlock() || sourceRequiresNonNull(argument) ||
+               (function.getAttributes().hasParamAttr(argument->getArgNo(),ebpfos::ClosedImageNonnullAttribute) &&
+                nativeRecordHasPointer(types,nativeType))))
           {
             select(argument->getArgNo(),nativeType,
                 offset.isZero() && nullable[callee].count(i),offset.getZExtValue());

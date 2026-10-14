@@ -25,6 +25,7 @@
 
 namespace ebpfos {
 inline constexpr llvm::StringLiteral InferredNonnullAttribute = "ebpfos.inferred.nonnull";
+inline constexpr llvm::StringLiteral ClosedImageNonnullAttribute = "ebpfos.closed.image.nonnull";
 inline constexpr llvm::StringLiteral RequiredMemoryAttribute = "ebpfos.required.memory.extent";
 
 struct ImageNonnullOptions {
@@ -251,6 +252,18 @@ inline bool closedCalls(llvm::Value &value, llvm::Function &function,
 // contract must also pass every actual verifier call check for pointer type,
 // bounds, address space and lifetime. Integer-to-pointer conversions, poison
 // and opaque assembly are excluded even if the source compares them to NULL.
+// Extracting a pointer member from an ordinary source call result has the
+// same origin status as returning that pointer directly. This is eligibility
+// for an exact source NULL check, never a non-null or lifetime fact itself.
+// Do not accept inserted, loaded, intrinsic or integer-built aggregates here.
+inline bool ordinarySourceCallResult(llvm::Value *value) {
+  using namespace llvm;
+  while(auto *extract=dyn_cast<ExtractValueInst>(value))
+    value=extract->getAggregateOperand();
+  auto *call=dyn_cast<CallBase>(value);
+  auto *callee=call ? dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()) : nullptr;
+  return callee && !callee->isIntrinsic();
+}
 inline bool sourceOrigin(llvm::Value *value,
                         llvm::SmallPtrSetImpl<llvm::Value *> &active) {
   using namespace llvm;
@@ -277,10 +290,7 @@ inline bool sourceOrigin(llvm::Value *value,
     bool leaf = isa<Argument>(candidate) || isa<AllocaInst>(candidate) ||
         isa<GlobalVariable>(candidate) || isa<LoadInst>(candidate) ||
         isa<ConstantPointerNull>(candidate);
-    if (auto *call = dyn_cast<CallBase>(candidate)) {
-      auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-      leaf = callee && !callee->isIntrinsic();
-    }
+    leaf |= ordinarySourceCallResult(candidate);
     if (leaf) {
       if (known.insert(candidate).second) grounded.push_back(candidate);
     } else if (auto *cast = dyn_cast<BitCastOperator>(candidate)) {
@@ -465,7 +475,7 @@ inline bool equalitySourceOrigin(llvm::Value *value,llvm::SmallPtrSetImpl<llvm::
   if (!value->getType()->isPointerTy()) return false;
   if (!active.insert(value).second) return true;
   bool result = isa<Argument>(value) || isa<AllocaInst>(value) || isa<GlobalVariable>(value) ||
-      isa<LoadInst>(value) || isa<ConstantPointerNull>(value);
+      isa<LoadInst>(value) || isa<ConstantPointerNull>(value) || ordinarySourceCallResult(value);
   if (auto *cast = dyn_cast<BitCastOperator>(value)) result = equalitySourceOrigin(cast->getOperand(0),active);
   else if (auto *gep = dyn_cast<GEPOperator>(value)) result = equalitySourceOrigin(gep->getPointerOperand(),active);
   else if (auto *call = dyn_cast<CallBase>(value)) {

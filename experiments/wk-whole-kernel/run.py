@@ -458,7 +458,7 @@ def prepare_native_set(build, run, source):
         inputs['native-inline'] = inline
     rc, text = cached_command('image/native-set',
         ['opt-18', '-load-pass-plugin='+str(build/'types.so'),
-         '-passes=ebpfos-native-set,verify', source, '-o', output],
+         '-passes=ebpfos-closed-image-nonnull,ebpfos-native-set,verify', source, '-o', output],
         run/'native-set.gz', inputs,
         {'unit':output}, env, timeout=1800)
     if rc: raise RuntimeError('whole-image native imports: '+text[-2000:])

@@ -9,7 +9,8 @@
 using namespace llvm;
 static unsigned cases;
 static void control(const char *name, std::set<std::string> tags,
-                    bool supported, bool add, bool local = false, bool unused = false) {
+                    bool supported, bool add, bool local = false, bool unused = false,
+                    bool retainedSource = false) {
   LLVMContext context; Module module(name, context);
   module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
   module.addModuleFlag(Module::Warning, "Debug Info Version", DEBUG_METADATA_VERSION);
@@ -17,7 +18,8 @@ static void control(const char *name, std::set<std::string> tags,
   auto *function = Function::Create(FunctionType::get(word,
       {PointerType::getUnqual(context)}, false), local ? GlobalValue::InternalLinkage :
       GlobalValue::ExternalLinkage, "callee", module);
-  function->getArg(0)->addAttr(Attribute::get(context, ebpfos::InferredNonnullAttribute));
+  function->getArg(0)->addAttr(Attribute::get(context, retainedSource ?
+      ebpfos::ClosedImageNonnullAttribute : ebpfos::InferredNonnullAttribute));
   auto *entry = BasicBlock::Create(context, "entry", function);
   IRBuilder<> values(entry);
   if (unused) values.CreateRet(ConstantInt::get(word, 0));
@@ -70,5 +72,7 @@ int main() {
   control("unknown role", {"arg:other"}, true, false);
   control("private", {}, true, false, true);
   control("unused", {}, true, false, false, true);
+  control("retained source", {}, true, true, false, false, true);
+  control("retained untrusted", {"arg:untrusted"}, true, true, false, false, true);
   std::printf("IMAGE_NONNULL_CONTRACTS cases=%u instructions_preserved=1 contracts_preserved=1\n", cases);
 }

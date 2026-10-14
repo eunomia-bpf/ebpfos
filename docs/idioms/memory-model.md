@@ -1,5 +1,18 @@
 # Memory model: checked typed pointer stores
 
+The [original-caller retention check/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
+computes all-caller nullability before native bodies are replaced. A compiler
+fact survives subsequent extraction until late BTF emission checks each BPF
+caller; it is not an LLVM optimization promise. Exact source guards may refine
+pointer members returned in ordinary aggregates, including grounded pointer
+PHIs. Unguarded, inserted/integer-built and poison aggregates establish no fact.
+These address facts grant no field phase, pointee, bounds or modeled lifetime;
+native pointer requirements remain caller obligations. Scalar buffers keep
+their memory interface. The20-function scope gains one body/full load, with
+four invalid callers rejected and2,048 separate-native representative matches;
+actual caller lifetimes and containing WK acceptance remain open. Manual
+annotations added0; total1.
+
 The [private construction source check/CSV](../../experiments/u-imports/private-construction-20261013.md)
 distinguishes self-links from publication using an existing guarded source
 return-noalias object. Earlier helper reads and writes must exclude the

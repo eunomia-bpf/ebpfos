@@ -39,7 +39,8 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
       if (!index || index > function.arg_size() || variable->getScope() != scope)
         return variable;
       Argument *argument = function.getArg(index - 1);
-      if (!function.getAttributes().hasParamAttr(index - 1, InferredNonnullAttribute) ||
+      if ((!function.getAttributes().hasParamAttr(index - 1, InferredNonnullAttribute) &&
+           !function.getAttributes().hasParamAttr(index - 1, ClosedImageNonnullAttribute)) ||
           !argument->getType()->isPointerTy() ||
           argument->getType()->getPointerAddressSpace() ||
           variable->getType() != signature[index] ||

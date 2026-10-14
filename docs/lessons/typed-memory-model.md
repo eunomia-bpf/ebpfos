@@ -1,5 +1,14 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [original-caller retention control/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
+finds two source-proof losses: aggregate call-return pointer members were
+ineligible even under an exact source guard, and the native boundary erased
+caller bodies before inference. Retaining original-image address facts fixes
+one of20 ownership bodies in scoped KVM. It supplies no field or RCU lifetime;
+actual callers still satisfy the stronger typed interface. Scalar-buffer
+controls preserve their existing memory role, all20 authority tables stay
+exact, and four invalid callers reject load-only. No annotation is added.
+
 The [conditional forwarding correction/CSV](../../experiments/u-imports/checked-nullability-inputs-20261014/analysis.md)
 finds a recurrence in argument descriptions: the native-forwarding rule still
 used LLVM's optimization `nonnull` attribute to emit a trusted non-null

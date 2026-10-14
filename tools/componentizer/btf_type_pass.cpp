@@ -25,6 +25,7 @@
 #include "idioms/buffer_size_arguments.h"
 #include "idioms/forwarded_buffer_arguments.h"
 #include "idioms/image_nonnull_contracts.h"
+#include "idioms/closed_image_nonnull.h"
 #include "idioms/writable_byte_arguments.h"
 #include "idioms/writer_argument_contracts.h"
 #include "idioms/fixed_memory_equality.h"
@@ -794,6 +795,15 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
   return plans.size();
 }
 
+// Retain original-source argument evidence while every caller body exists.
+struct ClosedImageNonnull : PassInfoMixin<ClosedImageNonnull> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    auto result=ebpfos::retainClosedImageNonnullArguments(module);
+    outs()<<json::Value(json::Object{{"source_nonnull_arguments",result.inferred},
+        {"source_nonnull_rounds",result.rounds}})<<'\n';
+    return PreservedAnalyses::none();
+  }
+};
 // The operator's declared native stage changes only the callee boundary.
 // Its ABI and debug prototype come from the matching, augmented image FUNC;
 // the list is never a source for a manufactured function signature.
@@ -2762,7 +2772,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-btf-types",LLVM_VERSION_STRING,
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
-        if (name=="ebpfos-native-set")passes.addPass(NativeSet());
+        if (name=="ebpfos-closed-image-nonnull")passes.addPass(ClosedImageNonnull());
+        else if (name=="ebpfos-native-set")passes.addPass(NativeSet());
         else if (name=="ebpfos-native-global-declarations")passes.addPass(NativeGlobalDeclarations());
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
