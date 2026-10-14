@@ -1,0 +1,6 @@
+variant,max_steps_per_entry,shape,load_rc,processed,limit,bpf_slots,jit_bytes,map_bytes,record_bytes,comparisons,pending_returns
+0,,uncut,-7,131002,1000000,0,0,0,48,0,0
+1,1,ordinary_calls,0,625,1000000,408,2111,121376,176,5064,29360
+16,16,ordinary_calls,0,671,1000000,471,2389,121376,176,5064,1624
+17,16,bounded_loop,0,3576,1000000,417,2171,121376,176,5064,1624
+65,64,bounded_loop,0,13406,1000000,417,2171,121376,176,5064,320

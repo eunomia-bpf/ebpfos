@@ -1,0 +1,9 @@
+variant,provider,baseline_bytes,bounded_bytes,identical_instructions
+17,probe_read,816,816,1
+17,probe_write,768,768,1
+17,probe_stack_event,232,232,1
+17,probe_edge,216,216,1
+65,probe_read,816,816,1
+65,probe_write,768,768,1
+65,probe_stack_event,232,232,1
+65,probe_edge,216,216,1

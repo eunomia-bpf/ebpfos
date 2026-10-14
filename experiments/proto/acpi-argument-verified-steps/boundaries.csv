@@ -1,0 +1,2 @@
+phase,original,cut,predecessor_copies,resume
+1,.preheader self-edge / argument.bb.10,after decrement and next-link read;only nonNULL next with nonzero remaining,word14->word18;word13->word19;exit word20 already receives next,"at bb.10 decrement saved word19,read next of saved word18;no prefix/opcode/head replay"

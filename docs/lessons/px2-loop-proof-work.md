@@ -132,3 +132,23 @@ programs at390/408 processed instructions. Original Linux source and its field
 tables are byte-identical to the preceding run; this repairs diagnostic
 control flow, not a general source bound or WK admission gain. Both KVM
 attempts and the initial mixed timing extract remain in the linked report.
+
+## Bounded local iteration of a saved Linux walk, October 14
+
+The [ACPI argument comparison/CSVs](../../experiments/proto/acpi-argument-verified-steps/README.md)
+retains the source's next-link/index cut and its 176-byte record, then tests
+an i32 SSA counter around the generated dispatch. Sixteen ordinary calls use
+471 BPF slots/2,389 JIT bytes and671 verifier instructions; one bounded-16
+loop uses417/2,171 and3,576 work. Budget64 keeps that code size but takes13,406
+work. The1,000,000 limit and private-access helper instructions are unchanged.
+The counter resets per invocation; source cursor/index values remain saved,
+so the budget truncates no Linux operation. U's earlier prefix-object repair
+is a control, not newly discovered admission.
+
+Separate KVM matches5,064 original bodies and20,256 compiled comparisons,
+including395,968 events, full final images and32,928 pending records. Raw
+`results/proto-acpi-argument-steps-20261014-02/`, `-04/` and `-06/` separate the
+native oracle, call controls and bounded forms; the analysis also retains
+host construction/transport failures. Smaller emitted code does not imply
+less proof work. No timing, live-pointer/runtime completion or WK gain is
+claimed; choose local budgets using actual checker work and code size.

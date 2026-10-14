@@ -1,0 +1,8 @@
+raw,stage,result
+results/proto-acpi-argument-steps-20261014-01,direct canonical source reduction,host corrupted-double-linked-list failure before any selected artifact is retained or KVM;no verifier claim
+results/proto-acpi-argument-steps-20261014-extraction,selected LLVM extraction,first keeps opcode globals but leaves referenced names external;complete extraction keeps136 globals then strips debug;no KVM
+results/proto-acpi-argument-steps-20261014-02,one-step/call-group controls,5064 native originals pass;compiled serial export exceeds240 seconds;execution verdict not recovered from this incomplete export
+results/proto-acpi-argument-steps-20261014-03,control transport retry,missing hashlib import before launching QEMU;no KVM
+results/proto-acpi-argument-steps-20261014-04,exact saved control-object replay,only serial timeout becomes600;separate compiled KVM runs10128 comparisons against02 native oracle
+results/proto-acpi-argument-steps-20261014-05,bounded-loop builds,both objects emit;frozen transport lacks framework import path before QEMU;no KVM
+results/proto-acpi-argument-steps-20261014-06,bounded-loop compiled KVM,corrected transport import;new bounded16/64 forms run10128 comparisons against02 native oracle

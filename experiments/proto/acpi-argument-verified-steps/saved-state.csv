@@ -1,0 +1,23 @@
+word,bytes,meaning
+0,8,parse-object argument
+1,8,index argument;upper32 poison;capture low32
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 argument loop;2 complete
+5,8,completed argument pointer or NULL;sentinel pending
+6,8,captured parse-object pointer
+7,8,captured i32 index zero-extended
+8,8,prefix nesting i32
+9,8,opcode i16
+10,8,extended-family low-byte opcode
+11,8,computed opcode-record pointer
+12,8,initial argument-list head
+13,8,decremented i32 index
+14,8,next argument pointer
+15,8,opcode index PHI i16
+16,8,short/extended table pointer PHI
+17,8,opcode-record pointer PHI
+18,8,argument cursor PHI;word12 initially;word14 before cut
+19,8,remaining index PHI;word7 initially;word13 before cut
+20,8,exit pointer PHI;NULL on metadata gate;word12 on entry exit;word14 after link
+21,8,cross-block reload of opcode-record PHI
