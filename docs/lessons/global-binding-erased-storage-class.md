@@ -91,3 +91,13 @@ Run early, late and repeated pass orders on the same per-CPU source. Inspect whi
 
 
 The [retained preemption-binding handoff](../history/data/lk-preempt-binding-20261005.tar.gz.md) supplies a separate scope-inventory recurrence from the same early-binding problem. Both original and bound source describe one opening helper and one closing helper from actual GS preemption assembly. With preserved `ebpfos.native.section`, early/repeated and late orders produce the same executable sections and one split-scope join, with private helpers and a global root. Ordinary storage and a different symbol still fail code generation rather than gaining the special preemption effect. The real `cut:_raw_read_lock` component instead stops at `get_fs_type`'s unknown interface type version after assembly lowering, so planned placement is not admission. Separate #108 KVM executes only the synthetic constant-return fixture. The retired native-import route supplies no current whole-kernel result; preserving source storage facts remains relevant.
+
+The [complete October 14 symbol-group check/CSV](../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md)
+finds 66 of 222 load objects use image-linked inputs rather than the separately
+compiled unit. Replaying the latter gives a different baseline. Restore the
+actual cached driver input and WK's subsequent native-boundary stage before
+comparing objects; nine changed driver modules become identical final objects
+after that complete route. The remaining 54 object pairs retain identical
+code and executable relocations. KVM restores two named bodies; three first
+storage failures reveal another unavailable symbol. Raw commands and paired
+triplets stay under `results/sc-open-symbols-20261014/`; no entry is executed.
