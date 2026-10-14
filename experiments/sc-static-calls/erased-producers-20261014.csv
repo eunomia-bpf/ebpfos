@@ -2128,3 +2128,4 @@ host_check,object-controls,87,,,,,,,,,,,,,,,,,,pass,,,,
 host_check,plugin-pair,11,,,,,,,,,,,,,,,,,,pass,,,,
 admission,erased tracepoint iterators,310,,,,,,,,,,0,,,,,,,,not measured; all source sets open,not run,,,
 wk_headline,wk-busybox-open-scope-20261014T093522Z,1012,,,,,,,,,,,,,,,,,,,,783,92,77
+publication_check,CSV LF preserves parsed records,2129,,,,,,,,,,,,,,,,,,pass,,,,

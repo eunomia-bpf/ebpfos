@@ -400,3 +400,10 @@ LF normalization preserves all 196 parsed rows. The subsequent commit preserves
 foreign index entries and implementation rows. The reproduced refusal and parsed
 row comparison remain as `csv-whitespace-reproduction.log.gz` and
 `csv-whitespace.json.gz` in `results/sc-array-storage-20261014/`.
+
+The [erased-producer group report/CSV](../../experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
+repeats this boundary: staging rejects CRLF before commit. The following
+receipt lookup also stops before any push. Explicit LF preserves all 2,129
+parsed data records; the corrected explicit-path commit is pushed.
+`results/sc-erased-producers-20261014/publication-check-repair.json.gz`
+retains the comparison. The producer/admission data are unchanged.

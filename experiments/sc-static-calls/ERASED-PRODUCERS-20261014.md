@@ -20,3 +20,6 @@ closed of 1,012**; containing WK acceptance is pending.
 
 Raw paired queries, frozen C++ sources and failures are compressed under
 `results/sc-erased-producers-20261014/evidence.tar.gz`. No KVM or image round.
+
+LF publication preserves 2,129 parsed records; the staged refusal and readback
+are retained in `publication-check-repair.json.gz` under the same raw directory.
