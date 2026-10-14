@@ -39,38 +39,6 @@ program loads or separate batch. WK next `.build/p-native-next-layer-bulk-202610
 SHA51a53f1c3344, `native-next-layer-bulk-20261014.def`; capture separate.
 SC keeps indirect targets/stored values; V keeps caller contracts. Closure WK pending.
 
-[Remaining native bindings/CSVs](remaining-bindings-bulk-20261014.md): complete
-40-name screen;2 register,31 lack original BTF FUNC,7 other bindings wait at
-zero paths. The2 each reach173 overlapping paths.18 direct callers add32 native
-calls, compile16→16; no executed-root/admission gain claimed. KVM1,780 IDs/
-register0, all1,778 prior graphs unchanged;21 generic controls, no entry tests.
-WK next `.build/p-remaining-bindings-bulk-20261014/image` SHAfd75117ab8d1,
-`remaining-bindings-bulk-20261014.def`; previous verified P type plugin.
-SC keeps target sets/stored values, V keeps SHA buffer/caller contracts.
-
-[Bulk tracepoint bindings/CSVs](trace-bindings-bulk-20261014.md): 178 original
-trampolines registered; owned KVM1,778 IDs/register0, all1,600 old BTF graphs
-unchanged. Seven BusyBox direct callers compile3→3; initializer deferral recovers
-all3 initial losses, no new caller admission measured.112 import/18 selector
-controls. No per-entry tests. SC keeps targets/stored values; V call contracts.
-WK next `.build/p-trace-bindings-bulk-20261014/image` SHA1a673131a445,
-`trace-bindings-bulk-20261014.def`, candidate compiler in the same build directory.
-
-[Original hardware bulk/CSVs](native-hardware-bulk-20261014.md): five new
-bindings; owned KVM1,600 IDs/register0, all1,595 old prototype graphs unchanged.
-Three source callers (185/184/183 overlapping paths) gain10 native calls but
-compile0→0; TLB needs U CPU/context storage, FPU retains FNINIT. No new rule
-or per-entry test. WK image `.build/p-native-hardware-bulk-20261014/image`,
-`native-hardware-bulk-20261014.def`; capture list separately preserves headers.
-V keeps caller types and SC target sets; proposed reconstruction is withdrawn.
-
-[Native status transports/CSVs](native-status-transports-20261014.md): two
-checked-store callers on183 overlapping paths each; six-caller scope0→1 compiled,
-`kernel_clone`201 slots, no losses. Linux admission WK pending.49 controls,
-14 read regressions and4,096 modeled host pairs pass; no new guest/native entry.
-WK candidate `.build/p-native-assembly-frontier-20261014/types.so`, current
-1,595-entry unused-bulk image/definition. V keeps caller types, SC target sets.
-
 [Native operations-table diagnostic/CSV](native-ops-census-20261014.md): six
 selected callers/41 table instances, physical storage matches but complete
 type graphs do not. Broad escaping import withheld; new admissions0, no guest.
