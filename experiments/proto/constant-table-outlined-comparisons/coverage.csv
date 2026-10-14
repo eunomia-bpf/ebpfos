@@ -1,0 +1,7 @@
+category,original_cases,compiled_comparisons,query_reads,source_reads,row_backedges,string_backedges,errors
+found,240,960,1792,4560,496,1056,0
+absent,1944,7776,15532,42608,7656,5932,0
+negative_result_bits,972,3888,7766,21304,3828,2966,0
+NUL_suffix,60,240,448,1140,124,264,0
+long_query,72,288,640,1720,296,272,0
+changed_byte_or_NUL,1580,6320,12608,34472,6096,4932,0

@@ -1,0 +1,4 @@
+table,name,source_rows,source_name_reads_bound,maximum_literal_bytes,table_peel_count,comparison_peel_count,record_words,saved_loop_values,raw
+0,bool_names,6,7,6,7,6,6,0,results/proto-constant-table-outline-20261014-02
+1,common_set_sb_flag,5,6,9,6,9,6,0,results/proto-constant-table-outline-20261014-02
+2,common_clear_sb_flag,4,5,11,5,11,6,0,results/proto-constant-table-outline-20261014-02

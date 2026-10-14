@@ -1,0 +1,4 @@
+raw,outcome
+results/proto-constant-table-outline-20261014-preflight/,Focused C++ preparation and code emission;no guest requested
+results/proto-constant-table-outline-20261014-01/,Separate native/compiled KVM;2184 originals/6552 comparisons;seven admitted forms;plain outlining costs more
+results/proto-constant-table-outline-20261014-02,Add equality-result projection;separate native/compiled KVM;2184 originals/8736 comparisons;ten admitted forms

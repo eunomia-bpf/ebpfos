@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,scope,original_admission_gain,new_operations
+lookup_constant,wk-20261013T184705Z,842,loop_bound: infinite loop detected at insn #,three source table specializations with independently verified comparisons;generic original remains open,0,0
