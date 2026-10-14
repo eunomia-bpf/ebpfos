@@ -1,0 +1,11 @@
+# Serialized retained-member alias measurement
+
+Raw host metadata/input readback and queue commands: `results/wk-busybox-open-scope-20261014T181433Z/next-retained-aliases/`; [key CSV](wk-busybox-retained-aliases-queue-20261014.csv).
+
+P's [published complete nine-provider group](../../../experiments/p-asm-files/native-retained-aliases-20261014.md) exports three complete original C bodies from two retained members. Six explicit refusals remain: one missing complete body/register ABI and five mismatched owning-unit/definition identities. Each candidate reaches 124 overlapping paths in the completed 163005Z source graph. P found no direct caller in the borrowed 181433Z assembly IR; no root compilation or admission gain is predicted. SC retains callable values/closed indirect targets, and V retains caller ABI, pointer and extent contracts.
+
+P's registry-only KVM boot registers 5,537 ordinary IDs with return zero. All 5,534 previous full BTF prototype graphs remain unchanged; the three new first-level ABIs match their original retained members. Full graph equality for the new providers remains unclaimed. Registration is availability evidence, with no program load or entry-execution credit.
+
+This following scope pins committed compiler `302405e7af0684219ade300d160dcee6552a7ff2`, matching image `d86933ba9d517212cc68c0139f627795eb6d28beec330e3a0dcfcd8b7c48a226` and its native definition. The C++ declaration reader retains 5,537 entries, 5,761 source mappings and 69 contracts. Actual configuration delta is empty; the future verification guest remains four CPUs/4,096 MiB under checker `215e4ffe8`, with unchanged verifier budgets. This handoff compiles one metadata reader, no Linux function, and adds zero KVM calls. Canonical IR/BTF/images remain in place.
+
+The existing queue follows the already committed 5,534-entry check's eventual launch receipt and audited result publication/retirement. It will retain that result's admitted bodies as real eBPF support and compare all 1,012 named roots. The active scope, both earlier queued plans and the whole-image batch remain unchanged; earlier queued physical input hashes still match. Compilation, own-body admission, closure and execution remain pending. Changed compiler/image/boundary prevent isolated causal attribution. Plan: `.build/wk-whole-kernel/next-retained-aliases-scope/plan.json`.
