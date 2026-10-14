@@ -1,0 +1,5 @@
+stage,shape,meaning
+source,"one {i8,i64} retry PHI",only field1 old-word is used after the join
+existing MC,two volatile seq_cst i64 exchanges plus reconstructed source tuples,source flags and old values retained
+projection,two scalar PHIs created from corresponding incoming fields,edge correspondence retained;generic simplification removes unused prior flag
+cut,one i64 retry PHI saved as word12,current-attempt success predicate remains local;no aggregate in continuation

@@ -1,0 +1,3 @@
+raw,stage,result
+results/proto-dumpable-scalar-20261014-preflight,one-body canonical extraction and existing MC,changed2/unmapped0;no KVM
+results/proto-dumpable-scalar-20261014-01,first KVM pair with scalar aggregate projection,1512 originals;3024 compiled comparisons;zero errors;5940 pending records

@@ -1,0 +1,2 @@
+phase,original_latch,header,cut,edge_copy,resume
+1,.preheader / dumpable.bb.2,.preheader / dumpable.bb.2,source.edge.1 after failed retry and trailing barrier,word11->word12 before phase1/pending,expected=word12;desired=(expected&~3)|saved valid value8;no initial read or peeled exchange repeated

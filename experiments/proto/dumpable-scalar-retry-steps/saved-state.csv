@@ -1,0 +1,14 @@
+word,bytes,definition
+0,8,mm argument
+1,8,requested value low32 bits;nonzero high32 poison
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 retry;2 complete
+5,8,completed void payload zero;sentinel pending
+6,8,capture.v1 mm address
+7,8,capture.v4 requested i32 bit pattern zero-extended
+8,8,dumpable.bb.1.v0 valid value zero-extended after source guard
+9,8,dumpable.bb.1.v1 flags address
+10,8,dumpable.bb.1.v8 observed word from peeled exchange
+11,8,dumpable.bb.2.v5 observed word from retry exchange
+12,8,dumpable.bb.2.v0 scalar retry PHI:initial word10;cut word11

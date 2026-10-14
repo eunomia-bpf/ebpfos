@@ -52,3 +52,18 @@ unlocked operation is retained exactly. The final separate KVM pair (`-04/`)
 matches1332 originals/2664 compiled calls, including270 failed exchanges that
 return a negative counter and must return zero rather than the failed
 quotient. Every saved record is reconstructed; no source cap or budget changes.
+
+The [October 14 scalar dumpable retry/CSVs](../../experiments/proto/dumpable-scalar-retry-steps/README.md)
+closes the earlier prototype's flat aggregate-PHI construction boundary.
+Project each incoming field on its exact predecessor; the only live prior
+field is the returned i64 old word, so ordinary simplification removes the
+unused prior-success PHI. The current exchange's success test remains local.
+The unchanged cut then emits one retry phase and a104-byte record. Separate
+KVM matches1512 originals/3024 compiled comparisons and every one of5940
+pending records, zero errors. Failed observations change upper flags4176
+times and already contain requested low bits1590 times; resumption must still
+retry and recompute the mask from that returned word. Raw
+`results/proto-dumpable-scalar-20261014-01/` retains the source tuple, projected
+scalar, both actual native LOCK sites and stock BPF atomic execution. This
+is flat projection by use, not general packed-result/layout support; no
+product rule, native entry, source cap or verifier budget changes.

@@ -1,0 +1,3 @@
+wk_run,function,cause,overlapping_busybox_paths,original_admission_gain
+wk-20261013T221458Z,set_dumpable,loop_bound: infinite loop detected at insn #,842,0
+wk-20261013T184705Z-busybox-worklist,set_dumpable,loop_bound: infinite loop detected at insn #,842,0
