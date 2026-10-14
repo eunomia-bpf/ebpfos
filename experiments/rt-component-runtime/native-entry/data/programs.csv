@@ -1,0 +1,7 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,inode_just_drop,6,47870,10,1,67,compiled
+1,pid_delete_dentry,7,53903,62,4,376,compiled
+1,shmem_file_open,8,58041,210,7,1199,compiled
+2,inode_just_drop,10,47870,10,1,67,compiled
+2,pid_delete_dentry,11,53903,62,4,376,compiled
+2,shmem_file_open,12,58041,212,7,1209,compiled

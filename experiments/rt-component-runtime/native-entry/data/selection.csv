@@ -1,0 +1,5 @@
+symbol,wk_id,role,new_busybox_entry_credit,source_scope
+inode_just_drop,13452,drop_inode super operations callback,1,completed WK125904Z admitted cohort; execution-image configured original source
+pid_delete_dentry,14510,proc dentry operations callback,1,completed WK125904Z admitted cohort; execution-image configured original source
+shmem_file_open,11364,tmpfs file operations callback; live f_mode write,1,completed WK125904Z admitted cohort; execution-image configured original source
+generic_file_open,,closed source helper; static direct call,0,completed WK125904Z admitted cohort; execution-image configured original source

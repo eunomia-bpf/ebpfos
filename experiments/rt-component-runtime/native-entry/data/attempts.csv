@@ -1,0 +1,18 @@
+raw_root,observation,kvm_guests
+results/rt-native-entry-image-20261014-01/,four native objects compile; link recipe uses nonmatching btf.o archive suffix; no image,0
+results/rt-native-entry-image-20261014-02/,corrected unique btf.o/verifier.o suffixes; native image linked,0
+results/rt-native-entry-20261014-01/,unresolved retained module assembly; preparation refuses,0
+results/rt-native-entry-20261014-02/,prototype-free BTF header selection ambiguous inode; preparation refuses,0
+results/rt-native-entry-20261014-03/,shared prepared input retired; preparation stops,0
+results/rt-native-entry-20261014-04/,logical file prototype refuses configured 168/160 byte mismatch,0
+results/rt-native-entry-20261014-05/,actual native source selected without generic_file_open closure; preparation refuses,0
+results/rt-native-entry-20261014-06/,separately lowered caller/provider have incompatible physical scalar profile,0
+results/rt-native-entry-20261014-07/,restored import adapter still refuses separately lowered scalar profile,0
+results/rt-native-entry-20261014-08/,unified lowering completes; C++ diagnostic needs struct tag for state type,0
+results/rt-native-entry-20261014-09/,native completes; compiled global writer refuses erasing typed field authority,2
+results/rt-native-entry-20261014-10/,native completes; version2 source rename lost its field permission; verifier refuses,2
+results/rt-native-entry-20261014-11/,native/compiled complete eight switches and rollbacks; before extra controls,2
+results/rt-native-entry-20261014-12/,native completes; missing authority correctly returns -13; diagnostic expected -22,2
+results/rt-native-entry-20261014-13/,native/compiled complete; nineteen controls pass; instrumented ordinary timing absent,2
+results/rt-native-entry-20261014-14/,final complete differential plus ordinary call batches; all48 extracted checks pass,2
+results/rt-native-entry-rseq-regression-20261014-01/,earlier real-entry switch/removal replay; all130 checks and two executable comparisons pass,2

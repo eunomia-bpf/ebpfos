@@ -537,3 +537,15 @@ and advance on rebind, so an old inverse cannot remove a later registration.
 A retained duplicate descriptor cannot update a detached link into activity.
 The KVM differential establishes this runtime registration inverse, not source
 timer/work effect closure, full BusyBox group routing or physical code freeing.
+
+`compiled/tracing_set.c` journals code-only publication of a set of real native
+entry registrations. It retains old descriptors, reverses a refused prefix in
+reverse order and blocks new publication during incomplete recovery. Shared
+layouts and each root's immutable direct-call graph must remain compatible;
+it does not provide an atomic all-root view or layout switch. `load.c` passes
+source field declarations to the existing loader. The
+[three-entry BusyBox filesystem differential](../experiments/rt-component-runtime/native-entry/analysis.md)
+executes original drop/proc/open bodies over actual objects, checks a live
+file-mode write and retains the earlier registration-inverse regression.
+Generic L1 exclusive typed body replacement preserves zero returns without
+native fall-through; ordinary source calls inspect no runtime journal.

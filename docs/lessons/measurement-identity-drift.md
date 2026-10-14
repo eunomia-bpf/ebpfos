@@ -526,3 +526,16 @@ keys refuse; retired results reuse the saved readback rather than claiming a
 new physical read. Raw controls are under
 `results/wk-busybox-open-scope-20261014T112157Z/physical-audit-controls/`.
 No compiler/guest inputs or admission flags change; no new KVM result follows.
+
+The October14 [RT filesystem group/CSVs](../../experiments/rt-component-runtime/native-entry/analysis.md)
+selects three admitted WK functions, but canonical/WK `struct file` is168
+bytes while the execution image's configured type is160 (CONFIG_EPOLL differs).
+The logical import matcher correctly refuses; weakening it would bind a live
+write to the wrong object. Extracting the four unchanged original bodies from
+the actual image's retained native LTO inputs repairs the configuration match.
+The final KVM group executes all three roots in both versions; WK membership
+and this differently configured execution remain separate measurements.
+Its initial global writer and renamed version also correctly refuse missing
+per-function write authority. Static source calls retain their real typed
+entry context; separate component objects keep original source symbols.
+Raw attempts01–14 and both image attempts remain in the linked analysis.

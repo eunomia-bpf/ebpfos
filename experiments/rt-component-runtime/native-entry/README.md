@@ -1,0 +1,36 @@
+# Switch a group of actual BusyBox filesystem entries
+
+Three admitted Linux callbacks now execute from one compiled component object
+per version on real inode, dentry and file objects: `inode_just_drop`,
+`pid_delete_dentry` and `shmem_file_open`, with the closed `generic_file_open`
+helper. The original file-open body writes live `file.f_mode`. Compiled C loads
+the programs with their field authority, owns their entry registrations,
+publishes all three replacements and reverses a partially refused publication.
+Separate native and compiled KVM guests match 256 explicit file cases and eight
+BusyBox workloads. Eight switches start with an old callback in flight.
+
+[Analysis](analysis.md) and [extracted checks](data/checks.csv) explain the
+exclusive typed L1 attachment, 19 refusal/return controls, measured overhead,
+all preparation failures and the earlier 130-check registration regression.
+Publication is per entry with unchanged shared layouts. Atomic publication of
+incompatible layouts and general source effects remain separate obligations.
+
+Reproduce against the retained matching image and source/compiler archives:
+
+```sh
+python3 experiments/rt-component-runtime/native-entry/run.py \
+  --out results/rt-native-entry-replay
+python3 experiments/rt-component-runtime/native-entry/extract.py \
+  --run results/rt-native-entry-replay \
+  --regression results/rt-native-entry-rseq-regression-20261014-01 \
+  --out /tmp/rt-native-entry-replay-tables
+```
+
+`run.py` restores the frozen component/runtime compilers separately and the
+measured field tool from run13. It reads the execution image's four retained
+native LTO units in place; `--source-group` can instead use the small retained
+`source.bc.gz`. The native oracle boots separately on the same image and keeps
+native bodies throughout. `build_image.py` rebuilds four generic tracing
+objects and relinks the existing native thin archive; it does not run an eBPF
+whole-image batch. The C++ controller is syscall transport and observation;
+publication/recovery policy is `runtime/compiled/tracing_set.c`.

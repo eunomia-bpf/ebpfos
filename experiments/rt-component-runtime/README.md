@@ -2358,3 +2358,14 @@ preceding image's-22 refusal retains BOUND epoch9. The actual loader rejects
 inode return modification; stateful filesystem groups remain the routing
 frontier, with that check and zero-return source semantics preserved. No
 new KOperation, verifier change or whole-image eBPF batch is added.
+
+The [BusyBox filesystem group](native-entry/README.md) now replaces three
+actual operations-table callbacks in one object per version, including a live
+file-mode write. Compiled C publishes and reverses the three-entry set; eight
+switches start with old calls in flight and eight partial refusals restore
+bindings. Separate KVM matches256 file cases and eight BusyBox workloads;
+48 checks and the earlier130-check entry-inverse regression pass.
+[Analysis/CSVs](native-entry/analysis.md) record the generic exclusive typed
+L1 body entry, preserved field-authority refusals and measured ordinary-call
+cost. Publication is per root with unchanged layouts; general source effects,
+all-user migration and physical freeing remain open.

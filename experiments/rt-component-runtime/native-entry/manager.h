@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RT_NATIVE_MANAGER_H
+#define RT_NATIVE_MANAGER_H
+#include "../../../runtime/compiled/tracing_set.h"
+struct rt_native_state {
+ struct ebpfos_program_description description;
+ struct ebpfos_program_attachment attachment;
+ struct bpf_insn instructions[2048];
+ struct bpf_func_info functions[64];
+ struct bpf_ebpfos_field_access fields[128];
+ unsigned count;
+ unsigned next[8];
+};
+struct rt_native_request {unsigned operation,index,fd,epoch;int result;};
+extern struct rt_native_state rt_native_state;
+extern struct ebpfos_tracing_set rt_native_set;
+int rt_native_manager(struct rt_native_request *);
+#endif

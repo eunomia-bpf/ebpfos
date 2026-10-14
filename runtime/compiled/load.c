@@ -17,8 +17,17 @@ int ebpfos_program_load_attached(const struct ebpfos_program_description *descri
  const struct bpf_insn *instructions,const struct bpf_func_info *functions,
  const struct ebpfos_program_attachment *attachment)
 {
+ return ebpfos_program_load_fields(description,instructions,functions,attachment,0,0);
+}
+int ebpfos_program_load_fields(const struct ebpfos_program_description *description,
+ const struct bpf_insn *instructions,const struct bpf_func_info *functions,
+ const struct ebpfos_program_attachment *attachment,
+ const struct bpf_ebpfos_field_access *fields,unsigned int count)
+{
+ if((!fields)!=(!count))return -22;
  if(!description || !instructions || !description->instructions)return -22;
  union bpf_attr attr={0};
+ attr.ebpfos_field_accesses=(unsigned long)fields;attr.ebpfos_field_access_cnt=count;
  attr.prog_type=description->type;attr.prog_flags=description->flags;
  attr.insn_cnt=description->instructions;attr.insns=(unsigned long)instructions;
  attr.license=(unsigned long)"GPL";attr.prog_btf_fd=description->btf_fd;

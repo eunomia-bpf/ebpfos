@@ -1,0 +1,5 @@
+metric,samples,minimum,median,maximum,unit
+whole_three_entry_update,8,731529980,1361356938.0,1386095540,ns
+refused_partial_update_and_reverse,8,903556249,911439318.0,919566760,ns
+native_ordinary_open_close,8,484.734375,493.4296875,613.0625,ns/call
+compiled_ordinary_open_close,8,622.671875,652.6328125,833.515625,ns/call

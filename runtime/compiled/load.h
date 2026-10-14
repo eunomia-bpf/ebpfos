@@ -29,6 +29,13 @@ struct ebpfos_program_attachment {
 int ebpfos_program_load_attached(const struct ebpfos_program_description *,
  const struct bpf_insn *,const struct bpf_func_info *,
  const struct ebpfos_program_attachment *);
+/* Per-function source write authority, bound to the final func_info ordering
+ * before load. The kernel checks every record and active function; this does
+ * not union permissions or infer ownership from a component name. */
+int ebpfos_program_load_fields(const struct ebpfos_program_description *,
+ const struct bpf_insn *,const struct bpf_func_info *,
+ const struct ebpfos_program_attachment *,
+ const struct bpf_ebpfos_field_access *,unsigned int count);
 /* Cold registration through the stock tracing link API. The returned link
  * owns the attachment until close. Close removes a registration; it is not a
  * whole-component drain or a state migration. */

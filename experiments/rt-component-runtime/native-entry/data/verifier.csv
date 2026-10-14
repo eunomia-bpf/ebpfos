@@ -1,0 +1,9 @@
+program,processed,limit
+manager-verifier.log.gz,2118,1000000
+v1-inode_just_drop-verifier.log.gz,9,1000000
+v1-pid_delete_dentry-verifier.log.gz,71,1000000
+v1-shmem_file_open-verifier.log.gz,4028,1000000
+v2-inode_just_drop-verifier.log.gz,9,1000000
+v2-pid_delete_dentry-verifier.log.gz,71,1000000
+v2-shmem_file_open-verifier.log.gz,4035,1000000
+zero-control-verifier.log.gz,2,1000000
