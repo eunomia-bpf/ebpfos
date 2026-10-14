@@ -1,0 +1,2 @@
+missing_original_definitions_refused,missing_symbols,returncode,scope
+True,"['calc_load_update', 'calc_load_tasks', 'jiffies_64', 'avenrun']",1,host linkage control only; declarations cannot supply zero-valued source-state substitutes

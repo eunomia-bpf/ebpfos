@@ -24,6 +24,24 @@ Skipping unsupported state maps simplifies a diagnostic but prevents loading rea
 
 Inspect the actual ELF’s state dependencies and map-creation logs before interpreting a post-codegen load failure as a verifier or semantic rejection.
 
+## Shared initializer loss, October 14
+
+The [RT load-average group/28 CSVs](../../experiments/rt-component-runtime/loadavg-group-analysis.md)
+reaches real execution of both originals but exposes a second storage trap.
+Function-only LLVM extraction discarded global definitions; weak fixture
+definitions masked their absence with zeroes. Separate native and eBPF KVM
+controllers both returned zero and agreed, yet an independent initial-state
+model rejected `jiffies_64`: zero instead of Linux's 4294892296. Raw failing
+pair: `results/rt-loadavg-group-20261014-03/`.
+
+The existing C++ group selector followed by standard global pruning preserves
+the strong original definitions and their shared identity. Generated BTF
+declarations provide no fallback definitions. A host control now rejects all
+four missing source globals at native linkage; the final KVM pair reconstructs
+every owned byte and all six global values, including initial state. Raw final:
+`results/rt-loadavg-group-20261014-05/`. Native agreement cannot catch a bad
+preparation step shared by both arms; retain and check original initializers.
+
 ## Related lessons
 
 [shared state extraction](shared-state-extraction.md), [map section relocations](map-section-relocations.md), [source less admissions](source-less-admissions.md), [zero gain probes](zero-gain-probes.md).

@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Two admitted BusyBox functions, one replaceable object, separate native/eBPF KVM."""
+import argparse, csv, gzip, hashlib, importlib.util, io, json, os, shlex, shutil, subprocess, tarfile, traceback
+from pathlib import Path
+from run_minmax import ROOT, HERE, CANONICAL, command, packed, restore_compiler, retained_work_members
+from run_pcpu import guest_launch
+
+MEMBERS = ('calc_global_load','calc_global_load_tick')
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--source-group',type=Path)
+ p.add_argument('--native-group',type=Path)
+ p.add_argument('--out',required=True,type=Path)
+ p.add_argument('--prepared-image',type=Path,default=ROOT/'.build/wk-busybox-open-scope-20261014/prepared/linked.bc')
+ p.add_argument('--unit-tool',type=Path,default=ROOT/'.build/wk-busybox-open-scope-20261014/units')
+ p.add_argument('--compiler-run',type=Path,default=ROOT/'results/rt-dentry-selection-20261014-01')
+ p.add_argument('--selection-run',type=Path,default=ROOT/'results/rt-dentry-selection-20261014-01')
+ p.add_argument('--runtime-compiler-run',type=Path,default=ROOT/'results/rt-vm-registered-direct-20261013-02')
+ p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/wk-typed-store-20261014T092314Z/image')
+ a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
+ try:
+  runtime=('load','program','execution','drain','link','effects','execution_effects','program_effects','registered_entry')
+  paths=[Path(__file__),ROOT/'tools/ownership/btf_c_layouts.h',ROOT/'tools/ownership/test_btf_c_layouts.py',ROOT/'tools/ownership/test_btf_c_enums.py',ROOT/'tools/ownership/btf_versions.cpp',link/'test_elf_unwind.py',ROOT/'tools/componentizer/idioms/scalar_shift_counts.h',HERE/'loadavg_component.c',HERE/'loadavg_component.h',HERE/'loadavg_control.cpp',HERE/'loadavg_layout_facts.c',ROOT/'tools/ownership/btf_c_enums.h',ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',ROOT/'tools/ownership/test_btf_cpp.py',HERE/'time_transport.h',HERE/'entry_set_runtime.c',HERE/'entry_set_runtime.h',HERE/'run_minmax.py',HERE/'run_pcpu.py',*[ROOT/'runtime/compiled'/(n+s) for n in runtime for s in ('.h','.c') if (ROOT/'runtime/compiled'/(n+s)).exists()],ROOT/'runtime/compiled/execution_writer.h',ROOT/'runtime/compiled/registered_entry_writer.h',ROOT/'tools/componentizer/idioms/write_contract.cpp',*[link/n for n in ('export_abi.cpp','version_object.cpp','compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp','runtime_contract.cpp','context_object.cpp','link.cpp')]]
+  for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
+  record=restore_compiler(a.compiler_run,work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
+  runtime_record=restore_compiler(a.runtime_compiler_run,work/'runtime-compiler');packed(out/'runtime-compiler-record.json.gz',json.dumps(runtime_record,indent=2).encode())
+  flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes','support','irreader','bitwriter','transformutils','ipo','linker'],text=True))
+  library=(a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a').resolve();includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
+  for name,source in [('version','version_object.cpp'),('export-abi','export_abi.cpp'),('imports','compiled_imports.cpp'),('context','context_object.cpp'),('prepare','elf_prepare.cpp')]:
+   command(out,['clang++-18',*flags,'-std=c++17','-O2',*(['-fPIC','-shared'] if name=='prepare' else []),link/source,'-o',work/(name+'.so' if name=='prepare' else name)],'build-'+name)
+  for name,source in [('select-group','link.cpp'),('elf-link','elf_link.cpp'),('contract','runtime_contract.cpp')]:command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,link/source,ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/name],'build-'+name)
+  command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,ROOT/'tools/ownership/btf_versions.cpp',ROOT/'tools/ownership/btf_model.cpp',library,'-lelf','-lz','-lzstd','-o',work/'btf-versions'],'build-btf-report')
+  (work/'legacy-prepare.so').write_bytes(gzip.decompress((a.selection_run/'legacy-prepare.so.gz').read_bytes()))
+  packed(out/'host-unwind-test.json.gz',command(out,['python3',link/'test_elf_unwind.py','--prepare',work/'prepare.so','--previous-prepare',work/'legacy-prepare.so','--linker',work/'elf-link'],'host-unwind-test'))
+  selected=[json.loads(line) for line in gzip.decompress((ROOT/'results/wk-busybox-open-scope-20261014T065004Z/per-function.jsonl.gz').read_bytes()).splitlines()]
+  packed(out/'open-selection.json.gz',json.dumps([r for r in selected if r['function'] in MEMBERS],indent=2).encode())
+  (work/'members').write_text('\n'.join(MEMBERS)+'\n')
+  for label,image,selected in [('source',a.prepared_image,a.source_group),('native',CANONICAL/'linked-ir.bc',a.native_group)]:
+   if selected is not None:
+    data=selected.read_bytes();(work/(label+'-input.bc')).write_bytes(gzip.decompress(data) if selected.suffix=='.gz' else data)
+   else:
+    command(out,[work/'select-group','--input',image,'--members',work/'members','--data-symbols',CANONICAL/'native-symbols.tsv',*sum([['--entry',n] for n in MEMBERS],[]),'--out',work/(label+'-selected.bc'),'--graph',work/(label+'-calls.tsv')],label+'-select')
+    command(out,['opt-18','-passes=globaldce,strip-dead-prototypes,strip-dead-debug-info,verify',work/(label+'-selected.bc'),'-o',work/(label+'-input.bc')],label+'-extract')
+   command(out,[work/'export-abi',work/(label+'-input.bc'),work/(label+'.bc')],label+'-c-abi')
+   for name in (label+'-input.bc',label+'.bc'):packed(out/(name+'.gz'),(work/name).read_bytes())
+  command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,ROOT/'tools/componentizer/idioms/write_contract.cpp',library,'-lelf','-lz','-lzstd','-o',work/'write-contract'],'build-fixture-types')
+  packed(out/'host-enum-test.json.gz',command(out,['python3',ROOT/'tools/ownership/test_btf_c_enums.py','--write-contract',work/'write-contract','--imports',work/'imports'],'host-enum-test'))
+  (work/'previous-write-contract').write_bytes(retained_work_members(ROOT/'results/rt-dentry-group-20261014-11',('write-contract',))['write-contract']);(work/'previous-write-contract').chmod(0o755)
+  packed(out/'host-c-layout.json.gz',command(out,['python3',ROOT/'tools/ownership/test_btf_c_layouts.py','--write-contract',work/'write-contract','--previous-write-contract',work/'previous-write-contract','--imports',work/'imports'],'host-c-layout'))
+  command(out,[work/'write-contract','--audit-only','--oracle-abi','--input',work/'source.bc','--out',work/'audit.bc','--report',work/'writes.tsv','--btf',CANONICAL/'vmlinux.btf','--header',work/'loadavg_types.h','--type','rq','--type','atomic64_t',*sum([['--global',n] for n in ('calc_load_update','calc_load_tasks','jiffies_64','avenrun')],[])],'fixture-types')
+  for name in ('loadavg_types.h','writes.tsv'):packed(out/(name+'.gz'),(work/name).read_bytes())
+  env=dict(os.environ,EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+  common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi','-DRT_OWNER_EFFECTS']
+  def lower(name,current,runtime=False):
+   recipe=runtime_record if runtime else record;directory=work/('runtime-compiler' if runtime else 'compiler')
+   for stage,plugins,passes in recipe['lowering_stages']:
+    target=work/(name+'-'+stage+'.bc');command(out,['opt-18',*['-load-pass-plugin='+str(directory/(n+'.so')) for n in plugins],'-passes='+passes,current,'-o',target],name+'-'+stage,env=env);current=target
+   return current
+  def emit(name,current):
+   target=work/(name+'-prepared.bc');command(out,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(work/'prepare.so'),'-passes=ebpfos-component-elf,verify',current,'-o',target],name+'-prepare')
+   packed(out/(name+'.ll.gz'),command(out,['llvm-dis-18',target,'-o','-'],name+'-ir'));command(out,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',target,'-o',work/(name+'.o')],name+'-emit');packed(out/(name+'.o.gz'),(work/(name+'.o')).read_bytes())
+  units=[];native=[]
+  for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in runtime]+[('owner',HERE/'entry_set_runtime.c')]:
+   command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
+   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE','-Drt_runtime_owner=native_loadavg_owner','-Drt_runtime_manager=native_loadavg_manager','-c',path,'-o',work/(name+'-native.o')],name+'-native');native.append(work/(name+'-native.o'))
+  command(out,['llvm-link-18',*units,'-o',work/'manager.bc'],'assemble-manager');emit('manager',lower('manager',work/'manager.bc',runtime=True))
+  command(out,['clang-18','-O2','-ffunction-sections','-fdata-sections','-c',work/'native.bc','-o',work/'linux-native.o'],'linux-native');native.append(work/'linux-native.o')
+  for v in (1,2):
+   source=work/'source.bc'
+   if v==2:command(out,['opt-18','-passes=default<O3>,verify',source,'-o',work/'source2.bc'],'v2-optimize');source=work/'source2.bc'
+   command(out,[work/'version',source,work/f'v{v}-source.bc',f'v{v}_','--share-data'],f'v{v}-names')
+   command(out,[*common,f'-DRT_LOADAVG_VARIANT={v}',*[f'-DRT_LOADAVG_{role}=v{v}_{name}' for role,name in zip(('GLOBAL','TICK'),MEMBERS)],'-emit-llvm','-c',HERE/'loadavg_component.c','-o',work/f'entry{v}.bc'],f'entry{v}-source')
+   # Check logical and physical source contracts before ABI lowering. Packing
+   # then sees definitions and every caller in the same component module.
+   command(out,[work/'imports',work/f'entry{v}.bc',work/f'entry{v}-source-bound.bc',work/f'v{v}-source.bc'],f'entry{v}-source-imports')
+   command(out,['llvm-link-18',work/f'v{v}-source.bc',work/f'entry{v}-source-bound.bc','-o',work/f'closure{v}.bc'],f'assemble-closure{v}')
+   current=lower(f'closure{v}',work/f'closure{v}.bc')
+   command(out,[work/'context',current,work/f'private{v}.bc','rt_loadavg_entry','rt_loadavg_owned','rt_loadavg_hold','rt_loadavg_license','calc_load_update','calc_load_tasks','jiffies_64','avenrun',*[f'v{v}_{member}' for member in MEMBERS]],f'context-linkage{v}')
+   command(out,['opt-18','-load-pass-plugin='+str(work/'compiler/subprograms.so'),'-passes=globaldce,ebpfos-component-subprograms,verify',work/f'private{v}.bc','-o',work/f'context{v}.bc'],f'context-subprograms{v}')
+   emit(f'component{v}',work/f'context{v}.bc')
+   if v==1:
+    command(out,[work/'btf-versions','--btf',work/f'component{v}.o','--out',work/'btf-report.json'],'btf-report');packed(out/'btf-report.json.gz',(work/'btf-report.json').read_bytes())
+   command(out,['llvm-objdump-18','-dr',work/f'component{v}.o'],f'component{v}-disassembly')
+   command(out,[work/'contract',work/f'component{v}.o','rt_loadavg_entry',work/f'contract{v}.bin',work/f'contract{v}.json','--storage-type','rt_loadavg_storage','--storage-type','rt_loadavg_hold','--storage-section','all'],f'contract{v}')
+   for ext in ('bin','json'):packed(out/f'contract{v}.{ext}.gz',(work/f'contract{v}.{ext}').read_bytes())
+   command(out,[*common,'-DEBPFOS_LOAD_NATIVE_ORACLE',f'-DRT_LOADAVG_VARIANT={v}',*[f'-DRT_LOADAVG_{role}={name}' for role,name in zip(('GLOBAL','TICK'),MEMBERS)],f'-Drt_loadavg_entry=native_loadavg_entry_{v}','-Drt_loadavg_owned=native_loadavg_owned','-Drt_loadavg_hold=native_loadavg_hold',f'-Drt_loadavg_license=native_loadavg_license_{v}','-c',HERE/'loadavg_component.c','-o',work/f'entry{v}-native.o'],f'entry{v}-native');native.append(work/f'entry{v}-native.o')
+  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread','-Wl,--gc-sections','-DRT_OWNER_EFFECTS','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*includes,HERE/'loadavg_control.cpp',*native,library,'-lelf','-lz','-lzstd','-o',work/'control'],'build-control')
+  command(out,[*common,HERE/'loadavg_layout_facts.c','-o',work/'c-layout-facts'],'build-c-layout-facts')
+  packed(out/'c-layout.csv.gz',command(out,[work/'c-layout-facts'],'c-layout-facts'))
+  (work/'workload').write_bytes(retained_work_members(ROOT/'results/rt-vm-registered-direct-20261013-02',('workload',))['workload']);(work/'workload').chmod(0o755)
+  image=a.kernel_build.resolve()/'arch/x86/boot/bzImage'
+  packed(out/'context.json.gz',json.dumps(dict(members=MEMBERS,compiler=record['compiler'],stages=record['lowering_stages'],runtime_compiler=runtime_record['compiler'],runtime_stages=runtime_record['lowering_stages'],image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),scope='Two original Linux load-average functions, retained private state, compiled C load/registration/switch under BusyBox; no live Linux route or new WK admission metric.'),indent=2).encode())
+  path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);packed(out/'transport.py.gz',path.read_bytes())
+  for mode in ('native','compiled'):
+   files={'control':work/'control','workload':work/'workload',**{f'component{v}.o':work/f'component{v}.o' for v in (1,2)},**{f'contract{v}.bin':work/f'contract{v}.bin' for v in (1,2)}}
+   if mode=='compiled':files['manager.o']=work/'manager.o'
+   launch=guest_launch(mode).replace('pcpu_block_update','calc_global_load_tick').replace('pcpu_alloc_noprof','calc_global_load')
+   transport.guest(out,work,image,files,launch,mode)
+   for name in ('control.rc','workload.rc'):assert gzip.decompress((out/mode/(name+'.gz')).read_bytes()).strip()==b'0',(mode,name)
+   print(mode+' KVM complete',flush=True)
+  for name in ('cases.csv','ownership.csv','held.csv','verdict.csv','layout.csv'):assert gzip.decompress((out/'native'/(name+'.gz')).read_bytes())==gzip.decompress((out/'compiled'/(name+'.gz')).read_bytes()),name
+  with tarfile.open(out/'work.tar.gz','w:gz',compresslevel=6) as archive:archive.add(work,arcname='work')
+  shutil.rmtree(work)
+ except Exception:packed(out/'failure.log.gz',traceback.format_exc().encode());raise
+if __name__=='__main__':main()

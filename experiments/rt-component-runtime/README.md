@@ -2117,3 +2117,40 @@ admission, execution and timing evidence. Four private BusyBox originals are
 rechecked; sixteen of the earlier twenty await recheck, and live Linux routes
 replaced remain zero. Use `extract_vma_strict.py` after the two runner commands
 above to reproduce this comparison.
+
+### Load averages with original shared globals
+
+[Analysis and 28 CSVs](loadavg-group-analysis.md) cover a new two-function
+group, `calc_global_load` and `calc_global_load_tick`. Separate native/compiled
+KVM matches 144 requests, 432 direct calls, eight switches and eight registration
+rollbacks per guest. All 26 checks pass, including every byte of the private
+3072-byte runqueue container and all six original global values. All four
+mutable maps persist across nine loads. Compiled publication median is
+6.742 µs; ordinary three-call transport median is 2.870 µs, without an isolated
+overhead claim. The retained-input VMA regression preserves preceding histories
+and executable objects.
+
+An earlier native/eBPF pair agreed with each other but lost the original
+clock initializer. The independent model caught it. Group selection now
+preserves strong original globals and BTF-generated declarations supply no
+replacement definitions; a negative link control rejects their absence.
+Twenty-two private originals have historical switching evidence, six on the
+current checker; live Linux routes replaced remain zero.
+
+```sh
+python3 experiments/rt-component-runtime/run_loadavg.py \
+  --source-group results/rt-loadavg-selection-20261014-01/source-complete.bc.gz \
+  --native-group results/rt-loadavg-selection-20261014-01/native-complete.bc.gz \
+  --out results/NEW-LOADAVG
+python3 experiments/rt-component-runtime/run_vma.py \
+  --provider-run results/rt-vma-strict-20261014-01 --out results/NEW-VMA-REGRESSION
+python3 experiments/rt-component-runtime/extract_loadavg.py \
+  --run results/NEW-LOADAVG --regression results/NEW-VMA-REGRESSION
+```
+
+`run_vma.py --provider-run` restores the already-selected compressed inputs
+when WK's prepared image has been retired. Without an explicit provider, the
+runner selects that retained strict-checker provider if the prepared image is
+absent. This changes input availability; the regression retains identical
+component and manager executable sections. Live user routing, source effect
+inventory and this new group's layout migration remain open.

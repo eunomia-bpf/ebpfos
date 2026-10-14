@@ -1,0 +1,2 @@
+alias,storage,alias_native_address,storage_native_address,bytes,initializer,rule
+jiffies,jiffies_64,ffffffff81a07a40,ffffffff81a07a40,8,4294892296,same address and compatible defined storage; no numeric address emitted as memory

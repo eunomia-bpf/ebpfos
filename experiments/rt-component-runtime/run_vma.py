@@ -10,6 +10,7 @@ MEMBERS = ('vm_stat_account','can_vma_merge_left','can_vma_merge_right','is_merg
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--layout',action='store_true',help='Migrate the complete owned VMA record from 2944 to 3008 bytes')
+ p.add_argument('--provider-run',type=Path,help='Retained selected source/native inputs when the prepared image has been retired')
  p.add_argument('--out',required=True,type=Path)
  p.add_argument('--prepared-image',type=Path,default=ROOT/'.build/wk-busybox-open-scope-20261014/prepared/linked.bc')
  p.add_argument('--unit-tool',type=Path,default=ROOT/'.build/wk-busybox-open-scope-20261014/units')
@@ -17,7 +18,9 @@ def main():
  p.add_argument('--selection-run',type=Path,default=ROOT/'results/rt-dentry-selection-20261014-01')
  p.add_argument('--runtime-compiler-run',type=Path,default=ROOT/'results/rt-vm-registered-direct-20261013-02')
  p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/wk-typed-store-20261014T092314Z/image')
- a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
+ a=p.parse_args()
+ if a.provider_run is None and not a.prepared_image.is_file():a.provider_run=ROOT/'results/rt-vma-strict-20261014-01'
+ out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir();link=ROOT/'tools/componentizer/component_link'
  try:
   runtime=('load','program','execution','drain','link','effects','execution_effects','program_effects','registered_entry')+(('migration','program_migration') if a.layout else ())
   paths=[Path(__file__),ROOT/'tools/ownership/btf_c_layouts.h',ROOT/'tools/ownership/test_btf_c_layouts.py',ROOT/'tools/ownership/test_btf_c_enums.py',ROOT/'tools/ownership/btf_versions.cpp',link/'test_elf_unwind.py',ROOT/'tools/componentizer/idioms/scalar_shift_counts.h',HERE/'vma_component.c',HERE/'vma_component.h',HERE/'vma_control.cpp',HERE/'vma_layout_facts.c',ROOT/'tools/ownership/btf_c_enums.h',ROOT/'tools/ownership/btf_model.cpp',ROOT/'tools/ownership/btf_model.h',ROOT/'tools/ownership/test_btf_cpp.py',HERE/'time_transport.h',HERE/'entry_set_runtime.c',HERE/'entry_set_runtime.h',HERE/'run_minmax.py',HERE/'run_pcpu.py',*[ROOT/'runtime/compiled'/(n+s) for n in runtime for s in ('.h','.c') if (ROOT/'runtime/compiled'/(n+s)).exists()],ROOT/'runtime/compiled/execution_writer.h',ROOT/'runtime/compiled/registered_entry_writer.h',ROOT/'tools/componentizer/idioms/write_contract.cpp',*[link/n for n in ('export_abi.cpp','version_object.cpp','compiled_imports.cpp','unit_types.h','elf_prepare.cpp','elf_link.cpp','runtime_contract.cpp','context_object.cpp')]]
@@ -36,12 +39,15 @@ def main():
   selected=[json.loads(line) for line in gzip.decompress((ROOT/'results/wk-busybox-open-scope-20261014/per-function.jsonl.gz').read_bytes()).splitlines()]
   packed(out/'open-selection.json.gz',json.dumps([r for r in selected if r['function'] in MEMBERS],indent=2).encode())
   for label,image in [('source',a.prepared_image),('native',CANONICAL/'linked-ir.bc')]:
-   with image.open('rb') as stream:command(out,[a.unit_tool,'--input','/proc/self/fd/'+str(stream.fileno()),'--out',work/(label+'-selected'),'--select-function='+','.join(MEMBERS)],label+'-select',pass_fds=(stream.fileno(),))
-   units=sorted((work/(label+'-selected')).glob('*.bc'));assert len(units)==4
-   command(out,['llvm-link-18',*units,'-o',work/(label+'-input.bc')],label+'-group')
+   if a.provider_run is not None:
+    (work/(label+'-input.bc')).write_bytes(gzip.decompress((a.provider_run/(label+'-input.bc.gz')).read_bytes()))
+   else:
+    with image.open('rb') as stream:command(out,[a.unit_tool,'--input','/proc/self/fd/'+str(stream.fileno()),'--out',work/(label+'-selected'),'--select-function='+','.join(MEMBERS)],label+'-select',pass_fds=(stream.fileno(),))
+    units=sorted((work/(label+'-selected')).glob('*.bc'));assert len(units)==4
+    command(out,['llvm-link-18',*units,'-o',work/(label+'-input.bc')],label+'-group')
    command(out,[work/'export-abi',work/(label+'-input.bc'),work/(label+'.bc')],label+'-c-abi')
    for name in (label+'-input.bc',label+'.bc'):packed(out/(name+'.gz'),(work/name).read_bytes())
-   packed(out/(label+'-functions.tsv.gz'),(work/(label+'-selected/functions-0.tsv')).read_bytes())
+   if a.provider_run is None:packed(out/(label+'-functions.tsv.gz'),(work/(label+'-selected/functions-0.tsv')).read_bytes())
   command(out,['clang++-18',*flags,'-std=c++17','-O2','-fexceptions',*includes,ROOT/'tools/componentizer/idioms/write_contract.cpp',library,'-lelf','-lz','-lzstd','-o',work/'write-contract'],'build-fixture-types')
   packed(out/'host-enum-test.json.gz',command(out,['python3',ROOT/'tools/ownership/test_btf_c_enums.py','--write-contract',work/'write-contract','--imports',work/'imports'],'host-enum-test'))
   (work/'previous-write-contract').write_bytes(retained_work_members(ROOT/'results/rt-dentry-group-20261014-11',('write-contract',))['write-contract']);(work/'previous-write-contract').chmod(0o755)
@@ -102,7 +108,7 @@ def main():
   packed(out/'c-layout.csv.gz',command(out,[work/'c-layout-facts'],'c-layout-facts'))
   (work/'workload').write_bytes(retained_work_members(ROOT/'results/rt-vm-registered-direct-20261013-02',('workload',))['workload']);(work/'workload').chmod(0o755)
   image=a.kernel_build.resolve()/'arch/x86/boot/bzImage'
-  packed(out/'context.json.gz',json.dumps(dict(members=MEMBERS,compiler=record['compiler'],stages=record['lowering_stages'],runtime_compiler=runtime_record['compiler'],runtime_stages=runtime_record['lowering_stages'],image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),layout=a.layout,scope='Four original Linux VMA merge/accounting functions, retained private state, compiled C load/registration/switch under BusyBox; no live Linux route or new WK admission metric.'),indent=2).encode())
+  packed(out/'context.json.gz',json.dumps(dict(members=MEMBERS,compiler=record['compiler'],stages=record['lowering_stages'],runtime_compiler=runtime_record['compiler'],runtime_stages=runtime_record['lowering_stages'],image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),libbpf=str(library),libbpf_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),provider_run=str(a.provider_run) if a.provider_run else None,layout=a.layout,scope='Four original Linux VMA merge/accounting functions, retained private state, compiled C load/registration/switch under BusyBox; no live Linux route or new WK admission metric.'),indent=2).encode())
   path=ROOT/'experiments/proto/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport);packed(out/'transport.py.gz',path.read_bytes())
   for mode in ('native','compiled'):
    files={'control':work/'control','workload':work/'workload',**{f'component{v}.o':work/f'component{v}.o' for v in (1,2)},**{f'contract{v}.bin':work/f'contract{v}.bin' for v in (1,2)}}

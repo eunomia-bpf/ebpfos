@@ -1,0 +1,27 @@
+check,rows,result
+cases.csv,144,equal separate native/compiled complete histories
+ownership.csv,34,equal separate native/compiled complete histories
+held.csv,8,equal separate native/compiled complete histories
+verdict.csv,1,equal separate native/compiled complete histories
+layout.csv,10,equal separate native/compiled complete histories
+C/C++/BTF layouts,10,all source observer sizes and offsets agree with emitted BTF
+native complete source state,144,"3072 owned bytes and all six original global values reconstructed; ticks=122, early=22, folds=119, load updates=106, up/down rounding=166/152, zero-active=58, double updates=4, clock wraps=35"
+native whole-call replacement,8,held tick blocks drain/publication/release; failed second registration reverses first; current owned and original global state survive
+native shared original storage,36,every mutable section keeps one map ID and extent across all nine versions
+compiled complete source state,144,"3072 owned bytes and all six original global values reconstructed; ticks=122, early=22, folds=119, load updates=106, up/down rounding=166/152, zero-active=58, double updates=4, clock wraps=35"
+compiled whole-call replacement,8,held tick blocks drain/publication/release; failed second registration reverses first; current owned and original global state survive
+compiled shared original storage,36,every mutable section keeps one map ID and extent across all nine versions
+typed publication contracts,2,"same symbol, callable prototype, complete owned type versions and all mutable section layouts"
+retained-input VMA regression cases.csv,144,both new guest histories equal preceding strict VMA group
+retained-input VMA regression ownership.csv,34,both new guest histories equal preceding strict VMA group
+retained-input VMA regression held.csv,8,both new guest histories equal preceding strict VMA group
+retained-input VMA regression verdict.csv,1,both new guest histories equal preceding strict VMA group
+VMA executable component1.o,1,all executable sections unchanged when selected inputs are restored
+VMA executable component2.o,1,all executable sections unchanged when selected inputs are restored
+VMA executable manager.o,1,all executable sections unchanged when selected inputs are restored
+compiled runtime,1,executable sections unchanged from preceding admitted runtime
+WK selected originals,2,"actual historical open-boundary-admitted functions, both freshly admitted/executed here; no WK gain"
+host-c-layout,2,existing host regression controls pass
+host-unwind-test,2,existing host regression controls pass
+enum and prototype host controls,15,"width/sign, full prototype and strict mismatch controls pass"
+missing source state refuses,4,current extern declarations reject the earlier declaration-only source module at host linkage; no substituted initializers

@@ -62,6 +62,16 @@ unit. Sixteen WK rows have the alias-related first diagnostic, but the next
 containing full-run admission count is pending. Raw:
 `results/v-linker-data-aliases-20261010.tar.gz`.
 
+RT's [load-average group/28 CSVs](../../experiments/rt-component-runtime/loadavg-group-analysis.md)
+encounters the same alias in the separately compiled native oracle on October
+14. The existing C++ linker's `--data-symbols` recovers the exact same-address,
+compatible defined `jiffies_64` storage before selecting the two bodies; it
+emits no native pointer. The first native link failure remains in
+`results/rt-loadavg-group-20261014-02/`. A later pruning error independently
+lost the recovered initializer; that recurrence and its native/eBPF
+counterexample are recorded in [state-map setup](loader-skipped-state-map.md),
+with the final separate KVM pair in `results/rt-loadavg-group-20261014-05/`.
+
 ## Per-CPU template storage recurrence, 2026-10-11
 
 [U's focused correction/CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)

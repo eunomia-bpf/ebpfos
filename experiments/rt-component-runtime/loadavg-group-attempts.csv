@@ -1,0 +1,8 @@
+run,stage,guests,result
+rt-loadavg-selection-20261014-01,host two-body selection and header probes,0,retained selected modules; declaration-only pruning later rejected; complete pruning preserves original definitions
+rt-loadavg-group-20261014-01,host selection,0,borrowed WK prepared image retired; reuse retained selected inputs
+rt-loadavg-group-20261014-02,host native linkage,0,undefined jiffies; existing C++ exact-storage alias binding fixes source identity
+rt-loadavg-group-20261014-03,separate native and compiled KVM,2,controllers return zero and histories match; independent initial state model REJECTS clock0 instead of4294892296; not a correct differential
+rt-loadavg-group-20261014-04,separate native and compiled KVM,2,original strong globals retained; model passes; manual extern declarations then replaced by BTF-generated declarations
+rt-loadavg-group-20261014-05,final separate native and compiled KVM,2,BTF-generated source globals;26 checks;144 requests432 calls8 switches8 registration rollbacks49 expected refusals0 failures per guest
+rt-loadavg-vma-regression-20261014-01,retained-input VMA KVM regression,2,144 requests720 calls per guest; complete preceding histories and three executable objects unchanged;0 failures
