@@ -1,0 +1,7 @@
+# BusyBox root compile checkpoint
+
+The active scope has joined all **1,012 original root compilations: 756 compiled**, against **783** in the preceding scope: **0 gains / 27 losses**, net −27. Admission and closure remain pending. This is host compilation feedback, not a KVM result or an admission regression. No additional compile or guest was run to produce these extracts.
+
+[All root flags](functions.csv), [every loss and terminal diagnostic](losses.csv), [cause/owner group](loss-causes.csv), and [counts](counts.csv) read `results/wk-busybox-open-scope-20261014T112157Z/root-compile-checkpoint.json.gz`, the joined root phase of `per-function.jsonl.gz`, and actual per-root codegen logs in `compile/`. The preceding flags are from `results/wk-busybox-open-scope-20261014T093522Z/result.json.gz`.
+
+All 27 losses normalize to **codegen: unsupported argument ABI**, owner **V**. Examples include `map_vdso`, `__x64_sys_mmap`, `arch_get_unmapped_area_topdown`, `shmem_get_unmapped_area`, `vm_mmap_pgoff` and `pcpu_alloc_noprof`; the full list is retained for parallel lane triage. Compiler `53fbc6b67`, image `a73b8f5c94b9`, BTF and boundary differ from the prior `9f631f46a`/`2ffcf02c2e54` scope. This does not isolate one compiler rule or image change as the cause. Real dependency compilation and load preparation continue; no placeholder bodies or inherited admission flags satisfy the remaining obligations.
