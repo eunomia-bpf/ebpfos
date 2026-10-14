@@ -60,3 +60,18 @@ Compare source uses, physical global BTF and the exact failing argument, includi
 ## Related lessons
 
 [BPF call ABI](bpf-call-abi.md), [observed code arguments](observed-code-value-argument-abi.md), [annotation operands](llvm-debug-annotation-operand-shape.md), [prepared-module IDs](px2-prepared-inventory.md), [logical versus physical results](physical-void-result-btf.md), [unused native metadata](unused-native-extern-metadata.md).
+
+## Separate component imports, October14
+
+The [RT real-entry differential/CSVs](../../experiments/rt-component-runtime/rseq-entry/analysis.md)
+found the same zero-word ABI at a separate-compilation boundary: original
+`__x64_sys_rseq` had an unused integer physical argument, but its caller still
+passed a pointer. The importer now binds zero only after inspecting the actual
+provider definition for absence of value uses and checking the complete source
+prototype and register ABI. Observing the value, escaping the import and changing
+the source layout refuse. Passing the address bits would lose the unused-input
+argument and could leak pointer authority; readnone alone is insufficient.
+Separate native/compiled KVM matches129 installed entries, including65 BusyBox
+startup calls; the original subprogram independently admits at12 processed
+instructions for the complete entry. This is a stateless, nonzero-result entry
+attachment, not general live file-object replacement or a new WK admission.

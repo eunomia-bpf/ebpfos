@@ -1,0 +1,3 @@
+type,attach_btf_id,slots,functions,jit_bytes,implementation
+26,27489,12,2,94,native
+26,27489,12,2,94,compiled

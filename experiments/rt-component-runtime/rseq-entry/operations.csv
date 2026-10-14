@@ -1,0 +1,11 @@
+name,result,elapsed_ns,implementation
+missing-attachment,-22,836330,native
+wrong-btf-kind,-22,330580,native
+load-attached,12,1150210,native
+close-program,0,24110,native
+missing-attachment,-22,286278,compiled
+wrong-btf-kind,-22,98120,compiled
+load-attached,16,249000,compiled
+attach,17,2293513,compiled
+close-program,0,2841,compiled
+remove-link,0,2218519,compiled

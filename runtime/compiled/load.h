@@ -18,6 +18,22 @@ struct ebpfos_program_description {
 };
 int ebpfos_program_load(const struct ebpfos_program_description *,const struct bpf_insn *instructions,
  const struct bpf_func_info *functions);
+/* A prepared attachment is part of PROG_LOAD's verifier context. attach_fd
+ * is the stock union slot: a target program or a module BTF descriptor,
+ * according to program/attachment type; zero selects vmlinux BTF. The kernel
+ * checks the target prototype and context. This supplies no pointer authority
+ * beyond that attachment and does not publish a link. */
+struct ebpfos_program_attachment {
+ unsigned int expected_type,btf_id,attach_fd;
+};
+int ebpfos_program_load_attached(const struct ebpfos_program_description *,
+ const struct bpf_insn *,const struct bpf_func_info *,
+ const struct ebpfos_program_attachment *);
+/* Cold registration through the stock tracing link API. The returned link
+ * owns the attachment until close. Close removes a registration; it is not a
+ * whole-component drain or a state migration. */
+int ebpfos_program_attach_tracing(unsigned int program_fd,
+ unsigned int expected_type,unsigned long long cookie);
 /* Only the reference owner may close. Live call/entry references and complete
  * quiescence are the publisher's obligations; close is not a drain primitive. */
 int ebpfos_program_close(unsigned int fd);

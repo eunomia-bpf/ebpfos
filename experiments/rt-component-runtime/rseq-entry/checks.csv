@@ -1,0 +1,28 @@
+check,pass_
+native control exit,1
+native verdict,1
+native original independently checked,1
+native unchanged verifier budget,1
+native missing attachment refuses,1
+native wrong BTF kind refuses,1
+native attached load,1
+native owned close,1
+native BusyBox reached entry,1
+native all returns match,1
+native component active only while registered,1
+compiled control exit,1
+compiled verdict,1
+compiled original independently checked,1
+compiled unchanged verifier budget,1
+compiled missing attachment refuses,1
+compiled wrong BTF kind refuses,1
+compiled attached load,1
+compiled owned close,1
+compiled BusyBox reached entry,1
+compiled all returns match,1
+compiled component active only while registered,1
+explicit source results match,1
+BusyBox output matches,1
+whole source return domain nonzero,1
+unused import controls,1
+return controls,1

@@ -1,0 +1,16 @@
+check,equal,detail
+native stateful regression,1,"{""closes"": ""9"", ""failures"": ""0"", ""held_calls"": ""8"", ""loads"": ""9"", ""publications"": ""9"", ""refusals"": ""49"", ""requests"": ""144"", ""rollbacks"": ""8"", ""source_init"": ""144"", ""source_put"": ""288""}"
+compiled stateful regression,1,"{""closes"": ""9"", ""failures"": ""0"", ""held_calls"": ""8"", ""loads"": ""9"", ""publications"": ""9"", ""refusals"": ""49"", ""requests"": ""144"", ""rollbacks"": ""8"", ""source_init"": ""144"", ""source_put"": ""288""}"
+native cases.csv,1,complete preceding history unchanged
+compiled cases.csv,1,complete preceding history unchanged
+native ownership.csv,1,complete preceding history unchanged
+compiled ownership.csv,1,complete preceding history unchanged
+native held.csv,1,complete preceding history unchanged
+compiled held.csv,1,complete preceding history unchanged
+native verdict.csv,1,complete preceding history unchanged
+compiled verdict.csv,1,complete preceding history unchanged
+native layout.csv,1,complete preceding history unchanged
+compiled layout.csv,1,complete preceding history unchanged
+component1.o executable sections,1,bytewise comparison with previous code-only file-reference run
+component2.o executable sections,1,bytewise comparison with previous code-only file-reference run
+manager.o executable sections,0,bytewise comparison with previous code-only file-reference run

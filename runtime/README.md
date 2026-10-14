@@ -506,3 +506,13 @@ the binding and releases the writer, with no later domain/registration writes.
 shows the old wrapper marking a newer migration ready, and checks abort and
 publication retention with actual manager replacement. Code lifetime still
 extends to invocation return; ordinary component calls use the same direct code.
+
+The [real BusyBox entry loading differential](../experiments/rt-component-runtime/rseq-entry/analysis.md)
+uses compiled `load.c` to supply a tracing attachment's BTF target and expected
+context to the stock loader, register its link and close that registration.
+Original `__x64_sys_rseq` executes through a direct subprogram call on65 BusyBox
+startup entries and64 explicit entries, with matching separate-native output.
+The nonzero-return condition is specific to this unsupported-syscall stub;
+zero-returning or void file operations cannot use that interface as full
+replacement. There is no restored native route or native fallback branch.
+Two-version switching and stateful Linux caller closure remain separate work.

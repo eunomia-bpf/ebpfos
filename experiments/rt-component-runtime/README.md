@@ -2318,3 +2318,16 @@ python3 experiments/rt-component-runtime/run_fileref.py --layout --out results/N
 python3 experiments/rt-component-runtime/run_fileref.py --out results/NEW-FILEREF-REGRESSION
 python3 experiments/rt-component-runtime/extract_fileref_layout.py --run results/NEW-FILEREF-LAYOUT --regression results/NEW-FILEREF-REGRESSION
 ```
+
+The [first real BusyBox entry](rseq-entry/README.md), with
+[analysis and seven CSVs](rseq-entry/analysis.md), connects original
+`__x64_sys_rseq` to65 actual BusyBox startup calls plus64 explicit calls through
+Linux's existing tracing attachment. Compiled C owns load, registration and its
+inverse; a separate-native KVM oracle matches all outputs. Both missing and
+wrong attachment contexts refuse. The separately compiled original subprogram
+is retained as a direct call; a generic linker repair supplies zero only for a
+proved unused physical argument while preserving complete source types.
+This special interface requires every source return to be nonzero and fit the
+tracing result ABI; it does not route the private file-reference objects into
+Linux or establish a stateful two-version switch. The previous layout result
+and all broader switching obligations retain their stated scope.

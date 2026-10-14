@@ -5,6 +5,8 @@
 #include "unit_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/Constants.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
@@ -62,6 +64,61 @@ static bool discardedResult(const Function &caller,const Function &provider)
  }
  return true;
 }
+static bool unusedPointerArguments(const Function &caller,const Function &provider)
+{
+ auto *a=caller.getFunctionType(),*b=provider.getFunctionType();
+ if(a->isVarArg() || b->isVarArg() || a->getReturnType()!=b->getReturnType() ||
+    a->getNumParams()!=b->getNumParams() || caller.use_empty())return false;
+ bool changed=false;
+ for(unsigned i=0;i<a->getNumParams();++i){
+  auto *from=a->getParamType(i),*to=b->getParamType(i);
+  if(from==to)continue;
+  auto *pointer=dyn_cast<PointerType>(from);
+  if(!pointer || pointer->getAddressSpace()!=0 || !to->isIntegerTy(64) ||
+     caller.getParent()->getDataLayout().getPointerSizeInBits()!=64)return false;
+  // Inspect the actual provider body, not readnone/nocapture, a declaration,
+  // or a source type alone. Even comparison, encoding or forwarding observes
+  // the value. No kernel address crosses into a scalar register: pass zero.
+  for(auto *user:provider.getArg(i)->users())if(!isa<DbgInfoIntrinsic>(user))return false;
+  changed=true;
+ }
+ for(auto *user:caller.users()){
+  auto *call=dyn_cast<CallInst>(user);
+  if(!call || call->getCalledFunction()!=&caller || call->getFunctionType()!=a ||
+     call->isMustTailCall() || call->hasOperandBundles())return false;
+ }
+ return changed;
+}
+static Function *bindUnusedPointerArguments(Function &old,const Function &provider)
+{
+ auto &context=old.getContext();
+ auto *entry=Function::Create(provider.getFunctionType(),old.getLinkage(),old.getAddressSpace(),"",old.getParent());
+ entry->takeName(&old);entry->setCallingConv(old.getCallingConv());
+ entry->setVisibility(old.getVisibility());entry->setDSOLocal(old.isDSOLocal());
+ auto attributes=[&](AttributeList original){
+  SmallVector<AttributeSet,8> parameters;
+  for(unsigned i=0;i<old.arg_size();++i)parameters.push_back(
+   old.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i)?
+   original.getParamAttrs(i):provider.getAttributes().getParamAttrs(i));
+  return AttributeList::get(context,original.getFnAttrs(),original.getRetAttrs(),parameters);
+ };
+ entry->setAttributes(attributes(old.getAttributes()));entry->setSubprogram(old.getSubprogram());
+ SmallVector<CallInst *,8> calls;
+ for(auto *user:old.users())calls.push_back(cast<CallInst>(user));
+ for(auto *call:calls){
+  SmallVector<Value *,8> arguments;
+  for(unsigned i=0;i<old.arg_size();++i)arguments.push_back(
+   old.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i)?
+   call->getArgOperand(i):ConstantInt::get(provider.getFunctionType()->getParamType(i),0));
+  auto *replacement=CallInst::Create(entry->getFunctionType(),entry,arguments,"",call);
+  replacement->setCallingConv(call->getCallingConv());replacement->setTailCallKind(call->getTailCallKind());
+  replacement->setAttributes(attributes(call->getAttributes()));replacement->copyMetadata(*call);
+  replacement->setDebugLoc(call->getDebugLoc());replacement->takeName(call);
+  call->replaceAllUsesWith(replacement);call->eraseFromParent();
+ }
+ outs()<<"unused_pointer_import "<<entry->getName()<<" calls="<<calls.size()<<'\n';
+ old.eraseFromParent();return entry;
+}
 static AttributeList withoutResult(LLVMContext &context,AttributeList attributes)
 {
  return attributes.removeAttributesAtIndex(context,AttributeList::ReturnIndex);
@@ -106,13 +163,14 @@ int main(int argc,char **argv)
   }providers.push_back(std::move(provider));
  }
  std::vector<std::pair<Function *,Function *>> imports;
- std::vector<bool> erased;
+ std::vector<bool> erased,unused;
  for(Function &function:*caller){
   if(!function.isDeclaration() || function.use_empty() || function.getSection()==".ksyms")continue;
   auto found=definitions.find(function.getName().str());if(found==definitions.end())continue;
   auto &provider=*found->second;
   bool discard=discardedResult(function,provider);
-  if((function.getFunctionType()!=provider.getFunctionType() && !discard) || function.getCallingConv()!=provider.getCallingConv() ||
+  bool unobserved=unusedPointerArguments(function,provider);
+  if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||
      function.getAddressSpace()!=provider.getAddressSpace() || !function.getSubprogram() || !provider.getSubprogram() ||
      !sameRegisterABI(function,provider,discard) || !completeArgumentRecords(function) || !completeArgumentRecords(provider) ||
      !component_link::sameUnitSourceTypes(function,provider)){
@@ -120,10 +178,12 @@ int main(int argc,char **argv)
   }
   imports.emplace_back(&function,&provider);
   erased.push_back(discard);
+  unused.push_back(unobserved);
  }
  for(unsigned index=0;index<imports.size();++index){
   auto [function,provider]=imports[index];
   if(erased[index])function=bindDiscardedResult(*function,*provider);
+  if(unused[index])function=bindUnusedPointerArguments(*function,*provider);
   auto *source=provider->getSubprogram();auto flags=source->getSPFlags()&~DISubprogram::SPFlagDefinition&~DISubprogram::SPFlagLocalToUnit;
   function->setSubprogram(DISubprogram::get(context,source->getScope(),function->getName(),function->getName(),source->getFile(),
    source->getLine(),source->getType(),source->getScopeLine(),source->getContainingType(),source->getVirtualIndex(),source->getThisAdjustment(),
