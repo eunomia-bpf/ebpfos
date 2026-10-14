@@ -1,0 +1,13 @@
+kind,function_or_group,metric,before,after,detail
+group,SC-owned open-boundary admission loss,roots,1,1,flush_tlb_one_user; regressions first
+rule,available-external source initializers,driver_storage,emitted,source-only,Keep LLVM available_externally linkage; no per-function case
+artifact,failing load object,matches_WK,True,True,Before SHA256 dde5576e50ab85084437268b74675448f4d6d5c32b1082e403b97449cd9da433
+instructions,flush_tlb_one_user,bytes,24,24,24 identical code bytes; fd2002f56a090ce7068dfcbb8686987fc372646e42a1da4a919d60989ae455cf
+instructions,__wk_load_test,bytes,48,48,48 identical code bytes; 62d60a4c04eec84ed124acde74d875b65984c2d78a8b0c8971205aa872fbe6f9
+KVM,flush_tlb_one_user,load_rc,-2,0,Before missing init_top_pgt BTF; after complete object admitted
+KVM,flush_tlb_one_user,own_body_admitted,False,True,Verifier names original global function safe; existing bpf_ebpfos_x86_invlpg kfunc
+KVM,scope,load_instructions,0,9,No entry execution
+control,existing initializer witnesses,assertions_passed,,194,"Source-only facts, live restoration, declarations and late opaque assembly retained"
+identity,matching L1 image,sha256,,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a,Four CPUs; 4096 MiB; existing verifier budgets and extensions unchanged
+identity,matching image BTF,sha256,,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279,Frozen bd50987d7b37 driver plus linkage repair
+acceptance,WK containing run,new_closure_count,,pending,Scoped own-body recovery does not update WK aggregate; no native/eBPF execution differential

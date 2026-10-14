@@ -38,8 +38,12 @@ int main(int argc, char **argv) {
   // A closure excludes other source functions using the same mutable state.
   // Those users must remain possible while optimizing a measurement program.
   // Driver storage is created later and retains its genuinely private scope.
+  // Available-external initializers are source evidence without emitted
+  // storage. Changing their linkage would create an allocation and revive
+  // their otherwise unused declaration dependencies in the load object.
   for (GlobalVariable &global : m->globals())
-    if (!global.isConstant() && !global.isDeclaration() && !global.hasAppendingLinkage()) {
+    if (!global.isConstant() && !global.isDeclaration() &&
+        !global.hasAvailableExternallyLinkage() && !global.hasAppendingLinkage()) {
       global.setLinkage(GlobalValue::ExternalLinkage);
       global.setComdat(nullptr);
     }

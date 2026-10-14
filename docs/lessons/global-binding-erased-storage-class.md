@@ -45,6 +45,17 @@ final form. KVM now opens the actual nofault-copy object, but its first argument
 is unsized and verification stops before the body at five instructions. Raw
 `results/u-cpu-witnesses-20261012/`; zero admission gains, annotations +0.
 
+[The October 14 load-driver regression/CSV](../../experiments/sc-static-calls/INITIALIZER-WITNESS-DRIVER-20261014.md)
+finds that the later measurement driver changes every mutable definition to
+external linkage, including available-external source witnesses. It thereby
+emits `init_mm` and revives its unused `init_top_pgt` dependency. Keeping that
+LLVM storage distinction restores `flush_tlb_one_user` in paired matching-image
+KVM loads; the before artifact exactly matches WK's failure and all 72
+code bytes remain identical. The entry is not executed; aggregate
+closure acceptance remains WK's containing run. Raw paired evidence and 194
+existing witness assertions are retained under
+`results/sc-initializer-witness-driver-20261014/`.
+
 [Later opaque assembly](../../experiments/u-imports/late-asm-witnesses-20261012.md)
 exposes another ordering counterexample: an early return can preserve an
 allocation on the first walk yet leave it retired when assembly appears after
