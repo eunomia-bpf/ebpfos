@@ -11,6 +11,8 @@ instructions remain equal through type lowering. This repairs the measurement
 input, not persistent pointer storage or real-caller closure. Raw:
 `results/v-vma-real-callers-20261013/native-input-scoped/`; no original execution.
 
+The [October 14 ACPI follow-up/CSV](../../experiments/v-verifier/OUTLINED-BYTE-WRITERS-20261014.md) exposes a different unsupported entry: host lowering describes the full unsigned-count domain as a fixed 4,294,967,295-byte output array, and the measurement driver requests that map span. No allocation or KVM load was attempted. A maximum source footprint does not establish the actual caller's count-dependent allocation; reducing the test buffer alone would not repair that contract. Selected source, commands and entry remain in `results/v-contract-regressions-20261014/acpi-current-diagnostic.tar.gz`.
+
 ## What happened
 
 The [2026-10-02 pointer graph](../history/toolchain-before-end-state/orphaned-bindings/p-entry-root/pointer-graph.md) found `hrtimer_active`'s first load inside an 80-byte map object, but its loaded pointer was still a verifier scalar and the next dereference rejected. The [entry-root diagnostic](../history/toolchain-before-end-state/component-entry-root/README.md) explicitly limits its bounded map roots: they do not establish Linux object identity, aliases, lifetime, synchronization or state equality. Raw: `results/p-root-pointer-20261002/` and `results/p-root-merge-20261002/`.
