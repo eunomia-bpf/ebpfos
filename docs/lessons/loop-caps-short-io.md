@@ -60,6 +60,17 @@ Minutes later [d33194b8](https://github.com/eunomia-bpf/ebpfos/commit/d33194b8d5
 
 ## Root cause
 
+The [October 14 counted-writer diagnostic/CSV](../../experiments/v-verifier/COUNTED-BYTE-WRITER-STOP-20261014.md)
+also exposes a stock-helper domain mismatch in the committed kernel source:
+`DYNPTR_MAX_SIZE` is 16,777,215 bytes, while the global pointer/count contract
+permits checked counts through 536,870,911. `bpf_dynptr_from_mem` returns
+`-E2BIG` and clears its result above the former limit. Replacing an indexed
+writer with this helper while ignoring its failure would lose source writes;
+adding the smaller limit would restrict the source domain rather than prove
+its original bound. This is source readback, with no dynptr lowering or
+execution. Both source files and extracted facts are compressed under
+`results/v-counted-byte-writer-20261014/helper-domain-*`.
+
 The source lowering and wrapper had incompatible caps. Inference: boundedness was achieved by changing externally visible progress rather than implementing the original operation in resumable steps.
 
 The October 1 recurrence came from duplicated producers: repairing the diagnostic source-provider wrapper left the package generator's wrapper unchanged. The October 2 failure was then an additional cap inside source lowering. All three layers needed review; matching a small request did not exercise them. [October 1 repair](https://github.com/eunomia-bpf/ebpfos/commit/a4f0b074), [October 2 control](../history/toolchain-before-end-state/retired-takeover/experiments/modules/char/large-read-summary.md).

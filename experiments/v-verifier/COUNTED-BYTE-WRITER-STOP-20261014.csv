@@ -5,3 +5,4 @@ acpi_ut_check_and_repair_ascii,previous saved WK stop,1,0,,,results/v-contract-r
 acpi_ut_check_and_repair_ascii,previous current host extent,1,0,0,,results/v-contract-regressions-20261014/acpi-current-diagnostic.tar.gz,fixed4294967295-byte requirement; no map allocation/load
 acpi_ut_check_and_repair_ascii,differential,1,0,,,,not executed: paired contract body rejects; zero BPF/native pairs
 acpi_ut_check_and_repair_ascii,candidate scope,1,0,,,results/v-counted-byte-writer-20261014/sources.tar.gz:try-pair.py,unlanded diagnostic only; explicit dst nonnull/size preconditions; no claim they were inferred from Linux callers
+stock helper extent domains,committed kernel source readback,1,0,,,results/v-counted-byte-writer-20261014/helper-domain-facts.json.gz,DYNPTR_MAX_SIZE=16777215; actual KVM global paired count umax=536870911; current source from_mem returns E2BIG and clears dynptr beyond its limit; no dynptr lowering/execution
