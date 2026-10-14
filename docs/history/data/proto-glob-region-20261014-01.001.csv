@@ -1,0 +1,367 @@
+member,line_in_preview,record,key,value
+proto-glob-region-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/1.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-glob-region-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-glob-region-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-glob-region-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-glob-region-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-glob-region-20261014-01/work/shape"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/0.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/source-extract.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=glob_match_str"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/selected.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/source-extract.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/source-extract.log.gz,1,field,func,"glob_match_str"","
+proto-glob-region-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/sources/glob-class-outlined-region/control.cpp"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/control""], ""rc"": 0}"
+proto-glob-region-20261014-01/control-build.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-glob-region-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-glob-region-20261014-01/work/shape"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-glob-region-20261014-01/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-glob-region-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-glob-region-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/ir-1.log.gz,295,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-glob-region-20261014-01/ir-1.log.gz,1045,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-glob-region-20261014-01/ir-1.log.gz,1081,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-glob-region-20261014-01/ir-1.log.gz,1116,observation,text,"!37 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-glob-region-20261014-01/ir-1.log.gz,1129,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-glob-region-20261014-01/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/2.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/stack-2.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-glob-region-20261014-01/work/shape"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/2.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/shape-2.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-glob-region-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv.length,16
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[3],host
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[5],4
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-glob-region-20261014-01/work/compiled-guest/initramfs.gz
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-glob-region-20261014-01/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-glob-region-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/sources/glob-class-outlined-region/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/report.log.gz,1,observation,text,"{""rc"": 0}"
+proto-glob-region-20261014-01/report.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/report.log.gz,2,observation,text,"{""cross_values"": 24, ""phis"": 49, ""generated_reloads"": 19, ""original_calls"": 2394, ""comparisons"": 4788, ""reads"": 168654, ""pending"": 77968, ""snapshots"": 82756, ""paired_records"": 41378, ""errors"": 0, ""measurements"": [{""variant"": 0, ""load_rc"": ""-7"", ""rejection"": ""The sequence of 8193 jumps is too complex."", ""instructions"": ""0"", ""jit_bytes"": ""0"", ""map_bytes"": ""0"", ""backend_stack_bytes"": 64, ""record_bytes"": 48, ""spills"": 0, ""cuts"": 0, ""processed"": 221196, ""limit"": 1000000, ""total_states"": 2200, ""peak_states"": 2200, ""independent_step"": 0, ""independent_class_span"": 0, ""cases"": 0, ""phase1"": 0, ""phase2"": 0, ""phase3"": 0, ""maximum_pending"": 0, ""reads"": 0, ""pending"": 0, ""errors"": 0, ""raw"": ""results/proto-glob-region-20261014-01""}, {""variant"": 1, ""load_rc"": ""0"", ""rejection"": """", ""instructions"": ""541"", ""jit_bytes"": ""3190"", ""map_bytes"": ""403520"", ""backend_stack_bytes"": 0, ""record_bytes"": 784, ""spills"": 92, ""cuts"": 3, ""processed"": 737, ""limit"": 1000000, ""total_states"": 39, ""peak_states"": 39, ""independent_step"": 1, ""independent_class_span"": 0, ""cases"": 2394, ""phase1"": 28806, ""phase2"": 2864, ""phase3"": 7314, ""maximum_pending"": 3633, ""reads"": 84327, ""pending"": 38984, ""errors"": 0, ""raw"": ""results/proto-glob-region-20261014-01""}, {""variant"": 2, ""load_rc"": ""0"", ""rejection"": """", ""instructions"": ""557"", ""jit_bytes"": ""3303"", ""map_bytes"": ""403520"", ""backend_stack_bytes"": 0, ""record_bytes"": 784, ""spills"": 92, ""cuts"": 3, ""processed"": 781, ""limit"": 1000000, ""total_states"": 45, ""peak_states"": 45, ""independent_step"": 1, ""independent_class_span"": 1, ""cases"": 2394, ""phase1"": 28806, ""phase2"": 2864, ""phase3"": 7314, ""maximum_pending"": 3633, ""reads"": 84327, ""pending"": 38984, ""errors"": 0, ""raw"": ""results/proto-glob-region-20261014-01""}], ""boundaries"": [{""phase"": ""1"", ""latch"": ""glob_match_str.bb.21"", ""header"": ""glob_match_str.bb.1"", ""native_taken_backedges"": 28806, ""jit_pending_returns"": 28806, ""raw"": ""results/proto-glob-region-20261014-01""}, {""phase"": ""2"", ""latch"": ""glob_match_str.bb.6"", ""header"": ""glob_match_str.bb.2"", ""native_taken_backedges"": 2864, ""jit_pending_returns"": 2864, ""raw"": ""results/proto-glob-region-20261014-01""}, {""phase"": ""3"", ""latch"": ""glob_match_str.bb.13"", ""header"": ""glob_match_str.bb.9"", ""native_taken_backedges"": 7314, ""jit_pending_returns"": 7314, ""raw"": ""results/proto-glob-region-20261014-01""}]}"
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,cross_values,24
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,phis,49
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,generated_reloads,19
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,original_calls,2394
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,comparisons,4788
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,reads,168654
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,pending,77968
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,snapshots,82756
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,paired_records,41378
+proto-glob-region-20261014-01/report.log.gz,2,json_log_field,errors,0
+proto-glob-region-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-glob-region-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/ir-0.log.gz,192,observation,text,"br i1 %0, label %invalid, label %capture, !dbg !126"
+proto-glob-region-20261014-01/ir-0.log.gz,397,observation,text,invalid:                                          ; preds = %guard
+proto-glob-region-20261014-01/ir-0.log.gz,420,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-glob-region-20261014-01/ir-0.log.gz,455,observation,text,"!37 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-glob-region-20261014-01/ir-0.log.gz,468,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-glob-region-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/0.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-glob-region-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-glob-region-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-glob-region-20261014-01/native-disassembly.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/native.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/native-disassembly.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[3],2435546
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-glob-region-20261014-01/work/native-guest/initramfs.gz
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-glob-region-20261014-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-glob-region-20261014-01/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/2.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/codegen-2.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-glob-region-20261014-01/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-glob-region-20261014-01/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[3],2435546
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-glob-region-20261014-01/work/compiled-guest/initramfs.gz
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-glob-region-20261014-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-glob-region-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/native.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-glob-region-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-glob-region-20261014-01/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-glob-region-20261014-01/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-glob-region-20261014-01/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-glob-region-20261014-01/context.json.gz,0,json,function,glob_match_str
+proto-glob-region-20261014-01/context.json.gz,0,json,native_set_plan,docs/native-set.md
+proto-glob-region-20261014-01/context.json.gz,0,json,scope,"Outline one finite multi-exit class region after unchanged three loop cuts; same record, reads and stores; no new operation, product rule or full batch"
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv.length,16
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[3],host
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[4],-smp
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[5],4
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[6],-m
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[7],1024
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-glob-region-20261014-01/work/native-guest/initramfs.gz
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[12],-append
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-glob-region-20261014-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-glob-region-20261014-01/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-glob-region-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/source.bc"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-glob-region-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/source-ir.log.gz,186,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-glob-region-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/sources/glob-class-outlined-region/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/shape""], ""rc"": 0}"
+proto-glob-region-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-glob-region-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-glob-region-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-glob-region-20261014-01/work/sources/glob-class-outlined-region/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-glob-region-20261014-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-glob-region-20261014-01/native-serial.log.gz,788,observation,text,PROTO_RESULTS_END
+proto-glob-region-20261014-01/native-host-guest.json.gz,0,json,returncode,0
+proto-glob-region-20261014-01/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-glob-region-20261014-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-glob-region-20261014-01/compiled-serial.log.gz,22082,observation,text,PROTO_RESULTS_END
+proto-glob-region-20261014-01/source-clean.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/selected.bc"", ""-o"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/source.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/source-clean.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/source-clean.log.gz,1,field,passes,"globaldce"","
+proto-glob-region-20261014-01/selection.json.gz,0,json,priority,/workspaces/repository/docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.function,glob_match_str
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.owner,U
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.paths_blocked,841
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.own_body_state,not admitted
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.kind,body
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.greedy_80,1
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.mandatory_80,1
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.closure_cause,
+proto-glob-region-20261014-01/selection.json.gz,0,json,blocker.closure_owner,
+proto-glob-region-20261014-01/selection.json.gz,0,json,question,"Outline the finite character-class span after loop cutting, sharing the unchanged record and returning an exit selector; prior generic cuts are controls."
+proto-glob-region-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-glob-region-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-glob-region-20261014-01/work/shape"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-glob-region-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-glob-region-20261014-01/ir-2.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/ir-2.log.gz,295,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-glob-region-20261014-01/ir-2.log.gz,612,observation,text,"switch i64 %class.exit, label %class.invalid.exit ["
+proto-glob-region-20261014-01/ir-2.log.gz,871,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-glob-region-20261014-01/ir-2.log.gz,886,observation,text,class.invalid.exit:                               ; preds = %class.span.call
+proto-glob-region-20261014-01/ir-2.log.gz,1142,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-glob-region-20261014-01/ir-2.log.gz,1177,observation,text,"!37 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-glob-region-20261014-01/ir-2.log.gz,1190,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-glob-region-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-glob-region-20261014-01/work/1.o""], ""rc"": 0}"
+proto-glob-region-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-glob-region-20261014-01/compiled/1-verifier.log.gz,2923,observation,text,processed 737 insns (limit 1000000) max_states_per_insn 1 total_states 39 peak_states 39 mark_read 0
+proto-glob-region-20261014-01/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+56+0
+proto-glob-region-20261014-01/compiled/0-verifier.log.gz,4,observation,text,processed 221196 insns (limit 1000000) max_states_per_insn 4 total_states 2200 peak_states 2200 mark_read 0
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,rows,4789
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns.length,18
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[15],column_16
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[16],column_17
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,columns[17],column_18
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-glob-region-20261014-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-glob-region-20261014-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-glob-region-20261014-01/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-glob-region-20261014-01/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,rows,4
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows.length,4
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-7
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][2],7
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][3],541
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][4],3190
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][5],403520
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][0],2
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][3],557
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][4],3303
+proto-glob-region-20261014-01/compiled/admission.csv.gz,0,json,small_rows[3][5],403520
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,columns.length,2
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,2
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],errors
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,2
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],4788
+proto-glob-region-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],0
+proto-glob-region-20261014-01/compiled/control.log.gz,63,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-glob-region-20261014-01/compiled/control.log.gz,77,observation,text,libbpf: prog 'glob_lookup_entry': BPF program load failed: -E2BIG
+proto-glob-region-20261014-01/compiled/control.log.gz,78,observation,text,libbpf: prog 'glob_lookup_entry': failed to load: -E2BIG
+proto-glob-region-20261014-01/compiled/control.log.gz,79,observation,text,libbpf: failed to load object '/0.o'
+proto-glob-region-20261014-01/compiled/control.log.gz,142,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-glob-region-20261014-01/compiled/control.log.gz,220,observation,text,"libbpf: object '2': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-glob-region-20261014-01/compiled/2-verifier.log.gz,3048,observation,text,processed 781 insns (limit 1000000) max_states_per_insn 1 total_states 45 peak_states 45 mark_read 0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,rows,2394
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns.length,13
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[0],id
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[1],kind
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[2],pattern_bytes
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[3],text_bytes
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[4],end
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[5],result
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[6],original
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[7],expected
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[8],reads
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[9],phase1
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[10],phase2
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[11],phase3
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,columns[12],errors
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,preface.length,0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,schema_known,true
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.0,128
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.1,1020
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.2,1024
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.3,80
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.4,36
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.5,36
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.6,10
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.7,30
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.8,24
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.kind.9,6
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.result.1,1217
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,counts.result.0,1177
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,outcomes.length,2394
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.pattern_bytes.count,2394
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.pattern_bytes.min,0.0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.pattern_bytes.max,1027.0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.pattern_bytes.sum,21556.0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.text_bytes.count,2394
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.text_bytes.min,0.0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.text_bytes.max,1024.0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,numeric.text_bytes.sum,8740.0
+proto-glob-region-20261014-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-glob-region-20261014-01/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-glob-region-20261014-01/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-glob-region-20261014-01/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-glob-region-20261014-01:artifact-counts,0,json,regular_files,81
+proto-glob-region-20261014-01:artifact-counts,0,json,member_bytes,6251516
+proto-glob-region-20261014-01:artifact-counts,0,json,extensions..gz,81

@@ -1,0 +1,505 @@
+member,line_in_preview,record,key,value
+proto-strnchr-return-stores-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/1.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-strnchr-return-stores-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-strnchr-return-stores-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-strnchr-return-stores-20261014-01/disassembly-2.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/tmp/px2-return-stores-2.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/disassembly-2.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/shape"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/0.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/source.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-strnchr-return-stores-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/sources/strnchr-return-spill-stores/control.cpp"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/control""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/control-build.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-strnchr-return-stores-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/shape"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-strnchr-return-stores-20261014-01/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,101,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,195,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,223,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,256,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-strnchr-return-stores-20261014-01/ir-1.log.gz,269,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-strnchr-return-stores-20261014-01/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/2.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/stack-2.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/shape"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/2.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/shape-2.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv.length,16
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[3],host
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[5],4
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/compiled-guest/initramfs.gz
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-strnchr-return-stores-20261014-01/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-strnchr-return-stores-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/sources/strnchr-return-spill-stores/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/report.log.gz,38,repeated_observation,occurrences,2
+proto-strnchr-return-stores-20261014-01/report.log.gz,38,repeated_observation,last_source_line,62
+proto-strnchr-return-stores-20261014-01/report.log.gz,1,observation,text,"{""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/report.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/report.log.gz,14,observation,text,"""processed"": 61461,"
+proto-strnchr-return-stores-20261014-01/report.log.gz,38,observation,text,"""processed"": 112,"
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,79,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !101"
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,123,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,129,observation,text,"switch i64 %4, label %invalid ["
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,157,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,190,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-strnchr-return-stores-20261014-01/ir-0.log.gz,203,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-strnchr-return-stores-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/0.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-strnchr-return-stores-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-strnchr-return-stores-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[3],2442688
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/native-guest/initramfs.gz
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-strnchr-return-stores-20261014-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-strnchr-return-stores-20261014-01/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/2.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/codegen-2.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-strnchr-return-stores-20261014-01/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-strnchr-return-stores-20261014-01/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-strnchr-return-stores-20261014-01/source-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/shape"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/source-reduction.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[3],2442688
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/compiled-guest/initramfs.gz
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-strnchr-return-stores-20261014-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-strnchr-return-stores-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/native.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-strnchr-return-stores-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-strnchr-return-stores-20261014-01/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-strnchr-return-stores-20261014-01/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-strnchr-return-stores-20261014-01/context.json.gz,0,json,source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+proto-strnchr-return-stores-20261014-01/context.json.gz,0,json,function,strnchr
+proto-strnchr-return-stores-20261014-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-strnchr-return-stores-20261014-01/context.json.gz,0,json,scope,Same cut/layout/SSA loads; commit the final private return-PHI spill at pending/completion boundaries; no new operation or full batch
+proto-strnchr-return-stores-20261014-01/disassembly-1.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/tmp/px2-return-stores-1.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/disassembly-1.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv.length,16
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[3],host
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[4],-smp
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[5],4
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[6],-m
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[7],1024
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/native-guest/initramfs.gz
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[12],-append
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-strnchr-return-stores-20261014-01/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-strnchr-return-stores-20261014-01/source-extraction.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=strnchr"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/original.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/source-extraction.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/source-extraction.log.gz,1,field,func,"strnchr"","
+proto-strnchr-return-stores-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/source.bc"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/source-ir.log.gz,39,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-strnchr-return-stores-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/sources/strnchr-return-spill-stores/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/shape""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-strnchr-return-stores-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-strnchr-return-stores-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/sources/strnchr-return-spill-stores/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-strnchr-return-stores-20261014-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strnchr-return-stores-20261014-01/native-serial.log.gz,599,observation,text,PROTO_RESULTS_END
+proto-strnchr-return-stores-20261014-01/native-host-guest.json.gz,0,json,returncode,0
+proto-strnchr-return-stores-20261014-01/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-strnchr-return-stores-20261014-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-strnchr-return-stores-20261014-01/compiled-serial.log.gz,38661,observation,text,PROTO_RESULTS_END
+proto-strnchr-return-stores-20261014-01/report-disassembly-1.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""-""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/report-disassembly-1.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/report-disassembly-2.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""-""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/report-disassembly-2.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T184705Z-busybox-worklist
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.function,strnchr
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.owner,U
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.paths_blocked,841
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.own_body_state,not admitted
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.kind,body
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.greedy_80,1
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.mandatory_80,1
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.closure_cause,
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,row.closure_owner,
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,previous,Generic cut and local SSA loads already measured
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,question,"Sink a repeated return-PHI spill store to active publication boundaries, preserving every returned record"
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,original_admission_gain,0
+proto-strnchr-return-stores-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-strnchr-return-stores-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/shape"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,101,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,194,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,223,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,256,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-strnchr-return-stores-20261014-01/ir-2.log.gz,269,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-strnchr-return-stores-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-strnchr-return-stores-20261014-01/work/1.o""], ""rc"": 0}"
+proto-strnchr-return-stores-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-strnchr-return-stores-20261014-01/compiled/1-verifier.log.gz,473,observation,text,stack depth 0+0+0
+proto-strnchr-return-stores-20261014-01/compiled/1-verifier.log.gz,474,observation,text,processed 112 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+proto-strnchr-return-stores-20261014-01/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+8+0
+proto-strnchr-return-stores-20261014-01/compiled/0-verifier.log.gz,4,observation,text,processed 61461 insns (limit 1000000) max_states_per_insn 4 total_states 826 peak_states 826 mark_read 0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,rows,2008
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns.length,20
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[0],variant
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[1],id
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[2],count
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[3],start
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[4],pattern
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[5],target
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[6],early
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[7],result
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[8],oracle
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[9],reads
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[10],calls
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[11],pending
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[12],trace_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[13],input_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[14],result_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[15],access_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[16],done_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[17],invalid_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[18],test_run_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,columns[19],pending_result_errors
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,header_recognized,true
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,schema_known,true
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,schema_source,named header
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.0,630
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967296,48
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967303,48
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967297,12
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967304,12
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967302,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967309,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967310,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967317,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967311,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967318,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967312,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967319,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967326,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967333,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967327,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967334,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967328,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967335,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967422,20
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967415,18
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967429,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967423,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967430,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967424,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967431,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967806,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967813,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967807,12
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967814,12
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967808,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967815,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294969342,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294969349,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294969343,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294969350,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294969344,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294969351,2
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967299,548
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967331,542
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967307,8
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967313,10
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967425,10
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967320,10
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4294967432,10
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.result_errors.0,2008
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,counts.pending_result_errors.0,2008
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,outcomes.length,2008
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.count.count,2008
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.count.min,0.0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.count.max,1.8446744073709552e+19
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.count.sum,1.1068046449379693e+21
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.count,2008
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.min,3.0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.max,2052.0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.sum,196728.0
+proto-strnchr-return-stores-20261014-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-strnchr-return-stores-20261014-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-strnchr-return-stores-20261014-01/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-strnchr-return-stores-20261014-01/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,rows,3
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns[0],variant
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns[1],rc
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns[2],errno
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns[3],instructions
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns[4],jit_bytes
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,columns[5],map_bytes
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,header_recognized,true
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,schema_known,true
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,schema_source,named header
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.count,3
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.min,0.0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.max,516.0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.sum,1030.0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.count,3
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.min,0.0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.max,74768.0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.sum,149536.0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][0],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][1],-7
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][2],7
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][3],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][4],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][5],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][0],1
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][3],97
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][4],516
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][5],74768
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][0],2
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][3],97
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][4],514
+proto-strnchr-return-stores-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][5],74768
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],2008
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-strnchr-return-stores-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-strnchr-return-stores-20261014-01/compiled/control.log.gz,43,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-strnchr-return-stores-20261014-01/compiled/control.log.gz,49,observation,text,libbpf: prog 'search_entry': BPF program load failed: -E2BIG
+proto-strnchr-return-stores-20261014-01/compiled/control.log.gz,50,observation,text,libbpf: prog 'search_entry': failed to load: -E2BIG
+proto-strnchr-return-stores-20261014-01/compiled/control.log.gz,51,observation,text,libbpf: failed to load object '/0.o'
+proto-strnchr-return-stores-20261014-01/compiled/control.log.gz,94,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-strnchr-return-stores-20261014-01/compiled/control.log.gz,142,observation,text,"libbpf: object '2': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-strnchr-return-stores-20261014-01/compiled/2-verifier.log.gz,473,observation,text,stack depth 0+0+0
+proto-strnchr-return-stores-20261014-01/compiled/2-verifier.log.gz,474,observation,text,processed 112 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,rows,1004
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns.length,12
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[0],id
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[1],count
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[2],start
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[3],pattern
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[4],target
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[5],early
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[6],result
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[7],traced_result
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[8],model
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[9],reads
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[10],errors
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,columns[11],input_errors
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,preface.length,0
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,schema_known,true
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.0,315
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967296,24
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967303,24
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967297,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967304,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967302,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967309,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967310,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967317,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967311,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967318,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967312,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967319,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967326,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967333,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967327,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967334,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967328,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967335,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967422,10
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967415,9
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967429,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967423,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967430,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967424,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967431,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967806,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967813,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967807,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967814,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967808,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967815,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294969342,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294969349,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294969343,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294969350,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294969344,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294969351,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967299,274
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967331,271
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967307,4
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967313,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967425,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967320,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.result.4294967432,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.0,315
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967296,24
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967303,24
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967297,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967304,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967302,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967309,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967310,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967317,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967311,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967318,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967312,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967319,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967326,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967333,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967327,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967334,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967328,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967335,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967422,10
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967415,9
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967429,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967423,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967430,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967424,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967431,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967806,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967813,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967807,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967814,6
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967808,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967815,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294969342,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294969349,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294969343,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294969350,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294969344,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294969351,1
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967299,274
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967331,271
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967307,4
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967313,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967425,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967320,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4294967432,5
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,outcomes.length,1004
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,numeric.count.count,1004
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,numeric.count.min,0.0
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,numeric.count.max,1.8446744073709552e+19
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,numeric.count.sum,5.534023224689847e+20
+proto-strnchr-return-stores-20261014-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-strnchr-return-stores-20261014-01/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-strnchr-return-stores-20261014-01/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-strnchr-return-stores-20261014-01/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-strnchr-return-stores-20261014-01:artifact-counts,0,json,regular_files,84
+proto-strnchr-return-stores-20261014-01:artifact-counts,0,json,member_bytes,9015439
+proto-strnchr-return-stores-20261014-01:artifact-counts,0,json,extensions..gz,84

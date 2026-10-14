@@ -1,0 +1,127 @@
+member,line_in_preview,record,key,value
+p-build-retirement-20261014/input-readback.json.gz,0,json,.length,120
+p-build-retirement-20261014/publication-local.json.gz,0,json,commit,5c4de8919ab139096479ffaa8fc7b91a9698a32d
+p-build-retirement-20261014/publication-local.json.gz,0,json,parent,428cdf21e749e7f396a1c7c2e173e491d443a42e
+p-build-retirement-20261014/publication-local.json.gz,0,json,pathspecs.length,5
+p-build-retirement-20261014/publication-local.json.gz,0,json,pathspecs[0],experiments/p-asm-files/build-retirement-20261014.md
+p-build-retirement-20261014/publication-local.json.gz,0,json,pathspecs[1],experiments/p-asm-files/build-retirement-20261014.csv
+p-build-retirement-20261014/publication-local.json.gz,0,json,pathspecs[2],experiments/p-asm-files/build-retirement-20261014-summary.csv
+p-build-retirement-20261014/publication-local.json.gz,0,json,pathspecs[3],experiments/p-asm-files/STATUS.md
+p-build-retirement-20261014/publication-local.json.gz,0,json,pathspecs[4],docs/lessons/disk-pressure.md
+p-build-retirement-20261014/publication-local.json.gz,0,json,foreign_work_preserved,true
+p-build-retirement-20261014/summary.json.gz,0,json,before,19
+p-build-retirement-20261014/summary.json.gz,0,json,retired,17
+p-build-retirement-20261014/summary.json.gz,0,json,remaining.length,2
+p-build-retirement-20261014/summary.json.gz,0,json,remaining[0],p-native-binding-bulk-20261014
+p-build-retirement-20261014/summary.json.gz,0,json,remaining[1],p-native-record-abi-20261014
+p-build-retirement-20261014/summary.json.gz,0,json,queued_file_reads,120
+p-build-retirement-20261014/summary.json.gz,0,json,new_compiler_calls,0
+p-build-retirement-20261014/summary.json.gz,0,json,new_kvm_calls,0
+p-build-retirement-20261014/summary.json.gz,0,json,canonical_data_copied,false
+p-build-retirement-20261014/summary.json.gz,0,json,raw_deleted,false
+p-build-retirement-20261014/actions.json.gz,0,json,.length,17
+p-build-retirement-20261014/actions.json.gz,0,json,[0].tree,p-formatted-bindings-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[0].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[0].retained,.build/wk-whole-kernel/native-inputs/p-formatted-bindings-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[0].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[0].old_allocated_bytes,413249536
+p-build-retirement-20261014/actions.json.gz,0,json,[0].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[1].tree,p-formatted-prefix-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[1].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[1].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[1].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[1].old_allocated_bytes,418512896
+p-build-retirement-20261014/actions.json.gz,0,json,[1].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[2].tree,p-native-adapter-compose-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[2].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[2].retained,.build/wk-whole-kernel/native-inputs/p-native-adapter-compose-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[2].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[2].old_allocated_bytes,423133184
+p-build-retirement-20261014/actions.json.gz,0,json,[2].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[3].tree,p-native-assembly-frontier-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[3].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[3].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[3].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[3].old_allocated_bytes,8392704
+p-build-retirement-20261014/actions.json.gz,0,json,[3].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[4].tree,p-native-hardware-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[4].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[4].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[4].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[4].old_allocated_bytes,415965184
+p-build-retirement-20261014/actions.json.gz,0,json,[4].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[5].tree,p-native-live-retain-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[5].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[5].retained,.build/wk-whole-kernel/native-inputs/p-native-live-retain-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[5].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[5].old_allocated_bytes,420823040
+p-build-retirement-20261014/actions.json.gz,0,json,[5].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[6].tree,p-native-next-layer-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[6].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[6].retained,.build/wk-whole-kernel/native-inputs/p-native-next-layer-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[6].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[6].old_allocated_bytes,418234368
+p-build-retirement-20261014/actions.json.gz,0,json,[6].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[7].tree,p-native-retain-frontier-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[7].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[7].retained,.build/wk-whole-kernel/native-inputs/p-native-retain-frontier-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[7].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[7].old_allocated_bytes,1395003392
+p-build-retirement-20261014/actions.json.gz,0,json,[7].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[8].tree,p-native-retained-aliases-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[8].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[8].retained,.build/wk-whole-kernel/native-inputs/p-native-retained-aliases-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[8].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[8].old_allocated_bytes,424390656
+p-build-retirement-20261014/actions.json.gz,0,json,[8].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[9].tree,p-native-source-alias-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[9].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[9].retained,.build/wk-whole-kernel/native-inputs/p-native-source-alias-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[9].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[9].old_allocated_bytes,434700288
+p-build-retirement-20261014/actions.json.gz,0,json,[9].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[10].tree,p-native-source-frontier-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[10].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[10].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[10].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[10].old_allocated_bytes,807718912
+p-build-retirement-20261014/actions.json.gz,0,json,[10].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[11].tree,p-native-strict-frontier-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[11].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[11].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[11].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[11].old_allocated_bytes,397791232
+p-build-retirement-20261014/actions.json.gz,0,json,[11].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[12].tree,p-native-unused-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[12].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[12].retained,.build/wk-whole-kernel/native-inputs/p-native-unused-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[12].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[12].old_allocated_bytes,420950016
+p-build-retirement-20261014/actions.json.gz,0,json,[12].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[13].tree,p-native-unused-followup-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[13].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[13].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[13].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[13].old_allocated_bytes,398204928
+p-build-retirement-20261014/actions.json.gz,0,json,[13].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[14].tree,p-remaining-bindings-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[14].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[14].retained,.build/wk-whole-kernel/native-inputs/p-remaining-bindings-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[14].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[14].old_allocated_bytes,410595328
+p-build-retirement-20261014/actions.json.gz,0,json,[14].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[15].tree,p-trace-bindings-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[15].action,retired build; WK input alias
+p-build-retirement-20261014/actions.json.gz,0,json,[15].retained,.build/wk-whole-kernel/native-inputs/p-trace-bindings-bulk-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[15].retained_files,4
+p-build-retirement-20261014/actions.json.gz,0,json,[15].old_allocated_bytes,414117888
+p-build-retirement-20261014/actions.json.gz,0,json,[15].inputs_unchanged,true
+p-build-retirement-20261014/actions.json.gz,0,json,[16].tree,p-unified-native-20261014
+p-build-retirement-20261014/actions.json.gz,0,json,[16].action,deleted obsolete build
+p-build-retirement-20261014/actions.json.gz,0,json,[16].retained,
+p-build-retirement-20261014/actions.json.gz,0,json,[16].retained_files,0
+p-build-retirement-20261014/actions.json.gz,0,json,[16].old_allocated_bytes,404361216
+p-build-retirement-20261014/actions.json.gz,0,json,[16].inputs_unchanged,true
+p-build-retirement-20261014:artifact-counts,0,json,regular_files,7
+p-build-retirement-20261014:artifact-counts,0,json,member_bytes,7194
+p-build-retirement-20261014:artifact-counts,0,json,extensions..gz,7

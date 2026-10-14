@@ -1,0 +1,996 @@
+member,line_in_preview,record,key,value
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,rows,136141
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,columns.length,4
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,columns[0],function
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,columns[1],btf_id
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,columns[2],offset
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,columns[3],size
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,malformed_rows,0
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,header_recognized,true
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,preface.length,0
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,schema_known,true
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,schema_source,named header
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,outcomes.length,0
+sc-global-read-regressions-20261014b/field-authority.tsv.gz,0,json,small_rows.length,0
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.rc,-2
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.errno,2
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.stage,open
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.load_instructions,0
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.global_functions,0
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.verifier_log_capacity,8388608
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.verifier_log_bytes,0
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.verifier_log_full,false
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.verifier_log_level,2
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.verifier_log,
+sc-global-read-regressions-20261014b/load-results.json.gz,0,json,3297.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'disable_freq_invariance_workfn': -2
+"
+sc-global-read-regressions-20261014b/archive.json.gz,0,json,archive,results/sc-global-read-regressions-20261014b/evidence.tar.gz
+sc-global-read-regressions-20261014b/archive.json.gz,0,json,bytes,48091548
+sc-global-read-regressions-20261014b/archive.json.gz,0,json,sha256,3d488a3af38a689ffb164d5869f3fffcd2aef83f0b43c23f946677c392c66504
+sc-global-read-regressions-20261014b/archive.json.gz,0,json,key_data_sha256,284a1d4aeb94a7f10c0d20eec86d7e9cb45c345d98233b65fd19f89ef7bbc87a
+sc-global-read-regressions-20261014b/archive.json.gz,0,json,canonical_assets_copied,false
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,rows,28
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns.length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[0],column_1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[1],column_2
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[2],column_3
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[3],column_4
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[4],column_5
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[5],column_6
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[6],column_7
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[7],column_8
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[8],column_9
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[9],column_10
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[10],column_11
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[11],column_12
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[12],column_13
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[13],column_14
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[14],column_15
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[15],column_16
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[16],column_17
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,columns[17],column_18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,malformed_rows,0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,header_recognized,false
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,preface.length,0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,schema_known,false
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,schema_source,unknown
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,outcomes.length,0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows.length,28
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][0],record
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][1],function_or_group
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][2],size
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][3],preceding_compilation_loss
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][4],baseline_compiled
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][5],candidate_compiled
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][6],baseline_stage
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][7],candidate_stage
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][8],CORE_ancestors
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][9],image_ancestors
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][10],BusyBox_ancestors
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][11],baseline_diagnostic
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][12],candidate_diagnostic
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][13],own_body_verdict
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][14],load_stage
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][15],load_rc
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][16],new_admissions
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[0][17],differential
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][0],group
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][1],final initializer liveness
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][2],24
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][3],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][4],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][5],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][6],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][7],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][11],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][12],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][13],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[1][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][1],__flush_smp_call_function_queue
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][11],LLVM ERROR: native function __traceiter_csd_function_entry: unmaterialized native function address in global initializer __SCK__tp_func_csd_function_entry
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][12],LLVM ERROR: native function __traceiter_csd_function_entry: unmaterialized native function address in global initializer __SCK__tp_func_csd_function_entry
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[2][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][1],__smp_call_single_queue
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][11],LLVM ERROR: native function native_stop_other_cpus: unmaterialized native function address in global initializer smp_ops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][12],LLVM ERROR: native function native_stop_other_cpus: unmaterialized native function address in global initializer smp_ops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[3][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][1],__x64_sys_prctl
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][3],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][8],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][9],3
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][10],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][11],LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __SCK__tp_func_task_prctl_unknown
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][12],LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __SCK__tp_func_task_prctl_unknown
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[4][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][1],_install_special_mapping
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][11],LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][12],LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[5][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][1],anon_pipe_write
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][11],LLVM ERROR: native function anon_pipe_buf_try_steal: unmaterialized native function address in global initializer anon_pipe_buf_ops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][12],LLVM ERROR: native function anon_pipe_buf_try_steal: unmaterialized native function address in global initializer anon_pipe_buf_ops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[6][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][1],arch_scale_freq_tick
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][3],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][5],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][7],compiled
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][11],LLVM ERROR: native function __traceiter_read_msr: unmaterialized native function address in global initializer __tracepoint_read_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][12],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][13],not_checked
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][14],open
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][15],-2
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[7][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][1],copy_fpstate_to_sigframe
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][11],LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __SCK__tp_func_x86_fpu_regs_activated
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][12],LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __SCK__tp_func_x86_fpu_regs_activated
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[8][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][1],copy_process
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][11],LLVM ERROR: native function __traceiter_task_newtask: unmaterialized native function address in global initializer __SCK__tp_func_task_newtask
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][12],LLVM ERROR: native function __traceiter_task_newtask: unmaterialized native function address in global initializer __SCK__tp_func_task_newtask
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[9][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][1],create_elf_tables
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][8],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][9],4
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][10],2
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][11],LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __SCK__tp_func_mmap_lock_start_locking
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][12],LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __SCK__tp_func_mmap_lock_start_locking
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[10][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][1],do_arch_prctl_64
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][11],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][12],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[11][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][1],exit_tasks_rcu_finish
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][3],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][11],LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][12],LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[12][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][1],exit_tasks_rcu_start
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][3],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][11],LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][12],LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[13][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][1],flush_tlb_func
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][11],LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][12],LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[14][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][1],fpu__clear_user_states
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][11],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][12],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[15][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][1],fpu__restore_sig
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][8],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][9],4
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][10],2
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][11],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][12],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[16][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][1],memory_open
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][8],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][9],3
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][10],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][11],LLVM ERROR: native function copy_splice_read: unmaterialized native function address in global initializer zero_fops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][12],LLVM ERROR: native function copy_splice_read: unmaterialized native function address in global initializer zero_fops
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[17][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][1],pick_next_task_fair
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][11],LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][12],LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[18][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][1],proc_pid_instantiate
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][3],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][11],LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][12],LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[19][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][1],proc_tgid_base_lookup
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][11],LLVM ERROR: native function proc_pid_status: unmaterialized native function address in global initializer tgid_base_stuff
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][12],LLVM ERROR: native function proc_pid_status: unmaterialized native function address in global initializer tgid_base_stuff
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[20][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][1],psmouse_apply_defaults
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][3],True
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][8],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][9],27
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][10],4
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][11],LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][12],LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[21][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][1],psmouse_try_protocol
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][8],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][9],27
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][10],4
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][11],LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][12],LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[22][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][1],restore_fpregs_from_fpstate
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][11],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][12],LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[23][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][1],sched_fork
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][11],LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][12],LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[24][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][0],function
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][1],switch_mm_irqs_off
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][2],1
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][3],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][4],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][5],False
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][6],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][7],types
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][8],1576
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][9],14856
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][10],838
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][11],LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][12],LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][13],not_remeasured
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[25][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][0],host control
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][1],native import controls
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][2],122
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][3],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][4],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][5],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][6],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][7],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][8],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][9],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][10],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][11],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][12],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][13],not applicable
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[26][17],not run
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27].length,18
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][0],host control
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][1],initializer assertions
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][2],194
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][3],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][4],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][5],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][6],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][7],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][8],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][9],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][10],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][11],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][12],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][13],not applicable
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][14],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][15],
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][16],0
+sc-global-read-regressions-20261014b/key-data.csv.gz,0,json,small_rows[27][17],not run
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,.length,1
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].function,arch_scale_freq_tick
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].id,1648
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].load_id,3297
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].arm,candidate
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].rc,-2
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].message,
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].errno,2
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].stage,open
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].load_instructions,0
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].global_functions,0
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_log_capacity,8388608
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_log_bytes,0
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_log_full,false
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_log_level,2
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_log,
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'disable_freq_invariance_workfn': -2
+"
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].global_root_verified,false
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].admitted,false
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].stock_verifier_attempted,false
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verification,libbpf_failure
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_message,libbpf: failed to find BTF for extern 'disable_freq_invariance_workfn': -2
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_instruction,null
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].verifier_class,unresolved_symbol
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].load_verification,libbpf_failure
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].load_verifier_message,libbpf: failed to find BTF for extern 'disable_freq_invariance_workfn': -2
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].load_verifier_instruction,null
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].load_verifier_class,unresolved_symbol
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].subprogram_verdicts.length,0
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].failed_subprogram,null
+sc-global-read-regressions-20261014b/verdicts.json.gz,0,json,[0].own_body_verdict,not_checked
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,scope,24
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,preceding_compilation_losses,6
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,newly_compiled.length,1
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,newly_compiled[0],arch_scale_freq_tick
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,remaining_compilation_losses,5
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,new_admissions,0
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,KVM_loads,1
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,verifier_attempted,false
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,next_barrier,missing extern disable_freq_invariance_workfn
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,unchanged_first_failures,23
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,differential_executed,false
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,entries_executed,false
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,native_controls,122
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,initializer_assertions,194
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.image.group,14856
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.image.newly_compiled_sources,14856
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.image.roots,20965
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.CORE.group,1576
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.CORE.newly_compiled_sources,1576
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.CORE.roots,1924
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.BusyBox.group,838
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.BusyBox.newly_compiled_sources,838
+sc-global-read-regressions-20261014b/summary.json.gz,0,json,reach.BusyBox.roots,1012
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,.length,24
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].function,__flush_smp_call_function_queue
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].id,6714
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].baseline.diagnostic,LLVM ERROR: native function __traceiter_csd_function_entry: unmaterialized native function address in global initializer __SCK__tp_func_csd_function_entry
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[0].candidate.diagnostic,LLVM ERROR: native function __traceiter_csd_function_entry: unmaterialized native function address in global initializer __SCK__tp_func_csd_function_entry
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].function,__smp_call_single_queue
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].id,6711
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].baseline.diagnostic,LLVM ERROR: native function native_stop_other_cpus: unmaterialized native function address in global initializer smp_ops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[1].candidate.diagnostic,LLVM ERROR: native function native_stop_other_cpus: unmaterialized native function address in global initializer smp_ops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].function,__x64_sys_prctl
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].id,3326
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].baseline.diagnostic,LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __SCK__tp_func_task_prctl_unknown
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[2].candidate.diagnostic,LLVM ERROR: native function __traceiter_task_prctl_unknown: unmaterialized native function address in global initializer __SCK__tp_func_task_prctl_unknown
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].function,_install_special_mapping
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].id,12084
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].baseline.diagnostic,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[3].candidate.diagnostic,LLVM ERROR: native function special_mapping_close: unmaterialized native function address in global initializer special_mapping_vmops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].function,anon_pipe_write
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].id,13060
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].baseline.diagnostic,LLVM ERROR: native function anon_pipe_buf_try_steal: unmaterialized native function address in global initializer anon_pipe_buf_ops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[4].candidate.diagnostic,LLVM ERROR: native function anon_pipe_buf_try_steal: unmaterialized native function address in global initializer anon_pipe_buf_ops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].function,arch_scale_freq_tick
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].id,1648
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].baseline.diagnostic,LLVM ERROR: native function __traceiter_read_msr: unmaterialized native function address in global initializer __tracepoint_read_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].candidate.compiled,true
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].candidate.stage,compiled
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].candidate.rc,0
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[5].candidate.diagnostic,
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].function,copy_fpstate_to_sigframe
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].id,1371
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].baseline.diagnostic,LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __SCK__tp_func_x86_fpu_regs_activated
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[6].candidate.diagnostic,LLVM ERROR: native function __traceiter_x86_fpu_regs_activated: unmaterialized native function address in global initializer __SCK__tp_func_x86_fpu_regs_activated
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].function,copy_process
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].id,2738
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].baseline.diagnostic,LLVM ERROR: native function __traceiter_task_newtask: unmaterialized native function address in global initializer __SCK__tp_func_task_newtask
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[7].candidate.diagnostic,LLVM ERROR: native function __traceiter_task_newtask: unmaterialized native function address in global initializer __SCK__tp_func_task_newtask
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].function,create_elf_tables
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].id,14416
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].baseline.diagnostic,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __SCK__tp_func_mmap_lock_start_locking
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[8].candidate.diagnostic,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __SCK__tp_func_mmap_lock_start_locking
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].function,do_arch_prctl_64
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].id,744
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].baseline.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[9].candidate.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].function,exit_tasks_rcu_finish
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].id,5720
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].baseline.diagnostic,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[10].candidate.diagnostic,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].function,exit_tasks_rcu_start
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].id,5719
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].baseline.diagnostic,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[11].candidate.diagnostic,LLVM ERROR: native function rcu_tasks_wait_gp: unmaterialized native function address in global initializer rcu_tasks
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].function,flush_tlb_func
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].id,2515
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].baseline.diagnostic,LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[12].candidate.diagnostic,LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].function,fpu__clear_user_states
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].id,1358
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].baseline.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[13].candidate.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].function,fpu__restore_sig
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].id,1373
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].baseline.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[14].candidate.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].function,memory_open
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].id,18359
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].baseline.diagnostic,LLVM ERROR: native function copy_splice_read: unmaterialized native function address in global initializer zero_fops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[15].candidate.diagnostic,LLVM ERROR: native function copy_splice_read: unmaterialized native function address in global initializer zero_fops
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].function,pick_next_task_fair
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].id,4457
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].baseline.diagnostic,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[16].candidate.diagnostic,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].function,proc_pid_instantiate
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].id,14578
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].baseline.diagnostic,LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[17].candidate.diagnostic,LLVM ERROR: native function proc_tgid_base_readdir: unmaterialized native function address in global initializer proc_tgid_base_operations
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].function,proc_tgid_base_lookup
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].id,14579
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].baseline.diagnostic,LLVM ERROR: native function proc_pid_status: unmaterialized native function address in global initializer tgid_base_stuff
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[18].candidate.diagnostic,LLVM ERROR: native function proc_pid_status: unmaterialized native function address in global initializer tgid_base_stuff
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].function,psmouse_apply_defaults
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].id,19440
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].baseline.diagnostic,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[19].candidate.diagnostic,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].function,psmouse_try_protocol
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].id,19442
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].baseline.diagnostic,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[20].candidate.diagnostic,LLVM ERROR: native function alps_init: unmaterialized native function address in global initializer psmouse_protocols
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].function,restore_fpregs_from_fpstate
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].id,1344
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].baseline.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[21].candidate.diagnostic,LLVM ERROR: native function __traceiter_write_msr: unmaterialized native function address in global initializer __SCK__tp_func_write_msr
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].function,sched_fork
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].id,4385
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].baseline.diagnostic,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[22].candidate.diagnostic,LLVM ERROR: native function pick_task_fair: unmaterialized native function address in global initializer fair_sched_class
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].function,switch_mm_irqs_off
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].id,2502
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].baseline.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].baseline.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].baseline.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].baseline.diagnostic,LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].candidate.compiled,false
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].candidate.stage,types
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].candidate.rc,-6
+sc-global-read-regressions-20261014b/pairs.json.gz,0,json,[23].candidate.diagnostic,LLVM ERROR: native function __traceiter_tlb_flush: unmaterialized native function address in global initializer __SCK__tp_func_tlb_flush
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,commit,463b50bc2826ae05b9d1f16112dd5bbdeec46702
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,prior_head,db2cbc7babb070b46d0f0112406d31977812f2ad
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths.length,8
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[1],docs/lessons/frozen-compiler-header-layout.md
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[2],docs/lessons/used-initializer-code-dependencies.md
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.csv
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[5],tools/componentizer/btf_type_pass.cpp
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[6],tools/componentizer/native_set/initializer_references.h
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,paths[7],tools/componentizer/native_set/test_native_set.py
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,1ce56fc4fb354cccb2f5355ca2b2c5ff9b16a68ce354416f272909455776e2c6
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/initializer_references.h,36a086b9b95548ad36a190fe54855a168585fb3472af36b89443b454b02722f3
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_native_set.py,e76aba11c2f2328361f766cfdc8fc145276dc1f33777bfc730cec933dbb36c30
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.docs/lessons/used-initializer-code-dependencies.md,53d94649c9167095b47b2e1857f25be67015ab03f4878ff662d08532b796a912
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.docs/lessons/frozen-compiler-header-layout.md,22ec4ab63c4bcbaee9596c1ed5f6620a5ef96a8c595b4429aea5225fb830c9d6
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,763167e8d16f76a06a3c6c55aa9b53be2a414887facf87d7a34da59975d29bdb
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md,8a1f42215e03414704e63fca6b670e225ee3aeda27be5fd79c82547bc70e65bc
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.csv,284a1d4aeb94a7f10c0d20eec86d7e9cb45c345d98233b65fd19f89ef7bbc87a
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-global-read-regressions-20261014b/parent-publication.json.gz,0,json,kernel_gitlink,afcb9745d94aecc2c106f8908342d2ff27172d3b
+sc-global-read-regressions-20261014b/push.json.gz,0,json,argv.length,4
+sc-global-read-regressions-20261014b/push.json.gz,0,json,argv[0],git
+sc-global-read-regressions-20261014b/push.json.gz,0,json,argv[1],push
+sc-global-read-regressions-20261014b/push.json.gz,0,json,argv[2],origin
+sc-global-read-regressions-20261014b/push.json.gz,0,json,argv[3],main
+sc-global-read-regressions-20261014b/push.json.gz,0,json,rc,0
+sc-global-read-regressions-20261014b/push.json.gz,0,json,stdout,
+sc-global-read-regressions-20261014b/push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   db2cbc7ba..2a719ddbe  main -> main
+"
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,commit,463b50bc2826ae05b9d1f16112dd5bbdeec46702
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,pushed,true
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited.length,8
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[0],docs/implementation.md
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[1],docs/lessons/frozen-compiler-header-layout.md
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[2],docs/lessons/used-initializer-code-dependencies.md
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[3],experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.csv
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[4],experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[5],tools/componentizer/btf_type_pass.cpp
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[6],tools/componentizer/native_set/initializer_references.h
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,archive_to_commit_paths_audited[7],tools/componentizer/native_set/test_native_set.py
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,foreign_index_entries_preserved,true
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,foreign_lesson_hunks_excluded,true
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,implementation_SC_row_equal,true
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,key_data_bytes,9229
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,retired_build,.build/sc-global-read-regressions-20261014b
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,compressed_raw_retained,true
+sc-global-read-regressions-20261014b/retired.json.gz,0,json,build_removed,true
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,final_KVM_triplets_audited,1
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.scope,24
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.preceding_compilation_losses,6
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.newly_compiled.length,1
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.newly_compiled[0],arch_scale_freq_tick
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.remaining_compilation_losses,5
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.new_admissions,0
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.KVM_loads,1
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.verifier_attempted,false
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.next_barrier,missing extern disable_freq_invariance_workfn
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.unchanged_first_failures,23
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.differential_executed,false
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.entries_executed,false
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.native_controls,122
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.initializer_assertions,194
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.image.group,14856
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.image.newly_compiled_sources,14856
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.image.roots,20965
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.CORE.group,1576
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.CORE.newly_compiled_sources,1576
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.CORE.roots,1924
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.BusyBox.group,838
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.BusyBox.newly_compiled_sources,838
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,summary.reach.BusyBox.roots,1012
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,current_source.revision,17c8d00fe4f60d22773a216fdf97debf2b36d644
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,current_source.overlay.tools/componentizer/btf_type_pass.cpp,1ce56fc4fb354cccb2f5355ca2b2c5ff9b16a68ce354416f272909455776e2c6
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,current_source.overlay.tools/componentizer/native_set/initializer_references.h,36a086b9b95548ad36a190fe54855a168585fb3472af36b89443b454b02722f3
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,current_source.overlay.tools/componentizer/native_set/test_native_set.py,e76aba11c2f2328361f766cfdc8fc145276dc1f33777bfc730cec933dbb36c30
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,compiler_tests.native,122
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,compiler_tests.initializer,194
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths.length,8
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[0],tools/componentizer/btf_type_pass.cpp
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[1],tools/componentizer/native_set/initializer_references.h
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[2],tools/componentizer/native_set/test_native_set.py
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[3],docs/lessons/used-initializer-code-dependencies.md
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[4],docs/lessons/frozen-compiler-header-layout.md
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[5],docs/implementation.md
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[6],experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,own_paths[7],experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.csv
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,foreign_lesson_changes_excluded,true
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,canonical_assets_copied,false
+sc-global-read-regressions-20261014b/validation.json.gz,0,json,LLVM,18.1.3
+sc-global-read-regressions-20261014b/preparation/3297/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-global-read-regressions-20261014b/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-global-read-regressions-20261014b/units/1648/candidate/types.bc"", ""--entry"", ""arch_scale_freq_tick"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-global-read-regressions-20261014b/units/1648/candidate/driver.bc""], ""rc"": 0}"
+sc-global-read-regressions-20261014b/preparation/3297/driver.gz,1,json_log_field,rc,0
+sc-global-read-regressions-20261014b/preparation/3297/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-global-read-regressions-20261014b/units/1648/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-global-read-regressions-20261014b/units/1648/candidate/load.o""], ""rc"": 0}"
+sc-global-read-regressions-20261014b/preparation/3297/codegen.gz,1,json_log_field,rc,0
+sc-global-read-regressions-20261014b/preparation/3297/codegen.gz,1,field,mtriple,"bpf"","
+sc-global-read-regressions-20261014b/preparation/3297/codegen.gz,1,field,mcpu,"v3"","
+sc-global-read-regressions-20261014b/preparation/3297/codegen.gz,1,field,filetype,"obj"","
+sc-global-read-regressions-20261014b:artifact-counts,0,json,regular_files,19
+sc-global-read-regressions-20261014b:artifact-counts,0,json,member_bytes,51642084
+sc-global-read-regressions-20261014b:artifact-counts,0,json,extensions..gz,19
