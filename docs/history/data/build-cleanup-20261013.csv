@@ -280,3 +280,8 @@ sc-native-initializer-regressions-20261013,2026-10-14T12:51Z
 u-short-source-loops,2026-10-14T12:51Z
 u-wide-loop-callbacks,2026-10-14T13:38Z
 p-native-user-write-20261013,2026-10-14T14:05Z
+sc-helper-parameter-types-20261013,2026-10-14T14:28Z
+sc-native-assembly-order-20261013,2026-10-14T14:28Z
+u-callback-debug,2026-10-14T14:28Z
+u-hardware-registration,2026-10-14T14:28Z
+v-selected-memory-20261013,2026-10-14T14:28Z
