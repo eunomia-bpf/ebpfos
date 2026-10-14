@@ -7,3 +7,4 @@ shared importer refactor,13,before/after typed bitcode identical
 output-only source storage,2,proc_exe_link and user_path_at ELF unchanged
 component ownership,1,userspace write EPERM
 separate native records,512,equal
+host publication import search,2,initial import fails before staging;isolated import succeeds;no guest run

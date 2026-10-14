@@ -37,6 +37,8 @@ frozen preparation and stage caches. The failed import adds no compiler or
 caller KVM verdict. Raw startup log and corrected launch command remain under
 `results/wk-busybox-open-scope-20261014/`.
 
+The [October14 embedded-storage check/CSV](../../experiments/u-imports/member-storage-20261014/analysis.md) repeats the same collision in a private commit helper beside `types.so`. The import fails before staging; `python3 -P` publishes the already verified change successfully. No compiler or guest is rerun for that host recovery. `results/u-member-storage-20261014/host-publication.json.gz` records both commands and outcomes.
+
 ## Root cause
 
 The runner prepended `experiments/wk-whole-kernel/` to `sys.path` to import
