@@ -1,0 +1,120 @@
+member,line_in_preview,record,key,value
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,rows,135055
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,columns.length,4
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,columns[0],function
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,columns[1],btf_id
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,columns[2],offset
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,columns[3],size
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,malformed_rows,0
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,header_recognized,true
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,preface.length,0
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,schema_known,true
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,schema_source,named header
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,outcomes.length,0
+sc-native-global-identities-20261014/field-authority.tsv.gz,0,json,small_rows.length,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.rc,-2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.errno,2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.stage,open
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.load_instructions,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.global_functions,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.verifier_log_capacity,8388608
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.verifier_log_bytes,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.verifier_log_full,false
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.verifier_log_level,2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.verifier_log,
+sc-native-global-identities-20261014/load-results.json.gz,0,json,13686.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping relo section(10) .rel.data for section(9) .data
+libbpf: elf: skipping unrecognized data section(31) .eh_frame
+libbpf: elf: skipping relo section(32) .rel.eh_frame for section(31) .eh_frame
+libbpf: failed to find BTF for extern 'stashed_dentry_prune': -2
+"
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.rc,-22
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.errno,22
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.stage,load
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.load_instructions,124
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.global_functions,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.verifier_log_capacity,8388608
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.verifier_log_bytes,13678
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.verifier_log_full,false
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.verifier_log_level,2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.verifier_log,"func#0 @0
+func#1 @5
+func#2 @114
+func#3 @116
+math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4450.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/4450.o'
+"
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.rc,-2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.errno,2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.stage,open
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.load_instructions,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.global_functions,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.verifier_log_capacity,8388608
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.verifier_log_bytes,0
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.verifier_log_full,false
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.verifier_log_level,2
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.verifier_log,
+sc-native-global-identities-20261014/load-results.json.gz,0,json,4626.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'enqueue_task_rt': -2
+"
+sc-native-global-identities-20261014/build-cleanup.json.gz,0,json,after_pushed_commit,2041782ee4fc46a7588fcb8bd4f89a986ba9993f
+sc-native-global-identities-20261014/build-cleanup.json.gz,0,json,compressed_evidence_retained,true
+sc-native-global-identities-20261014/build-cleanup.json.gz,0,json,bytes_released,227400379
+sc-native-global-identities-20261014/build-cleanup.json.gz,0,json,files.length,162
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,cmd.length,4
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,cmd[0],git
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,cmd[1],push
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,cmd[2],origin
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,cmd[3],main
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,rc,0
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,stdout,
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,stderr,"Everything up-to-date
+"
+sc-native-global-identities-20261014/parent-push.json.gz,0,json,commit,2041782ee4fc46a7588fcb8bd4f89a986ba9993f
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,commit,2041782ee4fc46a7588fcb8bd4f89a986ba9993f
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,prior_head,cdab036d62d2cc55a4667a1835609da375c5b3b6
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths.length,8
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[1],docs/lessons/btf-builder-appends-last-record.md
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[2],docs/lessons/native-imports.md
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/native-global-identities-20261014.csv
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[5],tools/componentizer/btf_type_pass.cpp
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[6],tools/componentizer/native_set/global_identities.h
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,paths[7],tools/componentizer/native_set/test_global_identities.cpp
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/btf_type_pass.cpp,0069a502930a67ccc685b7da27eddf37f4799ae31d050db4c9e0c57222c8e170
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/global_identities.h,d056081da497019fa3c0964fcf7d2c61f4a24ca676c56227a26e14c9055083b9
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/native_set/test_global_identities.cpp,506b7940ceda0ae1cb272e61bf94253874ae2df2d749e34516ec04faadea3aa6
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md,8d056725ed14b61dec445cc558fbe770c85b2427bbc93648ab5d032dee5bbf62
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/native-global-identities-20261014.csv,164e6fba933b40cb2d1229e2bd341845062fff630398b7beee3217156aba8418
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/btf-builder-appends-last-record.md,642fc9e370c9bd6cd7f988e59c09e70d98c7d4a8f40b37d82d88751e3076fbf5
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/native-imports.md,3b46eb722b1a29972446fc95acfe454e93328c8a7839635560f8b6446686d14a
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,bb2f37f26dba3e0a66930c5654d157a77e6777c8e0a2fb1e4e380d5a3319a0a4
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-native-global-identities-20261014/parent-publication.json.gz,0,json,kernel_gitlink,00643093e48d668e81073bb530bfad40201852f2
+sc-native-global-identities-20261014/preparations.json.gz,0,json,.length,3
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[0].function,attach_recursive_mnt
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[0].id,13686
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[0].rc,0
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[0].message,
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[1].function,post_init_entity_util_avg
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[1].id,4450
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[1].rc,0
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[1].message,
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[2].function,update_other_load_avgs
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[2].id,4626
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[2].rc,0
+sc-native-global-identities-20261014/preparations.json.gz,0,json,[2].message,
+sc-native-global-identities-20261014:artifact-counts,0,json,regular_files,20
+sc-native-global-identities-20261014:artifact-counts,0,json,member_bytes,87936388
+sc-native-global-identities-20261014:artifact-counts,0,json,extensions..gz,20

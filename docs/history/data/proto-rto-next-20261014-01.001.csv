@@ -1,0 +1,52 @@
+member,line_in_preview,record,key,value
+proto-rto-next-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-rto-next-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rto-next-20261014-01/work/shape"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-rto-next-20261014-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/clean.bc""], ""rc"": 0}"
+proto-rto-next-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-rto-next-20261014-01/existing-count-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/cttz.so"", ""-passes=ebpfos-lower-cttz"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/machine.bc"", ""-o"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/integer.bc""], ""rc"": 0}"
+proto-rto-next-20261014-01/existing-count-lowering.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/existing-count-lowering.log.gz,1,field,passes,"ebpfos-lower-cttz"","
+proto-rto-next-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-rto-next-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-rto-next-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/sources/rto-next-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-rto-next-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/fixture-gs-binding.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rto-next-20261014-01/work/shape"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/integer.bc"", ""fixture"", ""0"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/bound.bc""], ""rc"": -6}"
+proto-rto-next-20261014-01/fixture-gs-binding.log.gz,1,json_log_field,rc,-6
+proto-rto-next-20261014-01/fixture-gs-binding.log.gz,2,observation,text,LLVM ERROR: Expected existing current CPU pointer selection
+proto-rto-next-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rto-next-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/source-ir.log.gz,94,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rto-next-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/sources/rto-next-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/shape""], ""rc"": 0}"
+proto-rto-next-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-rto-next-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-rto-next-20261014-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-rto-next-20261014-01/work/sources/rto-next-verified-steps/shape.cpp:3:
+proto-rto-next-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-rto-next-20261014-01/work/sources/rto-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rto-next-20261014-01/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-rto-next-20261014-01/work/machine.bc""], ""rc"": 0}"
+proto-rto-next-20261014-01/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-01/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-rto-next-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.function,rto_next_cpu
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.compiled,true
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.admitted,false
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.failure_cause,loop_bound: infinite loop detected at insn #
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.failure_owner,U
+proto-rto-next-20261014-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-rto-next-20261014-01/selection.json.gz,0,json,blocker.callee,rto_next_cpu
+proto-rto-next-20261014-01/selection.json.gz,0,json,blocker.functions,841
+proto-rto-next-20261014-01/selection.json.gz,0,json,blocker.state,rejected
+proto-rto-next-20261014-01/selection.json.gz,0,json,blocker.cause,loop_bound: infinite loop detected at insn #
+proto-rto-next-20261014-01/selection.json.gz,0,json,blocker.owner,U
+proto-rto-next-20261014-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-rto-next-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-rto-next-20261014-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/rto-next-verified-steps/run.py"", line 52, in main"
+proto-rto-next-20261014-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/rto-next-verified-steps/run.py"", line 10, in command"
+proto-rto-next-20261014-01/failure.log.gz,7,observation,text,RuntimeError: fixture-gs-binding: LLVM ERROR: Expected existing current CPU pointer selection
+proto-rto-next-20261014-01:artifact-counts,0,json,regular_files,25
+proto-rto-next-20261014-01:artifact-counts,0,json,member_bytes,743216
+proto-rto-next-20261014-01:artifact-counts,0,json,extensions..gz,25

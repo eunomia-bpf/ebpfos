@@ -235,3 +235,11 @@ v-buffer-forward-20261013,2026-10-14T03:41Z
 p-native-io-delay-20261013,2026-10-14T03:47Z
 sc-stock-cpu-20261013,2026-10-14T03:47Z
 u-max-loop-counts,2026-10-14T03:47Z
+p-native-bulk-20261013,2026-10-14T04:59Z
+p-native-gs-writer-20261013,2026-10-14T04:59Z
+sc-call-hubs-20261013,2026-10-14T04:59Z
+sc-literal-selectors-20261013,2026-10-14T04:59Z
+u-cyclic-pointer-origins,2026-10-14T04:59Z
+u-live-loop-values,2026-10-14T04:59Z
+v-native-span-20261013,2026-10-14T04:59Z
+v-type-priority-20261013,2026-10-14T04:59Z

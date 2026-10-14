@@ -1,0 +1,51 @@
+member,line_in_preview,record,key,value
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,rows,2
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,counts.kind.indirect_or_machine,2
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,2
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],llist_add.15339
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],?
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],indirect_or_machine
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[1].length,3
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][0],llist_add.15339
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][1],?
+proto-llist-add-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][2],indirect_or_machine
+proto-llist-add-20261014-preflight/extract.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-llist-add-20261014-preflight/work/members"", ""--entry"", ""llist_add.15339"", ""--out"", ""results/proto-llist-add-20261014-preflight/work/source.bc"", ""--graph"", ""results/proto-llist-add-20261014-preflight/work/graph.tsv""], ""rc"": 0}"
+proto-llist-add-20261014-preflight/extract.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,rows,2
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,columns.length,3
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,columns[0],caller
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,columns[1],callee
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,columns[2],kind
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,malformed_rows,0
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,header_recognized,true
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,preface.length,0
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,schema_known,true
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,schema_source,named header
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,counts.kind.indirect_or_machine,2
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,outcomes.length,0
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows.length,2
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[0].length,3
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[0][0],llist_add.15339
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[0][1],?
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[0][2],indirect_or_machine
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[1].length,3
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[1][0],llist_add.15339
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[1][1],?
+proto-llist-add-20261014-preflight/work/graph.tsv,0,json,small_rows[1][2],indirect_or_machine
+proto-llist-add-20261014-preflight:artifact-counts,0,json,regular_files,8
+proto-llist-add-20261014-preflight:artifact-counts,0,json,member_bytes,148961494
+proto-llist-add-20261014-preflight:artifact-counts,0,json,extensions..gz,5
+proto-llist-add-20261014-preflight:artifact-counts,0,json,extensions..bc,1
+proto-llist-add-20261014-preflight:artifact-counts,0,json,extensions..tsv,1
+proto-llist-add-20261014-preflight:artifact-counts,0,json,extensions.[no suffix],1

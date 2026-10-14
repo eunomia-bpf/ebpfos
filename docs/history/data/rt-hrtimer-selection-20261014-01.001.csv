@@ -1,0 +1,34 @@
+member,line_in_preview,record,key,value
+rt-hrtimer-selection-20261014-01/closure-select.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/units"", ""--input"", ""/proc/self/fd/3"", ""--out"", ""results/rt-hrtimer-selection-20261014-01/closure"", ""--select-function=hrtimer_update_next_event,__hrtimer_get_next_event,hrtimer_bases_first""], ""rc"": 0}"
+rt-hrtimer-selection-20261014-01/closure-select.log.gz,1,json_log_field,rc,0
+rt-hrtimer-selection-20261014-01/closure-select.log.gz,1,field,select-function,"hrtimer_update_next_event,__hrtimer_get_next_event,hrtimer_bases_first""],"
+rt-hrtimer-selection-20261014-01/select.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/units"", ""--input"", ""/proc/self/fd/3"", ""--out"", ""results/rt-hrtimer-selection-20261014-01/units"", ""--select-function=hrtimer_update_next_event,__hrtimer_get_next_event""], ""rc"": 0}"
+rt-hrtimer-selection-20261014-01/select.log.gz,1,json_log_field,rc,0
+rt-hrtimer-selection-20261014-01/select.log.gz,1,field,select-function,"hrtimer_update_next_event,__hrtimer_get_next_event""],"
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,.length,3
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].function,hrtimer_update_next_event
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].id,6327
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].compiled,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].admitted,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].closure_complete,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[0].own_body_verdict,admitted
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].function,__hrtimer_get_next_event
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].id,6328
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].compiled,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].admitted,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].closure_complete,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[1].own_body_verdict,admitted
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].function,hrtimer_bases_first
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].id,6329
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].compiled,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].admitted,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].closure_complete,true
+rt-hrtimer-selection-20261014-01/latest-wk-selected.json.gz,0,json,[2].own_body_verdict,admitted
+rt-hrtimer-selection-20261014-01/types.log.gz,1,observation,text,"{""argv"": [""results/rt-hrtimer-selection-20261014-01/tools/write-contract"", ""--audit-only"", ""--input"", ""results/rt-hrtimer-selection-20261014-01/group.bc"", ""--out"", ""results/rt-hrtimer-selection-20261014-01/audit.bc"", ""--report"", ""results/rt-hrtimer-selection-20261014-01/writes.tsv"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--header"", ""results/rt-hrtimer-selection-20261014-01/hrtimer_types.h"", ""--type"", ""hrtimer_cpu_base"", ""--type"", ""hrtimer""], ""rc"": -6}"
+rt-hrtimer-selection-20261014-01/types.log.gz,1,json_log_field,rc,-6
+rt-hrtimer-selection-20261014-01/types.log.gz,2,observation,text,LLVM ERROR: closure has an unlifted instruction
+rt-hrtimer-selection-20261014-01/types-original-abi.log.gz,1,observation,text,"{""argv"": [""results/rt-hrtimer-selection-20261014-01/tools/write-contract"", ""--audit-only"", ""--oracle-abi"", ""--input"", ""results/rt-hrtimer-selection-20261014-01/group.bc"", ""--out"", ""results/rt-hrtimer-selection-20261014-01/audit.bc"", ""--report"", ""results/rt-hrtimer-selection-20261014-01/writes.tsv"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--header"", ""results/rt-hrtimer-selection-20261014-01/hrtimer_types.h"", ""--type"", ""hrtimer_cpu_base"", ""--type"", ""hrtimer""], ""rc"": 0}"
+rt-hrtimer-selection-20261014-01/types-original-abi.log.gz,1,json_log_field,rc,0
+rt-hrtimer-selection-20261014-01:artifact-counts,0,json,regular_files,8
+rt-hrtimer-selection-20261014-01:artifact-counts,0,json,member_bytes,907651
+rt-hrtimer-selection-20261014-01:artifact-counts,0,json,extensions..gz,8

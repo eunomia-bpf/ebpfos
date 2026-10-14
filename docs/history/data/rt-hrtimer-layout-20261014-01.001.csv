@@ -1,0 +1,171 @@
+member,line_in_preview,record,key,value
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv.length,26
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[0],clang++-18
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[1],-I/usr/lib/llvm-18/include
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[2],-std=c++17
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[3],-fno-exceptions
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[4],-funwind-tables
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[5],-D_GNU_SOURCE
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[6],-D__STDC_CONSTANT_MACROS
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[7],-D__STDC_FORMAT_MACROS
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[8],-D__STDC_LIMIT_MACROS
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[9],-L/usr/lib/llvm-18/lib
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[10],-lLLVM-18
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[11],-std=c++17
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[12],-O2
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[13],-fexceptions
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[14],-I
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[15],kernel/tools/lib
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[16],-I
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[17],kernel/tools/include
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[18],tools/componentizer/migrate/contained_graph.cpp
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[19],tools/ownership/btf_model.cpp
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[20],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[21],-lelf
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[22],-lz
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[23],-lzstd
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[24],-o
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,argv[25],results/rt-hrtimer-layout-20261014-01/work/contained-graph-union
+rt-hrtimer-layout-20261014-01/command-3.json.gz,0,json,returncode,0
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv.length,15
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[0],clang-18
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[1],-target
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[2],bpf
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[3],-O2
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[4],-g
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[5],-fshort-wchar
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[6],-funsigned-char
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[7],-I
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[8],experiments/rt-component-runtime
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[9],-I
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[10],results/rt-hrtimer-layout-20261014-01/work
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[11],-c
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[12],experiments/rt-component-runtime/hrtimer_layout_schema.c
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[13],-o
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,argv[14],results/rt-hrtimer-layout-20261014-01/work/schema.o
+rt-hrtimer-layout-20261014-01/command-0.json.gz,0,json,returncode,0
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv.length,13
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[0],clang-18
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[1],-O2
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[2],-Wall
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[3],-Wextra
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[4],-Werror
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[5],-I
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[6],experiments/rt-component-runtime
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[7],-I
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[8],results/rt-hrtimer-layout-20261014-01/work
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[9],-c
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[10],results/rt-hrtimer-layout-20261014-01/work/generated.c
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[11],-o
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,argv[12],results/rt-hrtimer-layout-20261014-01/work/generated.o
+rt-hrtimer-layout-20261014-01/command-5.json.gz,0,json,returncode,1
+rt-hrtimer-layout-20261014-01/command-1.log.gz,1,observation,text,union storage contains pointers or unsupported representation
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv.length,9
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[0],results/rt-hrtimer-layout-20261014-01/work/contained-graph-union
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[1],results/rt-hrtimer-layout-20261014-01/work/schema.o
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[2],rt_hrtimer_record
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[3],results/rt-hrtimer-layout-20261014-01/work/schema.o
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[4],rt_hrtimer_record_v2
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[5],hrtimer_layout_types.h
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[6],reserved=0
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[7],results/rt-hrtimer-layout-20261014-01/work/generated.c
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,argv[8],results/rt-hrtimer-layout-20261014-01/work/migration.json
+rt-hrtimer-layout-20261014-01/command-4.json.gz,0,json,returncode,0
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv.length,9
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[0],results/rt-hrtimer-layout-20261014-01/work/contained-graph
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[1],results/rt-hrtimer-layout-20261014-01/work/schema.o
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[2],rt_hrtimer_record
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[3],results/rt-hrtimer-layout-20261014-01/work/schema.o
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[4],rt_hrtimer_record_v2
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[5],hrtimer_layout_types.h
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[6],reserved=0
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[7],results/rt-hrtimer-layout-20261014-01/work/generated.c
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,argv[8],results/rt-hrtimer-layout-20261014-01/work/migration.json
+rt-hrtimer-layout-20261014-01/command-1.json.gz,0,json,returncode,1
+rt-hrtimer-layout-20261014-01/command-5.log.gz,3,repeated_observation,occurrences,10
+rt-hrtimer-layout-20261014-01/command-5.log.gz,3,repeated_observation,last_source_line,111
+rt-hrtimer-layout-20261014-01/command-5.log.gz,4,repeated_observation,occurrences,10
+rt-hrtimer-layout-20261014-01/command-5.log.gz,4,repeated_observation,last_source_line,112
+rt-hrtimer-layout-20261014-01/command-5.log.gz,5,repeated_observation,occurrences,10
+rt-hrtimer-layout-20261014-01/command-5.log.gz,5,repeated_observation,last_source_line,113
+rt-hrtimer-layout-20261014-01/command-5.log.gz,6,repeated_observation,occurrences,10
+rt-hrtimer-layout-20261014-01/command-5.log.gz,6,repeated_observation,last_source_line,114
+rt-hrtimer-layout-20261014-01/command-5.log.gz,9,repeated_observation,occurrences,9
+rt-hrtimer-layout-20261014-01/command-5.log.gz,9,repeated_observation,last_source_line,105
+rt-hrtimer-layout-20261014-01/command-5.log.gz,10,repeated_observation,occurrences,9
+rt-hrtimer-layout-20261014-01/command-5.log.gz,10,repeated_observation,last_source_line,106
+rt-hrtimer-layout-20261014-01/command-5.log.gz,11,repeated_observation,occurrences,9
+rt-hrtimer-layout-20261014-01/command-5.log.gz,11,repeated_observation,last_source_line,107
+rt-hrtimer-layout-20261014-01/command-5.log.gz,12,repeated_observation,occurrences,9
+rt-hrtimer-layout-20261014-01/command-5.log.gz,12,repeated_observation,last_source_line,108
+rt-hrtimer-layout-20261014-01/command-5.log.gz,1,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:846:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,2,observation,text,846 |  target->state.cpu.clock_base[0].index=source->state.cpu.clock_base[0].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,2,field,index,source->state.cpu.clock_base[0].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,3,observation,text,|  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+rt-hrtimer-layout-20261014-01/command-5.log.gz,4,observation,text,results/rt-hrtimer-layout-20261014-01/work/hrtimer_types.h:84:21: note: non-static data member 'index' declared const here
+rt-hrtimer-layout-20261014-01/command-5.log.gz,5,observation,text,84 |         const unsigned int index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,6,observation,text,|         ~~~~~~~~~~~~~~~~~~~^~~~~
+rt-hrtimer-layout-20261014-01/command-5.log.gz,7,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:847:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,8,observation,text,847 |  target->state.cpu.clock_base[0].clockid=source->state.cpu.clock_base[0].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,8,field,clockid,source->state.cpu.clock_base[0].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,9,observation,text,|  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+rt-hrtimer-layout-20261014-01/command-5.log.gz,10,observation,text,results/rt-hrtimer-layout-20261014-01/work/hrtimer_types.h:85:18: note: non-static data member 'clockid' declared const here
+rt-hrtimer-layout-20261014-01/command-5.log.gz,11,observation,text,85 |         const clockid_t clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,12,observation,text,|         ~~~~~~~~~~~~~~~~^~~~~~~
+rt-hrtimer-layout-20261014-01/command-5.log.gz,13,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:876:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,14,observation,text,876 |  target->state.cpu.clock_base[1].index=source->state.cpu.clock_base[1].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,14,field,index,source->state.cpu.clock_base[1].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,19,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:877:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,20,observation,text,877 |  target->state.cpu.clock_base[1].clockid=source->state.cpu.clock_base[1].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,20,field,clockid,source->state.cpu.clock_base[1].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,25,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:906:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,26,observation,text,906 |  target->state.cpu.clock_base[2].index=source->state.cpu.clock_base[2].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,26,field,index,source->state.cpu.clock_base[2].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,31,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:907:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,32,observation,text,907 |  target->state.cpu.clock_base[2].clockid=source->state.cpu.clock_base[2].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,32,field,clockid,source->state.cpu.clock_base[2].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,37,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:936:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,38,observation,text,936 |  target->state.cpu.clock_base[3].index=source->state.cpu.clock_base[3].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,38,field,index,source->state.cpu.clock_base[3].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,43,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:937:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,44,observation,text,937 |  target->state.cpu.clock_base[3].clockid=source->state.cpu.clock_base[3].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,44,field,clockid,source->state.cpu.clock_base[3].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,49,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:966:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,50,observation,text,966 |  target->state.cpu.clock_base[4].index=source->state.cpu.clock_base[4].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,50,field,index,source->state.cpu.clock_base[4].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,55,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:967:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,56,observation,text,967 |  target->state.cpu.clock_base[4].clockid=source->state.cpu.clock_base[4].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,56,field,clockid,source->state.cpu.clock_base[4].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,61,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:996:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,62,observation,text,996 |  target->state.cpu.clock_base[5].index=source->state.cpu.clock_base[5].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,62,field,index,source->state.cpu.clock_base[5].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,67,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:997:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,68,observation,text,997 |  target->state.cpu.clock_base[5].clockid=source->state.cpu.clock_base[5].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,68,field,clockid,source->state.cpu.clock_base[5].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,73,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1026:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,74,observation,text,1026 |  target->state.cpu.clock_base[6].index=source->state.cpu.clock_base[6].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,74,field,index,source->state.cpu.clock_base[6].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,79,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1027:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,80,observation,text,1027 |  target->state.cpu.clock_base[6].clockid=source->state.cpu.clock_base[6].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,80,field,clockid,source->state.cpu.clock_base[6].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,85,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1056:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,86,observation,text,1056 |  target->state.cpu.clock_base[7].index=source->state.cpu.clock_base[7].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,86,field,index,source->state.cpu.clock_base[7].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,91,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1057:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,92,observation,text,1057 |  target->state.cpu.clock_base[7].clockid=source->state.cpu.clock_base[7].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,92,field,clockid,source->state.cpu.clock_base[7].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,97,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1656:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,98,observation,text,1656 |  target->state.cpu.clock_base[0].index=source->state.cpu.clock_base[0].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,98,field,index,source->state.cpu.clock_base[0].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,103,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1657:41: error: cannot assign to non-static data member 'clockid' with const-qualified type 'const clockid_t' (aka 'const int')
+rt-hrtimer-layout-20261014-01/command-5.log.gz,104,observation,text,1657 |  target->state.cpu.clock_base[0].clockid=source->state.cpu.clock_base[0].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,104,field,clockid,source->state.cpu.clock_base[0].clockid;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,109,observation,text,results/rt-hrtimer-layout-20261014-01/work/generated.c:1686:39: error: cannot assign to non-static data member 'index' with const-qualified type 'const unsigned int'
+rt-hrtimer-layout-20261014-01/command-5.log.gz,110,observation,text,1686 |  target->state.cpu.clock_base[1].index=source->state.cpu.clock_base[1].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,110,field,index,source->state.cpu.clock_base[1].index;
+rt-hrtimer-layout-20261014-01/command-5.log.gz,115,observation,text,"fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+rt-hrtimer-layout-20261014-01/command-5.log.gz,115,field,ferror-limit,]
+rt-hrtimer-layout-20261014-01/command-5.log.gz,116,observation,text,20 errors generated.
+rt-hrtimer-layout-20261014-01:artifact-counts,0,json,regular_files,16
+rt-hrtimer-layout-20261014-01:artifact-counts,0,json,member_bytes,1661880
+rt-hrtimer-layout-20261014-01:artifact-counts,0,json,extensions..gz,16

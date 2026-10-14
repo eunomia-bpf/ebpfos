@@ -1,0 +1,37 @@
+member,line_in_preview,record,key,value
+proto-rto-next-20261014-preflight/shape-build.log.gz,1,observation,text,In file included from experiments/proto/rto-next-verified-steps/shape.cpp:3:
+proto-rto-next-20261014-preflight/shape-build.log.gz,2,observation,text,experiments/proto/rto-next-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,rows,4
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,columns.length,3
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,columns[0],caller
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,columns[1],callee
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,columns[2],kind
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,malformed_rows,0
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,header_recognized,true
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,preface.length,0
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,schema_known,true
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,schema_source,named header
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,counts.kind.indirect_or_machine,4
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,outcomes.length,0
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows.length,4
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[0].length,3
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][0],rto_next_cpu
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][1],?
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[0][2],indirect_or_machine
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[1].length,3
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][0],rto_next_cpu
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][1],?
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[1][2],indirect_or_machine
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[2].length,3
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][0],rto_next_cpu
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][1],?
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[2][2],indirect_or_machine
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[3].length,3
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[3][0],_find_next_bit
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[3][1],?
+proto-rto-next-20261014-preflight/graph.tsv.gz,0,json,small_rows[3][2],indirect_or_machine
+proto-rto-next-20261014-preflight/extract.log.gz,1,observation,text,"{""argv"": ["".build/wk-whole-kernel/20261013T221458Z/linker"", ""--input"", ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"", ""--members"", ""results/proto-rto-next-20261014-preflight/work/members"", ""--entry"", ""rto_next_cpu"", ""--out"", ""results/proto-rto-next-20261014-preflight/work/source.bc"", ""--graph"", ""results/proto-rto-next-20261014-preflight/work/graph.tsv""], ""rc"": 0}"
+proto-rto-next-20261014-preflight/extract.log.gz,1,json_log_field,rc,0
+proto-rto-next-20261014-preflight:artifact-counts,0,json,regular_files,8
+proto-rto-next-20261014-preflight:artifact-counts,0,json,member_bytes,77344772
+proto-rto-next-20261014-preflight:artifact-counts,0,json,extensions..gz,8

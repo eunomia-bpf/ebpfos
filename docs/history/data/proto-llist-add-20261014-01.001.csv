@@ -1,0 +1,74 @@
+member,line_in_preview,record,key,value
+proto-llist-add-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-llist-add-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-llist-add-20261014-01/work/shape"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/source-layout-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-llist-add-20261014-01/work/shape"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/source-layout-reduction.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/0.o""], ""rc"": 0}"
+proto-llist-add-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/clean.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-llist-add-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-llist-add-20261014-01/work/shape"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/1.bc""], ""rc"": -6}"
+proto-llist-add-20261014-01/shape-1.log.gz,1,json_log_field,rc,-6
+proto-llist-add-20261014-01/shape-1.log.gz,402,observation,text,LLVM ERROR: Unsupported carried value
+proto-llist-add-20261014-01/existing-count-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/cttz.so"", ""-passes=ebpfos-lower-cttz"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/machine.bc"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/integer.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/existing-count-lowering.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/existing-count-lowering.log.gz,1,field,passes,"ebpfos-lower-cttz"","
+proto-llist-add-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-llist-add-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-llist-add-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-llist-add-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/ir-0.log.gz,459,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !275"
+proto-llist-add-20261014-01/ir-0.log.gz,856,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-llist-add-20261014-01/ir-0.log.gz,862,observation,text,"switch i64 %36, label %invalid ["
+proto-llist-add-20261014-01/ir-0.log.gz,893,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !11, splitDebugInlining: false, nameTableKind: None)"
+proto-llist-add-20261014-01/ir-0.log.gz,894,observation,text,"!3 = !DIFile(filename: ""/workspaces/repository/results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""61c416e9506d6e2b51822ebe1dbf189d"")"
+proto-llist-add-20261014-01/ir-0.log.gz,898,observation,text,"!7 = !DIFile(filename: ""results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/fixture.h"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""0d9a68bd78f5e4090f415836c9c3b538"")"
+proto-llist-add-20261014-01/ir-0.log.gz,905,observation,text,"!14 = !DIFile(filename: ""results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/reader.bpf.c"", directory: ""/workspaces/repository"", checksumkind: CSK_MD5, checksum: ""61c416e9506d6e2b51822ebe1dbf189d"")"
+proto-llist-add-20261014-01/ir-0.log.gz,927,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-llist-add-20261014-01/ir-0.log.gz,940,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-llist-add-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/0.o""], ""rc"": 0}"
+proto-llist-add-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-llist-add-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-llist-add-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-llist-add-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/integer.bc"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-llist-add-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/source-ir.log.gz,50,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-llist-add-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/shape""], ""rc"": 0}"
+proto-llist-add-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-llist-add-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-llist-add-20261014-01/shape-build.log.gz,2,observation,text,In file included from /workspaces/repository/results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/shape.cpp:3:
+proto-llist-add-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-llist-add-20261014-01/work/sources/llist-add-verified-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-llist-add-20261014-01/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-llist-add-20261014-01/work/machine.bc""], ""rc"": 0}"
+proto-llist-add-20261014-01/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-llist-add-20261014-01/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-llist-add-20261014-01/selection.json.gz,0,json,wk_run,wk-20261013T221458Z
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.function,llist_add.15339
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.compiled,true
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.admitted,false
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.closure_complete,false
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.failure_cause,verifier_limit: The sequence of # jumps is too complex.
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.failure_owner,U
+proto-llist-add-20261014-01/selection.json.gz,0,json,per_function.own_body_verdict,rejected
+proto-llist-add-20261014-01/selection.json.gz,0,json,blocker.callee,llist_add.15339
+proto-llist-add-20261014-01/selection.json.gz,0,json,blocker.functions,841
+proto-llist-add-20261014-01/selection.json.gz,0,json,blocker.state,rejected
+proto-llist-add-20261014-01/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-llist-add-20261014-01/selection.json.gz,0,json,blocker.owner,U
+proto-llist-add-20261014-01/selection.json.gz,0,json,previous_measured_readmes.length,0
+proto-llist-add-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-llist-add-20261014-01/failure.log.gz,2,observation,text,"File ""/workspaces/repository/experiments/proto/llist-add-verified-steps/run.py"", line 54, in main"
+proto-llist-add-20261014-01/failure.log.gz,4,observation,text,"File ""/workspaces/repository/experiments/proto/llist-add-verified-steps/run.py"", line 10, in command"
+proto-llist-add-20261014-01/failure.log.gz,7,observation,text,RuntimeError: shape-1: LLVM ERROR: Unsupported carried value
+proto-llist-add-20261014-01:artifact-counts,0,json,regular_files,33
+proto-llist-add-20261014-01:artifact-counts,0,json,member_bytes,790774
+proto-llist-add-20261014-01:artifact-counts,0,json,extensions..gz,33
