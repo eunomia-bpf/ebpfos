@@ -183,3 +183,13 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 Recorded raw evidence: `results/wk-`, `results/wk-subprogram-controls-20261008/`, `results/wk-section-controls-20261008/`, `results/wk-compact-dce-controls-20261007/`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#readme).
+
+For a measured open BusyBox boundary, give the watcher `--native-preparation-set`
+the baseline definition used by the successful scope, `--native-boundary-data`
+its candidate-definition JSON, and `--native-support` its audited raw directory.
+Keep `--native-set` the complete provided definition. Global preparation uses
+only the baseline; each original unit retains its root and admitted eBPF support
+while the existing NativeSet compiler pass marks native edges. ABI refusals are
+per-unit failures. The original/native source graphs are recorded separately
+from verifier verdicts; prefix and terminal cache replay preserve native edges.
+See [the real marking controls and CSV](../../docs/history/wk-runs/wk-whole-native-boundary-20261014/analysis.md).

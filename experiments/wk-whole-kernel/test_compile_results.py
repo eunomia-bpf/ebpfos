@@ -160,11 +160,13 @@ class LoweringPrefix(TerminalCompilation):
             logs['memory-lowering.gz'] = logs['early.gz']
         return logs
 
-    def seed_prefix(self, plan=None, rc=0):
+    def seed_prefix(self, plan=None, rc=0, native_graph=None):
         plan = plan or self.plan()
         logdir = self.root/'prefix-logs'; logdir.mkdir(exist_ok=True)
         logs = self.logs()
         logs['memory-lowering.gz'] = gzip.compress(json.dumps(dict(rc=rc)).encode()+b'\nactual prefix log')
+        if native_graph is not None:
+            logs['native-source-graph.json.gz'] = gzip.compress(json.dumps(native_graph).encode())
         for name, data in logs.items():
             (logdir/name).write_bytes(data)
         output = self.root/'memory-lowering.bc'
@@ -172,6 +174,15 @@ class LoweringPrefix(TerminalCompilation):
         plan.capture_prefix(self.row()['input_ir_hash'], logdir)('memory-lowering', output)
         self.cache.discard_deferred([output])
         return logs
+
+    def test_prefix_replay_preserves_native_edges_for_closure(self):
+        graph = dict(function='body', callees='', native_callees='original_native')
+        self.seed_prefix(native_graph=graph)
+        work = self.root/'work'; work.mkdir()
+        logdir = self.root/'resumed-logs'
+        self.assertIsNotNone(self.plan().resume(self.row()['input_ir_hash'], work, logdir))
+        restored = json.loads(gzip.decompress((logdir/'native-source-graph.json.gz').read_bytes()))
+        self.assertEqual(restored, graph)
 
     def test_late_change_resumes_exact_prefix_and_reaches_changed_suffix(self):
         plan = self.plan(); logs = self.seed_prefix(plan)

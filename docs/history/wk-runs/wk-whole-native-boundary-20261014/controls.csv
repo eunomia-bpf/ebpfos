@@ -1,0 +1,7 @@
+scope,phase,rc,own_root_retained,diagnostic,kvm_calls
+wk-20261014T112148Z,global native marking,-6,not reached,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO,0
+wk-20261014T112725Z,global native marking,-6,not reached,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO,0
+wk-20261014T112801Z,global native marking,-6,not reached,LLVM ERROR: native-set __dequeue_signal: source ABI differs from matching-image FUNC_PROTO,0
+real __dequeue_signal unit,baseline global preparation,0,False,,0
+real __dequeue_signal unit,unit with full native list,-6,False,source ABI refusal retained,0
+real __dequeue_signal unit,unit with root excluded,0,True,,0

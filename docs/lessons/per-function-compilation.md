@@ -554,3 +554,17 @@ unloaded body from a declaration. The saved0/14 counts and original input
 selection are in `results/p-native-source-frontier-20261014/`; no full batch or
 canonical copy follows. The locator uses this metadata only to choose source
 units; actual C prototypes, image BTF and every source call remain checked.
+
+The [whole-image open-boundary repair/CSV](../history/wk-runs/wk-whole-native-boundary-20261014/analysis.md)
+records three global-marking stops before any unit compilation or KVM. Applying
+the entire open list to the canonical module validates `__dequeue_signal` as
+a native import and refuses its source/image ABI. The measured scoped flow
+instead preserves each extracted root while marking its outgoing native calls.
+The same real unit refuses the full list (−6), then retains its actual body
+with root exclusion (0); the already measured baseline global preparation also
+returns 0. Keep the ABI check and localize the import to each unit. Retain its
+native source graph through terminal and prefix caches so closure uses actual
+edges. Ninety-four host controls pass; this gives no new admission or KVM
+claim. The first negative control lacked required native inline IR and hit
+that earlier stop; its original output is retained separately. Raw controls:
+`results/wk-20261014T112148Z/per-function-native-control/`.

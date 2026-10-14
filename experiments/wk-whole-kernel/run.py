@@ -20,6 +20,7 @@ import sys
 import tarfile
 import threading
 import time
+from contextlib import nullcontext
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -32,6 +33,8 @@ KERNEL_BUILD = None
 NATIVE_SET = None
 FROZEN_STAGES = None
 CACHE = None
+NATIVE_UNITS = None
+NATIVE_PREPARATION_SET = None
 TOTAL = 20965
 GUEST_MEMORY_MB = 4096
 
@@ -108,7 +111,7 @@ def libbpf_archive():
 
 
 def configure_image(args, identity=None):
-    global KERNEL_BUILD, NATIVE_SET
+    global KERNEL_BUILD, NATIVE_SET, NATIVE_UNITS, NATIVE_PREPARATION_SET
     selected = args.kernel_build
     if selected is None:
         selected = identity.get('kernel_build') if identity is not None else DEFAULT_KERNEL_BUILD
@@ -117,6 +120,16 @@ def configure_image(args, identity=None):
     if native_set is None and identity is not None:
         native_set = identity.get('native_set')
     NATIVE_SET = Path(native_set).resolve() if native_set else None
+    def option(name):
+        return getattr(args, name, None) or (identity.get(name) if identity else None)
+    preparation = option('native_preparation_set')
+    NATIVE_PREPARATION_SET = Path(preparation).resolve() if preparation else None
+    boundary = option('native_boundary_data')
+    if boundary:
+        from per_function_native import NativeUnits
+        NATIVE_UNITS = NativeUnits(boundary, option('native_support'))
+    else:
+        NATIVE_UNITS = None
     if NATIVE_SET and not KERNEL_BUILD:
         raise RuntimeError('native-set preparation requires an explicit registered L1 --kernel-build')
     if identity is not None:
@@ -128,6 +141,14 @@ def configure_image(args, identity=None):
         recorded = identity['input'].get('native-set.def')
         if (digest(NATIVE_SET) if NATIVE_SET else None) != recorded:
             raise RuntimeError('resume requires the recorded native-set list; use a fresh preparation for changed native entries')
+        if (digest(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None) != identity['input'].get('native-preparation.def'):
+            raise RuntimeError('resume requires the recorded global preparation boundary')
+        if (digest(NATIVE_UNITS.data_path) if NATIVE_UNITS else None) != identity['input'].get('native-boundary-data'):
+            raise RuntimeError('resume requires the recorded per-function native boundary')
+        if NATIVE_UNITS:
+            support_hash = hashlib.sha256(json.dumps(sorted(NATIVE_UNITS.support)).encode()).hexdigest()
+            if support_hash != identity['input'].get('native-support'):
+                raise RuntimeError('resume requires the recorded real eBPF support set')
         inline = native_inline_ir()
         if identity['input'].get('native-inline.bc') != (digest(inline) if inline else None):
             raise RuntimeError('resume requires the recorded original inline bodies; recompile after changing them')
@@ -152,6 +173,12 @@ def _source_key():
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
     if NATIVE_SET:
         h.update(digest(NATIVE_SET).encode())
+        if NATIVE_PREPARATION_SET:
+            h.update(digest(NATIVE_PREPARATION_SET).encode())
+        if NATIVE_UNITS:
+            h.update(digest(NATIVE_UNITS.data_path).encode())
+            h.update(json.dumps(sorted(NATIVE_UNITS.support)).encode())
+            h.update((HERE.parent/'wk-busybox-open/scoped.py').read_bytes())
         inline = native_inline_ir()
         if inline:
             h.update(digest(inline).encode())
@@ -382,10 +409,11 @@ def environment():
     # An inherited variable must not alter a stock or historical preparation.
     env = {name:value for name,value in os.environ.items()
            if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR')}
-    return dict(env, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
+    env = dict(env, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
                 EBPFOS_TYPE_BTF=str(image_btf()),
                 EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+    return NATIVE_UNITS.environment(env) if NATIVE_UNITS else env
 
 
 def preparation_linker_map(snapshot):
@@ -420,7 +448,7 @@ def assembly_passes():
 def prepare_native_set(build, run, source):
     if not NATIVE_SET:
         return source
-    declaration = build/'inputs/native-set.def'
+    declaration = build/'inputs/native-preparation.def' if NATIVE_PREPARATION_SET else build/'inputs/native-set.def'
     output = build/'native.bc'
     env = dict(environment(), EBPFOS_NATIVE_SET=str(declaration))
     inputs = {'unit':source, 'btf':image_btf(), 'native-set':declaration}
@@ -457,7 +485,7 @@ def prepare_call_bindings(build, run):
     if NATIVE_SET:
         # Lifting can expose another source alias. Retain the same checked
         # native boundary before the static pass considers its trampoline.
-        declaration = build/'inputs/native-set.def'
+        declaration = build/'inputs/native-preparation.def' if NATIVE_PREPARATION_SET else build/'inputs/native-set.def'
         env['EBPFOS_NATIVE_SET'] = str(declaration)
         inputs.update(btf=image_btf(), native_set=declaration)
         inline = native_inline_ir(build)
@@ -485,7 +513,7 @@ def stages(build, source, work):
     from pipeline import optimizer_stages
     early = ['loop-counts', 'sections', 'clamp', 'fences']
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
-    return [
+    return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_UNITS else []) + [
         ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
@@ -498,7 +526,13 @@ def lower(build, source, work, logdir, planned=None, stage_complete=None):
     if planned is None: planned = stages(build, source, work)
     intermediates = [work/(name+'.bc') for name, _, _ in planned]
     try:
-        result = lower_stages(build, source, work, logdir, planned, stage_complete)
+        scope = NATIVE_UNITS.unit(sys.modules[__name__], build, work, int(logdir.name)) if NATIVE_UNITS else nullcontext()
+        with scope:
+            native_graph = NATIVE_UNITS.capture_graph(sys.modules[__name__], build, work, logdir) if NATIVE_UNITS else None
+            def completed(stage, output):
+                if native_graph: native_graph(stage, output)
+                if stage_complete: stage_complete(stage, output)
+            result = lower_stages(build, source, work, logdir, planned, completed)
         if CACHE is not None and result[2] is not None:
             # These are consumed by the existing compilation/preparation
             # callers. Earlier cache hits need only their validated hashes.
@@ -545,6 +579,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     cached = frozenset(rows)
     work = build/'source-units'; work.mkdir(exist_ok=True)
     names = {int(r['id']): r['function'] for r in inventory}
+    if NATIVE_UNITS:
+        NATIVE_UNITS.names = names
     extraction_key = None; source_units = {}
     outcomes = None
     if CACHE is not None:
@@ -582,6 +618,9 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
                            compiler_message=message(text), instructions=None, admitted=False, verification='pending',
                            shared_state_external=True)
+                native_graph = logdir/'native-source-graph.json.gz'
+                if NATIVE_UNITS and native_graph.exists():
+                    row['native_source_graph'] = json.loads(gzip.decompress(native_graph.read_bytes()))
                 if input_hash: row['input_ir_hash'] = input_hash
                 object_bytes = unit_bytes = None
                 if obj:
@@ -621,6 +660,7 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 f.add_done_callback(lambda _:semaphore.release()); futures.append(f)
             for f in as_completed(futures): f.result()
             CACHE.snapshot()
+            if NATIVE_UNITS: NATIVE_UNITS.update_graph(sys.modules[__name__], run, inventory, rows)
             return rows
         def shard(index):
             # LLVMContext keeps uniqued cloned debug metadata until destroyed.
@@ -652,6 +692,7 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
         CACHE.count('extraction',False)
         CACHE.put(extraction_key,dict(kind='extraction',units=source_units))
         CACHE.snapshot()
+    if NATIVE_UNITS: NATIVE_UNITS.update_graph(sys.modules[__name__], run, inventory, rows)
     return rows
 
 
@@ -1117,6 +1158,10 @@ def run_once(args):
         native_input.parent.mkdir(parents=True)
         native_input.write_bytes(NATIVE_SET.read_bytes())
         packed(run/'native-set.def.gz', native_input.read_bytes())
+        if NATIVE_PREPARATION_SET:
+            preparation_input = build/'inputs/native-preparation.def'
+            preparation_input.write_bytes(NATIVE_PREPARATION_SET.read_bytes())
+            packed(run/'native-preparation.def.gz', preparation_input.read_bytes())
         inline = native_inline_ir()
         if inline:
             inline_input = build/'inputs/native-inline.bc'
@@ -1131,6 +1176,12 @@ def run_once(args):
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     if native_input:
         CACHE.context['native_set'] = digest(native_input)
+        if NATIVE_PREPARATION_SET:
+            CACHE.context['native_preparation_set'] = digest(preparation_input)
+        if NATIVE_UNITS:
+            CACHE.context['native_boundary_data'] = digest(NATIVE_UNITS.data_path)
+            CACHE.context['native_support'] = hashlib.sha256(json.dumps(sorted(NATIVE_UNITS.support)).encode()).hexdigest()
+            CACHE.context['native_unit_policy'] = NATIVE_UNITS.policy_sha256
     if inline_input:
         CACHE.context['native_inline'] = digest(inline_input)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
@@ -1163,6 +1214,11 @@ def run_once(args):
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
     if native_input:
         identities['native-set.def'] = digest(native_input)
+        if NATIVE_PREPARATION_SET:
+            identities['native-preparation.def'] = digest(preparation_input)
+        if NATIVE_UNITS:
+            identities['native-boundary-data'] = digest(NATIVE_UNITS.data_path)
+            identities['native-support'] = CACHE.context['native_support']
     if inline_input:
         identities['native-inline.bc'] = digest(inline_input)
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
@@ -1175,6 +1231,9 @@ def run_once(args):
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         native_set=str(NATIVE_SET) if NATIVE_SET else None,
+        native_preparation_set=str(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None,
+        native_boundary_data=str(NATIVE_UNITS.data_path) if NATIVE_UNITS else None,
+        native_support=str(NATIVE_UNITS.support_path) if NATIVE_UNITS and NATIVE_UNITS.support_path else None,
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
         compiler_snapshot=str(snapshot) if snapshot else None,
@@ -1249,6 +1308,8 @@ def run_once(args):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
+    if NATIVE_UNITS:
+        NATIVE_UNITS.names = {int(row['id']):row['function'] for row in inventory}
     from compiled_calls import retain
     inventory = retain(sys.modules[__name__], build, run, inventory, rows)
     # Compilation has joined every worker. Publish its own feedback before
@@ -1504,6 +1565,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument('--native-set', type=Path, nargs='?', const=ROOT/'kernel/include/linux/ebpfos_native_set.def', help='explicit declared native imports using this list (default shared kernel list); requires its registered L1 --kernel-build')
+    p.add_argument('--native-preparation-set', type=Path, help='measured baseline imports for global preparation; open imports are marked per function')
+    p.add_argument('--native-boundary-data', type=Path, help='scoped boundary JSON; retain each root while marking its native calls')
+    p.add_argument('--native-support', type=Path, help='retain named admitted bodies from this audited scoped run as real eBPF callees')
     p.add_argument('--field-authority', type=Path, help='compiler --load-table output for the selected L1 descriptor BTF; bound to each final function before load')
     p.add_argument('--compare-stock', type=Path, help='freeze this audited stock run compiler and publish both-arm verdicts after fresh matching-L1 compilation; requires --kernel-build')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
@@ -1601,6 +1665,10 @@ def main():
         if args.load_jobs is not None: argv.extend(['--load-jobs',str(args.load_jobs)])
         if KERNEL_BUILD: argv.extend(['--kernel-build', str(KERNEL_BUILD)])
         if NATIVE_SET: argv.extend(['--native-set', str(NATIVE_SET)])
+        if NATIVE_PREPARATION_SET: argv.extend(['--native-preparation-set', str(NATIVE_PREPARATION_SET)])
+        if NATIVE_UNITS:
+            argv.extend(['--native-boundary-data', str(NATIVE_UNITS.data_path)])
+            if NATIVE_UNITS.support_path: argv.extend(['--native-support', str(NATIVE_UNITS.support_path)])
         os.execv(sys.executable, argv)
 
 

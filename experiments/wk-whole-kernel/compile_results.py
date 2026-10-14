@@ -64,6 +64,9 @@ class CompileResults:
             if any(json.loads(gzip.decompress(data).split(b'\n', 1)[0])['rc']
                    for data in logs.values()):
                 return
+            graph = logdir/'native-source-graph.json.gz'
+            if graph.is_file():
+                logs[graph.name] = graph.read_bytes()
             self.cache.put(self.prefix_identity(input_hash),
                            dict(kind='function-lowering-prefix',
                                 outputs=dict(unit=self.cache.file(output)),
