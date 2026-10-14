@@ -2369,3 +2369,11 @@ bindings. Separate KVM matches256 file cases and eight BusyBox workloads;
 L1 body entry, preserved field-authority refusals and measured ordinary-call
 cost. Publication is per root with unchanged layouts; general source effects,
 all-user migration and physical freeing remain open.
+
+The [filesystem registration lifecycle](native-entry/lifecycle-README.md) now
+removes the actual three-entry group in reverse order using a retained compiled
+cursor, then reactivates prepared compatible entries. Nine group removals,
+eight reactivations/eight partial-bind reversals and eight retained open files
+pass. Separate KVM matches512 file cases and24 BusyBox outputs with119
+extracted checks. Absent windows stay native and receive no compiled credit;
+all-user layout ownership and general source effect discovery remain open.

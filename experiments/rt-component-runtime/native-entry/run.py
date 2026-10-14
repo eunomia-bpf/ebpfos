@@ -6,7 +6,7 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path.insert(0,str(
 from run_minmax import command,packed,restore_compiler,retained_work_members,CANONICAL
 MEMBERS=['inode_just_drop','pid_delete_dentry','shmem_file_open']
 def main():
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--lifecycle',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
  try:
   paths=[Path(__file__),HERE/'entries.c',HERE/'manager.h',HERE/'manager.c',HERE/'control.cpp',HERE.parent/'time_transport.h']+[ROOT/'runtime/compiled'/(n+s) for n in ['load','tracing','tracing_set'] for s in ['.h','.c']]
   for path in paths:packed(out/(path.name+'.gz'),path.read_bytes())
@@ -32,7 +32,8 @@ def main():
   packed(out/'source.ll.gz',command(out,['llvm-dis-18',work/'source.bc','-o','-'],'source-ir'))
   command(out,[work/'write-contract','--input',work/'source.bc','--out',work/'audit.bc','--report',work/'writes.tsv','--btf',a.kernel_build/'vmlinux','--header',work/'fs_types.h','--type','inode','--type','file','--type','dentry'],'types');packed(out/'fs_types.h.gz',(work/'fs_types.h').read_bytes())
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
-  common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi']
+  feature=['-DRT_LIFECYCLE'] if a.lifecycle else []
+  common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*feature]
   def lower(name,current,runtime=False):
    for stage,plugins,passes in (rr if runtime else record)['lowering_stages']:
     target=work/(name+'-'+stage+'.bc');command(out,['opt-18',*['-load-pass-plugin='+str(work/('runtime-compiler' if runtime else 'compiler')/(n+'.so')) for n in plugins],'-passes='+passes,current,'-o',target],name+'-'+stage,env=env);current=target
@@ -56,11 +57,11 @@ def main():
   for name,path in [(n,ROOT/'runtime/compiled'/(n+'.c')) for n in ['load','tracing','tracing_set']]+[('manager',HERE/'manager.c')]:
    command(out,[*common,'-emit-llvm','-c',path,'-o',work/(name+'.bc')],name+'-source');units.append(work/(name+'.bc'))
   command(out,['llvm-link-18',*units,'-o',work/'manager-input.bc'],'manager-link');emit('manager',lower('manager',work/'manager-input.bc',True))
-  library=a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a';includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi']
+  library=a.kernel_build/'tools/bpf/resolve_btfids/libbpf/libbpf.a';includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-I',ROOT/'kernel/tools/include/uapi',*feature]
   natives=[]
   for n in ['field_authority','field_authority_load']:
    path=ROOT/'tools/componentizer/idioms'/(n+'.c');command(out,['clang-18','-O2',*includes,'-c',path,'-o',work/(n+'.o')],n);natives.append(work/(n+'.o'));packed(out/(n+'.c.gz'),path.read_bytes())
-  command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static','-pthread',*includes,'-I',HERE,HERE/'control.cpp',*natives,library,'-lelf','-lz','-lzstd','-o',work/'control'],'control-build');packed(out/'control.gz',(work/'control').read_bytes())
+  command(out,['clang++-18',*feature,'-O2','-Wall','-Wextra','-Werror','-static','-pthread',*includes,'-I',HERE,HERE/'control.cpp',*natives,library,'-lelf','-lz','-lzstd','-o',work/'control'],'control-build');packed(out/'control.gz',(work/'control').read_bytes())
   workload='''#!/bin/busybox sh
 set -e
 i=1

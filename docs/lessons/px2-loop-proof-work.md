@@ -120,3 +120,15 @@ code-size and frame costs. Raw `results/proto-pgdat-inlined-steps-20261011/`
 and 15 adjacent CSVs retain two host failures, three KVM guests and all
 five load verdicts. No BPF entry, current typed-pointer rule, WK gain or
 general source-equivalence proof is claimed.
+
+## Accumulated diagnostic membership paths, October14
+
+The [RT filesystem lifecycle/CSV](../../experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
+expands its preloaded worker TID list from8 to16. Accumulating all equality
+results exhausts stock proof work at1,000,001 (16,333 total states, peak66),
+before any filesystem entry attaches. Stopping at the first equal TID preserves
+the fixture's membership predicate and admits its final source-containing
+programs at390/408 processed instructions. Original Linux source and its field
+tables are byte-identical to the preceding run; this repairs diagnostic
+control flow, not a general source bound or WK admission gain. Both KVM
+attempts and the initial mixed timing extract remain in the linked report.

@@ -3,15 +3,70 @@
 int ebpfos_tracing_set_recover(struct ebpfos_tracing_set *set)
 {
  if(!set || !set->count || set->count>EBPFOS_TRACING_SET_CAPACITY)return -22;
- if(set->state!=EBPFOS_TRACING_SET_RECOVERY)return -16;
+ unsigned binding=set->state==EBPFOS_TRACING_SET_BIND_RECOVERY;
+ if(set->state!=EBPFOS_TRACING_SET_RECOVERY && !binding)return -16;
  for(unsigned n=0;n<EBPFOS_TRACING_SET_CAPACITY;++n){
-  if(!set->applied){set->state=EBPFOS_TRACING_SET_IDLE;return 0;}
+  if(!set->applied){set->state=binding?EBPFOS_TRACING_SET_ABSENT:EBPFOS_TRACING_SET_IDLE;return 0;}
   unsigned i=set->applied-1;if(i>=set->count || i>=EBPFOS_TRACING_SET_CAPACITY)return -22;
-  int r=ebpfos_tracing_update(&set->bindings[i],set->old_fds[i],set->bindings[i].epoch);
+  int r=binding?ebpfos_tracing_remove(&set->bindings[i],set->bindings[i].epoch):
+   ebpfos_tracing_update(&set->bindings[i],set->old_fds[i],set->bindings[i].epoch);
   if(r)return r;
   --set->applied;
  }
- set->state=EBPFOS_TRACING_SET_IDLE;return 0;
+ set->state=binding?EBPFOS_TRACING_SET_ABSENT:EBPFOS_TRACING_SET_IDLE;return 0;
+}
+
+int ebpfos_tracing_set_remove_begin(struct ebpfos_tracing_set *set,ebpfos_u64 epoch)
+{
+ if(!set || !set->count || set->count>EBPFOS_TRACING_SET_CAPACITY)return -22;
+ if(set->epoch!=epoch)return -116;
+ if(set->state!=EBPFOS_TRACING_SET_IDLE)return -16;
+ if(set->epoch==~(ebpfos_u64)0)return -75;
+ for(unsigned i=0;i<EBPFOS_TRACING_SET_CAPACITY;++i)if(i<set->count)
+  if(set->bindings[i].state!=EBPFOS_TRACING_BOUND)return -16;
+ set->applied=0;set->failure=0;set->state=EBPFOS_TRACING_SET_REMOVING;
+ return 0;
+}
+
+int ebpfos_tracing_set_remove_step(struct ebpfos_tracing_set *set,ebpfos_u64 epoch)
+{
+ if(!set || !set->count || set->count>EBPFOS_TRACING_SET_CAPACITY)return -22;
+ if(set->epoch!=epoch)return -116;
+ if(set->state!=EBPFOS_TRACING_SET_REMOVING)return -16;
+ if(set->applied>=set->count)return -22;
+ unsigned i=set->count-1-set->applied;
+ if(i>=EBPFOS_TRACING_SET_CAPACITY)return -22;
+ int r=ebpfos_tracing_remove(&set->bindings[i],set->bindings[i].epoch);
+ if(r){set->failure=r;return r;}
+ set->old_fds[i]=0;set->failure=0;++set->applied;
+ if(set->applied==set->count){
+  ++set->epoch;set->applied=0;set->state=EBPFOS_TRACING_SET_ABSENT;
+ }
+ return 0;
+}
+
+int ebpfos_tracing_set_bind(struct ebpfos_tracing_set *set,const unsigned *programs,
+ unsigned type,ebpfos_u64 epoch)
+{
+ if(!set || !programs || !set->count || set->count>EBPFOS_TRACING_SET_CAPACITY)return -22;
+ if(set->epoch!=epoch)return -116;
+ if(set->state!=EBPFOS_TRACING_SET_ABSENT)return -16;
+ if(set->epoch==~(ebpfos_u64)0)return -75;
+ for(unsigned i=0;i<EBPFOS_TRACING_SET_CAPACITY;++i)if(i<set->count){
+  if(set->bindings[i].state!=EBPFOS_TRACING_EMPTY)return -16;
+  if(set->bindings[i].epoch==~(ebpfos_u64)0)return -75;
+ }
+ set->applied=0;set->failure=0;set->state=EBPFOS_TRACING_SET_BINDING;
+ for(unsigned i=0;i<EBPFOS_TRACING_SET_CAPACITY;++i)if(i<set->count){
+  int r=ebpfos_tracing_bind(&set->bindings[i],programs[i],type);
+  if(r<0){
+   set->failure=r;set->state=EBPFOS_TRACING_SET_BIND_RECOVERY;
+   return ebpfos_tracing_set_recover(set)?-11:r;
+  }
+  ++set->applied;
+ }
+ ++set->epoch;set->applied=0;set->state=EBPFOS_TRACING_SET_IDLE;
+ return 0;
 }
 int ebpfos_tracing_set_update(struct ebpfos_tracing_set *set,const unsigned *next,ebpfos_u64 epoch)
 {

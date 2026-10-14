@@ -11,7 +11,12 @@ extern int RT_DROP(struct inode *);
 extern int RT_DELETE(const struct dentry *);
 extern int RT_OPEN(struct inode *,struct file *);
 struct observation {unsigned long long entered,completed,zero,nonzero,bad,held_entered,held_completed,first,last,work;};
-struct setting {unsigned long long tids[8];};
+#ifdef RT_LIFECYCLE
+#define RT_WORKERS 16
+#else
+#define RT_WORKERS 8
+#endif
+struct setting {unsigned long long tids[RT_WORKERS];};
 static struct observation drop __attribute__((section(".data.drop")))={0};
 static struct observation del __attribute__((section(".data.del")))={0};
 static struct observation open __attribute__((section(".data.open")))={0};
@@ -41,7 +46,7 @@ __attribute__((section("fentry/pid_delete_dentry"),used)) long rt_delete(unsigne
 __attribute__((section("fentry/shmem_file_open"),used)) long rt_open(unsigned long long *ctx)
 {
  __sync_fetch_and_add(&open.entered,1);unsigned tid=(unsigned)task_id();int held=0;
- for(unsigned i=0;i<8;++i)if(setting.tids[i]==tid)held=1;
+ for(unsigned i=0;i<RT_WORKERS;++i)if(setting.tids[i]==tid){held=1;break;}
  if(held){open.first=RT_VERSION;__sync_fetch_and_add(&open.held_entered,1);loop(1048576,delay,(void *)0,0);}
  int r=RT_OPEN((struct inode *)ctx[0],(struct file *)ctx[1]);
  if(!(((struct file *)ctx[1])->f_mode & 4194304U))__sync_fetch_and_add(&open.bad,1);

@@ -549,3 +549,13 @@ executes original drop/proc/open bodies over actual objects, checks a live
 file-mode write and retains the earlier registration-inverse regression.
 Generic L1 exclusive typed body replacement preserves zero returns without
 native fall-through; ordinary source calls inspect no runtime journal.
+
+The [filesystem set lifecycle](../experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
+extends `tracing_set.c` with reverse-order incremental removal and compatible
+reactivation. A retained cursor advances only after synchronous detach and
+owned descriptor cleanup; ABSENT and a new set epoch appear after the last
+inverse. Failed activation reverses its applied prefix and retains recovery
+state on inverse failure. Old incarnation commands cannot operate on rebound
+entries. The actual BusyBox group tests partial removal, duplicate-target
+activation refusal and open-file progress across absence, with unchanged
+source bitcode and field authority.

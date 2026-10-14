@@ -14,6 +14,9 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  case 3:r->result=ebpfos_tracing_update(b,r->fd,r->epoch);break;
  case 4:r->result=ebpfos_tracing_remove(b,r->epoch);break;
  case 6:r->result=ebpfos_tracing_set_update(&rt_native_set,s->next,r->epoch);break;
+ case 10:r->result=ebpfos_tracing_set_remove_begin(&rt_native_set,r->epoch);break;
+ case 11:r->result=ebpfos_tracing_set_remove_step(&rt_native_set,r->epoch);break;
+ case 12:r->result=ebpfos_tracing_set_bind(&rt_native_set,s->next,BPF_TRACE_REPLACE,r->epoch);break;
  case 9:r->result=ebpfos_program_detach_tracing(r->fd);break;
  case 8:r->result=ebpfos_program_attach_tracing(r->fd,BPF_TRACE_REPLACE,0);break;
  case 7:r->result=ebpfos_tracing_set_recover(&rt_native_set);break;

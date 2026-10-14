@@ -23,6 +23,7 @@ def main():
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--regression', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--lifecycle', action='store_true')
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     checks, tables = [], {}
@@ -55,7 +56,10 @@ def main():
     controls = rows(compiled, 'controls')
     check('nineteen refusal/return controls', len(controls) == 19 and all(x['passed'] == '1' and x['result'] == x['expected'] for x in controls))
     ops = rows(compiled, 'operations')
-    check('three final registration inverses', len([x for x in ops if x['trial'] == '8' and x['operation'] == '4' and x['result'] == '0']) == 3)
+    if a.lifecycle:
+        check('twenty-seven group registration inverses', len([x for x in ops if x['operation'] == '11' and x['result'] == '0']) == 27)
+    else:
+        check('three final registration inverses', len([x for x in ops if x['trial'] == '8' and x['operation'] == '4' and x['result'] == '0']) == 3)
     tables['verifier'] = []
     for f in sorted(compiled.glob('*verifier.log.gz')):
         text = gzip.decompress(f.read_bytes()).decode()

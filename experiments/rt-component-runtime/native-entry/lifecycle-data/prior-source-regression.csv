@@ -1,0 +1,3 @@
+object,executable_equal,whole_object_equal,detail
+component1.o,1,0,Actual image BTF/program metadata and build paths may differ; all executable sections compare equal
+component2.o,1,0,Actual image BTF/program metadata and build paths may differ; all executable sections compare equal

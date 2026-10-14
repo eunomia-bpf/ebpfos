@@ -298,3 +298,17 @@ failure are not injected here. The source stub registers no timers or work:
 this is the runtime's actual entry inverse, not full source-effect discovery
 or physical code reclamation. Raw attempts and the preserved loader refusal
 for an admitted filesystem callback remain in the linked analysis.
+
+## A real entry set needs its own inverse cursor, October14
+
+[RT's filesystem lifecycle/CSVs](../../experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
+replaces the controller's three independent removals with a compiled retained
+reverse-order cursor. Partial removal stays REMOVING, and all three inverses
+finish before ABSENT advances the set epoch. Eight real duplicate-target bind
+failures reverse their just-installed first registration; individual binding
+epochs retain that history. Eight held callbacks keep their version while new
+opens stop entering the old source, and64 stale/partial-state controls preserve
+the entire journal. Separate native/compiled KVM matches512 file cases and24
+BusyBox outputs. Retained open descriptors preserve writes completed during
+absence. This is the runtime's actual entry ledger; these source bodies do not
+register timers/work, and general effect/producer discovery remains open.
