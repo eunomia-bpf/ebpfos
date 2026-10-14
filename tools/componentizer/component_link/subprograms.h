@@ -7,6 +7,7 @@
 #include "llvm/IR/Module.h"
 #include "parameter_debug.h"
 #include "../debug_linkage.h"
+#include "../native_import_names.h"
 #include "../indirect_calls/ready.h"
 #include "llvm/TargetParser/Triple.h"
 
@@ -17,7 +18,7 @@ namespace component_link {
 inline bool finalizeSubprograms(llvm::Module &module) {
   using namespace llvm;
   ebpfos::requireResolvedCalls(module);
-  bool changed = false;
+  bool changed = ebpfos::finalizeNativeImportNames(module);
   for (Function &function : module) {
     if (function.isDeclaration()) continue;
     // A BTF-global entry is checked with unconstrained scalar registers.

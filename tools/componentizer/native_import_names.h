@@ -1,10 +1,24 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/Module.h"
+#include "debug_linkage.h"
+#include "llvm/TargetParser/Triple.h"
+#include "llvm/Support/ErrorHandling.h"
 #include <optional>
 #include <string>
 
 namespace ebpfos {
+// libbpf removes the last X___Y suffix, with non-underscore X and Y.
+// A native symbol can itself contain that spelling. Its import needs another
+// suffix so that the entire actual symbol remains the essential name.
+inline llvm::StringRef nativeEssentialName(llvm::StringRef name) {
+  if(name.size()<5)return name;
+  for(size_t i=name.size()-4;i--;) {
+    if(name[i]!='_' && name[i+1]=='_' && name[i+2]=='_' &&
+        name[i+3]=='_' && name[i+4]!='_')return name.take_front(i+1);
+  }
+  return name;
+}
 // libbpf resolves a kfunc declaration's ___ flavor to its native BTF name.
 // Use that ordinary relocation mechanism when the source image also retains
 // a compiled definition of the same function. Keep every original body and
@@ -18,9 +32,48 @@ inline std::optional<std::string> nativeImportName(llvm::Module &module,
     return function && function->isDeclaration() &&
         function->getFunctionType()==type && function->getSection()==".ksyms";
   };
-  if (available(name))return name.str();
+  if (nativeEssentialName(name)==name && available(name))return name.str();
+  if (name.ends_with("_"))return std::nullopt;
   std::string flavored=(name+"___ebpfos_compiler").str();
   if (available(flavored))return flavored;
   return std::nullopt;
+}
+
+// Final BPF name emission, after source/native prototype recovery. NativeSet's
+// binding identifies the actual native symbol; unmarked kfunc flavors retain
+// their producer's meaning. Renaming the declaration changes no call operand,
+// prototype, annotation, native ID or source instruction.
+inline bool finalizeNativeImportNames(llvm::Module &module) {
+  using namespace llvm;
+  if(!Triple(module.getTargetTriple()).isBPF())return false;
+  bool changed=false;
+  for(Function &function:module) {
+    auto *binding=function.getMetadata("ebpfos.native.entry");
+    auto *target=binding && binding->getNumOperands()==4 ?
+        dyn_cast<MDString>(binding->getOperand(1)):nullptr;
+    if(!function.isDeclaration() || function.getSection()!=".ksyms" || !target)continue;
+    StringRef actual=target->getString(),local=function.getName();
+    if(nativeEssentialName(local)==actual)continue;
+    if(local!=actual)continue;
+    auto imported=nativeImportName(module,actual,function.getFunctionType());
+    if(!imported || module.getNamedValue(*imported))
+      report_fatal_error(Twine("native import flavor unavailable for ")+actual);
+    function.setName(*imported);
+    if(auto *scope=function.getSubprogram()) {
+      auto *revised=DISubprogram::get(module.getContext(),scope->getScope(),
+          *imported,*imported,scope->getFile(),scope->getLine(),scope->getType(),
+          scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
+          scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),
+          scope->getTemplateParams(),scope->getDeclaration(),nullptr,scope->getThrownTypes(),
+          scope->getAnnotations(),scope->getTargetFuncName());
+      // Replacing a uniqued declaration's empty retained-node list can make
+      // it distinct, which LLVM forbids. With no parameters there is no
+      // local scope to rebase.
+      if(scope->getRetainedNodes().empty())function.setSubprogram(revised);
+      else rebaseDebugSubprogram(function,revised);
+    }
+    changed=true;
+  }
+  return changed;
 }
 } // namespace ebpfos

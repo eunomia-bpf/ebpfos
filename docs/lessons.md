@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A native symbol was mistaken for a type flavor](lessons/native-symbol-flavor-resolution.md) — Actual lock exports existed; final import spelling repaired libbpf lookup while preserving prototype checks.
+
 - [LLVM source identity survived a debug prefix map](lessons/llvm-prefix-map-source-filename.md) — A private source path changed ThinLTO identity despite matching instructions/debug records; a virtual original source path reproduced the exact inline object.
 
 - [Optional proof suppressed a supported local-record rule](lessons/optional-proof-suppressed-local-record.md) — A literal-only refusal skipped valid callback-record inlining on the shared sorting path.

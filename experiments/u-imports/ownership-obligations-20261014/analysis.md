@@ -49,13 +49,16 @@ reload, source NULL test or byte buffer is promoted to a trusted object.
 ## Separate binding failures
 
 All **11 lock-binding roots** are also listed in the CSV. Ten stop before
-verification because
-`__ebpfos_native_abi___mutex_unlock_slowpath` is missing from the consumed
-image's BTF. `pidfs_add_pid` instead lacks
-`__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock`.
-The compiler declaration and the image's registered native export must agree.
-These are binding obligations, independent of the 26 pointer requirements;
-clearing one can reveal a later verifier stop. No binding repair is claimed.
+verification with libbpf reporting
+`__ebpfos_native_abi___mutex_unlock_slowpath` not found; `pidfs_add_pid` reports
+`__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock` not found.
+The earlier text interpreted these as absent image exports. The later
+[complete paired name-resolution check](../literal-native-imports-20261014/analysis.md)
+corrects that diagnosis: both literal ELF/BTF symbols are present, but
+libbpf's type-flavor suffix rule shortens the lookup names. Final compiler
+name emission clears all 11 lookups and exposes later verifier failures;
+new admissions remain zero. The CSV retains the original messages and WK
+binding-cause category, distinct from the 26 pointer requirements.
 
 ## Evidence
 

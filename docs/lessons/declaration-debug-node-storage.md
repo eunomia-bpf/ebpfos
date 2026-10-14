@@ -42,3 +42,11 @@ inlining that adapter; the surviving checked functions keep their own actual
 definitions. Raw `results/proto-perf-period-20261014-01/` retains the refusal;
 `-04/` contains the repaired separate KVM pair,1332 originals/2664 compiled
 comparisons with zero errors. No operation or verifier rule is added.
+
+The [October 14 literal-name control/CSV](../../experiments/u-imports/literal-native-imports-20261014/analysis.md)
+repeats the distinct-declaration refusal while renaming native imports. Create
+a uniqued declaration scope and preserve its empty retained-node list when
+there are no parameters; remap populated parameter scopes without changing
+their types or annotations. Eleven host controls include zero-argument
+emission and idempotence. The initial LLVM refusal stays compressed under
+`results/u-literal-native-imports-20261014/`; no rejected object executes.
