@@ -1,0 +1,35 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-xattr-resolve-20261014-01
+1,8,,,results/proto-xattr-resolve-20261014-01
+2,16,,,results/proto-xattr-resolve-20261014-01
+3,24,,,results/proto-xattr-resolve-20261014-01
+4,32,1;2;3,,results/proto-xattr-resolve-20261014-01
+5,40,reload word 29,,results/proto-xattr-resolve-20261014-01
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-xattr-resolve-20261014-01
+7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-xattr-resolve-20261014-01
+8,64,%xattr_resolve_name.bb.1.v5,"%xattr_resolve_name.bb.1.v5 = select i1 %xattr_resolve_name.bb.1.v4, ptr inttoptr (i64 -5 to ptr), ptr inttoptr (i64 -95 to ptr), !prof !47",results/proto-xattr-resolve-20261014-01
+9,72,%xattr_resolve_name.bb.2.v6,"%xattr_resolve_name.bb.2.v6 = call i64 @probe_read(i64 %xattr_resolve_name.bb.2.v5, i64 8, i64 1, i64 0)",results/proto-xattr-resolve-20261014-01
+10,80,%xattr_resolve_name.bb.3.v1,"%xattr_resolve_name.bb.3.v1 = call i64 @probe_read(i64 %xattr_resolve_name.bb.3.v0, i64 8, i64 1, i64 0)",results/proto-xattr-resolve-20261014-01
+11,88,%xattr_resolve_name.bb.4.v1,"%xattr_resolve_name.bb.4.v1 = call i64 @probe_read(i64 %xattr_resolve_name.bb.4.v0, i64 8, i64 1, i64 0)",results/proto-xattr-resolve-20261014-01
+12,96,%xattr_resolve_name.bb.5.v2,"%xattr_resolve_name.bb.5.v2 = getelementptr ptr, ptr %xattr_resolve_name.bb.5.v1, i64 1",results/proto-xattr-resolve-20261014-01
+13,104,%xattr_resolve_name.bb.5.v5,"%xattr_resolve_name.bb.5.v5 = call i64 @probe_read(i64 %xattr_resolve_name.bb.5.v4, i64 8, i64 1, i64 0)",results/proto-xattr-resolve-20261014-01
+14,112,%xattr_resolve_name.bb.5.v7,"%xattr_resolve_name.bb.5.v7 = icmp eq ptr %xattr_resolve_name.bb.5.v6, null",results/proto-xattr-resolve-20261014-01
+15,120,%xattr_resolve_name.bb.6.v1,"%xattr_resolve_name.bb.6.v1 = call i64 @probe_read(i64 %xattr_resolve_name.bb.6.v0, i64 8, i64 1, i64 0)",results/proto-xattr-resolve-20261014-01
+16,128,%xattr_resolve_name.bb.7.v2,"%xattr_resolve_name.bb.7.v2 = call i64 @probe_read(i64 %xattr_resolve_name.bb.7.v1, i64 1, i64 0, i64 0)",results/proto-xattr-resolve-20261014-01
+17,136,%xattr_resolve_name.bb.9.v0,"%xattr_resolve_name.bb.9.v0 = getelementptr i8, ptr %xattr_resolve_name.bb.8.v2, i64 1",results/proto-xattr-resolve-20261014-01
+18,144,%xattr_resolve_name.bb.9.v1,"%xattr_resolve_name.bb.9.v1 = getelementptr i8, ptr %xattr_resolve_name.bb.8.v1, i64 1",results/proto-xattr-resolve-20261014-01
+19,152,%xattr_resolve_name.bb.9.v3,"%xattr_resolve_name.bb.9.v3 = call i64 @probe_read(i64 %xattr_resolve_name.bb.9.v2, i64 1, i64 0, i64 0)",results/proto-xattr-resolve-20261014-01
+20,160,%xattr_resolve_name.bb.11.v3,"%xattr_resolve_name.bb.11.v3 = icmp eq i8 %xattr_resolve_name.bb.11.v2, 0",results/proto-xattr-resolve-20261014-01
+21,168,%xattr_resolve_name.bb.14.v1,"%xattr_resolve_name.bb.14.v1 = call i64 @probe_read(i64 %xattr_resolve_name.bb.14.v0, i64 8, i64 1, i64 0)",results/proto-xattr-resolve-20261014-01
+22,176,reload word 10;reload word 21,,results/proto-xattr-resolve-20261014-01
+23,184,reload word 12;reload word 9,,results/proto-xattr-resolve-20261014-01
+24,192,reload word 13;reload word 15,,results/proto-xattr-resolve-20261014-01
+25,200,reload word 16;reload word 19,,results/proto-xattr-resolve-20261014-01
+26,208,reload word 18;reload word 24,,results/proto-xattr-resolve-20261014-01
+27,216,reload word 11;reload word 17,,results/proto-xattr-resolve-20261014-01
+28,224,reload word 11;reload word 17,,results/proto-xattr-resolve-20261014-01
+29,232,-22;-95;reload word 30;reload word 8,,results/proto-xattr-resolve-20261014-01
+30,240,reload word 22,,results/proto-xattr-resolve-20261014-01
+31,248,reload word 27,,results/proto-xattr-resolve-20261014-01
+32,256,reload word 26,,results/proto-xattr-resolve-20261014-01
+33,264,reload word 28,,results/proto-xattr-resolve-20261014-01

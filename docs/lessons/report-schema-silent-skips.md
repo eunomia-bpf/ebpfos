@@ -6,6 +6,18 @@ A report reader that skips unrecognized field names can print success after igno
 
 On 2026-10-03 [7e5b265e](https://github.com/eunomia-bpf/ebpfos/commit/7e5b265e) records `check-coverage.sh` ignoring older full-pass tables because their compile column was `compile`, rather than `package_compile`. The repair accepted both observed forms and diagnosed coverage-shaped tables missing that field; its commit reports two negative controls. [c237b3de](https://github.com/eunomia-bpf/ebpfos/commit/c237b3de) subsequently widened the shape test to `source`, `load` and `takeover`, since a table losing just its compile column still escaped the first repair. [The differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) also records a reformatted fixture dictionary parsing to no names: `FIXTURE_PARSE` distinguished failed parsing from an empty fixture set. These are report/host-control observations, not new stock admissions or KVM execution.
 
+## Signed constants in saved-state reports
+
+The [attribute-handler prototype](../../experiments/proto/xattr-resolve-verified-steps/analysis.md)
+finds a related omission during state-table review: a store-value pattern
+accepts unsigned tokens but silently skips `store i64 -22` and `-95`.
+All 302 native originals and 604 compiled comparisons already pass. The
+report now retains signed constants and asserts both error values in result
+PHI word 29 against the captured IR. Earlier/final parsers remain in
+`results/proto-xattr-resolve-20261014-01/`; no executable, measurement count or
+guest changes. Reviewing the report's complete value domain matters even
+when execution audits pass.
+
 ## Root cause
 
 The consumer assumed one writer spelling and used silent `continue` on an unsupported schema. The initial diagnostic also depended on too many identity columns. Inference: the reader could turn missing interpretation into fewer obligations and therefore a passing summary.

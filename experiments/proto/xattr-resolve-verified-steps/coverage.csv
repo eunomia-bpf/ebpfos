@@ -1,0 +1,11 @@
+category,original_calls,compiled_comparisons,errors
+bad_inode,4,8,0
+empty_handler_array,35,70,0
+empty_prefix_rejected,57,114,0
+long_equal_prefix,45,90,0
+named_partial_skipped,33,66,0
+null_handler_array,4,8,0
+output_unchanged_on_error,150,300,0
+reverse_handler_storage,151,302,0
+success,152,304,0
+unsupported,89,178,0

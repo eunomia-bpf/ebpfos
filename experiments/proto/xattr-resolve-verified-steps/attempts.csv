@@ -1,0 +1,4 @@
+stage,raw,outcome
+preflight extraction,results/proto-xattr-resolve-20261014-preflight/,First member list refuses absent strcmp_prefix definition; second extraction confirms prefix and bad-inode checks already inlined; unused is_bad_inode removed; no KVM
+first separate KVM pair,results/proto-xattr-resolve-20261014-01,"302 original calls and 604 compiled comparisons match ordered reads/writes, handler/error result and updated name pointer; two cuts independently admitted"
+state-table review,results/proto-xattr-resolve-20261014-01,"Initial report omitted signed -22/-95 stores; parser and constant assertions repaired against retained IR, no executable or guest change"
