@@ -1,0 +1,5 @@
+source_edge,latch,header,cut,resume_phase,source_maximum_trip_count,native_edges,resumption,raw
+1,strncmp.bb.3.i3,strncmp.bb.1.i1,0,,10,1089,retain source SSA induction and exits inside the same verified call,results/proto-trackpoint-id-20261014-02
+2,strlen.bb.1.i,strlen.bb.1.i,1,1,,35402,"copy advanced pointer to word7; phase1 resumes strlen header, with original query retained in word6",results/proto-trackpoint-id-20261014-02
+3,strncmp.exit,trackpoint_is_dt_capable.bb.4,0,,7,369,retain source SSA induction and exits inside the same verified call,results/proto-trackpoint-id-20261014-02
+4,strncmp.bb.3.i,strncmp.bb.1.i,0,,7,2443,retain source SSA induction and exits inside the same verified call,results/proto-trackpoint-id-20261014-02

@@ -101,3 +101,26 @@ check alone cannot justify a different load after a call.
 ## Related lessons
 
 [regressions before new rules](regressions-before-new-rules.md), [loop caps short io](loop-caps-short-io.md), [pointer roundtrip origin](pointer-roundtrip-origin.md), [caller and PHI frame bounds](assembly-frame-bounds-need-path-and-phi-correlations.md).
+
+## Spilling a completed prefix lost its source bound, 2026-10-14
+
+The [trackpoint ID prototype](../../experiments/proto/trackpoint-id-verified-steps/analysis.md)
+retains three loops whose source maxima ScalarEvolution proves as 10/7/7,
+and cuts only an unbounded string-length scan. Its first KVM pair in
+`results/proto-trackpoint-id-20261014-01/` matches all 162 native originals,
+but the 136-byte step rejects `infinite loop detected at insn 53` after 74
+processed instructions, unchanged limit 1,000,000. No BPF case executes.
+The cut's broad dominance-based selection spills the earlier prefix loop's
+countdown and reloads it through saved memory; the verifier loses its relation.
+
+Dominating a resume header does not make a value live there. The corrected
+prototype selects outside-loop definitions that dominate the header and have
+uses reachable from it, treating PHI uses on their incoming edges. Earlier
+prefix-only values stay in SSA. In `results/proto-trackpoint-id-20261014-02/`,
+the same native cases and complete traces agree; one cut/eight words/64 bytes
+retain all three bounded loops. Step/group independently admit at 4,392/4,455
+processed instructions and 324 compiled comparisons preserve 88,426 source
+reads, zero errors. This is a measured single-loop shape, not a general
+compiler liveness proof or live typed-object admission. Keep induction outside
+continuation storage when it is not live across the cut; use proper LLVM
+liveness and preserve PHI-edge semantics when folding the shape into a rule.

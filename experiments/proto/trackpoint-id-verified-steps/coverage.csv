@@ -1,0 +1,11 @@
+category,original_calls,compiled_comparisons,source_reads,errors
+NULL_query,1,2,0,0
+prefix_mismatch,70,140,770,0
+matching_prefix_too_short,2,4,63,0
+excluded_first,5,10,1386,0
+excluded_last,5,10,1816,0
+accepted,44,88,32093,0
+full_seven_entry_scan,49,98,33909,0
+long_input,17,34,34474,0
+bounded_work_after_length_resume,79,158,43270,0
+excluded_with_suffix,28,56,10546,0

@@ -1,0 +1,58 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-trackpoint-id-20261014-02
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-trackpoint-id-20261014-02
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.0.v0,"icmp eq ptr %capture.v2, null",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v0,"phi i64 [ %strncmp.bb.3.i3.v1, %source.edge.1 ], [ 10, %trackpoint_is_dt_capable.bb.0 ]",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v1,"phi ptr [ %strncmp.bb.3.i3.v2, %source.edge.1 ], [ inttoptr (i64 4294975488 to ptr), %trackpoint_is_dt_capable.bb.0 ]",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v2,"phi ptr [ %strncmp.bb.3.i3.v3, %source.edge.1 ], [ %capture.v2, %trackpoint_is_dt_capable.bb.0 ]",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v3,ptrtoint ptr %strncmp.bb.1.i1.v2 to i64,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v4,"call i64 @probe_read(i64 %strncmp.bb.1.i1.v3, i64 1, i64 0, i64 0)",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v5,trunc i64 %strncmp.bb.1.i1.v4 to i8,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v6,ptrtoint ptr %strncmp.bb.1.i1.v1 to i64,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v7,"call i64 @probe_read(i64 %strncmp.bb.1.i1.v6, i64 1, i64 0, i64 0)",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v8,trunc i64 %strncmp.bb.1.i1.v7 to i8,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i1.v9,"icmp eq i8 %strncmp.bb.1.i1.v5, %strncmp.bb.1.i1.v8",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i3.v0,"icmp eq i8 %strncmp.bb.1.i1.v5, 0",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i3.v1,"add i64 %strncmp.bb.1.i1.v0, -1",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i3.v2,"getelementptr i8, ptr %strncmp.bb.1.i1.v1, i64 1",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i3.v3,"getelementptr i8, ptr %strncmp.bb.1.i1.v2, i64 1",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i3.v4,"icmp eq i64 %strncmp.bb.3.i3.v1, 0",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i3.v5,"select i1 %strncmp.bb.3.i3.v0, i1 true, i1 %strncmp.bb.3.i3.v4",results/proto-trackpoint-id-20261014-02
+%strlen.bb.1.i.v0,"phi ptr [ %strlen.bb.1.i.v5, %source.edge.2 ], [ %capture.v2, %strncmp.exit4 ]",results/proto-trackpoint-id-20261014-02
+%strlen.bb.1.i.v1,ptrtoint ptr %strlen.bb.1.i.v0 to i64,results/proto-trackpoint-id-20261014-02
+%strlen.bb.1.i.v2,"call i64 @probe_read(i64 %strlen.bb.1.i.v1, i64 1, i64 0, i64 0)",results/proto-trackpoint-id-20261014-02
+%strlen.bb.1.i.v3,trunc i64 %strlen.bb.1.i.v2 to i8,results/proto-trackpoint-id-20261014-02
+%strlen.bb.1.i.v4,"icmp eq i8 %strlen.bb.1.i.v3, 0",results/proto-trackpoint-id-20261014-02
+%strlen.bb.1.i.v5,"getelementptr i8, ptr %strlen.bb.1.i.v0, i64 1",results/proto-trackpoint-id-20261014-02
+%strlen.exit.v0,ptrtoint ptr %strlen.bb.1.i.v0 to i64,results/proto-trackpoint-id-20261014-02
+%strlen.exit.v1,ptrtoint ptr %capture.v2 to i64,results/proto-trackpoint-id-20261014-02
+%strlen.exit.v2,"sub i64 %strlen.exit.v0, %strlen.exit.v1",results/proto-trackpoint-id-20261014-02
+%strlen.exit.v3,"icmp ult i64 %strlen.exit.v2, 12",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.3.v0,"getelementptr i8, ptr %capture.v2, i64 5",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.4.v0,"phi i64 [ 0, %trackpoint_is_dt_capable.bb.3 ], [ %strncmp.exit.v0, %source.edge.3 ]",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.4.v1,"getelementptr [7 x ptr], ptr inttoptr (i64 4294975560 to ptr), i64 0, i64 %trackpoint_is_dt_capable.bb.4.v0",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.4.v2,ptrtoint ptr %trackpoint_is_dt_capable.bb.4.v1 to i64,results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.4.v3,"call i64 @probe_read(i64 %trackpoint_is_dt_capable.bb.4.v2, i64 8, i64 1, i64 0)",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.4.v4,inttoptr i64 %trackpoint_is_dt_capable.bb.4.v3 to ptr,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v0,"phi i64 [ %strncmp.bb.3.i.v1, %source.edge.4 ], [ 7, %trackpoint_is_dt_capable.bb.4 ]",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v1,"phi ptr [ %strncmp.bb.3.i.v2, %source.edge.4 ], [ %trackpoint_is_dt_capable.bb.4.v4, %trackpoint_is_dt_capable.bb.4 ]",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v2,"phi ptr [ %strncmp.bb.3.i.v3, %source.edge.4 ], [ %trackpoint_is_dt_capable.bb.3.v0, %trackpoint_is_dt_capable.bb.4 ]",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v3,ptrtoint ptr %strncmp.bb.1.i.v2 to i64,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v4,"call i64 @probe_read(i64 %strncmp.bb.1.i.v3, i64 1, i64 0, i64 0)",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v5,trunc i64 %strncmp.bb.1.i.v4 to i8,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v6,ptrtoint ptr %strncmp.bb.1.i.v1 to i64,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v7,"call i64 @probe_read(i64 %strncmp.bb.1.i.v6, i64 1, i64 0, i64 0)",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v8,trunc i64 %strncmp.bb.1.i.v7 to i8,results/proto-trackpoint-id-20261014-02
+%strncmp.bb.1.i.v9,"icmp ne i8 %strncmp.bb.1.i.v5, %strncmp.bb.1.i.v8",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i.v0,"icmp eq i8 %strncmp.bb.1.i.v5, 0",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i.v1,"add i64 %strncmp.bb.1.i.v0, -1",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i.v2,"getelementptr i8, ptr %strncmp.bb.1.i.v1, i64 1",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i.v3,"getelementptr i8, ptr %strncmp.bb.1.i.v2, i64 1",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i.v4,"icmp eq i64 %strncmp.bb.3.i.v1, 0",results/proto-trackpoint-id-20261014-02
+%strncmp.bb.3.i.v5,"select i1 %strncmp.bb.3.i.v0, i1 true, i1 %strncmp.bb.3.i.v4",results/proto-trackpoint-id-20261014-02
+%strncmp.exit.v0,"add nuw nsw i64 %trackpoint_is_dt_capable.bb.4.v0, 1",results/proto-trackpoint-id-20261014-02
+%strncmp.exit.v1,"icmp ne i64 %strncmp.exit.v0, 7",results/proto-trackpoint-id-20261014-02
+%strncmp.exit.v2,"select i1 %strncmp.bb.1.i.v9, i1 %strncmp.exit.v1, i1 false",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.5.v0,"phi i1 [ false, %trackpoint_is_dt_capable.bb.0 ], [ false, %strncmp.exit4 ], [ false, %strlen.exit ], [ %strncmp.bb.1.i.v9, %strncmp.exit ], [ false, %strncmp.bb.1.i1 ]",results/proto-trackpoint-id-20261014-02
+%trackpoint_is_dt_capable.bb.5.v1,zext i1 %trackpoint_is_dt_capable.bb.5.v0 to i64,results/proto-trackpoint-id-20261014-02

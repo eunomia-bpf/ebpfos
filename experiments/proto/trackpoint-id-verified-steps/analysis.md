@@ -1,0 +1,22 @@
+# One saved scan, three retained bounded loops
+
+`results/proto-trackpoint-id-20261014-preflight/` retains focused root/`strlen`/`strncmp` extraction. The first source diagnostic printed all module globals and was manually terminated after sustained CPU use; its extraction completed, but it produced no successful source-layout receipt or guest result. The retained first executable/log show that attempt. The retry visits only constants reachable from the selected source, derives prefix/seven-ID data in C++, and completes. No cause beyond the observed expensive diagnostic is assigned.
+
+`results/proto-trackpoint-id-20261014-01/` retains the first frozen compiler/controller/reader, source and generated objects, and separate KVM outputs. All 162 original/observed native calls pass. ScalarEvolution supplies bounds 10/7/7, but the initial cut spills dominating prefix values although they have no use after resumption. The 17-word/136-byte step reloads its prefix countdown from saved storage and the verifier rejects `infinite loop detected at insn 53` after 74 instructions, limit 1,000,000. No BPF case executes. This is a real regression caused by spill selection, not a missing source bound.
+
+`results/proto-trackpoint-id-20261014-02/` narrows spills to reachable uses after the selected resume header, handling PHI uses on predecessor edges. It retains the three bounded loops' induction in SSA and cuts only the length scan. Native cases and full normalized traces are exactly equal to the first pair. The independent auditor initially expected a named capture definition; the rematerialized byte GEP correctly resolves it to a reload of argument word 0. That report assertion was corrected against retained IR, with its failure compressed; no source, compiler or guest changed for that correction.
+
+| Form | Admission | Processed instructions | Saved bytes | Compared calls |
+|---|---|---:|---:|---:|
+| Uncut | 8,193-jump complexity rejection | 98,303 | 48 | 0 |
+| Initial selective cut | Infinite-loop rejection | 74 | 136 | 0 |
+| Corrected step | Admitted | 4,392 | 64 | 162 |
+| Corrected 16-step group | Admitted | 4,455 | 64 | 162 |
+
+All processed-instruction limits remain 1,000,000. The corrected step and group are independently checked global functions; objects contain 298/361 translated instruction slots and 1,494/1,779 JIT bytes. Their 410,656-byte observation map includes trace capacity and private bytes; the continuation itself uses eight words, including two spills. Three bounded loops remain, with one unbounded-loop cut. Original immutable globals remain in the native body; the observed clone uses source-derived private copies and agrees with the original. No algorithm is supplied through a native fallback and no new KOperation/native entry/product rule is made.
+
+The final pair matches 162 originals and 324 compiled comparisons, all 88,426 ordered source reads and all pending/final input bytes, zero errors. Single-step pending equals 35,402 original length edges; group pending totals 2,141. Both kinds of comparison and the table loop execute with no pending boundary. The independent reconstruction checks all four source-edge counts and early exits. There are 44 positive/118 negative native results; all seven excluded-ID positions and full scans execute. README and CSVs map the exact single cut, eight words, retained bounds, source constants, case coverage and all attempt outcomes.
+
+Both final guest controller receipts return zero. Frozen transport uses separate KVM guests, four CPUs and 1 GiB. LLVM is 18.1.3, QEMU 8.2.2; both guests report Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 SMP PREEMPT_DYNAMIC, GCC 13.3.0/GNU ld 2.42. Reused diagnostic image SHA256 is `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`, distinct from WK's historical `533673dfcfd0`. Raw sources, inputs, IR/objects, verifier output and guest receipts are compressed. Canonical IR/BTF/images are reused in place.
+
+WK selection is four overlapping BusyBox paths with `blocked_subprogram: verifier_limit`, own body not checked; original admission gain is zero. The experiment answers whether source-bounded work can remain inside a step: yes, if its induction is not unnecessarily moved through mutable storage. General compiler liveness, live object/string contracts and runtime whole-call completion remain U/runtime work; this private-memory result does not establish them.

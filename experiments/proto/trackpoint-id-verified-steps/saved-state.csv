@@ -1,0 +1,9 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-trackpoint-id-20261014-02
+1,8,,,results/proto-trackpoint-id-20261014-02
+2,16,,,results/proto-trackpoint-id-20261014-02
+3,24,,,results/proto-trackpoint-id-20261014-02
+4,32,1;2,,results/proto-trackpoint-id-20261014-02
+5,40,%trackpoint_is_dt_capable.bb.5.v0,"%trackpoint_is_dt_capable.bb.5.v0 = phi i1 [ false, %trackpoint_is_dt_capable.bb.0 ], [ false, %strncmp.exit4 ], [ false, %strlen.exit ], [ %strncmp.bb.1.i.v9, %strncmp.exit ], [ false, %strncmp.bb.1.i1 ]",results/proto-trackpoint-id-20261014-02
+6,48,reload word 0,,results/proto-trackpoint-id-20261014-02
+7,56,%strlen.bb.1.i.v5;reload word 6,"%strlen.bb.1.i.v5 = getelementptr i8, ptr %strlen.bb.1.i.v0, i64 1",results/proto-trackpoint-id-20261014-02
