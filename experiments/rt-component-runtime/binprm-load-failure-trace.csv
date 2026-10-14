@@ -1,0 +1,7 @@
+run,mode,target,observed_kernel_calls,scope
+rt-binprm-load-failure-20261014-01,native,bprm_stack_limits,1285,native BusyBox kernel activity; source component entry remains private
+rt-binprm-load-failure-20261014-01,compiled,bprm_stack_limits,1405,native BusyBox kernel activity; source component entry remains private
+rt-binprm-load-failure-regression-20261014-01,native,bprm_stack_limits,1311,native BusyBox kernel activity; source component entry remains private
+rt-binprm-load-failure-regression-20261014-01,compiled,bprm_stack_limits,1367,native BusyBox kernel activity; source component entry remains private
+rt-binprm-load-failure-wheel-regression-20261014-01,native,calc_wheel_index,537,native BusyBox kernel activity; source component entry remains private
+rt-binprm-load-failure-wheel-regression-20261014-01,compiled,calc_wheel_index,632,native BusyBox kernel activity; source component entry remains private

@@ -1,0 +1,17 @@
+run,mode,trial,result,pointer_present,complete_source_unchanged,complete_inactive_unchanged,source_bytes,target_bytes
+rt-binprm-load-failure-20261014-01,native,0,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,native,1,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,native,2,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,native,3,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,native,4,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,native,5,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,native,6,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,native,7,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,compiled,0,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,compiled,1,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,compiled,2,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,compiled,3,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,compiled,4,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,compiled,5,-34,1,1,1,408,408
+rt-binprm-load-failure-20261014-01,compiled,6,-34,1,1,1,408,416
+rt-binprm-load-failure-20261014-01,compiled,7,-34,1,1,1,408,408

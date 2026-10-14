@@ -1734,3 +1734,23 @@ and zero live replacements.
 ```sh
 python3 experiments/rt-component-runtime/run_time.py --binprm --arrivals --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-arrivals-new
 ```
+
+## Retry rejected exec replacement loads
+
+`run_time.py --binprm --load-failure` submits a rejected replacement while
+an old source call runs and a complete input waits. The existing compiled C
+loader retains the old code, both owned layouts, registrations and the whole
+input without consuming a handle. Restoring the original instruction permits
+valid retry, migration, cancellation recovery and joint publication. Both
+success and source error returns then consume their accepted input once.
+
+[Analysis and nineteen CSVs](binprm-load-failure-analysis.md) retain six passing
+separate native/eBPF KVM guests and 78 comparisons, including all raw verifier
+rejections and both complete preceding regressions. All five admitted
+runtime/source/component executable sections are unchanged. This extends the
+runtime test using the existing C loader; live Linux exec routing and
+prepared-candidate withdrawal remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --binprm --load-failure --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-load-failure-new
+```

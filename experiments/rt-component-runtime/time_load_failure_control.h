@@ -11,7 +11,12 @@
  };
  auto reject_candidate=[&](unsigned trial,unsigned next){
   const auto instruction=data.instructions[0];const auto before=data;const auto old_record=old_value();const auto new_record=new_value();
-  failures+=!data.binding.closed || data.slots[0].record.holders!=EBPFOS_EXECUTING || data.arrivals[1].state!=EBPFOS_ARRIVAL_WAITING;
+  failures+=!data.binding.closed || data.slots[0].record.holders!=EBPFOS_EXECUTING ||
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+   data.arrivals[1].base.state!=EBPFOS_ARRIVAL_WAITING;
+#else
+   data.arrivals[1].state!=EBPFOS_ARRIVAL_WAITING;
+#endif
   if(trial%2){data.instructions[0]={};data.instructions[0].code=BPF_ALU64|BPF_MOV|BPF_X;data.instructions[0].dst_reg=BPF_REG_0;data.instructions[0].src_reg=BPF_REG_9;}else data.instructions[0].code=0xff;
   write();rejected_record(trial,"before_rejected_load",0,next);memset(log.data(),0,log.size());
   auto started=std::chrono::steady_clock::now();auto result=invoke(RT_RUNTIME_LOAD,next);
