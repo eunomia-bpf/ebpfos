@@ -330,3 +330,7 @@ current label reproduction. The 74 compilation losses among 119 native-address
 stops contain no previously admitted or closed roots; current admission and
 closure remain pending. Host fixture compilation is separate from zero-call
 measurement extraction and supplies no KVM verdict.
+
+## Non-null native forwards, October 14
+
+The [69-root comparison/CSV](../../experiments/v-verifier/NATIVE-NONNULL-CONTRACTS-20261014.md) changes 17 terminal-unit objects but admits 0 originals. Seven changed loads omit support that WK links into its actual programs; their unresolved symbols are scoped preparation limits, not new binding regressions. Keep those stops separate from the two reached body failures and eight invalid typed entries. The 4,096-record representative checks the contract's execution, not original BusyBox admission.

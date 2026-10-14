@@ -80,6 +80,13 @@ long try_contextual(struct item *p) { long lock;return p ? try_contextual_consum
 __attribute__((noinline)) long outer(struct item *p) { return inner(p); }
 __attribute__((noinline)) long inner(struct item *p) { return consume(p); }
 long direct(struct item *p) { return consume(p); }
+long nonnull_object(struct item *p __attribute__((btf_decl_tag("arg:nonnull")))) { return consume(p); }
+long nonnull_conditional(struct item *p __attribute__((btf_decl_tag("arg:nonnull"))),int flag) { return flag ? consume(p) : 3; }
+long nonnull_embedded(struct enclosing *p __attribute__((btf_decl_tag("arg:nonnull")))) { return consume(&p->first); }
+long nonnull_scalar(struct scalar *p __attribute__((btf_decl_tag("arg:nonnull")))) { return scalar_consume(p); }
+long nonnull_untrusted(struct item *p __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:untrusted")))) { return consume(p); }
+long nonnull_nullable(struct item *p __attribute__((btf_decl_tag("arg:nonnull")))) { return p ? consume(p) : 3; }
+long nonnull_reload(struct item *p __attribute__((btf_decl_tag("arg:nonnull")))) { return consume(p->next); }
 long load_field(struct item *p) { return consume(p->next); }
 long conditional(struct item *p) { return p ? consume(p) : 3; }
 __attribute__((noinline)) long nullable_outer(struct item *p) { return nullable_inner(p); }
@@ -115,7 +122,11 @@ def main():
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
+ positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable'})
+ negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
+ for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
+  assert (name,'arg:nonnull',0) in tags,(name,tags)
  nullable={'source_guarded_caller','conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags

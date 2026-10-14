@@ -498,3 +498,7 @@ keeps the refusal and cleans its unpublished candidate prefix; it adds no
 pointer trust, layout substitution or verifier rule. Raw final:
 `results/rt-candidate-cleanup-20261014-06/`; original entry refusal:
 `results/rt-busybox-wheel-20261014-01/`.
+
+## Executed native-object forwarder, October 14
+
+The [checked non-null/native-object control/CSV](../../experiments/v-verifier/NATIVE-NONNULL-CONTRACTS-20261014.md) first loads but does not execute its body: address 0 supplies no mapped VMA. Initialize the private VMA address from an actual executable mapping before loading, and require a body completion counter. After component load, both attempted private-map seed updates return EPERM; preserve that protection and pass numeric test inputs through the existing 304-byte call context instead. The corrected control completes 4,096 records matching separate native Linux, while all 69 originals still gain 0 admissions. The earlier runner also omitted the native-set component flag and was rejected at the native call; use the same load protocol as WK.

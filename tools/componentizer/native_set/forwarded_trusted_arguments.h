@@ -193,6 +193,23 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         // Optimization-only attributes do not establish a checked incoming
         // interface. A mandatory source access below can require a valid
         // object; conditional forwarding alone cannot do so.
+        // An existing BTF non-null contract is checked at every global call,
+        // so a conditional native consumer may compose its object requirement
+        // with that precondition without deriving a fact from LLVM attributes.
+        for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node)) {
+          if(variable->getScope()!=scope || variable->getArg()!=argument->getArgNo()+1 ||
+              variable->getType()!=signature[argument->getArgNo()+1] ||
+              variable->getAnnotations().empty())continue;
+          bool nonnull=true;
+          for(Metadata *annotation:variable->getAnnotations()->operands()) {
+            auto *pair=dyn_cast<MDTuple>(annotation);
+            auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)) : nullptr;
+            auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)) : nullptr;
+            nonnull &= kind && value && kind->getString()=="btf_decl_tag" &&
+                value->getString()=="arg:nonnull";
+          }
+          if(nonnull)return true;
+        }
         for(Instruction &instruction:function.getEntryBlock()) {
           Value *address=nullptr;
           if(auto *load=dyn_cast<LoadInst>(&instruction))address=load->getPointerOperand();
@@ -360,7 +377,20 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         bool valid=true;
         for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
           if(variable->getScope()==scope && variable->getArg()==index+1) {
-            valid &= variable->getType()==source && variable->getAnnotations().empty();
+            valid &= variable->getType()==source;
+            // A checked non-null memory precondition composes with a native
+            // object requirement. The trusted object contract keeps non-null
+            // and adds nominal type/lifetime checks at every caller. Scalar
+            // buffers retain their memory ABI; other annotations are separate
+            // obligations and must never be replaced here.
+            if(!variable->getAnnotations().empty())for(Metadata *annotation:variable->getAnnotations()->operands()) {
+              auto *pair=dyn_cast<MDTuple>(annotation);
+              auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)) : nullptr;
+              auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)) : nullptr;
+              valid &= kind && value && kind->getString()=="btf_decl_tag" &&
+                  value->getString()=="arg:nonnull" && !selectedNullable.count(index) &&
+                  nativeRecordHasPointer(types,id);
+            }
             variables.push_back(variable);
           }
         if(!valid || variables.empty())continue;

@@ -1,0 +1,668 @@
+kind,function,arm,size,admitted,rc,value,message,source_sha256,object_sha256
+scoped_terminal_unit,woken_wake_function,baseline,69,False,-22,,"19: (79) r1 = *(u64 *)(r1 +8)         ; R1=scalar()
+20: (85) call try_to_wake_up#60368
+arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",4de5884e4a43352e01b90c5c5ef9b5b026126ff3d2b0c9bea531b4def6912b0e,6c45ea8fdced97694498182655e90574c2c5548cd576b908bda4ea832666be3e
+scoped_terminal_unit,woken_wake_function,candidate,69,False,-22,,"19: (79) r1 = *(u64 *)(r1 +8)         ; R1=scalar()
+20: (85) call try_to_wake_up#60368
+arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",4de5884e4a43352e01b90c5c5ef9b5b026126ff3d2b0c9bea531b4def6912b0e,6c45ea8fdced97694498182655e90574c2c5548cd576b908bda4ea832666be3e
+scoped_terminal_unit,shmem_alloc_inode,baseline,69,False,-22,,"8: (b4) w3 = 3264                     ; R3=3264
+9: (85) call kmem_cache_alloc_lru_noprof#47548
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",4ab974d383b4babaefd766f45e2638b33ef5ee65e99452e49edca3c894849c48,2df309a7d70182a314579db868bdd83160a6a7524b77fa13e44d60e96adb17b5
+scoped_terminal_unit,shmem_alloc_inode,candidate,69,False,-22,,"8: (b4) w3 = 3264                     ; R3=3264
+9: (85) call kmem_cache_alloc_lru_noprof#47548
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",4ab974d383b4babaefd766f45e2638b33ef5ee65e99452e49edca3c894849c48,2df309a7d70182a314579db868bdd83160a6a7524b77fa13e44d60e96adb17b5
+scoped_terminal_unit,set_next_task_idle,baseline,69,False,-22,,"16: (bf) r1 = r6                      ; R1=mem(sz=2944) R6=mem(sz=2944)
+17: (85) call __update_idle_core#27818
+arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",d9d2ebf2f184cd96e8b3e4fac8b449fd72380b74b6b7f51be0b7c3fad229e3ea,485c61b9777cdd7c1de636afe386fa5cb280a32f9aad768c06a3818c14bad20f
+scoped_terminal_unit,set_next_task_idle,candidate,69,False,-13,,"7: (85) call pc+2
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_7365745f6e6578745f7461736b5f69646c65')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",d9d2ebf2f184cd96e8b3e4fac8b449fd72380b74b6b7f51be0b7c3fad229e3ea,408d197441b2598b552287e7c5c09b9805d767259192b5aba7a33382d6414966
+scoped_terminal_unit,restore_altstack,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",9a698ab392e40372cbcc1b6bf45d8412c1009c7cd6b04d9031b7d0b911eccdf0,18add986bdf2d29b16d756dc1dddd748246a10e0d6d7cd2b91c6f6098ccb0e8e
+scoped_terminal_unit,restore_altstack,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",9a698ab392e40372cbcc1b6bf45d8412c1009c7cd6b04d9031b7d0b911eccdf0,18add986bdf2d29b16d756dc1dddd748246a10e0d6d7cd2b91c6f6098ccb0e8e
+scoped_terminal_unit,rcu_gp_kthread_wake,baseline,69,False,-2,,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'rcu_sr_normal_gp_cleanup_work': -2
+",2804666f4a05e7f8b18a68dc8ebf02a3d208a77b2ffd5d69babd93d49a41a37f,1053c7a1b4bab8d79a865dba4f65df2dbed67de996aa9a621e61b597f1c8365d
+scoped_terminal_unit,rcu_gp_kthread_wake,candidate,69,False,-2,,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'rcu_sr_normal_gp_cleanup_work': -2
+",2804666f4a05e7f8b18a68dc8ebf02a3d208a77b2ffd5d69babd93d49a41a37f,1053c7a1b4bab8d79a865dba4f65df2dbed67de996aa9a621e61b597f1c8365d
+scoped_terminal_unit,put_task_stack,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'thread_stack_free_rcu' [340] section: -2
+",dcaa9e076861179ab024e75897d34156c70071083fb01b454d2ba92c67ab2292,6fc9e197a13f8f06b182fe70e290f95541ee758a3afb3ad7529c21c2f0cd38bd
+scoped_terminal_unit,put_task_stack,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'thread_stack_free_rcu' [340] section: -2
+",dcaa9e076861179ab024e75897d34156c70071083fb01b454d2ba92c67ab2292,6fc9e197a13f8f06b182fe70e290f95541ee758a3afb3ad7529c21c2f0cd38bd
+scoped_terminal_unit,ptep_clear_flush,baseline,69,False,-22,,"38: (85) call flush_tlb_mm_range#43511
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar
+processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",69e1f7abdc6a8462960ff268b489d9c702339982f9eb4c825436d9eb9420f7b3,7d992cdc851fa2168c4442651565c4f9ff18c5d7e67ca7bdf70a3c96343bb118
+scoped_terminal_unit,ptep_clear_flush,candidate,69,False,-22,,"38: (85) call flush_tlb_mm_range#43511
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar
+processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",69e1f7abdc6a8462960ff268b489d9c702339982f9eb4c825436d9eb9420f7b3,7d992cdc851fa2168c4442651565c4f9ff18c5d7e67ca7bdf70a3c96343bb118
+scoped_terminal_unit,proc_alloc_inode,baseline,69,False,-22,,"8: (b4) w3 = 3264                     ; R3=3264
+9: (85) call kmem_cache_alloc_lru_noprof#47548
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",5dd3271b8a15bca8831a4a304d5ec56f5797b6a0f57c035864aecd6de9fafb76,aaaf11852359610d3678488e62bb1c0a063cbfbb87409cfbfce84edea36feea7
+scoped_terminal_unit,proc_alloc_inode,candidate,69,False,-22,,"8: (b4) w3 = 3264                     ; R3=3264
+9: (85) call kmem_cache_alloc_lru_noprof#47548
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",5dd3271b8a15bca8831a4a304d5ec56f5797b6a0f57c035864aecd6de9fafb76,aaaf11852359610d3678488e62bb1c0a063cbfbb87409cfbfce84edea36feea7
+scoped_terminal_unit,prepare_creds,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",c1ef94e8172c011247f7cf3f248d01035d12ea91da6f0e872e38b62aaa825fee,b358473af1fd8b7e6168977b835c777beb2e48755158f795c7c9bde20ebab5cf
+scoped_terminal_unit,prepare_creds,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",c1ef94e8172c011247f7cf3f248d01035d12ea91da6f0e872e38b62aaa825fee,b358473af1fd8b7e6168977b835c777beb2e48755158f795c7c9bde20ebab5cf
+scoped_terminal_unit,pick_task_fair,baseline,69,False,-22,,"23: (bf) r1 = r7                      ; R1=mem(sz=2944,imm=128) R7=mem(sz=2944,imm=128)
+24: (85) call update_curr#61002
+arg#0 pointer type STRUCT cfs_rq must point to scalar, or struct with scalar
+processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",7c8b36195d4a5ba10631d67555f1863f3f2a7bb0eb2bd6249ca31b13e3e8f82e,396f1b0db8aa5c336b3f27ee287dc07b8675714cc8ecd716755a94a4d0def287
+scoped_terminal_unit,pick_task_fair,candidate,69,False,-13,,"5: (85) call pc+1
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_7069636b5f7461736b5f66616972')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",7c8b36195d4a5ba10631d67555f1863f3f2a7bb0eb2bd6249ca31b13e3e8f82e,f4140e863542efac45fec9c5c6dfc39f0ea8acc79e392045aef4f4f4f438cc37
+scoped_terminal_unit,handle_dots,baseline,69,False,-22,,"14: (bf) r1 = r6                      ; R1=mem(sz=240) R6=mem(sz=240)
+15: (85) call __ebpfos_native_unit_1107c1cca76c_set_root#24631
+arg#0 pointer type STRUCT nameidata must point to scalar, or struct with scalar
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",83344aa96fa6e81fd05365c277612f520f58b42ca3a8294c6b97af54b1e8dfcc,3e471b754409f7089971aa14a0599a0a2b61838d7b99e9d7af52fd09379db91b
+scoped_terminal_unit,handle_dots,candidate,69,False,-13,,"5: (85) call pc+1
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_68616e646c655f646f7473')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",83344aa96fa6e81fd05365c277612f520f58b42ca3a8294c6b97af54b1e8dfcc,c294023c6e10f08bf394ecbd6cfeac649c0e6b75bbd8d97c5016ac3bbd7c1c5a
+scoped_terminal_unit,get_vfs_caps_from_disk,baseline,69,False,-22,,"35: (b7) r5 = 24                      ; R5=24
+36: (85) call __vfs_getxattr#27842
+arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar
+processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",13aa91538236a7102005be809f3cf369914be69437c48a987f01a82488f4e277,031bd3656587a93f5bdd04636411bfb1bc21f25783d24f4a2024e2e29d1a8367
+scoped_terminal_unit,get_vfs_caps_from_disk,candidate,69,False,-22,,"35: (b7) r5 = 24                      ; R5=24
+36: (85) call __vfs_getxattr#27842
+arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar
+processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",13aa91538236a7102005be809f3cf369914be69437c48a987f01a82488f4e277,031bd3656587a93f5bdd04636411bfb1bc21f25783d24f4a2024e2e29d1a8367
+scoped_terminal_unit,get_task_exe_file,baseline,69,False,-22,,"15: (85) call get_mm_exe_file#44688
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar
+processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1daa2332368a88c500b6cb5e00fbbdd0a3307bc717ab8c1f9fea752c035a8cbc,ccc7ef60a7da0c563161e3a65f2e6e9d7b14914950a815bf6dd519327b4c9490
+scoped_terminal_unit,get_task_exe_file,candidate,69,False,-22,,"15: (85) call get_mm_exe_file#44688
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar
+processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1daa2332368a88c500b6cb5e00fbbdd0a3307bc717ab8c1f9fea752c035a8cbc,ccc7ef60a7da0c563161e3a65f2e6e9d7b14914950a815bf6dd519327b4c9490
+scoped_terminal_unit,get_random_bytes_user,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'chacha_block_generic' [64] section: -2
+",0c95a2125ab29afd66af00e40535dfde8f222a4c934db8449a156590e56603c8,841c961d475b849ec9c835a57340b7daeb89939ac5148414779880c6e39b1198
+scoped_terminal_unit,get_random_bytes_user,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'chacha_block_generic' [64] section: -2
+",0c95a2125ab29afd66af00e40535dfde8f222a4c934db8449a156590e56603c8,4d126854a5a8c42f1090a6de921cf39a512e2d5cdc85cef68e01e6220c992520
+scoped_terminal_unit,generic_fillattr,baseline,69,False,-22,,"69: (bf) r3 = r7                      ; R3=mem(sz=504) R7=mem(sz=504)
+70: (85) call fill_mg_cmtime#43324
+arg#2 pointer type STRUCT inode must point to scalar, or struct with scalar
+processed 65 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",ab039b7985f42f6e5d4aa9ece97fa6a29701fd687592a92e01c6e2d044070e46,df1c4eb04f37fc33b14a447af02f95d9d7743badbbbdc99426215ab64c3209ca
+scoped_terminal_unit,generic_fillattr,candidate,69,False,-13,,"59: (79) r1 = *(u64 *)(r7 +24)        ; R1=untrusted_ptr_or_null_super_block(id=6) R7=trusted_ptr_inode(id=3)
+60: (07) r1 += 16
+R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first
+processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0",ab039b7985f42f6e5d4aa9ece97fa6a29701fd687592a92e01c6e2d044070e46,c6b86b4d5b886fe0a2cef4cce7a2bc9816d40ed58f65fab6525116ac1ae0202c
+scoped_terminal_unit,futex_hash_free,baseline,69,False,-22,,"21: (79) r1 = *(u64 *)(r6 +272)       ; R1=rdonly_percpu_untrusted_mem(sz=0) R6=untrusted_ptr_mm_struct(id=2)
+22: (85) call free_percpu#43882
+arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar
+processed 23 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 4 mark_read 0",1938fe3ec0ab67af51f113b5db4611f688f61ac991e1a7d600f35d13532ca160,e24cb5c37a1a16903b03ffb3e54638b40e7495f7fc495d002533e25799942a73
+scoped_terminal_unit,futex_hash_free,candidate,69,False,-22,,"21: (79) r1 = *(u64 *)(r6 +272)       ; R1=rdonly_percpu_untrusted_mem(sz=0) R6=untrusted_ptr_mm_struct(id=2)
+22: (85) call free_percpu#43882
+arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar
+processed 23 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 4 mark_read 0",1938fe3ec0ab67af51f113b5db4611f688f61ac991e1a7d600f35d13532ca160,e24cb5c37a1a16903b03ffb3e54638b40e7495f7fc495d002533e25799942a73
+scoped_terminal_unit,free_pgtables,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",775379fbde35532435eaaae8e571daf4b3b0b517ce942e61268a5d81bd81c889,fba299aff6aa67ec16a50794393c7183e6221057bbb51f2a3fae6de7c68baca8
+scoped_terminal_unit,free_pgtables,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",775379fbde35532435eaaae8e571daf4b3b0b517ce942e61268a5d81bd81c889,bcc4cc3674cd291b55e1b3c15ecbf1b6dc2da1c54e1a1f64427fc01d9f9ac8f8
+scoped_terminal_unit,free_inode_nonrcu,baseline,69,False,-22,,"28: (79) r1 = *(u64 *)(r1 +0)         ; R1=scalar()
+29: (85) call kmem_cache_free#47555
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 5 mark_read 0",84afd60ef6c6b87ce385e1c7614c541510cf4930c5392647c20ab5527dd3687c,a2c2a90e51e7f5543ef713a53cf1e3cb130cdbbbbc15bf0adc7e2a25fa86f69d
+scoped_terminal_unit,free_inode_nonrcu,candidate,69,False,-22,,"28: (79) r1 = *(u64 *)(r1 +0)         ; R1=scalar()
+29: (85) call kmem_cache_free#47555
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 5 mark_read 0",84afd60ef6c6b87ce385e1c7614c541510cf4930c5392647c20ab5527dd3687c,a2c2a90e51e7f5543ef713a53cf1e3cb130cdbbbbc15bf0adc7e2a25fa86f69d
+scoped_terminal_unit,fput_close_sync,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__file_ref_put' [82] section: -2
+",7114f1d555df9c50b9758914fd22d50b4c76a2479c77355ab08ec88ebd340a53,c978eb39e6d17b5ebc1925d833f85616dbfee761aad23d3c2c42da4128395b57
+scoped_terminal_unit,fput_close_sync,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__file_ref_put' [82] section: -2
+",7114f1d555df9c50b9758914fd22d50b4c76a2479c77355ab08ec88ebd340a53,c978eb39e6d17b5ebc1925d833f85616dbfee761aad23d3c2c42da4128395b57
+scoped_terminal_unit,fput_close,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__file_ref_put' [82] section: -2
+",6120d3566a66300e1088a7d97a75fdd6eac3c4e4e92552afccdbac3e07aa168b,56ff6efbc814cee0a1e5019fe50c9b8ebc0b8276c1831eed6c5598bbfb0ff622
+scoped_terminal_unit,fput_close,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__file_ref_put' [82] section: -2
+",6120d3566a66300e1088a7d97a75fdd6eac3c4e4e92552afccdbac3e07aa168b,56ff6efbc814cee0a1e5019fe50c9b8ebc0b8276c1831eed6c5598bbfb0ff622
+scoped_terminal_unit,fput,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__file_ref_put' [82] section: -2
+",dec8c0ff91a2243d31e9b7f334f1ca58a8708f345a6e85eeb584201195451b2b,a588f38bd03c336ab6ed2cbe4b01f06b6ddd84a2e0726066c7c3f19e728017ae
+scoped_terminal_unit,fput,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__file_ref_put' [82] section: -2
+",dec8c0ff91a2243d31e9b7f334f1ca58a8708f345a6e85eeb584201195451b2b,a588f38bd03c336ab6ed2cbe4b01f06b6ddd84a2e0726066c7c3f19e728017ae
+scoped_terminal_unit,folio_add_new_anon_rmap,baseline,69,False,-22,,"175: (bf) r3 = r8                     ; frame2: R3=1 R8=1 cb
+176: (85) call mod_node_page_state#49144
+arg#0 pointer type STRUCT pglist_data must point to scalar, or struct with scalar
+processed 122 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 10 mark_read 0",6f176d3a4bbce8f67ca578e6c61f19c0857fbc82b0af23ffaf6ac26678b7e427,ab3f0d6480c6e088b27312cc3593a60a40308e49e041def68248d37352785a6f
+scoped_terminal_unit,folio_add_new_anon_rmap,candidate,69,False,-22,,"175: (bf) r3 = r8                     ; frame2: R3=1 R8=1 cb
+176: (85) call mod_node_page_state#49144
+arg#0 pointer type STRUCT pglist_data must point to scalar, or struct with scalar
+processed 122 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 10 mark_read 0",6f176d3a4bbce8f67ca578e6c61f19c0857fbc82b0af23ffaf6ac26678b7e427,ab3f0d6480c6e088b27312cc3593a60a40308e49e041def68248d37352785a6f
+scoped_terminal_unit,find_mergeable_anon_vma,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: failed to find BTF for extern 'reusable_anon_vma' [89] section: -2
+",d417802a076fc8740ff0a4144c40df226a35fcef7c60a5f47b4277dd5794eb30,724f129b309888cc8e7f3c027a68aba201ed051eb90bc3f234b761d7909e1130
+scoped_terminal_unit,find_mergeable_anon_vma,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: failed to find BTF for extern 'reusable_anon_vma' [89] section: -2
+",d417802a076fc8740ff0a4144c40df226a35fcef7c60a5f47b4277dd5794eb30,724f129b309888cc8e7f3c027a68aba201ed051eb90bc3f234b761d7909e1130
+scoped_terminal_unit,filemap_get_entry,baseline,69,False,-22,,";  @ filemap.c:1901
+42: (85) call xas_load#62549
+arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar
+processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",ee5a53205c4dc6d379fbc16b907c2c6f309efc015cfe4761cafa0a2a19f7aca5,0b601aa07dd7006a2c2930426f8153c617d68d8ebc670c61513480af0a75ac6f
+scoped_terminal_unit,filemap_get_entry,candidate,69,False,-22,,";  @ filemap.c:1901
+42: (85) call xas_load#62549
+arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar
+processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",ee5a53205c4dc6d379fbc16b907c2c6f309efc015cfe4761cafa0a2a19f7aca5,0b601aa07dd7006a2c2930426f8153c617d68d8ebc670c61513480af0a75ac6f
+scoped_terminal_unit,exit_files,baseline,69,False,-22,,"17: (85) call put_files_struct#53827
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT files_struct must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",9f9d1187f58e1210c8f0dd297d59493ffce8a06d0733657e354d74b4331a59a8,f49136861222863b71e7528a094d296c8fc2ad8e3b132cf427cfbc615181aaf7
+scoped_terminal_unit,exit_files,candidate,69,False,-22,,"17: (85) call put_files_struct#53827
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT files_struct must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",9f9d1187f58e1210c8f0dd297d59493ffce8a06d0733657e354d74b4331a59a8,f49136861222863b71e7528a094d296c8fc2ad8e3b132cf427cfbc615181aaf7
+scoped_terminal_unit,dup_fd,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern 'sane_fdtable_size' [153] section: -2
+",e92481615cac078791c3ab6914a365d40a605b8022c5f7ca7fd79e615d5a5343,a7d339a62b2c431a70ac133ffdabe2688c900335ec4dc88f92011d0ae172494e
+scoped_terminal_unit,dup_fd,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern 'sane_fdtable_size' [153] section: -2
+",e92481615cac078791c3ab6914a365d40a605b8022c5f7ca7fd79e615d5a5343,a7d339a62b2c431a70ac133ffdabe2688c900335ec4dc88f92011d0ae172494e
+scoped_terminal_unit,down_read_killable,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",b24276fb33a4c83de49a9b86b7ce1030a10a3968f72e1e205d9fa90e7ab7c745,10d33b109c131755ef8b32b77dd079c5534a2d954a2ec92f1781afc4da271ec0
+scoped_terminal_unit,down_read_killable,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",b24276fb33a4c83de49a9b86b7ce1030a10a3968f72e1e205d9fa90e7ab7c745,52ac946762b4b0cdee372b9193cd810cf631531ce54d136a4a8d0183c8d16062
+scoped_terminal_unit,do_vmi_align_munmap,baseline,69,False,-22,,";  @ vma.c:1595
+108: (85) call vms_gather_munmap_vmas#61833
+arg#0 pointer type STRUCT vma_munmap_struct must point to scalar, or struct with scalar
+processed 104 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0",4a795a4f445ce6a34d219c6f59ca77021e7b298be5f21f43ebbf36c88516b69d,65e4e4a7e77a5223d65904ad717d7eeb1928e58d5d1bb09d2440b65bc0648a7a
+scoped_terminal_unit,do_vmi_align_munmap,candidate,69,False,-13,,"13: (85) call pc+1
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_646f5f766d695f616c69676e5f6d756e6d6170')
+processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",4a795a4f445ce6a34d219c6f59ca77021e7b298be5f21f43ebbf36c88516b69d,2bb58b70934cc2e9894721955f0cedbd9ae5fd0627b1f834fc80cd0b8c8c5d3f
+scoped_terminal_unit,down_read,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",a8fda594ebc314d3001aa4dae615f0c55aa09036ad3eaa626d2713a908231243,addc9e9aacd1a7735a98f02e185b34e5d7c019095e10197991ee07fbff2babfb
+scoped_terminal_unit,down_read,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",a8fda594ebc314d3001aa4dae615f0c55aa09036ad3eaa626d2713a908231243,2379b1d4a4b92e2113af466ad9b4391c663f5a61f355e17e1e2860eb4f96a6ea
+scoped_terminal_unit,do_pipe2,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+",d9ecf586dc5fe7a6dd33b8d77afdd875d6f561f5e3de6792bdc9a40814321930,e62e95e10307c3f528da0f6c1f52a86b17c4daf0c66176adec89fe27d5ce1243
+scoped_terminal_unit,do_pipe2,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+",d9ecf586dc5fe7a6dd33b8d77afdd875d6f561f5e3de6792bdc9a40814321930,e62e95e10307c3f528da0f6c1f52a86b17c4daf0c66176adec89fe27d5ce1243
+scoped_terminal_unit,do_getname,baseline,69,False,-22,,"14: (b4) w2 = 3264                    ; R2=3264
+15: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",a871b479d2a9a056d31cee29e65250580146a4a27a3cfb408417323b8bb0db97,01debfba4fc2fc76d138561e297900a0e7b9389de6599839be898dfa551cb025
+scoped_terminal_unit,do_getname,candidate,69,False,-22,,"14: (b4) w2 = 3264                    ; R2=3264
+15: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",a871b479d2a9a056d31cee29e65250580146a4a27a3cfb408417323b8bb0db97,01debfba4fc2fc76d138561e297900a0e7b9389de6599839be898dfa551cb025
+scoped_terminal_unit,d_lru_del,baseline,69,False,-22,,"38: (b4) w3 = 0                       ; R3=0
+39: (85) call list_lru_del#48094
+arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar
+processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",acbbe3be0b1f365cc53b2ac54bb70c9d826e13339db151bd290e845490bb2050,5bdcee10c6610548bc0aeeafbdf74fb196088ca059bc7d3d86381fb60af28418
+scoped_terminal_unit,d_lru_del,candidate,69,False,-22,,"38: (b4) w3 = 0                       ; R3=0
+39: (85) call list_lru_del#48094
+arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar
+processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",acbbe3be0b1f365cc53b2ac54bb70c9d826e13339db151bd290e845490bb2050,5bdcee10c6610548bc0aeeafbdf74fb196088ca059bc7d3d86381fb60af28418
+scoped_terminal_unit,d_lru_add,baseline,69,False,-22,,"38: (b4) w3 = 0                       ; R3=0
+39: (85) call list_lru_add#48090
+arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar
+processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",96e27582112886690a2697a77707492216c426cf847411ac1af72c2704314e20,57306ead11a3b4632e64b7b7ca5e6b4f2f429f71a466ddd330f800707850e3b1
+scoped_terminal_unit,d_lru_add,candidate,69,False,-22,,"38: (b4) w3 = 0                       ; R3=0
+39: (85) call list_lru_add#48090
+arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar
+processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",96e27582112886690a2697a77707492216c426cf847411ac1af72c2704314e20,57306ead11a3b4632e64b7b7ca5e6b4f2f429f71a466ddd330f800707850e3b1
+scoped_terminal_unit,d_invalidate,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_callback_173': -2
+",f8d4cd103abb8382ce5609fd0afcd2359214d045b4d8c92c993208be8fb83f1c,c96bdd99fcb8878ab95648d97a2c174d400098e5a45b4242ec11cc393e8423c2
+scoped_terminal_unit,d_invalidate,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_callback_173': -2
+",f8d4cd103abb8382ce5609fd0afcd2359214d045b4d8c92c993208be8fb83f1c,2cc1a708a59cc9fd6c0e170249be8ac6eec2a4b64409c02056578aaed577bc3e
+scoped_terminal_unit,d_find_any_alias,baseline,69,False,-22,,"14: (85) call lockref_get#48308
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT lockref must point to scalar, or struct with scalar
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",22b5f031547eb763f8536f5dd4c7382a927389529b98b529171425955f5fdd46,c79900dec460c5757e702ff64b7895121dbffabd560e15910388d67738a0b8c4
+scoped_terminal_unit,d_find_any_alias,candidate,69,False,-22,,"14: (85) call lockref_get#48308
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT lockref must point to scalar, or struct with scalar
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",22b5f031547eb763f8536f5dd4c7382a927389529b98b529171425955f5fdd46,c79900dec460c5757e702ff64b7895121dbffabd560e15910388d67738a0b8c4
+scoped_terminal_unit,d_alloc,baseline,69,False,-22,,"17: (bf) r2 = r0                      ; R0=scalar(id=1) R2=scalar(id=1)
+18: (85) call __d_alloc#24252
+arg#0 pointer type STRUCT super_block must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",828f4f833f05231e7f1b2ae00c4a775f6731f84cc6de279bcc4e3c1ff5b18629,c04c60307037404ade706163254d0c4edcccd9dcc5fe0883d52a77f5df7a181c
+scoped_terminal_unit,d_alloc,candidate,69,False,-22,,"17: (bf) r2 = r0                      ; R0=scalar(id=1) R2=scalar(id=1)
+18: (85) call __d_alloc#24252
+arg#0 pointer type STRUCT super_block must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",828f4f833f05231e7f1b2ae00c4a775f6731f84cc6de279bcc4e3c1ff5b18629,c04c60307037404ade706163254d0c4edcccd9dcc5fe0883d52a77f5df7a181c
+scoped_terminal_unit,copy_signal,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",61a98ae55ffcf5a5d9bcbee82b90b00f86ead4a3d16a0753c9ce58114e3e6006,b11f4141905956c26ba6606fbf72bf13d254437de5ac77f9bcda6f338c82889c
+scoped_terminal_unit,copy_signal,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",61a98ae55ffcf5a5d9bcbee82b90b00f86ead4a3d16a0753c9ce58114e3e6006,b11f4141905956c26ba6606fbf72bf13d254437de5ac77f9bcda6f338c82889c
+scoped_terminal_unit,copy_fs_struct,baseline,69,False,-22,,"8: (b4) w2 = 3264                     ; R2=3264
+9: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",b855bc3b04d863f33bc767d3db75ed8a26f037123f138e0f6eb66cadb4138d7d,dc6c83f54f89693bae5123a1597fedfefa2eac06789d1e7876b789badced54bb
+scoped_terminal_unit,copy_fs_struct,candidate,69,False,-22,,"8: (b4) w2 = 3264                     ; R2=3264
+9: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",b855bc3b04d863f33bc767d3db75ed8a26f037123f138e0f6eb66cadb4138d7d,dc6c83f54f89693bae5123a1597fedfefa2eac06789d1e7876b789badced54bb
+scoped_terminal_unit,autoremove_wake_function,baseline,69,False,-22,,"14: (79) r1 = *(u64 *)(r6 +8)         ; R1=scalar() R6=mem(sz=40)
+15: (85) call try_to_wake_up#60368
+arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",2c288158543c45904d0b1c05883779e88bad97883f7514dcbaadcbf805b71b05,e8a466c20e4b059c3eebc4e5315da5c754ae0d480cfd188ee21b36bd581d0230
+scoped_terminal_unit,autoremove_wake_function,candidate,69,False,-22,,"14: (79) r1 = *(u64 *)(r6 +8)         ; R1=scalar() R6=mem(sz=40)
+15: (85) call try_to_wake_up#60368
+arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",2c288158543c45904d0b1c05883779e88bad97883f7514dcbaadcbf805b71b05,e8a466c20e4b059c3eebc4e5315da5c754ae0d480cfd188ee21b36bd581d0230
+scoped_terminal_unit,arch_do_signal_or_restart,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",8e8b51a9d2f3b2b81b1f4588fde5269c9a3b4c9a0a1e5cf51e3067391307c6b8,d6f5883b6ef3beb12e4e3192c8d6669ecd74cacaf6ab803256b7fe5227a759d4
+scoped_terminal_unit,arch_do_signal_or_restart,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",8e8b51a9d2f3b2b81b1f4588fde5269c9a3b4c9a0a1e5cf51e3067391307c6b8,d6f5883b6ef3beb12e4e3192c8d6669ecd74cacaf6ab803256b7fe5227a759d4
+scoped_terminal_unit,vma_shrink,baseline,69,False,-22,,"30: (b4) w3 = 3264                    ; R3=3264
+31: (85) call mas_preallocate#48560
+arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar
+processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",a9a8729f17adf8e6ca6c3547552730905e7598b38638153ff7537d7bc89d548c,f10841de17db7448077cb9bedf3d787b56b296df2fa087b5bdfc2dcabfd6f4bc
+scoped_terminal_unit,vma_shrink,candidate,69,False,-13,,"23: (85) call pc+2
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#2 ('__wk_btf_766d615f736872696e6b')
+processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",a9a8729f17adf8e6ca6c3547552730905e7598b38638153ff7537d7bc89d548c,1f8da08de621f298627abf3d237126aa41945ea0a36a92d3a40a36a709debe5c
+scoped_terminal_unit,vma_modify_flags,baseline,69,False,-22,,";  @ vma.c:1719
+70: (85) call vma_modify#61747
+arg#0 pointer type STRUCT vma_merge_struct must point to scalar, or struct with scalar
+processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",fef7322915c299618f2bd0c8033c9a718045da8cc7bfce04b25de2f617e6383b,22437f7d37445cc06ba33d107d8c23a4a987c17231d33a3627c2e602caf697ec
+scoped_terminal_unit,vma_modify_flags,candidate,69,False,-22,,";  @ vma.c:1719
+70: (85) call vma_modify#61747
+arg#0 pointer type STRUCT vma_merge_struct must point to scalar, or struct with scalar
+processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",fef7322915c299618f2bd0c8033c9a718045da8cc7bfce04b25de2f617e6383b,22437f7d37445cc06ba33d107d8c23a4a987c17231d33a3627c2e602caf697ec
+scoped_terminal_unit,vma_complete,baseline,69,False,-22,,";  @ vma.c:343
+18: (85) call vma_interval_tree_insert#61727
+arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1a5eb4f381cf0e5d4199db9f9f3b77b452c964b48f58e19c00e1db56e82e06fd,9c1f9699085e9d55782930b430611b433df95038b7b7369662536ee5b8168708
+scoped_terminal_unit,vma_complete,candidate,69,False,-22,,";  @ vma.c:343
+18: (85) call vma_interval_tree_insert#61727
+arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar
+processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",1a5eb4f381cf0e5d4199db9f9f3b77b452c964b48f58e19c00e1db56e82e06fd,9c1f9699085e9d55782930b430611b433df95038b7b7369662536ee5b8168708
+scoped_terminal_unit,vm_normal_page,baseline,69,False,-22,,"37: (b7) r4 = 0                       ; R4=0
+38: (85) call __ebpfos_native_abi_print_bad_page_map#24615
+arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar
+processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0",374d7a10e961a5227fff6d957691434426d853badbc7dfe9d4609b44747a18ec,0bd41799830172768d4df70e707a75b0b4773198984db5cd4b78d6c3fcffc41a
+scoped_terminal_unit,vm_normal_page,candidate,69,False,-22,,"37: (b7) r4 = 0                       ; R4=0
+38: (85) call __ebpfos_native_abi_print_bad_page_map#24615
+arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar
+processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0",374d7a10e961a5227fff6d957691434426d853badbc7dfe9d4609b44747a18ec,0bd41799830172768d4df70e707a75b0b4773198984db5cd4b78d6c3fcffc41a
+scoped_terminal_unit,vm_area_dup,baseline,69,False,-22,,"8: (b4) w2 = 3264                     ; R2=3264
+9: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",a98f3fab7687a7c37c460a2e5ea7f3453ddb095f7a0b7db1b78fd9690c166892,29c14b5cac27599800e12a0e860d7ce8c2fd4173465b487797df54c34fdb97cf
+scoped_terminal_unit,vm_area_dup,candidate,69,False,-22,,"8: (b4) w2 = 3264                     ; R2=3264
+9: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",a98f3fab7687a7c37c460a2e5ea7f3453ddb095f7a0b7db1b78fd9690c166892,29c14b5cac27599800e12a0e860d7ce8c2fd4173465b487797df54c34fdb97cf
+scoped_terminal_unit,vm_area_alloc,baseline,69,False,-22,,"8: (b4) w2 = 3264                     ; R2=3264
+9: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",39e61f37e52656be529cb95c424b797d459b8f65c7849b4b92a4b72a0095755a,b02270492d949c1a3b5630d5aef435f25e70bd10400dd16e0050dbbcbbd08585
+scoped_terminal_unit,vm_area_alloc,candidate,69,False,-22,,"8: (b4) w2 = 3264                     ; R2=3264
+9: (85) call kmem_cache_alloc_noprof#47550
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",39e61f37e52656be529cb95c424b797d459b8f65c7849b4b92a4b72a0095755a,b02270492d949c1a3b5630d5aef435f25e70bd10400dd16e0050dbbcbbd08585
+scoped_terminal_unit,unshare_files,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",308e5e2a97026051e9a1b79af803f1dea1fb433e31af2036a50c959627abdfb8,a93f85a4e2909e1e1bbe85a5d3386d0eed067027fab1373d52c1fb8316dfae9a
+scoped_terminal_unit,unshare_files,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",308e5e2a97026051e9a1b79af803f1dea1fb433e31af2036a50c959627abdfb8,a93f85a4e2909e1e1bbe85a5d3386d0eed067027fab1373d52c1fb8316dfae9a
+scoped_terminal_unit,truncate_inode_pages_final,baseline,69,False,-22,,"23: (b7) r3 = -1                      ; R3=-1
+24: (85) call truncate_inode_pages_range#60336
+arg#0 pointer type STRUCT address_space must point to scalar, or struct with scalar
+processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",924f3379d7e304a36ca65912b98eb58b867579418e5f5bd815fcbe428ea52909,d67cb580dcc43e6e4b83c9e423efa19f78d9a4a296269e3fdd675c549b8fd4e0
+scoped_terminal_unit,truncate_inode_pages_final,candidate,69,False,-13,,"2: (85) call pc+2
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_7472756e636174655f696e6f64655f70616765735f66696e616c')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",924f3379d7e304a36ca65912b98eb58b867579418e5f5bd815fcbe428ea52909,146ba52a199db16e6918b6202a53dac15bc920e02323c93580a0ac0ba02eee52
+scoped_terminal_unit,timekeeping_update_from_shadow,baseline,69,False,-2,,"libbpf: elf: skipping relo section(8) .rel.data for section(7) .data
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern 'ntp_clear' [5] section: -2
+",efb1520f22484ce257eedd74c0c14dd1083fc6fee0105f5c50f46bd1cd438663,faa65def3dd029058ffd73e8dde8abb344a4266e4e8aabd296f4cd7c7a4e0f3e
+scoped_terminal_unit,timekeeping_update_from_shadow,candidate,69,False,-2,,"libbpf: elf: skipping relo section(8) .rel.data for section(7) .data
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern 'ntp_clear' [5] section: -2
+",efb1520f22484ce257eedd74c0c14dd1083fc6fee0105f5c50f46bd1cd438663,faa65def3dd029058ffd73e8dde8abb344a4266e4e8aabd296f4cd7c7a4e0f3e
+scoped_terminal_unit,tick_handle_periodic,baseline,69,False,-22,,"18: (b4) w3 = 0                       ; R3=0
+19: (85) call clockevents_program_event#38104
+arg#0 pointer type STRUCT clock_event_device must point to scalar, or struct with scalar
+processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",4de00dcdd17793571070a3d0c6a307cf6a212b0cb3751f487f63899517dedfb2,c68816cbd0f5f05a1484761a7cf81a9a995ab8aaff6e50613457988558bf909d
+scoped_terminal_unit,tick_handle_periodic,candidate,69,False,-13,,"2: (85) call pc+2
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_7469636b5f68616e646c655f706572696f646963')
+processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",4de00dcdd17793571070a3d0c6a307cf6a212b0cb3751f487f63899517dedfb2,44d7c8aac67eae86461800d866b8f57be5689eb75f0932592780f594929c32a1
+scoped_terminal_unit,switch_task_namespaces,baseline,69,False,-22,,"10: (bf) r1 = r7                      ; R1=mem(sz=72) R7=mem(sz=72)
+11: (85) call nsproxy_ns_active_get#49905
+arg#0 pointer type STRUCT nsproxy must point to scalar, or struct with scalar
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",e90fc13c036114d60ab5623f07c48f528762fb12930ec63cf1dd143fdbb5ed9c,36f4f11bbfde48d734e5f13f073e91a9a7e1421ac24608aaac18c42f46f6c756
+scoped_terminal_unit,switch_task_namespaces,candidate,69,False,-22,,"10: (bf) r1 = r7                      ; R1=mem(sz=72) R7=mem(sz=72)
+11: (85) call nsproxy_ns_active_get#49905
+arg#0 pointer type STRUCT nsproxy must point to scalar, or struct with scalar
+processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",e90fc13c036114d60ab5623f07c48f528762fb12930ec63cf1dd143fdbb5ed9c,36f4f11bbfde48d734e5f13f073e91a9a7e1421ac24608aaac18c42f46f6c756
+scoped_terminal_unit,strndup_user,baseline,69,False,-22,,"17: (bf) r2 = r6                      ; R2=scalar(id=3,umin=1) R6=scalar(id=3,umin=1)
+18: (85) call memdup_user#48833
+arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",e8ad9e0707c64a3a7925cccea09b4370896b6b008cfd9c2b7b2d9d1643914460,5fc9e33a1daf21b0e81ebff3a701d4e6747c053c3b9369dff485ebff9236d4e5
+scoped_terminal_unit,strndup_user,candidate,69,False,-22,,"17: (bf) r2 = r6                      ; R2=scalar(id=3,umin=1) R6=scalar(id=3,umin=1)
+18: (85) call memdup_user#48833
+arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",e8ad9e0707c64a3a7925cccea09b4370896b6b008cfd9c2b7b2d9d1643914460,5fc9e33a1daf21b0e81ebff3a701d4e6747c053c3b9369dff485ebff9236d4e5
+scoped_terminal_unit,shmem_free_fc,baseline,69,False,-22,,";  @ shmem.c:5124
+7: (85) call kfree#47458
+arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",9c14a5c365eb24313fd15c81aa990b3fa2df0ecb0bc90fb9e4bb680e1629a317,fb491d4b1ab36204337abcdb45e0d321de9d445febd7846b7470b0e2c235ae7c
+scoped_terminal_unit,shmem_free_fc,candidate,69,False,-22,,";  @ shmem.c:5124
+7: (85) call kfree#47458
+arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",9c14a5c365eb24313fd15c81aa990b3fa2df0ecb0bc90fb9e4bb680e1629a317,fb491d4b1ab36204337abcdb45e0d321de9d445febd7846b7470b0e2c235ae7c
+scoped_terminal_unit,__x64_sys_rt_sigaction,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+",6ef741aa38c6868840364bce238134a894c77a01dd35ecbff3d88805f7b60eb0,bc686e59605acd61993b5cd2995d49b45ae9511e6b46bddb7bee56c941c30081
+scoped_terminal_unit,__x64_sys_rt_sigaction,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'rep_movs_alternative': -2
+",6ef741aa38c6868840364bce238134a894c77a01dd35ecbff3d88805f7b60eb0,bc686e59605acd61993b5cd2995d49b45ae9511e6b46bddb7bee56c941c30081
+scoped_terminal_unit,__x64_sys_getrandom,baseline,69,False,-22,,";  @ random.c:1406
+50: (85) call get_random_bytes_user#44715
+arg#0 pointer type STRUCT iov_iter must point to scalar, or struct with scalar
+processed 48 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",eda47158e874bb594522087d67fad5948d389a6c9ecd778e4a9762167f01bb35,e65037c9dbf4cd7db583156cc7f96bc29c1b738247cb2910ab5d0ad7337dd9e1
+scoped_terminal_unit,__x64_sys_getrandom,candidate,69,False,-22,,";  @ random.c:1406
+50: (85) call get_random_bytes_user#44715
+arg#0 pointer type STRUCT iov_iter must point to scalar, or struct with scalar
+processed 48 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",eda47158e874bb594522087d67fad5948d389a6c9ecd778e4a9762167f01bb35,e65037c9dbf4cd7db583156cc7f96bc29c1b738247cb2910ab5d0ad7337dd9e1
+scoped_terminal_unit,__x64_sys_clone,baseline,69,False,-22,,";  @ fork.c:2865
+44: (85) call kernel_clone#47247
+arg#0 pointer type STRUCT kernel_clone_args must point to scalar, or struct with scalar
+processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",049a5e599d9761501f2a7e30186620a1ba89ad2ac357be6f6479e63395d942e0,9c78ccf1ddb8d919631d3590640cb2f9384813c6da5f33f658b8f293533915e7
+scoped_terminal_unit,__x64_sys_clone,candidate,69,False,-22,,";  @ fork.c:2865
+44: (85) call kernel_clone#47247
+arg#0 pointer type STRUCT kernel_clone_args must point to scalar, or struct with scalar
+processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",049a5e599d9761501f2a7e30186620a1ba89ad2ac357be6f6479e63395d942e0,9c78ccf1ddb8d919631d3590640cb2f9384813c6da5f33f658b8f293533915e7
+scoped_terminal_unit,__wake_up_bit,baseline,69,False,-22,,"35: (85) call __wake_up_common_lock#27873
+max struct nesting depth exceeded
+arg#0 pointer type STRUCT wait_queue_head must point to scalar, or struct with scalar
+processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",d3c3db5c79013f8fa49cf62ac66ad95fc226ca041dc2063aab182460c7a2476b,3678ac94ce3a98da6da637372c54493fac68036cfb296d88e1e68eabe489db0b
+scoped_terminal_unit,__wake_up_bit,candidate,69,False,-13,,"7: (85) call pc+2
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#1 ('__wk_btf_5f5f77616b655f75705f626974')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",d3c3db5c79013f8fa49cf62ac66ad95fc226ca041dc2063aab182460c7a2476b,e6de35aba6a9cc7f160fc966eddf3aa42c275f9b0df2a28140184dc9a200e1b5
+scoped_terminal_unit,__vma_start_write,baseline,69,False,-22,,";  @ mmap_lock.c:148
+31: (85) call __vma_start_exclude_readers#27855
+arg#0 pointer type STRUCT vma_exclude_readers_state must point to scalar, or struct with scalar
+processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",a6ca0ed84335dd4b1077029cc6dfca1556d8f5a28e6b2d530858cceee68aed4b,86a171cb7808d5bd361631dab5545917925f602671feb816a89fc1237d07cd19
+scoped_terminal_unit,__vma_start_write,candidate,69,False,-22,,";  @ mmap_lock.c:148
+31: (85) call __vma_start_exclude_readers#27855
+arg#0 pointer type STRUCT vma_exclude_readers_state must point to scalar, or struct with scalar
+processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",a6ca0ed84335dd4b1077029cc6dfca1556d8f5a28e6b2d530858cceee68aed4b,86a171cb7808d5bd361631dab5545917925f602671feb816a89fc1237d07cd19
+scoped_terminal_unit,__sigqueue_free,baseline,69,False,-22,,"13: (b4) w3 = 2                       ; R3=2
+14: (85) call do_dec_rlimit_put_ucounts#40515
+arg#0 pointer type STRUCT ucounts must point to scalar, or struct with scalar
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",b94521b0be4a97cb5a9b7a2637fe1de50467d5ea4cc8bb13fa0d193712b3a492,d75953c0fbc86cc1eb262654f7df51334563cf63fd988e260e951b83e407e7b1
+scoped_terminal_unit,__sigqueue_free,candidate,69,False,-22,,"13: (b4) w3 = 2                       ; R3=2
+14: (85) call do_dec_rlimit_put_ucounts#40515
+arg#0 pointer type STRUCT ucounts must point to scalar, or struct with scalar
+processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",b94521b0be4a97cb5a9b7a2637fe1de50467d5ea4cc8bb13fa0d193712b3a492,d75953c0fbc86cc1eb262654f7df51334563cf63fd988e260e951b83e407e7b1
+scoped_terminal_unit,__legitimize_path,baseline,69,False,-22,,"13: (bc) w2 = w3                      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar()
+14: (85) call __legitimize_mnt#25614
+arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",2fb68d41c7d75a5189f36c398105f0038b8baa8f4965006dd773d803e8eb3d23,f8baa5ab50f840836cee21d3ad31adb134ebee0399043cf6943541536f68e4ef
+scoped_terminal_unit,__legitimize_path,candidate,69,False,-22,,"13: (bc) w2 = w3                      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar()
+14: (85) call __legitimize_mnt#25614
+arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",2fb68d41c7d75a5189f36c398105f0038b8baa8f4965006dd773d803e8eb3d23,f8baa5ab50f840836cee21d3ad31adb134ebee0399043cf6943541536f68e4ef
+scoped_terminal_unit,__do_pipe_flags,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",04569e9a2d8388f4065c6cdc3c42c2c739314ad8ddca3389b84199e0c480f117,58ef5a4ccad1316c0bbe843f097594123da03cd010e984949fc5fc399395dcda
+scoped_terminal_unit,__do_pipe_flags,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",04569e9a2d8388f4065c6cdc3c42c2c739314ad8ddca3389b84199e0c480f117,58ef5a4ccad1316c0bbe843f097594123da03cd010e984949fc5fc399395dcda
+scoped_terminal_unit,__cleanup_sighand,baseline,69,False,-22,,"22: (bf) r2 = r6                      ; R2=mem(sz=2080) R6=mem(sz=2080)
+23: (85) call kmem_cache_free#47555
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",0ac2d96154b0925a3ccbad84975889beda8e3f20717c8ee28745f68902813e5c,5dac0dedac5c15167b8fbc48d8a3337267339bd6d06e5ed7478ef0cac7f3f091
+scoped_terminal_unit,__cleanup_sighand,candidate,69,False,-22,,"22: (bf) r2 = r6                      ; R2=mem(sz=2080) R6=mem(sz=2080)
+23: (85) call kmem_cache_free#47555
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",0ac2d96154b0925a3ccbad84975889beda8e3f20717c8ee28745f68902813e5c,5dac0dedac5c15167b8fbc48d8a3337267339bd6d06e5ed7478ef0cac7f3f091
+scoped_terminal_unit,__d_free,baseline,69,False,-22,,";  @ dcache.c:346
+11: (85) call kmem_cache_free#47555
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",3bb64cb79ea3a907df5cc9c5c849b3fd507ba9b530f14757ce4d06bf5d588797,eb23afff1e5771d0b2360e9b72644aaaab9abb0f21b501a71ac3a444d2300001
+scoped_terminal_unit,__d_free,candidate,69,False,-22,,";  @ dcache.c:346
+11: (85) call kmem_cache_free#47555
+arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",3bb64cb79ea3a907df5cc9c5c849b3fd507ba9b530f14757ce4d06bf5d588797,eb23afff1e5771d0b2360e9b72644aaaab9abb0f21b501a71ac3a444d2300001
+scoped_terminal_unit,pcpu_find_block_fit,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern '_find_next_zero_bit' [41] section: -2
+",5f0fb28fefa44a12ef642abe29b935e5a3d680511e90b0b5ab185b17bfbc7433,96887bad5700030dcc5a784905f32aabe787cf4e3882cf1705a721fdc6e229b8
+scoped_terminal_unit,pcpu_find_block_fit,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern '_find_next_zero_bit' [41] section: -2
+",5f0fb28fefa44a12ef642abe29b935e5a3d680511e90b0b5ab185b17bfbc7433,b59a4832718c515409b73317cad35e6a193a36252caa2e4f98ec39c2f5ddd1a9
+scoped_terminal_unit,pcpu_chunk_refresh_hint,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2
+",0ffd50474de812f0616b3fca61a52d3b16cffef9a5e0a1a8bd3dfc619274627b,2ae03dd5a98dad921a4665f3e44b53255000e9ca12ece6a390be5b6c7181736d
+scoped_terminal_unit,pcpu_chunk_refresh_hint,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: failed to find BTF for extern 'pcpu_block_update' [37] section: -2
+",0ffd50474de812f0616b3fca61a52d3b16cffef9a5e0a1a8bd3dfc619274627b,66b7b6984e0b2c08b6586fa589e999b9b214bd9644099d871bb888e7583ccfbc
+scoped_terminal_unit,path_put,baseline,69,False,-22,,"6: (79) r1 = *(u64 *)(r6 +8)          ; R1=scalar() R6=mem(sz=16)
+7: (85) call dput#40702
+arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",e9ad459194fec7f8dea7539a62306fc5b486091f6538b54dab07c6c7efc1102f,40ebc0295b39eabe98aab032bef684b7dddb918a8c3bb9cdd7efe0a518f5f319
+scoped_terminal_unit,path_put,candidate,69,False,-22,,"6: (79) r1 = *(u64 *)(r6 +8)          ; R1=scalar() R6=mem(sz=16)
+7: (85) call dput#40702
+arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",e9ad459194fec7f8dea7539a62306fc5b486091f6538b54dab07c6c7efc1102f,40ebc0295b39eabe98aab032bef684b7dddb918a8c3bb9cdd7efe0a518f5f319
+scoped_terminal_unit,mm_release,baseline,69,False,-22,,"17: (bf) r1 = r6                      ; R1=mem(sz=2368) R6=mem(sz=2368)
+18: (85) call uprobe_free_utask#61087
+arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",05535d71c5673a17301f6937d9d8173c3efd981be7796bea898c35c110d6a95a,ec9473cde7e0f60a48d3c0435fa81a9a9dbbcf760d3820115694092e7a07881b
+scoped_terminal_unit,mm_release,candidate,69,False,-13,,"47: (85) call futex_wake#44430
+invalid access to memory, mem_size=0 off=0 size=4
+R1 min value is outside of the allowed memory range
+processed 47 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0",05535d71c5673a17301f6937d9d8173c3efd981be7796bea898c35c110d6a95a,bf4b54ec01c806b3da368710c62743c0ca6bf63eeb84d4e870fa4b10b28d731f
+scoped_terminal_unit,lookup_mnt,baseline,69,False,-22,,"27: (79) r1 = *(u64 *)(r7 +0)         ; R1=scalar() R7=mem(sz=16)
+28: (85) call __lookup_mnt#25620
+arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",692ceddf4ca3fa4a13af7234a0861e1285e882b6e1fa5dc86aa56db768606e52,552897dd4291814ac7dc870f7603fa09466f73cc9a6737df5710dfa9b6f26c3f
+scoped_terminal_unit,lookup_mnt,candidate,69,False,-22,,"27: (79) r1 = *(u64 *)(r7 +0)         ; R1=scalar() R7=mem(sz=16)
+28: (85) call __lookup_mnt#25620
+arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0",692ceddf4ca3fa4a13af7234a0861e1285e882b6e1fa5dc86aa56db768606e52,552897dd4291814ac7dc870f7603fa09466f73cc9a6737df5710dfa9b6f26c3f
+scoped_terminal_unit,kernel_wait4,baseline,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",9a4c3f5370c54da2edeb853e947e15aa865007dfc443857e053dbca7e829014e,f6d2526385b93c2c18d165db51f9185179f907b7aa65597e68789b1344cbbe92
+scoped_terminal_unit,kernel_wait4,candidate,69,False,-2,,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+",9a4c3f5370c54da2edeb853e947e15aa865007dfc443857e053dbca7e829014e,f6d2526385b93c2c18d165db51f9185179f907b7aa65597e68789b1344cbbe92
+summary,group,,,,,69,,,
+summary,changed_objects,,,,,17,,,
+summary,baseline_own,,,,,0,,,
+summary,candidate_own,,,,,0,,,
+summary,baseline_full,,,,,0,,,
+summary,candidate_full,,,,,0,,,
+summary,host_controls,,,,,58,,,
+summary,differential_records,,,,,4096,,,
+summary,native_calls,,,,,2048,,,
+summary,negative_callers_rejected,,,,,3,,,
+summary,image_sha256,,,,,fd75117ab8d10276aa3774371bbf6ec8428de7baa66cb36872ea2e9914d62a21,,,
+summary,loader_sha256,,,,,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,,,
+summary,baseline_compiler_sha256,,,,,3781886cf7c51809b929e8dde92db9e998a94ff6849fbff39f5a35025d7b8c60,,,
+summary,candidate_compiler_sha256,,,,,8b8e258a175cd6fc64eefdf43e0a3a22e8ef8c4d1dc70748a6a1e5e792918743,,,
+summary,library_sha256,,,,,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8,,,
+summary,bpf_executable_sha256,,,,,4a34cd8558dc37e8c8e84203195aff6ab4f39e11e62f2b433297fd899d13d4ba,,,
+summary,native_executable_sha256,,,,,55a608fab549b0919264f700eca4d7d15d3122618c3483b6bb7f2ca6a40ae248,,,
+summary,executed_object_sha256,,,,,7ef282ab869eb507700fdb2f236c319d142f598c103ae921b1bf8f234c54a295,,,
+differential_key_record,0,native,4096,True,0,,case=0 calls=1 mask=43789 expected=43789 seed=43981 equal=1,,
+differential_key_record,1,native,4096,True,0,,case=1 calls=2 mask=44294 expected=44294 seed=44294 equal=1,,
+differential_key_record,4094,native,4096,True,0,,case=4094 calls=4095 mask=1325339 expected=1325339 seed=1325403 equal=1,,
+differential_key_record,4095,native,4096,True,0,,case=4095 calls=4096 mask=1325716 expected=1325716 seed=1325716 equal=1,,
+differential_key_record,0,bpf,4096,True,0,,case=0 calls=1 mask=43789 expected=43789 seed=43981 equal=1,,
+differential_key_record,1,bpf,4096,True,0,,case=1 calls=2 mask=44294 expected=44294 seed=44294 equal=1,,
+differential_key_record,4094,bpf,4096,True,0,,case=4094 calls=4095 mask=1325339 expected=1325339 seed=1325403 equal=1,,
+differential_key_record,4095,bpf,4096,True,0,,case=4095 calls=4096 mask=1325716 expected=1325716 seed=1325716 equal=1,,
+negative_load_only,NULL,candidate,,False,-22,,"27: (18) r2 = 0xffff888101446550      ; frame1: R2=map_value(ks=4,vs=192) cb
+29: (85) call pc+4
+arg#0 typed pointer requires a pointer or literal NULL
+Caller passes invalid args into func#2 ('__wk_btf_636865636b65645f666f7277617264')
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 3 mark_read 0",,
+negative_load_only,byte_storage,candidate,,False,-13,,"28: (18) r2 = 0xffff888101447550      ; frame1: R2=map_value(ks=4,vs=192) cb
+30: (85) call pc+4
+R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_
+Caller passes invalid args into func#2 ('__wk_btf_636865636b65645f666f7277617264')
+processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 3 mark_read 0",,
+negative_load_only,task_instead_of_inode,candidate,,False,-13,,"30: (bf) r3 = r6                      ; frame1: R3=scalar(id=3) cb
+31: (85) call pc+4
+R1 is of type task_struct but inode is expected
+Caller passes invalid args into func#2 ('__wk_btf_636865636b65645f666f7277617264')
+processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 4 mark_read 0",,
+WK_181433_original_stop,woken_wake_function,WK,69,False,-22,,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",1649b86c08b96590684c4ceca353d4b79a3e29845eb947850e10bb313a7c18d4,
+WK_181433_original_stop,shmem_alloc_inode,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",84dd3ab66538b77d836183ed0b26c6eaf97f03eee9b2ad4ebd117dfd14bdf8cd,
+WK_181433_original_stop,set_next_task_idle,WK,69,False,-22,,"arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar",675158ee3a7edbee783f9be3f1c5c6cb5f9abcba1415302eebdc3789b4f4c516,
+WK_181433_original_stop,restore_altstack,WK,69,False,-22,,"arg#0 pointer type STRUCT sigaltstack must point to scalar, or struct with scalar",4448a9c52a08adb2f15c79069cd84912a39e3e87b80f592e13dcf6d8ba1b27f5,
+WK_181433_original_stop,rcu_gp_kthread_wake,WK,69,False,-22,,"arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar",a196c5cf28e8b8a3882eb48b30ae1884cad589ffaef25ee7d78db35f34f7282e,
+WK_181433_original_stop,put_task_stack,WK,69,False,-22,,"arg#0 pointer type STRUCT vm_struct must point to scalar, or struct with scalar",60dc5a6a27a1ed3783c61ed7790523519392dd8a9b09eca11b37b61d5df5dbc5,
+WK_181433_original_stop,ptep_clear_flush,WK,69,False,-22,,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",da0a50042d095ced600ba96c2a6fc002c39b6bda884c3af2e736fade81878c9d,
+WK_181433_original_stop,proc_alloc_inode,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",4324965ebf966287704c87d8e0315742c6fb7da237d9aef396b7bfb799783670,
+WK_181433_original_stop,prepare_creds,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",601e420083726cb5196436e21396994ddaf3f97f1053aca3990d909d27699f4a,
+WK_181433_original_stop,pick_task_fair,WK,69,False,-22,,"arg#0 pointer type STRUCT cfs_rq must point to scalar, or struct with scalar",47733d9243b66f0dd88b7725a279b45d0ca5e2286deadf0afcc88a5aabb74d55,
+WK_181433_original_stop,handle_dots,WK,69,False,-22,,"arg#0 pointer type STRUCT nameidata must point to scalar, or struct with scalar",68af0efaf99322d83f78e9fab34367ce242fe8d8d317ba38c9b256ce42d369a9,
+WK_181433_original_stop,get_vfs_caps_from_disk,WK,69,False,-22,,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",81b781e2d8ccb1956f7758466e87f77efa1f382db53f5bb5e917a4eb0d59ba9e,
+WK_181433_original_stop,get_task_exe_file,WK,69,False,-22,,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",ab32b0c6841cbd459b9a30e4e990054c67c56022de989d052876a73da19ad44b,
+WK_181433_original_stop,get_random_bytes_user,WK,69,False,-22,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",b8ab77f1cd27ce938772926a9fd13a7b8fc01aab6b4d6330bdd1712ae2787cc6,
+WK_181433_original_stop,generic_fillattr,WK,69,False,-22,,"arg#2 pointer type STRUCT inode must point to scalar, or struct with scalar",fc6ddef9b91901c6316a45f15d1f807fee9b8993b7d2e3773ebf034eef204ecb,
+WK_181433_original_stop,futex_hash_free,WK,69,False,-22,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0a3f3766cf85f7279841e175ee61a45763f7cae0a2916db9500a70f9314e6adf,
+WK_181433_original_stop,free_pgtables,WK,69,False,-22,,"arg#0 pointer type STRUCT mm_struct must point to scalar, or struct with scalar",1d9b63336444a95f498479e6fe147d5102ace329acafff3345c714c9cd6947cb,
+WK_181433_original_stop,free_inode_nonrcu,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",58420b8a32cb264dc3c486f8894a20728ca2a9c9ff8fd5f98907634ac0e80fbb,
+WK_181433_original_stop,fput_close_sync,WK,69,False,-22,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",edbcb9a381d37e2e2e1097dbb2f4137ad9dff311f20178b020a49765e656afb9,
+WK_181433_original_stop,fput_close,WK,69,False,-22,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",2c7dd56efad2dc519361e4e11dd1e633ac76ffa6592195da61eadec4542258d7,
+WK_181433_original_stop,fput,WK,69,False,-22,,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar",67064f59ca5b12eaf649f0a6b9504e7c2a6db7fab18820939e5a3e1d0c92fc70,
+WK_181433_original_stop,folio_add_new_anon_rmap,WK,69,False,-22,,"arg#0 pointer type STRUCT pglist_data must point to scalar, or struct with scalar",7665f983cfcca9cf1243611f76151cf4ada8afb8e34ee1c1ca0bda4443866124,
+WK_181433_original_stop,find_mergeable_anon_vma,WK,69,False,-22,,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar",a99fa13294d2749e752b2361b709ea7670fe22e330e0108a60f2e14df119670f,
+WK_181433_original_stop,filemap_get_entry,WK,69,False,-22,,"arg#0 pointer type STRUCT xa_state must point to scalar, or struct with scalar",28fc568b939e725cc3a8e3d8621f058e1d0a9f63bab923af3cd9d0779b1ec0a3,
+WK_181433_original_stop,exit_files,WK,69,False,-22,,"arg#0 pointer type STRUCT files_struct must point to scalar, or struct with scalar",61916425040ff464e767263938377d8eaa690664f9de0ae41a45f884d23e5f3e,
+WK_181433_original_stop,dup_fd,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",b450da2e1ff40d7be167e88ab4cd37243903296b5457d8d16cfef4361ca97a7b,
+WK_181433_original_stop,down_read_killable,WK,69,False,-22,,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",32b607e54147ce14b7d26af3c798a87fa825fbfc88cb13e02c8ef19b562e6308,
+WK_181433_original_stop,do_vmi_align_munmap,WK,69,False,-22,,"arg#0 pointer type STRUCT vma_munmap_struct must point to scalar, or struct with scalar",ee903bb7c1a4ce83bda296ef6eefaba0311ccb315bab8574d70cd8e3a490359a,
+WK_181433_original_stop,down_read,WK,69,False,-22,,"arg#0 pointer type STRUCT rw_semaphore must point to scalar, or struct with scalar",1c2a9580c7e96ad426ba5ce7c8ede80b1d3bd23465923f45e6c26d2c3f14f6a8,
+WK_181433_original_stop,do_pipe2,WK,69,False,-22,,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",2eb38a12ebaf927b5288cada2b835ccdf98aa1d23c7e3271f383deeb1e7257a9,
+WK_181433_original_stop,do_getname,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",dd32d3025d87bfed3da40db9d069c7aa1619ef67f929536b7a19744e1ccfeae5,
+WK_181433_original_stop,d_lru_del,WK,69,False,-22,,"arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar",838e54c415cf2896e21250bdd84861ca27b3473aae6b28e07f4d17f2d956157b,
+WK_181433_original_stop,d_lru_add,WK,69,False,-22,,"arg#0 pointer type STRUCT list_lru must point to scalar, or struct with scalar",6f0fae33310c8f7fc39aa6606696721b190786446f7454864905e862be126044,
+WK_181433_original_stop,d_invalidate,WK,69,False,-22,,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",56d8499050690bbdb99dc7f7e1d81a095492af7f69ddd4a1b61183f7480e3554,
+WK_181433_original_stop,d_find_any_alias,WK,69,False,-22,,"arg#0 pointer type STRUCT lockref must point to scalar, or struct with scalar",7aa673417fbddd0a75652ec88ee54d1d617845ac3e856ba39c64dea04cba9493,
+WK_181433_original_stop,d_alloc,WK,69,False,-22,,"arg#0 pointer type STRUCT super_block must point to scalar, or struct with scalar",bcc7a9280f34820e3dddf688d377bdb56c9ecfcfbcb3aa5450832afecc35f928,
+WK_181433_original_stop,copy_signal,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",c07d780048da3d80024e5b2a5a0700b172917191b421ab97cf455fc9fef30a0f,
+WK_181433_original_stop,copy_fs_struct,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",a3b0e46a409a138e87451a6e18d16bd8706c07967504a5d4f25f1235fa76ab77,
+WK_181433_original_stop,autoremove_wake_function,WK,69,False,-22,,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",fb6a66e1452bb692e8d557f7ac5fa579d4802bc1a5cb235415087ac6651cf85f,
+WK_181433_original_stop,arch_do_signal_or_restart,WK,69,False,-22,,"arg#0 pointer type STRUCT ksignal must point to scalar, or struct with scalar",288d09365da7b826957d8216139a86732254792bfc452fe9d50da93e6f65b544,
+WK_181433_original_stop,vma_shrink,WK,69,False,-22,,"arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar",53e8c0bf2c181df586294287390c7989a3174cd390e4281cb07e43fa18656e3c,
+WK_181433_original_stop,vma_modify_flags,WK,69,False,-22,,"arg#0 pointer type STRUCT vma_merge_struct must point to scalar, or struct with scalar",84fd192b41c8711ffeb1ab128992e9f8de2c919bb033c78fdd2ac47743bf7cc4,
+WK_181433_original_stop,vma_complete,WK,69,False,-22,,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",f5fa60e7d512269bd2510a2d8cdecf0be64f159bd9a82a8511d4a03c77f2f52b,
+WK_181433_original_stop,vm_normal_page,WK,69,False,-22,,"arg#0 pointer type STRUCT vm_area_struct must point to scalar, or struct with scalar",695d15a04b4fa68a7a76a9a0f1566d414a0ae2daceee56b1bc271ea9d0758989,
+WK_181433_original_stop,vm_area_dup,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",6b4b5ce3579bfc7aceb9d7395a79b838b169cb676cd7774a7ed97c37228c58da,
+WK_181433_original_stop,vm_area_alloc,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",be43e031bf6aee31f5a82945f9691a04e5629ac31423e4247190f9b50ca31ade,
+WK_181433_original_stop,unshare_files,WK,69,False,-22,,"arg#1 pointer type PTR  must point to scalar, or struct with scalar",89b96cf9a5887d05ae1835f7e924ea724c211fe897feb672a249c819900edce1,
+WK_181433_original_stop,truncate_inode_pages_final,WK,69,False,-22,,"arg#0 pointer type STRUCT address_space must point to scalar, or struct with scalar",212d28ae3f4bd67ff2f1a3274c0805c5fa6c5c9166d5dbebf29e3daf865eef4e,
+WK_181433_original_stop,timekeeping_update_from_shadow,WK,69,False,-22,,"arg#0 pointer type STRUCT timekeeper must point to scalar, or struct with scalar",064e207f8945e9a6ed862332df41d0729fec2e70d53cfa04bbc8108fb8f1044f,
+WK_181433_original_stop,tick_handle_periodic,WK,69,False,-22,,"arg#0 pointer type STRUCT clock_event_device must point to scalar, or struct with scalar",8ce7a28fdd063663897bea1e0b9840f54cac5906178930cc1b4fb4cd6ec47d5b,
+WK_181433_original_stop,switch_task_namespaces,WK,69,False,-22,,"arg#0 pointer type STRUCT nsproxy must point to scalar, or struct with scalar",82da65292454b5a5abb682f495b4799babb748e9bcaa881ae387a6cca2e06445,
+WK_181433_original_stop,strndup_user,WK,69,False,-22,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",6333b5864dfcc98a026199368fb7dc3b8b198749732098b1601dae900dd7f6a8,
+WK_181433_original_stop,shmem_free_fc,WK,69,False,-22,,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",9dc863083148b3274bbf325a3f8b0a3f279d2efb52df1658b4f6aee8d3957371,
+WK_181433_original_stop,__x64_sys_rt_sigaction,WK,69,False,-22,,"arg#1 pointer type STRUCT k_sigaction must point to scalar, or struct with scalar",d852593203b44b88acebd65bd668a395698645c0dc4e969935bb9512de560bf7,
+WK_181433_original_stop,__x64_sys_getrandom,WK,69,False,-22,,"arg#0 pointer type STRUCT iov_iter must point to scalar, or struct with scalar",30cbd2547ccd1920f890469c4b3d72ab8b9c0676f9fe1a572785755c2535f154,
+WK_181433_original_stop,__x64_sys_clone,WK,69,False,-22,,"arg#0 pointer type STRUCT kernel_clone_args must point to scalar, or struct with scalar",dc119766fc6123eeac4ef5c0d2ae5cd59b2498581a77e6d45fdd6600e91f7f70,
+WK_181433_original_stop,__wake_up_bit,WK,69,False,-22,,"arg#0 pointer type STRUCT wait_queue_head must point to scalar, or struct with scalar",da00c018d90401ff65011a12c6dd6146b57d313da801cd4b8ee030bb54a8c3a4,
+WK_181433_original_stop,__vma_start_write,WK,69,False,-22,,"arg#0 pointer type STRUCT vma_exclude_readers_state must point to scalar, or struct with scalar",2314a66502f150e6deac52f0f42e2dc790ca52c638febfa67120bf482fb083f4,
+WK_181433_original_stop,__sigqueue_free,WK,69,False,-22,,"arg#0 pointer type STRUCT ucounts must point to scalar, or struct with scalar",b5e225c1856d3c713095333981b8ea0afb92da4e93ddd2ee29b19e152a41cf2e,
+WK_181433_original_stop,__legitimize_path,WK,69,False,-22,,"arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar",84b72f7a03125287fe93fd04d2b0bda7291b34da20932b375a0c0ff87f8b8036,
+WK_181433_original_stop,__do_pipe_flags,WK,69,False,-22,,"arg#0 pointer type PTR  must point to scalar, or struct with scalar",ac53b35b42436dd27a3221317e29409661bfeea47a4fc5ad71c871edefe536fc,
+WK_181433_original_stop,__cleanup_sighand,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",773333f19e16ea85d659894d1474b5d291ea5eda07a3c061e963396e1dd09b09,
+WK_181433_original_stop,__d_free,WK,69,False,-22,,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",110bf5c63fa3cad15492d808b2fd875068db684db1e6eb1bdcb8f009bb201014,
+WK_181433_original_stop,pcpu_find_block_fit,WK,69,False,-22,,"arg#0 pointer type STRUCT pcpu_chunk must point to scalar, or struct with scalar",6ef5259364c47e4dfbd434ef1db7310085fc4cc35c2b3c8cae89d75b500c8b03,
+WK_181433_original_stop,pcpu_chunk_refresh_hint,WK,69,False,-22,,"arg#0 pointer type STRUCT pcpu_chunk must point to scalar, or struct with scalar",5d11558652ddae9b00f49a522a32104ba899b3f043ed11e157c77118e87f7eb4,
+WK_181433_original_stop,path_put,WK,69,False,-22,,"arg#0 pointer type STRUCT dentry must point to scalar, or struct with scalar",8fab5901166250e1aa1e71643417507490b05543a1125f4862ee93ee086818d8,
+WK_181433_original_stop,mm_release,WK,69,False,-22,,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",9bd158b99df9a3bad8bed6733a93f36b7f4132b01bb9c85b873e8dd3a4843d26,
+WK_181433_original_stop,lookup_mnt,WK,69,False,-22,,"arg#0 pointer type STRUCT vfsmount must point to scalar, or struct with scalar",e0e4fccf31e771a4b556254d63f3ae1abe50e4b74e57dddf46aed599f2f4f722,
+WK_181433_original_stop,kernel_wait4,WK,69,False,-22,,"arg#0 pointer type STRUCT wait_opts must point to scalar, or struct with scalar",8b58e5e4dafc8f5a26f495cfe0ed2479c99b19a3a5adbe8c8abdd15a69da22cf,
+summary,checks_archive_bytes,,,,,522544406,,,
