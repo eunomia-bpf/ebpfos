@@ -1,6 +1,9 @@
 """Saved-diagnostic and publication-order controls for scoped results."""
 import importlib.util
+import gzip
+import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -9,6 +12,78 @@ spec = importlib.util.spec_from_file_location('scoped_publisher',
     Path(__file__).with_name('publish_scoped.py'))
 publisher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publisher)
+
+
+class PhysicalObjectReadbackTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.directory = Path(cls.temporary.name)
+        source = cls.directory / 'root.c'
+        source.write_text('static __attribute__((noinline)) int callee(volatile int *p) { return *p; }\n'
+                          '__attribute__((section("syscall"))) int root(void) { int x = 0; return callee(&x); }\n')
+        obj = cls.directory / 'root.o'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c', str(source), '-o', str(obj)], check=True)
+        cls.obj = obj.read_bytes()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def setUp(self):
+        from cache import content, key
+        from verdict_protocol import VerdictProtocols
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.raw = Path(self.temporary.name)
+        (self.raw / 'load-objects').mkdir()
+        self.object_path = self.raw / 'load-objects/7.o.gz'
+        self.object_path.write_bytes(gzip.compress(self.obj))
+        self.field_path = self.raw / 'field-authority.tsv.gz'
+        self.field_path.write_bytes(gzip.compress(b'root\t1\t0\t4\ncallee\t2\t0\t4\n'))
+        full = dict(guest_cpus=4, guest_memory_mb=4096)
+        protocols = VerdictProtocols(self.raw, full)
+        protocol = protocols.for_object(self.obj)
+        self.inputs = dict(objects={'7': content(self.obj)}, image='image', btf='btf', loader='loader',
+                           protocol=protocols.full, object_protocols={'7': protocol})
+        self.save('verdict-cache-inputs.json.gz', self.inputs)
+        receipt = key(dict(object=content(self.obj), image='image', btf='btf', loader='loader', protocol=protocol))
+        self.rows = [dict(id=7, function='root', verdict_cache_key=receipt, verdict_cached=True)]
+
+    def save(self, name, value):
+        (self.raw / name).write_bytes(gzip.compress(json.dumps(value).encode()))
+
+    def test_actual_elf_and_callee_authority_match_the_saved_receipt(self):
+        checked = publisher.physical_object_readback(self.raw, self.rows)
+        self.assertEqual(len(checked), 1)
+        self.assertEqual(checked[0]['object_sha256'], self.inputs['objects']['7'])
+        self.assertEqual(checked[0]['verdict_cache_key'], self.rows[0]['verdict_cache_key'])
+        self.assertTrue(checked[0]['verdict_cached'])
+
+    def test_changed_elf_cannot_keep_the_original_receipt(self):
+        self.object_path.write_bytes(gzip.compress(self.obj + b'changed'))
+        with self.assertRaisesRegex(ValueError, 'physical load object differs'):
+            publisher.physical_object_readback(self.raw, self.rows)
+
+    def test_changed_real_callee_authority_cannot_keep_the_original_protocol(self):
+        self.field_path.write_bytes(gzip.compress(b'root\t1\t0\t4\ncallee\t2\t4\t4\n'))
+        with self.assertRaisesRegex(ValueError, 'authority protocol differs'):
+            publisher.physical_object_readback(self.raw, self.rows)
+
+    def test_changed_named_receipt_is_not_a_physical_object_match(self):
+        self.rows[0]['verdict_cache_key'] = 'other receipt'
+        with self.assertRaisesRegex(ValueError, 'verdict key differs'):
+            publisher.physical_object_readback(self.raw, self.rows)
+
+    def test_retired_result_reuses_the_readback_saved_before_deletion(self):
+        checked = publisher.physical_object_readback(self.raw, self.rows)
+        self.save('physical-object-audit.json.gz', dict(objects=checked))
+        publisher.shutil.rmtree(self.raw / 'load-objects')
+        self.assertEqual(publisher.physical_object_readback(self.raw, self.rows), checked)
+        self.inputs['image'] = 'other image'
+        self.save('verdict-cache-inputs.json.gz', self.inputs)
+        with self.assertRaisesRegex(ValueError, 'retained physical readback differs'):
+            publisher.physical_object_readback(self.raw, self.rows)
 
 
 class DiagnosticRefreshTests(unittest.TestCase):

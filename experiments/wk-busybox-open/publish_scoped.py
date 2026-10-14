@@ -45,6 +45,58 @@ def refresh_verifier_causes(raw, rows):
         raise ValueError('diagnostic refresh changed measured admission flags')
 
 
+def physical_object_readback(raw, rows):
+    """Read the actual ELF/protocol inputs before generated objects retire."""
+    from cache import content, key
+    from verdict_protocol import VerdictProtocols
+    inputs = read(raw / 'verdict-cache-inputs.json.gz')
+    protocols = VerdictProtocols(raw, inputs['protocol'])
+    by_id = {int(row['id']): row for row in rows}
+    if not (raw / 'load-objects').exists():
+        # Republishing a retired result reads the physical readback captured
+        # before deletion, including the preceding manually audited format.
+        saved = read(raw / 'physical-object-audit.json.gz')
+        records = saved.get('objects', saved.get('checked', []))
+        names = {row['function']: index for index, row in by_id.items()}
+        checked = []
+        for record in records:
+            index = int(record.get('id', names[record['function']]))
+            name = str(index)
+            protocol = inputs.get('object_protocols', {}).get(name, inputs['protocol'])
+            receipt = key(dict(object=inputs['objects'][name], image=inputs['image'],
+                               btf=inputs['btf'], loader=inputs['loader'], protocol=protocol))
+            if (record['object_sha256'] != inputs['objects'][name]
+                    or record.get('protocol_sha256', key(protocol)) != key(protocol)
+                    or record['verdict_cache_key'] != receipt
+                    or by_id[index]['verdict_cache_key'] != receipt):
+                raise ValueError('retained physical readback differs from verdict inputs: ' + name)
+            checked.append(dict(id=index, function=record['function'],
+                object_sha256=record['object_sha256'], protocol_sha256=key(protocol),
+                verdict_cache_key=receipt,
+                verdict_cached=bool(record.get('verdict_cached', record.get('cached')))))
+        if {str(row['id']) for row in checked} != set(inputs['objects']):
+            raise ValueError('retained physical readback has missing or duplicate objects')
+        return checked
+    checked = []
+    for name, expected in sorted(inputs['objects'].items(), key=lambda item: int(item[0])):
+        row = by_id[int(name)]
+        obj = gzip.decompress((raw / 'load-objects' / (name + '.o.gz')).read_bytes())
+        actual = content(obj)
+        if actual != expected:
+            raise ValueError('physical load object differs from recorded verdict input: ' + name)
+        protocol = protocols.for_object(obj)
+        if protocol != inputs.get('object_protocols', {}).get(name, inputs['protocol']):
+            raise ValueError('physical load object authority protocol differs: ' + name)
+        receipt = key(dict(object=actual, image=inputs['image'], btf=inputs['btf'],
+                           loader=inputs['loader'], protocol=protocol))
+        if receipt != row['verdict_cache_key']:
+            raise ValueError('physical load object verdict key differs: ' + name)
+        checked.append(dict(id=int(name), function=row['function'], object_sha256=actual,
+                            protocol_sha256=key(protocol), verdict_cache_key=receipt,
+                            verdict_cached=bool(row.get('verdict_cached'))))
+    return checked
+
+
 def retire_intermediates(raw, evidence, build=None, wait=False):
     """Retire generated units only after this audited result is pushed."""
     if not all((raw / name).is_file() for name in
@@ -134,6 +186,11 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
         raise ValueError('scoped load audit is incomplete')
     with gzip.open(raw / 'per-function.jsonl.gz', 'rt') as stream:
         rows = [json.loads(line) for line in stream]
+    physical = physical_object_readback(raw, rows)
+    if len(physical) != audit['complete_triplets']:
+        raise ValueError('physical object readback differs from audited load count')
+    (raw / 'physical-object-audit.json.gz').write_bytes(gzip.compress(
+        json.dumps(dict(objects=physical, compiler_calls=0, kvm_calls=0), sort_keys=True).encode(), mtime=0))
     # Re-read named diagnostics with the current reporting normalizer. This
     # changes clusters only; the frozen controller's KVM flags remain intact.
     enrich_compiler_failures(raw, [r for r in rows if r.get('compilation_attempted', True)])
@@ -149,6 +206,9 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
     if coverage['closure_complete'] != result['closure_complete']:
         raise ValueError('retained root closure flags differ from the joined result')
     output.mkdir(parents=True, exist_ok=True)
+    table(output / 'object-audit.csv',
+          ['id', 'function', 'object_sha256', 'protocol_sha256', 'verdict_cache_key', 'verdict_cached'],
+          physical)
     fields = ['function', 'compiled', 'own_body_admitted', 'closure_complete',
               'own_body_verdict', 'verification', 'cause', 'owner',
               'closure_obligation', 'closure_owner']
@@ -221,6 +281,8 @@ Zero rows show required categories with no observed own-body failure; they add n
 
 Each original trace root retained its body while calls into the provided native definition became kfunc imports; previously admitted support bodies stayed eBPF. Callees loaded as real compiled global bodies. Named successes in failed loads count for their own body, while any unchecked loaded body or open source edge blocks closure. {counts['inventory_only_dependencies']} metadata-only dependencies beyond failed bodies have no compile attempt or placeholder object. The {counts['load_triplets']} complete KVM triplets replay the named evidence; {counts['exact_cache_receipts']} retained receipts match their actual object-specific protocol.
 
+[Physical object readback](object-audit.csv) recomputes all {len(physical)} loaded ELF hashes, authority protocols and receipt keys from the retained objects and field table before retirement. It reads `{raw_name}/physical-object-audit.json.gz` and adds no compilation, KVM call or admission credit.
+
 The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only inventory reader is `{identity['inventory_reader']['sha256']}`. Actual image `{result['image']}`, BTF `{result['btf']}`, and native definition `{identity['input']['native_set']}` are recorded in `{raw_name}/identity.json.gz`, along with individual compiler hashes. P9 caches reuse content-identical stages and verdicts. Guest configuration delta is `{identity['kernel_configuration_delta']}`; four CPUs, 4,096 MiB and verifier budgets are unchanged. Canonical IR/BTF/images were not copied. This scoped boundary and compiler differ from the last whole-image cohort; no single-rule causal delta is claimed.
 
 After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, build source units/load preparations. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available.
@@ -260,7 +322,7 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     status.write_text(preserve('\n'.join(lines) + '\n'))
     selected = [str((output / name).relative_to(ROOT)) for name in
         ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv',
-         'uncompiled-callees.csv', 'counts.csv']]
+         'uncompiled-callees.csv', 'counts.csv', 'object-audit.csv']]
     if previous_scoped is not None:
         selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv']]
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}

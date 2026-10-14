@@ -1,0 +1,14 @@
+metric,value
+host_tests,14
+real_clang_btf_fixtures,1
+fixture_compiler_calls,1
+kvm_calls,0
+prior_publisher_pid,1696540
+publisher_pid,1781764
+compiler_inputs_unchanged,True
+whole_image_inputs_unchanged,True
+new_admission_claim,False
+new_closure_claim,False
+prior_physical_readbacks_replayed,781
+prior_cached_receipts,256
+prior_fresh_physical_reads,0

@@ -516,3 +516,13 @@ preemption thunks, confirmed by independent traversal of every CORE root.
 Membership and the source group do not change; this is a root-cohort
 correction, not an admission gain. Image-body reach explicitly uses the
 20,965-body inventory. Compressed checks: `results/sc-index-ranges-20261014/`.
+
+The [scoped physical-readback controls/CSV](../history/wk-runs/wk-scoped-physical-readback-20261014.md)
+found that the scoped completion audit replays named triplets using captured
+manifest keys, while the preceding physical ELF/authority readback was manual.
+The publisher now retains that readback before deleting generated objects.
+All 14 host controls pass: changed ELF bytes, real-callee authority and receipt
+keys refuse; retired results reuse the saved readback rather than claiming a
+new physical read. Raw controls are under
+`results/wk-busybox-open-scope-20261014T112157Z/physical-audit-controls/`.
+No compiler/guest inputs or admission flags change; no new KVM result follows.
