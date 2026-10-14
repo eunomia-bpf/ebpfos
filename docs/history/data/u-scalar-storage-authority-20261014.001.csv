@@ -1,0 +1,428 @@
+member,line_in_preview,record,key,value
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,load_instructions,43
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,verifier_log_bytes,6082
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/scope-5827-before.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,rc,0
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,errno,0
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,load_instructions,52
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,global_functions,2
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,verifier_log_bytes,12004
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/initial-scope-3228-after.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,load_instructions,43
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,verifier_log_bytes,7433
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/initial-scope-5827-after.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/initial-scope-3228-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-3228-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-3228-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3228-before.o'
+u-scalar-storage-authority-20261014/scope-serial.log.gz,143,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2269829 (timeout)
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,load_instructions,43
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,verifier_log_bytes,6082
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/initial-scope-5827-before.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,load_instructions,52
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,verifier_log_bytes,7621
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/scope-3228-before.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/scope-5827-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/scope-5827-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/scope-5827-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5827-after.o'
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv.length,16
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[2],-cpu
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[3],host
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[4],-smp
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[5],4
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[6],-m
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[7],4096
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[8],-kernel
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/arch/x86/boot/bzImage
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[10],-initrd
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-storage-authority-20261014/guests/scope-initramfs.gz
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[12],-append
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[14],-nographic
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-storage-authority-20261014/scope-command.json.gz,0,json,image_sha256,1a673131a445353f2de666662e90f5970b475288385fb250b829fd95f3652083
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.record,4c8afd3f9dd809a8a850d04d71dc5c755964623cdb65b9caa11aafc6acdcea7f
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.input,4905da786b252abdf4bfea1904ba4c5a0021bdb20e99404af47140e85580c095
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv.length,9
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[0],opt-18
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loop-counts.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/sections.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/clamp.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/fences.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[6],/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loads/3228/native.bc
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[7],-o
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loads/3228/idioms.bc
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,3228.object,695c1829f176fc391e8dd5d3ae1450648563914da6cea92df48a2412582d138c
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.record,5c0b78fa1e8502f185330de3a9f975116395600c3f0c8124420b8b44d0ffef1c
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.input,47f61d7f53b51ba39904f4b3f6072cb56a94a50125dde1f326281f5a818fe9e4
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv.length,9
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[0],opt-18
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loop-counts.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/sections.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/clamp.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/fences.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[6],/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loads/1315/native.bc
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[7],-o
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loads/1315/idioms.bc
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,1315.object,2b346470f625b44225621ae7635116957961ff9d5f13ed2f70bde020944bfe0b
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.record,ab03e735d90e309cd1c020a7ea1b05591b5fd67890c17bfae679a49e402f2892
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.input,0327537ac56806de712e7bc00f7f637f54d12bcea5a4dabc01d5bf9478b4ec9a
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv.length,9
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[0],opt-18
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loop-counts.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/sections.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/clamp.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/fences.so
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[5],"-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[6],/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loads/5827/native.bc
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[7],-o
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.argv[8],/workspaces/repository/.build/wk-busybox-open-scope-20261014T163005Z/loads/5827/idioms.bc
+u-scalar-storage-authority-20261014/prefixes.json.gz,0,json,5827.object,a17e1eab34915ac430f4d554c15b63aa8f8019b3868e1bcd0f783dc7b645a162
+u-scalar-storage-authority-20261014/initial-scope-5827-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-5827-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-5827-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5827-before.o'
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,load_instructions,68
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,verifier_log_bytes,13981
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/initial-scope-1315-before.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,.length,3
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].function,__x64_sys_arch_prctl
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].id,1315
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].object_sha256,2b346470f625b44225621ae7635116957961ff9d5f13ed2f70bde020944bfe0b
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].before_rows,10
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].after_rows,11
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].added.length,1
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[0].added[0],__x64_sys_arch_prctl	56462	0	8
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].function,signal_setup_done
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].id,3228
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].object_sha256,695c1829f176fc391e8dd5d3ae1450648563914da6cea92df48a2412582d138c
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].before_rows,1
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].after_rows,4
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].added.length,3
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].added[0],signal_setup_done	56462	1032	1
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].added[1],signal_setup_done	56462	1552	8
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[1].added[2],signal_setup_done	56462	1560	8
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].function,rcu_qs
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].id,5827
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].object_sha256,a17e1eab34915ac430f4d554c15b63aa8f8019b3868e1bcd0f783dc7b645a162
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].before_rows,2
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].after_rows,4
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].added.length,2
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].added[0],rcu_qs	25646	155152	1
+u-scalar-storage-authority-20261014/pairs.json.gz,0,json,[2].added[1],rcu_qs	25646	155153	1
+u-scalar-storage-authority-20261014/scope-3228-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/scope-3228-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/scope-3228-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3228-before.o'
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,load_instructions,52
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,verifier_log_bytes,7621
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/initial-scope-3228-before.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,load_instructions,68
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,verifier_log_bytes,13981
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/scope-1315-before.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/initial-scope-5827-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-5827-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-5827-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5827-after.o'
+u-scalar-storage-authority-20261014/initial-scope-serial.log.gz,143,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2266513 (timeout)
+u-scalar-storage-authority-20261014/initial-scope-1315-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-1315-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/initial-scope-1315-before.load.log.gz,5,observation,text,libbpf: failed to load object '/1315-before.o'
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv.length,16
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[2],-cpu
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[3],host
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[4],-smp
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[5],4
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[6],-m
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[7],1024
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[8],-kernel
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/arch/x86/boot/bzImage
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[10],-initrd
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-storage-authority-20261014/guests/scope-initramfs.gz
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[12],-append
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[14],-nographic
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-storage-authority-20261014/initial-scope-command.json.gz,0,json,image_sha256,1a673131a445353f2de666662e90f5970b475288385fb250b829fd95f3652083
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,rc,-13
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,errno,13
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,load_instructions,43
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,global_functions,0
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,verifier_log_bytes,7433
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/scope-5827-after.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/scope-5827-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/scope-5827-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/scope-5827-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5827-before.o'
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv.length,16
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[2],-cpu
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[3],host
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[4],-smp
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[5],4
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[6],-m
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[7],1024
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[8],-kernel
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-trace-bindings-bulk-20261014/image/arch/x86/boot/bzImage
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[10],-initrd
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-storage-authority-20261014/guests/effects-bpf-initramfs.gz
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[12],-append
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[14],-nographic
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-storage-authority-20261014/effects-bpf-command.json.gz,0,json,image_sha256,1a673131a445353f2de666662e90f5970b475288385fb250b829fd95f3652083
+u-scalar-storage-authority-20261014/scope-1315-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-scalar-storage-authority-20261014/scope-1315-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-scalar-storage-authority-20261014/scope-1315-before.load.log.gz,5,observation,text,libbpf: failed to load object '/1315-before.o'
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,rc,0
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,errno,0
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,load_instructions,68
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,global_functions,2
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,verifier_log_bytes,17501
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/initial-scope-1315-after.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv.length,16
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[2],-cpu
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[3],host
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[4],-smp
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[5],4
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[6],-m
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[7],1024
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[8],-kernel
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[10],-initrd
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-scalar-storage-authority-20261014/guests/effects-native-initramfs.gz
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[12],-append
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[14],-nographic
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,argv[15],-no-reboot
+u-scalar-storage-authority-20261014/effects-native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,rc,0
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,errno,0
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,load_instructions,68
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,global_functions,2
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,verifier_log_bytes,17501
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/scope-1315-after.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,.length,3
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].admitted,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].blocking_callees.length,0
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].closure_complete,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].compiled,true
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].compiler_message,
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].compiler_stage,compiled
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].errno,13
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].failed_subprogram,__x64_sys_arch_prctl
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].function,__x64_sys_arch_prctl
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].global_functions,0
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].global_root_verified,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].id,1315
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].input_ir_hash,7ccda39edbccc0089348476e601cfa1a3f7c1b12517e1a20417e1ab74310ecb3
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].instructions,64
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].load_instructions,68
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].load_verification,verifier_failure
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].load_verifier_class,field_authority
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].load_verifier_instruction,65
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].load_verifier_message,pointer store: field authority missing for func#1 type=56462 off=0 size=8
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted.length,2
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[0],__x64_sys_arch_prctl
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].loaded_global_bodies_not_admitted[1],do_no_restart_syscall
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].normalized_cause,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.function,__x64_sys_arch_prctl
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.instruction,65
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.load_id,1315
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.message,pointer store: field authority missing for func#1 type=56462 off=0 size=8
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.raw_function,__wk_btf_5f5f7836345f7379735f617263685f707263746c
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.subprogram,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_evidence.verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].own_body_verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].owner,U
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].rc,-13
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].stage,load
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].stock_verifier_attempted,true
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts.length,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].function,__x64_sys_arch_prctl
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].instruction,65
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].message,pointer store: field authority missing for func#1 type=56462 off=0 size=8
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_5f5f7836345f7379735f617263685f707263746c
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].subprogram_verdicts[0].verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verdict_cache_key,438fa89089b08172b99efad5063ac394a45a057e33053e32b2e93dcd5a04c583
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verification,verifier_failure
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_class,field_authority
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_instruction,65
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_log_bytes,13981
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_log_full,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_log_level,2
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[0].verifier_message,pointer store: field authority missing for func#1 type=56462 off=0 size=8
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].admitted,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].blocking_callees.length,0
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].closure_complete,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].compiled,true
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].compiler_message,
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].compiler_stage,compiled
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].errno,13
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].failed_subprogram,signal_setup_done
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].function,signal_setup_done
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].global_functions,0
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].global_root_verified,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].id,3228
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].input_ir_hash,cd095670543ea43495cdefce2e18ba5e075cf47deb669b23a2a0b424d8934405
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].instructions,41
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].load_instructions,52
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].load_verification,verifier_failure
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].load_verifier_class,field_authority
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].load_verifier_instruction,21
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].load_verifier_message,pointer store: field authority missing for func#1 type=56462 off=1032 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted.length,2
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[0],do_no_restart_syscall
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].loaded_global_bodies_not_admitted[1],signal_setup_done
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].normalized_cause,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.function,signal_setup_done
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.instruction,21
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.load_id,3228
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.message,pointer store: field authority missing for func#1 type=56462 off=1032 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.raw_function,__wk_btf_7369676e616c5f73657475705f646f6e65
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.subprogram,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_evidence.verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].own_body_verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].owner,U
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].rc,-13
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].stage,load
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].stock_verifier_attempted,true
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts.length,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].function,signal_setup_done
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].instruction,21
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].message,pointer store: field authority missing for func#1 type=56462 off=1032 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_7369676e616c5f73657475705f646f6e65
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].subprogram,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].subprogram_verdicts[0].verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verdict_cache_key,190238d61dc6a37c745cbffcae8dc2d0171fa2d08163bd80072003c38ab04dd3
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verification,verifier_failure
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_class,field_authority
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_instruction,21
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_log_bytes,7621
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_log_full,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_log_level,2
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[1].verifier_message,pointer store: field authority missing for func#1 type=56462 off=1032 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].admitted,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].blocking_callees.length,0
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].closure_complete,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].compiled,true
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].compiler_message,
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].compiler_stage,compiled
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].errno,13
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].failed_subprogram,rcu_qs
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].function,rcu_qs
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].global_functions,0
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].global_root_verified,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].id,5827
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].input_ir_hash,4c3237e02090fe1d768084af5437c2e7b0c4b970eac3a1627d89fbb5849c2cc4
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].instructions,40
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].load_instructions,43
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].load_verification,verifier_failure
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].load_verifier_class,field_authority
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].load_verifier_instruction,19
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].load_verifier_message,pointer store: field authority missing for func#1 type=25646 off=155152 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted.length,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].loaded_global_bodies_not_admitted[0],rcu_qs
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].normalized_cause,field_authority: pointer store: field authority missing for func## type=# off=# size=#
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.function,rcu_qs
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.instruction,19
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.load_id,5827
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.message,pointer store: field authority missing for func#1 type=25646 off=155152 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.raw_function,__wk_btf_7263755f7173
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.subprogram,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_evidence.verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].own_body_verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].owner,U
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].rc,-13
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].stage,load
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].stock_verifier_attempted,true
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts.length,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].function,rcu_qs
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].instruction,19
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].message,pointer store: field authority missing for func#1 type=25646 off=155152 size=1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].raw_function,__wk_btf_7263755f7173
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].subprogram,1
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].subprogram_verdicts[0].verdict,rejected
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verdict_cache_key,8a4323822f51b0112b098568ab8b7396d8fd5da802d23d2eaa7b9bb6eedaa99e
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verification,verifier_failure
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_class,field_authority
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_instruction,19
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_log_bytes,6082
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_log_full,false
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_log_level,2
+u-scalar-storage-authority-20261014/selection.json.gz,0,json,[2].verifier_message,pointer store: field authority missing for func#1 type=25646 off=155152 size=1
+u-scalar-storage-authority-20261014/effects-bpf-serial.log.gz,20,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2271989 (timeout)
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,rc,0
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,errno,0
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,stage,load
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,load_instructions,52
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,global_functions,2
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,verifier_log_capacity,8388608
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,verifier_log_bytes,12004
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,verifier_log_full,false
+u-scalar-storage-authority-20261014/scope-3228-after.json.gz,0,json,verifier_log_level,2
+u-scalar-storage-authority-20261014:artifact-counts,0,json,regular_files,71
+u-scalar-storage-authority-20261014:artifact-counts,0,json,member_bytes,353265
+u-scalar-storage-authority-20261014:artifact-counts,0,json,extensions..gz,71

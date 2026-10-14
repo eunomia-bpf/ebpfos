@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+proto-rwsem-count-20261014-01/historical-selection.json.gz,0,json,callee,down_read_trylock
+proto-rwsem-count-20261014-01/historical-selection.json.gz,0,json,functions,841
+proto-rwsem-count-20261014-01/historical-selection.json.gz,0,json,state,not_checked
+proto-rwsem-count-20261014-01/historical-selection.json.gz,0,json,cause,dependency not compiled
+proto-rwsem-count-20261014-01/historical-selection.json.gz,0,json,owner,P/U/V/SC (callees)
+proto-rwsem-count-20261014-01:artifact-counts,0,json,regular_files,8
+proto-rwsem-count-20261014-01:artifact-counts,0,json,member_bytes,16473
+proto-rwsem-count-20261014-01:artifact-counts,0,json,extensions..gz,8

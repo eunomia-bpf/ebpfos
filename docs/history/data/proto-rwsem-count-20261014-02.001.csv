@@ -1,0 +1,114 @@
+member,line_in_preview,record,key,value
+proto-rwsem-count-20261014-02/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/1.o""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/codegen-1.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-rwsem-count-20261014-02/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-rwsem-count-20261014-02/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-rwsem-count-20261014-02/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/qemu.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/shape"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/0-full.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/shape-0.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/0.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/prune-0.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-rwsem-count-20261014-02/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/1.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/prune-1.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-rwsem-count-20261014-02/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/native-ir.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/native-ir.log.gz,208,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rwsem-count-20261014-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/sources/rwsem-count-acquisition-steps/control.cpp"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/control""], ""rc"": 1}"
+proto-rwsem-count-20261014-02/control-build.log.gz,1,json_log_field,rc,1
+proto-rwsem-count-20261014-02/control-build.log.gz,1,field,std,"c++17"","
+proto-rwsem-count-20261014-02/control-build.log.gz,7,observation,text,/usr/bin/ld: final link failed: bad value
+proto-rwsem-count-20261014-02/control-build.log.gz,8,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+proto-rwsem-count-20261014-02/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/ir-16.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/ir-16.log.gz,354,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rwsem-count-20261014-02/ir-16.log.gz,424,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rwsem-count-20261014-02/ir-16.log.gz,582,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-rwsem-count-20261014-02/ir-16.log.gz,614,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rwsem-count-20261014-02/ir-16.log.gz,627,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rwsem-count-20261014-02/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/shape"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/1-full.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/shape-1.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/outline-region.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/shape"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/original.bc"", ""scope"", ""0"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/scope-full.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/outline-region.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/outline-region.log.gz,2,observation,text,"region,initial_count_read;retry_exchange;failed_observation_mask,blocks,3,original_success,down_read_trylock.bb.3,original_failure,down_read_trylock.bb.4"
+proto-rwsem-count-20261014-02/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/ir-1.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/ir-1.log.gz,354,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-rwsem-count-20261014-02/ir-1.log.gz,424,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-rwsem-count-20261014-02/ir-1.log.gz,455,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-rwsem-count-20261014-02/ir-1.log.gz,487,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rwsem-count-20261014-02/ir-1.log.gz,500,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rwsem-count-20261014-02/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/compiler.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-rwsem-count-20261014-02/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/sources/rwsem-count-acquisition-steps/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/reader.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/reader-build.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/ir-0.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/ir-0.log.gz,414,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-rwsem-count-20261014-02/ir-0.log.gz,446,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rwsem-count-20261014-02/ir-0.log.gz,459,observation,text,"!47 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-rwsem-count-20261014-02/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/0.o""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/codegen-0.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-rwsem-count-20261014-02/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-rwsem-count-20261014-02/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-rwsem-count-20261014-02/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native.o""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/native-codegen.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-rwsem-count-20261014-02/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-rwsem-count-20261014-02/prune-16.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/16-full.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/16.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/prune-16.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/prune-16.log.gz,1,field,passes,"globaldce"","
+proto-rwsem-count-20261014-02/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/machine.bc"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/combined.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/reader-link.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/sources/rwsem-count-acquisition-steps/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/shape""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-rwsem-count-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-rwsem-count-20261014-02/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-rwsem-count-20261014-02/work/sources/rwsem-count-acquisition-steps/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-rwsem-count-20261014-02/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/16.o""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/codegen-16.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-rwsem-count-20261014-02/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-rwsem-count-20261014-02/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-rwsem-count-20261014-02/scope-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/scope-full.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/scope.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/scope-prune.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/scope-prune.log.gz,1,field,passes,"globaldce"","
+proto-rwsem-count-20261014-02/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/scope.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/machine.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-rwsem-count-20261014-02/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/native-prune.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-rwsem-count-20261014-02/region-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/scope.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/region-ir.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/region-ir.log.gz,157,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-rwsem-count-20261014-02/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/shape"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/16-full.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/shape-16.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,function,down_read_trylock
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,wk_run,wk-busybox-open-scope-20261014T163005Z
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.function,down_read_trylock
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.compiled,True
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.own_body_admitted,False
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.closure_complete,False
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.own_body_verdict,rejected
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.verification,verifier_failure
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.cause,loop_bound: infinite loop detected at insn #
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.owner,U
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.closure_obligation,
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,row.closure_owner,
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,scope,only count acquisition region;source preemption/current-task/owner effects outside region
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,original_admission_gain,0
+proto-rwsem-count-20261014-02/selection.json.gz,0,json,new_operations,0
+proto-rwsem-count-20261014-02/failure.log.gz,8,observation,text,RuntimeError: control-build: /usr/bin/ld: /workspaces/repository/results/proto-rwsem-count-20261014-02/work/native.o:(.data+0x1028): undefined reference to `init_top_pgt'
+proto-rwsem-count-20261014-02/failure.log.gz,13,observation,text,/usr/bin/ld: final link failed: bad value
+proto-rwsem-count-20261014-02/failure.log.gz,14,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+proto-rwsem-count-20261014-02/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/shape"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/scope.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-rwsem-count-20261014-02/work/native-full.bc""], ""rc"": 0}"
+proto-rwsem-count-20261014-02/native-shape.log.gz,1,json_log_field,rc,0
+proto-rwsem-count-20261014-02:artifact-counts,0,json,regular_files,51
+proto-rwsem-count-20261014-02:artifact-counts,0,json,member_bytes,865891
+proto-rwsem-count-20261014-02:artifact-counts,0,json,extensions..gz,51
