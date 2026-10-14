@@ -7,20 +7,36 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from test_abi_frame_types import btf_types
 NATIVE=r'''
 struct item { long value; struct item *next; };
+struct enclosing { struct item first; long tail; };
 __attribute__((btf_decl_tag("bpf_kfunc"))) long consume(struct item *p) { return p->value; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long optional(struct item *p__nullable) { return p__nullable ? p__nullable->value : 0; }
 __attribute__((btf_decl_tag("bpf_kfunc"))) long probe(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p->value; }
+__attribute__((btf_decl_tag("bpf_kfunc"),btf_decl_tag("context_release:source_lock"))) long contextual_consume(struct item *p) { return p->value; }
+__attribute__((btf_decl_tag("bpf_kfunc"))) long enclosing_consume(struct enclosing *p) { return p->tail; }
 '''
 SOURCE=r'''
 struct item { long value; struct item *next; };
+struct enclosing { struct item first; long tail; };
 extern long consume(struct item *p);
 extern long probe(struct item *p);
 extern long optional(struct item *p);
+extern long contextual_consume(struct item *p);
+extern long enclosing_consume(struct enclosing *p);
+long member_and_enclosing(struct enclosing *p) { return contextual_consume(&p->first)+enclosing_consume(p); }
+long conditional_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return p ? consume(p) : 3; }
+long contextual(struct item *p) { return p ? contextual_consume(p) : 7; }
 __attribute__((noinline)) long outer(struct item *p) { return inner(p); }
 __attribute__((noinline)) long inner(struct item *p) { return consume(p); }
 long direct(struct item *p) { return consume(p); }
 long load_field(struct item *p) { return consume(p->next); }
 long conditional(struct item *p) { return p ? consume(p) : 3; }
+__attribute__((noinline)) long nullable_outer(struct item *p) { return nullable_inner(p); }
+__attribute__((noinline)) long nullable_inner(struct item *p) { return p ? consume(p) : 5; }
+long choose_nullable(struct item *p,int flag) { return nullable_inner(flag ? p : (struct item *)0); }
+long flag_only(struct item *p,int flag) { return flag ? consume(p) : 3; }
+long guard_too_late(struct item *p) { long value=consume(p); return p ? value : 3; }
+long guarded_reload(struct item *p) { return p ? consume(p->next) : 3; }
+long guarded_escape(struct item *p,struct item **out) { *out=p; return p ? consume(p) : 3; }
 long selected(struct item *p,struct item *q,int which) { return consume(which ? p : q); }
 long explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted")))) { return consume(p); }
 long readonly(struct item *p) { return probe(p); }
@@ -28,7 +44,7 @@ long optional_forward(struct item *p) { return optional(p); }
 long integer(unsigned long p) { return consume((struct item *)p); }
 long interior(struct item *p) { return consume(p+1); }
 long wrong_type(long *p) { return consume((struct item *)p); }
-'''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer')
+'''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  commands=[]
@@ -37,7 +53,7 @@ def main():
  for name,source in [('native',NATIVE),('source',SOURCE)]:
   (a.out/(name+'.c')).write_text(source);run(name+'-cc',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',a.out/(name+'.c'),'-o',a.out/(name+'.bc')])
  run('native-object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'native.bc','-o',a.out/'native.o'])
- (a.out/'native.def').write_text('NATIVE_FUNCTION(consume, consume, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(probe, probe, 0)\nNATIVE_FUNCTION(optional, optional, 0)\nNATIVE_ARG(probe, 0, "arg:untrusted")\n')
+ (a.out/'native.def').write_text('NATIVE_FUNCTION(consume, consume, KF_DESTRUCTIVE)\nNATIVE_FUNCTION(probe, probe, 0)\nNATIVE_FUNCTION(optional, optional, 0)\nNATIVE_FUNCTION(contextual_consume, contextual_consume, 0)\nNATIVE_FUNCTION(enclosing_consume, enclosing_consume, 0)\nNATIVE_ARG(probe, 0, "arg:untrusted")\n')
  env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve()),'EBPFOS_NATIVE_SET':str((a.out/'native.def').resolve())}
  plugin='-load-pass-plugin='+str(a.plugin.resolve())
  run('imports',['opt-18',plugin,'-passes=ebpfos-native-set,verify',a.out/'source.bc','-o',a.out/'imports.bc'],env)
@@ -46,14 +62,23 @@ def main():
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
- positive={'direct','inner','outer'};negative={'load_field','conditional','selected','explicit','readonly','integer','interior','wrong_type','optional_forward'}
+ positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable'}
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
+ nullable={'conditional','nullable_inner','nullable_outer','contextual'}
+ for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
+ assert 'context_release:source_lock' in before and 'context_release:source_lock' in after
+ selected_body=re.search(r'^define[^\n]*@choose_nullable\([^\n]*\{\n(.*?)^}',after,re.M|re.S)[1]
+ assert 'nullable.pointer.slot' in selected_body and 'store volatile ptr null' in selected_body
+ assert 'load volatile ptr' in selected_body and 'freeze i1' in selected_body
  # The rule emits debug contracts; source instructions and operands survive.
  for name in positive:
   def body(s):return re.search(r'^define[^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',s,re.M|re.S)[1]
-  def normalize(s):return re.sub(r'!\d+','!slot',s)
-  assert normalize(body(before))==normalize(body(after)),name
+  def normalize(s,module):
+   attributes=dict(re.findall(r'^attributes #(\d+) = (.*)$',module,re.M))
+   s=re.sub(r'#(\d+)',lambda m:attributes[m[1]],s)
+   return re.sub(r'!\d+','!slot',s)
+  assert normalize(body(before),before)==normalize(body(after),after),name
  opaque='struct item; extern long consume(struct item *); long opaque_forward(struct item *p){return consume(p);}'
  (a.out/'opaque.c').write_text(opaque)
  run('opaque-cc',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',a.out/'opaque.c','-o',a.out/'opaque.bc'])

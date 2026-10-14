@@ -5,18 +5,24 @@
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Dominators.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include <set>
 
 namespace ebpfos::native_set {
 // A required native object argument is also a precondition of a compiled
 // forwarder. This is an obligation at every ordinary BPF call, not a claim
 // that an arbitrary source pointer is trusted. Only an unchanged formal and
-// an unconditional entry-block call carry the requirement. Field reloads,
-// integer addresses, nullable native arguments and scoped lifetimes do not.
+// an unconditional entry-block call carry the required non-null interface.
+// Closed forwarding under the source's NULL check can instead retain NULL.
+// Field reloads, integer addresses and scoped lifetimes do not become trusted.
 template<class CompletePointer>
 inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
                                                   ImageTypes &types, CompletePointer completePointer) {
   using namespace llvm;
   std::map<Function *,std::map<unsigned,unsigned>> required;
+  std::map<Function *,std::set<unsigned>> nullable;
   for(Function &function:module) {
     auto *record=function.getMetadata("ebpfos.native.entry");
     if(!function.isDeclaration() || function.isVarArg() || function.getSection()!=".ksyms" ||
@@ -35,6 +41,16 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
     for(unsigned i=0;i<btf_vlen(proto);++i)
       sized |= StringRef(btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off)).ends_with("__sz");
     if(sized)continue;
+    bool signatureTag=false;
+    for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]]) {
+      StringRef tag(name);
+      // Linux's function-level source synchronization annotations remain on
+      // the unchanged native declaration/call. They neither alter a pointer
+      // parameter type nor provide a pointer lifetime at the compiled entry.
+      bool sourceContext=index==-1 && !flag &&
+          (tag.starts_with("context_acquire:") || tag.starts_with("context_release:"));
+      signatureTag |= !(index==-1 && !flag && tag=="bpf_kfunc") && !sourceContext;
+    }
     for(unsigned i=0;i<btf_vlen(proto);++i) {
       StringRef argumentName=btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off);
       if(argumentName.ends_with("__nullable") || argumentName.ends_with("__opt"))continue;
@@ -54,7 +70,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             btf_is_restrict(type) || btf_is_typedef(type))raw=type->type;
         else break;
       }
-      if(!types.functionSignatureTags.count(ids[0]) && !tagged)
+      if(!signatureTag && !tagged)
         required[&function][i]=btf_params(proto)[i].type;
     }
   }
@@ -71,6 +87,20 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
       auto signature=scope->getType()->getTypeArray();
       if(signature.size()!=function.arg_size()+1)continue;
       std::map<unsigned,unsigned> selected;
+      std::set<unsigned> selectedNullable;
+      auto select=[&](unsigned index,unsigned type,bool mayNull) {
+        auto *source=dyn_cast_or_null<DIType>(signature[index+1]);
+        // A consumer may receive the first embedded member at the same
+        // address. Its different pointee cannot replace the enclosing source
+        // parameter description or conflict with a matching whole-object
+        // consumer. The verifier still checks that member at the native call.
+        if(!source || !(objectParameterLayout(types,type,source) ||
+            types.describesParameter(type,source)))return;
+        auto [old,inserted]=selected.emplace(index,type);
+        if(!inserted && !types.equivalent(old->second,type))old->second=0;
+        if(inserted && mayNull)selectedNullable.insert(index);
+        if(!mayNull)selectedNullable.erase(index);
+      };
       for(Instruction &instruction:function.getEntryBlock()) {
         auto *call=dyn_cast<CallInst>(&instruction);
         auto *callee=call ? call->getCalledFunction() : nullptr;
@@ -85,10 +115,55 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           if(argument && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace())
           {
-            auto [old,inserted]=selected.emplace(argument->getArgNo(),nativeType);
-            if(!inserted && !types.equivalent(old->second,nativeType))old->second=0;
+            select(argument->getArgNo(),nativeType,nullable[callee].count(i));
           }
         }
+      }
+      DominatorTree dominance(function);
+      auto nullComparison=[](User *user,Argument *argument)->ICmpInst * {
+        auto *compare=dyn_cast<ICmpInst>(user);
+        if(!compare || !compare->isEquality())return nullptr;
+        for(unsigned i=0;i<2;++i)
+          if(compare->getOperand(i)==argument && isa<ConstantPointerNull>(compare->getOperand(1-i)))return compare;
+        return nullptr;
+      };
+      // Every executable use must be a NULL comparison or forwarding to a
+      // checked consumer. A non-null consumer needs a dominating non-null
+      // source edge, including at every later forwarding call. No guard is
+      // inserted, no field is read, and a nullable call never becomes required.
+      for(Argument &argument:function.args()) {
+        if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+            selected.count(argument.getArgNo()))continue;
+        unsigned type=0;bool valid=true,observed=false;
+        for(User *user:argument.users()) {
+          if(isa<DbgInfoIntrinsic>(user) || nullComparison(user,&argument))continue;
+          auto *call=dyn_cast<CallInst>(user);
+          auto *callee=call ? call->getCalledFunction() : nullptr;
+          auto contract=required.find(callee);
+          if(!call || contract==required.end() || call->getCalledOperand()==&argument ||
+              call->isMustTailCall() || call->hasOperandBundles() ||
+              call->getFunctionType()!=callee->getFunctionType() ||
+              call->getCallingConv()!=callee->getCallingConv() ||
+              (callee->isDeclaration() && call->getMetadata("ebpfos.native.entry")!=callee->getMetadata("ebpfos.native.entry"))) {
+            valid=false;break;
+          }
+          for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==&argument) {
+            auto found=contract->second.find(i);
+            if(found==contract->second.end() || (type && !types.equivalent(type,found->second))) {valid=false;break;}
+            type=found->second;observed=true;
+            if(nullable[callee].count(i))continue;
+            bool guarded=false;
+            for(User *candidate:argument.users())if(auto *compare=nullComparison(candidate,&argument))
+              for(User *use:compare->users())if(auto *branch=dyn_cast<BranchInst>(use)) {
+                if(!branch->isConditional() || branch->getCondition()!=compare)continue;
+                unsigned nonNull=compare->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
+                guarded |= dominance.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(nonNull)),call->getParent());
+              }
+            if(!guarded){valid=false;break;}
+          }
+          if(!valid)break;
+        }
+        if(valid && observed && type)select(argument.getArgNo(),type,true);
       }
       DenseMap<DILocalVariable *,DILocalVariable *> replacements;
       SmallVector<Metadata *,8> described(signature.begin(),signature.end());
@@ -102,6 +177,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         auto *object=pointer && btf_is_ptr(pointer) ? types.image.type(types.image.strip(pointer->type)) : nullptr;
         bool addressOnly=all_of(function.getArg(index)->users(),[&](User *user) {
           if(isa<DbgInfoIntrinsic>(user))return true;
+          if(nullComparison(user,function.getArg(index)))return true;
           auto *call=dyn_cast<CallInst>(user);
           auto *callee=call ? call->getCalledFunction() : nullptr;
           auto contract=required.find(callee);
@@ -138,9 +214,13 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         }
         auto &context=module.getContext();
         auto *tag=MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:trusted")});
+        SmallVector<Metadata *,2> annotations{tag};
+        if(selectedNullable.count(index))
+          annotations.push_back(MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nullable")}));
         for(auto *variable:variables)
           replacements[variable]=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
-              variable->getLine(),source,index+1,variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,{tag}));
+              variable->getLine(),source,index+1,variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,annotations));
+        if(selectedNullable.count(index))nullable[&function].insert(index);
         required[&function][index]=id;++count;changed=true;
       }
       if(replacements.empty())continue;
@@ -160,6 +240,46 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           if(auto *replacement=replacements.lookup(debug.getVariable()))debug.setVariable(replacement);
       }
     }
+  }
+  // SelectionDAG can turn select(cond, pointer, NULL) into mask & pointer.
+  // At a checked nullable contract this loses the selected capability. Keep
+  // both source values as separate control-flow arms with a private spill.
+  // Freezing the predicate introduces no branch-on-poison undefined behavior;
+  // defined conditions select exactly the original arm. No pointer is frozen,
+  // reconstructed or given a new lifetime, and the verifier checks the spill.
+  SmallVector<SelectInst *,8> selections;
+  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
+    auto *selection=dyn_cast<SelectInst>(&instruction);
+    if(!selection || !selection->getType()->isPointerTy() ||
+        selection->getType()->getPointerAddressSpace() ||
+        !(isa<ConstantPointerNull>(selection->getTrueValue()) ||
+          isa<ConstantPointerNull>(selection->getFalseValue())))continue;
+    bool checked=false;
+    for(User *user:selection->users())if(auto *call=dyn_cast<CallInst>(user)) {
+      auto *callee=call->getCalledFunction();
+      if(!callee || call->hasOperandBundles() || call->isMustTailCall() ||
+          call->getFunctionType()!=callee->getFunctionType() ||
+          call->getCallingConv()!=callee->getCallingConv())continue;
+      for(unsigned i=0;i<call->arg_size();++i)
+        checked |= call->getArgOperand(i)==selection && required[callee].count(i) && nullable[callee].count(i);
+    }
+    if(checked)selections.push_back(selection);
+  }
+  for(SelectInst *selection:selections) {
+    Function &function=*selection->getFunction();
+    IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+    auto *slot=entry.CreateAlloca(selection->getType(),nullptr,"nullable.pointer.slot");slot->setAlignment(Align(8));
+    IRBuilder<> before(selection);before.SetCurrentDebugLocation(selection->getDebugLoc());
+    auto *bytes=before.getInt64(module.getDataLayout().getPointerSize(0));
+    before.CreateLifetimeStart(slot,bytes);
+    auto *condition=before.CreateFreeze(selection->getCondition(),"nullable.pointer.condition");
+    Instruction *yes,*no;SplitBlockAndInsertIfThenElse(condition,selection,&yes,&no);
+    IRBuilder<> left(yes),right(no);left.SetCurrentDebugLocation(selection->getDebugLoc());right.SetCurrentDebugLocation(selection->getDebugLoc());
+    left.CreateAlignedStore(selection->getTrueValue(),slot,Align(8))->setVolatile(true);
+    right.CreateAlignedStore(selection->getFalseValue(),slot,Align(8))->setVolatile(true);
+    IRBuilder<> join(selection);join.SetCurrentDebugLocation(selection->getDebugLoc());
+    auto *value=join.CreateAlignedLoad(selection->getType(),slot,Align(8),"nullable.pointer.value");value->setVolatile(true);
+    join.CreateLifetimeEnd(slot,bytes);selection->replaceAllUsesWith(value);selection->eraseFromParent();
   }
   return count;
 }
