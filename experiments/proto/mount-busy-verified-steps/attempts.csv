@@ -1,0 +1,4 @@
+stage,raw,outcome
+preflight,results/proto-mount-busy-20261014-preflight/,four-name scope narrowed to actual three-body closure; bitmap search already inlined; source layouts and observed-clone IR checked; no KVM
+first separate KVM pair,results/proto-mount-busy-20261014-01,428 native originals and 856 compiled comparisons match; unsplit loop rejection; step and group independently verified
+first report,results/proto-mount-busy-20261014-01,host report rejects different first count latch suffixes i4/i3 after all execution audits; corrected report preserves both labels; no executable or guest change

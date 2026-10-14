@@ -1,0 +1,70 @@
+word,byte_offset,meaning,stored_values,stored_definitions,raw
+0,0,mount argument,,,results/proto-mount-busy-20261014-01
+1,8,signed reference threshold argument,,,results/proto-mount-busy-20261014-01
+2,16,unused,,,results/proto-mount-busy-20261014-01
+3,24,unused,,,results/proto-mount-busy-20261014-01
+4,32,phase 0 initial / 1..6 resume / 7 complete,1; 2; 3; 4; 5; 6; 7,,results/proto-mount-busy-20261014-01
+5,40,source busy boolean,reload word 57,,results/proto-mount-busy-20261014-01
+6,48,captured mount pointer,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-mount-busy-20261014-01
+7,56,captured signed threshold,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-mount-busy-20261014-01
+8,64,captured parent pointer,%propagate_mount_busy.bb.0.v2,"%propagate_mount_busy.bb.0.v2 = call i64 @probe_read(i64 %propagate_mount_busy.bb.0.v1, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+9,72,initial count sampled possible-CPU mask,%propagate_mount_busy.bb.1.v0,"%propagate_mount_busy.bb.1.v0 = call i64 @probe_read(i64 4294967424, i64 8, i64 0, i64 0)",results/proto-mount-busy-20261014-01
+10,80,root per-CPU pointer field address,%propagate_mount_busy.bb.1.v1,"%propagate_mount_busy.bb.1.v1 = getelementptr inbounds %struct.mount, ptr %10, i64 0, i32 5",results/proto-mount-busy-20261014-01
+11,88,initial count filtered bitmap word; recomputed at header,%mnt_get_count.bb.1.i1.v5,"%mnt_get_count.bb.1.i1.v5 = and i64 %mnt_get_count.bb.1.i1.v4, %17",results/proto-mount-busy-20261014-01
+12,96,cross-block SSA or PHI; exact source definitions below,%mnt_get_count.bb.3.i4.v26,"%mnt_get_count.bb.3.i4.v26 = add i32 %mnt_get_count.bb.3.i4.v25, %28",results/proto-mount-busy-20261014-01
+13,104,cross-block SSA or PHI; exact source definitions below,%mnt_get_count.bb.3.i4.v28,"%mnt_get_count.bb.3.i4.v28 = and i64 %mnt_get_count.bb.3.i4.v27, 15",results/proto-mount-busy-20261014-01
+14,112,cross-block SSA or PHI; exact source definitions below,%mnt_get_count.bb.3.i4.v29,"%mnt_get_count.bb.3.i4.v29 = add i64 %30, 1",results/proto-mount-busy-20261014-01
+15,120,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.4.v2,"%propagate_mount_busy.bb.4.v2 = call i64 @probe_read(i64 %propagate_mount_busy.bb.4.v1, i64 8, i64 1, i64 1)",results/proto-mount-busy-20261014-01
+16,128,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.5.v0,"%propagate_mount_busy.bb.5.v0 = getelementptr i8, ptr %57, i64 -208",results/proto-mount-busy-20261014-01
+17,136,initial climb sampled origin master,%propagate_mount_busy.bb.6.v2,"%propagate_mount_busy.bb.6.v2 = call i64 @probe_read(i64 %propagate_mount_busy.bb.6.v1, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+18,144,initial climb newly read master,%propagate_mount_busy.bb.7.v3,"%propagate_mount_busy.bb.7.v3 = call i64 @probe_read(i64 %propagate_mount_busy.bb.7.v2, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+19,152,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.8.v4,"%propagate_mount_busy.bb.8.v4 = getelementptr i8, ptr %propagate_mount_busy.bb.8.v3, i64 -184",results/proto-mount-busy-20261014-01
+20,160,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.9.v2,"%propagate_mount_busy.bb.9.v2 = call i64 @probe_read(i64 %propagate_mount_busy.bb.9.v1, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+21,168,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.10.v0,"%propagate_mount_busy.bb.10.v0 = getelementptr i8, ptr %97, i64 -208",results/proto-mount-busy-20261014-01
+22,176,root mountpoint field address,%propagate_mount_busy.bb.12.v0,"%propagate_mount_busy.bb.12.v0 = getelementptr inbounds %struct.mount, ptr %108, i64 0, i32 2",results/proto-mount-busy-20261014-01
+23,184,origin master field address for later walker invocations,%propagate_mount_busy.bb.12.v1,"%propagate_mount_busy.bb.12.v1 = getelementptr inbounds %struct.mount, ptr %111, i64 0, i32 16",results/proto-mount-busy-20261014-01
+24,192,lookup key sampled at outer header,%propagate_mount_busy.bb.13.v3,"%propagate_mount_busy.bb.13.v3 = call i64 @probe_read(i64 %propagate_mount_busy.bb.13.v2, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+25,200,first hash node read at outer header,%propagate_mount_busy.bb.13.v23,"%propagate_mount_busy.bb.13.v23 = call i64 @probe_read(i64 %propagate_mount_busy.bb.13.v22, i64 8, i64 1, i64 1)",results/proto-mount-busy-20261014-01
+26,208,cross-block SSA or PHI; exact source definitions below,%__lookup_mnt.bb.3.i.v1,"%__lookup_mnt.bb.3.i.v1 = call i64 @probe_read(i64 %__lookup_mnt.bb.3.i.v0, i64 8, i64 1, i64 1)",results/proto-mount-busy-20261014-01
+27,216,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.14.v0,"%propagate_mount_busy.bb.14.v0 = getelementptr inbounds %struct.mount, ptr %160, i64 0, i32 6",results/proto-mount-busy-20261014-01
+28,224,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.15.v1,"%propagate_mount_busy.bb.15.v1 = call i64 @probe_read(i64 %propagate_mount_busy.bb.15.v0, i64 8, i64 1, i64 1)",results/proto-mount-busy-20261014-01
+29,232,child count sampled possible-CPU mask,%propagate_mount_busy.bb.18.v0,"%propagate_mount_busy.bb.18.v0 = call i64 @probe_read(i64 4294967424, i64 8, i64 0, i64 0)",results/proto-mount-busy-20261014-01
+30,240,matched child per-CPU pointer field address,%propagate_mount_busy.bb.18.v1,"%propagate_mount_busy.bb.18.v1 = getelementptr inbounds %struct.mount, ptr %180, i64 0, i32 5",results/proto-mount-busy-20261014-01
+31,248,child count filtered bitmap word; recomputed at header,%mnt_get_count.bb.1.i.v5,"%mnt_get_count.bb.1.i.v5 = and i64 %mnt_get_count.bb.1.i.v4, %187",results/proto-mount-busy-20261014-01
+32,256,cross-block SSA or PHI; exact source definitions below,%mnt_get_count.bb.3.i.v26,"%mnt_get_count.bb.3.i.v26 = add i32 %mnt_get_count.bb.3.i.v25, %198",results/proto-mount-busy-20261014-01
+33,264,cross-block SSA or PHI; exact source definitions below,%mnt_get_count.bb.3.i.v28,"%mnt_get_count.bb.3.i.v28 = and i64 %mnt_get_count.bb.3.i.v27, 15",results/proto-mount-busy-20261014-01
+34,272,cross-block SSA or PHI; exact source definitions below,%mnt_get_count.bb.3.i.v29,"%mnt_get_count.bb.3.i.v29 = add i64 %200, 1",results/proto-mount-busy-20261014-01
+35,280,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.20.v2,"%propagate_mount_busy.bb.20.v2 = call i64 @probe_read(i64 %propagate_mount_busy.bb.20.v1, i64 8, i64 1, i64 1)",results/proto-mount-busy-20261014-01
+36,288,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.21.v0,"%propagate_mount_busy.bb.21.v0 = getelementptr i8, ptr %221, i64 -208",results/proto-mount-busy-20261014-01
+37,296,later climb sampled origin master,%propagate_mount_busy.bb.22.v1,"%propagate_mount_busy.bb.22.v1 = call i64 @probe_read(i64 %propagate_mount_busy.bb.22.v0, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+38,304,later climb newly read master,%propagate_mount_busy.bb.23.v3,"%propagate_mount_busy.bb.23.v3 = call i64 @probe_read(i64 %propagate_mount_busy.bb.23.v2, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+39,312,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.24.v4,"%propagate_mount_busy.bb.24.v4 = getelementptr i8, ptr %propagate_mount_busy.bb.24.v3, i64 -184",results/proto-mount-busy-20261014-01
+40,320,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.25.v2,"%propagate_mount_busy.bb.25.v2 = call i64 @probe_read(i64 %propagate_mount_busy.bb.25.v1, i64 8, i64 1, i64 0)",results/proto-mount-busy-20261014-01
+41,328,cross-block SSA or PHI; exact source definitions below,%propagate_mount_busy.bb.26.v0,"%propagate_mount_busy.bb.26.v0 = getelementptr i8, ptr %261, i64 -208",results/proto-mount-busy-20261014-01
+42,336,initial count existing eight-visit proof counter,0; reload word 14,,results/proto-mount-busy-20261014-01
+43,344,initial count next CPU index,0; reload word 13,,results/proto-mount-busy-20261014-01
+44,352,initial count partial signed sum,0; reload word 12,,results/proto-mount-busy-20261014-01
+45,360,cross-block SSA or PHI; exact source definitions below,reload word 12; reload word 58,,results/proto-mount-busy-20261014-01
+46,368,initial master-climb current mount,reload word 18; reload word 8,,results/proto-mount-busy-20261014-01
+47,376,cross-block SSA or PHI; exact source definitions below,reload word 16; reload word 19; reload word 21,,results/proto-mount-busy-20261014-01
+48,384,outer selected propagation mount,reload word 61; reload word 68,,results/proto-mount-busy-20261014-01
+49,392,selected hash-chain node,reload word 25; reload word 26,,results/proto-mount-busy-20261014-01
+50,400,lookup returned child or NULL,0; reload word 63,,results/proto-mount-busy-20261014-01
+51,408,child count existing eight-visit proof counter,0; reload word 34,,results/proto-mount-busy-20261014-01
+52,416,child count next CPU index,0; reload word 33,,results/proto-mount-busy-20261014-01
+53,424,child count partial signed sum,0; reload word 32,,results/proto-mount-busy-20261014-01
+54,432,cross-block SSA or PHI; exact source definitions below,reload word 32; reload word 65,,results/proto-mount-busy-20261014-01
+55,440,later master-climb current mount,reload word 38; reload word 62,,results/proto-mount-busy-20261014-01
+56,448,cross-block SSA or PHI; exact source definitions below,reload word 36; reload word 39; reload word 41,,results/proto-mount-busy-20261014-01
+57,456,cross-block SSA or PHI; exact source definitions below,0; 1,,results/proto-mount-busy-20261014-01
+58,464,cross-block SSA or PHI; exact source definitions below,reload word 44,,results/proto-mount-busy-20261014-01
+59,472,cross-block SSA or PHI; exact source definitions below,reload word 42,,results/proto-mount-busy-20261014-01
+60,480,cross-block SSA or PHI; exact source definitions below,reload word 46,,results/proto-mount-busy-20261014-01
+61,488,cross-block SSA or PHI; exact source definitions below,reload word 47,,results/proto-mount-busy-20261014-01
+62,496,outer current mount reload across nested helper cuts,reload word 48,,results/proto-mount-busy-20261014-01
+63,504,cross-block SSA or PHI; exact source definitions below,reload word 49,,results/proto-mount-busy-20261014-01
+64,512,lookup returned child reload across count cuts,reload word 50,,results/proto-mount-busy-20261014-01
+65,520,cross-block SSA or PHI; exact source definitions below,reload word 53,,results/proto-mount-busy-20261014-01
+66,528,cross-block SSA or PHI; exact source definitions below,reload word 51,,results/proto-mount-busy-20261014-01
+67,536,cross-block SSA or PHI; exact source definitions below,reload word 55,,results/proto-mount-busy-20261014-01
+68,544,cross-block SSA or PHI; exact source definitions below,reload word 56,,results/proto-mount-busy-20261014-01

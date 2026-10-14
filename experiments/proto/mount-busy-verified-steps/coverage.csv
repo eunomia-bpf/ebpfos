@@ -1,0 +1,17 @@
+category,original_calls,compiled_comparisons,reads,volatile_reads,backedges,deferred_decisions,positive_results,errors,raw
+peer_ring,107,214,16204,4649,4218,196,33,0,results/proto-mount-busy-20261014-01
+slave_chain,107,214,14791,4292,4278,190,25,0,results/proto-mount-busy-20261014-01
+slave_star,107,214,16553,4645,4418,212,33,0,results/proto-mount-busy-20261014-01
+branching_slave_tree,107,214,15555,4462,4307,214,25,0,results/proto-mount-busy-20261014-01
+single_covering_child,60,120,12370,3220,3297,211,16,0,results/proto-mount-busy-20261014-01
+single_noncovering_child,60,120,9628,3227,2539,45,0,0,results/proto-mount-busy-20261014-01
+multiple_children,60,120,9540,3305,2617,45,0,0,results/proto-mount-busy-20261014-01
+mixed_child_lists,60,120,10838,3203,2928,126,4,0,results/proto-mount-busy-20261014-01
+missing_odd_lookup,100,200,13340,3710,3148,153,0,0,results/proto-mount-busy-20261014-01
+wrong_mountpoint_decoys,228,456,32369,9695,9748,398,116,0,results/proto-mount-busy-20261014-01
+root_with_children,32,64,64,32,0,0,32,0,results/proto-mount-busy-20261014-01
+root_excess_references,32,64,456,32,104,0,32,0,results/proto-mount-busy-20261014-01
+self_parent,32,64,456,32,104,24,0,0,results/proto-mount-busy-20261014-01
+namespace_null_skip,32,64,8206,2040,2374,150,16,0,results/proto-mount-busy-20261014-01
+reverse_cpu_offsets,212,424,29597,8263,7817,386,57,0,results/proto-mount-busy-20261014-01
+partial_sum_exceeds_final_allows,273,546,49192,13457,13458,812,39,0,results/proto-mount-busy-20261014-01

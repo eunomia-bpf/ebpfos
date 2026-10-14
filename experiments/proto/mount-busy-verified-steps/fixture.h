@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+typedef unsigned long long U64;
+typedef unsigned U32;
+#define FRAME_WORDS 1024
+#define INPUT_WORDS 12288
+#define TRACE_EVENTS 2048
+#define RESULT_SENTINEL 0xa55a1234deadcafeULL
+#define ADDRESS_BASE 0x100000000ULL
+#define SHIFT_OFFSET 64
+#define MASK_OFFSET 72
+#define HASH_POINTER_OFFSET 80
+#define POSSIBLE_OFFSET 128
+#define CPU_OFFSETS_OFFSET 256
+#define HASH_OFFSET 384
+#define DENTRY_OFFSET 512
+#define OTHER_DENTRY_OFFSET 768
+#define NAMESPACE_OFFSET 1024
+#define ENTITY_OFFSET 2048
+#define ENTITY_BYTES 320
+#define PCP_OFFSET 30000
+#define PARENT_FIELD 16
+#define POINT_FIELD 24
+#define VFS_FIELD 32
+#define PCP_FIELD 88
+#define MOUNTS_FIELD 96
+#define CHILD_FIELD 112
+#define SHARE_FIELD 184
+#define SLAVES_FIELD 200
+#define SLAVE_FIELD 208
+#define MASTER_FIELD 224
+#define NS_FIELD 232
+#define OVER_FIELD 304
+#define CPU_BYTES 1024
+struct Store {U64 frame[FRAME_WORDS];U32 input[INPUT_WORDS];U64 control[4],trace[TRACE_EVENTS][3];};

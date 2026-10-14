@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,reads,volatile_reads,source_writes,events,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,6,6,0,787,1000000,41,41,2,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 249,results/proto-mount-busy-20261014-01
+1,0,731,3771,106528,552,63,6,0,6,983,1000000,74,74,1,1,0,428,63103,18048,0,80324,17221,342,0,,results/proto-mount-busy-20261014-01
+16,0,794,4056,106528,552,63,6,0,6,1046,1000000,82,82,1,1,1,428,63103,18048,0,80324,922,21,0,,results/proto-mount-busy-20261014-01
