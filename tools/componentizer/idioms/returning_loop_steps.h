@@ -108,7 +108,7 @@ inline Plan cut(llvm::Function &function, llvm::Argument &record,
       return refuse("musttail");
     if (auto *allocation = dyn_cast<AllocaInst>(&inst)) {
       if (allocation->getAlign().value() > 8) return refuse("unsupported_local_alignment");
-      if (stepLocalPacket(*allocation)) {
+      if (stepLocalPacket(*allocation) || stepLocalScalar(*allocation)) {
         prefixLocals.insert(allocation);
         prefixOrder.push_back(allocation);
         continue;

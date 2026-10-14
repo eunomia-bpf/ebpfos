@@ -10,6 +10,42 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos::returning_steps {
+// A private scalar initialized and consumed in one block never crosses a cut.
+// Preserve its volatile operations on the step's stack; unlike progress
+// analysis this does not discard their effects or justify a source bound.
+inline bool stepLocalScalar(llvm::AllocaInst &allocation) {
+  using namespace llvm;
+  auto *count=dyn_cast<ConstantInt>(allocation.getArraySize());
+  auto *type=allocation.getAllocatedType();
+  if(!allocation.isStaticAlloca() || allocation.getAddressSpace() ||
+      allocation.getAlign().value()>8 || !count || !count->isOne() ||
+      !type->isIntegerTy() || type->getIntegerBitWidth()>64)return false;
+  BasicBlock *block=nullptr;
+  for(User *user:allocation.users()) {
+    if(isa<DbgInfoIntrinsic>(user))continue;
+    if(auto *lifetime=dyn_cast<IntrinsicInst>(user);
+        lifetime && (lifetime->getIntrinsicID()==Intrinsic::lifetime_start ||
+                     lifetime->getIntrinsicID()==Intrinsic::lifetime_end))continue;
+    Instruction *access=nullptr;
+    if(auto *load=dyn_cast<LoadInst>(user);
+        load && load->getPointerOperand()==&allocation && !load->isAtomic() &&
+        load->getType()==type && load->getAlign().value()<=8)access=load;
+    if(auto *store=dyn_cast<StoreInst>(user);
+        store && store->getPointerOperand()==&allocation && !store->isAtomic() &&
+        store->getValueOperand()->getType()==type && store->getAlign().value()<=8)access=store;
+    if(!access || (block && block!=access->getParent()))return false;
+    block=access->getParent();
+  }
+  if(!block)return false;
+  bool initialized=false;
+  for(Instruction &instruction:*block) {
+    if(auto *store=dyn_cast<StoreInst>(&instruction);
+        store && store->getPointerOperand()==&allocation)initialized=true;
+    if(auto *load=dyn_cast<LoadInst>(&instruction);
+        load && load->getPointerOperand()==&allocation && !initialized)return false;
+  }
+  return true;
+}
 // A scratch argument array whose complete lifetime fits in one basic block
 // need not survive a loop cut. Check uses in both caller and callee: readonly
 // and nocapture alone still permit observing the object's address.

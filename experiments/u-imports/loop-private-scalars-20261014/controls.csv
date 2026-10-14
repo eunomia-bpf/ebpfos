@@ -1,0 +1,6 @@
+group,cases,result
+step-local scalar,20,pass
+retained read interface,15,pass
+numeric address observations,12,pass
+existing step-local packets,15,pass
+separate-native full records,560,pass

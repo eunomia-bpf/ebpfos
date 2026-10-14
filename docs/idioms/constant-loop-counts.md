@@ -30,6 +30,18 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Private scalar temporaries and numeric address observations](../../experiments/u-imports/loop-private-scalars-20261014/analysis.md)
+extend the existing step-local storage rule to one integer whose exact-width,
+non-atomic accesses all occur in one block after initialization. Its address
+cannot escape or be observed; original volatile operations stay on the step's
+stack. The shared read-only argument rule runs before outlining hides source
+uses. Closed numeric address observations use the existing scalar argument
+record and checked readers, retaining no pointer capability in integer state.
+The complete four-root jump-limit pair gains one full original load,
+`mprotect_folio_pte_batch`, with 502 processed instructions and 560 matching
+separate-native representative records. The other three jump roots remain
+blocked; containing WK acceptance is pending. No source bound or budget changes.
+
 [Joint cursor periods](../../experiments/u-imports/affine-read-states-20261014/analysis.md)
 use the largest modular period for independent constant-stride source words
 after the complete read-only progress proof. Exact cached reads get one

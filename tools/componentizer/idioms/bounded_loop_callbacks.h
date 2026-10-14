@@ -11,6 +11,7 @@
 #include "read_loads.h"
 #include "writer_argument_contracts.h"
 #include "finite_memory_loop_iterators.h"
+#include "readonly_argument_contracts.h"
 #include "../whole_kernel/btf_function_names.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -162,11 +163,17 @@ struct BoundedLoopCallbacks : llvm::PassInfoMixin<BoundedLoopCallbacks> {
     // needs its own identity/lifetime proof. Keep such functions unchanged.
     for (Instruction &inst : instructions(source))
       if (auto *allocation=dyn_cast<AllocaInst>(&inst);
-          allocation && !returning_steps::stepLocalPacket(*allocation)) return false;
+          allocation && !returning_steps::stepLocalPacket(*allocation) &&
+          !returning_steps::stepLocalScalar(*allocation)) return false;
     // The wrapper saves arguments instead of accessing their original output
     // buffers. Preserve the source's checked writable extent while those
     // accesses are still visible; the step and wrapper keep the same contract.
     describeByteWriterParameters(source, true);
+    // Keep the existing probe-only input interface before its direct loads
+    // move behind compiler-owned context storage. Callers and the generated
+    // callback still undergo the ordinary verifier's checks.
+    readonly_arguments::memoryPointeeABI(source,
+        [](unsigned,llvm::DIType *) {return true;},true);
     auto *old = source.getSubprogram();
     SmallVector<Metadata *, 8> retained;
     if (old) for (DINode *node : old->getRetainedNodes()) retained.push_back(node);

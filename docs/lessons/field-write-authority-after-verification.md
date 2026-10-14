@@ -61,6 +61,12 @@ bound before load, and cache keys include changed writer/field permissions.
 
 ## Notice it early
 
+The [October 14 loop comparison](../../experiments/u-imports/loop-private-scalars-20261014/analysis.md)
+reproduces the stale-loader case: the binder prints the correct owner/type/span,
+but linking the stock archive drops the extra load options. The matching
+image's L1 libbpf archive delivers them and restores the original jump-limit
+stop. A constructed table is not evidence that the kernel received it.
+
 The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
 found two preparation recurrences. Exposing a per-CPU symbol as `.ksyms`
 removes its initializer, so ordinary global-root accounting silently lost

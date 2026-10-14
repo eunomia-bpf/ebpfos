@@ -122,7 +122,7 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
   if(isa<Argument>(root))incomingViews.insert(&root);
   bool pointerLoad=isa<LoadInst>(root),wordAddress=false,returnedPointer=false,observed=false,indexed=false;
   auto numericReadIndices=[&](Value &bits,bool incoming=false) {
-    return numericAddressUses(bits,[&](User &user,Value &value,Use &use) {
+    bool numeric=numericAddressUses(bits,[&](User &user,Value &value,Use &use) {
       // A reader can report a cursor distance in its integer result object.
       // Close both address conversions and every numeric result observer;
       // transport incoming addresses as bits before a callee packet rewrite.
@@ -146,6 +146,12 @@ inline bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
           !seen.contains(getUnderlyingObject(gep->getPointerOperand())))return false;
       wordAddress=true;indexed|=incoming;pending.push_back(gep);return true;
     });
+    // A source count, comparison or integer return also observes address
+    // bits. Carry incoming bits through the existing scalar argument record;
+    // register ptrtoint alone retains the verifier's pointer capability.
+    // The complete use graph above still checks every reconstructed read.
+    if(numeric && incoming){wordAddress=true;indexed=true;}
+    return numeric;
   };
   while (!pending.empty()) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;

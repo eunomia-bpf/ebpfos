@@ -1,0 +1,12 @@
+path,sha256
+.build/u-verifier-jumps-20261014/before.so,57fa0fecc47025a65e1883b03b22aa43e35e07cd0433cb28f5d2ceacb13ae6c6
+.build/u-verifier-jumps-20261014/after.so,9a29976bb1a94b358c746b20c4c4b6ae607dc0dab54bab0a7a0216015cd598d5
+.build/u-verifier-jumps-20261014/arg-packets-before.so,67b0a9947b717cb02fdfa0b27419149bbdcfc25a449a4914f1ebf5eec7a03df7
+.build/u-verifier-jumps-20261014/arg-packets-after.so,6c211bdf49c1e426ba7a71e8ad7086cef98315338659912011658d9f2c992988
+.build/u-verifier-jumps-20261014/types-before-refactor.so,f4fe4378ad3f31fb05a810cf06ce152a76b49ed6aa4c5571eecb1868236fa14f
+.build/u-verifier-jumps-20261014/types-final.so,e8b95f4f37faa3688eb13a8c61eebd9d915539b5baa14b5a88feef80aff7104a
+.build/u-verifier-jumps-20261014/stats-loader,6cdc7ad4af74a052f55c124928a4b78875b58a6be3cd9e3d999723935aa874e2
+.build/p-trace-bindings-bulk-20261014/image/arch/x86/boot/bzImage,1a673131a445353f2de666662e90f5970b475288385fb250b829fd95f3652083
+.build/p-trace-bindings-bulk-20261014/image/vmlinux,80c46fc79ff1757cacb54294ef133dc6d225ebbaede89ee74973508c06dff9a8
+.build/p-trace-bindings-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
