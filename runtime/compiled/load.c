@@ -47,3 +47,8 @@ int ebpfos_program_update_tracing(unsigned int link_fd,unsigned int new_program_
  attr.link_update.old_prog_fd=old_program_fd;attr.link_update.flags=BPF_F_REPLACE;
  return ebpfos_test_sys_bpf(BPF_LINK_UPDATE,&attr,sizeof(attr));
 }
+int ebpfos_program_detach_tracing(unsigned int link_fd)
+{
+ union bpf_attr attr={0};attr.link_detach.link_fd=link_fd;
+ return ebpfos_test_sys_bpf(BPF_LINK_DETACH,&attr,sizeof(attr));
+}

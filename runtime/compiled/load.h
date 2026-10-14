@@ -42,6 +42,10 @@ int ebpfos_program_attach_tracing(unsigned int program_fd,
  * the owner validates its component graph and state before invoking it. */
 int ebpfos_program_update_tracing(unsigned int link_fd,unsigned int new_program_fd,
  unsigned int old_program_fd);
+/* Synchronously undo a native non-sleepable tracing registration. The link
+ * FD remains owned and open, but cannot be updated back into a live binding.
+ * Success includes callback quiescence; repeated detach is harmless. */
+int ebpfos_program_detach_tracing(unsigned int link_fd);
 /* Only the reference owner may close. Live call/entry references and complete
  * quiescence are the publisher's obligations; close is not a drain primitive. */
 int ebpfos_program_close(unsigned int fd);

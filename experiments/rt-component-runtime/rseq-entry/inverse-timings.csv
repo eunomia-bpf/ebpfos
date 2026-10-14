@@ -1,0 +1,4 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+publication_observed_ns,8,975522,1040304.0,26865639
+remove_return_ns,8,241361804,249686296.0,254555785
+release_to_return_ns,8,156322369,182546167.5,192226595

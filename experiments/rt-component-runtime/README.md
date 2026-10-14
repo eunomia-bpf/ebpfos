@@ -2344,3 +2344,17 @@ tracing-link update through the existing syscall BPF helper, with no verifier
 change or new KOperation. This remains one stateless original; stateful
 BusyBox groups, source effect integration, all-user migration and physical
 reclamation remain open.
+
+The [real-entry registration inverse](rseq-entry/remove-README.md) now stops
+new callbacks independently of link-descriptor lifetime and waits for old
+callbacks before compiled C closes its descriptor. Eight held removals and
+eight monotonic-epoch rebindings retain version markers; stale inverses refuse
+and retained descriptors cannot reactivate detached links. Separate native/eBPF
+KVM matches1,024 explicit cases and16 BusyBox workloads, with130 checks,
+including the complete preceding-switch replay and unchanged source executables.
+[Analysis/eighteen CSVs](rseq-entry/remove-analysis.md) distinguish1.040 ms
+median observed entry removal from249.686 ms full inverse completion. The
+preceding image's-22 refusal retains BOUND epoch9. The actual loader rejects
+inode return modification; stateful filesystem groups remain the routing
+frontier, with that check and zero-return source semantics preserved. No
+new KOperation, verifier change or whole-image eBPF batch is added.

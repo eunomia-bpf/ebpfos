@@ -526,3 +526,14 @@ checks eight held callbacks and forty refused updates in separate native/eBPF
 KVM runs. Ordinary source calls inspect no journal. This is a code-only
 stateless entry switch: shared-layout changes require the full ownership and
 all-user quiescence protocol; physical code freeing remains separate.
+
+The [real-entry inverse](../experiments/rt-component-runtime/rseq-entry/remove-analysis.md)
+uses existing BPF_LINK_DETACH through compiled `load.c`. Generic L1 native
+non-sleepable tracing detach removes the entry and drains callbacks while
+retaining any descriptor-held link object. `tracing.c` journals REMOVING,
+then DETACHED before descriptor cleanup; refusal preserves a live binding,
+and cleanup refusal retains detached state for retry. Epochs survive removal
+and advance on rebind, so an old inverse cannot remove a later registration.
+A retained duplicate descriptor cannot update a detached link into activity.
+The KVM differential establishes this runtime registration inverse, not source
+timer/work effect closure, full BusyBox group routing or physical code freeing.

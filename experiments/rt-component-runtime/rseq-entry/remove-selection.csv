@@ -1,0 +1,4 @@
+function,own_body_admitted,closure_complete,reason
+__x64_sys_rseq,True,True,Existing actual BusyBox entry; synchronous registration inverse is the next runtime step
+inode_just_drop,True,True,Real operations-table entry over an inode; stock fmod_ret policy refuses this target
+shmem_file_open,True,True,"Stateful operations-table candidate; source can return zero, which fmod_ret cannot suppress"

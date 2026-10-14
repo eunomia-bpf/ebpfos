@@ -2,7 +2,8 @@
 #ifndef EBPFOS_COMPILED_TRACING_H
 #define EBPFOS_COMPILED_TRACING_H
 #include "load.h"
-enum ebpfos_tracing_state { EBPFOS_TRACING_EMPTY,EBPFOS_TRACING_BOUND,EBPFOS_TRACING_UPDATING };
+enum ebpfos_tracing_state { EBPFOS_TRACING_EMPTY,EBPFOS_TRACING_BOUND,EBPFOS_TRACING_UPDATING,
+ EBPFOS_TRACING_REMOVING,EBPFOS_TRACING_DETACHED };
 struct ebpfos_tracing_binding {
  ebpfos_u64 epoch;
  unsigned int link_fd,program_fd,pending_fd,state;
@@ -20,4 +21,9 @@ int ebpfos_tracing_bind(struct ebpfos_tracing_binding *,unsigned int program_fd,
  * it is not the entry closure needed for layout migration or shared changes. */
 int ebpfos_tracing_update(struct ebpfos_tracing_binding *,unsigned int new_program_fd,
  ebpfos_u64 expected_epoch);
+/* Inverse of registration, for the current epoch only. Descriptor cleanup
+ * follows completed callback quiescence. A cleanup refusal retains DETACHED
+ * and the descriptor for retry; it never reactivates an old registration.
+ * Epochs survive removal, so a stale inverse cannot remove a later binding. */
+int ebpfos_tracing_remove(struct ebpfos_tracing_binding *,ebpfos_u64 expected_epoch);
 #endif

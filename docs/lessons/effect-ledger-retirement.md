@@ -275,3 +275,26 @@ Linux source calls and all 50 object/36 journal observations. Source objects and
 the unsafe/repaired manager are byte-identical. Actual source timer/work/callback
 registration pairs and producer discovery remain open; the journal owns runtime
 exports here. Design Safety and the frozen obligations remain the rule location.
+
+## Real link removal needs an inverse before descriptor release, October 14
+
+The [real-entry inverse/CSVs](../../experiments/rt-component-runtime/rseq-entry/remove-analysis.md)
+retains a duplicate link descriptor while compiled C removes its actual
+registration. The previous L1 helper refuses-22; the journal correctly remains
+BOUND at epoch9. Generic native non-sleepable tracing detach now stops new
+callbacks and drains the held old one before owned descriptor close. A retained
+descriptor cannot update that detached binding; its later release must not
+remove the callback twice. Eight held inverse/rebind trials and the preceding
+eight switches pass in separate native/eBPF KVM guests, with1,024 fixed cases
+and16 BusyBox outputs equal. Source executables remain unchanged.
+
+A bind that resets its epoch to one can let a saved first-incarnation inverse
+match a later registration. Retaining and incrementing the epoch across
+removal fixes that identity reuse; initial/preceding stale inverses preserve
+all eight new journals in KVM. Record DETACHED before descriptor cleanup,
+retaining it for retry if cleanup refuses, rather than claiming registration
+rollback after a completed inverse. Cleanup failure and allocation/patch
+failure are not injected here. The source stub registers no timers or work:
+this is the runtime's actual entry inverse, not full source-effect discovery
+or physical code reclamation. Raw attempts and the preserved loader refusal
+for an admitted filesystem callback remain in the linked analysis.

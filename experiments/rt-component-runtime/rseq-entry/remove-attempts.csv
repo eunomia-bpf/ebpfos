@@ -1,0 +1,5 @@
+raw_run,context,result,scope
+rt-rseq-remove-image-20261014-01,host,two source objects compile; owned native link interrupted before completion to repair last-link refusal image lifetime,no KVM image
+rt-rseq-remove-image-20261014-02,host,corrected native image links; checkpatch0 errors0 warnings,final guest image
+rt-rseq-remove-20261014-01,native/compiled KVM,native oracle completes; preceding image refuses inverse-22; compiled journal retains BOUND epoch9; controller exits7 after releasing held call,eight preceding switches execute; no successful inverse
+rt-rseq-remove-20261014-02,native/compiled KVM,eight switches/eight held inverses/eight rebindings/final inverse;1024 fixed cases/16 BusyBox outputs;zero failures,130 checks including two unchanged source executable comparisons

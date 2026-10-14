@@ -1,0 +1,66 @@
+check,passed
+native exit and verdict,1
+native explicit cases,1
+native held calls,1
+native all returned ENOSYS,1
+native stable exit observer,1
+native retains original implementation,1
+compiled exit and verdict,1
+compiled explicit cases,1
+compiled held calls,1
+compiled all returned ENOSYS,1
+compiled stable exit observer,1
+eight synchronous switches and forty refusals,1
+all trial records,1
+trial 0 held old whole call,1
+trial 0 publication precedes drain,1
+trial 0 compiled journal commits after drain,1
+trial 1 held old whole call,1
+trial 1 publication precedes drain,1
+trial 1 compiled journal commits after drain,1
+trial 2 held old whole call,1
+trial 2 publication precedes drain,1
+trial 2 compiled journal commits after drain,1
+trial 3 held old whole call,1
+trial 3 publication precedes drain,1
+trial 3 compiled journal commits after drain,1
+trial 4 held old whole call,1
+trial 4 publication precedes drain,1
+trial 4 compiled journal commits after drain,1
+trial 5 held old whole call,1
+trial 5 publication precedes drain,1
+trial 5 compiled journal commits after drain,1
+trial 6 held old whole call,1
+trial 6 publication precedes drain,1
+trial 6 compiled journal commits after drain,1
+trial 7 held old whole call,1
+trial 7 publication precedes drain,1
+trial 7 compiled journal commits after drain,1
+failure leaves complete journal unchanged,1
+stale-epoch-refusal,1
+stale-old-refusal,1
+wrong-context-refusal,1
+wrong-target-refusal,1
+sleepable-refusal,1
+one original per actual syscall exit,1
+trial 0 conserved explicit/probe/workload calls,1
+trial 1 conserved explicit/probe/workload calls,1
+trial 2 conserved explicit/probe/workload calls,1
+trial 3 conserved explicit/probe/workload calls,1
+trial 4 conserved explicit/probe/workload calls,1
+trial 5 conserved explicit/probe/workload calls,1
+trial 6 conserved explicit/probe/workload calls,1
+trial 7 conserved explicit/probe/workload calls,1
+version 1 original independently checked,1
+version 1 unchanged whole return domain,1
+version 2 original independently checked,1
+version 2 unchanged whole return domain,1
+explicit differential,1
+BusyBox output 0,1
+BusyBox output 1,1
+BusyBox output 2,1
+BusyBox output 3,1
+BusyBox output 4,1
+BusyBox output 5,1
+BusyBox output 6,1
+BusyBox output 7,1

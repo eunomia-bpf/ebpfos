@@ -53,3 +53,9 @@ eight synchronous real-entry switches during BusyBox workloads, with held
 callbacks, compiled publication journals and separate native KVM comparison.
 Its [analysis and twelve CSVs](switch-analysis.md) keep stateless real-entry
 switching separate from stateful groups, physical reclamation and layout work.
+
+The [registration-inverse step](remove-README.md) now removes actual entry
+registrations synchronously, retains descriptor cleanup state, and prevents
+stale inverses from matching a later binding. Its [analysis and eighteen CSVs](remove-analysis.md)
+retain the preceding-image refusal, eight held removals/rebindings, the
+complete earlier switch replay and the real filesystem entry-policy frontier.
