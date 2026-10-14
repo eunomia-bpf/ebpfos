@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Ignored scalar return ABI/CSVs](discarded-native-result-20261014.md):5 interfaces/
+6 BusyBox callers; leading dependencies243 overlapping paths. All six ABI
+stops clear, compilation0→1 (`perf_event_exec`),0 losses; admission WK pending.
+Generic native/rewritten ABI8,192 KVM pairs match,16 host controls pass; six
+source bodies unchanged. Same5,622-ID image/definition, no new entry/KOperation
+or verifier change. WK use this compiler with `native-record-abi-20261014.def`;
+SC keeps the five later native-address/indirect-call barriers. P retains ABI.
+
 [Build retirement/CSVs](build-retirement-20261014.md):19→2 P build trees.
 Ten queued image inputs retain four files each through WK-owned filesystem
 links; old paths and queued hashes remain valid. No canonical data copies,

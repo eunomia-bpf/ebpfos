@@ -1,0 +1,7 @@
+function,before_compiled,after_compiled,before_cause,after_cause
+do_idle,False,False,LLVM ERROR: native-set cpu_idle_poll: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function native_stop_other_cpus: unmaterialized native function address in global initializer smp_ops
+perf_event_exec,False,True,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO,
+perf_event_mmap,False,False,LLVM ERROR: native-set perf_event_stop: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__kernel_read,False,False,LLVM ERROR: native-set warn_unsupported: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: unresolved indirect call target set before BPF code generation
+ps2pp_detect,False,False,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function psmouse_attr_show_helper: unmaterialized native function address in global initializer psmouse_attr_smartscroll
+trackpoint_detect,False,False,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function trackpoint_is_attr_visible: unmaterialized native function address in global initializer trackpoint_attr_group

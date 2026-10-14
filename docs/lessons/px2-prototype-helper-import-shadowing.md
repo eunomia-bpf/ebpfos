@@ -39,6 +39,12 @@ caller KVM verdict. Raw startup log and corrected launch command remain under
 
 The [October14 embedded-storage check/CSV](../../experiments/u-imports/member-storage-20261014/analysis.md) repeats the same collision in a private commit helper beside `types.so`. The import fails before staging; `python3 -P` publishes the already verified change successfully. No compiler or guest is rerun for that host recovery. `results/u-member-storage-20261014/host-publication.json.gz` records both commands and outcomes.
 
+The [ignored scalar return check/CSVs](../../experiments/p-asm-files/discarded-native-result-20261014.md)
+repeats `PyInit_types` when its family runner sits beside `types.so`. The failure
+precedes its guest; `python3 -P` runs the same8,192-pair ABI family successfully.
+Compressed `results/p-discarded-native-result-20261014/launch-shadowing.log.gz`
+retains the reproduced startup failure; no caller admission follows.
+
 ## Root cause
 
 The runner prepended `experiments/wk-whole-kernel/` to `sys.path` to import

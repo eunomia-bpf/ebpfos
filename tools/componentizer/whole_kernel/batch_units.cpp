@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
+#include "../discarded_result_abi.h"
 #include "../linker_data_aliases.h"
 #include "../component_link/callsite_contracts.h"
 #include "../component_link/code_dependencies.h"
@@ -119,6 +120,9 @@ public:
       // types for component linking. Keep both on extracted declarations.
       auto *original = f->getMetadata("ebpfos.source.value-abi");
       auto *prototype = f->getSubprogram() ? f->getSubprogram()->getType() : nullptr;
+      if (!original)
+        if (auto *discarded = ebpfos::discardedScalarResultPrototype(*f))
+          original = MDNode::get(unit.getContext(), {discarded});
       if (!original)
         if (auto *logical = ebpfos::sourceScalarRecordABI(*f))
           original = MDNode::get(unit.getContext(), {logical});

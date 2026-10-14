@@ -1,0 +1,17 @@
+control,result
+signed,restored
+unsigned,restored
+boolean,restored
+saved_prototype,restored
+fastcc,restored
+missing_prototype,refused
+original_void,refused
+wrong_result_width,refused
+pointer_result,refused
+wrong_argument,refused
+address_taken,refused
+musttail,refused
+operand_bundle,refused
+wrong_call_convention,refused
+byval,refused
+metadata,restored

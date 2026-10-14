@@ -78,6 +78,13 @@ mutations before starting dependent compiler commands.
 The [counted-reader control/CSV](../../experiments/v-verifier/BUFFER-READER-REGRESSIONS-20261012.md) also requires rebuilding every plugin that consumes a changed shared header: reusing an older lifting plugin reinserted the removed size tags and produced a real nullable-buffer rejection. A coherent frozen lifting/memory/type trio preserves probe-only reader inputs; the retained unbounded attempt then reaches the unchanged jump limit, while the explicitly bounded generic control verifies and matches separate native execution.
 The original records below retain missing-header, layout and mixed-tree
 failures; an unexplained retry remains unexplained.
+The [ignored scalar return check/CSVs](../../experiments/p-asm-files/discarded-native-result-20261014.md)
+exposes a transitive-include dependency: the type plugin compiles the shared
+source-prototype header, but the standalone extractor lacks Dwarf enum names.
+Include `llvm/BinaryFormat/Dwarf.h` in that header itself. Both frozen consumers
+then build; raw `results/p-discarded-native-result-20261014/` retains the failed
+extractor build and successful paired builds. No verifier rule changes.
+
 
 ## What happened
 

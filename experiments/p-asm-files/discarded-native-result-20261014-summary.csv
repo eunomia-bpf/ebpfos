@@ -1,0 +1,20 @@
+metric,value
+interfaces,5
+affected_callers,6
+leading_busybox_paths,243
+compiled_before,0
+compiled_after,1
+newly_compiled,1
+compilation_losses,0
+abi_stops_cleared,6
+newly_admitted,WK pending
+generic_host_controls,16
+generic_kvm_abi_pairs,8192
+generic_kvm_rc,0
+generic_bpf_execution,False
+original_source_bodies_unchanged,6
+image_or_native_entries_changed,False
+compiler,140dbc3c1c87defca84ca6d5ec7dbf4557c69599
+image,3d0f16bc679a7ce29b19562d959989ff45d2de45d437d4ee0266747e3d82668b
+definition,e5980fb66a7c7fabcea30853e93ed3929d9dede4991de2b07715f2245a44992c
+input_source,.build/wk-busybox-open-scope-20261014T221552Z/assembly.bc

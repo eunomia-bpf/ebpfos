@@ -2,6 +2,7 @@
 #pragma once
 #include "declarations.h"
 #include "../btf_image_types.h"
+#include "../discarded_result_abi.h"
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
 inline bool scalarResultFields(ImageTypes &types, unsigned id,
@@ -35,6 +36,63 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
   };
   for (auto &[name, target] : list.sources) {
     auto *source = module.getFunction(name); StringRef originalName(target);
+    // Restore only an ignored primitive C result, with identical arguments.
+    // The ordinary import below still checks this native prototype, every
+    // argument contract and every callsite. No result value is manufactured.
+    auto *signature = source ? ebpfos::discardedScalarResultPrototype(*source) : nullptr;
+    if (signature && !source->isVarArg() && !source->hasAddressTaken() &&
+        !source->hasFnAttribute(Attribute::Naked) &&
+        !source->getAddressSpace() && source->arg_size() <= 5 &&
+        ordinary(source->getAttributes()) &&
+        (source->getCallingConv() == CallingConv::C || source->getCallingConv() == CallingConv::Fast)) {
+      auto ids = types.image.find(BTF_KIND_FUNC, target);
+      auto *proto = ids.size() == 1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
+      auto *result = proto ? types.image.type(types.image.strip(proto->type)) : nullptr;
+      bool valid = proto && btf_is_func_proto(proto) && btf_vlen(proto) == source->arg_size() &&
+          result && btf_is_int(result) && !btf_int_offset(result) &&
+          (result->size == 1 || result->size == 2 || result->size == 4 || result->size == 8) &&
+          btf_int_bits(result) == result->size * 8 &&
+          types.describes(proto->type, cast<DIType>(signature->getTypeArray()[0]));
+      for (Argument &arg : source->args())
+        valid &= proto && btf_is_func_proto(proto) && arg.getArgNo() < btf_vlen(proto) &&
+            match(types, arg.getType(), btf_params(proto)[arg.getArgNo()].type);
+      SmallVector<CallInst *, 8> calls;
+      for (User *user : source->users()) {
+        auto *call = dyn_cast<CallInst>(user);
+        if (!call || call->getCalledFunction() != source ||
+            call->getFunctionType() != source->getFunctionType() ||
+            call->getCallingConv() != source->getCallingConv() ||
+            call->isMustTailCall() || call->hasOperandBundles() ||
+            !ordinary(call->getAttributes())) { valid = false; break; }
+        calls.push_back(call);
+      }
+      if (valid) {
+        SmallVector<Type *, 5> parameters;
+        for (Argument &arg : source->args()) parameters.push_back(arg.getType());
+        auto *integer = IntegerType::get(module.getContext(),
+            btf_int_encoding(result) & BTF_INT_BOOL ? 1 : result->size * 8);
+        auto *entry = Function::Create(FunctionType::get(integer, parameters, false),
+            source->getLinkage(), "", module);
+        entry->copyAttributesFrom(source);
+        entry->setCallingConv(source->getCallingConv());
+        SmallVector<std::pair<unsigned, MDNode *>, 8> metadata;
+        source->getAllMetadata(metadata);
+        for (auto [kind, node] : metadata) entry->setMetadata(kind, node);
+        entry->setSubprogram(nullptr);
+        entry->takeName(source);
+        for (CallInst *call : calls) {
+          IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
+          SmallVector<Value *, 5> values(call->args());
+          auto *replacement = builder.CreateCall(entry, values);
+          replacement->setCallingConv(call->getCallingConv());
+          replacement->setAttributes(call->getAttributes()); replacement->copyMetadata(*call);
+          replacement->setTailCallKind(call->getTailCallKind());
+          call->eraseFromParent(); ++changed;
+        }
+        source->replaceAllUsesWith(entry);
+        source->eraseFromParent(); source = entry;
+      }
+    }
     if (!source || !originalName.consume_front("__ebpfos_native_result_") || source->isVarArg() ||
         source->hasAddressTaken() || source->arg_size() > 4 || !ordinary(source->getAttributes()) ||
         (source->getCallingConv() != CallingConv::C && source->getCallingConv() != CallingConv::Fast)) continue;
