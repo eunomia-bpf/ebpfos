@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Original hardware bulk/CSVs](native-hardware-bulk-20261014.md): five new
+bindings; owned KVM1,600 IDs/register0, all1,595 old prototype graphs unchanged.
+Three source callers (185/184/183 overlapping paths) gain10 native calls but
+compile0→0; TLB needs U CPU/context storage, FPU retains FNINIT. No new rule
+or per-entry test. WK image `.build/p-native-hardware-bulk-20261014/image`,
+`native-hardware-bulk-20261014.def`; capture list separately preserves headers.
+V keeps caller types and SC target sets; proposed reconstruction is withdrawn.
+
 [Native status transports/CSVs](native-status-transports-20261014.md): two
 checked-store callers on183 overlapping paths each; six-caller scope0→1 compiled,
 `kernel_clone`201 slots, no losses. Linux admission WK pending.49 controls,

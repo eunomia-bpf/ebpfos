@@ -1,0 +1,7 @@
+arm,function,compiled,stage,message,instructions,native_calls
+before,flush_tlb_mm_range,False,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in flush_tlb_mm_range,,16
+before,flush_tlb_kernel_range,False,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in flush_tlb_kernel_range,,4
+before,kernel_fpu_begin_mask,False,assembly-requirements,error: unlowered x86 assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR in kernel_fpu_begin_mask,,4
+source-after,flush_tlb_mm_range,False,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in flush_tlb_mm_range,,21
+source-after,flush_tlb_kernel_range,False,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in flush_tlb_kernel_range at line 2157320982,,8
+source-after,kernel_fpu_begin_mask,False,assembly-requirements,error: unlowered x86 assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT in kernel_fpu_begin_mask at line 14364,,5

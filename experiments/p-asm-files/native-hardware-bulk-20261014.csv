@@ -1,0 +1,6 @@
+function,arguments,status,registration_failure,canonical_reconstruction
+__invlpgb_all,3,registered,,use early source boundary
+invlpgb_flush_user_nr_nosync,4,registered,,use early source boundary
+invlpgb_flush_addr_nosync,2,registered,,use early source boundary
+__tlbsync,0,registered,,use early source boundary
+ldmxcsr,1,registered,,use early source boundary

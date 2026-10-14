@@ -25,6 +25,8 @@ def main():
                         help="Retained-archive member suffix=rebuilt object; repeat for generic kernel changes")
     parser.add_argument("--extra-object", type=Path, action="append", default=[],
                         help="Additional diagnostic objects, linked with Linux's initcall ordering")
+    parser.add_argument("--inline-header", action="append", default=[],
+                        help="Original header included for retained inline bodies; repeat in include order")
     args = parser.parse_args()
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
@@ -102,6 +104,8 @@ def main():
         command.insert(1, "-I" + str(output / "native-list"))
         command[command.index("-o") + 1] = str(output / ("kernel/ebpfos/" + name + ".o"))
         command[-1] = str(source / ("kernel/ebpfos/" + name + ".c"))
+        if name == "native_inline":
+            command[-1:-1] = [item for header in args.inline_header for item in ("-include", header)]
         run(name + "-object", command)
 
     archive = args.archive.resolve() if args.archive else base / "vmlinux.a"

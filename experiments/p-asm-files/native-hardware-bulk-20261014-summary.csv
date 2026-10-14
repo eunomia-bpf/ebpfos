@@ -1,0 +1,2 @@
+group,size,new_native_bindings,registry_ids,registration_return,legacy_prototypes_checked,legacy_prototypes_changed,source_callers,native_calls_before,native_calls_after,newly_compiled,newly_admitted,native_entry_tests,kvm_registry_boots,kernel_pin,image_sha256
+original hardware helpers,5,5,1600,0,1595,0,3,24,34,0,0,0,1,215e4ffe8,e81db789d0fdf82909ff40373116342385fcc447b343ab2e27eb6ea67519625b

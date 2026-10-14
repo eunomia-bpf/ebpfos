@@ -169,6 +169,16 @@ next build before completion; no fresh image or KVM is claimed. No
 canonical IR, BTF or image is copied. Retire the restored matching files after
 the family's analysis/CSV is pushed, preserving private edits and ready images.
 
+The [October 14 hardware bulk/CSVs](../../experiments/p-asm-files/native-hardware-bulk-20261014.md)
+recurs on a private header and a retired executable. The minimal L1 source tree
+has no FPU `legacy.h`; the recorded old `pahole` path disappears before final
+BTF generation. These are setup failures, not compiler/verifier rejection.
+Use the original header from the retained configured source and the existing
+v1.31 executable, then resume the same own partial image at its failed link
+stage. One subsequent registration boot succeeds; no canonical asset is copied.
+Both failed reads and resumed commands remain in
+`results/p-native-hardware-bulk-20261014/`.
+
 ## Recover selected runtime inputs from recent retained work, October 13
 
 The [registered owned-data integration](../../experiments/rt-component-runtime/registered-storage-analysis.md)
