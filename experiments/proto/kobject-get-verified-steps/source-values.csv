@@ -1,0 +1,28 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-kobject-get-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-kobject-get-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.0.v0,"icmp eq ptr %capture.v2, null",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.1.v0,"getelementptr inbounds %struct.kobject, ptr %capture.v2, i64 0, i32 6",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.1.v1,ptrtoint ptr %kobject_get_unless_zero.bb.1.v0 to i64,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.1.v2,"call i64 @probe_read(i64 %kobject_get_unless_zero.bb.1.v1, i64 4, i64 0, i64 1)",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.1.v3,trunc i64 %kobject_get_unless_zero.bb.1.v2 to i32,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.1.v4,"icmp eq i32 %kobject_get_unless_zero.bb.1.v3, 0",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v0,"phi i32 [ %kobject_get_unless_zero.bb.2.v7, %source.edge.1 ], [ %kobject_get_unless_zero.bb.1.v3, %kobject_get_unless_zero.bb.1 ]",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v1,"add i32 %kobject_get_unless_zero.bb.2.v0, 1",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v3,ptrtoint ptr %kobject_get_unless_zero.bb.1.v0 to i64,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v4,zext i32 %kobject_get_unless_zero.bb.2.v0 to i64,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v5,zext i32 %kobject_get_unless_zero.bb.2.v1 to i64,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v6,"call i64 @probe_cas(i64 %kobject_get_unless_zero.bb.2.v3, i64 %kobject_get_unless_zero.bb.2.v4, i64 %kobject_get_unless_zero.bb.2.v5)",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v7,trunc i64 %kobject_get_unless_zero.bb.2.v6 to i32,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.2.v8,"icmp eq i32 %kobject_get_unless_zero.bb.2.v0, %kobject_get_unless_zero.bb.2.v7",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.3.v0,"icmp eq i32 %kobject_get_unless_zero.bb.2.v7, 0",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.4.v0,"phi i32 [ 0, %kobject_get_unless_zero.bb.1 ], [ %kobject_get_unless_zero.bb.2.v0, %kobject_get_unless_zero.bb.2 ], [ 0, %kobject_get_unless_zero.bb.3 ]",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.4.v1,"add i32 %kobject_get_unless_zero.bb.4.v0, 1",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.4.v2,"or i32 %kobject_get_unless_zero.bb.4.v1, %kobject_get_unless_zero.bb.4.v0",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.4.v3,"icmp sgt i32 %kobject_get_unless_zero.bb.4.v2, -1",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.5.v0,ptrtoint ptr %kobject_get_unless_zero.bb.1.v0 to i64,results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.6.v0,"icmp eq i32 %kobject_get_unless_zero.bb.4.v0, 0",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.6.v1,"select i1 %kobject_get_unless_zero.bb.6.v0, ptr null, ptr %capture.v2",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.7.v0,"phi ptr [ %kobject_get_unless_zero.bb.6.v1, %kobject_get_unless_zero.bb.6 ], [ null, %kobject_get_unless_zero.bb.0 ]",results/proto-kobject-get-20261014-01
+%kobject_get_unless_zero.bb.7.v1,ptrtoint ptr %kobject_get_unless_zero.bb.7.v0 to i64,results/proto-kobject-get-20261014-01

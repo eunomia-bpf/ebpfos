@@ -1,0 +1,2 @@
+function,wk_run,busybox_paths,cause,original_admission_gain,new_operations
+kobject_get_unless_zero,wk-20261013T221458Z,842,loop_bound: infinite loop detected at insn #,0,0

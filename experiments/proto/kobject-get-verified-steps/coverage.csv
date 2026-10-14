@@ -1,0 +1,11 @@
+category,original_calls,compiled_comparisons,original_atomic_attempts,errors
+null_argument,18,36,0,0
+initial_zero,54,108,0,0
+successful_increment,312,624,3096,0
+observed_zero_no_source_write,120,240,1392,0
+saturating_store,108,216,972,0
+initial_signed_negative,162,324,1683,0
+initial_increment_overflow,54,108,561,0
+all_ones_initial,54,108,561,0
+cut_resumed,336,672,4392,0
+group_can_return_pending,144,288,3552,0

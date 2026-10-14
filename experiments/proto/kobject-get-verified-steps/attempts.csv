@@ -1,0 +1,5 @@
+stage,raw,outcome
+priority preflight,results/proto-perf-period-20261014-preflight/,perf_swevent_set_period has 841 overlapping paths; existing local CMPXCHG64 descriptor absent from extracted module; existing MC leaves the boundary unresolved; no KVM or new KOperation
+kobject preflight,results/proto-kobject-get-20261014-preflight/,"One actual body; count at byte 56; saturation helper already inlined to a volatile four-byte store, no warning import remains; no KVM"
+first KVM pair,results/proto-kobject-get-20261014-01,"504 original/observed and 1008 BPF comparisons match every staged effect, return and pending/final byte; all source branches covered; unchanged stock checks"
+report repair,results/proto-kobject-get-20261014-01,Default LLVM 18 disassembly prints the v3 32-bit atomic as unknown; --mcpu=v3 restores its mnemonic on unchanged bytes; original failed assertion retained; no guest or compiler change

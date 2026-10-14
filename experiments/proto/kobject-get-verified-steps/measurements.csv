@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,source_writes,atomic_attempts,actor_writes,saturating_stores,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,1,50,1000000,1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 26,results/proto-kobject-get-20261014-01
+1,0,498,2497,14368,120,9,1,0,777,1000000,1,61,61,1,1,0,504,486,420,4488,4176,108,4056,31,0,,results/proto-kobject-get-20261014-01
+16,0,561,2782,14368,120,9,1,0,832,1000000,1,69,69,1,1,1,504,486,420,4488,4176,108,144,1,0,,results/proto-kobject-get-20261014-01

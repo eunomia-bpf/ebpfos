@@ -1,0 +1,16 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-kobject-get-20261014-01
+1,8,,,results/proto-kobject-get-20261014-01
+2,16,,,results/proto-kobject-get-20261014-01
+3,24,,,results/proto-kobject-get-20261014-01
+4,32,1;2,,results/proto-kobject-get-20261014-01
+5,40,reload word 13,,results/proto-kobject-get-20261014-01
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-kobject-get-20261014-01
+7,56,%kobject_get_unless_zero.bb.1.v0,"%kobject_get_unless_zero.bb.1.v0 = getelementptr inbounds %struct.kobject, ptr %capture.v2, i64 0, i32 6",results/proto-kobject-get-20261014-01
+8,64,%kobject_get_unless_zero.bb.1.v2,"%kobject_get_unless_zero.bb.1.v2 = call i64 @probe_read(i64 %kobject_get_unless_zero.bb.1.v1, i64 4, i64 0, i64 1)",results/proto-kobject-get-20261014-01
+9,72,%kobject_get_unless_zero.bb.2.v6,"%kobject_get_unless_zero.bb.2.v6 = call i64 @probe_cas(i64 %kobject_get_unless_zero.bb.2.v3, i64 %kobject_get_unless_zero.bb.2.v4, i64 %kobject_get_unless_zero.bb.2.v5)",results/proto-kobject-get-20261014-01
+10,80,%kobject_get_unless_zero.bb.6.v1,"%kobject_get_unless_zero.bb.6.v1 = select i1 %kobject_get_unless_zero.bb.6.v0, ptr null, ptr %capture.v2",results/proto-kobject-get-20261014-01
+11,88,reload word 8;reload word 9,,results/proto-kobject-get-20261014-01
+12,96,0;reload word 11,,results/proto-kobject-get-20261014-01
+13,104,0;reload word 10,,results/proto-kobject-get-20261014-01
+14,112,reload word 12,,results/proto-kobject-get-20261014-01

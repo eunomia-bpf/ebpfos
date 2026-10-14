@@ -1,0 +1,2 @@
+phase,latch,cut_edge,header,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,kobject_get_unless_zero.bb.3,source.edge.1,kobject_get_unless_zero.bb.2,11;7;9,4056,4056,use latest nonzero 32-bit failed-CAS count as expected; retain object and count address; do not repeat entry read; observed zero completes without another exchange; saturate from winning old and incremented count,results/proto-kobject-get-20261014-01
