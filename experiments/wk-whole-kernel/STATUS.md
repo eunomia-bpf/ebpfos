@@ -16,7 +16,7 @@ Last completed run: compiled **18447/20,965**; own-body admitted **3274/20,965**
 
 Content-addressed rerun: 16563.2s before reporting/audit; load cache lookups (including recovery): 9118 hits / 8133 misses. Cached logs receive the same named-body/closure audit.
 
-Pending whole-image compilation: `025937Z` **18,438/20,965**, delta −9 (2 gained/11 lost); all losses share a U finite-memory-loop edge-splitting host crash, including six previously closed bodies; zero BusyBox root compilation losses. KVM admission/closure pending. [Named triage/CSV](../../docs/history/wk-runs/wk-20261014T025937Z-compiler-regressions.md).
+Pending whole-image compilation: `025937Z` **18,438/20,965**, delta −9 (2 gained/11 lost); all losses share a U finite-memory-loop edge-splitting host crash, including six previously closed bodies; zero BusyBox root compilation losses. KVM admission/closure pending. [Named triage/CSV](../../docs/history/wk-runs/wk-20261014T025937Z-compiler-regressions.md). U focused replay at `cf98aeed6` recovers compilation of all eleven losses; new own-body/closure verdicts and containing full-run acceptance remain pending. [Recovery CSV](../../docs/history/wk-runs/wk-20261014T025937Z-u-compiler-recoveries.csv).
 BusyBox worklist (`184705Z`): **8,639 bodies +258 open targets; 845 own-body admitted**. Missing admission: **7,775** (joint callees 5,913; SC 1,031; V 596; U 198; P 37), plus 19 provided native bodies. Recorded-graph 80% minimum: **7,227 function repairs +248 bindings**. [Complete list/cause groups and greedy proof](../../docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md).
 
 | Normalized cause | Functions | Owner |

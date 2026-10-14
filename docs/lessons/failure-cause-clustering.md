@@ -20,6 +20,13 @@ diagnostic detail can already be normalized, so that comparison produced
 the actual compressed stage logs changes only the eleven crash rows/eight
 old preamble keys. Preserve the distinction between raw log input, retained
 diagnostic detail and normalized cause; they are different schema fields.
+The subsequent [landed-U recovery readback](../history/wk-runs/wk-20261014T025937Z-compiler-regressions.md#landed-u-repair-awaiting-containing-full-run)
+also stops before extract output after requesting an assumed
+`busybox_source_functions_blocked` field. The retained reach CSV actually
+uses `busybox_source_roots`; reading that column preserves the one recorded
+BusyBox source reach. All eleven focused compiler recoveries remain host
+evidence, with new KVM admission and closure pending. Raw initial observer,
+refusal and corrected checks are retained beside the active run's evidence.
 
 The [October 14 open-boundary compilation checkpoint/CSVs](../history/wk-runs/wk-busybox-open-scoped-20261014-compilation.md)
 finds 105 original BusyBox roots refused for the same source/BTF prototype
