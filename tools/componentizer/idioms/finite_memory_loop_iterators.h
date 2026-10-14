@@ -134,6 +134,7 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     if (!digits || digits>24 || source.isVarArg() ||
         (!source.getReturnType()->isVoidTy() && !source.getReturnType()->isIntegerTy()))return false;
     BasicBlock *preheader=loop.getLoopPreheader(),*latch=loop.getLoopLatch(),*header=loop.getHeader();
+    if (!latch || (!preheader && !loop.getLoopPredecessor()))return false;
     auto *edge=dyn_cast<BranchInst>(latch->getTerminator());
     if (!edge || !edge->isConditional() ||
         edge->getSuccessor(0)!=header && edge->getSuccessor(1)!=header)return false;
@@ -187,8 +188,11 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
     IRBuilder<> entry(preheader->getTerminator());entry.SetCurrentDebugLocation(location);
     for(unsigned digit=0;digit<digits;++digit)initializeDigit(entry,digit);
     SmallVector<std::pair<BasicBlock *,BasicBlock *>,4> exits;loop.getExitEdges(exits);
+    std::set<std::pair<BasicBlock *,BasicBlock *>> cleaned;
     for(auto [from,to]:exits) {
-      auto *cleanup=SplitEdge(from,to,&dominance,&loops);IRBuilder<> builder(cleanup->getTerminator());
+      if(!cleaned.emplace(from,to).second)continue;
+      auto *cleanup=SplitBlockPredecessors(to,{from},".iterator.cleanup",&dominance,&loops);
+      IRBuilder<> builder(cleanup->getTerminator());
       builder.SetCurrentDebugLocation(location);
       for(unsigned digit=digits;digit-->0;)builder.CreateCall(destroy,{object(builder,digit)});
     }
@@ -281,6 +285,55 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       changed|=lower(*plan.function,*loop,bits,
           functions.getResult<DominatorTreeAnalysis>(*plan.function),loops);
       functions.invalidate(*plan.function,PreservedAnalyses::none());
+    }
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+// A whole-function callback also places prefix callees below its hierarchy.
+// Use inline iterators for a large source-bounded loop when a real callee has
+// loops of its own. This saves call frames without changing either bound.
+struct SourceLoopIterators : llvm::PassInfoMixin<SourceLoopIterators> {
+  llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
+    using namespace llvm;
+    auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+    struct Plan {Function *function;BasicBlock *header;unsigned bits;};
+    SmallVector<Plan,8> plans;
+    for(Function &function:module) {
+      if(function.isDeclaration() || function.isVarArg() ||
+          (!function.getReturnType()->isVoidTy() && !function.getReturnType()->isIntegerTy()))continue;
+      auto &loops=functions.getResult<LoopAnalysis>(function);
+      auto all=loops.getLoopsInPreorder();
+      if(all.size()!=1 || !all.front()->getSubLoops().empty())continue;
+      auto *latch=all.front()->getLoopLatch();
+      auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
+      if(!edge || !edge->isConditional() ||
+          (edge->getSuccessor(0)!=all.front()->getHeader() &&
+           edge->getSuccessor(1)!=all.front()->getHeader()))continue;
+      bool callingLoop=false;
+      for(Instruction &instruction:instructions(function))
+        if(auto *call=dyn_cast<CallBase>(&instruction))
+          if(auto *callee=call->getCalledFunction();callee && !callee->isDeclaration() &&
+              callee!=&function && !functions.getResult<LoopAnalysis>(*callee).empty())
+            callingLoop=true;
+      if(!callingLoop)continue;
+      auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
+      auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(all.front()));
+      if(!maximum || maximum->getAPInt().getActiveBits()>64 ||
+          maximum->getAPInt().ult(8192))continue;
+      plans.push_back({&function,all.front()->getHeader(),maximum->getAPInt().getActiveBits()});
+    }
+    bool changed=false;
+    for(auto plan:plans) {
+      auto &loops=functions.getResult<LoopAnalysis>(*plan.function);
+      auto &dominance=functions.getResult<DominatorTreeAnalysis>(*plan.function);
+      auto *loop=loops.getLoopFor(plan.header);
+      if(!loop || loop->getHeader()!=plan.header)continue;
+      bool inserted=!loop->getLoopPreheader();
+      if(inserted && !InsertPreheaderForLoop(loop,&dominance,&loops,nullptr,false))continue;
+      bool lowered=FiniteMemoryLoopIterators::lower(*plan.function,*loop,plan.bits,dominance,loops);
+      if(inserted || lowered) {
+        changed=true;functions.invalidate(*plan.function,PreservedAnalyses::none());
+      }
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }

@@ -17,7 +17,7 @@ def optimizer_stages():
         # Close source read-address ABIs before callback contexts hide their
         # graphs. The final packet pass still handles newly generated helpers.
         ('refine', ['induction', 'loop-counts', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables', 'scalar-switches', 'arg-packets'],
-         'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify'),
+         'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-source-loop-iterators,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify'),
     ]
 
 

@@ -30,6 +30,17 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Source-bounded caller loops and exit repair](../../experiments/u-imports/caller-loop-iterators-20261014/analysis.md)
+keep a large loop inline with stock numeric iterators when an actual callee
+also loops. An unpredicated constant maximum from ScalarEvolution supplies
+the complete count; the selection threshold changes representation only.
+All source effects remain, including volatile accesses. It needs no progress
+or nonsynchronization premise for that known bound. Each iterator exit splits
+all edges from one predecessor together, preserving PHIs and performing one
+cleanup even for parallel switch edges. Unknown bounds retain their existing
+lowering. The five-regression group gains two complete loads; eleven shared
+exit-splitting crashes regain compilation, with their admissions pending.
+
 [Step-local argument arrays](../../experiments/u-imports/step-local-packets-20261014/analysis.md)
 retain their physical stack storage when their complete initialization,
 single checked read call and full-object lifetime fit in one basic block.

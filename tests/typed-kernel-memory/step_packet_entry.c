@@ -14,10 +14,20 @@ __attribute__((noinline)) uint64_t packet_loop(uint32_t n,uint64_t seed) {
   sum+=seven_values(i,seed,i^seed,i+7,seed>>3,i*11,seed^0x9e3779b97f4a7c15ULL);
  return sum;
 }
+#ifdef STEP_PACKET_NESTED
+__attribute__((noinline)) uint64_t nested_packet_loop(uint32_t n,uint64_t seed) {
+ uint64_t sum=seed;
+ for(uint32_t i=0;i<n;++i)sum+=packet_loop(1,seed^i);
+ return sum;
+}
+#define run_packet_loop nested_packet_loop
+#else
+#define run_packet_loop packet_loop
+#endif
 __attribute__((noinline)) void compare_complete(struct input *p) {
  if(!p)return;
  ++p->prefix;packet_calls=0;
- p->result=packet_loop(p->n,p->seed);p->calls=packet_calls;
+ p->result=run_packet_loop(p->n,p->seed);p->calls=packet_calls;
 }
 int __attribute__((section("syscall"))) step_packet_entry(void *unused) {
  compare_complete(&step_packet_input);return 0;

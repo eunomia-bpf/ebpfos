@@ -1,5 +1,13 @@
 # An iterator exhaustion edge left loop exit PHIs incomplete
 
+The October14 [iterator exit repair/CSV](../../experiments/u-imports/caller-loop-iterators-20261014/analysis.md)
+recovers all eleven WK compilation losses in the shared finite-memory rule.
+`SplitEdge` on a cached exit list also fails on parallel switch exits. Deduplicate
+predecessor/destination pairs and split all edges from that predecessor together;
+LLVM maintains PHIs and the iterator cleanup runs once. A switch counterexample,
+33 source controls and six sequential-loop controls pass. These eleven outcomes
+are host compilation recovery; their new KVM admissions remain pending.
+
 Adding a bounded iterator's exhaustion path changes the source control-flow graph. Every exit value must still have the correct incoming value on every predecessor, including cleanup blocks created by LLVM's loop transformations.
 
 ## What happened

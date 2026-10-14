@@ -138,6 +138,9 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-source-loop-iterators") {
+        passes.addPass(ebpfos::SourceLoopIterators()); return true;
+      }
       if (name=="ebpfos-finite-loop-calls") {
         passes.addPass(ebpfos::FiniteLoopCalls()); return true;
       }
