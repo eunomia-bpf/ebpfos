@@ -1,0 +1,17 @@
+tree,files,bytes,verdict
+.build/sc-caller-object-returns-20261014,1311,41263723,archive verified; retire after pushed analysis/CSV
+.build/sc-duplicate-field-reads-20261014,2305,61418498,archive verified; retire after pushed analysis/CSV
+.build/sc-erased-producers-20261014,1118,68668147,archive verified; retire after pushed analysis/CSV
+.build/sc-global-callback-uses-20261014,12,425765,archive verified; retire after pushed analysis/CSV
+.build/sc-greedy-group-20261014,1059,44667294,archive verified; retire after pushed analysis/CSV
+.build/sc-local-control-effects-20261014,1093,30870904,archive verified; retire after pushed analysis/CSV
+.build/sc-native-descriptor-forward-20261014,1268,172902179,archive verified; retire after pushed analysis/CSV
+.build/sc-native-frame-effects-20261014,1052,20291237,archive verified; retire after pushed analysis/CSV
+.build/sc-native-source-effects-20261014,2381,110487466,archive verified; retire after pushed analysis/CSV
+.build/sc-open-pairs-20261014,511,53639885,archive verified; retire after pushed analysis/CSV
+.build/sc-private-slot-aliases-20261014,1123,15768859,archive verified; retire after pushed analysis/CSV
+.build/sc-public-effect-guards-20261014,1055,45894378,archive verified; retire after pushed analysis/CSV
+.build/sc-source-scalar-effects-20261014,24,8282445,archive verified; retire after pushed analysis/CSV
+.build/sc-span-callers-20261014,1036,15365190,archive verified; retire after pushed analysis/CSV
+.build/sc-write-ledger-followup-20261014,14,10423742,archive verified; retire after pushed analysis/CSV
+.build/sc-write-ledger-priority-20261014,26,17807378,archive verified; retire after pushed analysis/CSV
