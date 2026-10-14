@@ -1,0 +1,47 @@
+function,complete_source_constant_map,affected_busybox_callers,entry_constants,remaining_reason
+__dequeue_signal,False,0,,no complete supported entry formal map
+__do_trace_call_function_single_exit,True,1,0:251,
+__do_trace_ipi_send_cpu,True,2,2:null,
+__do_trace_local_timer_exit,True,1,0:236,
+__fget_files_rcu,True,1,2:0,
+__timekeeping_advance,True,1,0:@timekeeper_data,matching-image pointee description differs; original ABI refusal retained
+__tlb_gather_mmu,True,4,2:false,
+__tlb_remove_folio_pages_size,False,0,,no complete supported entry formal map
+__vmalloc_node_range_noprof,False,0,,no complete supported entry formal map
+alloc_from_pcs,False,0,,no complete supported entry formal map
+can_align_down,False,0,3:-2097152,no complete supported entry formal map
+copy_strings,False,0,,no complete supported entry formal map
+cpu_idle_poll,False,0,,no complete supported entry formal map
+cpu_util,True,1,2:-1,
+crng_fast_key_erasure,True,1,0:@base_crng,
+do_brk_flags,False,0,,no complete supported entry formal map
+do_change_type,False,0,,no complete supported entry formal map
+do_execveat_common,False,0,,no complete supported entry formal map
+fdget_pos,False,0,,no complete supported entry formal map
+finish_mkwrite_fault,False,0,,no complete supported entry formal map
+finish_task_switch,False,0,,no complete supported entry formal map
+free_ret_instance,True,1,2:true,
+free_slab,False,0,,no complete supported entry formal map
+free_to_partial_list,False,0,,no complete supported entry formal map
+free_to_pcs,False,0,,no complete supported entry formal map
+inode_set_ctime_current,False,0,,no complete supported entry formal map
+inode_set_ctime_to_ts,False,0,,no complete supported entry formal map
+insert_pages,False,0,,no complete supported entry formal map
+insert_vmap_area_augment,True,1,2:@free_vmap_area_root;3:@free_vmap_area_list,
+kref_put,False,0,1:@pfnmap_track_ctx_release,no complete supported entry formal map
+load_elf_interp,False,0,,no complete supported entry formal map
+lookup_open,False,0,,no complete supported entry formal map
+may_o_create,False,0,,no complete supported entry formal map
+mm_init,False,0,,no complete supported entry formal map
+pcpu_block_refresh_hint,False,0,,no complete supported entry formal map
+perf_event_stop,False,0,,no complete supported entry formal map
+preload_this_cpu_lock,True,1,0:@free_vmap_area_lock,
+ps2pp_cmd,False,0,,no complete supported entry formal map
+release_pages,False,0,,no complete supported entry formal map
+remove_hrtimer,True,1,2:true,
+retarget_shared_pending,False,0,,no complete supported entry formal map
+timekeeping_update_from_shadow,True,1,0:@timekeeper_data,matching-image pointee description differs; original ABI refusal retained
+trackpoint_sync,False,0,,no complete supported entry formal map
+try_get_uprobe,False,0,,no complete supported entry formal map
+warn_alloc,False,0,,no complete supported entry formal map
+warn_unsupported,False,0,,no complete supported entry formal map

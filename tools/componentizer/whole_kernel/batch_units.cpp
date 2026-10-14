@@ -101,6 +101,7 @@ class References : public ValueMaterializer {
   Module &unit;
 public:
   SmallVector<std::pair<GlobalVariable *, WeakTrackingVH>, 16> globals;
+  SmallVector<std::pair<WeakTrackingVH, MDNode *>, 16> constantFormals;
   explicit References(Module &m) : unit(m) {}
   Value *materialize(Value *value) override {
     if (auto *f = dyn_cast<Function>(value)) {
@@ -113,6 +114,8 @@ public:
       copy->setComdat(nullptr); copy->setSection("");
       if (ebpfos::native_set::preserveExtractedDeclaration(*f, *copy))
         return copy;
+      if (auto *facts=ebpfos::sourceNativeConstantFormals(*f))
+        constantFormals.emplace_back(copy,facts);
       // The declaration may have no debug scope below. Transport the source
       // C DF contract before discarding that evidence; fastcc alone is not it.
       if (f->getCallingConv()==CallingConv::Fast && asm_lifter::ordinaryDirectionABI(f))
@@ -419,6 +422,14 @@ int main(int argc, char **argv) {
     // so an aggregate initializer cannot silently become null.
     for (auto &[original, global] : references.globals)
       if (!global) mapping.erase(original);
+    // Constants used only by restored native formals must survive unit DCE.
+    // Remap their real source globals before the existing initializer loop.
+    for (size_t n=0;n<references.constantFormals.size();++n) {
+      auto entry=references.constantFormals[n];
+      if (auto *function=dyn_cast_or_null<Function>(entry.first))
+        function->setMetadata(ebpfos::nativeConstantFormals,
+            MapMetadata(entry.second,mapping,RF_None,nullptr,&references));
+    }
     for (size_t n = 0; n < references.globals.size(); ++n) {
       auto *original = references.globals[n].first;
       auto *global = dyn_cast_or_null<GlobalVariable>(references.globals[n].second);

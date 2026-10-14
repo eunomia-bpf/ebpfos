@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Constant native formals/CSVs](native-constant-formals-20261014.md):13 complete source
+interfaces/17 BusyBox callers, compilation0→7/no losses; leading crng path244.
+One generic ABI family24,576 KVM pairs/24 host controls pass; admission WK pending.
+Concrete integers/NULL/global addresses survive normalization and extraction;
+missing/poison/callback/special-ABI/type mismatches refuse. Image/native bodies
+unchanged: WK new compiler, existing5,625-ID `scalar-loads/image` SHA4ea1f49743d1,
+`native-projected-loads-20261014.def`; regenerate prepared source.
+V keeps pointee/caller types;SC keeps indirect/code-value closure.
+
 [Native scalar-load projection/CSVs](native-projected-loads-20261014.md):5 interfaces,
 3 exports cover4 callers, compilation0→4/no losses; admission WK pending.
 Leading `free_to_partial_list` blocks245 overlapping BusyBox paths.

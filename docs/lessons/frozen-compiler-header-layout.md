@@ -85,6 +85,14 @@ Include `llvm/BinaryFormat/Dwarf.h` in that header itself. Both frozen consumers
 then build; raw `results/p-discarded-native-result-20261014/` retains the failed
 extractor build and successful paired builds. No verifier rule changes.
 
+The [constant-formal check/CSVs](../../experiments/p-asm-files/native-constant-formals-20261014.md)
+repeats the mixed-header trap: a directory symlink followed by `../component_link`
+reaches the old `parameter_debug.h`, while another include sees the modified
+copy. Distinct files defeat `#pragma once` and redefine the inline helpers. Keep
+directories real and link unchanged files individually; both frozen consumers
+then build. Failed and repaired build logs remain under
+`results/p-native-constant-formals-20261014/`; no live foreign headers enter the pair.
+
 
 ## What happened
 

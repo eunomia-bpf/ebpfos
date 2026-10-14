@@ -1,0 +1,18 @@
+function,before_compiled,after_compiled,before_cause,after_cause,after_bpf_instructions
+__sysvec_call_function_single,False,True,LLVM ERROR: native-set __do_trace_call_function_single_exit: source ABI differs from matching-image FUNC_PROTO,,20
+__sysvec_apic_timer_interrupt,False,False,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+__resched_curr,False,False,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function __traceiter_sched_set_need_resched_tp: unmaterialized native function address in global initializer __tracepoint_sched_set_need_resched_tp,
+kick_process,False,False,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function __traceiter_ipi_send_cpu: unmaterialized native function address in global initializer __tracepoint_ipi_send_cpu,
+sched_balance_rq,False,False,LLVM ERROR: native-set cpu_util: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set sched_use_asym_prio: source ABI differs from matching-image FUNC_PROTO,
+hrtimer_start_range_ns,False,False,LLVM ERROR: native-set remove_hrtimer: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set switch_hrtimer_base: source ABI differs from matching-image FUNC_PROTO,
+update_wall_time,False,False,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO,
+__timekeeping_advance,False,False,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO,
+uprobe_free_utask,False,True,LLVM ERROR: native-set free_ret_instance: source ABI differs from matching-image FUNC_PROTO,,40
+do_mprotect_pkey,False,False,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking,
+alloc_vmap_area,False,False,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set va_alloc: source ABI differs from matching-image FUNC_PROTO,
+va_alloc,False,True,LLVM ERROR: native-set insert_vmap_area_augment: source ABI differs from matching-image FUNC_PROTO,,260
+unmap_region,False,True,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO,,58
+relocate_vma_down,False,True,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO,,143
+setup_arg_pages,False,False,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function __traceiter_mmap_lock_start_locking: unmaterialized native function address in global initializer __tracepoint_mmap_lock_start_locking,
+__x64_sys_dup2,False,True,LLVM ERROR: native-set __fget_files_rcu: source ABI differs from matching-image FUNC_PROTO,,51
+crng_make_state,False,True,LLVM ERROR: native-set crng_fast_key_erasure: source ABI differs from matching-image FUNC_PROTO,,329

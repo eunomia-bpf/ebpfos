@@ -561,6 +561,18 @@ is invented to make a prototype match.
 
 ## Same arity does not preserve a live source pointer, 2026-10-14
 
+The [constant-formal ABI check/CSVs](../../experiments/p-asm-files/native-constant-formals-20261014.md)
+finds concrete source inputs lost when parameter normalization renumbers removed
+formals to locals. Capture complete entry maps beforehand; transport their actual
+globals after unit DCE and preserve matching-image argument checks. The legacy
+extractor loses the map/global; the actual consumer control restores both, and
+existing initializer-witness logic restores emitting storage only after a real use.
+Private C debug prototypes use `DW_CC_nocall`; accept that source description
+without treating it as a machine ABI. Poison, missing/conflicting values and
+callback addresses stay refused.24 controls and24,576 generic KVM ABI pairs pass;
+17 canonical caller pairs compile0→7, with WK prepared/admission checks pending.
+Raw: `results/p-native-constant-formals-20261014/`.
+
 The [native scalar-load projection/CSVs](../../experiments/p-asm-files/native-projected-loads-20261014.md)
 finds another same-arity mismatch: a retained native pointer becomes an integer
 load value in optimized callers. A logical BTF pointer prototype does not justify

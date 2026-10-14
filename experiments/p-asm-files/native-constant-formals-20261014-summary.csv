@@ -1,0 +1,30 @@
+metric,value
+abi_interfaces_screened,46
+complete_source_maps,13
+affected_busybox_callers,17
+leading_overlapping_busybox_paths,244
+compiled_before,0
+compiled_after,7
+newly_compiled,7
+compilation_losses,0
+newly_admitted,WK pending
+host_controls,24
+generic_kvm_pairs,24576
+aliased_global_cases,4096
+kvm_rc,0
+bpf_execution,False
+native_entries_added,0
+manual_annotations_added,0
+shared_source_units,17
+final_native_imports_identical,17
+executed_positive_family_products_identical,3
+real_p_build_roots,2
+latest_completed_wk_own_admitted,93
+latest_completed_wk_closure_complete,78
+busybox_denominator,1012
+source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+frozen_compiler,140dbc3c1 + split-record + 2a719 + constant-formal rule
+image,.build/p-native-binding-bulk-20261014/scalar-loads/image
+image_bzImage,4ea1f49743d1fa91ad0416fbde4f357a0a3cb17691cf9fad0efe69ca2d5d062b
+image_vmlinux,1be492e6bf46ae11f8fc281e377f7b7fec5907a135fa365e9b4607b606975379
+definition,2fd7be6cb5af74d3725031d5a6d51b515a72eea13400b73b66baeeb2cc5e26ba
