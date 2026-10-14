@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_group,cases,source_reads,source_writes,events,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,0,2,98326,1000000,4,1645,1645,0,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-trace-call-length-20261014-01
+1,0,292,1467,205856,168,15,2,0,363,1000000,1,29,29,1,0,368,51376,0,100452,49076,2078,0,,results/proto-trace-call-length-20261014-01
+16,0,355,1752,205856,168,15,2,0,426,1000000,0,37,37,1,1,368,51376,0,100452,2812,129,0,,results/proto-trace-call-length-20261014-01

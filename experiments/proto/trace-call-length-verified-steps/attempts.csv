@@ -1,0 +1,3 @@
+stage,raw,outcome
+preflight,results/proto-trace-call-length-20261014-preflight/,"Focused original plus strlen extraction, actual call/class/tracepoint layouts and two loops; no guest"
+first KVM pair,results/proto-trace-call-length-20261014-01,"368 original/observed native calls and 736 compiled comparisons; every ordered read and continuation phase agrees, unchanged stock limits"

@@ -1,0 +1,55 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-trace-call-length-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-trace-call-length-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v0,"getelementptr inbounds %struct.trace_event_call, ptr %capture.v2, i64 0, i32 1",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v1,ptrtoint ptr %get_call_len.bb.0.v0 to i64,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v2,"call i64 @probe_read(i64 %get_call_len.bb.0.v1, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v3,inttoptr i64 %get_call_len.bb.0.v2 to ptr,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v4,ptrtoint ptr %get_call_len.bb.0.v3 to i64,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v5,"call i64 @probe_read(i64 %get_call_len.bb.0.v4, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.0.v6,inttoptr i64 %get_call_len.bb.0.v5 to ptr,results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i1.v0,"phi ptr [ %get_call_len.bb.0.v6, %get_call_len.bb.0 ], [ %strlen.bb.1.i1.v5, %source.edge.1 ]",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i1.v1,ptrtoint ptr %strlen.bb.1.i1.v0 to i64,results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i1.v2,"call i64 @probe_read(i64 %strlen.bb.1.i1.v1, i64 1, i64 0, i64 0)",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i1.v3,trunc i64 %strlen.bb.1.i1.v2 to i8,results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i1.v4,"icmp eq i8 %strlen.bb.1.i1.v3, 0",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i1.v5,"getelementptr i8, ptr %strlen.bb.1.i1.v0, i64 1",results/proto-trace-call-length-20261014-01
+%strlen.exit2.v0,"getelementptr inbounds %struct.trace_event_call, ptr %capture.v2, i64 0, i32 7",results/proto-trace-call-length-20261014-01
+%strlen.exit2.v1,ptrtoint ptr %strlen.exit2.v0 to i64,results/proto-trace-call-length-20261014-01
+%strlen.exit2.v2,"call i64 @probe_read(i64 %strlen.exit2.v1, i64 4, i64 0, i64 0)",results/proto-trace-call-length-20261014-01
+%strlen.exit2.v3,trunc i64 %strlen.exit2.v2 to i32,results/proto-trace-call-length-20261014-01
+%strlen.exit2.v4,"and i32 %strlen.exit2.v3, 512",results/proto-trace-call-length-20261014-01
+%strlen.exit2.v5,"icmp eq i32 %strlen.exit2.v4, 0",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.1.v0,"getelementptr inbounds %struct.trace_event_call, ptr %capture.v2, i64 0, i32 2",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.2.v0,"and i32 %strlen.exit2.v3, 8",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.2.v1,"icmp eq i32 %get_call_len.bb.2.v0, 0",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.2.v2,"getelementptr inbounds %struct.trace_event_call, ptr %capture.v2, i64 0, i32 2",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.2.v3,ptrtoint ptr %get_call_len.bb.2.v2 to i64,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.2.v4,"call i64 @probe_read(i64 %get_call_len.bb.2.v3, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.2.v5,inttoptr i64 %get_call_len.bb.2.v4 to ptr,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.3.v0,"icmp eq ptr %get_call_len.bb.2.v5, null",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.4.v0,"phi ptr [ %get_call_len.bb.1.v0, %get_call_len.bb.1 ], [ %get_call_len.bb.2.v5, %get_call_len.bb.3 ]",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.4.v1,ptrtoint ptr %get_call_len.bb.4.v0 to i64,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.4.v2,"call i64 @probe_read(i64 %get_call_len.bb.4.v1, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+%get_call_len.bb.4.v3,inttoptr i64 %get_call_len.bb.4.v2 to ptr,results/proto-trace-call-length-20261014-01
+%get_call_len.bb.5.v0,"phi ptr [ null, %get_call_len.bb.3 ], [ %get_call_len.bb.2.v5, %get_call_len.bb.2 ], [ %get_call_len.bb.4.v3, %get_call_len.bb.4 ]",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i.v0,"phi ptr [ %get_call_len.bb.5.v0, %get_call_len.bb.5 ], [ %strlen.bb.1.i.v5, %source.edge.2 ]",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i.v1,ptrtoint ptr %strlen.bb.1.i.v0 to i64,results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i.v2,"call i64 @probe_read(i64 %strlen.bb.1.i.v1, i64 1, i64 0, i64 0)",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i.v3,trunc i64 %strlen.bb.1.i.v2 to i8,results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i.v4,"icmp eq i8 %strlen.bb.1.i.v3, 0",results/proto-trace-call-length-20261014-01
+%strlen.bb.1.i.v5,"getelementptr i8, ptr %strlen.bb.1.i.v0, i64 1",results/proto-trace-call-length-20261014-01
+%strlen.exit.v0,ptrtoint ptr %strlen.bb.1.i1.v0 to i64,results/proto-trace-call-length-20261014-01
+%strlen.exit.v1,ptrtoint ptr %get_call_len.bb.0.v6 to i64,results/proto-trace-call-length-20261014-01
+%strlen.exit.v2,"sub i64 %strlen.exit.v0, %strlen.exit.v1",results/proto-trace-call-length-20261014-01
+%strlen.exit.v3,ptrtoint ptr %strlen.bb.1.i.v0 to i64,results/proto-trace-call-length-20261014-01
+%strlen.exit.v4,ptrtoint ptr %get_call_len.bb.5.v0 to i64,results/proto-trace-call-length-20261014-01
+%strlen.exit.v5,"sub i64 %strlen.exit.v3, %strlen.exit.v4",results/proto-trace-call-length-20261014-01
+%strlen.exit.v6,"add i64 %strlen.exit.v2, 1",results/proto-trace-call-length-20261014-01
+%strlen.exit.v7,"add i64 %strlen.exit.v6, %strlen.exit.v5",results/proto-trace-call-length-20261014-01
+%strlen.exit.v8,trunc i64 %strlen.exit.v7 to i32,results/proto-trace-call-length-20261014-01
+%strlen.exit.v9,"icmp sgt i32 %strlen.exit.v8, 31",results/proto-trace-call-length-20261014-01
+%strlen.exit.v10,"sub i32 32, %strlen.exit.v8",results/proto-trace-call-length-20261014-01
+%strlen.exit.v11,"select i1 %strlen.exit.v9, i32 1, i32 %strlen.exit.v10",results/proto-trace-call-length-20261014-01
+%strlen.exit.v12,zext i32 %strlen.exit.v11 to i64,results/proto-trace-call-length-20261014-01

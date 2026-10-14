@@ -1,0 +1,22 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-trace-call-length-20261014-01
+1,8,,,results/proto-trace-call-length-20261014-01
+2,16,,,results/proto-trace-call-length-20261014-01
+3,24,,,results/proto-trace-call-length-20261014-01
+4,32,1;2;3,,results/proto-trace-call-length-20261014-01
+5,40,%strlen.exit.v11,"%strlen.exit.v11 = select i1 %strlen.exit.v9, i32 1, i32 %strlen.exit.v10",results/proto-trace-call-length-20261014-01
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-trace-call-length-20261014-01
+7,56,%get_call_len.bb.0.v5,"%get_call_len.bb.0.v5 = call i64 @probe_read(i64 %get_call_len.bb.0.v4, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+8,64,%strlen.bb.1.i1.v5,"%strlen.bb.1.i1.v5 = getelementptr i8, ptr %strlen.bb.1.i1.v0, i64 1",results/proto-trace-call-length-20261014-01
+9,72,%strlen.exit2.v2,"%strlen.exit2.v2 = call i64 @probe_read(i64 %strlen.exit2.v1, i64 4, i64 0, i64 0)",results/proto-trace-call-length-20261014-01
+10,80,%get_call_len.bb.1.v0,"%get_call_len.bb.1.v0 = getelementptr inbounds %struct.trace_event_call, ptr %capture.v2, i64 0, i32 2",results/proto-trace-call-length-20261014-01
+11,88,%get_call_len.bb.2.v4,"%get_call_len.bb.2.v4 = call i64 @probe_read(i64 %get_call_len.bb.2.v3, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+12,96,%get_call_len.bb.4.v2,"%get_call_len.bb.4.v2 = call i64 @probe_read(i64 %get_call_len.bb.4.v1, i64 8, i64 1, i64 0)",results/proto-trace-call-length-20261014-01
+13,104,%strlen.bb.1.i.v5,"%strlen.bb.1.i.v5 = getelementptr i8, ptr %strlen.bb.1.i.v0, i64 1",results/proto-trace-call-length-20261014-01
+14,112,reload word 7;reload word 8,,results/proto-trace-call-length-20261014-01
+15,120,reload word 10;reload word 11,,results/proto-trace-call-length-20261014-01
+16,128,0;reload word 11;reload word 12,,results/proto-trace-call-length-20261014-01
+17,136,reload word 13;reload word 19,,results/proto-trace-call-length-20261014-01
+18,144,reload word 14,,results/proto-trace-call-length-20261014-01
+19,152,reload word 16,,results/proto-trace-call-length-20261014-01
+20,160,reload word 17,,results/proto-trace-call-length-20261014-01

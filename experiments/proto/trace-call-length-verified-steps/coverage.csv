@@ -1,0 +1,15 @@
+category,original_calls,compiled_comparisons,source_reads,errors
+both_empty,4,8,25,0
+empty_system,36,72,1085,0
+empty_event,40,80,1114,0
+below_column32,92,184,2251,0
+at_column32,16,32,596,0
+above_column32,260,520,48529,0
+event_resumes_with_completed_system,296,592,49202,0
+overlapping_names,20,40,7401,0
+long_system,12,24,18739,0
+long_event,8,16,12578,0
+direct_name,92,184,12821,0
+tracepoint_name,92,184,12913,0
+custom_name,92,184,12821,0
+custom_precedes_tracepoint,92,184,12821,0

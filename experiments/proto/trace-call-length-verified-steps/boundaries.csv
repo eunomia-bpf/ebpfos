@@ -1,0 +1,3 @@
+phase,latch,cut_edge,header,header_loaded_words,next_cursor_word,resume_phi_word,native_edges,resumption,raw
+1,strlen.bb.1.i1,source.edge.1,strlen.bb.1.i1,14;18;18,8,14,25756,read next system byte; retain original system base,results/proto-trace-call-length-20261014-01
+2,strlen.bb.1.i,source.edge.2,strlen.bb.1.i,17;20;20,13,17,23320,read next event byte; retain original event base and completed system terminating cursor/base until final subtraction,results/proto-trace-call-length-20261014-01
