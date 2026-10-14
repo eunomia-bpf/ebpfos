@@ -1,0 +1,9 @@
+category,original_calls,compiled_comparisons,original_atomic_attempts,errors
+initial_queried_explicit_barrier,180,360,0,0
+initial_unqueried,180,360,1870,0
+successful_exchange,130,260,1290,0
+observed_queried_no_own_write,50,100,580,0
+cut_resumed,140,280,1830,0
+high_bit_initial_version,72,144,374,0
+result_differs_from_entry_sample,140,280,1810,0
+group_can_return_pending,60,120,1480,0

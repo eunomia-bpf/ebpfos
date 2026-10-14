@@ -1,0 +1,18 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-inode-query-20261014-03
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-inode-query-20261014-03
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.0.v0,"getelementptr inbounds %struct.inode, ptr %capture.v2, i64 0, i32 34",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.0.v1,ptrtoint ptr %inode_query_iversion.bb.0.v0 to i64,results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.0.v2,"call i64 @probe_read(i64 %inode_query_iversion.bb.0.v1, i64 8, i64 0, i64 1)",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.0.v3,"and i64 %inode_query_iversion.bb.0.v2, 1",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.0.v4,"icmp eq i64 %inode_query_iversion.bb.0.v3, 0",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.2.v0,"phi i64 [ %inode_query_iversion.bb.2.v4, %source.edge.1 ], [ %inode_query_iversion.bb.0.v2, %inode_query_iversion.bb.0 ]",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.2.v1,"or disjoint i64 %inode_query_iversion.bb.2.v0, 1",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.2.v3,ptrtoint ptr %inode_query_iversion.bb.0.v0 to i64,results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.2.v4,"call i64 @probe_cas(i64 %inode_query_iversion.bb.2.v3, i64 %inode_query_iversion.bb.2.v0, i64 %inode_query_iversion.bb.2.v1)",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.2.v5,"icmp eq i64 %inode_query_iversion.bb.2.v4, %inode_query_iversion.bb.2.v0",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.3.v0,"and i64 %inode_query_iversion.bb.2.v4, 1",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.3.v1,"icmp eq i64 %inode_query_iversion.bb.3.v0, 0",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.4.v0,"phi i64 [ %inode_query_iversion.bb.0.v2, %inode_query_iversion.bb.1 ], [ %inode_query_iversion.bb.2.v0, %inode_query_iversion.bb.2 ], [ %inode_query_iversion.bb.2.v4, %inode_query_iversion.bb.3 ]",results/proto-inode-query-20261014-03
+%inode_query_iversion.bb.4.v1,"lshr i64 %inode_query_iversion.bb.4.v0, 1",results/proto-inode-query-20261014-03

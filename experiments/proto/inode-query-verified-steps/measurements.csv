@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,source_writes,atomic_attempts,actor_writes,explicit_barriers,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,1,65,1000000,1,7,7,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 37,results/proto-inode-query-20261014-03
+1,0,340,1784,14368,96,6,1,0,515,1000000,1,44,44,1,1,0,360,360,130,1870,1740,180,1690,31,0,,results/proto-inode-query-20261014-03
+16,0,403,2069,14368,96,6,1,0,598,1000000,1,52,52,1,1,1,360,360,130,1870,1740,180,60,1,0,,results/proto-inode-query-20261014-03

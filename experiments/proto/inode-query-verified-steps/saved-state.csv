@@ -1,0 +1,13 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-inode-query-20261014-03
+1,8,,,results/proto-inode-query-20261014-03
+2,16,,,results/proto-inode-query-20261014-03
+3,24,,,results/proto-inode-query-20261014-03
+4,32,1;2,,results/proto-inode-query-20261014-03
+5,40,%inode_query_iversion.bb.4.v1,"%inode_query_iversion.bb.4.v1 = lshr i64 %inode_query_iversion.bb.4.v0, 1",results/proto-inode-query-20261014-03
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-inode-query-20261014-03
+7,56,%inode_query_iversion.bb.0.v0,"%inode_query_iversion.bb.0.v0 = getelementptr inbounds %struct.inode, ptr %capture.v2, i64 0, i32 34",results/proto-inode-query-20261014-03
+8,64,%inode_query_iversion.bb.0.v2,"%inode_query_iversion.bb.0.v2 = call i64 @probe_read(i64 %inode_query_iversion.bb.0.v1, i64 8, i64 0, i64 1)",results/proto-inode-query-20261014-03
+9,72,%inode_query_iversion.bb.2.v4,"%inode_query_iversion.bb.2.v4 = call i64 @probe_cas(i64 %inode_query_iversion.bb.2.v3, i64 %inode_query_iversion.bb.2.v0, i64 %inode_query_iversion.bb.2.v1)",results/proto-inode-query-20261014-03
+10,80,reload word 8;reload word 9,,results/proto-inode-query-20261014-03
+11,88,reload word 10;reload word 8;reload word 9,,results/proto-inode-query-20261014-03
