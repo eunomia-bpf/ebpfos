@@ -1,0 +1,6 @@
+source_block,helper_block,instructions,record_reads,record_writes,record_words_read,record_words_written,raw
+glob_match_str.bb.9,glob_match_str.bb.9.outlined,37,9,9,49;48;47;88;15;87;84;83;86,88;89;90;65;66;67;68;69;70,results/proto-glob-region-20261014-01
+glob_match_str.bb.10,glob_match_str.bb.10.outlined,23,5,4,89;19;19;89;88,19;50;51;52,results/proto-glob-region-20261014-01
+glob_match_str.bb.11,glob_match_str.bb.11.outlined,41,9,10,89;15;20;89;88;87;84;83;86,20;50;51;52;65;66;67;68;69;70,results/proto-glob-region-20261014-01
+glob_match_str.bb.12,glob_match_str.bb.12.outlined,25,5,5,89;21;20;21;22,21;22;50;51;52,results/proto-glob-region-20261014-01
+glob_match_str.bb.13,glob_match_str.bb.13.outlined,43,11,7,52;51;50;87;88;87;90;23;23;24;24,23;24;47;48;49;53;54,results/proto-glob-region-20261014-01

@@ -1,0 +1,4 @@
+phase,latch,header,native_taken_backedges,jit_pending_returns,raw
+1,glob_match_str.bb.21,glob_match_str.bb.1,28806,28806,results/proto-glob-region-20261014-01
+2,glob_match_str.bb.6,glob_match_str.bb.2,2864,2864,results/proto-glob-region-20261014-01
+3,glob_match_str.bb.13,glob_match_str.bb.9,7314,7314,results/proto-glob-region-20261014-01

@@ -1,0 +1,4 @@
+variant,load_rc,rejection,instructions,jit_bytes,map_bytes,backend_stack_bytes,record_bytes,spills,cuts,processed,limit,total_states,peak_states,independent_step,independent_class_span,cases,phase1,phase2,phase3,maximum_pending,reads,pending,errors,raw
+0,-7,The sequence of 8193 jumps is too complex.,0,0,0,64,48,0,0,221196,1000000,2200,2200,0,0,0,0,0,0,0,0,0,0,results/proto-glob-region-20261014-01
+1,0,,541,3190,403520,0,784,92,3,737,1000000,39,39,1,0,2394,28806,2864,7314,3633,84327,38984,0,results/proto-glob-region-20261014-01
+2,0,,557,3303,403520,0,784,92,3,781,1000000,45,45,1,1,2394,28806,2864,7314,3633,84327,38984,0,results/proto-glob-region-20261014-01

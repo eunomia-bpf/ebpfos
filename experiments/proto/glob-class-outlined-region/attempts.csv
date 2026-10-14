@@ -1,0 +1,4 @@
+attempt,stage,native_rc,compiled_rc,raw
+preflight,build identical generic controls and inspect the selected region; no KVM,unrun,unrun,results/proto-glob-region-20261014-preflight
+preflight-02,LLVM validation rejects new call without debug location; no KVM,unrun,unrun,results/proto-glob-region-20261014-preflight-02
+01,add call-site debug location; separate original-native and BPF KVM pair,0,0,results/proto-glob-region-20261014-01

@@ -1,0 +1,11 @@
+variant,function,backend_stack_bytes,raw
+0,probe_read,0,results/proto-glob-region-20261014-01
+0,glob_lookup_step,64,results/proto-glob-region-20261014-01
+0,glob_lookup_entry,0,results/proto-glob-region-20261014-01
+1,probe_read,0,results/proto-glob-region-20261014-01
+1,glob_lookup_step,0,results/proto-glob-region-20261014-01
+1,glob_lookup_entry,0,results/proto-glob-region-20261014-01
+2,probe_read,0,results/proto-glob-region-20261014-01
+2,glob_lookup_step,0,results/proto-glob-region-20261014-01
+2,glob_class_span,0,results/proto-glob-region-20261014-01
+2,glob_lookup_entry,0,results/proto-glob-region-20261014-01

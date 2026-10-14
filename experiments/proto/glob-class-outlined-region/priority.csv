@@ -1,0 +1,2 @@
+function,wk_worklist,busybox_paths,cause,new_operations
+glob_match_str,/workspaces/repository/docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv,841,verifier_limit: The sequence of # jumps is too complex.,0

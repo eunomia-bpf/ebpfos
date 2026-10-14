@@ -1,0 +1,4 @@
+selector,destination,source,raw
+1,glob_match_str.bb.17,malformed class: literal fallback,results/proto-glob-region-20261014-01
+2,glob_match_str.bb.14,closing bracket: match/inversion test,results/proto-glob-region-20261014-01
+3,pending158,more spans: caller saves phase3 and returns pending,results/proto-glob-region-20261014-01

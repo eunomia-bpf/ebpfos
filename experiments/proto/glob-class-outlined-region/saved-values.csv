@@ -1,0 +1,93 @@
+cell,storage_bits,kind,source_value,source_statement,first_written_value,referenced_cell
+6,64,cross-block value,%capture.v2,inttoptr i64 %capture.v1 to ptr,%capture.v2,
+7,64,cross-block value,%capture.v5,inttoptr i64 %capture.v4 to ptr,%capture.v5,
+8,64,cross-block value,%capture.v8,inttoptr i64 %capture.v7 to ptr,%capture.v8,
+9,64,cross-block value,%glob_match_str.bb.0.v0,"icmp eq ptr %capture.v8, null",%glob_match_str.bb.0.v0,
+10,64,cross-block value,%glob_match_str.bb.1.v5,"select i1 %glob_match_str.bb.0.v0, i1 true, i1 %glob_match_str.bb.1.v4",%glob_match_str.bb.1.v5,
+11,64,cross-block value,%glob_match_str.bb.3.v2,trunc i64 %glob_match_str.bb.3.v1 to i8,%glob_match_str.bb.3.v2,
+12,64,cross-block value,%glob_match_str.bb.4.v1,"getelementptr i8, ptr %glob_match_str.bb.2.v0, i64 1",%glob_match_str.bb.4.v1,
+13,64,cross-block value,%glob_match_str.bb.4.v4,trunc i64 %glob_match_str.bb.4.v3 to i8,%glob_match_str.bb.4.v4,
+14,64,cross-block value,%glob_match_str.bb.5.v4,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1",%glob_match_str.bb.5.v4,
+15,64,cross-block value,%glob_match_str.bb.7.v5,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1",%glob_match_str.bb.7.v5,
+16,64,cross-block value,%glob_match_str.bb.8.v3,"icmp eq i8 %glob_match_str.bb.8.v2, 33",%glob_match_str.bb.8.v3,
+17,64,cross-block value,%glob_match_str.bb.8.v6,"getelementptr i8, ptr %glob_match_str.bb.8.v5, i64 1",%glob_match_str.bb.8.v6,
+18,64,cross-block value,%glob_match_str.bb.8.v9,trunc i64 %glob_match_str.bb.8.v8 to i8,%glob_match_str.bb.8.v9,
+19,64,cross-block value,%glob_match_str.bb.10.v2,trunc i64 %glob_match_str.bb.10.v1 to i8,%glob_match_str.bb.10.v2,
+20,64,cross-block value,%glob_match_str.bb.11.v3,trunc i64 %glob_match_str.bb.11.v2 to i8,%glob_match_str.bb.11.v3,
+21,64,cross-block value,%glob_match_str.bb.12.v0,"getelementptr i8, ptr %glob_match_str.bb.9.v1, i64 2",%glob_match_str.bb.12.v0,
+22,64,cross-block value,%glob_match_str.bb.12.v3,trunc i64 %glob_match_str.bb.12.v2 to i8,%glob_match_str.bb.12.v3,
+23,64,cross-block value,%glob_match_str.bb.13.v6,"select i1 %glob_match_str.bb.13.v5, i8 %glob_match_str.bb.9.v0, i8 1",%glob_match_str.bb.13.v6,
+24,64,cross-block value,%glob_match_str.bb.13.v7,"getelementptr i8, ptr %glob_match_str.bb.13.v1, i64 1",%glob_match_str.bb.13.v7,
+25,64,cross-block value,%glob_match_str.bb.15.v5,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1",%glob_match_str.bb.15.v5,
+26,64,cross-block value,%glob_match_str.bb.15.v6,"getelementptr i8, ptr %glob_match_str.bb.15.v2, i64 2",%glob_match_str.bb.15.v6,
+27,64,cross-block value,%glob_match_str.bb.15.v9,trunc i64 %glob_match_str.bb.15.v8 to i8,%glob_match_str.bb.15.v9,
+28,64,cross-block value,%glob_match_str.bb.16.v5,"getelementptr i8, ptr %glob_match_str.bb.1.v1, i64 1",%glob_match_str.bb.16.v5,
+29,64,cross-block value,%glob_match_str.bb.20.v0,"getelementptr i8, ptr %glob_match_str.bb.19.v2, i64 1",%glob_match_str.bb.20.v0,
+30,64,PHI,%glob_match_str.bb.1.v0,"phi ptr [ %capture.v2, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v1, %glob_match_str.bb.21 ]",%8,
+31,64,PHI,%glob_match_str.bb.1.v1,"phi ptr [ %capture.v5, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v2, %glob_match_str.bb.21 ]",%10,
+32,64,PHI,%glob_match_str.bb.1.v2,"phi ptr [ null, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v0, %glob_match_str.bb.21 ]",0,
+33,64,PHI,%glob_match_str.bb.1.v3,"phi ptr [ null, %glob_match_str.bb.0 ], [ %glob_match_str.bb.21.v3, %glob_match_str.bb.21 ]",0,
+34,64,PHI,%glob_match_str.bb.2.v0,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.6 ], [ %glob_match_str.bb.1.v0, %glob_match_str.bb.1 ]",%21,
+35,64,PHI,%glob_match_str.bb.2.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.6 ], [ %glob_match_str.bb.1.v2, %glob_match_str.bb.1 ]",%16,
+36,64,PHI,%glob_match_str.bb.2.v2,"phi ptr [ %glob_match_str.bb.1.v1, %glob_match_str.bb.6 ], [ %glob_match_str.bb.1.v3, %glob_match_str.bb.1 ]",%14,
+37,64,PHI,%glob_match_str.bb.4.v0,"phi i8 [ %glob_match_str.bb.3.v2, %glob_match_str.bb.3 ], [ 0, %glob_match_str.bb.2 ]",0,
+38,64,PHI,%glob_match_str.bb.5.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]",%50,
+39,64,PHI,%glob_match_str.bb.5.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]",%64,
+40,64,PHI,%glob_match_str.bb.5.v2,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]",%72,
+41,64,PHI,%glob_match_str.bb.5.v3,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]",%75,
+42,64,PHI,%glob_match_str.bb.7.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]",%50,
+43,64,PHI,%glob_match_str.bb.7.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]",%62,
+44,64,PHI,%glob_match_str.bb.7.v2,"phi ptr [ %glob_match_str.bb.2.v0, %glob_match_str.bb.4 ]",%80,
+45,64,PHI,%glob_match_str.bb.7.v3,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]",%83,
+46,64,PHI,%glob_match_str.bb.7.v4,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]",%86,
+47,64,PHI,%glob_match_str.bb.9.v0,"phi i8 [ 0, %glob_match_str.bb.8 ], [ %glob_match_str.bb.13.v6, %glob_match_str.bb.13 ]",0,
+48,64,PHI,%glob_match_str.bb.9.v1,"phi ptr [ %glob_match_str.bb.8.v6, %glob_match_str.bb.8 ], [ %glob_match_str.bb.13.v7, %glob_match_str.bb.13 ]",%168,
+49,64,PHI,%glob_match_str.bb.9.v2,"phi i8 [ %glob_match_str.bb.8.v9, %glob_match_str.bb.8 ], [ %glob_match_str.bb.13.v0, %glob_match_str.bb.13 ]",%170,
+50,64,PHI,%glob_match_str.bb.13.v0,"phi i8 [ %glob_match_str.bb.12.v3, %glob_match_str.bb.12 ], [ 45, %glob_match_str.bb.11 ], [ %glob_match_str.bb.10.v2, %glob_match_str.bb.10 ]",%205,
+51,64,PHI,%glob_match_str.bb.13.v1,"phi ptr [ %glob_match_str.bb.12.v0, %glob_match_str.bb.12 ], [ %glob_match_str.bb.9.v1, %glob_match_str.bb.11 ], [ %glob_match_str.bb.9.v1, %glob_match_str.bb.10 ]",%208,
+52,64,PHI,%glob_match_str.bb.13.v2,"phi i8 [ %glob_match_str.bb.11.v3, %glob_match_str.bb.12 ], [ %glob_match_str.bb.9.v2, %glob_match_str.bb.11 ], [ %glob_match_str.bb.9.v2, %glob_match_str.bb.10 ]",%211,
+53,64,PHI,%glob_match_str.bb.14.v0,"phi i8 [ %glob_match_str.bb.13.v6, %glob_match_str.bb.13 ]",%271,
+54,64,PHI,%glob_match_str.bb.14.v1,"phi ptr [ %glob_match_str.bb.13.v7, %glob_match_str.bb.13 ]",%275,
+55,64,PHI,%glob_match_str.bb.15.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]",%50,
+56,64,PHI,%glob_match_str.bb.15.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]",%60,
+57,64,PHI,%glob_match_str.bb.15.v2,"phi ptr [ %glob_match_str.bb.2.v0, %glob_match_str.bb.4 ]",%91,
+58,64,PHI,%glob_match_str.bb.15.v3,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]",%94,
+59,64,PHI,%glob_match_str.bb.15.v4,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]",%97,
+60,64,PHI,%glob_match_str.bb.16.v0,"phi i8 [ %glob_match_str.bb.4.v0, %glob_match_str.bb.4 ]",%50,
+61,64,PHI,%glob_match_str.bb.16.v1,"phi ptr [ %glob_match_str.bb.4.v1, %glob_match_str.bb.4 ]",%58,
+62,64,PHI,%glob_match_str.bb.16.v2,"phi i8 [ %glob_match_str.bb.4.v4, %glob_match_str.bb.4 ]",%66,
+63,64,PHI,%glob_match_str.bb.16.v3,"phi ptr [ %glob_match_str.bb.2.v1, %glob_match_str.bb.4 ]",%103,
+64,64,PHI,%glob_match_str.bb.16.v4,"phi ptr [ %glob_match_str.bb.2.v2, %glob_match_str.bb.4 ]",%106,
+65,64,PHI,%glob_match_str.bb.17.v0,"phi i8 [ %glob_match_str.bb.15.v0, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v0, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v0, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v0, %glob_match_str.bb.11 ]",%187,
+66,64,PHI,%glob_match_str.bb.17.v1,"phi ptr [ %glob_match_str.bb.15.v3, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v3, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v3, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v3, %glob_match_str.bb.11 ]",%190,
+67,64,PHI,%glob_match_str.bb.17.v2,"phi ptr [ %glob_match_str.bb.15.v4, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v4, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v4, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v4, %glob_match_str.bb.11 ]",%193,
+68,64,PHI,%glob_match_str.bb.17.v3,"phi ptr [ %glob_match_str.bb.15.v5, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v5, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v5, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v5, %glob_match_str.bb.11 ]",%185,
+69,64,PHI,%glob_match_str.bb.17.v4,"phi ptr [ %glob_match_str.bb.15.v6, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v1, %glob_match_str.bb.16 ], [ %glob_match_str.bb.7.v1, %glob_match_str.bb.9 ], [ %glob_match_str.bb.7.v1, %glob_match_str.bb.11 ]",%197,
+70,64,PHI,%glob_match_str.bb.17.v5,"phi i8 [ %glob_match_str.bb.15.v9, %glob_match_str.bb.15 ], [ %glob_match_str.bb.16.v2, %glob_match_str.bb.16 ], [ 91, %glob_match_str.bb.9 ], [ 91, %glob_match_str.bb.11 ]",91,
+71,64,PHI,%glob_match_str.bb.19.v0,"phi i8 [ %glob_match_str.bb.17.v0, %glob_match_str.bb.17 ], [ %glob_match_str.bb.7.v0, %glob_match_str.bb.14 ]",%292,
+72,64,PHI,%glob_match_str.bb.19.v1,"phi ptr [ %glob_match_str.bb.17.v1, %glob_match_str.bb.17 ], [ %glob_match_str.bb.7.v3, %glob_match_str.bb.14 ]",%295,
+73,64,PHI,%glob_match_str.bb.19.v2,"phi ptr [ %glob_match_str.bb.17.v2, %glob_match_str.bb.17 ], [ %glob_match_str.bb.7.v4, %glob_match_str.bb.14 ]",%298,
+74,64,PHI,%glob_match_str.bb.21.v0,"phi ptr [ %glob_match_str.bb.7.v3, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v2, %glob_match_str.bb.5 ], [ %glob_match_str.bb.19.v1, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v1, %glob_match_str.bb.18 ]",%111,
+75,64,PHI,%glob_match_str.bb.21.v1,"phi ptr [ %glob_match_str.bb.14.v1, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v1, %glob_match_str.bb.5 ], [ %glob_match_str.bb.19.v1, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v4, %glob_match_str.bb.18 ]",%113,
+76,64,PHI,%glob_match_str.bb.21.v2,"phi ptr [ %glob_match_str.bb.7.v5, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v4, %glob_match_str.bb.5 ], [ %glob_match_str.bb.20.v0, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v3, %glob_match_str.bb.18 ]",%120,
+77,64,PHI,%glob_match_str.bb.21.v3,"phi ptr [ %glob_match_str.bb.7.v4, %glob_match_str.bb.14 ], [ %glob_match_str.bb.5.v3, %glob_match_str.bb.5 ], [ %glob_match_str.bb.20.v0, %glob_match_str.bb.20 ], [ %glob_match_str.bb.17.v2, %glob_match_str.bb.18 ]",%109,
+78,64,PHI,%glob_match_str.bb.22.v0,"phi i1 [ true, %glob_match_str.bb.6 ], [ false, %glob_match_str.bb.5 ], [ false, %glob_match_str.bb.7 ], [ true, %glob_match_str.bb.18 ], [ false, %glob_match_str.bb.19 ]",0,
+79,64,generated PHI reload,%18,"load i64, ptr %state.slot90, align 8",%18,31
+80,64,generated PHI reload,%33,"load i64, ptr %state.slot95, align 8",%33,36
+81,64,generated PHI reload,%36,"load i64, ptr %state.slot94, align 8",%36,35
+82,64,generated PHI reload,%39,"load i64, ptr %state.slot93, align 8",%39,34
+83,64,generated PHI reload,%137,"load i64, ptr %state.slot105, align 8",%137,46
+84,64,generated PHI reload,%140,"load i64, ptr %state.slot104, align 8",%140,45
+85,64,generated PHI reload,%143,"load i64, ptr %state.slot103, align 8",%143,44
+86,64,generated PHI reload,%146,"load i64, ptr %state.slot102, align 8",%146,43
+87,64,generated PHI reload,%149,"load i64, ptr %state.slot101, align 8",%149,42
+88,64,generated PHI reload,%174,"load i64, ptr %state.slot108, align 8",%174,49
+89,64,generated PHI reload,%177,"load i64, ptr %state.slot107, align 8",%177,48
+90,64,generated PHI reload,%180,"load i64, ptr %state.slot106, align 8",%180,47
+91,64,generated PHI reload,%359,"load i64, ptr %state.slot128, align 8",%359,69
+92,64,generated PHI reload,%362,"load i64, ptr %state.slot127, align 8",%362,68
+93,64,generated PHI reload,%365,"load i64, ptr %state.slot126, align 8",%365,67
+94,64,generated PHI reload,%368,"load i64, ptr %state.slot125, align 8",%368,66
+95,64,generated PHI reload,%371,"load i64, ptr %state.slot124, align 8",%371,65
+96,64,generated PHI reload,%399,"load i64, ptr %state.slot132, align 8",%399,73
+97,64,generated PHI reload,%402,"load i64, ptr %state.slot131, align 8",%402,72
