@@ -4,6 +4,12 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native operations-table diagnostic/CSV](native-ops-census-20261014.md): six
+selected callers/41 table instances, physical storage matches but complete
+type graphs do not. Broad escaping import withheld; new admissions0, no guest.
+Latest WK rank183 overlapping paths for three roots; SC keeps indirect targets,
+V caller types. Non-emitted witness extraction is a separate in-progress change.
+
 [Bulk unused native formals/CSVs](native-unused-bulk-20261014.md): 56 native
 interfaces on79 BusyBox roots examined;2 exports affect3 roots, compilation0→1,
 no losses. Linux admission WK pending; no per-entry tests or new rule.

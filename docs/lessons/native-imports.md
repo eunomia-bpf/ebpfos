@@ -261,3 +261,16 @@ verifier instructions or log bytes. The reusable original-unit preparation
 imports before modules merge; it generates no prototype or native body.
 Keep that source-stage compilation gain separate from admission, and bind the
 real data owner before treating a native-only call graph as loadable.
+
+## Operations-table identity is not an escaping storage contract, 2026-10-14
+
+The [six-caller diagnostic/CSV](../../experiments/p-asm-files/native-ops-census-20261014.md)
+finds 41 operations-table instances with matching LLVM/native physical storage,
+but no complete BTF/debug type-graph match, including the existing parameter
+forward-declaration allowance. Flat address-cell matching is sufficient only
+for the existing equality-only identity import; extending it to field access
+or stored/returned addresses would drop the pointee and callback obligations.
+The proposed broad import is withheld. An unused extracted object still has
+emitted linkage unless extraction explicitly retains it as a non-emitted
+initializer witness; zero IR uses alone are not that proof. Raw host evidence:
+`results/p-native-ops-20261014/`; no new guest, rule or admission.
