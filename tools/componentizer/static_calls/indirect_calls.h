@@ -45,6 +45,9 @@ struct IndirectAnalysis {
   std::map<MemSetInst *,std::set<Field>> clears;
   json::Array unattributedWrites,scopedWrites,globalWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
+  // Some domain predicates (static-key storage) include cells whose BTF
+  // pointee is void. A data-only shortcut cannot certify those domains.
+  bool exactSpanDomains=false;
   unsigned unmaterializedBodies=0;
   std::map<Value *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
@@ -1331,8 +1334,9 @@ struct IndirectAnalysis {
              callerPathImpossible(argument->getParent(),call,incoming);
          }))continue;
       auto *actual=a.actualArgument(call,argument);
-      if(!actual || (!nonCodeSpan(actual,bytes,offset,call) &&
-          !visitSpanDomains(actual,bytes,offset,call,visit))){valid=false;break;}
+      if(!actual || (exactSpanDomains ? !visitSpanDomains(actual,bytes,offset,call,visit) :
+          (!nonCodeSpan(actual,bytes,offset,call) &&
+           !visitSpanDomains(actual,bytes,offset,call,visit)))){valid=false;break;}
     }
     bool effectPresent;
     if(valid)valid=effectSpanDomains(argument,bytes,offset,use,visit,effectPresent);
@@ -1920,6 +1924,17 @@ struct IndirectAnalysis {
     unsigned child=0;
     std::vector<Analysis::SourceView> views;
   };
+  bool nonBindingSpan(Value *address,uint64_t bytes,Instruction *use) {
+    if(a.bindingRecords.empty())return false;
+    bool previous=exactSpanDomains;exactSpanDomains=true;
+    auto restore=make_scope_exit([&]{exactSpanDomains=previous;});
+    return visitSpanDomains(address,bytes,0,use,[&](unsigned type,int64_t at,uint64_t width) {
+      auto extent=btf__resolve_size(a.btf.data,type);
+      if(extent<0 || at<0 || uint64_t(at)>uint64_t(extent) || width>uint64_t(extent)-uint64_t(at))return false;
+      for(auto key:a.bindingRecords)if(a.producerKeyOverlap(type,at,width,{key,0}))return false;
+      return true;
+    });
+  }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr,
                    const SelectedSpanViews *selected=nullptr) {
     if(a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;

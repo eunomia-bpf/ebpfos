@@ -101,6 +101,7 @@ struct Analysis {
   unsigned sourceInputsKind=~0U;
   std::map<GlobalVariable *,Binding> bindings;
   std::set<unsigned> bindingRecords;
+  std::function<bool(Value *,uint64_t,Instruction *)> bindingWriteDisjoint;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
   // Physical callers are used when rewriting the callback representation.
@@ -2200,6 +2201,10 @@ struct Analysis {
       if(!size.isScalable())bytes=size.getFixedValue();
     }
     if(bytes && !*bytes)return;
+    // Reuse complete source storage domains, including every parent view.
+    // An erased address is not a key effect when this entire write is proved
+    // disjoint from all static-key function cells. No input closes here.
+    if(bytes && bindingWriteDisjoint && bindingWriteDisjoint(address,*bytes,&instruction))return;
     auto width=m.getDataLayout().getPointerSize();
     // The modeled update interface already records this exact assignment's
     // value at every source call. Other writes in its body are not exempt.
@@ -2585,6 +2590,11 @@ void discoverBindings(Analysis &a) {
     if(exact.first && a.constantStorage(exact.first) && !load->isAtomic() && !load->isVolatile())
       return false; // The ordinary value flow already reads this exact initializer.
     return effects.loadFlow(load,flow,frame,nullptr,true);
+  };
+  auto previous=std::move(a.bindingWriteDisjoint);
+  auto restore=make_scope_exit([&]{a.bindingWriteDisjoint=std::move(previous);});
+  a.bindingWriteDisjoint=[&](Value *address,uint64_t bytes,Instruction *use) {
+    return effects.nonBindingSpan(address,bytes,use);
   };
   a.discover(&loads);
   if(effects.unmaterializedBodies)

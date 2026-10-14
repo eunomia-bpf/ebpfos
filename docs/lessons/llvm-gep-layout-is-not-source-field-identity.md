@@ -163,3 +163,13 @@ removes 40 unattributed writes in five executed bodies, retaining callback
 producers and scoped unknown effects. Sixteen controls keep conflicting,
 missing/non-dominating parents, callback overlays and overruns open. This is
 source-effect attribution, with no pointer authority or admission gain.
+
+The [October 14 key-span check/CSV](../../experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md)
+finds erased non-key addresses placing two SRCU callbacks into every static
+key's candidate set. Reuse all complete storage domains and parent views
+before assigning a write to key function cells. A generic data-span shortcut
+is insufficient here: Linux declares those cells as `void *`. Exact domain
+visits retain key overlaps, overruns and missing source identities. The
+100-producer paired query removes 748 false edges, with all sets still open
+and operands/attributes unchanged; five new and 86 existing host controls pass.
+Raw: `results/sc-key-span-domains-20261014/`. No KVM or admission follows.

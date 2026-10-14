@@ -1,0 +1,484 @@
+kind,name,size,before,after,removed,verdict,test
+binding,__SCK__tp_func_emulate_vsyscall,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_pebs_enable_all,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_pebs_enable,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_pebs_disable,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_handle_irq,100,8,6,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_disable_all,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_enable_all,100,11,9,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_enable,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_disable,100,8,6,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_assign,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_add,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_del,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_read,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_limit_period,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_schedule_events,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_get_event_constraints,100,19,17,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_put_event_constraints,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_start_scheduling,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_commit_scheduling,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_stop_scheduling,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_sched_task,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_pebs_aliases,100,8,6,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_filter,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_late_setup,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_guest_get_msrs,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pmu_branch_hw_config,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pmu_branch_reset,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pmu_test_overflow,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pmu_branch_add,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pmu_branch_del,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_pebs_disable_all,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_drain_pebs,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__intel_pmu_update_topdown_event,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__intel_pmu_disable_event_ext,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__intel_pmu_set_topdown_event_period,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__intel_pmu_enable_acr_event,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__intel_pmu_enable_event_ext,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_update,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_thermal_apic_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_thermal_apic_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_idle,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_before_save,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_after_save,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_regs_deactivated,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_dropped,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_copy_dst,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_xstate_check_failed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_fpu_regs_activated,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__x86_pmu_set_period,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_platform_ipi_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_x86_platform_ipi_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pelt_se_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pelt_cfs_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pelt_rt_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pelt_dl_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_dl_replenish_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_dl_throttle_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_dl_update_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_dl_server_start_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_dl_server_stop_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_nmi_handler,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_work_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_work_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_eoi,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_page_fault_user,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_page_fault_kernel,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_tlb_flush,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_task_newtask,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpuhp_enter,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpuhp_multi_enter,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpuhp_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_softirq_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_softirq_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_softirq_raise,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_tasklet_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_tasklet_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_signal_generate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_signal_deliver,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_task_prctl_unknown,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_workqueue_queue_work,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_workqueue_activate_work,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_workqueue_execute_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_workqueue_execute_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_contention_begin,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_contention_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_send_IPI,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__perf_snapshot_branch_stack,100,8,6,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_stat_runtime,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_util_est_se_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_cpu_capacity_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_overutilized_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_util_est_cfs_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_compute_energy_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_reschedule_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_reschedule_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_call_function_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_call_function_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_call_function_single_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_call_function_single_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_local_timer_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_local_timer_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_spurious_apic_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_spurious_apic_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_error_apic_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_error_apic_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_alloc_managed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_update,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_config,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_alloc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_free_moved,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_clear,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_reserve_managed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_reserve,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_setup,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_teardown,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_activate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vector_deactivate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_native_eoi,100,4,2,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_icr_read,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_icr_write,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_send_IPI_mask_allbutself,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_send_IPI_allbutself,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_send_IPI_all,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_send_IPI_self,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_wait_icr_idle,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_wakeup_secondary_cpu,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_wakeup_secondary_cpu_64,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_send_IPI_mask,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_page_free,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_page_pcpu_drain,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_page_free_batched,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_page_alloc_zone_locked,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_page_alloc_extfrag,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_reclaim_retry_zone,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_page_alloc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_setup_per_zone_lowmem_reserve,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_calculate_totalreserve_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_setup_per_zone_wmarks,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_kmem_cache_alloc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_kmalloc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_kmem_cache_free,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_kfree,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_task_rename,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_prepare_exec,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_process_exec,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_dirty_folio,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_folio_wait_writeback,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_mark_inode_dirty,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_dirty_inode_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_dirty_inode,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_write_inode_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_write_inode,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_queue,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_exec,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_written,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_wait,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_pages_written,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_wake_background,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_bdi_register,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_wbc_writepage,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_queue_io,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_global_dirty_state,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_bdi_dirty_ratelimit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_balance_dirty_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_sb_inodes_requeue,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_single_inode_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_single_inode,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_lazytime,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_writeback_dirty_inode_enqueue,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sb_mark_inode_writeback,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sb_clear_inode_writeback,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_swiotlb_bounced,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sys_enter,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sys_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_timer_init,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_timer_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_timer_expire_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_timer_expire_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_timer_cancel,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_timer_base_idle,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_itimer_state,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_itimer_expire,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_hrtimer_rearm,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_hrtimer_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_hrtimer_cancel,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_hrtimer_setup,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_hrtimer_expire_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_hrtimer_expire_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_rcu_utilization,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_rcu_stall_warning,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_map_phys,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_unmap_phys,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_alloc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_alloc_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_alloc_sgt_err,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_alloc_sgt,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_free,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_free_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_free_sgt,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_map_sg,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_map_sg_err,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_unmap_sg,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_sync_single_for_cpu,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_sync_single_for_device,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_sync_sg_for_cpu,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dma_sync_sg_for_device,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_notifier_register,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_notifier_unregister,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_notifier_run,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_kthread_stop,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_kthread_stop_ret,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_kthread_work_queue_work,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_kthread_work_execute_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_kthread_work_execute_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_waking,100,11,9,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_wakeup,100,12,10,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_wakeup_new,100,12,10,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_switch,100,14,12,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_migrate_task,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_process_free,100,11,9,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_process_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_wait_task,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_process_wait,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_process_fork,100,11,9,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_pi_setprio,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_wake_idle_without_ipi,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pelt_hw_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pelt_irq_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_update_nr_running_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_entry_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_exit_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_set_state_tp,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_sched_set_need_resched_tp,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_devres_log,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_thermal_temperature,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cdev_update,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_thermal_zone_trip,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_read,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__apic_call_write,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpu_frequency_limits,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pstate_get_epp,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pstate_update_perf,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pstate_set_epp,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pstate_cppc_enable,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__amd_pstate_init_perf,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_amd_pstate_perf,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_amd_pstate_epp_perf,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_amd_pstate_cppc_req2,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_console,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_initcall_level,100,10,8,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_initcall_start,100,10,8,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_initcall_finish,100,10,8,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_handler_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_handler_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_online,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_offline,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_reserve,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_remove_reserved,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_assign_system,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_reserve_managed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_remove_managed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_alloc_managed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_assign,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_alloc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_irq_matrix_free,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_oom_score_adj_update,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cap_capable,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_migrate_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_migrate_pages_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_set_migration_pte,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_remove_migration_pte,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_alloc_vmap_area,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_purge_vmap_area_lazy,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_free_vmap_area_noflush,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_inode_set_ctime_to_ts,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ctime_xchg_skip,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ctime_ns_xchg,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_fill_mg_cmtime,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_alarmtimer_fired,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_alarmtimer_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_alarmtimer_cancel,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_csd_queue_cpu,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_csd_function_entry,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_csd_function_exit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ipi_send_cpumask,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__fgraph_func,100,7,5,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__fgraph_retfunc,100,6,4,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_bpf_trace_printk,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_error_report_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_suspend_resume,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_wakeup_source_activate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_wakeup_source_deactivate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pm_qos_add_request,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pm_qos_update_request,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pm_qos_remove_request,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pm_qos_update_target,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pm_qos_update_flags,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dev_pm_qos_add_request,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dev_pm_qos_update_request,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_dev_pm_qos_remove_request,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_guest_halt_poll_ns,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ipi_send_cpu,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__bpf_arch_pred_flush,100,5,3,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_exception,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_bulk_tx,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_redirect,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_redirect_err,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_cpumap_kthread,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_cpumap_enqueue,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_xdp_devmap_xmit,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mem_disconnect,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mem_connect,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_bpf_xdp_link_attach_failed,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_filemap_delete_from_page_cache,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_filemap_add_to_page_cache,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_filemap_get_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_filemap_map_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_filemap_fault,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_filemap_set_wb_err,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_file_check_and_advance_wb_err,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mark_victim,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_wake_reaper,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_start_task_reaping,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_finish_task_reaping,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_skip_task_reaping,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_page_cache_ra_unbounded,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_page_cache_ra_order,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_page_cache_sync_ra,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_page_cache_async_ra,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_lru_insertion,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_lru_activate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_kswapd_sleep,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_kswapd_wake,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_wakeup_kswapd,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_direct_reclaim_begin,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_direct_reclaim_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_lru_isolate,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_write_folio,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_reclaim_pages,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_lru_shrink_inactive,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_lru_shrink_active,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_node_reclaim_begin,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_node_reclaim_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_throttled,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_vmscan_kswapd_clear_hopeless,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_shrink_slab_start,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mm_shrink_slab_end,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_percpu_alloc_percpu,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_percpu_free_percpu,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_percpu_alloc_percpu_fail,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_percpu_create_chunk,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_percpu_destroy_chunk,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mmap_lock_start_locking,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mmap_lock_released,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_mmap_lock_acquire_returned,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_rss_stat,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_vm_unmapped_area,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_exit_mmap,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__sha256_blocks_x86,100,10,8,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_read_msr,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_write_msr,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_rdpmc,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pci_hp_event,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pcie_link_event,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pcie_ltssm_state_transition,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpu_frequency,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_pstate_sample,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpu_idle,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_cpu_idle_miss,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ma_op,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ma_read,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+binding,__SCK__tp_func_ma_write,100,9,7,srcu_delay_timer;srcu_invoke_callbacks,open; no admission,paired scoped discovery; operands and attributes identical
+scope,__device_links_supplier_defer_sync,100,,,,,both source queries
+scope,__ebpfos_callback_161,100,,,,,both source queries
+scope,__ebpfos_callback_163,100,,,,,both source queries
+scope,__ebpfos_callback_195,100,,,,,both source queries
+scope,__ebpfos_callback_357,100,,,,,both source queries
+scope,__ebpfos_callback_363,100,,,,,both source queries
+scope,__execmem_init,100,,,,,both source queries
+scope,__fput_deferred,100,,,,,both source queries
+scope,__ftrace_clear_event_pids,100,,,,,both source queries
+scope,__irq_domain_instantiate,100,,,,,both source queries
+scope,__percpu_counter_init_many,100,,,,,both source queries
+scope,__setup_irq,100,,,,,both source queries
+scope,__static_call_update,100,,,,,both source queries
+scope,__trace_eprobe_create,100,,,,,both source queries
+scope,acpi_fan_create_attributes,100,,,,,both source queries
+scope,acpi_mipi_init_crs_csi2_swnodes,100,,,,,both source queries
+scope,acpi_ns_initialize_devices,100,,,,,both source queries
+scope,acpi_os_predefined_override,100,,,,,both source queries
+scope,acpi_parse_mp_wake,100,,,,,both source queries
+scope,add_first_hash,100,,,,,both source queries
+scope,add_next_hash,100,,,,,both source queries
+scope,add_sysfs_param,100,,,,,both source queries
+scope,alloc_mnt_ns,100,,,,,both source queries
+scope,alloc_super,100,,,,,both source queries
+scope,alloc_workqueue_va,100,,,,,both source queries
+scope,alps_set_protocol,100,,,,,both source queries
+scope,amd_core_pmu_init,100,,,,,both source queries
+scope,amd_pstate_init,100,,,,,both source queries
+scope,bpf_dispatcher_change_prog,100,,,,,both source queries
+scope,bpf_probe_register,100,,,,,both source queries
+scope,bpf_probe_unregister,100,,,,,both source queries
+scope,bpf_prog_array_delete_safe,100,,,,,both source queries
+scope,bpf_prog_array_delete_safe_at,100,,,,,both source queries
+scope,bpf_raw_tp_link_release,100,,,,,both source queries
+scope,bpf_selem_free_list,100,,,,,both source queries
+scope,bpf_uprobe_multi_link_attach,100,,,,,both source queries
+scope,btf_check_all_metas,100,,,,,both source queries
+scope,bus_add_device,100,,,,,both source queries
+scope,bus_remove_device,100,,,,,both source queries
+scope,clear_ftrace_pids,100,,,,,both source queries
+scope,clockevents_register_device,100,,,,,both source queries
+scope,cpu_device_create,100,,,,,both source queries
+scope,dentry_name,100,,,,,both source queries
+scope,device_add_attrs,100,,,,,both source queries
+scope,device_create_groups_vargs,100,,,,,both source queries
+scope,device_initialize,100,,,,,both source queries
+scope,device_remove_attrs,100,,,,,both source queries
+scope,devm_kmalloc,100,,,,,both source queries
+scope,devm_krealloc,100,,,,,both source queries
+scope,event_pid_write,100,,,,,both source queries
+scope,fgraph_update_pid_func,100,,,,,both source queries
+scope,ftrace_graph_enable_direct,100,,,,,both source queries
+scope,ftrace_pid_follow_fork,100,,,,,both source queries
+scope,get_vma_name,100,,,,,both source queries
+scope,init_hw_perf_events,100,,,,,both source queries
+scope,init_srcu_struct_fields,100,,,,,both source queries
+scope,initcall_debug_enable,100,,,,,both source queries
+scope,intel_pmu_init,100,,,,,both source queries
+scope,intel_pstate_init,100,,,,,both source queries
+scope,perf_event_detach_bpf_prog,100,,,,,both source queries
+scope,perf_pmu_register,100,,,,,both source queries
+scope,perf_pmu_unregister,100,,,,,both source queries
+scope,pid_write,100,,,,,both source queries
+scope,platform_get_irq_affinity,100,,,,,both source queries
+scope,psmouse_apply_defaults,100,,,,,both source queries
+scope,psmouse_extensions,100,,,,,both source queries
+scope,rebuild_hashes,100,,,,,both source queries
+scope,register_ftrace_graph,100,,,,,both source queries
+scope,remove_vma,100,,,,,both source queries
+scope,sched_set_stop_task,100,,,,,both source queries
+scope,select_idle_routine,100,,,,,both source queries
+scope,serial8250_setup_port,100,,,,,both source queries
+scope,serial_core_register_port,100,,,,,both source queries
+scope,set_tracer_flag,100,,,,,both source queries
+scope,setup_arch,100,,,,,both source queries
+scope,sget,100,,,,,both source queries
+scope,sget_fc,100,,,,,both source queries
+scope,sha256_mod_init,100,,,,,both source queries
+scope,shrinker_register,100,,,,,both source queries
+scope,spectre_v2_apply_mitigation,100,,,,,both source queries
+scope,start_shepherd_timer,100,,,,,both source queries
+scope,subsys_register,100,,,,,both source queries
+scope,synaptics_detect,100,,,,,both source queries
+scope,sysfs_add_battery,100,,,,,both source queries
+scope,thermal_register_governor,100,,,,,both source queries
+scope,trace_event_follow_fork,100,,,,,both source queries
+scope,trace_event_reg,100,,,,,both source queries
+scope,tracepoint_probe_register,100,,,,,both source queries
+scope,tracepoint_probe_unregister,100,,,,,both source queries
+scope,tracepoint_update_call,100,,,,,both source queries
+scope,tracing_start_sched_switch,100,,,,,both source queries
+scope,tracing_stop_sched_switch,100,,,,,both source queries
+scope,trackpoint_detect,100,,,,,both source queries
+scope,trackpoint_disconnect,100,,,,,both source queries
+scope,tty_port_init,100,,,,,both source queries
+scope,tty_register_device_attr,100,,,,,both source queries
+scope,uart_register_driver,100,,,,,both source queries
+scope,unregister_ftrace_graph,100,,,,,both source queries
+scope,update_static_calls,100,,,,,both source queries
+scope,zlib_inflate,100,,,,,both source queries
+control,key cell,,,0,,pass,C++ span controls
+control,metadata,,,1,,pass,C++ span controls
+control,whole key,,,0,,pass,C++ span controls
+control,crossing,,,0,,pass,C++ span controls
+control,unknown destination,,,0,,pass,C++ span controls
+summary,candidate edges,374,3164,2416,748,,
+summary,existing compiler groups,86,,,,pass,
+summary,functions newly admitted,,,0,,,no KVM
+summary,unread definitions,,,21354,,closure withheld,
