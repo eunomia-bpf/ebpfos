@@ -1,0 +1,4 @@
+phase,function,resume_header,blocks,record_bytes,source_loops,pending_with_saved_phase,independently_verified,raw
+0,xattr_phase_0,capture,24,272,0,0,1,results/proto-xattr-phases-20261014-01
+1,xattr_phase_1,xattr_resolve_name.bb.5,18,272,0,1508,1,results/proto-xattr-phases-20261014-01
+2,xattr_phase_2,xattr_resolve_name.bb.8,15,272,0,20350,1,results/proto-xattr-phases-20261014-01

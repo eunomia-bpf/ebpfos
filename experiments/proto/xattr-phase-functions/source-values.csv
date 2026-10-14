@@ -1,0 +1,79 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-xattr-phases-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-xattr-phases-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-xattr-phases-20261014-01
+%capture.v3,"getelementptr i64, ptr %0, i64 1",results/proto-xattr-phases-20261014-01
+%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-xattr-phases-20261014-01
+%capture.v5,inttoptr i64 %capture.v4 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.0.v0,"getelementptr inbounds %struct.inode, ptr %capture.v2, i64 0, i32 1",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.0.v1,ptrtoint ptr %xattr_resolve_name.bb.0.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.0.v2,"call i64 @probe_read(i64 %xattr_resolve_name.bb.0.v1, i64 2, i64 0, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.0.v3,trunc i64 %xattr_resolve_name.bb.0.v2 to i16,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.0.v4,"and i16 %xattr_resolve_name.bb.0.v3, 8",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.0.v5,"icmp eq i16 %xattr_resolve_name.bb.0.v4, 0",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.1.v0,"getelementptr inbounds %struct.inode, ptr %capture.v2, i64 0, i32 5",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.1.v1,ptrtoint ptr %xattr_resolve_name.bb.1.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.1.v2,"call i64 @probe_read(i64 %xattr_resolve_name.bb.1.v1, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.1.v3,inttoptr i64 %xattr_resolve_name.bb.1.v2 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.1.v4,"icmp eq ptr %xattr_resolve_name.bb.1.v3, inttoptr (i64 4294991872 to ptr)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.1.v5,"select i1 %xattr_resolve_name.bb.1.v4, ptr inttoptr (i64 -5 to ptr), ptr inttoptr (i64 -95 to ptr), !prof !47",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v0,"getelementptr inbounds %struct.inode, ptr %capture.v2, i64 0, i32 6",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v1,ptrtoint ptr %xattr_resolve_name.bb.2.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v2,"call i64 @probe_read(i64 %xattr_resolve_name.bb.2.v1, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v3,inttoptr i64 %xattr_resolve_name.bb.2.v2 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v4,"getelementptr inbounds %struct.super_block, ptr %xattr_resolve_name.bb.2.v3, i64 0, i32 17",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v5,ptrtoint ptr %xattr_resolve_name.bb.2.v4 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v6,"call i64 @probe_read(i64 %xattr_resolve_name.bb.2.v5, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v7,inttoptr i64 %xattr_resolve_name.bb.2.v6 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.2.v8,"icmp eq ptr %xattr_resolve_name.bb.2.v7, null",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.3.v0,ptrtoint ptr %xattr_resolve_name.bb.2.v7 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.3.v1,"call i64 @probe_read(i64 %xattr_resolve_name.bb.3.v0, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.3.v2,inttoptr i64 %xattr_resolve_name.bb.3.v1 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.3.v3,"icmp eq ptr %xattr_resolve_name.bb.3.v2, null",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.4.v0,ptrtoint ptr %capture.v5 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.4.v1,"call i64 @probe_read(i64 %xattr_resolve_name.bb.4.v0, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.4.v2,inttoptr i64 %xattr_resolve_name.bb.4.v1 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v0,"phi ptr [ %xattr_resolve_name.bb.3.v2, %xattr_resolve_name.bb.4 ], [ %xattr_resolve_name.bb.14.v2, %source.edge.1 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v1,"phi ptr [ %xattr_resolve_name.bb.2.v7, %xattr_resolve_name.bb.4 ], [ %xattr_resolve_name.bb.5.v2, %source.edge.1 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v2,"getelementptr ptr, ptr %xattr_resolve_name.bb.5.v1, i64 1",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v3,"getelementptr inbounds %struct.xattr_handler, ptr %xattr_resolve_name.bb.5.v0, i64 0, i32 1",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v4,ptrtoint ptr %xattr_resolve_name.bb.5.v3 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v5,"call i64 @probe_read(i64 %xattr_resolve_name.bb.5.v4, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v6,inttoptr i64 %xattr_resolve_name.bb.5.v5 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.5.v7,"icmp eq ptr %xattr_resolve_name.bb.5.v6, null",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.6.v0,ptrtoint ptr %xattr_resolve_name.bb.5.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.6.v1,"call i64 @probe_read(i64 %xattr_resolve_name.bb.6.v0, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.6.v2,inttoptr i64 %xattr_resolve_name.bb.6.v1 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.7.v0,"phi ptr [ %xattr_resolve_name.bb.6.v2, %xattr_resolve_name.bb.6 ], [ %xattr_resolve_name.bb.5.v6, %xattr_resolve_name.bb.5 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.7.v1,ptrtoint ptr %xattr_resolve_name.bb.7.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.7.v2,"call i64 @probe_read(i64 %xattr_resolve_name.bb.7.v1, i64 1, i64 0, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.7.v3,trunc i64 %xattr_resolve_name.bb.7.v2 to i8,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.7.v4,"icmp eq i8 %xattr_resolve_name.bb.7.v3, 0",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v0,"phi i8 [ %xattr_resolve_name.bb.9.v4, %source.edge.2 ], [ %xattr_resolve_name.bb.7.v3, %xattr_resolve_name.bb.7 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v1,"phi ptr [ %xattr_resolve_name.bb.9.v1, %source.edge.2 ], [ %xattr_resolve_name.bb.7.v0, %xattr_resolve_name.bb.7 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v2,"phi ptr [ %xattr_resolve_name.bb.9.v0, %source.edge.2 ], [ %xattr_resolve_name.bb.4.v2, %xattr_resolve_name.bb.7 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v3,ptrtoint ptr %xattr_resolve_name.bb.8.v2 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v4,"call i64 @probe_read(i64 %xattr_resolve_name.bb.8.v3, i64 1, i64 0, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v5,trunc i64 %xattr_resolve_name.bb.8.v4 to i8,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.8.v6,"icmp eq i8 %xattr_resolve_name.bb.8.v5, %xattr_resolve_name.bb.8.v0",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.9.v0,"getelementptr i8, ptr %xattr_resolve_name.bb.8.v2, i64 1",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.9.v1,"getelementptr i8, ptr %xattr_resolve_name.bb.8.v1, i64 1",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.9.v2,ptrtoint ptr %xattr_resolve_name.bb.9.v1 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.9.v3,"call i64 @probe_read(i64 %xattr_resolve_name.bb.9.v2, i64 1, i64 0, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.9.v4,trunc i64 %xattr_resolve_name.bb.9.v3 to i8,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.9.v5,"icmp eq i8 %xattr_resolve_name.bb.9.v4, 0",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.10.v0,"phi ptr [ %xattr_resolve_name.bb.4.v2, %xattr_resolve_name.bb.7 ], [ %xattr_resolve_name.bb.9.v0, %xattr_resolve_name.bb.9 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.10.v1,"icmp eq ptr %xattr_resolve_name.bb.10.v0, null",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.11.v0,ptrtoint ptr %xattr_resolve_name.bb.10.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.11.v1,"call i64 @probe_read(i64 %xattr_resolve_name.bb.11.v0, i64 1, i64 0, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.11.v2,trunc i64 %xattr_resolve_name.bb.11.v1 to i8,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.11.v3,"icmp eq i8 %xattr_resolve_name.bb.11.v2, 0",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.11.v4,"xor i1 %xattr_resolve_name.bb.5.v7, %xattr_resolve_name.bb.11.v3",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.13.v0,ptrtoint ptr %capture.v5 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.13.v1,ptrtoint ptr %xattr_resolve_name.bb.10.v0 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.14.v0,ptrtoint ptr %xattr_resolve_name.bb.5.v2 to i64,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.14.v1,"call i64 @probe_read(i64 %xattr_resolve_name.bb.14.v0, i64 8, i64 1, i64 0)",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.14.v2,inttoptr i64 %xattr_resolve_name.bb.14.v1 to ptr,results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.14.v3,"icmp eq ptr %xattr_resolve_name.bb.14.v2, null",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.15.v0,"phi ptr [ %xattr_resolve_name.bb.5.v0, %xattr_resolve_name.bb.13 ], [ inttoptr (i64 -95 to ptr), %xattr_resolve_name.bb.2 ], [ %xattr_resolve_name.bb.1.v5, %xattr_resolve_name.bb.1 ], [ inttoptr (i64 -95 to ptr), %xattr_resolve_name.bb.3 ], [ inttoptr (i64 -95 to ptr), %xattr_resolve_name.bb.14 ], [ inttoptr (i64 -22 to ptr), %xattr_resolve_name.bb.12 ]",results/proto-xattr-phases-20261014-01
+%xattr_resolve_name.bb.15.v1,ptrtoint ptr %xattr_resolve_name.bb.15.v0 to i64,results/proto-xattr-phases-20261014-01

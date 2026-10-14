@@ -1,0 +1,4 @@
+stage,raw,outcome
+preflight,results/proto-xattr-phases-20261014-preflight/,All three BPF forms and native body emit successfully; no KVM
+separate native and BPF KVM,results/proto-xattr-phases-20261014-01,"302 original calls and 604 compiled comparisons; identical results, ordered source effects and all saved record words at every pending/completed return"
+report correction,results/proto-xattr-phases-20261014-01,Initial report assumed earlier WK loop_bound label; captured current row is verifier_limit. Accept either selected class; raw verdicts and all executable bytes unchanged

@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_phases,cases,reads,writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,2,296,1000000,1,19,19,0,0,0,0,0,0,0,0,infinite loop detected at insn 123,results/proto-xattr-phases-20261014-01
+1,0,512,2615,274848,272,28,2,0,710,1000000,1,55,55,1,0,302,50264,152,21858,2200,0,,results/proto-xattr-phases-20261014-01
+2,0,755,3941,274848,272,28,2,0,1089,1000000,1,80,80,1,3,302,50264,152,21858,2200,0,,results/proto-xattr-phases-20261014-01

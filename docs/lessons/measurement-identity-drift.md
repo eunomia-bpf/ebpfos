@@ -12,6 +12,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [attribute resume-phase prototype/CSVs](../../experiments/proto/xattr-phase-functions/README.md)
+initially carries the earlier selection's `loop_bound` label into its report
+assertion. The captured WK181433Z row actually says `verifier_limit`, while
+the separate private uncut fixture rejects as an infinite loop. Both failure
+classes are in scope. Correct only the report assumption, preserve both actual
+verdicts and compare the two compiled forms within the same KVM recipe.
+`results/proto-xattr-phases-20261014-01/report-first.log.gz` retains the failed
+readback; all302/604 native/compiled results were already complete and no
+executable changes or guest rerun follow from that correction.
+
 The [October 13 joined preparation readback/CSV](../history/wk-runs/wk-20261013T140427Z-load-preparation.md)
 first uses the post-transformation `source-functions.tsv.gz` as its original
 cohort. That file already contains 661 auxiliaries: 21,626 entries, rather

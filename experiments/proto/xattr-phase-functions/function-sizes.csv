@@ -1,0 +1,7 @@
+variant,function,bpf_slots,bytes,external_default_visibility,record_bytes,raw
+0,xattr_resolve_step,158,1264,1,48,results/proto-xattr-phases-20261014-01
+1,xattr_resolve_step,208,1664,1,272,results/proto-xattr-phases-20261014-01
+2,xattr_resolve_step,18,144,1,272,results/proto-xattr-phases-20261014-01
+2,xattr_phase_1,139,1112,1,272,results/proto-xattr-phases-20261014-01
+2,xattr_phase_0,195,1560,1,272,results/proto-xattr-phases-20261014-01
+2,xattr_phase_2,99,792,1,272,results/proto-xattr-phases-20261014-01
