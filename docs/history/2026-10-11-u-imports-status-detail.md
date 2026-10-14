@@ -567,3 +567,32 @@ controls and four core/caller originals checked together; bitmap430/433
 retain admission, allocator nullable md_blocks60 and outer restart53 remain.
 NULL/undersized callers reject;768 host indexed calls and existing suites
 pass. One scoped recovery, annotations+0/total1; WK closure credit pending.
+
+## Archived narrative (before the 2026-10-14 sixteenth condense)
+
+[Constructor call effects/CSV](mapped-construction-20261013.md): exact helper
+writes now retain sequential field values at actual-storage constructor calls.
+67 call controls plus36 effects/26 returned/25 existing controls pass;2048
+complete fixture records match separate native Linux. One scoped allocator
+pair retains nullable md_blocks arithmetic63/60 processed and outer restart
+40/53 processed. Both original constructor guarantees remain unresolved;
+writer/nullability tables stay exact. Gains0, annotations+0/total1. Registration
+is parked; allocator846/845 BusyBox blockers remain the only U priority.
+
+[Buffer registration/CSV](buffer-registration-20261013.md): kernel f99b9b3df
+moves the existing family to the common hook with the same syscall-only
+filter. Paired KVM init changes -E2BIG to0;12 syscall services execute and12
+raw-tracepoint calls reject at the intended permission check. No budgets,
+descriptors or annotations change. Current native binding admits romsignature26
+on both images; linked PCI reaches loop157/165 processed, xstate still cannot
+open unresolved __raw_xsave_addr. Core allocator nullable md_blocks and caller
+restart remain. Image de9f4517e75f is available for WK; containing credit pending.
+
+Current work follows the [declared native stage](../../docs/native-set.md#assembly-in-this-stage):
+U owns source nullability, every-writer/phase facts and valid arguments in the
+eBPF logic above the declared functions. Remaining CPU assembly boundaries
+follow that page; existing CPU operations and the measurements below remain.
+The CPU arithmetic repair `c16434c57` reused the landed GS addition and
+added zero KOperation descriptors. The scope change itself added no execution
+or annotation.
+
