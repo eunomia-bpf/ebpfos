@@ -1,5 +1,14 @@
 # Canonical inputs disappeared from /tmp
 
+SC's [writer follow-up/CSV](../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md)
+also loses the completed `144219Z/assembly.bc` path before its scoped index
+reader opens it (exit 2). The separate canonical fallback finds zero candidate
+stores among 3,972 present names, with 127 absent; it is not an exact-input
+comparison. The interrupted alias reader produces no result. Commands and
+both outcomes remain compressed in `results/sc-write-ledger-followup-20261014/`.
+Published derivatives need an open descriptor through their consumers;
+the durable canonical cohort cannot silently replace one that retired.
+
 The [SC native-prototype check/CSV](../../experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
 reads nineteen APIC calls successfully before WK retires its prepared module.
 The later baseline reader returns 2 because that path is gone; the candidate

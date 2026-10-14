@@ -1,210 +1,542 @@
-record,group,size,function,core_reach,image_reach,busybox_reach,sites,data_spans_accepted,newly_admitted
-group,unattributed_memory_writes,75,,1581,14887,852,,,0
-root,unattributed_memory_writes,75,__dentry_kill,,,,,,0
-root,unattributed_memory_writes,75,__do_fault,,,,,,0
-root,unattributed_memory_writes,75,__fput,,,,,,0
-root,unattributed_memory_writes,75,__fs_parse,,,,,,0
-root,unattributed_memory_writes,75,__get_unmapped_area,,,,,,0
-root,unattributed_memory_writes,75,__lookup_slow,,,,,,0
-root,unattributed_memory_writes,75,__ns_ref_active_get,,,,,,0
-root,unattributed_memory_writes,75,__ns_ref_active_put,,,,,,0
-root,unattributed_memory_writes,75,__smp_call_single_queue,,,,,,0
-root,unattributed_memory_writes,75,__split_vma,,,,,,0
-root,unattributed_memory_writes,75,__vfs_getxattr,,,,,,0
-root,unattributed_memory_writes,75,__wake_up_common,,,,,,0
-root,unattributed_memory_writes,75,activate_task,,,,,,0
-root,unattributed_memory_writes,75,alloc_fs_context,,,,,,0
-root,unattributed_memory_writes,75,alloc_inode,,,,,,0
-root,unattributed_memory_writes,75,anon_pipe_read,,,,,,0
-root,unattributed_memory_writes,75,anon_pipe_write,,,,,,0
-root,unattributed_memory_writes,75,bprm_execve,,,,,,0
-root,unattributed_memory_writes,75,d_path,,,,,,0
-root,unattributed_memory_writes,75,d_same_name,,,,,,0
-root,unattributed_memory_writes,75,destroy_inode,,,,,,0
-root,unattributed_memory_writes,75,do_new_mount,,,,,,0
-root,unattributed_memory_writes,75,do_output_char,,,,,,0
-root,unattributed_memory_writes,75,do_splice_read,,,,,,0
-root,unattributed_memory_writes,75,dup_mmap,,,,,,0
-root,unattributed_memory_writes,75,evict,,,,,,0
-root,unattributed_memory_writes,75,file_tty_write,,,,,,0
-root,unattributed_memory_writes,75,filp_flush,,,,,,0
-root,unattributed_memory_writes,75,finish_dput,,,,,,0
-root,unattributed_memory_writes,75,finish_task_switch,,,,,,0
-root,unattributed_memory_writes,75,free_pipe_info,,,,,,0
-root,unattributed_memory_writes,75,handle_edge_irq,,,,,,0
-root,unattributed_memory_writes,75,inode_permission,,,,,,0
-root,unattributed_memory_writes,75,iput,,,,,,0
-root,unattributed_memory_writes,75,irq_chip_ack_parent,,,,,,0
-root,unattributed_memory_writes,75,iter_file_splice_write,,,,,,0
-root,unattributed_memory_writes,75,ktime_get,,,,,,0
-root,unattributed_memory_writes,75,ktime_get_update_offsets_now,,,,,,0
-root,unattributed_memory_writes,75,ktime_get_with_offset,,,,,,0
-root,unattributed_memory_writes,75,lookup_dcache,,,,,,0
-root,unattributed_memory_writes,75,lookup_fast,,,,,,0
-root,unattributed_memory_writes,75,lookup_one_qstr_excl,,,,,,0
-root,unattributed_memory_writes,75,n_tty_write,,,,,,0
-root,unattributed_memory_writes,75,new_slab,,,,,,0
-root,unattributed_memory_writes,75,notifier_call_chain,,,,,,0
-root,unattributed_memory_writes,75,notify_change,,,,,,0
-root,unattributed_memory_writes,75,perf_adjust_freq_unthr_context,,,,,,0
-root,unattributed_memory_writes,75,pick_link,,,,,,0
-root,unattributed_memory_writes,75,process_echoes,,,,,,0
-root,unattributed_memory_writes,75,ps2_do_sendbyte,,,,,,0
-root,unattributed_memory_writes,75,psmouse_try_protocol,,,,,,0
-root,unattributed_memory_writes,75,put_fs_context,,,,,,0
-root,unattributed_memory_writes,75,remove_vma,,,,,,0
-root,unattributed_memory_writes,75,sched_cgroup_fork,,,,,,0
-root,unattributed_memory_writes,75,sched_exec,,,,,,0
-root,unattributed_memory_writes,75,serial8250_default_handle_irq,,,,,,0
-root,unattributed_memory_writes,75,serial8250_handle_irq_locked,,,,,,0
-root,unattributed_memory_writes,75,serial8250_modem_status,,,,,,0
-root,unattributed_memory_writes,75,serial8250_tx_chars,,,,,,0
-root,unattributed_memory_writes,75,serio_interrupt,,,,,,0
-root,unattributed_memory_writes,75,set_task_cpu,,,,,,0
-root,unattributed_memory_writes,75,special_mapping_fault,,,,,,0
-root,unattributed_memory_writes,75,splice_from_pipe_next,,,,,,0
-root,unattributed_memory_writes,75,touch_atime,,,,,,0
-root,unattributed_memory_writes,75,try_to_wake_up,,,,,,0
-root,unattributed_memory_writes,75,ttwu_do_activate,,,,,,0
-root,unattributed_memory_writes,75,tty_wakeup,,,,,,0
-root,unattributed_memory_writes,75,vfs_get_tree,,,,,,0
-root,unattributed_memory_writes,75,vfs_getattr_nosec,,,,,,0
-root,unattributed_memory_writes,75,vfs_parse_fs_param,,,,,,0
-root,unattributed_memory_writes,75,vfs_read,,,,,,0
-root,unattributed_memory_writes,75,vfs_readlink,,,,,,0
-root,unattributed_memory_writes,75,vfs_write,,,,,,0
-root,unattributed_memory_writes,75,wake_up_new_task,,,,,,0
-root,unattributed_memory_writes,75,wakeup_preempt,,,,,,0
-group,parameter_flow;unattributed_memory_writes,12,,1577,14851,839,,,0
-root,parameter_flow;unattributed_memory_writes,12,__common_interrupt,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,__handle_irq_event_percpu,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,__sched_balance_update_blocked_averages,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,attach_entity_load_avg,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,dequeue_entities,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,enqueue_task_fair,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,handle_softirqs,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,ps2_interrupt,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,put_prev_task_fair,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,set_next_task_fair,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,splice_direct_to_actor,,,,,,0
-root,parameter_flow;unattributed_memory_writes,12,task_tick_fair,,,,,,0
-group,memory_flow;missing_btf_prototype;no_function_targets,10,,1577,14853,841,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,__uart_start,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,call_proc_get_link,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,chrdev_open,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,direct_file_splice_eof,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,direct_splice_actor,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,dl_server_start,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,filename_symlinkat,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,kobj_lookup,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,sched_tick,,,,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets,10,serial8250_interrupt,,,,,,0
-group,no_function_targets;unattributed_memory_writes,9,,1577,14853,840,,,0
-root,no_function_targets;unattributed_memory_writes,9,__d_alloc,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,__mark_inode_dirty,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,__traverse_mounts,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,complete_walk,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,dentry_unlink_inode,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,link_path_walk,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,serial8250_start_tx,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,special_mapping_close,,,,,,0
-root,no_function_targets;unattributed_memory_writes,9,sync_lazytime,,,,,,0
-group,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,,1577,14851,839,,,0
-root,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,__flush_smp_call_function_queue,,,,,,0
-root,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,__hrtimer_run_queues,,,,,,0
-root,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,call_timer_fn,,,,,,0
-group,parameter_flow,3,,2,4,4,,,0
-root,parameter_flow,3,d_walk,,,,,,0
-root,parameter_flow,3,folio_batch_move_lru,,,,,,0
-root,parameter_flow,3,vfs_parse_monolithic_sep,,,,,,0
-group,parameter_flow;unattributed_memory_writes;unresolved_field_write;unresolved_value,2,,1577,14851,839,,,0
-root,parameter_flow;unattributed_memory_writes;unresolved_field_write;unresolved_value,2,rcu_core,,,,,,0
-root,parameter_flow;unattributed_memory_writes;unresolved_field_write;unresolved_value,2,task_work_run,,,,,,0
-group,missing_btf_prototype;no_function_targets;parameter_flow,1,,0,1,1,,,0
-root,missing_btf_prototype;no_function_targets;parameter_flow,1,ret_from_fork,,,,,,0
-group,no_function_targets;unattributed_memory_writes;unresolved_field_write,1,,1577,14851,839,,,0
-root,no_function_targets;unattributed_memory_writes;unresolved_field_write,1,clockevents_program_event,,,,,,0
-group,memory_flow;missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,,0,15,7,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,mmap_region,,,,,,0
-group,memory_flow;missing_btf_prototype;no_function_targets;parameter_flow,1,,1577,14851,839,,,0
-root,memory_flow;missing_btf_prototype;no_function_targets;parameter_flow,1,do_dentry_open,,,,,,0
-group,missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,,1577,14852,840,,,0
-root,missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,__follow_mount_rcu,,,,,,0
-group,memory_flow;mutable_memory;parameter_flow;unattributed_memory_writes;unresolved_value,1,,1577,14851,839,,,0
-root,memory_flow;mutable_memory;parameter_flow;unattributed_memory_writes;unresolved_value,1,i_callback,,,,,,0
-group,missing_btf_prototype;no_function_targets;parameter_flow;unclosed_callback_storage,1,,0,8,2,,,0
-root,missing_btf_prototype;no_function_targets;parameter_flow;unclosed_callback_storage,1,i8042_handle_data,,,,,,0
-greedy group,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,942,,1609,15056,856,,,0
-greedy group,unavailable body or binding,242,,1578,14857,839,,,0
-greedy group,call_structure: recursive call,5,,1577,14862,839,,,0
-greedy group,unresolved indirect source edge,1,,1577,14851,839,,,0
-writer priority,unmapped_code_residence,,pcpu_block_update,1580,14857,845,13,,0
-writer priority,unmapped_code_residence,,vma_interval_tree_augment_rotate,1577,14857,845,2,,0
-writer priority,unmapped_code_residence,,pcpu_next_md_free_region,1580,14856,844,6,,0
-writer priority,unmapped_code_residence,,pcpu_chunk_refresh_hint,1579,14855,843,1,,0
-writer priority,opaque_call_memory_effect,,delay_loop,1585,14889,842,1,,0
-writer priority,opaque_indirect_memory_effect,,__const_udelay,1584,14884,842,1,,0
-writer priority,opaque_call_memory_effect,,mod_node_page_state,1584,14860,842,1,,0
-writer priority,unmapped_code_residence,,hrtimer_bases_first,1582,14856,842,2,,0
-writer priority,unmapped_code_residence,,__hrtimer_get_next_event,1581,14855,842,2,,0
-writer priority,unmapped_code_residence,,__anon_vma_interval_tree_augment_rotate,1579,14854,842,2,,0
-writer priority,unmapped_code_residence,,avg_vruntime,1579,14854,842,2,,0
-writer priority,unmapped_code_residence,,pcpu_chunk_relocate,1579,14854,842,2,,0
-writer priority,opaque_call_memory_effect;unmapped_code_residence,,copy_from_kernel_nofault,1578,14867,842,11,,0
-writer priority,unmapped_code_residence,,xattr_resolve_name,1577,14859,842,1,,0
-writer priority,unmapped_code_residence,,pcpu_block_refresh_hint,1577,14854,842,3,,0
-writer priority,unmapped_code_residence,,mtree_range_walk,1585,14871,841,8,,0
-writer priority,unmapped_code_residence,,mas_ascend,1584,14871,841,7,,0
-writer priority,opaque_call_memory_effect,,apic_mem_wait_icr_idle_timeout,1582,14868,841,1,,0
-writer priority,unmapped_code_residence,,mas_state_walk,1582,14866,841,11,,0
-writer priority,unmapped_code_residence,,mas_walk,1581,14867,841,18,,0
-writer priority,unmapped_code_residence,,rb_insert_color,1581,14863,841,9,,0
-writer priority,unmapped_code_residence,,mas_prev_setup,1580,14858,841,3,,0
-writer priority,unmapped_code_residence,,hrtimer_update_next_event,1580,14854,841,2,,0
-writer priority,opaque_call_memory_effect,,__default_send_IPI_dest_field,1579,14863,841,2,,0
-writer priority,unmapped_code_residence,,ktime_get_real_ts64,1579,14858,841,4,,0
-writer priority,unmapped_code_residence,,__bitmap_clear,1579,14856,841,2,,0
-writer priority,unmapped_code_residence,,min_vruntime_cb_rotate,1579,14854,841,10,,0
-writer priority,opaque_call_memory_effect,,kernel_init_pages,1579,14854,841,1,,0
-writer priority,opaque_call_memory_effect;unmapped_code_residence,,prep_compound_page,1579,14853,841,15,,0
-writer priority,opaque_call_memory_effect,,reusable_anon_vma,1579,14853,841,1,,0
-writer priority,unmapped_code_residence,,free_vmap_area_rb_augment_cb_rotate,1578,14853,841,2,,0
-writer priority,opaque_call_memory_effect;unmapped_code_residence,,rep_movs_alternative,1577,14901,841,13,,0
-writer priority,memory_intrinsic,,prepend,1577,14854,841,2,,0
-writer priority,unmapped_code_residence,,__ebpfos_callback_152,1577,14853,841,12,,0
-writer priority,unmapped_code_residence,,pcpu_next_fit_region,1577,14853,841,8,,0
-writer priority,unmapped_code_residence,,pcpu_block_update_hint_alloc,1577,14853,841,4,,0
-writer priority,opaque_call_memory_effect;unmapped_code_residence,,save_fpregs_to_fpstate,1577,14853,841,3,,0
-writer priority,opaque_call_memory_effect,,__put_unused_fd,1577,14853,841,2,,0
-writer priority,unmapped_code_residence,,d_flags_for_inode,1577,14853,841,2,,0
-writer priority,unmapped_code_residence,,vma_interval_tree_insert,1577,14853,841,2,,0
-writer priority,opaque_call_memory_effect,,__mod_zone_page_state,1586,14862,840,1,,0
-writer priority,unmapped_code_residence,,rb_erase,1582,14865,840,19,,0
-writer priority,memory_intrinsic;unmapped_code_residence,,rb_erase_linked,1580,14854,840,2,,0
-writer priority,unmapped_code_residence,,mas_next_node,1579,14860,840,8,,0
-writer priority,unmapped_code_residence,,__radix_tree_lookup,1579,14860,840,2,,0
-writer priority,unmapped_code_residence,,__file_ref_put_badval,1579,14853,840,1,,0
-writer priority,unmapped_code_residence,,__remove_hrtimer,1579,14853,840,1,,0
-writer priority,unmapped_code_residence,,mas_next_slot,1578,14859,840,34,,0
-writer priority,opaque_call_memory_effect;unmapped_code_residence,,__get_user_8,1578,14854,840,2,,0
-writer priority,opaque_call_memory_effect,,try_grab_folio,1578,14853,840,4,,0
-scoped writer,per-CPU allocation metadata,20,__is_kernel_percpu_address,,,,2,0,0
-scoped writer,per-CPU allocation metadata,20,free_percpu,,,,8,5,0
-scoped writer,per-CPU allocation metadata,20,pcpu_alloc_alloc_info,,,,4,2,0
-scoped writer,per-CPU allocation metadata,20,pcpu_alloc_noprof,,,,9,9,0
-scoped writer,per-CPU allocation metadata,20,pcpu_balance_workfn,,,,11,10,0
-scoped writer,per-CPU allocation metadata,20,pcpu_block_refresh_hint,,,,4,1,0
-scoped writer,per-CPU allocation metadata,20,pcpu_block_update,,,,13,0,0
-scoped writer,per-CPU allocation metadata,20,pcpu_block_update_hint_alloc,,,,17,13,0
-scoped writer,per-CPU allocation metadata,20,pcpu_build_alloc_info,,,,20,11,0
-scoped writer,per-CPU allocation metadata,20,pcpu_chunk_depopulated,,,,4,2,0
-scoped writer,per-CPU allocation metadata,20,pcpu_chunk_refresh_hint,,,,7,6,0
-scoped writer,per-CPU allocation metadata,20,pcpu_chunk_relocate,,,,6,4,0
-scoped writer,per-CPU allocation metadata,20,pcpu_dump_alloc_info,,,,1,0,0
-scoped writer,per-CPU allocation metadata,20,pcpu_embed_first_chunk,,,,2,0,0
-scoped writer,per-CPU allocation metadata,20,pcpu_free_area,,,,10,1,0
-scoped writer,per-CPU allocation metadata,20,pcpu_init_md_blocks,,,,12,6,0
-scoped writer,per-CPU allocation metadata,20,pcpu_next_fit_region,,,,8,0,0
-scoped writer,per-CPU allocation metadata,20,pcpu_next_md_free_region,,,,6,0,0
-scoped writer,per-CPU allocation metadata,20,pcpu_page_first_chunk,,,,3,2,0
-scoped writer,per-CPU allocation metadata,20,pcpu_setup_first_chunk,,,,31,26,0
+record,group,size,function,core_reach,image_reach,busybox_reach,sites,data_spans_accepted,newly_admitted,verdict
+group,unattributed_memory_writes,75,,1581,14887,852,,,0,
+group,parameter_flow+unattributed_memory_writes,12,,1577,14851,839,,,0,
+group,memory_flow+missing_btf_prototype+no_function_targets,11,,1577,14853,841,,,0,
+group,no_function_targets+unattributed_memory_writes,9,,1577,14853,840,,,0,
+group,parameter_flow+unattributed_memory_writes+unresolved_field_write,3,,1577,14851,839,,,0,
+group,parameter_flow,3,,2,4,4,,,0,
+group,parameter_flow+unattributed_memory_writes+unresolved_field_write+unresolved_value,2,,1577,14851,839,,,0,
+group,missing_btf_prototype+no_function_targets+parameter_flow,1,,0,1,1,,,0,
+group,no_function_targets+unattributed_memory_writes+unresolved_field_write,1,,1577,14851,839,,,0,
+group,memory_flow+missing_btf_prototype+no_function_targets+unattributed_memory_writes,1,,0,15,7,,,0,
+group,memory_flow+missing_btf_prototype+no_function_targets+parameter_flow,1,,1577,14851,839,,,0,
+group,missing_btf_prototype+no_function_targets+unattributed_memory_writes,1,,1577,14852,840,,,0,
+group,memory_flow+missing_btf_prototype+mutable_memory+parameter_flow+unattributed_memory_writes+unresolved_value,1,,1577,14851,839,,,0,
+group,missing_btf_prototype+no_function_targets+parameter_flow+unclosed_callback_storage,1,,0,8,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,___slab_alloc,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__alloc_frozen_pages_noprof,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,__common_interrupt,0,2,1,,,0,
+root,no_function_targets+unattributed_memory_writes,,__d_alloc,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__dentry_kill,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__do_fault,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__enqueue_entity,1577,14852,840,,,0,
+root,parameter_flow+unattributed_memory_writes+unresolved_field_write,,__flush_smp_call_function_queue,1577,14851,839,,,0,
+root,missing_btf_prototype+no_function_targets+unattributed_memory_writes,,__follow_mount_rcu,1577,14852,840,,,0,
+root,unattributed_memory_writes,,__fput,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__fput_deferred,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__fs_parse,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__get_unmapped_area,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__get_user_pages,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,__handle_irq_event_percpu,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes+unresolved_field_write,,__hrtimer_run_queues,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__i8042_command,0,18,3,,,0,
+root,unattributed_memory_writes,,__lookup_slow,1577,14851,839,,,0,
+root,no_function_targets+unattributed_memory_writes,,__mark_inode_dirty,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__mmdrop,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__ns_ref_active_get,1577,14855,840,,,0,
+root,unattributed_memory_writes,,__ns_ref_active_put,1577,14855,840,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__pmd_alloc,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__pud_alloc,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__put_cred,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,__sched_balance_update_blocked_averages,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__send_signal_locked,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__set_task_comm,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__smp_call_single_queue,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__split_vma,0,58,21,,,0,
+root,no_function_targets+unattributed_memory_writes,,__traverse_mounts,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,__uart_start,0,17,4,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__update_load_avg_blocked_se,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__update_load_avg_cfs_rq,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__update_load_avg_se,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__vfs_getxattr,1577,14854,841,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__vm_enough_memory,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__vma_start_exclude_readers,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__vmap_pages_range_noflush,1577,14851,839,,,0,
+root,unattributed_memory_writes,,__wake_up_common,1578,14855,840,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,__x64_sys_fcntl,0,3,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__x64_sys_newuname,0,3,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__x64_sys_prctl,0,3,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,__x64_sys_prlimit64,0,3,1,,,0,
+root,types: unmaterialized native function address,,_install_special_mapping,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,acct_arg_size,1577,14851,839,,,0,
+root,unattributed_memory_writes,,activate_task,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,alloc_bprm,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,alloc_empty_file,1577,14851,839,,,0,
+root,unattributed_memory_writes,,alloc_fs_context,1577,14851,839,,,0,
+root,unattributed_memory_writes,,alloc_inode,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,alloc_vfsmnt,1577,14851,839,,,0,
+root,unattributed_memory_writes,,anon_pipe_read,1577,14851,839,,,0,
+root,unattributed_memory_writes,,anon_pipe_write,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,arch_scale_freq_tick,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,attach_entity_load_avg,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,attach_recursive_mnt,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,begin_new_exec,0,4,2,,,0,
+root,unattributed_memory_writes,,bprm_execve,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,call_function_single_prep_ipi,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,call_proc_get_link,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes+unresolved_field_write,,call_timer_fn,0,6,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,cap_bprm_creds_from_file,0,5,3,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,cap_capable,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,chrdev_open,1577,14851,839,,,0,
+root,no_function_targets+unattributed_memory_writes+unresolved_field_write,,clockevents_program_event,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,commit_creds,1577,14851,839,,,0,
+root,no_function_targets+unattributed_memory_writes,,complete_walk,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,copy_page_range,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,copy_thread,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,create_init_stack_vma,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,d_alloc_parallel,1577,14851,839,,,0,
+root,unattributed_memory_writes,,d_path,1577,14851,839,,,0,
+root,unattributed_memory_writes,,d_same_name,1577,14852,840,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,d_splice_alias_ops,1577,14851,839,,,0,
+root,parameter_flow,,d_walk,0,1,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,delayed_put_task_struct,1577,14851,839,,,0,
+root,no_function_targets+unattributed_memory_writes,,dentry_unlink_inode,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,dequeue_entities,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,dequeue_task_fair,1577,14851,839,,,0,
+root,unattributed_memory_writes,,destroy_inode,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,detach_if_pending,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,direct_file_splice_eof,0,11,4,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,direct_splice_actor,0,9,3,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,dl_server_start,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets+parameter_flow,,do_dentry_open,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,do_exit,1577,14851,839,,,0,
+root,unattributed_memory_writes,,do_new_mount,1577,14851,839,,,0,
+root,unattributed_memory_writes,,do_output_char,0,22,3,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,do_sendfile,0,5,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,do_splice_direct_actor,0,1,1,,,0,
+root,unattributed_memory_writes,,do_splice_read,0,16,6,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,do_task_dead,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,do_wait,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,dup_mm_exe_file,1577,14851,839,,,0,
+root,unattributed_memory_writes,,dup_mmap,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,enqueue_task_fair,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,enqueue_timer,1577,14851,839,,,0,
+root,unattributed_memory_writes,,evict,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,exec_mmap,0,5,3,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,exit_mmap,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,exit_tasks_rcu_finish,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,exit_tasks_rcu_start,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,expand_files,1577,14851,839,,,0,
+root,unattributed_memory_writes,,file_tty_write,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,filemap_map_pages,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,filename_symlinkat,0,12,2,,,0,
+root,unattributed_memory_writes,,filp_flush,1577,14851,839,,,0,
+root,unattributed_memory_writes,,finish_dput,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,finish_fault,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,finish_rcuwait,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,finish_swait,1577,14851,839,,,0,
+root,unattributed_memory_writes,,finish_task_switch,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,finish_wait,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,folio_activate,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,folio_add_lru_vma,1577,14851,839,,,0,
+root,parameter_flow,,folio_batch_move_lru,2,2,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,fpregs_mark_activate,0,41,6,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,fpu_clone,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,free_pages,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,free_percpu,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,free_pgd_range,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,free_pid,1577,14851,839,,,0,
+root,unattributed_memory_writes,,free_pipe_info,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,free_slab,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,get_sigframe,0,38,4,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,get_signal,0,37,3,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,gup_vma_lookup,1577,14851,839,,,0,
+root,unattributed_memory_writes,,handle_edge_irq,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,handle_softirqs,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,hrtimer_run_queues,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,hrtimer_setup,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,hrtimer_try_to_cancel,1577,14851,839,,,0,
+root,missing_btf_prototype+no_function_targets+parameter_flow+unclosed_callback_storage,,i8042_handle_data,0,8,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,i8042_interrupt,0,5,1,,,0,
+root,memory_flow+missing_btf_prototype+mutable_memory+parameter_flow+unattributed_memory_writes+unresolved_value,,i_callback,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,init_dl_entity,1577,14851,839,,,0,
+root,unattributed_memory_writes,,inode_permission,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,inode_set_ctime_to_ts,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,inode_wait_for_writeback,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,input_set_capability,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,insert_vm_struct,1577,14851,839,,,0,
+root,unattributed_memory_writes,,iput,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,irq_can_handle_pm,1577,14851,839,,,0,
+root,unattributed_memory_writes,,irq_chip_ack_parent,1577,14852,840,,,0,
+root,unattributed_memory_writes,,iter_file_splice_write,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kernel_clone,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kernfs_dop_revalidate,0,10,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kfree,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kick_pool,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kill_fasync,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kmem_cache_alloc_from_sheaf_noprof,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kmem_cache_alloc_lru_noprof,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kmem_cache_alloc_node_noprof,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kmem_cache_alloc_noprof,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kmem_cache_free,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,kobj_lookup,1577,14851,839,,,0,
+root,unattributed_memory_writes,,ktime_get,1579,14856,840,,,0,
+root,unattributed_memory_writes,,ktime_get_update_offsets_now,1577,14852,840,,,0,
+root,unattributed_memory_writes,,ktime_get_with_offset,1579,14862,840,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,kvfree_call_rcu,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,ldsem_down_read,1577,14851,839,,,0,
+root,no_function_targets+unattributed_memory_writes,,link_path_walk,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,lock_mm_and_find_vma,0,3,1,,,0,
+root,unattributed_memory_writes,,lookup_dcache,1577,14851,839,,,0,
+root,unattributed_memory_writes,,lookup_fast,1577,14851,839,,,0,
+root,unattributed_memory_writes,,lookup_one_qstr_excl,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,lru_activate,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,lru_add,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,lru_add_drain_cpu,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,map_anon_folio_pte_pf,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,may_expand_vm,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,memfd_check_seals_mmap,0,15,7,,,0,
+root,types: unmaterialized native function address,,memory_open,0,3,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,mmap_read_lock_maybe_expand,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets+unattributed_memory_writes,,mmap_region,0,15,7,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,mnt_warn_timestamp_expiry,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,mount_too_revealing,1577,14851,839,,,0,
+root,unattributed_memory_writes,,n_tty_write,0,7,1,,,0,
+root,unattributed_memory_writes,,new_slab,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,note_interrupt,1577,14851,839,,,0,
+root,unattributed_memory_writes,,notifier_call_chain,1577,14851,839,,,0,
+root,unattributed_memory_writes,,notify_change,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,override_release,0,6,2,,,0,
+root,unattributed_memory_writes,,perf_adjust_freq_unthr_context,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,perf_event_comm,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,perf_event_exit_task_context,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,perf_event_namespaces,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,perf_event_task,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,pgd_alloc,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,pgd_free,1577,14851,839,,,0,
+root,unattributed_memory_writes,,pick_link,1577,14851,839,,,0,
+root,types: unmaterialized native function address,,pick_next_task_fair,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,pidfs_free_pid,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,pmd_install,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,prepare_to_swait_event,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,prepare_to_wait_event,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,proc_evict_inode,0,8,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,proc_pid_instantiate,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,proc_pid_lookup,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,proc_pid_permission,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,proc_pident_lookup,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,proc_self_get_link,0,9,1,,,0,
+root,types: unmaterialized native function address,,proc_tgid_base_lookup,1577,14851,839,,,0,
+root,unattributed_memory_writes,,process_echoes,0,19,2,,,0,
+root,unattributed_memory_writes,,ps2_do_sendbyte,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,ps2_interrupt,0,30,5,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,psmouse_apply_defaults,0,27,4,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,psmouse_pre_receive_byte,0,28,5,,,0,
+root,unattributed_memory_writes,,psmouse_try_protocol,0,27,4,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,pte_alloc_one,1577,14851,839,,,0,
+root,unattributed_memory_writes,,put_fs_context,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,put_prev_task_fair,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,put_task_struct_rcu_user,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,queued_spin_lock_slowpath,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,raise_softirq,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes+unresolved_field_write+unresolved_value,,rcu_core,0,10,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,rcu_gp_fqs_loop,0,4,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,rcu_note_context_switch,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,rcu_sched_clock_irq,1577,14851,839,,,0,
+root,unattributed_memory_writes,,remove_vma,1577,14851,839,,,0,
+root,missing_btf_prototype+no_function_targets+parameter_flow,,ret_from_fork,0,1,1,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,run_timer_softirq,0,5,1,,,0,
+root,unattributed_memory_writes,,sched_cgroup_fork,1577,14851,839,,,0,
+root,unattributed_memory_writes,,sched_exec,1577,14851,839,,,0,
+root,types: unmaterialized native function address,,sched_fork,1577,14851,839,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,sched_tick,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,schedule_timeout,1577,14851,839,,,0,
+root,unattributed_memory_writes,,serial8250_default_handle_irq,0,29,1,,,0,
+root,unattributed_memory_writes,,serial8250_handle_irq_locked,0,32,3,,,0,
+root,memory_flow+missing_btf_prototype+no_function_targets,,serial8250_interrupt,0,24,1,,,0,
+root,unattributed_memory_writes,,serial8250_modem_status,0,37,4,,,0,
+root,no_function_targets+unattributed_memory_writes,,serial8250_start_tx,0,24,1,,,0,
+root,unattributed_memory_writes,,serial8250_tx_chars,1577,14851,839,,,0,
+root,unattributed_memory_writes,,serio_interrupt,0,42,7,,,0,
+root,parameter_flow+unattributed_memory_writes,,set_next_task_fair,1577,14851,839,,,0,
+root,unattributed_memory_writes,,set_task_cpu,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,shmem_get_folio_gfp,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,shmem_init_fs_context,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,shmem_mmap_prepare,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,shmem_parse_one,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,shmem_reserve_inode,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,shrink_dcache_tree,1577,14851,839,,,0,
+root,no_function_targets+unattributed_memory_writes,,special_mapping_close,1577,14853,840,,,0,
+root,unattributed_memory_writes,,special_mapping_fault,1577,14853,840,,,0,
+root,parameter_flow+unattributed_memory_writes,,splice_direct_to_actor,0,2,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,splice_folio_into_pipe,1577,14851,839,,,0,
+root,unattributed_memory_writes,,splice_from_pipe_next,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,switch_fpu_return,0,38,2,,,0,
+root,no_function_targets+unattributed_memory_writes,,sync_lazytime,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes,,task_tick_fair,1577,14851,839,,,0,
+root,parameter_flow+unattributed_memory_writes+unresolved_field_write+unresolved_value,,task_work_run,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,tlb_remove_table,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,tlb_table_flush,1577,14851,839,,,0,
+root,unattributed_memory_writes,,touch_atime,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,try_to_unlazy,1577,14851,839,,,0,
+root,unattributed_memory_writes,,try_to_wake_up,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,tsc_verify_tsc_adjust,1577,14851,839,,,0,
+root,unattributed_memory_writes,,ttwu_do_activate,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,ttwu_queue_wakelist,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,tty_kref_put,1577,14851,839,,,0,
+root,unattributed_memory_writes,,tty_wakeup,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,unwind_deferred_task_exit,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_curr_dl_se,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_dl_rq_load_avg,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_group_capacity,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_other_load_avgs,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_process_times,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_rt_rq_load_avg,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,update_se,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,uprobe_copy_process,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,vdso_fault,0,7,3,,,0,
+root,unattributed_memory_writes,,vfs_get_tree,1577,14851,839,,,0,
+root,unattributed_memory_writes,,vfs_getattr_nosec,0,28,5,,,0,
+root,unattributed_memory_writes,,vfs_parse_fs_param,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,vfs_parse_fs_param_source,1577,14851,839,,,0,
+root,parameter_flow,,vfs_parse_monolithic_sep,0,1,1,,,0,
+root,unattributed_memory_writes,,vfs_read,0,7,2,,,0,
+root,unattributed_memory_writes,,vfs_readlink,0,6,2,,,0,
+root,unattributed_memory_writes,,vfs_write,0,7,2,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,vm_unmapped_area,1577,14851,839,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,vms_complete_munmap_vmas,0,36,16,,,0,
+root,unresolved_symbol: unresolved extern or call binding,,wait_consider_task,1577,14851,839,,,0,
+root,unattributed_memory_writes,,wake_up_new_task,1577,14851,839,,,0,
+root,unattributed_memory_writes,,wakeup_preempt,1577,14851,839,,,0,
+writer,unmapped_code_residence,,pcpu_block_update,1580,14857,845,13,,0,
+writer,unmapped_code_residence,,vma_interval_tree_augment_rotate,1577,14857,845,2,,0,
+writer,unmapped_code_residence,,pcpu_next_md_free_region,1580,14856,844,6,,0,
+writer,unmapped_code_residence,,pcpu_chunk_refresh_hint,1579,14855,843,1,,0,
+writer,opaque_indirect_memory_effect,,__const_udelay,1584,14884,842,1,,0,
+writer,opaque_call_memory_effect,,mod_node_page_state,1584,14860,842,1,,0,
+writer,unmapped_code_residence,,hrtimer_bases_first,1582,14856,842,2,,0,
+writer,unmapped_code_residence,,__hrtimer_get_next_event,1581,14855,842,2,,0,
+writer,unmapped_code_residence,,__anon_vma_interval_tree_augment_rotate,1579,14854,842,2,,0,
+writer,unmapped_code_residence,,avg_vruntime,1579,14854,842,2,,0,
+writer,unmapped_code_residence,,pcpu_chunk_relocate,1579,14854,842,2,,0,
+writer,opaque_call_memory_effect+unmapped_code_residence,,copy_from_kernel_nofault,1578,14867,842,11,,0,
+writer,unmapped_code_residence,,xattr_resolve_name,1577,14859,842,1,,0,
+writer,unmapped_code_residence,,pcpu_block_refresh_hint,1577,14854,842,3,,0,
+writer,unmapped_code_residence,,mtree_range_walk,1585,14871,841,8,,0,
+writer,unmapped_code_residence,,mas_ascend,1584,14871,841,7,,0,
+writer,opaque_call_memory_effect,,apic_mem_wait_icr_idle_timeout,1582,14868,841,1,,0,
+writer,unmapped_code_residence,,mas_state_walk,1582,14866,841,11,,0,
+writer,unmapped_code_residence,,mas_walk,1581,14867,841,18,,0,
+writer,unmapped_code_residence,,rb_insert_color,1581,14863,841,9,,0,
+writer,unmapped_code_residence,,mas_prev_setup,1580,14858,841,3,,0,
+writer,unmapped_code_residence,,hrtimer_update_next_event,1580,14854,841,2,,0,
+writer,opaque_call_memory_effect,,__default_send_IPI_dest_field,1579,14863,841,2,,0,
+writer,unmapped_code_residence,,ktime_get_real_ts64,1579,14858,841,4,,0,
+writer,unmapped_code_residence,,__bitmap_clear,1579,14856,841,2,,0,
+writer,unmapped_code_residence,,min_vruntime_cb_rotate,1579,14854,841,10,,0,
+writer,opaque_call_memory_effect,,kernel_init_pages,1579,14854,841,1,,0,
+writer,opaque_call_memory_effect+unmapped_code_residence,,prep_compound_page,1579,14853,841,15,,0,
+writer,opaque_call_memory_effect,,reusable_anon_vma,1579,14853,841,1,,0,
+writer,unmapped_code_residence,,free_vmap_area_rb_augment_cb_rotate,1578,14853,841,2,,0,
+prior_112157Z_group,unattributed_memory_writes,75,,1581,14887,852,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__dentry_kill,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__do_fault,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__fput,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__fs_parse,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__get_unmapped_area,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__lookup_slow,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__ns_ref_active_get,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__ns_ref_active_put,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__smp_call_single_queue,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__split_vma,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__vfs_getxattr,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,__wake_up_common,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,activate_task,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,alloc_fs_context,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,alloc_inode,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,anon_pipe_read,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,anon_pipe_write,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,bprm_execve,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,d_path,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,d_same_name,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,destroy_inode,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,do_new_mount,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,do_output_char,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,do_splice_read,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,dup_mmap,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,evict,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,file_tty_write,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,filp_flush,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,finish_dput,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,finish_task_switch,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,free_pipe_info,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,handle_edge_irq,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,inode_permission,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,iput,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,irq_chip_ack_parent,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,iter_file_splice_write,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,ktime_get,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,ktime_get_update_offsets_now,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,ktime_get_with_offset,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,lookup_dcache,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,lookup_fast,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,lookup_one_qstr_excl,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,n_tty_write,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,new_slab,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,notifier_call_chain,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,notify_change,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,perf_adjust_freq_unthr_context,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,pick_link,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,process_echoes,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,ps2_do_sendbyte,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,psmouse_try_protocol,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,put_fs_context,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,remove_vma,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,sched_cgroup_fork,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,sched_exec,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,serial8250_default_handle_irq,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,serial8250_handle_irq_locked,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,serial8250_modem_status,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,serial8250_tx_chars,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,serio_interrupt,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,set_task_cpu,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,special_mapping_fault,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,splice_from_pipe_next,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,touch_atime,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,try_to_wake_up,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,ttwu_do_activate,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,tty_wakeup,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,vfs_get_tree,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,vfs_getattr_nosec,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,vfs_parse_fs_param,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,vfs_read,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,vfs_readlink,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,vfs_write,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,wake_up_new_task,,,,,,0,
+prior_112157Z_root,unattributed_memory_writes,75,wakeup_preempt,,,,,,0,
+prior_112157Z_group,parameter_flow;unattributed_memory_writes,12,,1577,14851,839,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,__common_interrupt,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,__handle_irq_event_percpu,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,__sched_balance_update_blocked_averages,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,attach_entity_load_avg,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,dequeue_entities,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,enqueue_task_fair,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,handle_softirqs,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,ps2_interrupt,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,put_prev_task_fair,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,set_next_task_fair,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,splice_direct_to_actor,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes,12,task_tick_fair,,,,,,0,
+prior_112157Z_group,memory_flow;missing_btf_prototype;no_function_targets,10,,1577,14853,841,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,__uart_start,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,call_proc_get_link,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,chrdev_open,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,direct_file_splice_eof,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,direct_splice_actor,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,dl_server_start,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,filename_symlinkat,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,kobj_lookup,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,sched_tick,,,,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets,10,serial8250_interrupt,,,,,,0,
+prior_112157Z_group,no_function_targets;unattributed_memory_writes,9,,1577,14853,840,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,__d_alloc,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,__mark_inode_dirty,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,__traverse_mounts,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,complete_walk,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,dentry_unlink_inode,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,link_path_walk,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,serial8250_start_tx,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,special_mapping_close,,,,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes,9,sync_lazytime,,,,,,0,
+prior_112157Z_group,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,,1577,14851,839,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,__flush_smp_call_function_queue,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,__hrtimer_run_queues,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes;unresolved_field_write,3,call_timer_fn,,,,,,0,
+prior_112157Z_group,parameter_flow,3,,2,4,4,,,0,
+prior_112157Z_root,parameter_flow,3,d_walk,,,,,,0,
+prior_112157Z_root,parameter_flow,3,folio_batch_move_lru,,,,,,0,
+prior_112157Z_root,parameter_flow,3,vfs_parse_monolithic_sep,,,,,,0,
+prior_112157Z_group,parameter_flow;unattributed_memory_writes;unresolved_field_write;unresolved_value,2,,1577,14851,839,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes;unresolved_field_write;unresolved_value,2,rcu_core,,,,,,0,
+prior_112157Z_root,parameter_flow;unattributed_memory_writes;unresolved_field_write;unresolved_value,2,task_work_run,,,,,,0,
+prior_112157Z_group,missing_btf_prototype;no_function_targets;parameter_flow,1,,0,1,1,,,0,
+prior_112157Z_root,missing_btf_prototype;no_function_targets;parameter_flow,1,ret_from_fork,,,,,,0,
+prior_112157Z_group,no_function_targets;unattributed_memory_writes;unresolved_field_write,1,,1577,14851,839,,,0,
+prior_112157Z_root,no_function_targets;unattributed_memory_writes;unresolved_field_write,1,clockevents_program_event,,,,,,0,
+prior_112157Z_group,memory_flow;missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,,0,15,7,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,mmap_region,,,,,,0,
+prior_112157Z_group,memory_flow;missing_btf_prototype;no_function_targets;parameter_flow,1,,1577,14851,839,,,0,
+prior_112157Z_root,memory_flow;missing_btf_prototype;no_function_targets;parameter_flow,1,do_dentry_open,,,,,,0,
+prior_112157Z_group,missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,,1577,14852,840,,,0,
+prior_112157Z_root,missing_btf_prototype;no_function_targets;unattributed_memory_writes,1,__follow_mount_rcu,,,,,,0,
+prior_112157Z_group,memory_flow;mutable_memory;parameter_flow;unattributed_memory_writes;unresolved_value,1,,1577,14851,839,,,0,
+prior_112157Z_root,memory_flow;mutable_memory;parameter_flow;unattributed_memory_writes;unresolved_value,1,i_callback,,,,,,0,
+prior_112157Z_group,missing_btf_prototype;no_function_targets;parameter_flow;unclosed_callback_storage,1,,0,8,2,,,0,
+prior_112157Z_root,missing_btf_prototype;no_function_targets;parameter_flow;unclosed_callback_storage,1,i8042_handle_data,,,,,,0,
+prior_112157Z_greedy group,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,942,,1609,15056,856,,,0,
+prior_112157Z_greedy group,unavailable body or binding,242,,1578,14857,839,,,0,
+prior_112157Z_greedy group,call_structure: recursive call,5,,1577,14862,839,,,0,
+prior_112157Z_greedy group,unresolved indirect source edge,1,,1577,14851,839,,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_block_update,1580,14857,845,13,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,vma_interval_tree_augment_rotate,1577,14857,845,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_next_md_free_region,1580,14856,844,6,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_chunk_refresh_hint,1579,14855,843,1,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,delay_loop,1585,14889,842,1,,0,
+prior_112157Z_writer priority,opaque_indirect_memory_effect,,__const_udelay,1584,14884,842,1,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,mod_node_page_state,1584,14860,842,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,hrtimer_bases_first,1582,14856,842,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__hrtimer_get_next_event,1581,14855,842,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__anon_vma_interval_tree_augment_rotate,1579,14854,842,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,avg_vruntime,1579,14854,842,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_chunk_relocate,1579,14854,842,2,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect;unmapped_code_residence,,copy_from_kernel_nofault,1578,14867,842,11,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,xattr_resolve_name,1577,14859,842,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_block_refresh_hint,1577,14854,842,3,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mtree_range_walk,1585,14871,841,8,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mas_ascend,1584,14871,841,7,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,apic_mem_wait_icr_idle_timeout,1582,14868,841,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mas_state_walk,1582,14866,841,11,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mas_walk,1581,14867,841,18,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,rb_insert_color,1581,14863,841,9,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mas_prev_setup,1580,14858,841,3,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,hrtimer_update_next_event,1580,14854,841,2,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,__default_send_IPI_dest_field,1579,14863,841,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,ktime_get_real_ts64,1579,14858,841,4,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__bitmap_clear,1579,14856,841,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,min_vruntime_cb_rotate,1579,14854,841,10,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,kernel_init_pages,1579,14854,841,1,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect;unmapped_code_residence,,prep_compound_page,1579,14853,841,15,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,reusable_anon_vma,1579,14853,841,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,free_vmap_area_rb_augment_cb_rotate,1578,14853,841,2,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect;unmapped_code_residence,,rep_movs_alternative,1577,14901,841,13,,0,
+prior_112157Z_writer priority,memory_intrinsic,,prepend,1577,14854,841,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__ebpfos_callback_152,1577,14853,841,12,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_next_fit_region,1577,14853,841,8,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,pcpu_block_update_hint_alloc,1577,14853,841,4,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect;unmapped_code_residence,,save_fpregs_to_fpstate,1577,14853,841,3,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,__put_unused_fd,1577,14853,841,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,d_flags_for_inode,1577,14853,841,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,vma_interval_tree_insert,1577,14853,841,2,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,__mod_zone_page_state,1586,14862,840,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,rb_erase,1582,14865,840,19,,0,
+prior_112157Z_writer priority,memory_intrinsic;unmapped_code_residence,,rb_erase_linked,1580,14854,840,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mas_next_node,1579,14860,840,8,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__radix_tree_lookup,1579,14860,840,2,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__file_ref_put_badval,1579,14853,840,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,__remove_hrtimer,1579,14853,840,1,,0,
+prior_112157Z_writer priority,unmapped_code_residence,,mas_next_slot,1578,14859,840,34,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect;unmapped_code_residence,,__get_user_8,1578,14854,840,2,,0,
+prior_112157Z_writer priority,opaque_call_memory_effect,,try_grab_folio,1578,14853,840,4,,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,__is_kernel_percpu_address,,,,2,0,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,free_percpu,,,,8,5,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_alloc_alloc_info,,,,4,2,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_alloc_noprof,,,,9,9,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_balance_workfn,,,,11,10,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_block_refresh_hint,,,,4,1,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_block_update,,,,13,0,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_block_update_hint_alloc,,,,17,13,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_build_alloc_info,,,,20,11,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_chunk_depopulated,,,,4,2,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_chunk_refresh_hint,,,,7,6,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_chunk_relocate,,,,6,4,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_dump_alloc_info,,,,1,0,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_embed_first_chunk,,,,2,0,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_free_area,,,,10,1,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_init_md_blocks,,,,12,6,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_next_fit_region,,,,8,0,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_next_md_free_region,,,,6,0,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_page_first_chunk,,,,3,2,0,
+prior_112157Z_scoped writer,per-CPU allocation metadata,20,pcpu_setup_first_chunk,,,,31,26,0,
+diagnostic,private storage alias proof,33,,,,,,,0,interrupted; module assembly nonempty; no result
+diagnostic,inbounds record-index refinement,4099,,,,,3972,,0,"canonical fallback; 3972 names present, 127 absent; zero candidate stores"
+diagnostic,closed dispatch ABI refinement,122,,,,,0,,0,saved WK reports contain zero unsupported dispatch sites
