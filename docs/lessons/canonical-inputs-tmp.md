@@ -207,3 +207,20 @@ retains the same source, native extracted function, executable sections and
 full histories. No new cohort or canonical copy is substituted. Raw successful
 runs are `results/rt-time-load-failure-20261013-01/` and
 `results/rt-time-load-failure-arrivals-regression-20261013-02/`.
+
+## Retired static library during exec-runtime preparation, 2026-10-14
+
+The [complete exec-input migration test/CSVs](../../experiments/rt-component-runtime/binprm-arrivals-analysis.md)
+finds the time runner still naming the retired
+`.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a`.
+Three host preparations stop during C++ linking, before KVM; raw
+`results/rt-binprm-arrivals-20261014-01/`,
+`results/rt-binprm-arrivals-regression-20261014-01/` and
+`results/rt-binprm-arrivals-wheel-regression-20261014-01/` retain the failures.
+The runner now defaults to the selected image's static library and records
+its resolved path and hash. The actual current library is a new input, not
+an asserted recovery of the deleted archive. Six separate native/eBPF guests
+pass; both preceding regressions preserve complete histories and all five
+component/runtime executable sections. Canonical inputs are reused in place.
+Failed private work is byte-verified in compressed archives before retirement
+after the analysis and CSVs are pushed.

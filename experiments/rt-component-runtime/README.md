@@ -1709,3 +1709,28 @@ python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --
 `--wheel-unit` is the existing option for a compressed selected-function unit;
 it also supplies the exec component's selected original. The published
 extractor command and retained schema controls are in the analysis.
+
+## Preserve complete exec inputs through replacement
+
+`run_time.py --binprm --arrivals` accepts incoming exec-limit requests while
+the entry set is closed, defers a reserved old-version call before execution,
+and retains the input through container migration, cancellation and partial
+publication rollback. The new generic compiled C `arrival_triplet` record
+preserves three scalar words: the stack pointer value, stack limit and two
+signed argument counts. The existing two-word record and interfaces keep
+their layouts. The original Linux function runs once after the same input
+selects the newly published version; error returns also complete once.
+
+[Analysis and nineteen CSVs](binprm-arrivals-analysis.md) retain six passing
+separate native/eBPF KVM guests, eight complete conserved inputs per primary
+guest, and both preceding exec-layout and wheel recovery regressions. The
+three initial host preparations failed because the old static libbpf archive
+had been retired. The runner now uses the selected image's library and
+records its actual input. All four source-provider/component executables
+remain unchanged; the compiled manager's admission is measured separately.
+Live Linux exec routing remains open, with five privately exercised originals
+and zero live replacements.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --binprm --arrivals --wheel-unit results/rt-binprm-component-20261013-01/source-input.bc.gz --out results/rt-binprm-arrivals-new
+```

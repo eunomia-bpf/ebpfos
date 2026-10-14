@@ -1,0 +1,57 @@
+run,stream,rows,comparison,verdict
+rt-binprm-arrivals-20261014-02,cases.csv,160,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,ownership.csv,119,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,held.csv,8,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,effects.csv,476,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,entries.csv,320,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,migrations.csv,119,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,arrivals.csv,223,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,arrival-verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-arrivals-20261014-02,pointer-raw.csv,8,per-guest complete source/inactive byte preservation; addresses retained raw,pass
+rt-binprm-arrivals-20261014-02,pointer-raw.csv,8,per-guest complete source/inactive byte preservation; addresses retained raw,pass
+rt-binprm-arrivals-regression-20261014-02,cases.csv,160,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,ownership.csv,119,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,held.csv,8,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,effects.csv,476,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,entries.csv,320,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,migrations.csv,119,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,cases.csv,160,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,ownership.csv,111,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,held.csv,8,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,effects.csv,444,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,entries.csv,320,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,migrations.csv,111,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,arrivals.csv,247,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,arrival-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,load-failures.csv,32,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,load-failure-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,prepared-aborts.csv,88,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,prepared-abort-verdict.csv,1,complete native/eBPF stream and retained preceding history,pass
+rt-binprm-arrivals-regression-20261014-02,manager.o,2,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-regression-20261014-02,v1.o,1,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-regression-20261014-02,v2.o,1,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-regression-20261014-02,component1.o,2,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-regression-20261014-02,component2.o,2,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-regression-20261014-02,workload,128,unchanged BusyBox producer,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,manager.o,2,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,v1.o,1,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,v2.o,1,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,component1.o,2,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,component2.o,2,unchanged preceding admitted executable,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,workload,128,unchanged BusyBox producer,pass
+rt-binprm-arrivals-20261014-02,v1.o,1,unchanged original Linux source executable,pass
+rt-binprm-arrivals-20261014-02,v2.o,1,unchanged original Linux source executable,pass
+rt-binprm-arrivals-20261014-02,component1.o,2,unchanged original Linux source executable,pass
+rt-binprm-arrivals-20261014-02,component2.o,2,unchanged original Linux source executable,pass
+rt-binprm-arrivals-20261014-02,source-input.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-arrivals-20261014-02,source.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-arrivals-20261014-02,linux-time-native-input.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-arrivals-20261014-02,linux-time-native.bc,1,exact preceding selected source/native IR,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,generated.c,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,migration.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,contract1.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-arrivals-wheel-regression-20261014-02,contract2.json,1,unchanged preceding generated copy or BTF contract,pass
+rt-binprm-arrivals-20261014-02,header-eof-correction,1,complete controller binary identical after trailing-blank cleanup,pass

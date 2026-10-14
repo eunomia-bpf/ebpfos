@@ -18,6 +18,9 @@ struct rt_runtime_registration {
 #endif
 #ifdef RT_OWNER_ARRIVALS
 #include "../../runtime/compiled/registered_arrival.h"
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+#include "../../runtime/compiled/arrival_triplet.h"
+#endif
 #endif
 #define RT_RUNTIME_INSTRUCTIONS 8192
 struct rt_runtime_owner {
@@ -47,7 +50,11 @@ struct rt_runtime_owner {
  struct ebpfos_link_scan selection;
  struct ebpfos_link_contract required,contracts[2];
 #ifdef RT_OWNER_ARRIVALS
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+ struct ebpfos_arrival_triplet_record arrivals[2];
+#else
  struct ebpfos_arrival_record arrivals[2];
+#endif
 #endif
  struct ebpfos_program_description description;
  struct bpf_insn instructions[RT_RUNTIME_INSTRUCTIONS];
@@ -57,7 +64,11 @@ struct rt_runtime_owner {
 /* Each invocation owns its reply; a concurrent command cannot overwrite it. */
 struct rt_runtime_request {unsigned operation,index,from,to;ebpfos_u64 expected;long long response;
 #ifdef RT_OWNER_ARRIVALS
- ebpfos_u64 operation_id,first,second;struct ebpfos_registered_arrival_entry dispatch;
+ ebpfos_u64 operation_id,first,second;
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+ ebpfos_u64 third;
+#endif
+ struct ebpfos_registered_arrival_entry dispatch;
 #endif
 #ifdef RT_OWNER_HANDOVER
  unsigned before,after;

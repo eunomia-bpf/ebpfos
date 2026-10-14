@@ -1,0 +1,4 @@
+run,scope,diagnostic
+rt-binprm-arrivals-20261014-01,host preparation; no KVM,RuntimeError: build-elf-link: clang++-18: error: no such file or directory: '/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a'
+rt-binprm-arrivals-regression-20261014-01,host preparation; no KVM,RuntimeError: build-elf-link: clang++-18: error: no such file or directory: '/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a'
+rt-binprm-arrivals-wheel-regression-20261014-01,host preparation; no KVM,RuntimeError: build-elf-link: clang++-18: error: no such file or directory: '/workspaces/repository/.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a'

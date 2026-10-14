@@ -51,18 +51,29 @@ __attribute__((section("syscall"),used)) int rt_runtime_manager(struct rt_runtim
  long long result=-22;
  switch(request->operation){
 #ifdef RT_OWNER_ARRIVALS
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+#define RT_ARRIVAL_BASE(index) (&data->arrivals[index].base)
+#else
+#define RT_ARRIVAL_BASE(index) (&data->arrivals[index])
+#endif
  case RT_RUNTIME_ARR_ACCEPT:{
+#ifdef RT_OWNER_ARRIVAL_TRIPLET
+  struct ebpfos_arrival_triplet_arguments arguments={.base={request->first,request->second},.third=request->third};
+  result=ebpfos_arrival_accept_triplet(&data->inventory,&data->arrivals[request->index],request->operation_id,&arguments);
+#else
   struct ebpfos_arrival_arguments arguments={.first=request->first,.second=request->second};
-  result=ebpfos_arrival_accept(&data->inventory,&data->arrivals[request->index],request->operation_id,&arguments);break;
+  result=ebpfos_arrival_accept(&data->inventory,&data->arrivals[request->index],request->operation_id,&arguments);
+#endif
+  break;
  }
  case RT_RUNTIME_ARR_BEGIN:{
   struct ebpfos_registered_arrival_entry entry=request->dispatch;
   entry.acceptance=request->expected;entry.selection.slot=request->index;entry.selection.kind=EBPFOS_TASK_SEGMENT;
-  result=ebpfos_arrival_begin_registered(&data->domain,&data->slots[request->index],&data->registry,&data->arrivals[request->index],&entry);
+  result=ebpfos_arrival_begin_registered(&data->domain,&data->slots[request->index],&data->registry,RT_ARRIVAL_BASE(request->index),&entry);
   if(result>0)request->dispatch=entry;break;
  }
- case RT_RUNTIME_ARR_DEFER:result=ebpfos_arrival_defer_bound(&data->inventory,&data->slots[request->index],&data->arrivals[request->index],request->expected);break;
- case RT_RUNTIME_ARR_COMPLETE:result=ebpfos_arrival_complete_bound(&data->inventory,&data->slots[request->index],&data->arrivals[request->index],request->expected);break;
+ case RT_RUNTIME_ARR_DEFER:result=ebpfos_arrival_defer_bound(&data->inventory,&data->slots[request->index],RT_ARRIVAL_BASE(request->index),request->expected);break;
+ case RT_RUNTIME_ARR_COMPLETE:result=ebpfos_arrival_complete_bound(&data->inventory,&data->slots[request->index],RT_ARRIVAL_BASE(request->index),request->expected);break;
 #endif
 #ifdef RT_OWNER_MIGRATION
  case RT_RUNTIME_MIG_BEGIN:

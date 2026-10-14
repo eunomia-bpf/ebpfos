@@ -1,0 +1,17 @@
+run,mode,trial,result,pointer_present,complete_source_unchanged,complete_inactive_unchanged,source_bytes,target_bytes
+rt-binprm-arrivals-20261014-02,native,0,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,native,1,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,native,2,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,native,3,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,native,4,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,native,5,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,native,6,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,native,7,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,compiled,0,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,compiled,1,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,compiled,2,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,compiled,3,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,compiled,4,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,compiled,5,-34,1,1,1,408,408
+rt-binprm-arrivals-20261014-02,compiled,6,-34,1,1,1,408,416
+rt-binprm-arrivals-20261014-02,compiled,7,-34,1,1,1,408,408
