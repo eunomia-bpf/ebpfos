@@ -17,6 +17,11 @@ static __attribute__((noinline)) volatile word *chosen_argument(volatile word *p
  effects^=p ? *p : 41;
  switch(n&3) {case 0:return p;case 1:return q;case 2:return mutable_a;default:return 0;}
 }
+static __attribute__((noinline)) volatile word *chosen_only_argument(volatile word *p,unsigned n) {
+ effects=effects*7+n;
+ if(p)*p^=n;
+ return p;
+}
 static __attribute__((noinline)) const unsigned char *chosen(unsigned n) {
  effects = effects * 3 + n;
  switch (n & 3) {case 0:return a;case 1:return b;case 2:return a+2;default:return 0;}
@@ -53,12 +58,20 @@ static inline void observe_symbols(const word in[5],word out[6]) {
  out[1]^=v ? *v : 53;
  out[2]^=((word)(v==left)<<6) | ((word)(v==right)<<7) | ((word)(v==mutable_a)<<8);
  out[3]^=effects^mutable_a[0]^mutable_a[1]^mutable_b[0]^mutable_b[1];
+ volatile word *same=chosen_only_argument(left,(unsigned)in[4]);
+ out[0]^=((word)(same!=0)<<2);
+ out[1]^=same ? *same : 71;
+ out[2]^=((word)(same==left)<<9);
+ out[3]^=effects^mutable_a[0]^mutable_a[1]^mutable_b[0]^mutable_b[1];
 }
 struct request {word argument[5],result;};
-__attribute__((section("syscall"),noinline)) int __v_scalar_driver(struct request *r) {
+__attribute__((noinline)) int finite_symbol_observe(struct request *r) {
  word out[6];observe_symbols(r->argument,out);
  for(unsigned i=0;i<5;++i)r->argument[i]=out[i];
  r->result=out[5];return 0;
+}
+__attribute__((section("syscall"),noinline)) int __v_scalar_driver(struct request *r) {
+ return finite_symbol_observe(r);
 }
 '''
 HOST = r'''
@@ -101,7 +114,7 @@ def main():
     twice=run('twice-ir',['llvm-dis-18',a.out/'twice.bc','-o','-'])
     def body(text,name):
         return re.search(r'^define [^\n]*@'+name+r'\([^\n]*\{\n(.*?)^}',text,re.M|re.S).group(1)
-    for name in ('chosen','one_past','chosen_mutable','chosen_argument'):
+    for name in ('chosen','one_past','chosen_mutable','chosen_argument','chosen_only_argument'):
         assert re.search(r'^define .*i32 @'+name+r'\(',revised,re.M),name
         assert 'ret ptr' not in body(revised,name)
         assert body(revised,name).count('store volatile ')==body(original,name).count('store volatile ')
@@ -147,33 +160,60 @@ def main():
     assert re.search(r'^define .*fastcc .*ptr @incoming\(',callsite,re.M)
     assert 'ptrtoint' not in body(revised,'chosen')
     assert '"ebpfos.symbol.results"=' in revised and '!ebpfos.source.value-abi' in revised
-    for label,source in [('baseline','source.bc'),('candidate','candidate.bc')]:
+    restored_count=run('restore-native',[a.lower.resolve(),a.out/'candidate.bc',a.out/'restored.bc','--restore-native'])
+    assert 'restored=1' in restored_count,restored_count
+    restored=run('restored-ir',['llvm-dis-18',a.out/'restored.bc','-o','-'])
+    assert re.search(r'^define .*ptr @chosen_only_argument\(',restored,re.M)
+    assert 'ptrtoint' not in body(restored,'chosen_only_argument')
+    assert 'store volatile ' in body(restored,'chosen_only_argument')
+    run('restore-repeat',[a.lower.resolve(),a.out/'restored.bc',a.out/'restored-twice.bc','--restore-native'])
+    run('restore-inline',[a.lower.resolve(),a.out/'candidate.bc',a.out/'restored-inline.bc','--restore-inline'])
+    # Caller ABI summaries are not arbitrary scalar-to-pointer permissions.
+    # Multiple/unknown symbols, missing source types and inconsistent bodies
+    # keep their encoded ABI; storage-copy arguments cannot preserve identity.
+    definition=re.search(r'^define [^\n]*@chosen_only_argument\([^\n]*\{\n.*?^}',revised,re.M|re.S)
+    assert definition
+    original_definition=definition.group(0)
+    bad_body=revised[:definition.start()]+original_definition.replace('ret i32 0','ret i32 1')+revised[definition.end():]
+    missing_type=revised[:definition.start()]+re.sub(r' !ebpfos.source.value-abi !\d+','',original_definition)+revised[definition.end():]
+    byval_result=revised[:definition.start()]+original_definition.replace('ptr noundef %0','ptr byval(i64) noundef %0')+revised[definition.end():]
+    assert byval_result!=revised
+    for name,text in [('multiple',revised.replace('"ebpfos.symbol.results"="A0;"','"ebpfos.symbol.results"="A0;N;"')),
+                      ('unknown',revised.replace('"ebpfos.symbol.results"="A0;"','"ebpfos.symbol.results"="A99;"')),
+                      ('missing_type',missing_type),('nonzero_body',bad_body),('byval_result',byval_result)]:
+        (a.out/(name+'.ll')).write_text(text)
+        run(name+'-verify',['opt-18','-passes=verify',a.out/(name+'.ll'),'-o',a.out/(name+'.bc')])
+        result=run(name+'-restore',[a.lower.resolve(),a.out/(name+'.bc'),a.out/(name+'-restored.bc'),'--restore-native'])
+        assert 'restored=0' in result,(name,result)
+    for label,source in [('baseline','source.bc'),('candidate','candidate.bc'),('restored','restored.bc')]:
         run(label+'-build',['clang-18','-O2',a.out/'host.c',a.out/source,'-o',a.out/label])
     before=run('baseline-execution',[a.out.resolve()/'baseline'])
     after=run('candidate-execution',[a.out.resolve()/'candidate'])
     assert before==after
+    assert run('restored-execution',[a.out.resolve()/'restored'])==before
     if a.units and a.linker:
         run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',a.out/'prepared'])
         run('extract',[a.units.resolve(),'--input',a.out/'prepared/linked.bc','--out',a.out/'units',
-            '--select-function=chosen','--select-function=one_past','--select-function=chosen_mutable','--select-function=chosen_argument','--select-function=__v_scalar_driver'])
+            '--select-function=chosen','--select-function=one_past','--select-function=chosen_mutable','--select-function=chosen_argument',
+            '--select-function=chosen_only_argument','--select-function=finite_symbol_observe','--select-function=__v_scalar_driver'])
         run('prepared-build',['clang-18','-O2',a.out/'host.c',a.out/'prepared/linked.bc','-o',a.out/'prepared-host'])
         assert run('prepared-execution',[a.out.resolve()/'prepared-host'])==before
         rows=list(csv.DictReader((a.out/'units/functions-0.tsv').open(),delimiter='\t'))
         ids={row['function']:row['id'] for row in rows}
         # One storage definition for the same shared effects symbol. Imported
         # units keep every read/write but reference the callee-owned definition.
-        for name in ('__v_scalar_driver','one_past','chosen_argument'):
+        for name in ('finite_symbol_observe','one_past','chosen_argument','chosen_only_argument'):
             unit=a.out/'units'/(ids[name]+'.bc')
             text=run(name+'-unit-ir',['llvm-dis-18',unit,'-o','-'])
             text=text.replace('@effects = dso_local global i64 0,',
                               '@effects = external dso_local global i64,')
-            if name in ('__v_scalar_driver','chosen_argument'):
+            if name in ('finite_symbol_observe','chosen_argument'):
                 for symbol in ('mutable_a','mutable_b'):
                     text=text.replace('@'+symbol+' = dso_local global [2 x i64] zeroinitializer,',
                                       '@'+symbol+' = external dso_local global [2 x i64],')
             (a.out/(name+'-bound.ll')).write_text(text)
             run(name+'-state-binding',['opt-18','-passes=verify',a.out/(name+'-bound.ll'),'-o',unit])
-        members=('__v_scalar_driver','chosen','one_past','chosen_mutable','chosen_argument')
+        members=('__v_scalar_driver','finite_symbol_observe','chosen','one_past','chosen_mutable','chosen_argument','chosen_only_argument')
         (a.out/'members').write_text('\n'.join(members)+'\n')
         for target in ('chosen','chosen_mutable','chosen_argument'):
             callee=run(target+'-callee-ir',['llvm-dis-18',a.out/'units'/(ids[target]+'.bc'),'-o','-'])
@@ -195,7 +235,7 @@ def main():
                 assert (result.returncode==0)==(variant=='matching'),label
                 if variant!='matching':assert 'source type mismatch: '+target in result.stderr,label
         (a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
-    summary=dict(host_pairs=8192,mismatches=0,lowered=4,
+    summary=dict(host_pairs=8192,mismatches=0,lowered=5,restored_single_result=1,restore_exclusions=5,
         public_c_results_unchanged=6,private_graph_exclusions=3,forced_fast_mutable_lowered=True,
         source_effects_preserved=True,null_and_identity=True,one_past_identity=True,
         mutable_contents_and_writes=True,argument_identity_null_aliasing=True,byval_argument_excluded=True,

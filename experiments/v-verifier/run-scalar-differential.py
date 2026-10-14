@@ -75,6 +75,8 @@ def main():
     parser.add_argument('--entry', required=True)
     parser.add_argument('--verifier-entry', help='emitted BTF name when source debug names were renamed')
     parser.add_argument('--cases', type=int, default=4096)
+    parser.add_argument('--verifier-log-mib', type=int, choices=(32, 64, 128), default=32,
+                        help='retain larger verbose diagnostic logs; verifier budgets are unchanged')
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     parser.add_argument('--input-seed-stride', type=int, default=1,
@@ -270,6 +272,7 @@ def main():
     command('native-runner', ['clang-18', '-O2', '-static', '-DNATIVE_ORACLE', runner,
         a.build / 'native.bc', '-o', a.build / 'native'])
     command('bpf-runner', ['clang-18', '-O2', '-static', runner,
+        '-DV_VERIFIER_LOG_MIB=' + str(a.verifier_log_mib),
         '-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include',
         a.canonical / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd',
         '-o', a.build / 'bpf'])
@@ -347,6 +350,7 @@ echo V_SCALAR_RC=$status
     native, bpf = guest('native'), guest('bpf')
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+        'verifier_log_mib': a.verifier_log_mib,
         'writer_address_input_mask': a.writer_address_input_mask,
         'scalar_input_limit': a.scalar_input_limit,
         'scalar_argument_masks': a.scalar_argument_mask,

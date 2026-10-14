@@ -52,3 +52,15 @@ with identical instructions. The original incompatible-prototype failure and
 subsequent missing-GPL control refusal are retained under
 `results/v-definition-parameters-20261012/raw.tar.gz`. This repair adds no
 returned-object authority and changes no verifier rule or budget.
+
+
+The 2026-10-14 [single-symbol result control/CSV](../../experiments/v-verifier/SINGLE-SYMBOL-NATIVE-20261014.md)
+recurs earlier in source preparation: `rwsem_wake` already has an i32 single
+argument selector when native imports are bound. Restoring its source pointer
+result with unchanged matching arguments lets both actual callers compile;
+they still reject a per-CPU write. Preserve the earliest source result ABI and
+the existing caller decoder, and refuse shortened arguments or multiple symbols
+rather than inventing native arguments. The generic differential needs its own
+named global observer: export linkage alone did not establish an independent
+check. Its first 32 MiB verbose log overflow executed no BPF cases; retaining
+64 MiB repaired diagnostic storage without changing verifier limits.

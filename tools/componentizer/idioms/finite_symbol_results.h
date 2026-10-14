@@ -8,6 +8,107 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
+// A native boundary keeps its original pointer result. Reverse only the
+// compiler's single argument/NULL result encoding: the old scalar is always
+// zero, so every caller keeps exactly its existing decoder and observations.
+// This restores an ABI; the native prototype still checks every argument and
+// supplies the result's actual type/lifetime. No scalar is cast to a pointer.
+inline llvm::Function *restoreSingleSymbolResult(llvm::Function &old) {
+  using namespace llvm;
+  auto contract=old.getFnAttribute("ebpfos.symbol.results");
+  if(!contract.isStringAttribute() || !old.getReturnType()->isIntegerTy(32) ||
+      old.isVarArg() || old.hasAddressTaken() || old.getAddressSpace())return nullptr;
+  auto ordinary=[](AttributeList attributes) {
+    for(unsigned i:attributes.indexes())for(Attribute attribute:attributes.getAttributes(i))
+      if(attribute.hasAttribute(Attribute::ByVal) || attribute.hasAttribute(Attribute::ByRef) ||
+          attribute.hasAttribute(Attribute::StructRet) || attribute.hasAttribute(Attribute::InAlloca) ||
+          attribute.hasAttribute(Attribute::Preallocated) || attribute.hasAttribute(Attribute::InReg))return false;
+    return true;
+  };
+  if(!ordinary(old.getAttributes()) ||
+      (old.getCallingConv()!=CallingConv::C && old.getCallingConv()!=CallingConv::Fast))return nullptr;
+  StringRef code=contract.getValueAsString();bool null=code=="N;";unsigned argument=0;
+  if(!null) {
+    if(!code.consume_front("A") || !code.consume_back(";") ||
+        code.getAsInteger(10,argument) || argument>=old.arg_size() ||
+        !old.getArg(argument)->getType()->isPointerTy() ||
+        old.getArg(argument)->getType()->getPointerAddressSpace())return nullptr;
+  }
+  auto *original=old.getMetadata("ebpfos.source.value-abi");
+  auto *signature=original && original->getNumOperands()==1 ?
+      dyn_cast_or_null<DISubroutineType>(original->getOperand(0)) : nullptr;
+  if(!signature || signature->getTypeArray().size()!=old.arg_size()+1)return nullptr;
+  auto *result=dyn_cast_or_null<DIType>(signature->getTypeArray()[0]);
+  SmallPtrSet<DIType *,8> seen;
+  while(auto *type=dyn_cast_or_null<DIDerivedType>(result)) {
+    if(!seen.insert(type).second || !type->getAnnotations().empty())return nullptr;
+    unsigned tag=type->getTag();
+    if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    result=type->getBaseType();
+  }
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(result);
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      pointer->getSizeInBits()!=64 || pointer->getDWARFAddressSpace() ||
+      !pointer->getAnnotations().empty())return nullptr;
+  SmallVector<CallInst *,8> calls;
+  for(User *user:old.users()) {
+    auto *call=dyn_cast<CallInst>(user);
+    if(!call || call->getCalledFunction()!=&old || call->hasOperandBundles() ||
+        call->isMustTailCall() || call->getFunctionType()!=old.getFunctionType() ||
+        call->getCallingConv()!=old.getCallingConv() || !ordinary(call->getAttributes()))return nullptr;
+    calls.push_back(call);
+  }
+  SmallVector<ReturnInst *,8> returns;
+  for(Instruction &instruction:instructions(old))if(auto *ret=dyn_cast<ReturnInst>(&instruction)) {
+    auto *value=dyn_cast_or_null<ConstantInt>(ret->getReturnValue());
+    if(!value || !value->isZero())return nullptr;
+    returns.push_back(ret);
+  }
+  if(!old.isDeclaration() && returns.empty())return nullptr;
+  auto &module=*old.getParent();auto &context=module.getContext();
+  auto attributes=[&](AttributeList original) {
+    SmallVector<AttributeSet,8> parameters;
+    for(unsigned i=0;i<old.arg_size();++i)parameters.push_back(original.getParamAttrs(i));
+    return AttributeList::get(context,original.getFnAttrs(),AttributeSet(),parameters);
+  };
+  SmallVector<Type *,8> parameters;
+  for(Argument &arg:old.args())parameters.push_back(arg.getType());
+  auto *next=Function::Create(FunctionType::get(PointerType::get(context,0),parameters,false),
+      old.getLinkage(),old.getAddressSpace(),"",&module);
+  next->copyAttributesFrom(&old);
+  // The encoded integer's range/extension attributes describe neither a
+  // native pointer nor its ownership. Native import supplies its real result.
+  next->setAttributes(attributes(old.getAttributes()));
+  SmallVector<std::pair<unsigned,MDNode *>,8> metadata;old.getAllMetadata(metadata);
+  for(auto [kind,node]:metadata)next->setMetadata(kind,node);
+  next->removeFnAttr("ebpfos.symbol.results");next->takeName(&old);
+  next->splice(next->begin(),&old);
+  for(Argument &arg:old.args()) {
+    auto *replacement=next->getArg(arg.getArgNo());replacement->takeName(&arg);
+    arg.replaceAllUsesWith(replacement);
+  }
+  if(auto *scope=next->getSubprogram()) {
+    auto *revised=MDNode::replaceWithDistinct(scope->clone());
+    rebaseDebugSubprogram(*next,revised);revised->replaceType(signature);
+  }
+  for(ReturnInst *ret:returns) {
+    IRBuilder<> builder(ret);builder.SetCurrentDebugLocation(ret->getDebugLoc());
+    builder.CreateRet(null ? static_cast<Value *>(ConstantPointerNull::get(builder.getPtrTy())) :
+        next->getArg(argument));ret->eraseFromParent();
+  }
+  for(CallInst *call:calls) {
+    IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+    SmallVector<Value *,8> values(call->args());auto *replacement=builder.CreateCall(next,values);
+    replacement->setCallingConv(call->getCallingConv());
+    replacement->setAttributes(attributes(call->getAttributes()));replacement->copyMetadata(*call);
+    replacement->setMetadata(LLVMContext::MD_range,nullptr);
+    replacement->setTailCallKind(call->getTailCallKind());
+    call->replaceAllUsesWith(builder.getInt32(0));call->eraseFromParent();
+  }
+  old.setSubprogram(nullptr);old.eraseFromParent();
+  errs()<<"NATIVE_SINGLE_SYMBOL_RESULT "<<next->getName()<<'\n';return next;
+}
 // A finite choice of source argument or fixed symbol addresses is a scalar result ABI.
 // Decode at every direct caller using the same actual arguments/symbol offsets;
 // never convert the selector to an address or infer a pointee from its bits.

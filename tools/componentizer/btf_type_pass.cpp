@@ -10,6 +10,7 @@
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
 #include "idioms/checked_pointer_reads.h"
+#include "idioms/finite_symbol_results.h"
 #include "idioms/read_loads.h"
 #include "idioms/global_read_address_cells.h"
 #include "idioms/indexed_global_scalar_reads.h"
@@ -864,6 +865,18 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       auto ids=types.image.find(BTF_KIND_FUNC,mapping.second);
       if(ids.size()!=1)fail(mapping.second,"missing or ambiguous matching-image FUNC");
       auto *native=types.image.type(ids[0]);auto *proto=types.image.type(native->type);
+      // Source preparation can encode a single argument/NULL pointer result.
+      // Its scalar decoder is for compiled globals, not the registered C ABI.
+      // Restore that exact result only with unchanged matching arguments;
+      // the normal image/type/callsite checks below still validate the import.
+      if(proto && btf_is_func_proto(proto) && btf_vlen(proto)==source->arg_size()) {
+        auto *result=types.image.type(types.image.strip(proto->type));
+        bool arguments=result && btf_is_ptr(result);
+        for(Argument &argument:source->args())
+          arguments &= matches(types,argument.getType(),btf_params(proto)[argument.getArgNo()].type);
+        if(arguments)
+          if(auto *restored=ebpfos::restoreSingleSymbolResult(*source))source=restored;
+      }
       if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto) ||
           source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||
           !nativeAttributes(source->getAttributes()))

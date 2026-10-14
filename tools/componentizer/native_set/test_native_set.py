@@ -32,6 +32,8 @@ static enum ebpfos_native_scalar_counts __attribute__((used)) native_count_btf;
 __attribute__((btf_decl_tag("bpf_kfunc")))
 _Bool native_bool(unsigned n __attribute__((btf_decl_tag("arg:max:3")))) { return n != 0; }
 __attribute__((btf_decl_tag("bpf_kfunc")))
+volatile unsigned long *native_single_result(volatile unsigned long *p, unsigned n) { return p; }
+__attribute__((btf_decl_tag("bpf_kfunc")))
 long native_user(const void __attribute__((btf_type_tag("user"))) *p __attribute__((btf_decl_tag("arg:address")))) { return (long)p; }
 long native_pair(const void __attribute__((btf_type_tag("user"))) *p __attribute__((btf_decl_tag("arg:address"))),
                  const void __attribute__((btf_type_tag("user"))) *other) { return (long)p + (long)other; }
@@ -701,6 +703,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     parser.add_argument('--static-plugin', type=Path)
+    parser.add_argument('--symbol-control', type=Path,
+                        help='existing finite-symbol control after its forward ABI lowering')
     args = parser.parse_args()
     plugin = '-load-pass-plugin=' + str(args.plugin.resolve())
     with tempfile.TemporaryDirectory(prefix='native-set-controls-') as directory:
@@ -716,6 +720,23 @@ def main():
         (work / 'source.c').write_text(SOURCE)
         (work / 'set.def').write_text(LIST)
         run('clang', '-O1', '-g', '-target', 'bpf', '-c', work / 'native.c', '-o', work / 'native.o')
+        if args.symbol_control:
+            (work/'symbol.def').write_text('NATIVE_FUNCTION(chosen_only_argument, native_single_result, 0)\n')
+            symbol_env={**os.environ,'EBPFOS_TYPE_BTF':str(work/'native.o'),
+                        'EBPFOS_NATIVE_SET':str(work/'symbol.def')}
+            result=run('opt',plugin,'-passes=ebpfos-native-set,verify',args.symbol_control,
+                       '-o',work/'symbol-imported.bc',env=symbol_env)
+            assert 'NATIVE_SINGLE_SYMBOL_RESULT chosen_only_argument' in result.stderr,result.stderr
+            text=run('llvm-dis',work/'symbol-imported.bc','-o','-').stdout
+            assert re.search(r'^declare .*ptr @native_single_result\(',text,re.M)
+            assert re.search(r'call .*ptr @native_single_result\(',text)
+            assert not re.search(r'^define .*@chosen_only_argument\(',text,re.M)
+            for target in ('native_read','native_bool'):
+                (work/'symbol.def').write_text(f'NATIVE_FUNCTION(chosen_only_argument, {target}, 0)\n')
+                refused=run('opt',plugin,'-passes=ebpfos-native-set,verify',args.symbol_control,
+                            '-disable-output',env=symbol_env,good=False)
+                assert 'source ABI differs' in refused.stderr,refused.stderr
+            print('native_single_symbol_result_original_pointer_ABI PASS')
         run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         env = {**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'native.o'),
                'EBPFOS_NATIVE_SET': str(work / 'set.def')}

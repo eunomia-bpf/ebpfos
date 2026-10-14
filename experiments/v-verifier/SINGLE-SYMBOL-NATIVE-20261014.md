@@ -1,0 +1,15 @@
+# Single-symbol native result ABI, 2026-10-14
+
+| Rule / group | Functions newly admitted | Differential test |
+|---|---:|---|
+| Restore the original pointer result for a prepared single argument/NULL symbol result; 105 native ABI roots / 55 callees, one eligible callee / two affected roots | **0**; `up_read` and `up_write` newly compile | Existing finite-symbol family: 4,096 six-word pairs, zero differences, separate native KVM |
+
+**Still stops both callers:** instruction 14, `only read is supported`, writing the per-CPU preemption counter after `bpf_this_cpu_ptr` (offset 81964). This lowering belongs to U and remains unchanged. WK containing-run acceptance is pending; this step is not accepted admission progress. The four V native-pointer regressions retain their required trusted-object contracts.
+
+The compiler reverses only the existing single-symbol encoding whose scalar result is always zero. It preserves every argument, call effect and caller decoder; the matching-image native prototype and normal call checks still apply. Multiple symbols, missing source types, nonzero encoded returns and special ABI arguments are refused. `mm_init` also has a shortened argument ABI and is untouched. The complete 105-root census finds only `rwsem_wake`, called by both affected roots. The other 103 roots keep their current barriers.
+
+Raw evidence: `results/v-single-symbol-native-20261014/`; key data: [CSV](SINGLE-SYMBOL-NATIVE-20261014.csv). `scope/records.json.gz` contains the final two scoped KVM failures with real callees. Baselines stop at native import (-6); candidates compile then reject (-13, 13 processed instructions). `checks.tar.gz` retains frozen compiler sources, commands, selected derived units, census and all preparation attempts. LLVM 18.1.3; scoped image SHA256 `2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a`; baseline types plugin `a57c00d5a5d1e559fca19ef13867e5cbd49abcd7dff0f315b752a24a8c53d1b1`, candidate `b31247de57ef2d010c6e22058883d8d6d0447f23a2bdbf9bb8e6592c1b647698`. The frozen candidate precedes U's concurrent forwarded-trust changes.
+
+`differential-final/comparison.json.gz` records 4,096 complete six-word observations (writes, effects, NULL/alias/identity), zero differences; BPF image `e70313e3d79ceb6da1d7460ab0dfe75384cd402a9cd51eb1f32caaafdbe36184`, native image `b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3`. This exercises the generic inverse ABI with its C body inlined only in the diagnostic, not Linux semaphore execution or a compiled body registered as native. Host family/unit-link controls compare 8,192 cases, five restoration exclusions; native import suite prints 107 PASS.
+
+Retained failed attempts: missing native-inline input prevented preparation; an incomplete frozen header snapshot/API build failed; host stdout/import-path setup failed; 32 MiB diagnostic log exhaustion and an incorrect named-root check each executed zero BPF cases. Final diagnostics retain 64 MiB logs without changing verifier budgets. Canonical IR/BTF/images were read in place; no whole-image run, kernel change or new operation.

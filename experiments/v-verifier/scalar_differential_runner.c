@@ -39,7 +39,10 @@ int main(int argc, char **argv) {
 #ifndef NATIVE_ORACLE
   // Record-heavy global checks exceeded the old diagnostic buffer. This
   // stores the stock log; it changes no verifier analysis or budget.
-  static char log_buffer[32 * 1024 * 1024];
+#ifndef V_VERIFIER_LOG_MIB
+#define V_VERIFIER_LOG_MIB 32
+#endif
+  static char log_buffer[V_VERIFIER_LOG_MIB * 1024 * 1024];
   // Level 1 discards earlier successful subprogram checks. Retain each named
   // global verdict when a representative object contains several exports.
   LIBBPF_OPTS(bpf_object_open_opts, options, .kernel_log_level = 2);
