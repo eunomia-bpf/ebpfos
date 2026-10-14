@@ -287,3 +287,7 @@ The proposed broad import is withheld. An unused extracted object still has
 emitted linkage unless extraction explicitly retains it as a non-emitted
 initializer witness; zero IR uses alone are not that proof. Raw host evidence:
 `results/p-native-ops-20261014/`; no new guest, rule or admission.
+
+## Static VAR linkage and address-only identity, 2026-10-14
+
+The [SC complete 37-body regression check/CSV](../../experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md) finds four equality-only uses blocked solely because their actual allocation has BTF static linkage. Stock libbpf's typed VAR resolver and the verifier's pseudo-BTF-ID path support that linkage. The C++ rule requires one allocated local ELF OBJECT of matching extent and the complete native/source storage description; private-name ambiguity, callback access, stored addresses and escapes remain refusals. All 34 controls pass. Four originals newly compile; KVM admits `vma_is_special_mapping`, while three stop on real missing externs. No entry or differential executes, and full acceptance remains WK's. Raw: `results/sc-static-allocation-identities-20261014/`. The initial mixed-header build and incomplete orchestration imports are preserved; final arms use complete coherent snapshots.

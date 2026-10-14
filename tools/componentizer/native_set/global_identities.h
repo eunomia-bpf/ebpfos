@@ -1,8 +1,37 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "read_globals.h"
+#include "llvm/Object/ELFObjectFile.h"
 
 namespace ebpfos::native_set {
+// BTF's static linkage does not prevent stock typed ksym resolution. Unlike
+// a global linker symbol, however, a private name can denote several image
+// allocations. Require one allocated, local data symbol of the actual extent
+// before preserving its address identity through that interface.
+inline bool uniqueStaticDataIdentity(const char *path,llvm::StringRef name,
+    uint64_t bytes) {
+  using namespace llvm;
+  if(!path || !*path || !bytes)return false;
+  auto image=object::ObjectFile::createObjectFile(path);
+  if(!image){consumeError(image.takeError());return false;}
+  auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
+  if(!elf || (elf->getEType()!=ELF::ET_EXEC && elf->getEType()!=ELF::ET_DYN))return false;
+  unsigned matches=0;
+  for(auto symbol:elf->symbols()) {
+    auto symbolName=symbol.getName();
+    if(!symbolName){consumeError(symbolName.takeError());return false;}
+    if(*symbolName!=name)continue;
+    if(++matches!=1)return false;
+    object::ELFSymbolRef native(symbol);
+    auto section=symbol.getSection();
+    if(!section){consumeError(section.takeError());return false;}
+    if(native.getBinding()!=ELF::STB_LOCAL || native.getELFType()!=ELF::STT_OBJECT ||
+       native.getSize()!=bytes || *section==elf->section_end())return false;
+    auto flags=object::ELFSectionRef(**section).getFlags();
+    if(!(flags&ELF::SHF_ALLOC) || (flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR)))return false;
+  }
+  return matches==1;
+}
 // Only the containing allocation is observed. Reuse the complete scalar/
 // pointer-cell layout comparison; pointee graphs are not accessed or called.
 // Nested aggregates and bitfields remain outside this address-only rule.
@@ -27,7 +56,8 @@ inline bool identityStorageDescription(ebpfos::ImageTypes &types,unsigned id,
 // interfaces. This gives no callable target, memory access or write authority.
 template<class StorageMatches>
 unsigned importNativeGlobalIdentities(llvm::Module &module,
-    ebpfos::ImageTypes &types,StorageMatches storageMatches) {
+    ebpfos::ImageTypes &types,StorageMatches storageMatches,
+    const char *imagePath=nullptr) {
   using namespace llvm;
   auto allocated=persistentGlobalVariables(types);unsigned count=0;
   for(GlobalVariable &global:module.globals()) {
@@ -62,13 +92,18 @@ unsigned importNativeGlobalIdentities(llvm::Module &module,
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
     if(ids.size()!=1)continue;
     auto *variable=types.image.type(ids[0]);
-    if(!allocated.count(variable) || btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED ||
+    bool local=btf_var(variable)->linkage==BTF_VAR_STATIC;
+    if(!allocated.count(variable) ||
+       (!local && btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED) ||
        types.declarationTags.count(ids[0]) ||
        !storageMatches(global.getValueType(),variable->type))continue;
+    auto extent=btf__resolve_size(types.image.data,variable->type);
+    if(local && (extent<=0 || !uniqueStaticDataIdentity(imagePath,global.getName(),extent)))continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;
     ebpfos::sourceGlobalDebug(global,descriptions);complete=!descriptions.empty();
     for(auto *expression:descriptions)
       complete &= expression->getExpression()->getNumElements()==0 &&
+                  (!local || expression->getVariable()->isLocalToUnit()) &&
                   identityStorageDescription(types,variable->type,expression->getVariable()->getType());
     if(!complete)continue;
     // Preserve the source initializer as metadata evidence, never emitted

@@ -14,7 +14,7 @@ using ebpfos::Address;
 #include "../btf_storage_types.h"
 
 int main(int argc,char **argv) {
-  if(argc!=2)return 2;
+  if(argc<2 || argc>3)return 2;
   std::string path=std::string(argv[1])+"/identities.btf";
   auto *btf=btf__new_empty();
   int word=btf__add_int(btf,"long int",8,BTF_INT_SIGNED);
@@ -29,10 +29,15 @@ int main(int argc,char **argv) {
   __u32 size;auto *bytes=btf__raw_data(btf,&size);
   if(!bytes)return 2;std::ofstream file(path,std::ios::binary);file.write(static_cast<const char *>(bytes),size);file.close();btf__free(btf);
   unsigned controls=0;
-  for(StringRef test:{"eq","ne","ordered","field_read","field_write","escape","return_address",
+  SmallVector<StringRef,32> cases={"eq","ne","ordered","field_read","field_write","escape","return_address",
       "select","mixed","retained","missing_native","missing_marker","private","externally_initialized",
       "thread_local","no_debug","wrong_member","wrong_extent","debug_offset","missing_var",
-      "duplicate_var","freed_section","var_tag"}) {
+      "duplicate_var","freed_section","var_tag"};
+  if(argc==3)cases.append({"static_eq","static_ne","static_wrong_debug","static_missing_image",
+      "static_duplicate_symbol","static_wrong_size","static_global_symbol","static_nonalloc",
+      "static_tls","static_executable","static_undefined"});
+  for(StringRef test:cases) {
+    bool local=test.starts_with("static_");
     LLVMContext context;Module module("identities",context);
     module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     auto *integer=Type::getInt64Ty(context);auto *ptr=PointerType::getUnqual(context);
@@ -57,12 +62,12 @@ int main(int argc,char **argv) {
     auto *flag=debug.createMemberType(unit,"flag",source,1,64,64,64,DINode::FlagZero,longType);
     auto *description=debug.createStructType(unit,"operations",source,1,test=="wrong_extent" ? 192 : 128,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({call,flag}));
     if(test!="no_debug")global->addDebugInfo(debug.createGlobalVariableExpression(unit,global->getName(),global->getName(),source,1,
-      debug.createQualifiedType(dwarf::DW_TAG_const_type,description),false,true,
+      debug.createQualifiedType(dwarf::DW_TAG_const_type,description),local && test!="static_wrong_debug",true,
       debug.createExpression(test=="debug_offset" ? ArrayRef<uint64_t>({dwarf::DW_OP_plus_uconst,8}) : ArrayRef<uint64_t>())));
     debug.finalize();
     auto *owner=Function::Create(FunctionType::get(integer,{ptr},false),GlobalValue::ExternalLinkage,"compare",module);
     IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));auto *argument=owner->getArg(0);
-    auto *comparison=builder.CreateICmp(test=="ne" ? ICmpInst::ICMP_NE : test=="ordered" ? ICmpInst::ICMP_ULT : ICmpInst::ICMP_EQ,argument,global);
+    auto *comparison=builder.CreateICmp(test=="ne" || test=="static_ne" ? ICmpInst::ICMP_NE : test=="ordered" ? ICmpInst::ICMP_ULT : ICmpInst::ICMP_EQ,argument,global);
     Value *returned=builder.CreateZExt(comparison,integer);
     if(test=="field_read" || test=="field_write") {
       auto *address=builder.CreateStructGEP(storage,global,1);
@@ -82,7 +87,7 @@ int main(int argc,char **argv) {
     for(auto &block:*owner)for(auto &instruction:block)
       operands.push_back({&instruction,SmallVector<Value *,8>(instruction.operands())});
     std::string imagePath=path;
-    if(test=="duplicate_var" || test=="freed_section" || test=="var_tag") {
+    if(test=="duplicate_var" || test=="freed_section" || test=="var_tag" || local) {
       auto *variant=btf__new_empty();
       int vword=btf__add_int(variant,"long int",8,BTF_INT_SIGNED);
       int vproto=btf__add_func_proto(variant,vword);btf__add_func_param(variant,"n",vword);
@@ -90,7 +95,7 @@ int main(int argc,char **argv) {
       int vrecord=btf__add_struct(variant,"operations",16);
       btf__add_field(variant,"call",vpointer,0,0);btf__add_field(variant,"flag",vword,64,0);
       int vqualified=btf__add_const(variant,vrecord);
-      int vvariable=btf__add_var(variant,"operations",BTF_VAR_GLOBAL_ALLOCATED,vqualified);
+      int vvariable=btf__add_var(variant,"operations",local ? BTF_VAR_STATIC : BTF_VAR_GLOBAL_ALLOCATED,vqualified);
       btf__add_datasec(variant,test=="freed_section" ? ".init.rodata" : ".rodata",16);
       btf__add_datasec_var_info(variant,vvariable,0,16);
       if(test=="duplicate_var")btf__add_var(variant,"operations",BTF_VAR_GLOBAL_ALLOCATED,qualified);
@@ -100,9 +105,10 @@ int main(int argc,char **argv) {
       std::ofstream output(imagePath,std::ios::binary);output.write(static_cast<const char *>(raw),length);output.close();btf__free(variant);
     }
     ImageTypes types(imagePath.c_str(),module.getDataLayout());
-    bool expected=test=="eq" || test=="ne";
+    bool expected=test=="eq" || test=="ne" || test=="static_eq" || test=="static_ne";
+    std::string symbolImage=argc==3 ? std::string(argv[2])+"/"+test.str()+".elf" : "";
     unsigned changed=ebpfos::native_set::importNativeGlobalIdentities(module,types,
-      [&](Type *value,unsigned id){return matchesStorage(types,value,id);});
+      [&](Type *value,unsigned id){return matchesStorage(types,value,id);},symbolImage.c_str());
     if(changed!=unsigned(expected) || global->hasInitializer()==expected ||
        bool(global->getMetadata("ebpfos.native.global.identity"))!=expected ||
        (expected && (global->getSection()!=".ksyms" || global->isDSOLocal())) ||
@@ -117,7 +123,7 @@ int main(int argc,char **argv) {
     for(auto &entry:operands)for(unsigned n=0;n<entry.second.size();++n)
       if(entry.first->getOperand(n)!=entry.second[n])return 1;
     if(ebpfos::native_set::importNativeGlobalIdentities(module,types,
-      [&](Type *value,unsigned id){return matchesStorage(types,value,id);}))return 1;
+      [&](Type *value,unsigned id){return matchesStorage(types,value,id);},symbolImage.c_str()))return 1;
     ++controls;outs()<<test<<" PASS\n";
   }
   outs()<<controls<<" global identity controls pass; executable operands unchanged\n";

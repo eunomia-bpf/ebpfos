@@ -1,0 +1,38 @@
+group,group_size,function,id,baseline_compiled,candidate_compiled,newly_compiled,scoped_admitted,stock_load_stage,stock_errno,core_reach,image_reach,busybox_reach,differential_test
+native initializer compilation losses,37,__irq_msi_compose_msg,2051,0,0,0,0,not loaded,,0,1,0,not run
+native initializer compilation losses,37,__sched_setscheduler,4533,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,__setscheduler_class,4412,0,0,0,0,not loaded,,0,1,0,not run
+native initializer compilation losses,37,__x64_sys_uprobe,2294,0,1,1,0,open,2,0,3,0,not run
+native initializer compilation losses,37,_install_special_mapping,12084,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,acpi_parse_mp_wake,1850,0,0,0,0,not loaded,,0,7,0,not run
+native initializer compilation losses,37,alloc_mnt_ns,13601,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,apic_install_driver,2152,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,apic_setup_apic_calls,2150,0,0,0,0,not loaded,,0,5,0,not run
+native initializer compilation losses,37,chr_dev_init,18343,0,0,0,0,not loaded,,0,2,0,not run
+native initializer compilation losses,37,devtmpfs_init,19102,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,end_local_APIC_setup,2027,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,init_mount_tree,13726,0,0,0,0,not loaded,,0,6,0,not run
+native initializer compilation losses,37,init_tracer_tracefs,7152,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,is_optimized,2297,0,1,1,0,open,2,1577,14851,839,not run
+native initializer compilation losses,37,map_vdso_once,126,0,1,1,0,open,2,0,1,0,not run
+native initializer compilation losses,37,mem_devnode,18358,0,0,0,0,not loaded,,0,3,0,not run
+native initializer compilation losses,37,perf_event_namespaces,10565,1,1,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,proc_ns_dir_lookup,14693,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,proc_tgid_base_lookup,14579,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,proc_tgid_base_readdir,14513,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,proc_tid_base_lookup,14571,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,proc_tid_base_readdir,14569,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,restore_override_callbacks,2153,0,0,0,0,not loaded,,1577,14852,839,not run
+native initializer compilation losses,37,serial8250_init_port,18286,0,0,0,0,not loaded,,0,1,0,not run
+native initializer compilation losses,37,serial8250_setup_port,18218,0,0,0,0,not loaded,,0,22,0,not run
+native initializer compilation losses,37,serial8250_unregister_port,18213,0,0,0,0,not loaded,,0,8,0,not run
+native initializer compilation losses,37,shmem_init,11424,0,0,0,0,not loaded,,0,6,0,not run
+native initializer compilation losses,37,tty_cdev_add,17578,0,0,0,0,not loaded,,0,30,0,not run
+native initializer compilation losses,37,tty_default_fops,17629,0,0,0,0,not loaded,,0,1,0,not run
+native initializer compilation losses,37,tty_init,17631,0,0,0,0,not loaded,,0,3,0,not run
+native initializer compilation losses,37,uart_register_driver,18106,0,0,0,0,not loaded,,0,3,0,not run
+native initializer compilation losses,37,unix98_pty_init,17802,0,0,0,0,not loaded,,0,2,0,not run
+native initializer compilation losses,37,update_static_calls,2151,0,0,0,0,not loaded,,1577,14851,839,not run
+native initializer compilation losses,37,vma_is_special_mapping,12078,0,1,1,1,load,0,0,1,0,not run
+native initializer compilation losses,37,x86_vector_msi_compose_msg,2137,0,0,0,0,not loaded,,0,7,0,not run
+native initializer compilation losses,37,x86_vector_select,2110,0,0,0,0,not loaded,,0,6,0,not run

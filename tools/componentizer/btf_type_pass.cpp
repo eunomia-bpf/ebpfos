@@ -1633,7 +1633,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
     unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
-        [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
     // Callback encoding and source lowering may materialize an initializer.
     // Refuse only native addresses still present at the final type stage.
     SmallVector<StringRef> metadataKinds;module.getContext().getMDKindNames(metadataKinds);
