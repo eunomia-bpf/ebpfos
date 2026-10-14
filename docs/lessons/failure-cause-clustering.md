@@ -13,6 +13,13 @@ diagnostic and earlier semantic-error precedence. Fourteen reporting controls
 pass. Six lost bodies had prior complete admission; new KVM/closure verdicts
 remain pending. Raw compiler outputs and the eleven-stack readback are under
 `results/wk-20261014T025937Z/`; no compiler or verifier repair is claimed.
+The same [projection readback](../history/wk-runs/wk-20261014T025937Z-compiler-regressions-projection.csv)
+first fed `compiler_diagnostic` back to the raw-log classifier. Assembly
+diagnostic detail can already be normalized, so that comparison produced
+184 differences across 47 keys and stopped before writing a table. Re-reading
+the actual compressed stage logs changes only the eleven crash rows/eight
+old preamble keys. Preserve the distinction between raw log input, retained
+diagnostic detail and normalized cause; they are different schema fields.
 
 The [October 14 open-boundary compilation checkpoint/CSVs](../history/wk-runs/wk-busybox-open-scoped-20261014-compilation.md)
 finds 105 original BusyBox roots refused for the same source/BTF prototype

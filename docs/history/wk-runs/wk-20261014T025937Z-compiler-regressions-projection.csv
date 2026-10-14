@@ -1,0 +1,9 @@
+metric,value
+initial_changed_rows,184
+initial_changed_cause_keys,47
+expected_changed_rows,11
+expected_changed_cause_keys,8
+actual_log_changed_rows,11
+actual_log_changed_cause_keys,8
+non_native_original_failure_rows,2503
+kvm_calls,0

@@ -1,0 +1,12 @@
+function,owner,compiled_source_functions_blocked,busybox_source_roots,busybox_names
+iov_iter_folioq_advance,U,29,1,"[""memory_open""]"
+serial_base_match,U,19,0,[]
+check_attach_modify_return,U,11,0,[]
+bpf_d_path_allowed,U,8,0,[]
+cp_in_range16,U,7,0,[]
+cp_in_range32,U,7,0,[]
+ucs_get_fallback,U,6,0,[]
+ucs_is_double_width,U,6,0,[]
+memblock_is_memory,U,0,0,[]
+memblock_is_reserved,U,0,0,[]
+touch_overlay_mapped_touchscreen,U,0,0,[]
