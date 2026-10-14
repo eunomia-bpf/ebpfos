@@ -1,0 +1,8 @@
+object,section,bytes,equal,before_raw,after_raw
+0,.text,824,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01
+0,syscall,32,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01
+1,.text,1480,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01
+1,syscall,32,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01
+2,.text,1504,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01
+2,syscall,32,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01
+native,.text,386,1,results/proto-parser-overflow-20261014-preflight-02,results/proto-parser-overflow-20261014-01

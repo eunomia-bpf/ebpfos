@@ -1,0 +1,85 @@
+variant,block,word,value,raw
+1,capture,6,%capture.v0,results/proto-parser-overflow-20261014-01
+1,capture,7,%capture.v3,results/proto-parser-overflow-20261014-01
+1,capture,8,%capture.v6,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.0,27,0,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.0,28,0,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.1,9,word 7,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.1,21,word 8,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.1,22,0,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.1,23,0,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.1,24,word 6,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,29,word 24,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,30,word 23,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,31,word 22,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,10,%_parse_integer_limit.bb.2.v4,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,11,%_parse_integer_limit.bb.2.v6,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,12,%_parse_integer_limit.bb.2.v8,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.2,13,word 12,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.3,14,%_parse_integer_limit.bb.3.v1,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.3,25,word 14,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.4,27,word 30,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.4,28,word 31,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.5,15,%_parse_integer_limit.bb.5.v0,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.5,25,word 15,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.6,32,word 25,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.6,27,word 30,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.6,28,word 31,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.7,16,%_parse_integer_limit.bb.7.v1,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.7,26,word 31,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.8,17,%_parse_integer_limit.bb.8.v4,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.8,26,word 17,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,18,%_parse_integer_limit.bb.9.v2,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,19,%_parse_integer_limit.bb.9.v3,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,20,%_parse_integer_limit.bb.9.v4,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,21,word 10,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,22,word 19,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,23,word 18,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,24,word 20,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,27,word 18,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.9,28,word 19,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.10,5,word 28,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.10,4,2,results/proto-parser-overflow-20261014-01
+1,pending,4,1,results/proto-parser-overflow-20261014-01
+2,capture,6,%capture.v0,results/proto-parser-overflow-20261014-01
+2,capture,7,%capture.v3,results/proto-parser-overflow-20261014-01
+2,capture,8,%capture.v6,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.0,27,0,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.0,28,0,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.1,9,word 7,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.1,21,word 8,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.1,22,0,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.1,23,0,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.1,24,word 6,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,29,word 24,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,30,word 23,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,31,word 22,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,10,%_parse_integer_limit.bb.2.v4,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,11,%_parse_integer_limit.bb.2.v6,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,12,%_parse_integer_limit.bb.2.v8,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2,13,word 12,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.3,14,%_parse_integer_limit.bb.3.v1,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.3,25,word 14,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.4,27,word 30,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.4,28,word 31,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.5,15,%_parse_integer_limit.bb.5.v0,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.5,25,word 15,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.6,32,word 25,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.6,27,word 30,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.6,28,word 31,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.7,16,%_parse_integer_limit.bb.7.v1,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.7,26,word 31,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.8,17,%outlined.overflow,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.8,26,word 17,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,18,%_parse_integer_limit.bb.9.v2,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,19,%_parse_integer_limit.bb.9.v3,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,20,%_parse_integer_limit.bb.9.v4,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,21,word 10,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,22,word 19,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,23,word 18,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,24,word 20,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,27,word 18,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.9,28,word 19,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.10,5,word 28,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.10,4,2,results/proto-parser-overflow-20261014-01
+2,pending,4,1,results/proto-parser-overflow-20261014-01

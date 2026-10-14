@@ -12,6 +12,16 @@ Counts from different images, compiler recipes, root sets or workload windows ca
 
 ## What happened
 
+The [parser scalar-outlining prototype/CSVs](../../experiments/proto/parser-outlined-overflow/analysis.md)
+initially requires the historical parser blocker still to reject in worklist
+`184705Z`; the selection assertion stops before compiler/KVM because that
+worklist admits it. Keep the `175901Z` complexity rejection, historical
+841-path BusyBox row, later admission and current unchecked scoped caller
+as separate records. The new private outlining comparison supplies no
+current WK repair. The failed selection and frozen inputs remain under
+`results/proto-parser-overflow-20261014-preflight/`; the corrected first
+actual preparation, KVM pair and report pass without changing any verdict.
+
 The [attribute resume-phase prototype/CSVs](../../experiments/proto/xattr-phase-functions/README.md)
 initially carries the earlier selection's `loop_bound` label into its report
 assertion. The captured WK181433Z row actually says `verifier_limit`, while

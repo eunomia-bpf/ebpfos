@@ -1,0 +1,3 @@
+variant,record_load_sites,record_store_sites,source_output_store_sites,source_reader_call_sites,overflow_call_sites,raw
+1,51,43,1,1,0,results/proto-parser-overflow-20261014-01
+2,50,43,1,1,1,results/proto-parser-overflow-20261014-01

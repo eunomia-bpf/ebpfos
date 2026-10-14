@@ -1,0 +1,4 @@
+variant,load_rc,processed,limit,total_states,peak_states,max_states_per_insn,bpf_slots,jit_bytes,map_bytes,backend_stack_bytes,record_bytes,cuts,comparisons,reads,pending,maximum_pending,errors,rejection,raw
+0,-7,65570,1000000,694,694,4,0,0,0,24,48,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-parser-overflow-20261014-01
+1,0,272,1000000,12,12,0,191,1044,74768,0,264,1,1232,29935,28816,4095,0,,results/proto-parser-overflow-20261014-01
+2,0,247,1000000,12,12,0,194,1075,74768,0,264,1,1232,29935,28816,4095,0,,results/proto-parser-overflow-20261014-01

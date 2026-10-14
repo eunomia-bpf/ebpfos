@@ -1,0 +1,5 @@
+function,cohort,state,count_kind,count,cause,source
+_parse_integer_limit,historical full-run priority,verifier_limit,overlapping compiled callers,12390,The sequence of 8193 jumps is too complex.,wk-20261011T175901Z
+_parse_integer_limit,historical BusyBox coverage,rejected,overlapping BusyBox paths,841,verifier_limit: The sequence of # jumps is too complex.,docs/history/wk-runs/wk-busybox-coverage-20261012.csv
+_parse_integer_limit,later full worklist,admitted,missing BusyBox paths,0,,wk-20261013T184705Z
+_parse_integer_limit,latest completed scoped caller,not_checked,overlapping BusyBox paths,243,pending,wk-busybox-open-scope-20261014T200028Z

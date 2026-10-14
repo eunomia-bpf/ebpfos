@@ -1,0 +1,11 @@
+category,cases,reads,source_overflow_regions,raw
+overflow,20,2094,1619,results/proto-parser-overflow-20261014-01
+safe_high_accumulator,8,1243,973,results/proto-parser-overflow-20261014-01
+sticky_after_overflow,17,1989,1613,results/proto-parser-overflow-20261014-01
+zero_limit,113,0,0,results/proto-parser-overflow-20261014-01
+zero_base,72,54,0,results/proto-parser-overflow-20261014-01
+unary_base,72,5206,0,results/proto-parser-overflow-20261014-01
+count_limit_exit,205,591,0,results/proto-parser-overflow-20261014-01
+nondigit_exit,663,28772,1620,results/proto-parser-overflow-20261014-01
+digit_outside_base,364,572,0,results/proto-parser-overflow-20261014-01
+long_input,5,20480,0,results/proto-parser-overflow-20261014-01

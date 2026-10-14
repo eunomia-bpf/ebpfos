@@ -1,0 +1,6 @@
+value,opcode,source_expression,raw
+_parse_integer_limit.bb.8.v0,xor,"xor i64 %_parse_integer_limit.bb.7.v1, -1",results/proto-parser-overflow-20261014-01
+_parse_integer_limit.bb.8.v1,udiv,"udiv i64 %_parse_integer_limit.bb.8.v0, %_parse_integer_limit.bb.1.v0",results/proto-parser-overflow-20261014-01
+_parse_integer_limit.bb.8.v2,icmp,"icmp ugt i64 %_parse_integer_limit.bb.2.v2, %_parse_integer_limit.bb.8.v1",results/proto-parser-overflow-20261014-01
+_parse_integer_limit.bb.8.v3,or,"or i32 %_parse_integer_limit.bb.2.v1, -2147483648",results/proto-parser-overflow-20261014-01
+_parse_integer_limit.bb.8.v4,select,"select i1 %_parse_integer_limit.bb.8.v2, i32 %_parse_integer_limit.bb.8.v3, i32 %_parse_integer_limit.bb.2.v1",results/proto-parser-overflow-20261014-01

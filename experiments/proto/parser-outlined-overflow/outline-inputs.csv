@@ -1,0 +1,5 @@
+argument,source_value,bits,source_expression,raw
+0,_parse_integer_limit.bb.7.v1,64,zext nneg i32 %_parse_integer_limit.bb.6.v0 to i64,results/proto-parser-overflow-20261014-01
+1,_parse_integer_limit.bb.1.v0,64,zext i32 %capture.v4 to i64,results/proto-parser-overflow-20261014-01
+2,_parse_integer_limit.bb.2.v2,64,"phi i64 [ 0, %_parse_integer_limit.bb.1 ], [ %_parse_integer_limit.bb.9.v2, %_parse_integer_limit.bb.9 ]",results/proto-parser-overflow-20261014-01
+3,_parse_integer_limit.bb.2.v1,32,"phi i32 [ 0, %_parse_integer_limit.bb.1 ], [ %_parse_integer_limit.bb.9.v3, %_parse_integer_limit.bb.9 ]",results/proto-parser-overflow-20261014-01

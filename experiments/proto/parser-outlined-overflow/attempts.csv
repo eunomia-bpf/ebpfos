@@ -1,0 +1,4 @@
+attempt,raw,outcome
+preflight,results/proto-parser-overflow-20261014-preflight,Selection assertion stops before compiler/KVM: later worklist admits the historical parser blocker
+preflight-02,results/proto-parser-overflow-20261014-preflight-02,Retain historical rejection/later admission/latest unchecked caller separately; all forms emit; no KVM
+01,results/proto-parser-overflow-20261014-01,"Separate native/BPF KVM; same source outputs, reads, pending boundaries and full records"

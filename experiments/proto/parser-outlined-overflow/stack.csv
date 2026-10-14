@@ -1,0 +1,11 @@
+variant,function,backend_stack_bytes,raw
+0,probe_read,0,results/proto-parser-overflow-20261014-01
+0,parser_step,24,results/proto-parser-overflow-20261014-01
+0,parser_entry,0,results/proto-parser-overflow-20261014-01
+1,probe_read,0,results/proto-parser-overflow-20261014-01
+1,parser_step,0,results/proto-parser-overflow-20261014-01
+1,parser_entry,0,results/proto-parser-overflow-20261014-01
+2,probe_read,0,results/proto-parser-overflow-20261014-01
+2,parser_step,0,results/proto-parser-overflow-20261014-01
+2,parser_overflow_count,0,results/proto-parser-overflow-20261014-01
+2,parser_entry,0,results/proto-parser-overflow-20261014-01
