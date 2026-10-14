@@ -4,6 +4,18 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [October 14 ops-address group/CSV](../../experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md)
+checks all ten BusyBox compiler refusals involving native function addresses
+in retained tables. Address-only equality users bind the original allocated
+VAR after its complete containing layout is checked; initializer contents
+remain source metadata. Three bodies emit BPF, while a fourth reaches its
+unresolved callback. The scoped KVM loads add zero admissions: two stop at
+missing extern BTF, one at unbounded per-CPU pointer arithmetic. Its scheduler
+VAR relocation resolves, but no source entry or differential executes. The
+23 compiler and 106 native control groups do not establish complete closures.
+Raw: `results/sc-native-global-identities-20261014/`. Table field loads, stored
+addresses and ordered comparisons retain their existing obligations.
+
 The [refreshed SC ranking/CSV](../../experiments/sc-static-calls/TARGET-BARRIERS-20261013.md)
 initially labels 22 declaration-only native inventory rows as indirect calls
 because their source names also occur in the earlier discovery report. The

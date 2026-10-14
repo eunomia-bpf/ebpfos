@@ -42,6 +42,7 @@
 #include "native_set/read_globals.h"
 #include "native_set/global_declarations.h"
 #include "native_set/object_arguments.h"
+#include "native_set/global_identities.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -1609,6 +1610,9 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned indexedObjects=ebpfos::selectIndexedObjectArguments(module);
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     // Callback encoding and source lowering may materialize an initializer.
     // Refuse only native addresses still present at the final type stage.
     SmallVector<StringRef> metadataKinds;module.getContext().getMDKindNames(metadataKinds);
@@ -1617,7 +1621,6 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         if(auto *global=ebpfos::native_set::nativeDataInitializer(function))
           report_fatal_error(Twine("native function ")+function.getName()+
               ": unmaterialized native function address in global initializer "+global->getName());
-    ImageTypes types(path,module.getDataLayout());
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
@@ -1625,7 +1628,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     unsigned enums=completeForwardEnums(module,types,imported);
     ebpfos::markContainerArguments(module);
     unsigned containerArguments=ebpfos::describeContainerArguments(module,types);
-    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0;unsigned loopPointers=0;
+    bool changed=indexedObjects!=0 || enums!=0 || containerArguments!=0 || globalIdentities!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -1914,6 +1917,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
         {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},
+        {"native_global_identities",globalIdentities},
         {"same_object_pointer_differences",pointerDifferences},
         {"fixed_memory_equalities",memoryEqualities},{"pointer_exchanges",pointerExchanges},{"user_address_copies",userAddresses}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();

@@ -12,3 +12,18 @@ Raw `results/sc-core-null-inputs-20261011/` retains the failed control,
 first/second member counts **0/1**, while completing each record gives
 **1/1**. These are host API observations, with no verifier or KVM claim.
 The API requirement belongs in the construction code, not a runtime check.
+
+## Finish variants before indexing their BTF
+
+The [October 14 ops-address controls/CSV](../../experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md)
+initially append a duplicate VAR after `ImageTypes` has cached its name index.
+The duplicate refusal control fails because that index still reports one VAR.
+A second failed control edits a pointer returned by `btf__type_by_id` around
+`btf__add_str`; it does not serialize the intended init-only section.
+`btf_ensure_modifiable` copies parsed type storage and invalidates raw data
+([implementation](../../kernel/tools/lib/bpf/btf.c:1993)); const type pointers
+are not a supported mutation interface. Construct each complete variant with
+the BTF builder, then create its `ImageTypes`. All 23 final controls pass.
+Failed logs and corrected constructors remain in
+`results/sc-native-global-identities-20261014/evidence.tar.gz`. These are host
+API facts; the three separate KVM caller loads all refuse.

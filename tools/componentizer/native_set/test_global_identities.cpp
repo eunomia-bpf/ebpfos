@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Host compiler controls, with no verifier or execution claim.
+#include "../btf_image_types.h"
+#include "global_identities.h"
+#include "initializer_references.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/Support/raw_ostream.h"
+#include <fstream>
+using namespace llvm;
+using ebpfos::ImageTypes;
+using ebpfos::Address;
+#include "../btf_storage_types.h"
+
+int main(int argc,char **argv) {
+  if(argc!=2)return 2;
+  std::string path=std::string(argv[1])+"/identities.btf";
+  auto *btf=btf__new_empty();
+  int word=btf__add_int(btf,"long int",8,BTF_INT_SIGNED);
+  int proto=btf__add_func_proto(btf,word);btf__add_func_param(btf,"n",word);
+  int pointer=btf__add_ptr(btf,proto);
+  int record=btf__add_struct(btf,"operations",16);
+  btf__add_field(btf,"call",pointer,0,0);btf__add_field(btf,"flag",word,64,0);
+  int qualified=btf__add_const(btf,record);
+  int variable=btf__add_var(btf,"operations",BTF_VAR_GLOBAL_ALLOCATED,qualified);
+  int section=btf__add_datasec(btf,".rodata",16);
+  btf__add_datasec_var_info(btf,variable,0,16);
+  __u32 size;auto *bytes=btf__raw_data(btf,&size);
+  if(!bytes)return 2;std::ofstream file(path,std::ios::binary);file.write(static_cast<const char *>(bytes),size);file.close();btf__free(btf);
+  unsigned controls=0;
+  for(StringRef test:{"eq","ne","ordered","field_read","field_write","escape","return_address",
+      "select","mixed","retained","missing_native","missing_marker","private","externally_initialized",
+      "thread_local","no_debug","wrong_member","wrong_extent","debug_offset","missing_var",
+      "duplicate_var","freed_section","var_tag"}) {
+    LLVMContext context;Module module("identities",context);
+    module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    auto *integer=Type::getInt64Ty(context);auto *ptr=PointerType::getUnqual(context);
+    auto *storage=StructType::create(context,{ptr,integer},"struct.operations");
+    auto *target=Function::Create(FunctionType::get(integer,{integer},false),GlobalValue::ExternalLinkage,"native",module);
+    target->setSection(test=="missing_native" ? "" : ".ksyms");
+    if(test!="missing_marker")target->setMetadata("ebpfos.native.entry",MDNode::get(context,{
+      MDString::get(context,"native"),MDString::get(context,"native"),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),1)),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),proto))}));
+    auto *initial=ConstantStruct::get(storage,{target,ConstantInt::get(integer,7)});
+    auto *global=new GlobalVariable(module,storage,true,test=="private" ? GlobalValue::PrivateLinkage : GlobalValue::ExternalLinkage,
+      initial,test=="missing_var" ? "missing" : "operations");
+    if(test=="externally_initialized")global->setExternallyInitialized(true);
+    if(test=="thread_local")global->setThreadLocal(true);
+    DIBuilder debug(module);auto *source=debug.createFile("source.c",".");
+    auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,source,"controls",false,"",0);
+    auto *longType=debug.createBasicType("long int",64,dwarf::DW_ATE_signed);
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({longType,longType}));
+    auto *functionPointer=debug.createPointerType(signature,64);
+    auto *call=debug.createMemberType(unit,test=="wrong_member" ? "other" : "call",source,1,64,64,0,DINode::FlagZero,functionPointer);
+    auto *flag=debug.createMemberType(unit,"flag",source,1,64,64,64,DINode::FlagZero,longType);
+    auto *description=debug.createStructType(unit,"operations",source,1,test=="wrong_extent" ? 192 : 128,64,DINode::FlagZero,nullptr,debug.getOrCreateArray({call,flag}));
+    if(test!="no_debug")global->addDebugInfo(debug.createGlobalVariableExpression(unit,global->getName(),global->getName(),source,1,
+      debug.createQualifiedType(dwarf::DW_TAG_const_type,description),false,true,
+      debug.createExpression(test=="debug_offset" ? ArrayRef<uint64_t>({dwarf::DW_OP_plus_uconst,8}) : ArrayRef<uint64_t>())));
+    debug.finalize();
+    auto *owner=Function::Create(FunctionType::get(integer,{ptr},false),GlobalValue::ExternalLinkage,"compare",module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));auto *argument=owner->getArg(0);
+    auto *comparison=builder.CreateICmp(test=="ne" ? ICmpInst::ICMP_NE : test=="ordered" ? ICmpInst::ICMP_ULT : ICmpInst::ICMP_EQ,argument,global);
+    Value *returned=builder.CreateZExt(comparison,integer);
+    if(test=="field_read" || test=="field_write") {
+      auto *address=builder.CreateStructGEP(storage,global,1);
+      if(test=="field_read")returned=builder.CreateLoad(integer,address);
+      else builder.CreateStore(builder.getInt64(8),address);
+    }
+    if(test=="escape")builder.CreateStore(global,argument);
+    if(test=="return_address")returned=builder.CreatePtrToInt(global,integer);
+    if(test=="select")returned=builder.CreatePtrToInt(builder.CreateSelect(comparison,global,argument),integer);
+    if(test=="mixed") {
+      auto *observer=Function::Create(FunctionType::get(Type::getVoidTy(context),{ptr},false),GlobalValue::ExternalLinkage,"observer",module);
+      builder.CreateCall(observer,{global});
+    }
+    if(test=="retained")appendToCompilerUsed(module,{global});
+    builder.CreateRet(returned);
+    SmallVector<std::pair<Instruction *,SmallVector<Value *,8>>,16> operands;
+    for(auto &block:*owner)for(auto &instruction:block)
+      operands.push_back({&instruction,SmallVector<Value *,8>(instruction.operands())});
+    std::string imagePath=path;
+    if(test=="duplicate_var" || test=="freed_section" || test=="var_tag") {
+      auto *variant=btf__new_empty();
+      int vword=btf__add_int(variant,"long int",8,BTF_INT_SIGNED);
+      int vproto=btf__add_func_proto(variant,vword);btf__add_func_param(variant,"n",vword);
+      int vpointer=btf__add_ptr(variant,vproto);
+      int vrecord=btf__add_struct(variant,"operations",16);
+      btf__add_field(variant,"call",vpointer,0,0);btf__add_field(variant,"flag",vword,64,0);
+      int vqualified=btf__add_const(variant,vrecord);
+      int vvariable=btf__add_var(variant,"operations",BTF_VAR_GLOBAL_ALLOCATED,vqualified);
+      btf__add_datasec(variant,test=="freed_section" ? ".init.rodata" : ".rodata",16);
+      btf__add_datasec_var_info(variant,vvariable,0,16);
+      if(test=="duplicate_var")btf__add_var(variant,"operations",BTF_VAR_GLOBAL_ALLOCATED,qualified);
+      if(test=="var_tag")btf__add_decl_tag(variant,"contract",variable,-1);
+      imagePath=std::string(argv[1])+"/"+test.str()+".btf";
+      __u32 length;auto *raw=btf__raw_data(variant,&length);if(!raw)return 2;
+      std::ofstream output(imagePath,std::ios::binary);output.write(static_cast<const char *>(raw),length);output.close();btf__free(variant);
+    }
+    ImageTypes types(imagePath.c_str(),module.getDataLayout());
+    bool expected=test=="eq" || test=="ne";
+    unsigned changed=ebpfos::native_set::importNativeGlobalIdentities(module,types,
+      [&](Type *value,unsigned id){return matchesStorage(types,value,id);});
+    if(changed!=unsigned(expected) || global->hasInitializer()==expected ||
+       bool(global->getMetadata("ebpfos.native.global.identity"))!=expected ||
+       (expected && (global->getSection()!=".ksyms" || global->isDSOLocal())) ||
+       (!expected && global->getInitializer()!=initial) || verifyModule(module,&errs())) {
+      errs()<<"FAIL "<<test<<" changed="<<changed<<"\n";return 1;
+    }
+    if(expected) {
+      auto *evidence=global->getMetadata("ebpfos.native.global.identity");
+      if(mdconst::dyn_extract<Constant>(evidence->getOperand(2))!=initial ||
+         ebpfos::native_set::nativeDataInitializer(*target))return 1;
+    }
+    for(auto &entry:operands)for(unsigned n=0;n<entry.second.size();++n)
+      if(entry.first->getOperand(n)!=entry.second[n])return 1;
+    if(ebpfos::native_set::importNativeGlobalIdentities(module,types,
+      [&](Type *value,unsigned id){return matchesStorage(types,value,id);}))return 1;
+    ++controls;outs()<<test<<" PASS\n";
+  }
+  outs()<<controls<<" global identity controls pass; executable operands unchanged\n";
+}
