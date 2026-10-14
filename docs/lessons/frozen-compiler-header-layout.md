@@ -602,3 +602,5 @@ and tests the owned patch. Live shared additions remain intact. After U commits 
 retains all four loaded ELFs and the executed reader ELF exactly.
 The failed build and complete selected source/tool snapshots stay compressed
 in `results/v-private-integer-state-20261013/`.
+
+The [complete BusyBox loop group](../../experiments/u-imports/busybox-loop-group-20261014/analysis.md) repeats the fixture-path trap: the frozen compiler test script resolves its root inside the snapshot, but that tree omitted bounded_loop_source.c and nested_loop_source.c. The failed host setup remains recorded; the corrected test uses the unchanged repository fixtures. Retain those fixture inputs with the compiler snapshot as well as its relative headers. All33 source controls and the existing callback suite then pass; the setup failure is not a kernel rejection.

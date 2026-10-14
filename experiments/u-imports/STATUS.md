@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[BusyBox loop group/CSV](busybox-loop-group-20261014/analysis.md): U greedy_80 share189;
+largest group71 infinite-loop failures checked together with real callees.
+Read-only multi-value state bounds gain3 named bodies and2 complete loads.
+33 source controls, existing callback suite and2048 separate-native records
+pass. All71 authority tables stay exact, annotations+0/total1. Allocator caller
+passes its named check; full load still rejects nullable md_blocks arithmetic
+682/877432, standalone scan63/60. Containing WK acceptance remains pending.
+
 [Numeric effect loops/CSV](numeric-effect-loops-20261013.md): generic fixed-cell
 source-state bounds use stock numeric iterators. Real pcpu_chunk_refresh_hint
 passes its named global check; full load now reaches its real scan

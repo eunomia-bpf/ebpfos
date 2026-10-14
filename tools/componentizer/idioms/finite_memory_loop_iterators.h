@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "periodic_read_loops.h"
 #include "source_call_field_writes.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -117,8 +118,9 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
   active.insert(&owner);
   for (BasicBlock *block:loop.blocks())for (Instruction &instruction:*block)
     if (!inspect(instruction,arguments))return std::nullopt;
-  // Existing read-only loop rules retain their representation and contracts.
-  return bits && !cells.empty() ? std::optional<unsigned>(bits) : std::nullopt;
+  // With no writes, the carried state alone is complete. The same argument
+  // applies to several integer or pointer PHIs, not just one modular counter.
+  return bits ? std::optional<unsigned>(bits) : std::nullopt;
 }
 
 struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators> {
@@ -244,6 +246,8 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       Loop *loop=loops.getLoopsInPreorder().front();
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
       if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
+      // Keep the established single-counter read-only representation exact.
+      if(periodicReadLoopBound(*loop))continue;
       if(auto bits=finiteMemoryLoopStateBits(*loop))plans.emplace_back(&function,*bits);
     }
     bool changed=false;

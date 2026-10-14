@@ -30,6 +30,14 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Read-only carried state](../../experiments/u-imports/busybox-loop-group-20261014/analysis.md)
+extends the same complete-state proof to multiple integer or pointer PHIs.
+The source must already promise progress and nonsynchronization; ordinary
+reads must be deterministic. Existing single-counter periodic forms remain
+unchanged. The full71-function BusyBox loop group gains three named bodies
+and two complete loads; missing source promises and memory contracts remain
+independent stops. Annotations+0; containing WK acceptance is pending.
+
 [Finite ordinary effects/CSV](../../experiments/u-imports/numeric-effect-loops-20261013.md)
 extend source bounds to a nonsynchronizing progress loop whose real helper
 graph has only deterministic operations and fixed integer write cells.

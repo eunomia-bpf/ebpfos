@@ -24,14 +24,22 @@ int main(int argc,char **argv) {
     std::error_code failure;raw_fd_ostream output(argv[2],failure,sys::fs::OF_None);
     if(failure)return 5;WriteBitcodeToFile(*module,output);return 0;
   }
-  if(argc==3) {
+  if(argc==3 || argc==4 && StringRef(argv[3])=="--classify") {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
     if(!module){error.print(argv[1],errs());return 2;}
     auto *function=module->getFunction(argv[2]);if(!function || function->isDeclaration())return 2;
     DominatorTree dominance(*function);LoopInfo loops(dominance);
     for(Loop *loop:loops.getLoopsInPreorder()) {
       auto bits=ebpfos::finiteMemoryLoopStateBits(*loop);
-      std::cout<<function->getName().str()<<','<<(bits ? std::to_string(*bits) : "unproved")<<'\n';
+      std::cout<<function->getName().str()<<','<<(bits ? std::to_string(*bits) : "unproved");
+      if(argc==4) {
+        auto *latch=loop->getLoopLatch();
+        auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
+        std::cout<<','<<loops.getLoopsInPreorder().size()<<','<<hasMustProgress(loop)
+                 <<','<<function->hasFnAttribute(Attribute::NoSync)
+                 <<','<<loop->getSubLoops().size()<<','<<(edge && edge->isConditional());
+      }
+      std::cout<<'\n';
     }
     return 0;
   }
@@ -40,7 +48,12 @@ int main(int argc,char **argv) {
     {"fixed_effect","%v=load i32,ptr %p\nstore i32 %v,ptr %p\n",40},
     {"overlapping_cells","store i32 7,ptr %p\n%q=getelementptr i8,ptr %p,i64 2\nstore i16 9,ptr %q\n",56},
     {"duplicate_cell","store i32 7,ptr %p\nstore i32 9,ptr %p\n",40},
-    {"no_writes","%v=load i32,ptr %p\n",-1},
+    {"no_writes","%v=load i32,ptr %p\n",8},
+    {"pointer_read_state","%a=phi ptr [%p,%entry],[%q,%head]\n%q=getelementptr i8,ptr %a,i64 1\n%v=load i8,ptr %a\n",72},
+    {"paired_pointer_state","%a=phi ptr [%p,%entry],[%q,%head]\n%b=phi ptr [%p,%entry],[%r,%head]\n%q=getelementptr i8,ptr %a,i64 1\n%r=getelementptr i8,ptr %b,i64 2\n%v=load i8,ptr %a\n%w=load i8,ptr %b\n",136},
+    {"read_helper","call void @effect(ptr %p)\n",8,"define internal void @effect(ptr %p) nosync nounwind {\n%v=load i32,ptr %p\nret void\n}\n"},
+    {"readonly_missing_progress","%v=load i32,ptr %p\n",-1,"",false},
+    {"readonly_missing_nosync","%v=load i32,ptr %p\n",-1,"",true,false},
     {"helper","call void @effect(ptr %p)\n",40,"define internal void @effect(ptr %p) nosync nounwind {\n%q=getelementptr i8,ptr %p,i64 4\nstore i32 9,ptr %q\nret void\n}\n"},
     {"aliased_actuals","call void @effect(ptr %p,ptr %p)\n",40,"define internal void @effect(ptr noalias %p,ptr noalias %q) nosync nounwind {\nstore i32 9,ptr %p\nstore i32 11,ptr %q\nret void\n}\n"},
     {"integer_intrinsic","%v=call i32 @llvm.smin.i32(i32 7,i32 9)\nstore i32 %v,ptr %p\n",40,"declare i32 @llvm.smin.i32(i32,i32)\n"},
