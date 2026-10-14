@@ -1,0 +1,9 @@
+run,mode,loads,closes,publications,source_calls,held_calls,refusals,rollbacks,failures,inverse_refusals
+rt-binprm-component-20261014-02,native,9,9,9,144,8,49,8,0,
+rt-binprm-component-20261014-02,compiled,9,9,9,144,8,49,8,0,
+rt-binprm-component-20261013-01,native,9,9,9,144,8,49,8,0,
+rt-binprm-component-20261013-01,compiled,9,9,9,144,8,49,8,0,
+rt-binprm-wheel-regression-20261014-02,native,17,17,9,160,8,333,8,0,9
+rt-binprm-wheel-regression-20261014-02,compiled,17,17,9,160,8,333,8,0,9
+rt-binprm-wheel-regression-20261013-01,native,17,17,9,160,8,333,8,0,9
+rt-binprm-wheel-regression-20261013-01,compiled,17,17,9,160,8,333,8,0,9

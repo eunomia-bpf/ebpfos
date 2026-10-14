@@ -1,0 +1,9 @@
+run,mode,target,observed_kernel_calls,scope
+rt-binprm-component-20261014-02,native,bprm_stack_limits,1083,native kernel BusyBox activity; component entries remain private
+rt-binprm-component-20261014-02,compiled,bprm_stack_limits,1269,native kernel BusyBox activity; component entries remain private
+rt-binprm-component-20261013-01,native,bprm_stack_limits,1189,native kernel BusyBox activity; component entries remain private
+rt-binprm-component-20261013-01,compiled,bprm_stack_limits,1139,native kernel BusyBox activity; component entries remain private
+rt-binprm-wheel-regression-20261014-02,native,calc_wheel_index,821,native kernel BusyBox activity; component entries remain private
+rt-binprm-wheel-regression-20261014-02,compiled,calc_wheel_index,564,native kernel BusyBox activity; component entries remain private
+rt-binprm-wheel-regression-20261013-01,native,calc_wheel_index,583,native kernel BusyBox activity; component entries remain private
+rt-binprm-wheel-regression-20261013-01,compiled,calc_wheel_index,615,native kernel BusyBox activity; component entries remain private

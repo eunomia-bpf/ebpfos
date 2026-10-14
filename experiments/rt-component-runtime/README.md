@@ -1646,3 +1646,30 @@ python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --
 python3 experiments/rt-component-runtime/run_time.py --wheel --load-failure --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-prepared-abort-regression-new
 python3 experiments/rt-component-runtime/extract_wheel_prepared_abort.py --run results/rt-wheel-prepared-abort-new --regression results/rt-wheel-prepared-abort-regression-new
 ```
+
+
+## Apply the runtime to Linux exec argument limits
+
+`run_time.py --binprm` selects WK's closure-complete `bprm_stack_limits`,
+called by Linux's exec paths, and keeps its original implementation. The
+existing C++ BTF tool generates the full 408-byte `linux_binprm` declaration
+for the private owned record. Each component object contains the original
+function as a directly called subprogram. Existing compiled C owns loading,
+typed selection, entry closure, whole-call switching, registration rollback
+and removal. Eight switches retain the complete record, including `argmin`
+after allocation-limit errors. The original function performs no registrations;
+the measured ledger covers the runtime's two entry registrations.
+
+[Analysis and sixteen CSVs](binprm-component-analysis.md) retain eight passing
+separate native/eBPF KVM guests, 144 original calls per primary guest, and
+complete preceding wheel recovery regressions. Private BusyBox-path originals
+exercised by RT grow from four to five. Live Linux exec routing, full record/
+caller/reference closure and this record's layout migration remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_time.py --binprm --out results/rt-binprm-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-binprm-wheel-regression-new
+python3 experiments/rt-component-runtime/run_time.py --binprm --wheel-unit results/rt-binprm-new/source-input.bc.gz --out results/rt-binprm-replay-new
+python3 experiments/rt-component-runtime/run_time.py --wheel --prepared-abort --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-binprm-wheel-regression-replay-new
+python3 experiments/rt-component-runtime/extract_binprm.py --run results/rt-binprm-replay-new --first results/rt-binprm-new --regression results/rt-binprm-wheel-regression-replay-new --first-regression results/rt-binprm-wheel-regression-new
+```

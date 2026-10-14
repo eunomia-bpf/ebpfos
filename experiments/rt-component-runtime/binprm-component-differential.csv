@@ -1,0 +1,63 @@
+run,stream,rows,comparison,verdict
+rt-binprm-component-20261014-02,cases.csv,144,complete native/eBPF stream,pass
+rt-binprm-component-20261014-02,ownership.csv,34,complete native/eBPF stream,pass
+rt-binprm-component-20261014-02,held.csv,8,complete native/eBPF stream,pass
+rt-binprm-component-20261014-02,verdict.csv,1,complete native/eBPF stream,pass
+rt-binprm-component-20261014-02,effects.csv,136,complete native/eBPF stream,pass
+rt-binprm-component-20261014-02,entries.csv,288,complete native/eBPF stream,pass
+rt-binprm-component-20261013-01,cases.csv,144,complete native/eBPF stream and final recipe history,pass
+rt-binprm-component-20261013-01,ownership.csv,34,complete native/eBPF stream and final recipe history,pass
+rt-binprm-component-20261013-01,held.csv,8,complete native/eBPF stream and final recipe history,pass
+rt-binprm-component-20261013-01,verdict.csv,1,complete native/eBPF stream and final recipe history,pass
+rt-binprm-component-20261013-01,effects.csv,136,complete native/eBPF stream and final recipe history,pass
+rt-binprm-component-20261013-01,entries.csv,288,complete native/eBPF stream and final recipe history,pass
+rt-binprm-wheel-regression-20261014-02,cases.csv,160,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,ownership.csv,111,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,held.csv,8,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,effects.csv,444,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,entries.csv,320,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,migrations.csv,111,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,arrivals.csv,247,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,arrival-verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,load-failures.csv,32,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,load-failure-verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,prepared-aborts.csv,88,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261014-02,prepared-abort-verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,cases.csv,160,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,ownership.csv,111,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,held.csv,8,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,effects.csv,444,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,entries.csv,320,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,migrations.csv,111,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,arrivals.csv,247,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,arrival-verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,load-failures.csv,32,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,load-failure-verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,prepared-aborts.csv,88,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-wheel-regression-20261013-01,prepared-abort-verdict.csv,1,complete native/eBPF stream and retained wheel history,pass
+rt-binprm-component-20261013-01,manager.o,2,unchanged executable after orchestration local-name repair,pass
+rt-binprm-component-20261013-01,v1.o,1,unchanged executable after orchestration local-name repair,pass
+rt-binprm-component-20261013-01,v2.o,1,unchanged executable after orchestration local-name repair,pass
+rt-binprm-component-20261013-01,component1.o,2,unchanged executable after orchestration local-name repair,pass
+rt-binprm-component-20261013-01,component2.o,2,unchanged executable after orchestration local-name repair,pass
+rt-binprm-wheel-regression-20261014-02,manager.o,2,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261014-02,v1.o,1,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261014-02,v2.o,1,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261014-02,component1.o,2,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261014-02,component2.o,2,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261014-02,workload,128,unchanged BusyBox producer,pass
+rt-binprm-wheel-regression-20261013-01,manager.o,2,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261013-01,v1.o,1,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261013-01,v2.o,1,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261013-01,component1.o,2,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261013-01,component2.o,2,unchanged preceding wheel executable,pass
+rt-binprm-wheel-regression-20261013-01,workload,128,unchanged BusyBox producer,pass
+rt-binprm-component-20261013-01,source-input.bc,1,"exact selected source, native IR, generated layout or BTF contract",pass
+rt-binprm-component-20261013-01,source.bc,1,"exact selected source, native IR, generated layout or BTF contract",pass
+rt-binprm-component-20261013-01,linux-time-native-input.bc,1,"exact selected source, native IR, generated layout or BTF contract",pass
+rt-binprm-component-20261013-01,linux-time-native.bc,1,"exact selected source, native IR, generated layout or BTF contract",pass
+rt-binprm-component-20261013-01,binprm_types.h,1,"exact selected source, native IR, generated layout or BTF contract",pass
+rt-binprm-component-20261013-01,contract1.json,1,"exact selected source, native IR, generated layout or BTF contract",pass
+rt-binprm-component-20261013-01,contract2.json,1,"exact selected source, native IR, generated layout or BTF contract",pass

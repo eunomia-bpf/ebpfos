@@ -1,0 +1,2 @@
+run,function,compiled,admitted,closure_complete,own_body_verdict,id,callees,indirect,assembly,native_callees,native_entry,events,source,subsystem,first_failure,join
+wk-20261013T184705Z,bprm_stack_limits,True,True,True,admitted,13026,,0,0,,,7,kernel-src/fs/exec.c,process/exec,,exact
