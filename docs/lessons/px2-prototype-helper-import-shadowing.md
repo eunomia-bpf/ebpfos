@@ -140,3 +140,5 @@ unchanged and no guest starts.
 ## SC scoped-controller recurrence, 2026-10-14
 
 The [unit-initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) again starts a Python controller beside LLVM `types.so` and stops at `PyInit_types` before compilation. Renaming the private candidate plugin to `types-candidate.so` removes the collision; the frozen WK plugin stays in its tool directory. Raw recipes and subsequent scoped outcomes are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`. This import failure supplies no guest verdict.
+
+The [V scalar-result check/CSV](../../experiments/v-verifier/NATIVE-SCALAR-RESULTS-20261014.md) repeats `PyInit_types` before orchestration; `python3 -P` starts the same controller. `python-shadowing.log.gz` in `results/v-native-scalar-results-20261014/checks.tar.gz` retains the refusal, which supplies no verifier result.

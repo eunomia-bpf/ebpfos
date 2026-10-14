@@ -1,0 +1,248 @@
+category,arm,function,group_size,compiled,previous_compiler_loss,own_body_verdict,stage,rc,instruction,records,sha256,native_symbol,message
+root,baseline,__sysvec_call_function_single,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __do_trace_call_function_single_exit: source ABI differs from matching-image FUNC_PROTO
+root,baseline,__sysvec_apic_timer_interrupt,81,0,0,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO
+root,baseline,mm_alloc,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in mm_alloc: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,copy_mm,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in copy_mm: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,__set_task_blocked,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in __set_task_blocked: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,dequeue_signal,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in dequeue_signal: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,exit_signals,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+root,baseline,set_cred_ucounts,81,1,1,rejected,load,-13,7,,f58c5bdf5fcfa1f408aeb85f358548480d1ff5fa14d6a2e9473e0bf44caf0821,,R6 invalid mem access 'scalar'
+root,baseline,__resched_curr,81,0,0,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO
+root,baseline,kick_process,81,0,0,not_compiled,native-boundary,,,,,,"native inline __preempt_count_add in kick_process: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,sched_fork,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in sched_fork: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,schedule_tail,81,0,1,not_compiled,native-boundary,,,,,,native inline __preempt_count_dec_and_test in schedule_tail: refused frame: inline frame is incomplete or has extra executable instructions
+root,baseline,sched_balance_rq,81,0,0,not_compiled,native-boundary,,,,,,"native inline variable__ffs in sched_balance_rq: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,do_idle,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in do_idle: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,up_write,81,1,0,not_checked,load,-22,,,f37363db803fedc5cf9ab76dc02b77b329476e5083926434df2445effed689eb,,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+root,baseline,up_read,81,1,0,not_checked,load,-22,,,69eec4c9132c42a792f0118c26c682cd1dbfb5aa6e3a98d91fbf09095d47e0cb,,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+root,baseline,hrtimer_start_range_ns,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set remove_hrtimer: source ABI differs from matching-image FUNC_PROTO
+root,baseline,update_wall_time,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO
+root,baseline,__timekeeping_advance,81,0,0,not_compiled,native-boundary,,,,,,"native inline fls64 in __timekeeping_advance: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,perf_event_exec,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in perf_event_exec: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,perf_event_mmap,81,0,0,not_compiled,native-boundary,,,,,,"native inline __preempt_count_add in perf_event_mmap: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,perf_event_exit_task_context,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in perf_event_exit_task_context: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,uprobe_mmap,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in uprobe_mmap: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,uprobe_free_utask,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set free_ret_instance: source ABI differs from matching-image FUNC_PROTO
+root,baseline,shmem_get_folio_gfp,81,1,1,not_checked,open,-2,,,68b639bc61a69e90af26fe4d09ef620e65ff8ca0307f237cc2d9561d6c9cb2c5,,libbpf: failed to find BTF for extern '__ebpfos_callback_134': -2
+root,baseline,shmem_get_inode,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+root,baseline,shmem_symlink,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+root,baseline,mmap_action_complete,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in mmap_action_complete: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,pcpu_block_update_hint_alloc,81,0,1,not_compiled,native-boundary,,,,,,"native inline variable__ffs in pcpu_block_update_hint_alloc: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,__get_user_pages,81,1,1,not_checked,open,-2,,,8632cd2bbfef51f82ec7cf71906a071a433aeca8182b68ca4ea40a6db0c32427,,libbpf: failed to find BTF for extern 'check_vma_flags' [189] section: -2
+root,baseline,vm_area_free,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
+root,baseline,__zap_vma_range,81,0,1,not_compiled,native-boundary,,,,,,"native inline arch_atomic_sub in __zap_vma_range: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,handle_mm_fault,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in handle_mm_fault: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,copy_page_range,81,1,1,not_checked,open,-2,,,36d17ad093a2809882330705af0058b0a83d32b6b6dfcfce9e8e139d708b3a35,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_rss_stat': -2
+root,baseline,__x64_sys_brk,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in __x64_sys_brk: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,vm_brk_flags,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in vm_brk_flags: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,tlb_flush_mmu,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in tlb_flush_mmu: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,change_protection,81,1,1,rejected,load,-13,49,,c5171f8ab61261fa0ab777241a6406b9e10b30042dddf834f4224ea2c375fdf1,,R2 invalid mem access 'trusted_ptr_or_null_'
+root,baseline,do_mprotect_pkey,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in do_mprotect_pkey: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,move_page_tables,81,0,1,not_compiled,native-boundary,,,,,,native inline __preempt_count_dec_and_test in move_page_tables: refused frame: inline frame is incomplete or has extra executable instructions
+root,baseline,__vmalloc_node_noprof,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+root,baseline,__vmalloc_node_range_noprof,81,0,1,not_compiled,native-boundary,,,,,,"native inline fls in __vmalloc_node_range_noprof: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,__vmap_pages_range_noflush,81,1,1,not_checked,open,-2,,,ba560a50b683f4754c709b44d89596741fd94363d5b42215bafef765528cce5d,,libbpf: failed to find BTF for extern 'init_top_pgt' [320] section: -2
+root,baseline,alloc_vmap_area,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO
+root,baseline,va_alloc,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set insert_vmap_area_augment: source ABI differs from matching-image FUNC_PROTO
+root,baseline,unmap_region,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+root,baseline,relocate_vma_down,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+root,baseline,__kvmalloc_node_noprof,81,0,1,not_compiled,native-boundary,,,,,,"native inline fls64 in __kvmalloc_node_noprof: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,slab_free,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set free_to_pcs: source ABI differs from matching-image FUNC_PROTO
+root,baseline,free_to_partial_list,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO
+root,baseline,slab_alloc_node,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in slab_alloc_node: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,__kernel_read,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in __kernel_read: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,ksys_read,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in ksys_read: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,ksys_write,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in ksys_write: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,do_sendfile,81,1,1,not_checked,open,-2,,,7b59d6c9bc96c63c6179a5c4ace23f832d6fa38b0531a4047df26b2123cde7c1,,libbpf: failed to find BTF for extern 'rw_verify_area' [27] section: -2
+root,baseline,setup_arg_pages,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in setup_arg_pages: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,__x64_sys_execve,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO
+root,baseline,do_execveat_common,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in do_execveat_common: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,create_pipe_files,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in create_pipe_files: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,generic_permission,81,1,1,not_checked,open,-2,,,7dcece27a7a7b419d058580f56d6f65488ac93640ff350fd3daef1ae828af69f,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,baseline,path_init,81,1,1,not_checked,open,-2,,,3e3d2ed48cd3042a82fa42823de5e6b7483ff72521c2e824f1016ef9ff582b94,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,baseline,path_openat,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in path_openat: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,lookup_open,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in lookup_open: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,__x64_sys_fcntl,81,0,0,not_compiled,types,,,,,,"{""native_entries"":20,""native_bodies"":0,""native_calls"":33,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":4}"
+root,baseline,inode_update_time,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO
+root,baseline,inode_set_ctime_current,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+root,baseline,setattr_should_drop_sgid,81,1,1,not_checked,load,-13,,,944bcf5be24e47b642db88edcc9c5e3195391551b403e2a2448a8b371940a215,,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+root,baseline,setattr_prepare,81,1,1,not_checked,open,-2,,,77f19cab74cdbddaf6564935db8876e9015be15a9a1986c91df0a3bbb12dd353,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,baseline,setattr_copy,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set current_time: source ABI differs from matching-image FUNC_PROTO
+root,baseline,fdget_pos,81,1,1,not_checked,open,-2,,,93ddb471ab3f3ac8879174f0b66a090fa39b8a183bd7ee1dbe9fca6061f80217,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,baseline,__x64_sys_dup2,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in __x64_sys_dup2: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,alloc_vfsmnt,81,1,1,not_checked,open,-2,,,eb98cc9f7539d2880ef4a6e591d5b1473d5be85102f82df3943050bace532661,,libbpf: failed to find BTF for extern '__start_rodata' [147] section: -2
+root,baseline,path_mount,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in path_mount: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,load_elf_binary,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in load_elf_binary: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,baseline,proc_pid_make_inode,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_current: source ABI differs from matching-image FUNC_PROTO
+root,baseline,has_pid_permissions,81,1,1,rejected,load,-22,19,,fa56c39e4dc104dbf172ccbb18a375cf22dc41e8cc9d455b4b64a91df8e3b3e5,,R1 must be referenced or trusted
+root,baseline,kernfs_refresh_inode,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+root,baseline,cap_bprm_creds_from_file,81,1,1,not_checked,open,-2,,,8f836fc3b856ca90498eb42d574ba65f9380e46d456e3f8f9710cb6b33792193,,libbpf: failed to find BTF for extern '__ebpfos_direct_varargs__printk' [187] section: -2
+root,baseline,crng_make_state,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set crng_fast_key_erasure: source ABI differs from matching-image FUNC_PROTO
+root,baseline,ps2pp_detect,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO
+root,baseline,trackpoint_detect,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO
+root,candidate,__sysvec_call_function_single,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __do_trace_call_function_single_exit: source ABI differs from matching-image FUNC_PROTO
+root,candidate,__sysvec_apic_timer_interrupt,81,0,0,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __do_trace_local_timer_exit: source ABI differs from matching-image FUNC_PROTO
+root,candidate,mm_alloc,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in mm_alloc: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,copy_mm,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in copy_mm: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,__set_task_blocked,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in __set_task_blocked: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,dequeue_signal,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in dequeue_signal: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,exit_signals,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set retarget_shared_pending: source ABI differs from matching-image FUNC_PROTO
+root,candidate,set_cred_ucounts,81,1,1,rejected,load,-13,7,,f58c5bdf5fcfa1f408aeb85f358548480d1ff5fa14d6a2e9473e0bf44caf0821,,R6 invalid mem access 'scalar'
+root,candidate,__resched_curr,81,0,0,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __do_trace_ipi_send_cpu: source ABI differs from matching-image FUNC_PROTO
+root,candidate,kick_process,81,0,0,not_compiled,native-boundary,,,,,,"native inline __preempt_count_add in kick_process: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,sched_fork,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in sched_fork: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,schedule_tail,81,0,1,not_compiled,native-boundary,,,,,,native inline __preempt_count_dec_and_test in schedule_tail: refused frame: inline frame is incomplete or has extra executable instructions
+root,candidate,sched_balance_rq,81,0,0,not_compiled,native-boundary,,,,,,"native inline variable__ffs in sched_balance_rq: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,do_idle,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in do_idle: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,up_write,81,1,0,rejected,load,-13,12,,f37363db803fedc5cf9ab76dc02b77b329476e5083926434df2445effed689eb,,access beyond the end of member __preempt_count (mend:81968) in struct __percpu_layout with off 81964 size 8
+root,candidate,up_read,81,1,0,rejected,load,-13,12,,f358df59deda2fd8ac75cd3db2631d119e243fe3fe8a2744ff1296ff523ddff2,,access beyond the end of member __preempt_count (mend:81968) in struct __percpu_layout with off 81964 size 8
+root,candidate,hrtimer_start_range_ns,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set remove_hrtimer: source ABI differs from matching-image FUNC_PROTO
+root,candidate,update_wall_time,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO
+root,candidate,__timekeeping_advance,81,0,0,not_compiled,native-boundary,,,,,,"native inline fls64 in __timekeeping_advance: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,perf_event_exec,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in perf_event_exec: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,perf_event_mmap,81,0,0,not_compiled,native-boundary,,,,,,"native inline __preempt_count_add in perf_event_mmap: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,perf_event_exit_task_context,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in perf_event_exit_task_context: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,uprobe_mmap,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in uprobe_mmap: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,uprobe_free_utask,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set free_ret_instance: source ABI differs from matching-image FUNC_PROTO
+root,candidate,shmem_get_folio_gfp,81,1,1,not_checked,open,-2,,,9af0a624814955ac1e75e5e724629ee620c3605c09de9577203a48c01f895344,,libbpf: failed to find BTF for extern '__ebpfos_callback_134': -2
+root,candidate,shmem_get_inode,81,1,1,not_checked,open,-2,,,5b303208e28f955421c7774ae2a88e4801f4501c7f2d99ca3d9e5207a27cfb70,,libbpf: failed to find BTF for extern 'shmem_getattr': -2
+root,candidate,shmem_symlink,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set shmem_get_inode: source ABI differs from matching-image FUNC_PROTO
+root,candidate,mmap_action_complete,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in mmap_action_complete: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,pcpu_block_update_hint_alloc,81,0,1,not_compiled,native-boundary,,,,,,"native inline variable__ffs in pcpu_block_update_hint_alloc: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,__get_user_pages,81,1,1,not_checked,open,-2,,,7ca3f4b74d824c93ec14d8b158ef8c37e3e10db73248d086f7ba03ed1b87dfcd,,libbpf: failed to find BTF for extern 'check_vma_flags' [189] section: -2
+root,candidate,vm_area_free,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
+root,candidate,__zap_vma_range,81,0,1,not_compiled,native-boundary,,,,,,"native inline arch_atomic_sub in __zap_vma_range: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,handle_mm_fault,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in handle_mm_fault: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,copy_page_range,81,1,1,not_checked,open,-2,,,c5b298fe3ebef012b46b9aaaff98c446c33ca338275936c4b626949d1ae124ee,,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_rss_stat': -2
+root,candidate,__x64_sys_brk,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in __x64_sys_brk: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,vm_brk_flags,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in vm_brk_flags: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,tlb_flush_mmu,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in tlb_flush_mmu: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,change_protection,81,1,1,rejected,load,-13,49,,e403bdff9a12850fd292263d491272edd47628f6b59df5611c9beb85a70b03aa,,R2 invalid mem access 'trusted_ptr_or_null_'
+root,candidate,do_mprotect_pkey,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in do_mprotect_pkey: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,move_page_tables,81,0,1,not_compiled,native-boundary,,,,,,native inline __preempt_count_dec_and_test in move_page_tables: refused frame: inline frame is incomplete or has extra executable instructions
+root,candidate,__vmalloc_node_noprof,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+root,candidate,__vmalloc_node_range_noprof,81,0,1,not_compiled,native-boundary,,,,,,"native inline fls in __vmalloc_node_range_noprof: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,__vmap_pages_range_noflush,81,1,1,not_checked,open,-2,,,4e8fd3de442360fd1015b393a372a012f167a0914a8c25a7a5b44886acf123e2,,libbpf: failed to find BTF for extern 'init_top_pgt' [320] section: -2
+root,candidate,alloc_vmap_area,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set preload_this_cpu_lock: source ABI differs from matching-image FUNC_PROTO
+root,candidate,va_alloc,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set insert_vmap_area_augment: source ABI differs from matching-image FUNC_PROTO
+root,candidate,unmap_region,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+root,candidate,relocate_vma_down,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set __tlb_gather_mmu: source ABI differs from matching-image FUNC_PROTO
+root,candidate,__kvmalloc_node_noprof,81,0,1,not_compiled,native-boundary,,,,,,"native inline fls64 in __kvmalloc_node_noprof: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,slab_free,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set free_to_pcs: source ABI differs from matching-image FUNC_PROTO
+root,candidate,free_to_partial_list,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set free_slab: source ABI differs from matching-image FUNC_PROTO
+root,candidate,slab_alloc_node,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in slab_alloc_node: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,__kernel_read,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in __kernel_read: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,ksys_read,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in ksys_read: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,ksys_write,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in ksys_write: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,do_sendfile,81,1,1,not_checked,open,-2,,,be245b903eff72f76f17192d878f9684c6864ecff260c35bb8f3614af92aae4c,,libbpf: failed to find BTF for extern 'rw_verify_area' [27] section: -2
+root,candidate,setup_arg_pages,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in setup_arg_pages: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,__x64_sys_execve,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO
+root,candidate,do_execveat_common,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in do_execveat_common: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,create_pipe_files,81,1,1,not_checked,open,-2,,,129adde6e92ed0ad43a05f26cd3df19c69567c3a1ad18480ee7ef3370e0c49e9,,libbpf: failed to find BTF for extern 'anon_pipe_read': -2
+root,candidate,generic_permission,81,1,1,not_checked,open,-2,,,ee96127fcca5dd486f3f03aaff4ff1bf96caf83bfea16989e79b4264ccec0fec,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,candidate,path_init,81,1,1,not_checked,open,-2,,,e821e54965348d81ab1111fa1b1c42f5412622dc5ad34b41d44028128bca9edf,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,candidate,path_openat,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in path_openat: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,lookup_open,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in lookup_open: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,__x64_sys_fcntl,81,0,0,not_compiled,types,,,,,,"{""native_entries"":20,""native_bodies"":0,""native_calls"":33,""forwarded_user_addresses"":0,""forwarded_scalar_bounds"":0,""native_addressable_memory_free"":0,""stock_helper_reads"":0,""native_deferred_initializers"":0,""native_inline_frames"":0,""native_inline_refusals"":4}"
+root,candidate,inode_update_time,81,1,1,rejected,load,-13,14,,613f924ec27d665572ef4c71e4de1bb6116b8424d069d09fa22f614eeeeeda96,,R6 invalid mem access 'mem_or_null'
+root,candidate,inode_set_ctime_current,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+root,candidate,setattr_should_drop_sgid,81,1,1,not_checked,load,-13,,,944bcf5be24e47b642db88edcc9c5e3195391551b403e2a2448a8b371940a215,,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+root,candidate,setattr_prepare,81,1,1,not_checked,open,-2,,,5e89f4e8249f3a570103d2466fdc4e9f026447dcf00dbc853c300f1be5d8f0e3,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,candidate,setattr_copy,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+root,candidate,fdget_pos,81,1,1,not_checked,open,-2,,,d7be0c7505fe78e71b6a97335917df13c9bcdae12e7a7974e1e19882ea7746bd,,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+root,candidate,__x64_sys_dup2,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in __x64_sys_dup2: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,alloc_vfsmnt,81,1,1,not_checked,open,-2,,,eb98cc9f7539d2880ef4a6e591d5b1473d5be85102f82df3943050bace532661,,libbpf: failed to find BTF for extern '__start_rodata' [147] section: -2
+root,candidate,path_mount,81,0,0,not_compiled,native-boundary,,,,,,"native inline get_current in path_mount: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,load_elf_binary,81,0,1,not_compiled,native-boundary,,,,,,"native inline get_current in load_elf_binary: refused frame: non-scalar, computational or multi-block boundary uses existing lowering"
+root,candidate,proc_pid_make_inode,81,1,1,not_checked,open,-2,,,a695d28cb8b9edeac5619c4c83fe4cb98b2d4da1617fe7d0415e9992bfbe97df,,libbpf: failed to find BTF for extern 'proc_nochmod_setattr': -2
+root,candidate,has_pid_permissions,81,1,1,rejected,load,-22,19,,fa56c39e4dc104dbf172ccbb18a375cf22dc41e8cc9d455b4b64a91df8e3b3e5,,R1 must be referenced or trusted
+root,candidate,kernfs_refresh_inode,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set inode_set_ctime_to_ts: source ABI differs from matching-image FUNC_PROTO
+root,candidate,cap_bprm_creds_from_file,81,1,1,not_checked,open,-2,,,5cfdd6da1267ac7f835ae45dd6b15bbb4c34ed84501c4e34d8dda0c586b6c974,,libbpf: failed to find BTF for extern '__ebpfos_direct_varargs__printk' [187] section: -2
+root,candidate,crng_make_state,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set crng_fast_key_erasure: source ABI differs from matching-image FUNC_PROTO
+root,candidate,ps2pp_detect,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO
+root,candidate,trackpoint_detect,81,0,1,not_compiled,native-boundary,,,,,,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO
+export,,___slab_alloc,,,,,refused,,,,,,requires complete two-word scalar result
+export,,free_slab,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,free_to_partial_list,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,slab_free,,,,,refused,,,,,,requires complete two-word scalar result
+export,,__dequeue_signal,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,do_sigaltstack,,,,,refused,,,,,,requires complete two-word scalar result
+export,,retarget_shared_pending,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,__do_trace_call_function_single_entry,,,,,refused,,,,,,requires complete two-word scalar result
+export,,__do_trace_local_timer_entry,,,,,refused,,,,,,requires complete two-word scalar result
+export,,__fget_files_rcu,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,fdget,,,,,refused,,,,,,missing declared native body
+export,,fdget_raw,,,,,refused,,,,,,missing declared native body
+export,,__mutex_unlock_slowpath,,,,,refused,,,,,,requires complete two-word scalar result
+export,,__tlb_gather_mmu,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,__tlb_remove_folio_pages_size,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,__vmalloc_node_range_noprof,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,__vmap_pages_range_noflush,,,,,refused,,,,,,missing declared native body
+export,,insert_vmap_area_augment,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,vmap_range_noflush,,,,,refused,,,,,,missing declared native body
+export,,__xa_alloc,,,,,refused,,,,,,missing declared native body
+export,,alloc_ucounts,,,,,refused,,,,,,missing declared native body
+export,,can_align_down,,,,,refused,,,,,,requires complete two-word scalar result
+export,,choose_new_asid,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,copy_strings,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,do_execveat_common,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,cpu_idle_poll,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,current_time,,,,,exported,,,,,__ebpfos_native_result_current_time,
+export,,inode_set_ctime_current,,,,,exported,,,,,__ebpfos_native_result_inode_set_ctime_current,
+export,,inode_set_ctime_to_ts,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,do_brk_flags,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,do_getname,,,,,refused,,,,,,requires complete two-word scalar result
+export,,lookup_open,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,may_o_create,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,do_remap_pfn_range,,,,,refused,,,,,,missing declared native body
+export,,finish_mkwrite_fault,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,print_bad_page_map,,,,,refused,,,,,,requires complete two-word scalar result
+export,,vm_normal_page,,,,,refused,,,,,,missing declared native body
+export,,extract_entropy,,,,,refused,,,,,,requires complete two-word scalar result
+export,,finish_task_switch,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,free_ret_instance,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,hrtimer_reprogram,,,,,refused,,,,,,requires complete two-word scalar result
+export,,in_group_p,,,,,refused,,,,,,missing declared native body
+export,,kref_put,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,load_elf_interp,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,mm_init,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,mprotect_folio_pte_batch,,,,,refused,,,,,,missing declared native body
+export,,perf_event_stop,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,proc_pid_make_base_inode,,,,,refused,,,,,,requires complete two-word scalar result
+export,,ps2pp_cmd,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,release_pages,,,,,refused,,,,,,requires complete two-word scalar result
+export,,rwsem_wake,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,sched_use_asym_prio,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,shmem_confirm_swap,,,,,refused,,,,,,missing declared native body
+export,,trackpoint_sync,,,,,refused,,,,,,requires complete ordinary C argument ABI
+export,,warn_unsupported,,,,,refused,,,,,,requires complete ordinary C argument ABI
+host_control,,complete signed/unsigned scalar result,,,,,passed,,,,,,
+host_control,,8192 complete host result comparisons,,,,,passed,,,8192,,,
+host_control,,preserve prefix contract,,,,,passed,,,,,,
+host_control,,pointer-bearing result refuses,,,,,passed,,,,,,
+host_control,,floating result refuses,,,,,passed,,,,,,
+host_control,,short record refuses,,,,,passed,,,,,,
+host_control,,union result refuses,,,,,passed,,,,,,
+host_control,,result bitfield refuses,,,,,passed,,,,,,
+host_control,,three-word result refuses,,,,,passed,,,,,,
+host_control,,more than four input registers refuses,,,,,passed,,,,,,
+host_control,,out-of-range contract cannot be dropped,,,,,passed,,,,,,
+host_control,,missing native definition refuses,,,,,passed,,,,,,
+host_control,,ordinary source for attribute control,,,,,passed,,,,,,
+host_control,,special register attribute refuses,,,,,passed,,,,,,
+differential,native,,,,,,passed,,,4096,a9048b1f8a635e4c0c432beb28be0640131653f67b76f231e20c24a835aaaa71,,complete signed/unsigned result records plus marker
+differential,bpf,,,,,,passed,,,4096,a9048b1f8a635e4c0c432beb28be0640131653f67b76f231e20c24a835aaaa71,,complete signed/unsigned result records plus marker
+representative,both,0,,,,,,,,,,,case=0 0000000000000000 8000000000000000 0000000000000011 8000000000000011
+representative,both,1,,,,,,,,,,,case=1 9e3779b97f4a7c15 1e3779b97f4a7c15 df442d22ce4859ca c173549bb10225df
+representative,both,2,,,,,,,,,,,case=2 3c6ef372fe94f82a bc6ef372fe94f82a be885a459c90b383 02e6a93762044ba9
+representative,both,2047,,,,,,,,,,,case=2047 1d965240d4962beb 9d965240d4962beb 4224e94f74856e58 dfb2bb0fa01345b3
+representative,both,2048,,,,,,,,,,,case=2048 bbcdcbfa53e0a800 3bcdcbfa53e0a800 2169167242cdc811 1aa4dd88112d6011
+representative,both,4095,,,,,,,,,,,case=4095 d9641e3b2876d3eb 59641e3b2876d3eb 638dffc1b7533658 3ae9e1fa9f25e5b3
+negative,,null,,,,,load,-13,26,,,,Possibly NULL pointer passed to trusted arg1
+negative,,scalar,,,,,load,-13,25,,,,R2 type=scalar expected=fp
+negative,,short,,,,,load,-22,28,,,,invalid read from stack R2 off=-8 size=16
+prototype_audit,,,,,,,unchanged,,,1570,,,
+image,baseline,,,,,,,,,,187e4265c2b8e4f8351485cb28f711f4b45f7ab1967023daafb33078e1fe249c,,
+image,candidate,,,,,,,,,,6633fb9a7b2e87925a9f1058b8230162bed5cdad5ea563033cafee7a4914a799,,
+image,differential,,,,,,,,,,e229d495d449663b4c95167626919e20b4484f4a0f8ced0ba675364750c86d60,,
+native_body_audit,,,,,,,unchanged,,,187,,,

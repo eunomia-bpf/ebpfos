@@ -293,3 +293,5 @@ from its indirect source-edge obligation: `__ebpfos_callback_43` reaches
 edge. Nine host controls pass; extraction rereads saved data without changing
 any admission flag or launching KVM. Compressed readback and controls are in
 `results/wk-busybox-open-scope-20261014T093522Z/blocker-frontier/`.
+
+The [V scalar-result check/CSV](../../experiments/v-verifier/NATIVE-SCALAR-RESULTS-20261014.md) initially inherits an older 27-root selector while its new input extraction contains 81 roots. The first diagnostic compilation is excluded; the corrected complete group is checked in KVM. `results/v-native-scalar-results-20261014/checks.tar.gz` retains `scope-first.py`, its 27 records and the final manifest assertion. Check selected names against the cause manifest before measuring.

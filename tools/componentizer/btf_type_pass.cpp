@@ -40,6 +40,7 @@
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/forwarded_trusted_arguments.h"
 #include "native_set/scalar_packet_calls.h"
+#include "native_set/scalar_result_calls.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
@@ -812,6 +813,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned nativeScalarResults=ebpfos::native_set::bindScalarResultCalls(module,list,types,
+        [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);},
+        [](ImageTypes &types,Type *value,unsigned id){return matchesStorage(types,value,id);});
+    if(nativeScalarResults)outs()<<"{\"native_scalar_results\":"<<nativeScalarResults<<"}\n";
     unsigned nativeScalarPackets=ebpfos::native_set::bindScalarPacketCalls(module,list,types,
         [](ImageTypes &types,Function &function,const btf_type *proto){return matches(types,function,proto);});
     if(nativeScalarPackets)outs()<<"{\"native_scalar_packets\":"<<nativeScalarPackets<<"}\n";

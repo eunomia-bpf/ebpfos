@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Two-register scalar result exports; host checks are diagnostics only."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tool', type=Path, required=True)
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args()
+    temporary = tempfile.TemporaryDirectory() if args.out is None else None
+    work = args.out or Path(temporary.name)
+    work.mkdir(parents=True, exist_ok=True)
+    tool = args.tool.resolve()
+    checks = []
+    source = '''typedef unsigned long word;
+struct result { long first; word second; };
+__attribute__((noinline)) struct result original(word x) {
+ return (struct result){(long)(x ^ 0x8000000000000000UL), x * 0x9e3779b97f4a7c15UL + 17};
+}
+'''
+    def check(label, text=source, definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\n', exported=False):
+        (work / 'source.c').write_text(text)
+        subprocess.run(['clang-18', '-O1', '-g', '-fshort-wchar', '-fno-pie', '-fno-pic', '-emit-llvm', '-c',
+                        work / 'source.c', '-o', work / 'source.bc'], check=True, capture_output=True)
+        (work / 'native.def').write_text(definition)
+        (work / 'names').write_text('original\n')
+        (work / 'output.bc').unlink(missing_ok=True)
+        p = subprocess.run([tool, work / 'source.bc', work / 'native.def', work / 'names',
+                            work / 'output.bc', work / 'fragment.def'], check=True, capture_output=True)
+        report = json.loads(p.stdout)
+        assert report['exported'] == int(exported), (label, report)
+        if exported:
+            subprocess.run(['opt-18', '-passes=verify', '-disable-output', work / 'output.bc'], check=True, capture_output=True)
+            subprocess.run(['llvm-diff-18', work / 'source.bc', work / 'output.bc', 'original'], check=True, capture_output=True)
+        else:
+            assert not (work / 'output.bc').exists()
+        checks.append({'check': label, 'exported': exported, 'report': report})
+        return report
+    check('complete signed/unsigned scalar result', exported=True)
+    (work / 'valid.bc').write_bytes((work / 'output.bc').read_bytes())
+    (work / 'original.bc').write_bytes((work / 'source.bc').read_bytes())
+    (work / 'valid.def').write_bytes((work / 'fragment.def').read_bytes())
+    (work / 'driver.c').write_text('''typedef unsigned long word;
+struct result { long first; word second; };
+extern struct result original(word);
+extern void __ebpfos_native_result_original(word,struct result *);
+int main(void) { for(word i=0;i<8192;i++) {
+ word x=i*0x9e3779b97f4a7c15UL; struct result a=original(x),b={0,0};
+ __ebpfos_native_result_original(x,&b);
+ if(a.first!=b.first || a.second!=b.second)return 1;
+ } return 0; }
+''')
+    subprocess.run(['clang-18', '-no-pie', work / 'valid.bc', work / 'driver.c', '-o', work / 'compare'], check=True, capture_output=True)
+    subprocess.run([work / 'compare'], check=True)
+    checks.append({'check': '8192 complete host result comparisons', 'pairs': 8192})
+    check('preserve prefix contract', definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\nNATIVE_ARG(original, 0, "arg:scalar")\n', exported=True)
+    assert 'NATIVE_ARG(__ebpfos_native_result_original, 0, "arg:scalar")' in (work / 'fragment.def').read_text()
+    check('pointer-bearing result refuses', source.replace('long first;', 'long *first;').replace('(long)(x ^ 0x8000000000000000UL)', '(long *)x'))
+    check('floating result refuses', source.replace('long first;', 'double first;'))
+    check('short record refuses', source.replace('long first;', 'int first;'))
+    check('union result refuses', source.replace('struct result', 'union result').replace(', x * 0x9e3779b97f4a7c15UL + 17', ''))
+    check('result bitfield refuses', source.replace('long first;', 'long first:63;'))
+    check('three-word result refuses', source.replace('word second;', 'word second, third;'))
+    check('more than four input registers refuses', source.replace('original(word x)', 'original(word x, word a, word b, word c, word d)'))
+    check('out-of-range contract cannot be dropped', definition='NATIVE_FUNCTION(original, original, KF_DESTRUCTIVE)\nNATIVE_ARG(original, 1, "arg:trusted")\n')
+    check('missing native definition refuses', definition='NATIVE_FUNCTION(absent, absent, KF_DESTRUCTIVE)\n')
+    check('ordinary source for attribute control', exported=True)
+    text = subprocess.check_output(['llvm-dis-18', work / 'source.bc', '-o', '-'], text=True)
+    assert 'i64 noundef %0)' in text
+    (work / 'inreg.ll').write_text(text.replace('i64 noundef %0)', 'i64 noundef inreg %0)', 1))
+    p = subprocess.run([tool, work / 'inreg.ll', work / 'native.def', work / 'names',
+                        work / 'refused.bc', work / 'refused.def'], check=True, capture_output=True)
+    assert json.loads(p.stdout)['exported'] == 0
+    checks.append({'check': 'special register attribute refuses', 'exported': False})
+    (work / 'checks.json').write_text(json.dumps(checks, indent=2) + '\n')
+    print(f'{len(checks)} controls passed; 8192 host pairs; KVM execution remains separate')
+
+
+if __name__ == '__main__':
+    main()
