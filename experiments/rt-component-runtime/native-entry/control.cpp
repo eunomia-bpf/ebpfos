@@ -50,6 +50,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "wait_control.h"
 #ifdef RT_BUSYBOX_FAULT
 #include "fault_control.h"
+#ifdef RT_BUSYBOX_SIGABI
+#include "sigabi_control.h"
+#endif
 #ifdef RT_BUSYBOX_RANDOM
 #include "random_control.h"
 #endif
@@ -69,7 +72,9 @@ int main(int argc,char **argv){
  // Keep diagnostic release independent of the parent's wait/signal locks.
  // The launcher performs no experiment operation and waits for this child.
  sigset_t blocked;sigemptyset(&blocked);
-#ifdef RT_BUSYBOX_FAULT
+#ifdef RT_BUSYBOX_SIGABI
+ constexpr unsigned blocked_count=24;
+#elif defined(RT_BUSYBOX_FAULT)
  constexpr unsigned blocked_count=16;
 #else
  constexpr unsigned blocked_count=8;
@@ -111,6 +116,9 @@ int main(int argc,char **argv){
 #ifdef RT_BUSYBOX_RANDOM
  RandomGroup random_group(compiled);
 #endif
+ #ifdef RT_BUSYBOX_SIGABI
+ SigabiGroup sigabi_group(compiled);
+ #endif
  FaultGroup fault_group(compiled);
  struct rlimit core_limit={0,0};need(!setrlimit(RLIMIT_CORE,&core_limit),"disable fault case cores");
 #endif
@@ -252,6 +260,10 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_BUSYBOX_FAULT
  fault_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,4);fault_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';fault_group.operations.flush();return result;});
 #endif
+#ifdef RT_BUSYBOX_SIGABI
+ sigabi_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,5);sigabi_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';sigabi_group.operations.flush();return result;});
+ sigabi_group.observe_libc_restore();
+#endif
 #ifdef RT_BUSYBOX_RANDOM
  random_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,0);random_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';random_group.operations.flush();return result;});
 #endif
@@ -289,6 +301,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   wait_group.switch_version(trial,journal,secondary.journal,allocator_group.journal);
 #ifdef RT_BUSYBOX_FAULT
   fault_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal);
+#ifdef RT_BUSYBOX_SIGABI
+  sigabi_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal);
+#endif
 #endif
 #endif
 #endif
@@ -433,6 +448,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #ifdef RT_BUSYBOX_FAULT
 #ifdef RT_BUSYBOX_RANDOM
  random_group.finish();
+#endif
+#ifdef RT_BUSYBOX_SIGABI
+ sigabi_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal);
 #endif
  fault_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal);
 #endif

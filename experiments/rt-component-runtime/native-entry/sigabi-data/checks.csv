@@ -1,0 +1,58 @@
+check,passed
+native controller completed,1
+native eight publication histories,1
+native 32 actual signal action/mask/restoration cases,1
+native libc whole-record restoration counterexample retained,1
+compiled controller completed,1
+compiled eight publication histories,1
+compiled 32 actual signal action/mask/restoration cases,1
+compiled libc whole-record restoration counterexample retained,1
+all 32 exact native Linux signal results agree,1
+BusyBox output through signal version 0,1
+BusyBox output through signal version 1,1
+BusyBox output through signal version 2,1
+BusyBox output through signal version 3,1
+BusyBox output through signal version 4,1
+BusyBox output through signal version 5,1
+BusyBox output through signal version 6,1
+BusyBox output through signal version 7,1
+BusyBox output after signal-hook removal,1
+whole old signal-hook call 0,1
+whole old signal-hook call 1,1
+whole old signal-hook call 2,1
+whole old signal-hook call 3,1
+whole old signal-hook call 4,1
+whole old signal-hook call 5,1
+whole old signal-hook call 6,1
+whole old signal-hook call 7,1
+all eight old calls explicitly released without expiry,1
+18 hook observations,1
+both versions execute real BusyBox signal calls,1
+configured void hook conserves calls after removal,1
+eight old hook calls complete,1
+two actual typed void entry loads,1
+compiled policy operation 12,1
+compiled policy operation 6,1
+compiled policy operation 11,1
+hook absent at epoch ten preserves five other journals,1
+source.bc unchanged in original five groups,1
+secondary-source.bc unchanged in original five groups,1
+allocator-source.bc unchanged in original five groups,1
+wait-source.bc unchanged in original five groups,1
+fault-source.bc unchanged in original five groups,1
+fields1.tsv unchanged in original five groups,1
+fields2.tsv unchanged in original five groups,1
+fields3.tsv unchanged in original five groups,1
+fields4.tsv unchanged in original five groups,1
+fields5.tsv unchanged in original five groups,1
+fields6.tsv unchanged in original five groups,1
+fields7.tsv unchanged in original five groups,1
+fields8.tsv unchanged in original five groups,1
+fields9.tsv unchanged in original five groups,1
+fields10.tsv unchanged in original five groups,1
+configured hook has empty kernel write set 11,1
+configured hook has empty kernel write set 12,1
+native sigabi-native-verifier admitted unchanged budget,1
+compiled manager-verifier admitted unchanged budget,1
+compiled sigabi-v1-verifier admitted unchanged budget,1
+compiled sigabi-v2-verifier admitted unchanged budget,1

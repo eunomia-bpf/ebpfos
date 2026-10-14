@@ -1,0 +1,17 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,d_op_flags,6,41349,117,6,693,compiled
+1,bprm_stack_limits,7,38604,175,3,1187,compiled
+1,vm_stat_account,8,63527,73,2,641,compiled
+1,avg_vruntime,9,34446,159,6,1302,compiled
+1,vruntime_eligible,10,63689,207,9,1181,compiled
+1,__accumulate_pelt_segments,11,26155,291,3,1626,compiled
+1,can_vma_merge_left,12,39627,308,8,1459,compiled
+1,can_vma_merge_right,13,39628,349,10,1707,compiled
+2,d_op_flags,15,41349,117,6,693,compiled
+2,bprm_stack_limits,16,38604,177,3,1197,compiled
+2,vm_stat_account,17,63527,73,2,641,compiled
+2,avg_vruntime,18,34446,159,6,1302,compiled
+2,vruntime_eligible,19,63689,207,9,1181,compiled
+2,__accumulate_pelt_segments,20,26155,291,3,1626,compiled
+2,can_vma_merge_left,21,39627,308,8,1459,compiled
+2,can_vma_merge_right,22,39628,349,10,1707,compiled

@@ -1,0 +1,3 @@
+before_flags,after_flags,handler_equal,mask_equal,old_full_equal,implementation
+0,67108864,1,1,0,native
+0,67108864,1,1,0,compiled

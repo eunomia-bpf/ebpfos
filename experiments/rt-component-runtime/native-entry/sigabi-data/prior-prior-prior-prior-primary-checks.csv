@@ -1,0 +1,105 @@
+check,passed
+native full workload,1
+native 256 successful file cases,1
+native 256 directory/symlink/regular cases,1
+native 256 fork-exec-wait timings,1
+native 256 real execve results,1
+native exec success and E2BIG at each stack limit,1
+native many short arguments reach pointer-space refusal,1
+compiled full workload,1
+compiled 256 successful file cases,1
+compiled 256 directory/symlink/regular cases,1
+compiled 256 fork-exec-wait timings,1
+compiled 256 real execve results,1
+compiled exec success and E2BIG at each stack limit,1
+compiled many short arguments reach pointer-space refusal,1
+cases native differential,1
+type-cases native differential,1
+all execve results match native,1
+BusyBox output 0,1
+BusyBox output 1,1
+BusyBox output 2,1
+BusyBox output 3,1
+BusyBox output 4,1
+BusyBox output 5,1
+BusyBox output 6,1
+BusyBox output 7,1
+eight complete switches and rollback trials,1
+whole exec call 0,1
+journal epoch and rollback 0,1
+whole exec call 1,1
+journal epoch and rollback 1,1
+whole exec call 2,1
+journal epoch and rollback 2,1
+whole exec call 3,1
+journal epoch and rollback 3,1
+whole exec call 4,1
+journal epoch and rollback 4,1
+whole exec call 5,1
+journal epoch and rollback 5,1
+whole exec call 6,1
+journal epoch and rollback 6,1
+whole exec call 7,1
+journal epoch and rollback 7,1
+128 source snapshots with quiescent totals conserved,1
+all originals execute in both versions,1
+16 post-removal observations conserve every source call,1
+both scheduler average versions update live virtual time,1
+both eligibility versions exercise both results,1
+actual BusyBox calls in every original and version,1
+both load-decay versions execute nonzero periods,1
+512 complete actual native scalar observations,1
+both versions match all512 actual Linux results,1
+version1 replay retains native inputs and results,1
+version2 replay retains native inputs and results,1
+eight held exec calls,1
+both exec versions write the live argument bound,1
+both exec versions return success and source E2BIG,1
+both versions update actual nonzero page counts,1
+21 refusal/return controls,1
+native 256 actual mapping split/merge cases,1
+compiled 256 actual mapping split/merge cases,1
+mapping results and retained data match native,1
+both merge predicates execute both results in both versions,1
+both VMA roots retain their compiled shared helper,1
+fields1.tsv keeps preceding source write authority,1
+fields2.tsv keeps preceding source write authority,1
+8 final compiled set inverse steps,1
+allocator-replay-v1-verifier.log.gz unchanged limit,1
+allocator-replay-v2-verifier.log.gz unchanged limit,1
+allocator-v1-verifier.log.gz unchanged limit,1
+allocator-v2-verifier.log.gz unchanged limit,1
+fault-v1-verifier.log.gz unchanged limit,1
+fault-v2-verifier.log.gz unchanged limit,1
+manager-verifier.log.gz unchanged limit,1
+secondary-v1-inode_just_drop-verifier.log.gz unchanged limit,1
+secondary-v1-pid_delete_dentry-verifier.log.gz unchanged limit,1
+secondary-v1-shmem_file_open-verifier.log.gz unchanged limit,1
+secondary-v2-inode_just_drop-verifier.log.gz unchanged limit,1
+secondary-v2-pid_delete_dentry-verifier.log.gz unchanged limit,1
+secondary-v2-shmem_file_open-verifier.log.gz unchanged limit,1
+sigabi-v1-verifier.log.gz unchanged limit,1
+sigabi-v2-verifier.log.gz unchanged limit,1
+v1-__accumulate_pelt_segments-verifier.log.gz unchanged limit,1
+v1-avg_vruntime-verifier.log.gz unchanged limit,1
+v1-bprm_stack_limits-verifier.log.gz unchanged limit,1
+v1-can_vma_merge_left-verifier.log.gz unchanged limit,1
+v1-can_vma_merge_right-verifier.log.gz unchanged limit,1
+v1-d_op_flags-verifier.log.gz unchanged limit,1
+v1-pelt-replay-verifier.log.gz unchanged limit,1
+v1-vm_stat_account-verifier.log.gz unchanged limit,1
+v1-vruntime_eligible-verifier.log.gz unchanged limit,1
+v2-__accumulate_pelt_segments-verifier.log.gz unchanged limit,1
+v2-avg_vruntime-verifier.log.gz unchanged limit,1
+v2-bprm_stack_limits-verifier.log.gz unchanged limit,1
+v2-can_vma_merge_left-verifier.log.gz unchanged limit,1
+v2-can_vma_merge_right-verifier.log.gz unchanged limit,1
+v2-d_op_flags-verifier.log.gz unchanged limit,1
+v2-pelt-replay-verifier.log.gz unchanged limit,1
+v2-vm_stat_account-verifier.log.gz unchanged limit,1
+v2-vruntime_eligible-verifier.log.gz unchanged limit,1
+wait-v1-verifier.log.gz unchanged limit,1
+wait-v2-verifier.log.gz unchanged limit,1
+zero-control-verifier.log.gz unchanged limit,1
+native 2048 ordinary mmap/touch/munmap operations,1
+compiled 2048 ordinary mmap/touch/munmap operations,1

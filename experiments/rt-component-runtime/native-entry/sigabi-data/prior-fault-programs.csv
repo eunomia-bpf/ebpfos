@@ -1,0 +1,3 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,fault_in_kernel_space,41,44921,438,4,2361,compiled
+2,fault_in_kernel_space,43,44921,440,4,2371,compiled

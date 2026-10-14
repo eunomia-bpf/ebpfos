@@ -1,0 +1,5 @@
+run,scope,outcome
+results/rt-busybox-lag-20261014-01,native KVM only,libbpf missing typed entity_lag target; ELF promotes two cfs fields to separate arguments; no original replacement
+results/rt-busybox-sigabi-20261014-01,native KVM only,native entry observer admits; first signal restoration case fails whole-libc-record comparison; compiled guest not launched
+results/rt-busybox-sigabi-20261014-02,separate native/compiled KVM pair,raw rt_sigaction records and held switching pass; libc restorer counterexample retained
+results/rt-sigabi-random-regression-20261014-01,fresh preceding native-import/five-component pair,all 709 checks pass

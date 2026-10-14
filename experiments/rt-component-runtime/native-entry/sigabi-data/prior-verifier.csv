@@ -1,0 +1,5 @@
+implementation,program,processed,limit
+native,fault-native-verifier,249,1000000
+compiled,manager-verifier,2967,1000000
+compiled,fault-v1-verifier,6055,1000000
+compiled,fault-v2-verifier,6065,1000000

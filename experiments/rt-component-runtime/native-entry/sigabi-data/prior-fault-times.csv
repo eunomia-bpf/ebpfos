@@ -1,0 +1,17 @@
+trial,pages,content_equal,elapsed_ns,implementation
+0,32,1,195840,native
+1,32,1,127280,native
+2,32,1,142190,native
+3,32,1,148480,native
+4,32,1,128780,native
+5,32,1,131160,native
+6,32,1,176920,native
+7,32,1,87440,native
+0,32,1,208270,compiled
+1,32,1,136470,compiled
+2,32,1,142700,compiled
+3,32,1,161230,compiled
+4,32,1,145060,compiled
+5,32,1,209990,compiled
+6,32,1,137480,compiled
+7,32,1,88170,compiled

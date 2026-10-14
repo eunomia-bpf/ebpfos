@@ -1,0 +1,2 @@
+function,source_args,physical_args,elf_symbol,btf_function,observer_load_result,original_executed_by_fixture,actual_replacement_published,scope
+entity_lag,3,4,1,0,-3,0,0,native guest ends before replacement; source interface cannot bind this image

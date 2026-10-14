@@ -1,0 +1,2 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner,wk_run,native_btf_id,native_proto,args,source,unit,configured_body,reason
+sigaction_compat_abi,True,True,True,admitted,admitted,,,,,20261014T200028Z,58284,23760,2,kernel/signal.c,/var/tmp/sc-native-inline-cr4-20261012/image/kernel/signal.o,weak void no-op; CONFIG_COMPAT disabled,actual BusyBox signal calls; retained typed void entry; hold inside caller signal lock; no native dependency

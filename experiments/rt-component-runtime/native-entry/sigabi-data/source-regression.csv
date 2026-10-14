@@ -1,0 +1,16 @@
+input,byte_equal,previous
+source.bc,1,results/rt-busybox-random-20261014-07
+secondary-source.bc,1,results/rt-busybox-random-20261014-07
+allocator-source.bc,1,results/rt-busybox-random-20261014-07
+wait-source.bc,1,results/rt-busybox-random-20261014-07
+fault-source.bc,1,results/rt-busybox-random-20261014-07
+fields1.tsv,1,results/rt-busybox-random-20261014-07
+fields2.tsv,1,results/rt-busybox-random-20261014-07
+fields3.tsv,1,results/rt-busybox-random-20261014-07
+fields4.tsv,1,results/rt-busybox-random-20261014-07
+fields5.tsv,1,results/rt-busybox-random-20261014-07
+fields6.tsv,1,results/rt-busybox-random-20261014-07
+fields7.tsv,1,results/rt-busybox-random-20261014-07
+fields8.tsv,1,results/rt-busybox-random-20261014-07
+fields9.tsv,1,results/rt-busybox-random-20261014-07
+fields10.tsv,1,results/rt-busybox-random-20261014-07

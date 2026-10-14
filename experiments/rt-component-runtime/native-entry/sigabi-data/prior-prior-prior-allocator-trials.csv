@@ -1,0 +1,17 @@
+trial,old_version,new_version,held_in_flight,result,elapsed_ns,epoch,held_first,held_last,other_journals_unchanged,implementation
+0,1,2,0,0,70,0,0,0,1,native
+1,2,1,0,0,22880,0,0,0,1,native
+2,1,2,0,0,23960,0,0,0,1,native
+3,2,1,0,0,113040,0,0,0,1,native
+4,1,2,0,0,110760,0,0,0,1,native
+5,2,1,0,0,23630,0,0,0,1,native
+6,1,2,0,0,23450,0,0,0,1,native
+7,2,1,0,0,22690,0,0,0,1,native
+0,1,2,1,0,455667570,2,1,1,1,compiled
+1,2,1,1,0,463803590,3,2,2,1,compiled
+2,1,2,1,0,361162130,4,1,1,1,compiled
+3,2,1,1,0,463677900,5,2,2,1,compiled
+4,1,2,1,0,364077760,6,1,1,1,compiled
+5,2,1,1,0,475763110,7,2,2,1,compiled
+6,1,2,1,0,364418220,8,1,1,1,compiled
+7,2,1,1,0,455820790,9,2,2,1,compiled

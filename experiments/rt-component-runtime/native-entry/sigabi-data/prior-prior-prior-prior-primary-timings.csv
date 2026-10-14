@@ -1,0 +1,7 @@
+metric,samples,minimum,median,maximum,unit
+eight_entry_update,8,3616061910,3633290370.0,3658570050,ns
+failed_update_and_reverse,8,852805560,883513080.0,894169360,ns
+native_mmap_touch_munmap,8,2999.1015625,69520.13671875,71475.703125,ns/operation
+native_small_argument_fork_exec_wait,48,1236120,1627145.0,13306800,ns
+compiled_mmap_touch_munmap,8,3624.5703125,71851.6796875,83947.03125,ns/operation
+compiled_small_argument_fork_exec_wait,48,1572370,2025855.0,3514100,ns

@@ -14,6 +14,9 @@ struct ebpfos_tracing_set rt_wait_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #ifdef RT_BUSYBOX_FAULT
 struct ebpfos_tracing_set rt_fault_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #endif
+#ifdef RT_BUSYBOX_SIGABI
+struct ebpfos_tracing_set rt_sigabi_set=EBPFOS_TRACING_SET_INITIALIZER(1);
+#endif
 #ifdef RT_BUSYBOX_RANDOM
 struct ebpfos_program_batch rt_boundary_candidates;
 #endif
@@ -27,7 +30,12 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
 #ifdef RT_BUSYBOX_ALLOCATOR
 #ifdef RT_BUSYBOX_WAIT
  #ifdef RT_BUSYBOX_FAULT
+ #ifdef RT_BUSYBOX_SIGABI
+ if(r->group>5)return -22;
+ if(r->group==5)set=&rt_sigabi_set;else
+ #else
  if(r->group>4)return -22;
+ #endif
  if(r->group==4)set=&rt_fault_set;else
  #else
  if(r->group>3)return -22;

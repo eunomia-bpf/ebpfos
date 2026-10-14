@@ -1,0 +1,7 @@
+input,byte_equal,previous
+source.bc,1,results/rt-prepare-multi-regression-20261014-01
+secondary-source.bc,1,results/rt-prepare-multi-regression-20261014-01
+fields1.tsv,1,results/rt-prepare-multi-regression-20261014-01
+fields2.tsv,1,results/rt-prepare-multi-regression-20261014-01
+fields3.tsv,1,results/rt-prepare-multi-regression-20261014-01
+fields4.tsv,1,results/rt-prepare-multi-regression-20261014-01
