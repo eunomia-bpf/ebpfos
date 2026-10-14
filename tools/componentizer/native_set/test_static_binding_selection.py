@@ -46,4 +46,22 @@ unsigned data;
    if accepted:assert x['call_abi_preview']=='void-pointer extent has no BTF contract',x
    else:assert x['reason']=='original static key does not select prototype function',x
    print('bulk prototype PASS '+native+' '+str(accepted))
+  # Original source __typeof__ records provide declarations even when an
+  # assembler symbol has no FUNC or a static-call key starts at NULL.
+  for name,member,accepted,reason in [
+      ('run','__typeof__(&real_run) fn',True,None),
+      ('run','unsigned fn',False,'missing unique original FUNC prototype'),
+      ('missing_alias','__typeof__(&real_run) fn',False,'missing original executable symbol')]:
+   capture=w/'prototype.c';capture.write_text(c.read_text()+
+       'struct ebpfos_native_proto_'+name+' { '+member+'; };\n'+
+       'struct ebpfos_native_proto_'+name+' retained;\n')
+   captured=w/'prototype.o'
+   subprocess.run(['clang-18','-g','-O0','-c',capture,'-o',captured],check=True)
+   subprocess.run([a.pahole.resolve(),'-J','--btf_features=var,global_var',captured],check=True)
+   (w/'plan.md').write_text('## Entries\n| `'+name+'` |\nWK extends\n')
+   q=subprocess.run([a.selector.resolve(),w/'plan.md',w/'base.def',w/'capture.c',o,o,o,w/'out.def',captured],capture_output=True,text=True,check=True)
+   x=json.loads(q.stdout)['entries'][0];assert (x['status']=='selected')==accepted,x
+   if accepted:assert x['source_prototype_record'] and 'NATIVE_PROTOTYPE('+name+')' not in (w/'out.def').read_text(),x
+   else:assert x['reason']==reason,x
+   print('source record PASS '+name+' '+str(accepted))
 if __name__=='__main__':main()

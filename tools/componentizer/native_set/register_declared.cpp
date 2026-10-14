@@ -174,7 +174,7 @@ int main(int argc,char **argv) {
   bool header=headers.count(name) && original.empty();
   const ebpfos::BTF *b=header?&inlined:&image;
   auto ids=header?inlined.find(BTF_KIND_FUNC,name):original;std::string why;
-  unsigned proto=ids.size()==1 ? b->type(ids.front())->type : 0;bool captured=false;
+  unsigned proto=ids.size()==1 ? b->type(ids.front())->type : 0;bool captured=false,capturedRecord=false;
   // Only an absent FUNC can borrow a configured source declaration. Existing
   // ambiguity is never resolved by selecting another prototype.
   if (ids.empty() && source) {
@@ -185,6 +185,14 @@ int main(int argc,char **argv) {
      auto *p=source->type(source->strip(pointer->type));
      if (p && btf_is_func_proto(p)) { proto=source->strip(pointer->type);b=source.get();captured=true; }
     }
+   }
+   // Bulk private-body capture retains the same original __typeof__
+   // declaration in its single fn member, including NULL-initialized static
+   // calls whose initial key value cannot identify a prototype function.
+   if(!proto && variables.empty()) {
+    StaticBinding declaration{"", "", "ebpfos_native_proto_"+name, "fn"};
+    proto=memberPrototype(*source,declaration);
+    if(proto){b=source.get();captured=true;capturedRecord=true;}
    }
   }
   if (!proto) why="missing unique original FUNC prototype";
@@ -204,7 +212,9 @@ int main(int argc,char **argv) {
   else {
    auto *p=b->type(proto);auto *ret=b->type(b->strip(p->type));std::string flags="KF_DESTRUCTIVE";if (ret && btf_is_ptr(ret)) flags+=" | KF_RET_NULL";
    out<<(!captured && header?"NATIVE_INLINE_FUNCTION(":"NATIVE_FUNCTION(")<<name<<", "<<name<<", "<<flags<<")\n";
-   if (captured) out<<"NATIVE_PROTOTYPE("<<name<<")\n";
+   // A retained record already lives in its owning translation unit. A
+   // private declaration cannot be recaptured from the shared header unit.
+   if (captured && !capturedRecord) out<<"NATIVE_PROTOTYPE("<<name<<")\n";
    json::Array objects;
    for(unsigned i=0;i<btf_vlen(p);++i) {
     auto *pointer=b->type(b->strip(btf_params(p)[i].type));
@@ -212,6 +222,7 @@ int main(int argc,char **argv) {
     if(pointer && btf_is_ptr(pointer) && flexible(*b,pointer->type,seen)) objects.push_back(i);
    }
    row["status"]="selected";row["prototype_id"]=proto;row["inline"]=bool(!captured && header);row["source_prototype"]=captured;row["typed_object_arguments"]=std::move(objects);++admitted;
+   if(capturedRecord)row["source_prototype_record"]=true;
   }
   rows.push_back(std::move(row));
  }

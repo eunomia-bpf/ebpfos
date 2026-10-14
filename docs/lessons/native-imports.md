@@ -4,6 +4,15 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [remaining-binding bulk report/CSVs](../../experiments/p-asm-files/remaining-bindings-bulk-20261014.md)
+finds that a NULL initial static-call key has no target from which to borrow
+BTF. Its original C `__typeof__` declaration remains available in the owning
+unit's retained prototype record. Re-emitting that private declaration in the
+shared header unit fails with an undeclared symbol; use the existing record
+in the image instead. Two entries register in one1,780-ID image; unchanged
+caller compilation and32 new imports are not admission. Raw:
+`results/p-remaining-bindings-bulk-20261014/`.
+
 The [bulk tracepoint binding report/CSVs](../../experiments/p-asm-files/trace-bindings-bulk-20261014.md)
 registers178 original static-call trampolines but initially loses3 of7 caller
 compilations: a declaration-only binding still occurs in a live tracepoint

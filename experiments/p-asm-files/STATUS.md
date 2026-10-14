@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Remaining native bindings/CSVs](remaining-bindings-bulk-20261014.md): complete
+40-name screen;2 register,31 lack original BTF FUNC,7 other bindings wait at
+zero paths. The2 each reach173 overlapping paths.18 direct callers add32 native
+calls, compile16→16; no executed-root/admission gain claimed. KVM1,780 IDs/
+register0, all1,778 prior graphs unchanged;21 generic controls, no entry tests.
+WK next `.build/p-remaining-bindings-bulk-20261014/image` SHAfd75117ab8d1,
+`remaining-bindings-bulk-20261014.def`; previous verified P type plugin.
+SC keeps target sets/stored values, V keeps SHA buffer/caller contracts.
+
 [Bulk tracepoint bindings/CSVs](trace-bindings-bulk-20261014.md): 178 original
 trampolines registered; owned KVM1,778 IDs/register0, all1,600 old BTF graphs
 unchanged. Seven BusyBox direct callers compile3→3; initializer deferral recovers

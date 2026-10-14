@@ -1,5 +1,14 @@
 # Testing rules with no expected admission gain
 
+The [remaining-binding comparison/CSVs](../../experiments/p-asm-files/remaining-bindings-bulk-20261014.md)
+initially uses a candidate definition overwritten by a negative selector
+control. Its paired compilation counts are unchanged, but neither new import
+is present. Keep control outputs separate from the active generator output;
+restore the image's declaration list before measuring callers. The corrected
+18-caller comparison adds32 native calls with16→16 compilations and no losses.
+Both attempts remain compressed in `results/p-remaining-bindings-bulk-20261014/`;
+the preliminary arm receives no causal credit or admission claim.
+
 A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
 
 The [read-only object follow-up/CSV](../../experiments/v-verifier/READ-ONLY-OBJECT-ARGUMENTS-20261013.md)

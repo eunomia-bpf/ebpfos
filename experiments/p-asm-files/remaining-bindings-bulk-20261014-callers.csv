@@ -1,0 +1,37 @@
+arm,function,id,compiled,stage,message,instructions,native_calls
+before,arch_cpu_idle,1285,True,compiled,,2,0
+before,bpf_prog_kop_requirements,8586,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,0
+before,sha256_finup_2x,15424,False,codegen,"error: <unknown>:0:0: in function sha256_finup_2x void (ptr, ptr, ptr, i64, ptr, ptr): stack arguments are not supported",,1
+before,sha256_finup_2x_sequential,15425,True,compiled,,619,0
+before,__sha256_update,15426,True,compiled,,24,0
+before,__sha256_final,15427,True,compiled,,23,0
+before,sha256_final,15428,True,compiled,,18,0
+before,sha256,15429,True,compiled,,322,0
+before,sha224_final,15431,True,compiled,,18,0
+before,sha224,15432,True,compiled,,309,0
+before,hmac_sha256_usingrawkey,15433,True,compiled,,178,0
+before,__hmac_sha256_preparekey,15434,True,compiled,,144,0
+before,__hmac_sha256_final,15435,True,compiled,,17,0
+before,hmac_sha256_final,15438,True,compiled,,286,0
+before,hmac_sha256,15439,True,compiled,,201,0
+before,hmac_sha224_usingrawkey,15440,True,compiled,,169,0
+before,hmac_sha224_final,15443,True,compiled,,277,0
+before,hmac_sha224,15444,True,compiled,,192,0
+after,arch_cpu_idle,1285,True,compiled,,2,1
+after,bpf_prog_kop_requirements,8586,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,,2
+after,sha256_finup_2x,15424,False,codegen,"error: <unknown>:0:0: in function sha256_finup_2x void (ptr, ptr, ptr, i64, ptr, ptr): stack arguments are not supported",,5
+after,sha256_finup_2x_sequential,15425,True,compiled,,619,4
+after,__sha256_update,15426,True,compiled,,24,2
+after,__sha256_final,15427,True,compiled,,23,2
+after,sha256_final,15428,True,compiled,,18,2
+after,sha256,15429,True,compiled,,322,2
+after,sha224_final,15431,True,compiled,,18,2
+after,sha224,15432,True,compiled,,309,2
+after,hmac_sha256_usingrawkey,15433,True,compiled,,178,1
+after,__hmac_sha256_preparekey,15434,True,compiled,,144,2
+after,__hmac_sha256_final,15435,True,compiled,,17,1
+after,hmac_sha256_final,15438,True,compiled,,286,1
+after,hmac_sha256,15439,True,compiled,,201,1
+after,hmac_sha224_usingrawkey,15440,True,compiled,,169,1
+after,hmac_sha224_final,15443,True,compiled,,277,1
+after,hmac_sha224,15444,True,compiled,,192,1
