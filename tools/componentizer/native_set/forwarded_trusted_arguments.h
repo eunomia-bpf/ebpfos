@@ -171,7 +171,9 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         if(!mayNull)selectedNullable.erase(index);
       };
       auto sourceRequiresNonNull=[&](Argument *argument) {
-        if(argument->hasNonNullAttr())return true;
+        // Optimization-only attributes do not establish a checked incoming
+        // interface. A mandatory source access below can require a valid
+        // object; conditional forwarding alone cannot do so.
         for(Instruction &instruction:function.getEntryBlock()) {
           Value *address=nullptr;
           if(auto *load=dyn_cast<LoadInst>(&instruction))address=load->getPointerOperand();

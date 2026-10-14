@@ -1,5 +1,15 @@
 # Repeated narrow contracts signaled a memory-model gap
 
+The [conditional forwarding correction/CSV](../../experiments/u-imports/checked-nullability-inputs-20261014/analysis.md)
+finds a recurrence in argument descriptions: the native-forwarding rule still
+used LLVM's optimization `nonnull` attribute to emit a trusted non-null
+interface, although the shared field/argument source proof refuses it. Removing
+that shortcut preserves all20 original objects and verdicts; the corrected host
+counterexample refuses the inferred trusted tag. Source-required accesses and
+guarded nullable forwarding remain. Forty-seven controls and2,048 fresh
+separate-native representative records pass; no new original admission or
+unsafe-execution claim follows.
+
 The [private construction follow-up/CSV](../../experiments/u-imports/private-construction-20261013.md)
 recovers seven normal-return allocator pointer values, six source-checked
 non-null, by separating self-links from publication. A nocapture formal alone

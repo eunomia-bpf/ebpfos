@@ -54,8 +54,8 @@ long displaced_conditional(struct displaced *p,int flag) { return flag ? consume
 long union_member(union ambiguous *p) { return consume(&p->item); }
 long read_then_conditional(struct item *p,int flag) { long value=*(volatile long *)&p->value; return value+(flag ? consume(p) : 3); }
 long enclosing_read_then_conditional(struct enclosing *p,int flag) { long value=*(volatile long *)&p->tail; return value+(flag ? consume(&p->first) : 3); }
-long checked_nonnull(struct item *p,int flag) __attribute__((nonnull(1)));
-long checked_nonnull(struct item *p,int flag) { return flag ? consume(p) : 3; }
+long optimization_nonnull(struct item *p,int flag) __attribute__((nonnull(1)));
+long optimization_nonnull(struct item *p,int flag) { return flag ? consume(p) : 3; }
 long guarded_read_conditional(struct item *p,int flag) { return p ? (flag ? consume(p) : p->value) : 3; }
 long guarded_write_conditional(struct item *p,int flag,long value) { if(!p)return 3;p->value=value;return flag ? consume(p) : p->value; }
 long guarded_member_read(struct enclosing *p,int flag) { return p ? (flag ? enclosing_consume(p) : p->first.value) : 3; }
@@ -106,7 +106,7 @@ def main():
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
- positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','checked_nonnull','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
+ positive={'direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  nullable={'conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
