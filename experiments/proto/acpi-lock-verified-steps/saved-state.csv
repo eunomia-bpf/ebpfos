@@ -1,0 +1,14 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-acpi-lock-20261014-01
+1,8,,,results/proto-acpi-lock-20261014-01
+2,16,,,results/proto-acpi-lock-20261014-01
+3,24,,,results/proto-acpi-lock-20261014-01
+4,32,1;2,,results/proto-acpi-lock-20261014-01
+5,40,%__acpi_acquire_global_lock.bb.2.v1,"%__acpi_acquire_global_lock.bb.2.v1 = add nsw i32 %__acpi_acquire_global_lock.bb.2.v0, -1",results/proto-acpi-lock-20261014-01
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-acpi-lock-20261014-01
+7,56,%__acpi_acquire_global_lock.bb.0.v4,"%__acpi_acquire_global_lock.bb.0.v4 = and i32 %__acpi_acquire_global_lock.bb.0.v3, 1",results/proto-acpi-lock-20261014-01
+8,64,%__acpi_acquire_global_lock.bb.0.v12,"%__acpi_acquire_global_lock.bb.0.v12 = call i64 @probe_cas(i64 %__acpi_acquire_global_lock.bb.0.v9, i64 %__acpi_acquire_global_lock.bb.0.v10, i64 %__acpi_acquire_global_lock.bb.0.v11)",results/proto-acpi-lock-20261014-01
+9,72,%__acpi_acquire_global_lock.bb.1.v2,"%__acpi_acquire_global_lock.bb.1.v2 = and i32 %__acpi_acquire_global_lock.bb.1.v1, 1",results/proto-acpi-lock-20261014-01
+10,80,%__acpi_acquire_global_lock.bb.1.v10,"%__acpi_acquire_global_lock.bb.1.v10 = call i64 @probe_cas(i64 %__acpi_acquire_global_lock.bb.1.v7, i64 %__acpi_acquire_global_lock.bb.1.v8, i64 %__acpi_acquire_global_lock.bb.1.v9)",results/proto-acpi-lock-20261014-01
+11,88,reload word 10;reload word 8,,results/proto-acpi-lock-20261014-01
+12,96,reload word 7;reload word 9,,results/proto-acpi-lock-20261014-01

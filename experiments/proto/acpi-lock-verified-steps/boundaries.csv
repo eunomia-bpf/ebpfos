@@ -1,0 +1,2 @@
+phase,latch,cut_edge,header,header_loaded_words,native_edges,single_step_pending,resumption,raw
+1,__acpi_acquire_global_lock.bb.1,source.edge.1,__acpi_acquire_global_lock.bb.1,11;9;6;10;9,7632,7632,"retain failed retry exchange observed i32; recompute flags and next desired from it; leave peeled first exchange outside cut; result uses winning expected owned bit, not latest memory or initial sample",results/proto-acpi-lock-20261014-01

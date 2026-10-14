@@ -1,0 +1,3 @@
+stage,raw,outcome
+preflight,results/proto-acpi-lock-20261014-preflight/,"One actual body, two existing 32-bit locked exchange sites: peeled first attempt and retry self-edge; no guest or new operation"
+first KVM pair,results/proto-acpi-lock-20261014-01,"864 original/observed and 1728 BPF comparisons match all ordered atomic effects, source reads, winning flags and pending/final bytes; unchanged stock checks"

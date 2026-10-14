@@ -1,0 +1,13 @@
+category,original_calls,compiled_comparisons,original_atomic_attempts,errors
+unowned_acquired,384,768,4464,0
+owned_pending,480,960,4752,0
+initial_pending_bit_cleared_on_acquire,36,72,36,0
+upper_bits_nonzero,708,1416,7668,0
+bit31_preserved,204,408,1692,0
+all_ones_initial,54,108,576,0
+result_changed_from_initial,432,864,5904,0
+first_attempt_success,144,288,144,0
+first_retry_success_without_cut,144,288,288,0
+cut_resumed,576,1152,8784,0
+group_can_return_pending,288,576,7200,0
+four_not_eight_byte_alignment,288,576,3072,0

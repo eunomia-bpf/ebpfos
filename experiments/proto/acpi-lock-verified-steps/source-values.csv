@@ -1,0 +1,33 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-acpi-lock-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-acpi-lock-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v0,ptrtoint ptr %capture.v2 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v1,"call i64 @probe_read(i64 %__acpi_acquire_global_lock.bb.0.v0, i64 4, i64 0, i64 1)",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v2,trunc i64 %__acpi_acquire_global_lock.bb.0.v1 to i32,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v3,"lshr i32 %__acpi_acquire_global_lock.bb.0.v2, 1",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v4,"and i32 %__acpi_acquire_global_lock.bb.0.v3, 1",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v5,"and i32 %__acpi_acquire_global_lock.bb.0.v2, -4",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v6,"or disjoint i32 %__acpi_acquire_global_lock.bb.0.v5, %__acpi_acquire_global_lock.bb.0.v4",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v7,"or disjoint i32 %__acpi_acquire_global_lock.bb.0.v6, 2",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v9,ptrtoint ptr %capture.v2 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v10,zext i32 %__acpi_acquire_global_lock.bb.0.v2 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v11,zext i32 %__acpi_acquire_global_lock.bb.0.v7 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v12,"call i64 @probe_cas(i64 %__acpi_acquire_global_lock.bb.0.v9, i64 %__acpi_acquire_global_lock.bb.0.v10, i64 %__acpi_acquire_global_lock.bb.0.v11)",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v13,trunc i64 %__acpi_acquire_global_lock.bb.0.v12 to i32,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.0.v14,"icmp eq i32 %__acpi_acquire_global_lock.bb.0.v2, %__acpi_acquire_global_lock.bb.0.v13",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v0,"phi i32 [ %__acpi_acquire_global_lock.bb.1.v11, %source.edge.1 ], [ %__acpi_acquire_global_lock.bb.0.v13, %__acpi_acquire_global_lock.bb.0 ]",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v1,"lshr i32 %__acpi_acquire_global_lock.bb.1.v0, 1",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v2,"and i32 %__acpi_acquire_global_lock.bb.1.v1, 1",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v3,"and i32 %__acpi_acquire_global_lock.bb.1.v0, -4",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v4,"or disjoint i32 %__acpi_acquire_global_lock.bb.1.v3, %__acpi_acquire_global_lock.bb.1.v2",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v5,"or disjoint i32 %__acpi_acquire_global_lock.bb.1.v4, 2",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v7,ptrtoint ptr %capture.v2 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v8,zext i32 %__acpi_acquire_global_lock.bb.1.v0 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v9,zext i32 %__acpi_acquire_global_lock.bb.1.v5 to i64,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v10,"call i64 @probe_cas(i64 %__acpi_acquire_global_lock.bb.1.v7, i64 %__acpi_acquire_global_lock.bb.1.v8, i64 %__acpi_acquire_global_lock.bb.1.v9)",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v11,trunc i64 %__acpi_acquire_global_lock.bb.1.v10 to i32,results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.1.v12,"icmp eq i32 %__acpi_acquire_global_lock.bb.1.v0, %__acpi_acquire_global_lock.bb.1.v11",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.2.v0,"phi i32 [ %__acpi_acquire_global_lock.bb.0.v4, %__acpi_acquire_global_lock.bb.0 ], [ %__acpi_acquire_global_lock.bb.1.v2, %__acpi_acquire_global_lock.bb.1 ]",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.2.v1,"add nsw i32 %__acpi_acquire_global_lock.bb.2.v0, -1",results/proto-acpi-lock-20261014-01
+%__acpi_acquire_global_lock.bb.2.v2,zext i32 %__acpi_acquire_global_lock.bb.2.v1 to i64,results/proto-acpi-lock-20261014-01

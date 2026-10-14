@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,source_writes,atomic_attempts,actor_writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,0,0,1,102,1000000,1,7,7,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 48,results/proto-acpi-lock-20261014-01
+1,0,375,1850,14368,104,7,1,0,547,1000000,1,43,43,1,1,0,864,864,864,9216,8352,7632,30,0,,results/proto-acpi-lock-20261014-01
+16,0,438,2135,14368,104,7,1,0,613,1000000,1,51,51,1,1,1,864,864,864,9216,8352,288,1,0,,results/proto-acpi-lock-20261014-01
