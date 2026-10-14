@@ -1,0 +1,142 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-xstate-size-20261014-02
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-xstate-size-20261014-02
+%capture.v2,"getelementptr i64, ptr %0, i64 1",results/proto-xstate-size-20261014-02
+%capture.v3,"load i64, ptr %capture.v2, align 8",results/proto-xstate-size-20261014-02
+%capture.v4,trunc i64 %capture.v3 to i1,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v0,"lshr i64 %capture.v1, 32",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v1,"icmp ult i64 %capture.v1, 4294967296",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v2,"select i1 %xstate_calculate_size.bb.0.v1, i64 %capture.v1, i64 %xstate_calculate_size.bb.0.v0",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v3,"select i1 %xstate_calculate_size.bb.0.v1, i32 0, i32 32",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v4,"lshr i64 %xstate_calculate_size.bb.0.v2, 16",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v5,"icmp ult i64 %xstate_calculate_size.bb.0.v2, 65536",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v6,"select i1 %xstate_calculate_size.bb.0.v5, i64 %xstate_calculate_size.bb.0.v2, i64 %xstate_calculate_size.bb.0.v4",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v7,"select i1 %xstate_calculate_size.bb.0.v5, i32 0, i32 16",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v8,"or disjoint i32 %xstate_calculate_size.bb.0.v3, %xstate_calculate_size.bb.0.v7",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v9,"lshr i64 %xstate_calculate_size.bb.0.v6, 8",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v10,"icmp ult i64 %xstate_calculate_size.bb.0.v6, 256",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v11,"select i1 %xstate_calculate_size.bb.0.v10, i64 %xstate_calculate_size.bb.0.v6, i64 %xstate_calculate_size.bb.0.v9",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v12,"select i1 %xstate_calculate_size.bb.0.v10, i32 0, i32 8",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v13,"or disjoint i32 %xstate_calculate_size.bb.0.v8, %xstate_calculate_size.bb.0.v12",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v14,"lshr i64 %xstate_calculate_size.bb.0.v11, 4",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v15,"icmp ult i64 %xstate_calculate_size.bb.0.v11, 16",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v16,"select i1 %xstate_calculate_size.bb.0.v15, i64 %xstate_calculate_size.bb.0.v11, i64 %xstate_calculate_size.bb.0.v14",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v17,"select i1 %xstate_calculate_size.bb.0.v15, i32 0, i32 4",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v18,"or disjoint i32 %xstate_calculate_size.bb.0.v13, %xstate_calculate_size.bb.0.v17",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v19,"lshr i64 %xstate_calculate_size.bb.0.v16, 2",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v20,"icmp ult i64 %xstate_calculate_size.bb.0.v16, 4",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v21,"select i1 %xstate_calculate_size.bb.0.v20, i64 %xstate_calculate_size.bb.0.v16, i64 %xstate_calculate_size.bb.0.v19",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v22,"select i1 %xstate_calculate_size.bb.0.v20, i32 0, i32 2",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v23,"or disjoint i32 %xstate_calculate_size.bb.0.v18, %xstate_calculate_size.bb.0.v22",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v24,"icmp ugt i64 %xstate_calculate_size.bb.0.v21, 1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v25,zext i1 %xstate_calculate_size.bb.0.v24 to i32,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v26,"or disjoint i32 %xstate_calculate_size.bb.0.v23, %xstate_calculate_size.bb.0.v25",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v27,"icmp eq i64 %capture.v1, 0",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v28,"select i1 %xstate_calculate_size.bb.0.v27, i32 -1, i32 %xstate_calculate_size.bb.0.v26",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.0.v29,"icmp ult i32 %xstate_calculate_size.bb.0.v28, 2",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.2.v0,"call i64 @probe_read(i64 4294967680, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.2.v1,trunc i64 %xstate_calculate_size.bb.2.v0 to i32,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.2.v2,"icmp eq i32 %xstate_calculate_size.bb.2.v1, -1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.3.v0,"icmp sgt i32 %xstate_calculate_size.bb.0.v28, 1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.2.i.v0,sext i32 %xstate_calculate_size.bb.0.v28 to i64,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.2.i.v1,"getelementptr [20 x i32], ptr inttoptr (i64 4294967296 to ptr), i64 0, i64 %xfeature_get_offset.bb.2.i.v0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.2.i.v2,ptrtoint ptr %xfeature_get_offset.bb.2.i.v1 to i64,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.2.i.v3,"call i64 @probe_read(i64 %xfeature_get_offset.bb.2.i.v2, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.2.i.v4,trunc i64 %xfeature_get_offset.bb.2.i.v3 to i32,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.3.i.v0,"phi i64 [ 0, %xstate_calculate_size.bb.3 ], [ %xfeature_get_offset.bb.6.i.v8, %source.edge.3 ]",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.3.i.v1,"phi i64 [ 2, %xstate_calculate_size.bb.3 ], [ %xfeature_get_offset.bb.6.i.v6, %source.edge.3 ]",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.3.i.v2,"phi i32 [ 576, %xstate_calculate_size.bb.3 ], [ %xfeature_get_offset.bb.6.i.v4, %source.edge.3 ]",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.3.i.v3,"shl nsw i64 -1, %xfeature_get_offset.bb.3.i.v1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.3.i.v4,"and i64 %xfeature_get_offset.bb.3.i.v3, %capture.v1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.3.i.v5,"icmp eq i64 %xfeature_get_offset.bb.3.i.v4, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v0,"and i64 %xfeature_get_offset.bb.3.i.v4, 4294967295",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v1,"icmp eq i64 %xfeature_get_offset.bb.4.i.v0, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v2,"lshr i64 %xfeature_get_offset.bb.3.i.v4, 32",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v3,"select i1 %xfeature_get_offset.bb.4.i.v1, i64 %xfeature_get_offset.bb.4.i.v2, i64 %xfeature_get_offset.bb.3.i.v4",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v4,"select i1 %xfeature_get_offset.bb.4.i.v1, i64 32, i64 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v5,"and i64 %xfeature_get_offset.bb.4.i.v3, 65535",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v6,"icmp eq i64 %xfeature_get_offset.bb.4.i.v5, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v7,"lshr i64 %xfeature_get_offset.bb.4.i.v3, 16",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v8,"select i1 %xfeature_get_offset.bb.4.i.v6, i64 %xfeature_get_offset.bb.4.i.v7, i64 %xfeature_get_offset.bb.4.i.v3",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v9,"or disjoint i64 %xfeature_get_offset.bb.4.i.v4, 16",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v10,"select i1 %xfeature_get_offset.bb.4.i.v6, i64 %xfeature_get_offset.bb.4.i.v9, i64 %xfeature_get_offset.bb.4.i.v4",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v11,"and i64 %xfeature_get_offset.bb.4.i.v8, 255",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v12,"icmp eq i64 %xfeature_get_offset.bb.4.i.v11, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v13,"lshr i64 %xfeature_get_offset.bb.4.i.v8, 8",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v14,"select i1 %xfeature_get_offset.bb.4.i.v12, i64 %xfeature_get_offset.bb.4.i.v13, i64 %xfeature_get_offset.bb.4.i.v8",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v15,"or disjoint i64 %xfeature_get_offset.bb.4.i.v10, 8",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v16,"select i1 %xfeature_get_offset.bb.4.i.v12, i64 %xfeature_get_offset.bb.4.i.v15, i64 %xfeature_get_offset.bb.4.i.v10",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v17,"and i64 %xfeature_get_offset.bb.4.i.v14, 15",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v18,"icmp eq i64 %xfeature_get_offset.bb.4.i.v17, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v19,"lshr i64 %xfeature_get_offset.bb.4.i.v14, 4",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v20,"select i1 %xfeature_get_offset.bb.4.i.v18, i64 %xfeature_get_offset.bb.4.i.v19, i64 %xfeature_get_offset.bb.4.i.v14",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v21,"or disjoint i64 %xfeature_get_offset.bb.4.i.v16, 4",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v22,"select i1 %xfeature_get_offset.bb.4.i.v18, i64 %xfeature_get_offset.bb.4.i.v21, i64 %xfeature_get_offset.bb.4.i.v16",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v23,"and i64 %xfeature_get_offset.bb.4.i.v20, 3",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v24,"icmp eq i64 %xfeature_get_offset.bb.4.i.v23, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v25,"lshr i64 %xfeature_get_offset.bb.4.i.v20, 2",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v26,"select i1 %xfeature_get_offset.bb.4.i.v24, i64 %xfeature_get_offset.bb.4.i.v25, i64 %xfeature_get_offset.bb.4.i.v20",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v27,"add i64 %xfeature_get_offset.bb.4.i.v22, 2",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v28,"select i1 %xfeature_get_offset.bb.4.i.v24, i64 %xfeature_get_offset.bb.4.i.v27, i64 %xfeature_get_offset.bb.4.i.v22",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v29,"and i64 %xfeature_get_offset.bb.4.i.v26, 1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v30,"xor i64 %xfeature_get_offset.bb.4.i.v29, 1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v31,"add i64 %xfeature_get_offset.bb.4.i.v28, %xfeature_get_offset.bb.4.i.v30",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v32,"and i64 %xfeature_get_offset.bb.4.i.v31, 4294967295",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.4.i.v33,"icmp ult i64 %xfeature_get_offset.bb.4.i.v32, 64",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v0,trunc i64 %xfeature_get_offset.bb.4.i.v31 to i32,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v1,"shl i64 %xfeature_get_offset.bb.4.i.v31, 32",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v2,"ashr exact i64 %xfeature_get_offset.bb.5.i.v1, 32",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v3,"getelementptr [20 x i32], ptr inttoptr (i64 4294967552 to ptr), i64 0, i64 %xfeature_get_offset.bb.5.i.v2",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v4,ptrtoint ptr %xfeature_get_offset.bb.5.i.v3 to i64,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v5,"call i64 @probe_read(i64 %xfeature_get_offset.bb.5.i.v4, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v6,trunc i64 %xfeature_get_offset.bb.5.i.v5 to i32,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v7,"and i32 %xfeature_get_offset.bb.5.i.v6, 2",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v8,"icmp eq i32 %xfeature_get_offset.bb.5.i.v7, 0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v9,"add i32 %xfeature_get_offset.bb.3.i.v2, 63",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v10,"and i32 %xfeature_get_offset.bb.5.i.v9, -64",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v11,"select i1 %xfeature_get_offset.bb.5.i.v8, i32 %xfeature_get_offset.bb.3.i.v2, i32 %xfeature_get_offset.bb.5.i.v10",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.5.i.v12,"icmp eq i32 %xstate_calculate_size.bb.0.v28, %xfeature_get_offset.bb.5.i.v0",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v0,"getelementptr [20 x i32], ptr inttoptr (i64 4294967424 to ptr), i64 0, i64 %xfeature_get_offset.bb.4.i.v32",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v1,ptrtoint ptr %xfeature_get_offset.bb.6.i.v0 to i64,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v2,"call i64 @probe_read(i64 %xfeature_get_offset.bb.6.i.v1, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v3,trunc i64 %xfeature_get_offset.bb.6.i.v2 to i32,results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v4,"add i32 %xfeature_get_offset.bb.6.i.v3, %xfeature_get_offset.bb.5.i.v11",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v5,"add i64 %xfeature_get_offset.bb.4.i.v31, 1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v6,"and i64 %xfeature_get_offset.bb.6.i.v5, 4294967295",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v7,"icmp ugt i64 %xfeature_get_offset.bb.6.i.v6, 63",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v8,"add i64 %xfeature_get_offset.bb.3.i.v0, 1",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v9,"icmp ugt i64 %xfeature_get_offset.bb.6.i.v8, 61",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.bb.6.i.v10,"or i1 %xfeature_get_offset.bb.6.i.v7, %xfeature_get_offset.bb.6.i.v9",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.exit.v0,"phi i32 [ %xfeature_get_offset.bb.2.i.v4, %xfeature_get_offset.bb.2.i ], [ %xfeature_get_offset.bb.3.i.v2, %xfeature_get_offset.bb.3.i ], [ %xfeature_get_offset.bb.6.i.v4, %xfeature_get_offset.bb.6.i ], [ %xfeature_get_offset.bb.3.i.v2, %xfeature_get_offset.bb.4.i ], [ %xfeature_get_offset.bb.5.i.v11, %xfeature_get_offset.bb.5.i ]",results/proto-xstate-size-20261014-02
+%xfeature_get_offset.exit.v1,zext i32 %xstate_calculate_size.bb.0.v28 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.4.v0,"phi i32 [ %xstate_calculate_size.bb.5.v11, %source.edge.1 ], [ %xstate_calculate_size.bb.2.v1, %xstate_calculate_size.bb.2 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.4.v1,"phi i32 [ %xstate_calculate_size.bb.5.v6, %source.edge.1 ], [ 0, %xstate_calculate_size.bb.2 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.4.v2,"phi i32 [ %xstate_calculate_size.bb.5.v0, %source.edge.1 ], [ %xstate_calculate_size.bb.0.v28, %xstate_calculate_size.bb.2 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v0,"phi i32 [ %xstate_calculate_size.bb.5.v11, %source.edge.2 ], [ %xstate_calculate_size.bb.4.v0, %xstate_calculate_size.bb.4 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v1,"phi i32 [ %xstate_calculate_size.bb.5.v6, %source.edge.2 ], [ %xstate_calculate_size.bb.4.v1, %xstate_calculate_size.bb.4 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v2,zext nneg i32 %xstate_calculate_size.bb.5.v0 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v3,"shl nuw i64 1, %xstate_calculate_size.bb.5.v2",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v4,"and i64 %xstate_calculate_size.bb.5.v3, %capture.v1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v5,"icmp eq i64 %xstate_calculate_size.bb.5.v4, 0",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v6,"add i32 %xstate_calculate_size.bb.5.v1, 1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v7,zext i32 %xstate_calculate_size.bb.5.v6 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v8,"getelementptr [20 x i32], ptr inttoptr (i64 4294967680 to ptr), i64 0, i64 %xstate_calculate_size.bb.5.v7",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v9,ptrtoint ptr %xstate_calculate_size.bb.5.v8 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v10,"call i64 @probe_read(i64 %xstate_calculate_size.bb.5.v9, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v11,trunc i64 %xstate_calculate_size.bb.5.v10 to i32,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.5.v12,"icmp eq i32 %xstate_calculate_size.bb.5.v11, -1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.8.v0,"phi i32 [ %xstate_calculate_size.bb.0.v28, %xstate_calculate_size.bb.2 ], [ %xstate_calculate_size.bb.4.v2, %xstate_calculate_size.bb.6 ], [ %xstate_calculate_size.bb.5.v0, %xstate_calculate_size.bb.7 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.8.v1,zext i32 %xstate_calculate_size.bb.8.v0 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.8.v2,"getelementptr [20 x i32], ptr inttoptr (i64 4294967296 to ptr), i64 0, i64 %xstate_calculate_size.bb.8.v1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.8.v3,ptrtoint ptr %xstate_calculate_size.bb.8.v2 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.8.v4,"call i64 @probe_read(i64 %xstate_calculate_size.bb.8.v3, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.8.v5,trunc i64 %xstate_calculate_size.bb.8.v4 to i32,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v0,"phi i64 [ %xstate_calculate_size.bb.8.v1, %xstate_calculate_size.bb.8 ], [ %xfeature_get_offset.exit.v1, %xfeature_get_offset.exit ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v1,"phi i32 [ %xstate_calculate_size.bb.8.v5, %xstate_calculate_size.bb.8 ], [ %xfeature_get_offset.exit.v0, %xfeature_get_offset.exit ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v2,"getelementptr [20 x i32], ptr inttoptr (i64 4294967424 to ptr), i64 0, i64 %xstate_calculate_size.bb.9.v0",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v3,ptrtoint ptr %xstate_calculate_size.bb.9.v2 to i64,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v4,"call i64 @probe_read(i64 %xstate_calculate_size.bb.9.v3, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v5,trunc i64 %xstate_calculate_size.bb.9.v4 to i32,results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.9.v6,"add i32 %xstate_calculate_size.bb.9.v5, %xstate_calculate_size.bb.9.v1",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.10.v0,"phi i32 [ %xstate_calculate_size.bb.9.v6, %xstate_calculate_size.bb.9 ], [ 576, %xstate_calculate_size.bb.0 ]",results/proto-xstate-size-20261014-02
+%xstate_calculate_size.bb.10.v1,zext i32 %xstate_calculate_size.bb.10.v0 to i64,results/proto-xstate-size-20261014-02

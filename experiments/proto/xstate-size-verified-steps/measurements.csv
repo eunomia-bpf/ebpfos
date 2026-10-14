@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_group,cases,source_reads,source_writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,0,3,77821,1000000,4,1034,1034,0,0,0,0,0,0,0,0,The sequence of 8193 jumps is too complex.,results/proto-xstate-size-20261014-02
+1,0,541,2719,14368,336,36,3,0,4197,1000000,4,305,106,1,0,2280,30424,0,18020,17,0,,results/proto-xstate-size-20261014-02
+16,0,604,3004,14368,336,36,3,0,4260,1000000,4,313,114,1,1,2280,30424,0,708,1,0,,results/proto-xstate-size-20261014-02

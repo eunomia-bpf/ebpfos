@@ -1,0 +1,4 @@
+phase,latch,cut_edge,header,header_loaded_words,stores_before_pending,native_edges,resumption,raw
+1,xstate_calculate_size.bb.7,source.edge.1,xstate_calculate_size.bb.4,31;30;29,reload word 20 -> word 29;reload word 19 -> word 30;reload word 41 -> word 31,4412,retain prefetched next feature and index; update previous selection only on selected path,results/proto-xstate-size-20261014-02
+2,xstate_calculate_size.bb.6,source.edge.2,xstate_calculate_size.bb.5,33;32;41;6;19;20,reload word 20 -> word 32;reload word 19 -> word 33,7468,retain prefetched next feature and index; update previous selection only on selected path,results/proto-xstate-size-20261014-02
+3,xfeature_get_offset.bb.6.i,source.edge.3,xfeature_get_offset.bb.3.i,27;26;25;6;11;38,reload word 17 -> word 25;reload word 16 -> word 26;reload word 15 -> word 27,6140,retain next bit cursor and wrapped u32 offset; do not repeat previous alignment/addition,results/proto-xstate-size-20261014-02

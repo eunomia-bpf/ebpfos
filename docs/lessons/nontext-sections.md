@@ -41,3 +41,18 @@ Test push/pop section sequences, nested directives and metadata-only blocks. Che
 ## Related lessons
 
 [explicit relocations](explicit-relocations.md), [exception table types](exception-table-types.md), [configured machine features](configured-machine-features.md).
+
+## Existing section interpretation before a loop prototype
+
+The [xstate-size prototype](../../experiments/proto/xstate-size-verified-steps/README.md)
+retains an instruction-only preflight in
+`results/proto-xstate-size-20261014-preflight/`: changed2/unmapped1 leaves the
+actual auxiliary feature `callbr` unresolved. Running the existing section
+interpreter first, with explicit capability234=1, gives changed2/unmapped0.
+The native original retains the real auxiliary test and matching fixture CPU
+data (byte77/mask4); no decoder, operation or native entry is added. The final
+separate KVM pair in `results/proto-xstate-size-20261014-02/` matches2,280
+originals/4,560 compiled comparisons with unchanged limits. This is configured
+private-data execution, not a guest capability census or a capability-zero
+control. An unresolved section branch is not evidence that a new instruction
+implementation is needed.

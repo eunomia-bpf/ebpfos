@@ -1,0 +1,5 @@
+stage,raw,outcome
+root and closure preflight,results/proto-xstate-size-20261014-preflight/,"Root-only extraction finds actual xfeature_get_offset helper; both bodies retained; four 20-word tables and 336-byte CPU record, capability byte77 bit2"
+instruction-only preflight,results/proto-xstate-size-20261014-preflight/,"Existing MC changed2/unmapped1, auxiliary feature alternative remains; this is not a missing operation and runs no guest"
+first KVM pair and coverage gap,results/proto-xstate-size-20261014-01/,"2280 originals/4560 compiled comparisons pass; initial report assertion correctly finds zero rounding-overflow cases; failed report retained, existing read/edge traces remain exact"
+targeted rounding case and second KVM pair,results/proto-xstate-size-20261014-02/,"One arithmetic fixture size changes to carry fffffff0 across a cut and overflow on resumed alignment; same compiler/step/reader, 2280 originals/4560 compiled comparisons pass; capability234=1 agrees with native auxiliary test"

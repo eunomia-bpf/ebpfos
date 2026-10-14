@@ -1,0 +1,12 @@
+category,original_calls,compiled_comparisons,errors
+legacy_no_table_reads,120,240,0
+noncompacted_order_search,1080,2160,0
+last_in_order_differs_from_highest,328,656,0
+empty_order_fallback,216,432,0
+compacted_offset_scan,1080,2160,0
+alignment_applied,700,1400,0
+u32_addition_wrap,30,60,0
+u32_alignment_wrap,85,170,0
+selected_cut_resumed,776,1552,0
+skipped_cut_resumed,820,1640,0
+compacted_cut_resumed,720,1440,0

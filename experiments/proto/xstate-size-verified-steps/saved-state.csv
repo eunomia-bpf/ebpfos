@@ -1,0 +1,43 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-xstate-size-20261014-02
+1,8,,,results/proto-xstate-size-20261014-02
+2,16,,,results/proto-xstate-size-20261014-02
+3,24,,,results/proto-xstate-size-20261014-02
+4,32,1;2;3;4,,results/proto-xstate-size-20261014-02
+5,40,reload word 37,,results/proto-xstate-size-20261014-02
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-xstate-size-20261014-02
+7,56,%capture.v3,"%capture.v3 = load i64, ptr %capture.v2, align 8",results/proto-xstate-size-20261014-02
+8,64,%xstate_calculate_size.bb.0.v28,"%xstate_calculate_size.bb.0.v28 = select i1 %xstate_calculate_size.bb.0.v27, i32 -1, i32 %xstate_calculate_size.bb.0.v26",results/proto-xstate-size-20261014-02
+9,72,%xstate_calculate_size.bb.2.v0,"%xstate_calculate_size.bb.2.v0 = call i64 @probe_read(i64 4294967680, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+10,80,%xfeature_get_offset.bb.2.i.v3,"%xfeature_get_offset.bb.2.i.v3 = call i64 @probe_read(i64 %xfeature_get_offset.bb.2.i.v2, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+11,88,%xfeature_get_offset.bb.3.i.v4,"%xfeature_get_offset.bb.3.i.v4 = and i64 %xfeature_get_offset.bb.3.i.v3, %capture.v1",results/proto-xstate-size-20261014-02
+12,96,%xfeature_get_offset.bb.4.i.v31,"%xfeature_get_offset.bb.4.i.v31 = add i64 %xfeature_get_offset.bb.4.i.v28, %xfeature_get_offset.bb.4.i.v30",results/proto-xstate-size-20261014-02
+13,104,%xfeature_get_offset.bb.4.i.v32,"%xfeature_get_offset.bb.4.i.v32 = and i64 %xfeature_get_offset.bb.4.i.v31, 4294967295",results/proto-xstate-size-20261014-02
+14,112,%xfeature_get_offset.bb.5.i.v11,"%xfeature_get_offset.bb.5.i.v11 = select i1 %xfeature_get_offset.bb.5.i.v8, i32 %xfeature_get_offset.bb.3.i.v2, i32 %xfeature_get_offset.bb.5.i.v10",results/proto-xstate-size-20261014-02
+15,120,%xfeature_get_offset.bb.6.i.v4,"%xfeature_get_offset.bb.6.i.v4 = add i32 %xfeature_get_offset.bb.6.i.v3, %xfeature_get_offset.bb.5.i.v11",results/proto-xstate-size-20261014-02
+16,128,%xfeature_get_offset.bb.6.i.v6,"%xfeature_get_offset.bb.6.i.v6 = and i64 %xfeature_get_offset.bb.6.i.v5, 4294967295",results/proto-xstate-size-20261014-02
+17,136,%xfeature_get_offset.bb.6.i.v8,"%xfeature_get_offset.bb.6.i.v8 = add i64 %xfeature_get_offset.bb.3.i.v0, 1",results/proto-xstate-size-20261014-02
+18,144,reload word 8,,results/proto-xstate-size-20261014-02
+19,152,%xstate_calculate_size.bb.5.v6,"%xstate_calculate_size.bb.5.v6 = add i32 %xstate_calculate_size.bb.5.v1, 1",results/proto-xstate-size-20261014-02
+20,160,%xstate_calculate_size.bb.5.v10,"%xstate_calculate_size.bb.5.v10 = call i64 @probe_read(i64 %xstate_calculate_size.bb.5.v9, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+21,168,%xstate_calculate_size.bb.5.v12,"%xstate_calculate_size.bb.5.v12 = icmp eq i32 %xstate_calculate_size.bb.5.v11, -1",results/proto-xstate-size-20261014-02
+22,176,reload word 34,,results/proto-xstate-size-20261014-02
+23,184,%xstate_calculate_size.bb.8.v4,"%xstate_calculate_size.bb.8.v4 = call i64 @probe_read(i64 %xstate_calculate_size.bb.8.v3, i64 4, i64 0)",results/proto-xstate-size-20261014-02
+24,192,%xstate_calculate_size.bb.9.v6,"%xstate_calculate_size.bb.9.v6 = add i32 %xstate_calculate_size.bb.9.v5, %xstate_calculate_size.bb.9.v1",results/proto-xstate-size-20261014-02
+25,200,0;reload word 17,,results/proto-xstate-size-20261014-02
+26,208,2;reload word 16,,results/proto-xstate-size-20261014-02
+27,216,576;reload word 15,,results/proto-xstate-size-20261014-02
+28,224,reload word 10;reload word 14;reload word 15;reload word 38,,results/proto-xstate-size-20261014-02
+29,232,reload word 20;reload word 9,,results/proto-xstate-size-20261014-02
+30,240,0;reload word 19,,results/proto-xstate-size-20261014-02
+31,248,reload word 41;reload word 8,,results/proto-xstate-size-20261014-02
+32,256,reload word 20;reload word 29,,results/proto-xstate-size-20261014-02
+33,264,reload word 19;reload word 30,,results/proto-xstate-size-20261014-02
+34,272,reload word 40;reload word 41;reload word 8,,results/proto-xstate-size-20261014-02
+35,280,reload word 18;reload word 22,,results/proto-xstate-size-20261014-02
+36,288,reload word 23;reload word 28,,results/proto-xstate-size-20261014-02
+37,296,576;reload word 24,,results/proto-xstate-size-20261014-02
+38,304,reload word 27,,results/proto-xstate-size-20261014-02
+39,312,reload word 25,,results/proto-xstate-size-20261014-02
+40,320,reload word 31,,results/proto-xstate-size-20261014-02
+41,328,reload word 32,,results/proto-xstate-size-20261014-02
