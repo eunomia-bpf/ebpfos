@@ -480,6 +480,15 @@ These are host orchestration repairs; genuine source/BTF ABI mismatches remain
 refusals, and the unchanged whole-image batch and guest budgets receive no
 new admission credit. Raw: `results/wk-busybox-open-scope-20261014/`.
 
+The [scoped preparation preflight/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-reader.md)
+then finds that a compiled root's full recorded closure can include descendants
+beyond a failed callee, which were never requested for compilation. For
+`__enqueue_entity`, 6,274 names lack measured rows at that checkpoint, causing
+the old preparation lookup to raise `KeyError`. Metadata-only dependency
+refusals preserve those obligations without supplying any unit or body.
+Attempted-unit counts stay separate from inventory-only descendants. Cached
+compilation is reused on restart; admission remains a KVM obligation.
+
 ## An admitted body in a different scalar calling context, 2026-10-14
 
 The [RT ChaCha group/CSV](../../experiments/rt-component-runtime/chacha-group-analysis.md)

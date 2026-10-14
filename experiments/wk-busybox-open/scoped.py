@@ -296,6 +296,23 @@ def measure(args):
             finally:state.definition=None
         runner.lower=lower_link
         root_ids=[ids[n] for n in sorted(roots)]
+        # Preparation traverses the complete recorded closure, including
+        # descendants beyond a failed body. They have no compiled unit and
+        # receive metadata-only dependency refusals, never placeholder bodies.
+        from reachability import Reachability
+        reach=Reachability(by_name)
+        absent=set()
+        for index in root_ids:
+            if rows[index]['compiled']:
+                members,_,_=reach(rows[index]['function'])
+                absent.update(n for n in members if ids[n] not in rows)
+        for name in absent:
+            index=ids[name]
+            rows[index]=dict(id=index,function=name,compiled=False,admitted=False,
+                compilation_attempted=False,compiler_stage='not_requested',
+                compiler_message='uncompiled dependency beyond a failed body; no compile attempt',
+                dependency_status='dependency not compiled',own_body_verdict='not_checked',
+                verification='dependency_not_compiled')
         runner.assemble_all(build,raw,prepared,inventory,rows,args.jobs,indices=root_ids)
         refresh_preparation_failures(raw,list(rows.values()))
         ready=[i for i in root_ids if rows[i]['verification']=='ready']
@@ -325,7 +342,8 @@ def measure(args):
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
         packed(raw/'result.json.gz',dict(roots=1012,compiled=sum(r['compiled'] for r in root_rows),
             admitted=sum(r['admitted'] for r in root_rows),closure_complete=sum(r['closure_complete'] for r in root_rows),
-            ready=len(ready),real_units=len(rows),root_rows=root_rows,image=identity['input']['image.bzImage'],
+            ready=len(ready),real_units=sum(not r.get('native_entry') and r.get('compilation_attempted',True) for r in rows.values()),
+            inventory_only_dependencies=len(absent),root_rows=root_rows,image=identity['input']['image.bzImage'],
             btf=identity['input']['vmlinux.btf'],entries_executed=False))
         print('scoped result joined',sum(r['admitted'] for r in root_rows),sum(r['closure_complete'] for r in root_rows),flush=True)
     finally:
