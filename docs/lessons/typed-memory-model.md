@@ -583,3 +583,11 @@ cover NULL and actual reads. Body success is separate from full-load/closure
 success. Raw: `results/v-console-regression-20261013/`.
 
 The [fixed-prefix formatted-call report/CSVs](../../experiments/p-asm-files/formatted-prefix-20261014.md) catches a real additional character pointer in `logfc`: the format is the last fixed formal, while an earlier pointer has its own nullable/string requirements. A C char-pointer spelling supplies neither extent nor nullability. The generic exporter refuses that prefix and buffer-writing/noreturn interfaces instead of granting a contract; it retains actual device pointer types in seven new entries. Eight refusal and eight mismatch controls,8,192 host result/store comparisons and compressed `logfc-export.log.gz` retain the evidence. Existing KVM load controls and registration do not establish new Linux body admission.
+
+The [current ownership caller check/CSV](../../experiments/u-imports/ownership-callers-20261014/analysis.md)
+retains a concrete conditional-NULL case: returning when a filename is NULL
+and a descriptor is nonnegative leaves the negative-descriptor NULL caller.
+All152 source controls preserve that distinction. The nineteen-root check adds
+no admission; open assembly/callback callers and stored lifetimes remain
+obligations. A partial NULL exclusion must not become an incoming non-null
+contract, and an empty ordinary callback caller list cannot prove one.

@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[Conditional NULL callers/CSV](ownership-callers-20261014/analysis.md): complete19 ownership source check, new admissions0. Eleven formal/six storage/two callback roots; a real NULL filename still reaches vfs_statx with a negative descriptor. Four added controls/all152 pass; no stronger contract or lifetime is invented. Earlier has_pid_permissions gain remains1 scoped/WK pending. Both allocator stops remain scalar76/native pointee35 (V); annotations+0/total1.
+
 WK163005 [membership readback/CSV](boundary-nullability-20261014/wk-current.csv): U51, largest19 ownership failures, all covered by the preceding20-function pair (+1 scoped body/full load on its matching older image). No U admission loss; WK assigns its sole loss to V cputime_adjust. Free_fs_struct moves to V's earlier typed-caller stop without admission. New-image acceptance of the source rule remains pending; allocator stops unchanged.
 
 [Original caller nullability/CSV](boundary-nullability-20261014/analysis.md): complete20 ownership pair gains1 body/full KVM load (has_pid_permissions), losses0; 19 ELFs/all authority exact, original bodies unchanged. Original aggregate-return guards and pre-boundary caller facts supply one checked task contract; plain scalar buffers retain their memory role. 309 host controls, four invalid caller refusals and2048 separate-native records pass. Source facts grant no field/RCU lifetime; actual caller closures/WK pending. Scan scalar access, refresh native pointee restriction (V); manual annotations+0/total1.

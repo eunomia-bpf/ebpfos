@@ -738,6 +738,30 @@ call void @sink(ptr %p) ret void
   if (ebpfos::inferImageNonnullArguments(*module).inferred ||
       module->getFunction("sink")->getAttributes().hasParamAttr(0,ebpfos::InferredNonnullAttribute)) return 7;
   ++cases;
+  // Returning for only one combination of NULL and a scalar condition leaves
+  // the other NULL combination as a real caller. This shape occurs in the
+  // original filename/descriptor path; a source guard is not unconditional.
+  for (bool join : {false,true}) {
+    std::string source=R"(
+define internal void @sink(ptr %p) {ret void}
+define void @root(ptr %input,i32 %fd,i1 %empty) null_pointer_is_valid {
+)";
+    if(join)source += "%p=select i1 %empty,ptr null,ptr %input\n";
+    else source += "%p=getelementptr i8,ptr %input,i64 0\n";
+    source += R"(
+ %null=icmp eq ptr %p,null
+ %valid=icmp sge i32 %fd,0
+ %fd_only=and i1 %null,%valid
+ br i1 %fd_only,label %done,label %lookup
+lookup: call void @sink(ptr %p)
+ br label %done
+done: ret void
+})";
+    test(join ? "conditional NULL join reaches caller" : "conditional NULL reaches caller",source,{});
+    auto position=source.find("%fd_only=and");
+    source.replace(position,12,"%fd_only=or");
+    test(join ? "complete NULL join exclusion" : "complete NULL exclusion",source,{"sink:0"});
+  }
   test("guarded aggregate return", R"(
 declare {i32,ptr} @producer()
 define internal void @sink(ptr %p) {ret void}
