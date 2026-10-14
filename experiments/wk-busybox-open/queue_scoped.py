@@ -39,6 +39,7 @@ def active_status(repository, record, analysis):
     index = next((i for i, line in enumerate(lines)
                   if line.startswith(('Active BusyBox ', 'Pending scoped BusyBox:'))), None)
     queue = '' if index is None else lines[index].partition(' Serial queue:')[2]
+    queue = queue.partition(' Root compilation:')[0]
     image = record['inputs'].get(
         str(Path(record['kernel_build']) / 'arch/x86/boot/bzImage'), record['kernel_build'])
     line = (f"Active BusyBox `{Path(record['raw']).name.split('-')[-1]}`: "

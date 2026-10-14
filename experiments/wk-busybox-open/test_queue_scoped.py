@@ -91,7 +91,7 @@ class SerializedRerun(unittest.TestCase):
             status = root / 'experiments/wk-whole-kernel/STATUS.md'
             status.parent.mkdir(parents=True)
             status.write_text('# Batch\nActive BusyBox `old`: old compiler. '
-                              'Serial queue: fixed existing plans.\n'
+                              'Serial queue: fixed existing plans. Root compilation: **704/1012**; old checkpoint.\n'
                               'Scoped open boundary BusyBox: preceding measured result.\n')
             plan = dict(previous_raw=str(root / 'previous'), inputs={str(metadata):
                 hashlib.sha256(metadata.read_bytes()).hexdigest()}, definition_json=str(metadata),
@@ -115,6 +115,8 @@ class SerializedRerun(unittest.TestCase):
                 publish.assert_called_once()
                 self.assertIn(Path(record['raw']).name.split('-')[-1], status.read_text())
                 self.assertNotIn('Active BusyBox `old`', status.read_text())
+                self.assertNotIn('Root compilation:', status.read_text())
+                self.assertNotIn('old checkpoint', status.read_text())
                 self.assertIn('Serial queue: fixed existing plans.', status.read_text())
                 self.assertIn('Scoped open boundary BusyBox: preceding measured result.', status.read_text())
                 self.assertIn('experiments/wk-whole-kernel/STATUS.md', publish.call_args.args[1])

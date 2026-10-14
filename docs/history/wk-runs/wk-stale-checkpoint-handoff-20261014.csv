@@ -1,0 +1,16 @@
+metric,value
+observed_active_scope,wk-busybox-open-scope-20261014T221552Z
+inherited_checkpoint_scope,wk-busybox-open-scope-20261014T200028Z
+stale_compiled_roots,704
+initial_queue_controls_rc,1
+queue_controls,8
+queue_controls_rc,0
+consumer_controls_including_queue,32
+consumer_controls_rc,0
+consumer_host_bpf_fixture_compiles,1
+consumer_metadata_reader_compiles,1
+linux_builds,0
+kvm_calls,0
+waiting_launchers_refreshed,17
+plans_changed,0
+active_controllers_restarted,0

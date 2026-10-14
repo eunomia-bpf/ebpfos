@@ -1,0 +1,9 @@
+# Drop the preceding root checkpoint at scoped launch
+
+The actual `221552Z` active paragraph correctly named its new compiler/image and pending work, but its preserved serial-queue tail also retained `Root compilation: 704/1012` from the completed `200028Z` scope. That number belongs to the preceding run; the current scoped compilation has not joined. A host control reproduces the inherited stale checkpoint and fails before the repair.
+
+The launcher now retains the serial queue only through its queue text, dropping the old root-compilation suffix. The next checkpoint writer may append its own named compilation result after all current roots join. The preceding measured result stays in its separate paragraph; neither current nor historical admission flags change. The live pending paragraph is corrected before its first publication. Compiler inputs, source bodies, image, guest configuration, budgets and active processes remain fixed.
+
+Eight queue controls and the complete 32-test scoped consumer suite pass (the eight are included in 32). Queue controls mock child starts, with zero compiler/KVM calls. The complete suite builds one BPF object fixture and one metadata reader, with zero Linux builds or KVM calls. Seventeen waiting launchers reload the verified code; every plan's exact bytes remain unchanged. No active controller or result observer was restarted. The new bulk-binding queue starts with the repaired launcher.
+
+[Small key data](wk-stale-checkpoint-handoff-20261014.csv). Raw failure, passing commands/output and worker readback: `results/wk-busybox-open-scope-20261014T221552Z/stale-checkpoint-handoff/{initial-controls,controls,consumer-controls}.{json,log}.gz` and `observer-refresh.json.gz`. These are host reporting diagnostics, not new admission or execution evidence. Latest completed BusyBox remains 704 compiled, 93 own-body admitted, 78 closure-complete of 1,012; the active scope remains pending.

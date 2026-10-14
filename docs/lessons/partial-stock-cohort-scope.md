@@ -345,3 +345,5 @@ and retain both active pending work and the preceding measured result.
 Eight queue/five board controls and the complete 32-test scoped suite pass;
 waiting observers reload unchanged plans while both active controllers stay
 fixed. Host control fixtures are not KVM or admission evidence.
+
+The [next launch checkpoint readback/CSV](../history/wk-runs/wk-stale-checkpoint-handoff-20261014.md) finds a remaining form of the active-label problem: preserving the whole serial-queue tail also carried the preceding scope's root-compilation suffix into a new pending cohort. The red host control reproduces it; truncate that inherited suffix and let only the new cohort's joined checkpoint writer restore it. Eight queue controls and the complete 32-test suite pass, with seventeen unchanged waiting plans reloaded and no active compiler or KVM restart.
