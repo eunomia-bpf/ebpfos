@@ -47,3 +47,9 @@ The runner reads the selected prepared image in place, or accepts a compressed
 in each source; Python only orchestrates, tests and extracts reports. The
 original input, frozen compiler tools, instructions, logs and outputs remain
 compressed under the run directory. Canonical IR, BTF and images are not copied.
+
+The subsequent [two-version switching step](switch-README.md) now completes
+eight synchronous real-entry switches during BusyBox workloads, with held
+callbacks, compiled publication journals and separate native KVM comparison.
+Its [analysis and twelve CSVs](switch-analysis.md) keep stateless real-entry
+switching separate from stateful groups, physical reclamation and layout work.

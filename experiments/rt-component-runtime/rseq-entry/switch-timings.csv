@@ -1,0 +1,6 @@
+implementation,metric,samples,minimum_ns,median_ns,maximum_ns
+native,instrumented syscall round trip,512,160,180.0,8041
+compiled,instrumented syscall round trip,512,180,190.0,195644
+compiled,publication_observed_ns,8,1611484,2052128.0,2915494
+compiled,update_return_ns,8,247183918,258813286.0,355010775
+compiled,release_to_return_ns,8,244534911,256825438.5,353141486

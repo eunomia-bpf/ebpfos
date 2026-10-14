@@ -1,0 +1,30 @@
+check,result,detail
+native control exit,pass,first-entry differential assertion
+native verdict,pass,first-entry differential assertion
+native original independently checked,pass,first-entry differential assertion
+native unchanged verifier budget,pass,first-entry differential assertion
+native missing attachment refuses,pass,first-entry differential assertion
+native wrong BTF kind refuses,pass,first-entry differential assertion
+native attached load,pass,first-entry differential assertion
+native owned close,pass,first-entry differential assertion
+native BusyBox reached entry,pass,first-entry differential assertion
+native all returns match,pass,first-entry differential assertion
+native component active only while registered,pass,first-entry differential assertion
+compiled control exit,pass,first-entry differential assertion
+compiled verdict,pass,first-entry differential assertion
+compiled original independently checked,pass,first-entry differential assertion
+compiled unchanged verifier budget,pass,first-entry differential assertion
+compiled missing attachment refuses,pass,first-entry differential assertion
+compiled wrong BTF kind refuses,pass,first-entry differential assertion
+compiled attached load,pass,first-entry differential assertion
+compiled owned close,pass,first-entry differential assertion
+compiled BusyBox reached entry,pass,first-entry differential assertion
+compiled all returns match,pass,first-entry differential assertion
+compiled component active only while registered,pass,first-entry differential assertion
+explicit source results match,pass,first-entry differential assertion
+BusyBox output matches,pass,first-entry differential assertion
+whole source return domain nonzero,pass,first-entry differential assertion
+unused import controls,pass,first-entry differential assertion
+return controls,pass,first-entry differential assertion
+component.o executable equal to preceding first-entry load,equal,"byte comparison; manager additions are expected, original component must remain equal"
+manager.o executable equal to preceding first-entry load,different,"byte comparison; manager additions are expected, original component must remain equal"

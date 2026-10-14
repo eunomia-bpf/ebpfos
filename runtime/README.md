@@ -516,3 +516,13 @@ The nonzero-return condition is specific to this unsupported-syscall stub;
 zero-returning or void file operations cannot use that interface as full
 replacement. There is no restored native route or native fallback branch.
 Two-version switching and stateful Linux caller closure remain separate work.
+
+Compiled `tracing.c` now owns a real tracing binding's pending program and
+last quiesced epoch. Its cold update uses the existing BPF_LINK_UPDATE command;
+L1 publishes a compatible non-sleepable native tracing image and drains old
+callbacks before returning. Refusal retains the prior registration and epoch.
+The [real BusyBox entry switch](../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
+checks eight held callbacks and forty refused updates in separate native/eBPF
+KVM runs. Ordinary source calls inspect no journal. This is a code-only
+stateless entry switch: shared-layout changes require the full ownership and
+all-user quiescence protocol; physical code freeing remains separate.

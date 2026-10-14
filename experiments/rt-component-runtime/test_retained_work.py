@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Root build members cannot be replaced by same-named diagnostic/guest files."""
-import io,json,tarfile,tempfile
+import io,json,tarfile,tempfile,gzip
 from pathlib import Path
-from run_minmax import retained_work_members
+from run_minmax import retained_work_members,restore_compiler
 
 def main():
  with tempfile.TemporaryDirectory(prefix='rt-retained-work-') as directory:
@@ -21,5 +21,12 @@ def main():
    try:retained_work_members(target,('absent',))
    except FileNotFoundError:pass
    else:raise AssertionError('nested basename supplied a missing root member')
- print(json.dumps(dict(direct_and_nested_archives=2,root_members=4,missing_root_refusals=2,duplicate_basename_cannot_replace_root=True,scope='host artifact reader diagnostic')))
+  bundle=d/'bundle';bundle.mkdir();record={'lowering_stages':[['types',['types'],'pass']]}
+  for namespace in ('compiler','runtime-compiler'):(bundle/(namespace+'-record.json.gz')).write_bytes(gzip.compress(json.dumps(record).encode()))
+  with tarfile.open(bundle/'work.tar.gz','w:gz') as t:
+   for name,data in [('work/compiler/types.so',b'component types'),('work/runtime-compiler/types.so',b'runtime types'),('work/diagnostic/compiler/types.so',b'wrong component'),('work/diagnostic/runtime-compiler/types.so',b'wrong runtime')]:
+    m=tarfile.TarInfo(name);m.size=len(data);t.addfile(m,io.BytesIO(data))
+  for namespace,expected in [('compiler',b'component types'),('runtime-compiler',b'runtime types')]:
+   restored=d/namespace;restore_compiler(bundle,restored,namespace=namespace);assert (restored/'types.so').read_bytes()==expected
+ print(json.dumps(dict(direct_and_nested_archives=2,root_members=4,distinct_compiler_namespaces=2,missing_root_refusals=2,duplicate_basename_cannot_replace_root=True,scope='host artifact reader diagnostic')))
 if __name__=='__main__':main()

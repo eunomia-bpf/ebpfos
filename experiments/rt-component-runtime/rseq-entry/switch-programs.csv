@@ -1,0 +1,3 @@
+variant,program_id,attach_btf_id,slots,functions,jit_bytes,implementation
+1,8,27492,180,5,886,compiled
+2,10,27492,180,5,887,compiled

@@ -1,0 +1,10 @@
+raw_run,context,result,scope
+rt-rseq-switch-image-20261014-01,host,source objects and native link pass; retired pahole path stops BTF generation,no KVM
+rt-rseq-switch-image-20261014-02,host,new L1 image linked with available pahole1.31; checkpatch0 errors/1 non-JIT stub warning,used by final guests
+rt-rseq-switch-20261014-01,host,retired original runtime compiler path,no KVM
+rt-rseq-switch-20261014-02,host,C++ struct name hidden by variable; fixed transport declaration,no KVM
+rt-rseq-switch-20261014-03,native/compiled,native oracle completes; compiled callback return loses0/1 bound,compiled source not executed
+rt-rseq-switch-20261014-04,native/compiled,atomic polling alone has same callback return refusal,compiled source not executed
+rt-rseq-switch-20261014-05,native/compiled,originals load after private-helper context preparation; selected negative-control name absent in BTF,stops before compiled entry registration
+rt-rseq-switch-20261014-06,native/compiled,512 explicit cases/8 BusyBox workloads;8 switches40 refusals;0 failures,65 extracted checks
+rt-rseq-switch-loading-regression-20261014-01,native/compiled,earlier entry-load regression passes;129 installed compiled calls;0 failures,27 extracted checks; original component executable equal

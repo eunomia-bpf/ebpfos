@@ -48,3 +48,26 @@ Measure publication and final retirement separately, including sleeping and inte
 ## Related lessons
 
 [px1 direct binding retirement cost](px1-direct-binding-retirement-cost.md), [effect ledger retirement](effect-ledger-retirement.md).
+
+## A compiled real entry separates publication from callback drain, October 14
+
+The [real BusyBox entry switch/CSVs](../../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
+now measures verified compiled policy updating an actual native tracing link.
+Each of eight old callbacks is held before its unchanged direct source call;
+new-version calls complete while it is held, but synchronous update does not
+return. All old first/last markers agree. Compiled C commits its epoch after
+L1's entry/execution/return grace periods, with no hot-call journal lookup.
+The median observed publication is2.052 ms versus258.813 ms full update return.
+All512 explicit results and eight BusyBox outputs match separate native Linux.
+Forty invalid/stale updates preserve complete bindings. Ordinary timings are
+instrumented and cannot isolate switching overhead.
+
+The target is specifically the RSEQ-disabled nonzero-return syscall stub;
+stock fmod_ret suppresses its native body under a checked whole return domain.
+Both source versions remain loaded through the trials. Callback quiescence
+and no observed post-return old calls do not measure physical code free,
+sleepable/device/saved-callback closure or layout migration. A stable syscall
+exit tracepoint supplies conservation because replacing a trampoline image
+may deliberately skip its own fexit callback. This extends compiled real-entry
+evidence without promoting the earlier native prototype or bounded calls to
+a general reclamation proof. Raw final: `results/rt-rseq-switch-20261014-06/`.

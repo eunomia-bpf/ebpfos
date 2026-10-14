@@ -206,3 +206,18 @@ It retains only the last global success name: count visible names honestly,
 keep the full-log attempt's reader/two scalar successes separate, and do not
 credit its failed load with a program handle or execution. Final scope is
 private timer state, with 144 requests/eight switches and zero failures each.
+
+## A private hold callback lost its return bound, October 14
+
+The [real BusyBox entry switch/CSVs](../../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
+repeats the context problem for compiler-generated private loop helpers.
+Two KVM loads refuse after71 processed instructions because the outer bpf_loop
+callback calls an independently checked global whose result is not bounded
+to0..1. Atomic polling alone leaves the same refusal. Applying the existing
+context packager and subprogram finalizer makes the generated private helper
+static, retaining the original Linux entry as an independently checked global.
+Both source objects then verify at387/388 processed instructions and execute
+in eight real-entry switches. Raw attempts03/04 remain failures, attempt05
+stops on a missing negative-control BTF symbol before registration, and the
+final06 pair supplies execution evidence. This changes packaging, not verifier
+semantics, and does not justify internalizing checked readers or public roots.

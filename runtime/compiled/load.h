@@ -34,6 +34,14 @@ int ebpfos_program_load_attached(const struct ebpfos_program_description *,
  * whole-component drain or a state migration. */
 int ebpfos_program_attach_tracing(unsigned int program_fd,
  unsigned int expected_type,unsigned long long cookie);
+/* L1 synchronous tracing update, with the currently retained program as the
+ * expected old target. Both FDs remain exclusively owned through completion.
+ * For matching non-sleepable native-target tracing contexts, success means
+ * new entries are published and every old callback has returned. Failure
+ * retains the old link. This is code publication, not a layout/effect proof;
+ * the owner validates its component graph and state before invoking it. */
+int ebpfos_program_update_tracing(unsigned int link_fd,unsigned int new_program_fd,
+ unsigned int old_program_fd);
 /* Only the reference owner may close. Live call/entry references and complete
  * quiescence are the publisher's obligations; close is not a drain primitive. */
 int ebpfos_program_close(unsigned int fd);

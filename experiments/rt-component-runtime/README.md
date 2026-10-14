@@ -2331,3 +2331,16 @@ This special interface requires every source return to be nonzero and fit the
 tracing result ABI; it does not route the private file-reference objects into
 Linux or establish a stateful two-version switch. The previous layout result
 and all broader switching obligations retain their stated scope.
+
+The [real-entry switching step](rseq-entry/switch-README.md) adds a second
+compiled version of that same original. Eight KVM switches publish new calls
+while an old callback is held, and return after its release and grace periods.
+Compiled C commits its epoch after quiescence; forty refused updates retain
+the binding. Separate native Linux matches512 explicit cases and eight BusyBox
+workloads. [Analysis and twelve CSVs](rseq-entry/switch-analysis.md) distinguish
+2.052 ms median observed publication from258.813 ms synchronous return and
+retain the fresh earlier-loading regression. L1 adds generic non-sleepable
+tracing-link update through the existing syscall BPF helper, with no verifier
+change or new KOperation. This remains one stateless original; stateful
+BusyBox groups, source effect integration, all-user migration and physical
+reclamation remain open.

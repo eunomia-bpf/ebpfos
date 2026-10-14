@@ -76,18 +76,18 @@ def retained_work_members(run, names):
     raise FileNotFoundError('missing retained work archive in '+str(archive))
 
 
-def restore_work_compiler(stream, compiler, names):
+def restore_work_compiler(stream, compiler, names, namespace="compiler"):
     compiler.mkdir();restored=set()
     for member in stream:
         path=Path(member.name)
-        if member.isfile() and path.parent.name=='compiler' and path.name in names:
+        if member.isfile() and path==Path('work')/namespace/path.name and path.name in names:
             target=compiler/path.name
             target.write_bytes(stream.extractfile(member).read());target.chmod(0o755)
             restored.add(path.name)
     if restored!=names:raise FileNotFoundError('missing retained compiler tools: '+str(names-restored))
 
 
-def restore_compiler(run, compiler, include_linker=False):
+def restore_compiler(run, compiler, include_linker=False, *, namespace="compiler"):
     """Read one retained compiler from its directory or compressed archive.
 
     WK may archive a completed run while another lane uses its small tools.
@@ -99,7 +99,7 @@ def restore_compiler(run, compiler, include_linker=False):
     # archive after WK's original run is removed. Restore only these tools;
     # leave selected IR and all other work members compressed in place.
     try:
-        retained_record=retained_blob(run,'compiler-record.json.gz')
+        retained_record=retained_blob(run,namespace+'-record.json.gz')
     except FileNotFoundError:
         retained_record=None
     if retained_record is not None:
@@ -108,7 +108,7 @@ def restore_compiler(run, compiler, include_linker=False):
         if include_linker:names.add('linker')
         if (run/'work.tar.gz').is_file():
             with tarfile.open(run/'work.tar.gz','r|gz') as stream:
-                restore_work_compiler(stream,compiler,names)
+                restore_work_compiler(stream,compiler,names,namespace)
             record['retained_archive']=str(run/'work.tar.gz')
             return record
         archive=run if str(run).endswith('.tar.gz') else Path(str(run)+'.tar.gz')
@@ -118,7 +118,7 @@ def restore_compiler(run, compiler, include_linker=False):
                 path=Path(member.name)
                 if member.isfile() and path.parent.name==base and path.name=='work.tar.gz':
                     with tarfile.open(fileobj=outer.extractfile(member),mode='r|gz') as inner:
-                        restore_work_compiler(inner,compiler,names)
+                        restore_work_compiler(inner,compiler,names,namespace)
                     record['retained_archive']=str(archive)+'!'+member.name
                     return record
         raise FileNotFoundError('missing retained work archive in '+str(archive))

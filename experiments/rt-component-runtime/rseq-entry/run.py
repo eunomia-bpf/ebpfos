@@ -14,8 +14,8 @@ def main():
  try:
   for path in [*HERE.glob('*.c'),*HERE.glob('*.h'),*HERE.glob('*.cpp'),Path(__file__),HERE.parent/'time_transport.h',ROOT/'runtime/compiled/load.c',ROOT/'runtime/compiled/load.h',ROOT/'tools/componentizer/component_link/compiled_imports.cpp',ROOT/'tools/componentizer/component_link/test_unused_pointer_imports.py']:
    packed(out/(path.name+'.gz'),path.read_bytes())
-  record=restore_compiler(ROOT/'results/rt-dentry-selection-20261014-01',work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
-  rr=restore_compiler(ROOT/'results/rt-vm-registered-direct-20261013-02',work/'runtime-compiler');packed(out/'runtime-compiler-record.json.gz',json.dumps(rr,indent=2).encode())
+  record=restore_compiler(ROOT/'results/rt-busybox-rseq-entry-20261014-06',work/'compiler');packed(out/'compiler-record.json.gz',json.dumps(record,indent=2).encode())
+  rr=restore_compiler(ROOT/'results/rt-busybox-rseq-entry-20261014-06',work/'runtime-compiler',namespace='runtime-compiler');packed(out/'runtime-compiler-record.json.gz',json.dumps(rr,indent=2).encode())
   for name,b in retained_work_members(ROOT/'results/rt-fileref-layout-20261014-03',('select-group','export-abi','imports','context','prepare.so','write-contract')).items():
    (work/name).write_bytes(b);(work/name).chmod(0o755)
   if a.source_group:
