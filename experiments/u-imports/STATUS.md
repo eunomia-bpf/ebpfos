@@ -1,5 +1,7 @@
 # U — generic effect compiler rules
 
+[Core registration diagnostic/CSV](core-registration-20261014/analysis.md): P kernel `00643093e` supersedes U's uncommitted hook change, which has been removed. The 38-function comparison has stale embedded call IDs and claims zero admissions. Latest WK lists 14 U loop-related losses for triage; both allocator closures still stop on nullable metadata pointers. New annotations 0; existing total 1.
+
 [Separate loops/CSV](sequential-loop-group-20261014/analysis.md): the same71-function
 group gains1 additional body and full load, thermal_thresholds_handle12239,
 with three real read helpers independently checked.70 byte-identical pairs

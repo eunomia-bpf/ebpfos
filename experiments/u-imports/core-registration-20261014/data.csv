@@ -1,0 +1,103 @@
+kind,arm,function,context,admitted,errno,run_rc,value,status,failure
+control,before,bpf_ebpfos_kop_bit64,0,0,2,-1,0,observed,
+control,before,bpf_ebpfos_kop_bit64,1,0,22,-1,0,unsupported_config,
+control,before,bpf_ebpfos_kop_bit64,2,0,2,-1,0,observed,
+control,before,bpf_ebpfos_kop_bit64,3,0,2,-1,0,observed,
+control,before,bpf_ebpfos_x86_pushf64,0,1,0,0,0,observed,
+control,before,bpf_ebpfos_x86_pushf64,1,0,22,-1,0,unsupported_config,
+control,before,bpf_ebpfos_x86_pushf64,2,0,13,-1,0,observed,
+control,before,bpf_ebpfos_x86_pushf64,3,0,13,-1,0,observed,
+control,before,bpf_ebpfos_x86_lfence,0,0,13,-1,0,observed,
+control,before,bpf_ebpfos_x86_lfence,1,0,22,-1,0,unsupported_config,
+control,before,bpf_ebpfos_x86_lfence,2,0,13,-1,0,observed,
+control,before,bpf_ebpfos_x86_lfence,3,0,13,-1,0,observed,
+initializer,before,ebpfos_kprog_register,,,,-7,,observed,
+control,after,bpf_ebpfos_kop_bit64,0,1,0,0,1,observed,
+control,after,bpf_ebpfos_kop_bit64,1,0,22,-1,0,unsupported_config,
+control,after,bpf_ebpfos_kop_bit64,2,0,2,-1,0,observed,
+control,after,bpf_ebpfos_kop_bit64,3,1,0,-1,0,observed,
+control,after,bpf_ebpfos_x86_pushf64,0,1,0,0,0,observed,
+control,after,bpf_ebpfos_x86_pushf64,1,0,22,-1,0,unsupported_config,
+control,after,bpf_ebpfos_x86_pushf64,2,0,13,-1,0,observed,
+control,after,bpf_ebpfos_x86_pushf64,3,1,0,-1,0,observed,
+control,after,bpf_ebpfos_x86_lfence,0,1,0,0,0,observed,
+control,after,bpf_ebpfos_x86_lfence,1,0,22,-1,0,unsupported_config,
+control,after,bpf_ebpfos_x86_lfence,2,0,13,-1,0,observed,
+control,after,bpf_ebpfos_x86_lfence,3,1,0,-1,0,observed,
+initializer,after,ebpfos_kprog_register,,,,0,,observed,
+original_body,before,copy_from_kernel_nofault,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,copy_from_kernel_nofault,,,,-2,,invalid_image_binding,kfunc btf_id 31541 is not registered as a KOperation
+original_body,before,prepend,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,prepend,,,,-2,,invalid_image_binding,kfunc btf_id 31541 is not registered as a KOperation
+original_body,before,rep_movs_alternative,,,,-2,,invalid_image_binding,kfunc btf_id 31848 is not registered as a KOperation
+original_body,after,rep_movs_alternative,,,,-2,,invalid_image_binding,kfunc btf_id 31848 is not registered as a KOperation
+original_body,before,prepend_name,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,prepend_name,,,,-2,,invalid_image_binding,kfunc btf_id 31541 is not registered as a KOperation
+original_body,before,simple_read_from_buffer,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,simple_read_from_buffer,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,__ebpfos_asm_role___put_user_4_u_s_,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,__ebpfos_asm_role___put_user_4_u_s_,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,__ebpfos_asm_role___put_user_nocheck_4_u_s_,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,__ebpfos_asm_role___put_user_nocheck_4_u_s_,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,__x64_sys_getcpu,,,,-2,,invalid_image_binding,kfunc btf_id 31650 is not registered as a KOperation
+original_body,after,__x64_sys_getcpu,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,_copy_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,_copy_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,auxv_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,auxv_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,branch_emulate_op,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,branch_emulate_op,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,buffer_percent_write,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,buffer_percent_write,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,check_zeroed_user,,,,-2,,invalid_image_binding,kfunc btf_id 31741 is not registered as a KOperation
+original_body,after,check_zeroed_user,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,copy_siginfo_to_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,copy_siginfo_to_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,emulate_push_stack,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,emulate_push_stack,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,fault_in_iov_iter_readable,,,,-2,,invalid_image_binding,kfunc btf_id 31741 is not registered as a KOperation
+original_body,after,fault_in_iov_iter_readable,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,fault_in_readable,,,,-2,,invalid_image_binding,kfunc btf_id 31741 is not registered as a KOperation
+original_body,after,fault_in_readable,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,fetch_store_strlen.8814,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,fetch_store_strlen.8814,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,fetch_store_strlen_user,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,fetch_store_strlen_user,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,find_patch,,,,-2,,invalid_image_binding,kfunc btf_id 31717 is not registered as a KOperation
+original_body,after,find_patch,,,,-2,,invalid_image_binding,kfunc btf_id 31718 is not registered as a KOperation
+original_body,before,ftrace_verify_code,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,ftrace_verify_code,,,,-2,,invalid_image_binding,kfunc btf_id 31541 is not registered as a KOperation
+original_body,before,kstrtoul_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,kstrtoul_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,kstrtoull_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,kstrtoull_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,push_emulate_op,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,push_emulate_op,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,put_timespec64,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,put_timespec64,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,readlink_copy,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,readlink_copy,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,romchecksum,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,romchecksum,,,,-2,,invalid_image_binding,kfunc btf_id 31541 is not registered as a KOperation
+original_body,before,romsignature,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,romsignature,,,,-2,,invalid_image_binding,kfunc btf_id 31541 is not registered as a KOperation
+original_body,before,seq_buf_to_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,seq_buf_to_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,strncpy_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 31741 is not registered as a KOperation
+original_body,after,strncpy_from_user,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,strncpy_from_user_nofault,,,,-2,,invalid_image_binding,kfunc btf_id 31555 is not registered as a KOperation
+original_body,after,strncpy_from_user_nofault,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,strnlen_user,,,,-2,,invalid_image_binding,kfunc btf_id 31741 is not registered as a KOperation
+original_body,after,strnlen_user,,,,-2,,invalid_image_binding,kfunc btf_id 31742 is not registered as a KOperation
+original_body,before,trace_options_core_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,trace_options_core_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,trace_options_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,trace_options_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,trace_seq_to_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,trace_seq_to_user,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,tracing_readme_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,tracing_readme_read,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,tracing_syscall_buf_write,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,tracing_syscall_buf_write,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,before,cp_new_stat,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
+original_body,after,cp_new_stat,,,,-2,,invalid_image_binding,kfunc btf_id 32030 is not registered as a KOperation
