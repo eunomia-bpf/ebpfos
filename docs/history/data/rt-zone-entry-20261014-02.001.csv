@@ -1,0 +1,335 @@
+member,line_in_preview,record,key,value
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.abi.so,fdcd5dd7b4d99c770086b3a357a5f889d9a0f3fab83cec057c0c4a433aefd738
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.arg-packets.so,3336a1b23e52d20c65a6a39262a6697120666a673e7d3848e705643a8f05f725
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.asm-files.so,3c124fa72dea5e28dc12e2925b4362553aaf8d30a7af3203a32e9e700adc2771
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.assembly.so,76e2fff09faf1dac82d358cb15572bf2f9b1c2285233dd99845acf6d0f1e2cda
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.bindings.so,58749594826c252b7c00bdc4211aba8322d72e6b7ac57b1294dd0e342d5176b8
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.compiled-calls,d87ea351f9a885aa6db98f4ba1e6fb1d8e8094a549a12f2337d1fcc11a00f107
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.driver,7da38c3cb997eefb8655993babe44cb585955654a5847820ec73fba1e0241aa6
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.field-tool,40bbf430d8336c206f1095e528fa2df34cf5e5cc4f57359bdbf1873c6eb621f6
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.inventory-reader,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.kop-bindings.so,ecd519ce016ee632479fc16f5f87933f2183d9d781e95bc7c0850a1f5d947f40
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.linker,146fa8d645f0bfada879d9bd10b3872fb04b9b0b88a7a3aff8991059a556e6fe
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.loop-counts.so,bf18632e73ea107a12093662bb8ab787557838649cc8dc27cdb582790914d5e1
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.memory.so,eee61606c606cca4efaadccbc22be2f84570abe3244b7ac604e8ccfbd79303b6
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.returns.so,bcaf80ddf7bc39cc4170ff999c38082e4f3ec8b45bee0d77615f7f3a297d925b
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.subprograms.so,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.types.so,a57c00d5a5d1e559fca19ef13867e5cbd49abcd7dff0f315b752a24a8c53d1b1
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.units,b0afb7e8050c604e83bf7f8c1b91b863c4c22b16234f0ff977416a1cab11d8ef
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,entries_executed,false
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,git,bd50987d7b379309b147975c57983934649b2d8e
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,guest_cpus,4
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,guest_memory_mb,4096
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.btf,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.image,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.image.bzImage,2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.libbpf,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.native-inline.bc,82ea9a9534c1b78b16807ae86f4ee4450ce2cd62a10c161fafb3282850d00edb
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.native_set,f1d3eeea7e9790e0737ffa8552aaa502a8c87108c8ea75ab8925fc1aac47f314
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.preparation_native_set,2fb0a210b487d19047c6143452950733130b995f584cff3a64d7acea47b225e3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,input.vmlinux.btf,1e8a7570b1a3bf076219af2a83fd1b9064bc1851d6f5dda3b20380b81ebd2279
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,inventory_reader.path,/workspaces/repository/.build/wk-busybox-open-scope-20261014/units-null-binding-control
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,inventory_reader.sha256,a420922edb8ef51fb16e119aac6ddc3e6dc2235773cadbfbf5a8f5d403354344
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,kernel_build,/workspaces/repository/.build/p-busybox-open-20261014/image
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages.length,7
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][0],idioms
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][1].length,4
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][1][0],loop-counts
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][1][1],sections
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][1][2],clamp
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][1][3],fences
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[0][2],"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[1].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[1][0],assembly
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[1][1].length,2
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[1][1][0],kop-bindings
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[1][1][1],assembly
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][0],optimize
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1].length,6
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1][0],memory
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1][1],bounds
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1][2],cttz
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1][3],returns
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1][4],offsets
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][1][5],loop-counts
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[2][2],"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[3].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[3][0],memory-lowering
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[3][1].length,1
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[3][1][0],assembly
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[3][2],p-x86-memory-lower
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][0],refine
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1].length,9
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][0],induction
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][1],loop-counts
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][2],scaled
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][3],rounded
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][4],identities
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][5],roundtrips
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][6],tables
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][7],scalar-switches
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][1][8],arg-packets
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][0],types
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1].length,6
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1][0],types
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1][1],abi
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1][2],arg-packets
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1][3],subprograms
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1][4],fences
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][1][5],wide-integers
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[6].length,3
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[6][0],assembly-requirements
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[6][1].length,1
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[6][1][0],assembly
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,native_set,/workspaces/repository/.build/p-busybox-open-20261014/image/native-list/linux/ebpfos_native_set.def
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,scope,1012 original BusyBox roots and necessary real callee units
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,source_key,695fcacdc83236e6f1268343912483c2d7f8ae616064b4302ccb1e66ecc3472d
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,runtime_scope,"Actual ELF binaries from WK open-boundary build with its recorded seven-stage recipe. Build/*.gz are command logs, not binary archives; the preceding bundle construction failure is retained."
+rt-zone-entry-20261014-02/compiler-record.json.gz,0,json,retained_archive,/workspaces/repository/results/rt-rseq-remove-20261014-02/work.tar.gz
+rt-zone-entry-20261014-02/optimize.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/assembly.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/optimize.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/optimize.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/memory.so"","
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/bounds.so"","
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/cttz.so"","
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/returns.so"","
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/offsets.so"","
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/loop-counts.so"","
+rt-zone-entry-20261014-02/optimize.log.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+rt-zone-entry-20261014-02/idioms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/linked.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/idioms.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/idioms.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/loop-counts.so"","
+rt-zone-entry-20261014-02/idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/sections.so"","
+rt-zone-entry-20261014-02/idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/clamp.so"","
+rt-zone-entry-20261014-02/idioms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/fences.so"","
+rt-zone-entry-20261014-02/idioms.log.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+rt-zone-entry-20261014-02/emit.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/prepared.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/zone.o""], ""rc"": 0}"
+rt-zone-entry-20261014-02/emit.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/emit.log.gz,1,field,mtriple,"bpf"","
+rt-zone-entry-20261014-02/emit.log.gz,1,field,mcpu,"v3"","
+rt-zone-entry-20261014-02/emit.log.gz,1,field,filetype,"obj"","
+rt-zone-entry-20261014-02/assembly.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/idioms.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/assembly.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/assembly.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/kop-bindings.so"","
+rt-zone-entry-20261014-02/assembly.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/assembly.so"","
+rt-zone-entry-20261014-02/assembly.log.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+rt-zone-entry-20261014-02/link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/source.bc"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/bound.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/linked.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/link.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/compiled-host-guest.json.gz,0,json,returncode,0
+rt-zone-entry-20261014-02/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv.length,16
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[2],-cpu
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[3],host
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[4],-smp
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[5],4
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[6],-m
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[7],1024
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[8],-kernel
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/rt-native-entry-20261014-01/image-final/arch/x86/boot/bzImage
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[10],-initrd
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiled-guest/initramfs.gz
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[12],-append
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[14],-nographic
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+rt-zone-entry-20261014-02/compiled-command.json.gz,0,json,image_sha256,a97dc24dffb5fd5e71d5ea08705c36aeb427b4544efc8cda1046dc99734d15f7
+rt-zone-entry-20261014-02/memory-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/assembly.so"", ""-passes=p-x86-memory-lower"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/optimize.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/memory-lowering.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/memory-lowering.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/memory-lowering.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/assembly.so"","
+rt-zone-entry-20261014-02/memory-lowering.log.gz,1,field,passes,"p-x86-memory-lower"","
+rt-zone-entry-20261014-02/imports.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-zone-entry-20261014-02/work/imports"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/entry.bc"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/bound.bc"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/source.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/imports.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/select.log.gz,1,observation,text,"{""argv"": [""llvm-extract-18"", ""--func=__zone_watermark_ok"", ""--recursive"", ""/var/tmp/sc-native-inline-cr4-20261012/image/mm/page_alloc.o"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/original.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/select.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/select.log.gz,1,field,func,"__zone_watermark_ok"","
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv.length,28
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[3],2421238
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[7],240s
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[11],0
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[15],host
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[17],4
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/rt-native-entry-20261014-01/image-final/arch/x86/boot/bzImage
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiled-guest/initramfs.gz
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+rt-zone-entry-20261014-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+rt-zone-entry-20261014-02/loader.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/experiments/rt-component-runtime/native-entry/zone_load.cpp"", ""/workspaces/repository/.build/rt-native-entry-20261014-01/image-final/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/zone-load""], ""rc"": 0}"
+rt-zone-entry-20261014-02/loader.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/assembly-requirements.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/types.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/assembly-requirements.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/assembly-requirements.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/assembly-requirements.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/assembly.so"","
+rt-zone-entry-20261014-02/assembly-requirements.log.gz,1,field,passes,"p-x86-require-lowered,verify"","
+rt-zone-entry-20261014-02/source-abi.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-zone-entry-20261014-02/work/write-contract"", ""--input"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/original.bc"", ""--out"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/source.bc"", ""--report"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/writes.tsv"", ""--btf"", ""/workspaces/repository/.build/rt-native-entry-20261014-01/image-final/vmlinux"", ""--header"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/zone_types.h"", ""--type"", ""zone""], ""rc"": 0}"
+rt-zone-entry-20261014-02/source-abi.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/refine.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/scalar-switches.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/arg-packets.so"", ""-passes=function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/memory-lowering.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/refine.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/refine.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/induction.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/loop-counts.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/scaled.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/rounded.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/identities.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/roundtrips.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/tables.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/scalar-switches.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/arg-packets.so"","
+rt-zone-entry-20261014-02/refine.log.gz,1,field,passes,"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-arg-packets,ebpfos-bounded-loop-callbacks,ebpfos-scalar-computations,verify"","
+rt-zone-entry-20261014-02/prepare.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/prepare.so"", ""-passes=ebpfos-component-elf,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/context.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/prepared.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/prepare.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/prepare.log.gz,1,field,mtriple,"bpf"","
+rt-zone-entry-20261014-02/prepare.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/prepare.so"","
+rt-zone-entry-20261014-02/prepare.log.gz,1,field,passes,"ebpfos-component-elf,verify"","
+rt-zone-entry-20261014-02/types.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/refine.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/types.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/types.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/types.so"","
+rt-zone-entry-20261014-02/types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/abi.so"","
+rt-zone-entry-20261014-02/types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/arg-packets.so"","
+rt-zone-entry-20261014-02/types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/subprograms.so"","
+rt-zone-entry-20261014-02/types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/fences.so"","
+rt-zone-entry-20261014-02/types.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/wide-integers.so"","
+rt-zone-entry-20261014-02/types.log.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+rt-zone-entry-20261014-02/types.log.gz,3,observation,text,"{""call_parameters"":2,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,call_parameters,2
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,container_argument_contracts,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,container_relations,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,field_accesses,1
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,fixed_memory_equalities,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,forward_enums,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,global_storage_roots,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,import_prototypes,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,indexed_object_arguments,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,instruction_reader_contracts,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,integer_pointer_values,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,koperation_pointer_results,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,loop_pointer_values,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,native_global_object_arguments,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,native_global_scalar_reads,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,pointer_exchanges,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,pointer_values,5
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,prototypes,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,read_chain_loads,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,same_object_pointer_differences,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,typed_object_parameters,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,unused_pointer_operands,0
+rt-zone-entry-20261014-02/types.log.gz,3,json_log_field,user_address_copies,0
+rt-zone-entry-20261014-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+rt-zone-entry-20261014-02/compiled-serial.log.gz,289,observation,text,PROTO_RESULTS_END
+rt-zone-entry-20261014-02/compiled-serial.log.gz,292,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2421382 (timeout)
+rt-zone-entry-20261014-02/context.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/rt-zone-entry-20261014-02/work/context"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/assembly-requirements.bc"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/private.bc"", ""--scalar-computations"", ""rt_zone""], ""rc"": 0}"
+rt-zone-entry-20261014-02/context.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/entry.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""x86_64-unknown-linux-gnu"", ""-O2"", ""-g"", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-vectorize"", ""-fno-slp-vectorize"", ""-fno-eliminate-unused-debug-types"", ""-I"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/experiments/rt-component-runtime/native-entry/zone_entries.c"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/entry.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/entry.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/subprograms.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/subprograms.so"", ""-passes=globaldce,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/private.bc"", ""-o"", ""/workspaces/repository/results/rt-zone-entry-20261014-02/work/context.bc""], ""rc"": 0}"
+rt-zone-entry-20261014-02/subprograms.log.gz,1,json_log_field,rc,0
+rt-zone-entry-20261014-02/subprograms.log.gz,1,field,load-pass-plugin,"/workspaces/repository/results/rt-zone-entry-20261014-02/work/compiler/subprograms.so"","
+rt-zone-entry-20261014-02/subprograms.log.gz,1,field,passes,"globaldce,ebpfos-component-subprograms,verify"","
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,rows,0
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns.length,12
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[0],function
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[1],argument
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[2],type
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[3],field
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[4],offset
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[5],bytes
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[6],volatile
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[7],atomic
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[8],stride
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[9],count
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[10],pointer_clear
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,columns[11],pointer_argument
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,malformed_rows,0
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,header_recognized,true
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,preface.length,0
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,schema_known,true
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,schema_source,named header
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,outcomes.length,0
+rt-zone-entry-20261014-02/work/writes.tsv,0,json,small_rows.length,0
+rt-zone-entry-20261014-02/work/compiled-guest/serial.log,10,observation,text,PROTO_RESULTS_BEGIN
+rt-zone-entry-20261014-02/work/compiled-guest/serial.log,289,observation,text,PROTO_RESULTS_END
+rt-zone-entry-20261014-02/work/compiled-guest/serial.log,292,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2421382 (timeout)
+rt-zone-entry-20261014-02/compiled/zone-verifier.log.gz,1126,observation,text,arg#0 type tag is not supported in static functions
+rt-zone-entry-20261014-02/compiled/zone-verifier.log.gz,2051,observation,text,math between ptr_ pointer and register with unbounded min value is not allowed
+rt-zone-entry-20261014-02/compiled/zone-verifier.log.gz,2052,observation,text,processed 213 insns (limit 1000000) max_states_per_insn 2 total_states 19 peak_states 28 mark_read 0
+rt-zone-entry-20261014-02/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+rt-zone-entry-20261014-02/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+rt-zone-entry-20261014-02/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+rt-zone-entry-20261014-02/compiled/zone-load.log.gz,1,observation,text,libbpf: prog 'rt_zone': BPF program load failed: -EINVAL
+rt-zone-entry-20261014-02/compiled/zone-load.log.gz,2,observation,text,libbpf: prog 'rt_zone': failed to load: -EINVAL
+rt-zone-entry-20261014-02/compiled/zone-load.log.gz,3,observation,text,libbpf: failed to load object '/zone.o'
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,rows,1
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,columns.length,3
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,columns[0],entry
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,columns[1],result
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,columns[2],executed
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,malformed_rows,0
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,header_recognized,true
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,preface.length,0
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,schema_known,true
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,schema_source,named header
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,counts.result.-22,1
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,outcomes.length,1
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,outcomes[0].entry,__zone_watermark_ok
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,outcomes[0].result,-22
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,small_rows.length,1
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,small_rows[0].length,3
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,small_rows[0][0],__zone_watermark_ok
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,small_rows[0][1],-22
+rt-zone-entry-20261014-02/compiled/zone-load.csv.gz,0,json,small_rows[0][2],0
+rt-zone-entry-20261014-02:artifact-counts,0,json,regular_files,90
+rt-zone-entry-20261014-02:artifact-counts,0,json,member_bytes,40430293
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..gz,39
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..h,1
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..bc,15
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions.[no suffix],7
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..o,2
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..so,24
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..tsv,1
+rt-zone-entry-20261014-02:artifact-counts,0,json,extensions..log,1
+rt-zone-entry-20261014-02:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+rt-zone-entry-20261014-02:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,24

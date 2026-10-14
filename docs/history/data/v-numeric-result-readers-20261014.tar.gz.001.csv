@@ -1,0 +1,482 @@
+member,line_in_preview,record,key,value
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,entry,integer_large_observe
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,paired_cases,2048
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,differences,0
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,writer_address_input_mask,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,scalar_input_limit,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,scalar_argument_masks.length,0
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,percpu_scalar_storage,false
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,observation_start,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,observation_selector,false
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,writer_view,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,pinned_guest_cpu,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,verifier_entry,__wk_btf_696e74656765725f6c617267655f6f627365727665
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,distinct_results.length,2048
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,first_argument_range.length,2
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,first_argument_range[0],1
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,first_argument_range[1],64
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,vcpus,4
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,input_seed_stride,1
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,scalar_global_words.length,0
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,linker_map,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,linker_map_sha256,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/integer_result.c
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,native_control_bitcode,/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential/source.bc
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,native_scalar_global_inputs.length,0
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,bpf_unit,null
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-explicit/types.bc
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,image,/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,image_sha256,533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-numeric-result-readers-20261014/differential/comparison.json.gz,0,json,plugin_sha256,a706eb0e005a83cf08864fa598521f453da69bcd3f3fe6f781ebe313f7fb137a
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,.length,8
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].label,native-source
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].argv.length,4
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].argv[0],opt-18
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].argv[1],-passes=verify
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/native.bc
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].argv[3],-disable-output
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[0].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].label,bpf-source
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].argv.length,4
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].argv[0],opt-18
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].argv[1],-passes=verify
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].argv[2],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/bpf.bc
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].argv[3],-disable-output
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[1].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].label,bpf-export-linkage
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv.length,8
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[0],opt-18
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[1],-mtriple=bpf
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[2],-load-pass-plugin
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/v-remaining-regressions-20261014/candidate/subprograms.so
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[5],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/bpf.bc
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[6],-o
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].argv[7],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/fixed.bc
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[2].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].label,bpf-object
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv.length,7
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[0],llc-18
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[1],-mtriple=bpf
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[2],-mcpu=v3
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[3],-filetype=obj
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[4],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/fixed.bc
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[5],-o
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].argv[6],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/program.o
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[3].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].label,native-runner
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv.length,8
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[0],clang-18
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[1],-O2
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[2],-static
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[5],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/native.bc
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[6],-o
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].argv[7],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/native
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[4].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].label,bpf-runner
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv.length,14
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[0],clang-18
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[1],-O2
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[2],-static
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[4],-I
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[6],-I
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[9],-lelf
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[10],-lz
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[11],-lzstd
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[12],-o
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].argv[13],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/bpf
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[5].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].label,native-kvm
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv.length,16
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[0],qemu-system-x86_64
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[1],-enable-kvm
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[2],-cpu
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[3],host
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[4],-smp
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[5],4
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[6],-m
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[7],1024
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[8],-kernel
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[10],-initrd
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[11],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/native-initramfs.gz
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[12],-append
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[14],-nographic
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].argv[15],-no-reboot
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].stopped_after_marker,true
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[6].host_reclaimed,true
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].label,bpf-kvm
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv.length,16
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[0],qemu-system-x86_64
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[1],-enable-kvm
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[2],-cpu
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[3],host
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[4],-smp
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[5],4
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[6],-m
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[7],1024
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[8],-kernel
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[9],/workspaces/repository/.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[10],-initrd
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[11],/workspaces/repository/.build/v-remaining-regressions-20261014/read-differential-run/bpf-initramfs.gz
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[12],-append
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[14],-nographic
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].argv[15],-no-reboot
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].returncode,0
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].stopped_after_marker,true
+v-numeric-result-readers-20261014/differential/commands.json.gz,0,json,[7].host_reclaimed,true
+v-numeric-result-readers-20261014/differential/stock-verifier.log.gz,2381,repeated_observation,occurrences,2
+v-numeric-result-readers-20261014/differential/stock-verifier.log.gz,2381,repeated_observation,last_source_line,2685
+v-numeric-result-readers-20261014/differential/stock-verifier.log.gz,2381,observation,text,arg#0 type tag is not supported in static functions
+v-numeric-result-readers-20261014/differential/stock-verifier.log.gz,3180,observation,text,processed 526 insns (limit 1000000) max_states_per_insn 2 total_states 22 peak_states 22 mark_read 0
+v-numeric-result-readers-20261014/differential/bpf-kvm.log.gz,13,observation,text,ADMITTED btf=13 functions=12 globals=10 instructions=471
+v-numeric-result-readers-20261014/differential/bpf-kvm.log.gz,13,field,btf,13
+v-numeric-result-readers-20261014/differential/bpf-kvm.log.gz,13,field,functions,12
+v-numeric-result-readers-20261014/differential/bpf-kvm.log.gz,13,field,globals,10
+v-numeric-result-readers-20261014/differential/bpf-kvm.log.gz,13,field,instructions,471
+v-numeric-result-readers-20261014/differential/bpf-kvm.log.gz,2417,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 1442527 (timeout)
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.rc,-22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.errno,22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.stage,load
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.load_instructions,544
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.global_functions,0
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.verifier_log_bytes,107983
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.verifier_log_full,false
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.verifier_log_level,2
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_7a7374645f66696e645f6672616d655f636f6d707265737365645f73697a65')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215542.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215542.o'
+"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.rc,-22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.errno,22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.stage,load
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.load_instructions,614
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.global_functions,0
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.verifier_log_bytes,134964
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.verifier_log_full,false
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.verifier_log_level,2
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5a5354445f66696e644465636f6d7072657373656453697a65')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215600.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215600.o'
+"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.rc,-22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.errno,22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.stage,load
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.load_instructions,538
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.global_functions,0
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.verifier_log_bytes,76500
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.verifier_log_full,false
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.verifier_log_level,2
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5a5354445f66696e644672616d6553697a65496e666f')
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215601.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215601.o'
+"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.rc,-22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.errno,22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.stage,load
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.load_instructions,544
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.global_functions,0
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.verifier_log_bytes,107959
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.verifier_log_full,false
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.verifier_log_level,2
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5a5354445f66696e644672616d65436f6d7072657373656453697a65')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215602.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215602.o'
+"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.rc,-22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.errno,22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.stage,load
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.load_instructions,558
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.global_functions,0
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.verifier_log_bytes,109114
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.verifier_log_full,false
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.verifier_log_level,2
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5a5354445f6465636f6d7072657373426f756e64')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215604.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215604.o'
+"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.rc,-22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.errno,22
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.stage,load
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.load_instructions,603
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.global_functions,0
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.verifier_log_bytes,134488
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.verifier_log_full,false
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.verifier_log_level,2
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.verifier_log,"Caller passes invalid args into func#1 ('__wk_btf_5a5354445f6465636f6d7072657373696f6e4d617267696e')
+processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-numeric-result-readers-20261014/records.json.gz,0,json,215605.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215605.o'
+"
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,records.json.gz,8c5fe63da526b719132236920eea5c9d6129146d73192d72e5b3433613322ad0
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,key.csv.gz,646edac415e64410c5d7c91fa96093362c8c10b2cd6737abde85804e26a56e9a
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,checks.tar.gz,4b6cde233625340e71e276c83bbe9a6f673f30c1c55b3c3db1400dd1374d24ed
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,owned-source.tar.gz,cf9557682620a1ad10f13e85676d50ed749f0e17de0096efbe312ace15fd34ad
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/comparison.json.gz,05b4808c555144b1e45a0b4e4cf58741daf58fd17e810c98c06fbeb57e4a44c5
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/commands.json.gz,10bc41295e8e1e3bbb889384d1386a4e2a08b14bc40c34ff2a3f5a38ed1646f5
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/bpf-runner.log.gz,d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/native-runner.log.gz,d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/native-kvm.log.gz,424b5ff48ef5155d04b972adcde6479343552548f2c2518e211892e47c6228e5
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/bpf-export-linkage.log.gz,d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/stock-verifier.log.gz,2158909b7706e2b7c1c9b450451b3592e9c4228b8ec08a73a010dace13144c77
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/bpf-kvm.log.gz,763df7443ccf1997c4bbf7b9a2990d6a4e57645421c6937796942472ae6ec8e8
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/native-source.log.gz,d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/bpf-source.log.gz,d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,differential/bpf-object.log.gz,d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,kvm/1.tar.gz,e6b75f1f4d1b07b05092f712522479f8aa9e9f63f269173c25655b2eadd15a46
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,kvm/1.serial.gz,52e0945cfc6e20f9a1f01d64e61cbb3dde55c2f2becd5b486cd33c171453c455
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/records.json.gz,e88de4070bd601c476b8665a916f5bf6dd3a856811e302844ca4b24d47442e33
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,load-objects/215601.o.gz,3e0f00714e00a169a259b2904f27638445e11b9164ed44365607c3c7184dd54c
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,load-objects/215600.o.gz,62724179416ca2c70fdb518ca26b1b3fd1a77fd33d43efff13f1d849649e5031
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,load-objects/215542.o.gz,7c2533eab339bfd657e7e1e9892a2dcb6992aa20267c176b264b22c656e81f79
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,load-objects/215602.o.gz,ba0c259c8b1a07399fd9fe6eebdd54dfe0e7506ba50e810b860447217f9f020b
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,load-objects/215605.o.gz,3350a4340f4372ad505c8a64c38d47a03f2a1ebd9c9ab508cc66d60b805b62ed
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,load-objects/215604.o.gz,8011741ec0c550430ca9cdfc28ff4656f5688fb5d57e12f1944a339abe93be11
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/kvm/1.tar.gz,9fa417a87de293561b06c76dc105d19a43699d9e9c07a104c4860ffc4d238af3
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/kvm/1.serial.gz,c30c7989054f3f54823bcbc73ee4a8615d124bc9b27ee58f7cd66ad224e2ce01
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/load-objects/215601.o.gz,64caef67ef9cc2251c3c2d1310f0cf7641dbb6b1e38cb0cf7c994db45e8fc6d7
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/load-objects/215600.o.gz,4e3e1cbbe0e22fbbd36c6fe6306f72a133214036927f92031748eedc36042a4b
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/load-objects/215542.o.gz,0767ae9d7727fb3a2cfd442d08ad7d903dc541625b5128b98d7d92107d0b0eb8
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/load-objects/215602.o.gz,c22a81ea67690432d3625b02b080e1b5d7ab32891d473f1c2ff195f52e5a7258
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/load-objects/215605.o.gz,d9a7d089cf04399610f949b66c7a181cdd7d83ca47f78ae7cd97a0fc7ba7f0f9
+v-numeric-result-readers-20261014/sha256.json.gz,0,json,final/load-objects/215604.o.gz,62708f124c4d19a81e1442cc6a9810cc6c1197f1ab7b85cb1f90e16abbbc8a7b
+v-numeric-result-readers-20261014/key.csv.gz,0,json,rows,127
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns.length,16
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[0],kind
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[1],function
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[2],wk_id
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[3],group_size
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[4],affected
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[5],before_profiles
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[6],after_profiles
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[7],before_own_body
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[8],after_own_body
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[9],newly_admitted
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[10],before_load_rc
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[11],after_load_rc
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[12],remaining_stop
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[13],cases
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[14],differences
+v-numeric-result-readers-20261014/key.csv.gz,0,json,columns[15],evidence
+v-numeric-result-readers-20261014/key.csv.gz,0,json,malformed_rows,0
+v-numeric-result-readers-20261014/key.csv.gz,0,json,header_recognized,true
+v-numeric-result-readers-20261014/key.csv.gz,0,json,preface.length,0
+v-numeric-result-readers-20261014/key.csv.gz,0,json,schema_known,true
+v-numeric-result-readers-20261014/key.csv.gz,0,json,schema_source,named header
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.kind.wk_class_member,124
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.kind.test,3
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.newly_admitted.,121
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.newly_admitted.1,2
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.newly_admitted.0,4
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.differences.,124
+v-numeric-result-readers-20261014/key.csv.gz,0,json,counts.differences.0,3
+v-numeric-result-readers-20261014/key.csv.gz,0,json,outcomes.length,0
+v-numeric-result-readers-20261014/key.csv.gz,0,json,small_rows.length,127
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.rc,-7
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.errno,7
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.stage,load
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.load_instructions,593
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.global_functions,0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.verifier_log_capacity,16777216
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.verifier_log_bytes,8655098
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.verifier_log_full,false
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.verifier_log_level,2
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.verifier_log,processed 80015 insns (limit 1000000) max_states_per_insn 4 total_states 809 peak_states 809 mark_read 0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215542.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/215542.o'
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+libbpf: prog '__wk_load_test': failed to load: -E2BIG
+libbpf: failed to load object '/objects/215542.o'
+"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.rc,-22
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.errno,22
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.stage,load
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.load_instructions,667
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.global_functions,0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.verifier_log_bytes,146099
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.verifier_log_full,false
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.verifier_log_level,2
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.verifier_log,"infinite loop detected at insn 83
+processed 72 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215600.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215600.o'
+"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.rc,-7
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.errno,7
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.stage,load
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.load_instructions,580
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.global_functions,0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.verifier_log_capacity,16777216
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.verifier_log_bytes,8615915
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.verifier_log_full,false
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.verifier_log_level,2
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.verifier_log,processed 80000 insns (limit 1000000) max_states_per_insn 4 total_states 808 peak_states 808 mark_read 0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215601.libbpf_log,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/215601.o'
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+libbpf: prog '__wk_load_test': failed to load: -E2BIG
+libbpf: failed to load object '/objects/215601.o'
+"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.rc,-7
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.errno,7
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.stage,load
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.load_instructions,593
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.global_functions,0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.verifier_log_capacity,16777216
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.verifier_log_bytes,8655041
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.verifier_log_full,false
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.verifier_log_level,2
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.verifier_log,processed 80015 insns (limit 1000000) max_states_per_insn 4 total_states 809 peak_states 809 mark_read 0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215602.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/215602.o'
+libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -E2BIG
+libbpf: prog '__wk_load_test': failed to load: -E2BIG
+libbpf: failed to load object '/objects/215602.o'
+"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.rc,-22
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.errno,22
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.stage,load
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.load_instructions,605
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.global_functions,0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.verifier_log_bytes,137898
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.verifier_log_full,false
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.verifier_log_level,2
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.verifier_log,"infinite loop detected at insn 14
+processed 325 insns (limit 1000000) max_states_per_insn 2 total_states 10 peak_states 10 mark_read 0"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215604.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215604.o'
+"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.rc,-22
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.errno,22
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.stage,load
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.load_instructions,653
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.global_functions,0
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.verifier_log_capacity,8388608
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.verifier_log_bytes,156678
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.verifier_log_full,false
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.verifier_log_level,2
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.verifier_log,"infinite loop detected at insn 16
+processed 145 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0"
+v-numeric-result-readers-20261014/final/records.json.gz,0,json,215605.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/215605.o'
+"
+v-numeric-result-readers-20261014.tar.gz:artifact-counts,0,json,regular_files,33
+v-numeric-result-readers-20261014.tar.gz:artifact-counts,0,json,member_bytes,984322813
+v-numeric-result-readers-20261014.tar.gz:artifact-counts,0,json,extensions..gz,33

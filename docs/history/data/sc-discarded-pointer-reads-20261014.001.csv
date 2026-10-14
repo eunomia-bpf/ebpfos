@@ -1,0 +1,211 @@
+member,line_in_preview,record,key,value
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,rows,136141
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns.length,4
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[0],function
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[1],btf_id
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[2],offset
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[3],size
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,malformed_rows,0
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,header_recognized,true
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,preface.length,0
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,schema_known,true
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,schema_source,named header
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,outcomes.length,0
+sc-discarded-pointer-reads-20261014/field-authority.tsv.gz,0,json,small_rows.length,0
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.rc,0
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.errno,0
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.stage,load
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.load_instructions,91
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.global_functions,2
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_capacity,8388608
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_bytes,18286
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_full,false
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_level,2
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3888.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.rc,0
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.errno,0
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.stage,load
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.load_instructions,91
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.global_functions,2
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_capacity,8388608
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_bytes,18286
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_full,false
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_level,2
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-discarded-pointer-reads-20261014/load-results.json.gz,0,json,3889.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-discarded-pointer-reads-20261014/archive.json.gz,0,json,bytes,277314434
+sc-discarded-pointer-reads-20261014/archive.json.gz,0,json,sha256,7bc6226b3840fc8d3561c22e314bcf3e1be1efcb4594307cfbe14aacf5d4bd4e
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,rows,123
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns.length,9
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[0],column_1
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[1],column_2
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[2],column_3
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[3],column_4
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[4],column_5
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[5],column_6
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[6],column_7
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[7],column_8
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,columns[8],column_9
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,malformed_rows,0
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,header_recognized,false
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,preface.length,0
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,schema_known,false
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,schema_source,unknown
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,outcomes.length,0
+sc-discarded-pointer-reads-20261014/key-data.csv.gz,0,json,small_rows.length,123
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,.length,2
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].function,tsc_verify_tsc_adjust
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].id,1944
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_id,3888
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].arm,baseline
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].rc,0
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].message,
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].errno,0
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].stage,load
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_instructions,91
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].global_functions,2
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_capacity,8388608
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_bytes,18286
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_full,false
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_level,2
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].global_root_verified,true
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].admitted,true
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].stock_verifier_attempted,true
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verification,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_class,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_message,
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_instruction,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verification,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verifier_message,
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verifier_instruction,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verifier_class,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].subprogram_verdicts.length,1
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].subprogram_verdicts[0].function,tsc_verify_tsc_adjust
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_7473635f7665726966795f7473635f61646a757374
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].subprogram_verdicts[0].verdict,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].failed_subprogram,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[0].own_body_verdict,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].function,tsc_verify_tsc_adjust
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].id,1944
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_id,3889
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].arm,candidate
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].rc,0
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].message,
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].errno,0
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].stage,load
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_instructions,91
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].global_functions,2
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_capacity,8388608
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_bytes,18286
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_full,false
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_level,2
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].global_root_verified,true
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].admitted,true
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].stock_verifier_attempted,true
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verification,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_class,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_message,
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_instruction,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verification,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verifier_message,
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verifier_instruction,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verifier_class,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].subprogram_verdicts.length,1
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].subprogram_verdicts[0].function,tsc_verify_tsc_adjust
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_7473635f7665726966795f7473635f61646a757374
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].subprogram_verdicts[0].subprogram,1
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].subprogram_verdicts[0].verdict,admitted
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].failed_subprogram,null
+sc-discarded-pointer-reads-20261014/verdicts.json.gz,0,json,[1].own_body_verdict,admitted
+sc-discarded-pointer-reads-20261014/pairs.json.gz,0,json,.length,119
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,commit,c6f229d4f476226167e55228ca67a7f97ddcbb7d
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,prior_head,c4177f2b724decf8071d775b7860a1fb0ee71f59
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,paths.length,3
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,paths[0],docs/lessons/zero-gain-probes.md
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,paths[1],experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.csv
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md,ca5c868d384796bd0940ddbbe5a220a7a533f99688f1ec3b9e25a1b3f742529b
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.csv,9e82a6e2ee19f4457ab8c0698bfa9b246676b7f182f6a0bc5e1dc96772305d5c
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/zero-gain-probes.md,c74b6fbe9848750605807c75e627e2ac5bb3795e27880e1a3e9d06cd76ae17d4
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-discarded-pointer-reads-20261014/parent-publication.json.gz,0,json,kernel_gitlink,afcb9745d94aecc2c106f8908342d2ff27172d3b
+sc-discarded-pointer-reads-20261014/retired.json.gz,0,json,commit,c6f229d4f476226167e55228ca67a7f97ddcbb7d
+sc-discarded-pointer-reads-20261014/retired.json.gz,0,json,pushed,true
+sc-discarded-pointer-reads-20261014/retired.json.gz,0,json,build_removed,true
+sc-discarded-pointer-reads-20261014/retired.json.gz,0,json,raw_retained,true
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,baseline,3b10f4307 frozen WK140dbc3c1 overlay
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,btf_sha256,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,scope,119
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.fences.so,908db39e85bc658636c92c453bccf6ad7768478f4bae8a4836aa5222ea0d5d8e
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.arg-packets.so,4309e09cca2d371bd18e634436318460dd23c940c486f5198b553c7a01827f2e
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.subprograms.so,0ac479eb7c940a2c24a86ac7aa9f32f8fe97a8631193f682dbafea79dbed9c4a
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.abi.so,39094290c72122db3be15fc098d6a8f36da7c6814f9a2a7c10990c8f206ca66f
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.driver,9113fb6a03c8af38262fe7235ba61db047de178cbf7e8624d598d6bd8605a34c
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,plugins.assembly.so,21ebaa3962715639ccdb3932d692fc39582de521109529a7422b0cedcf1151b7
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,baseline_plugin,5b3bd7e8cab71044fc1234d91ec720b4eee2ad24b9f57ecf609314ac180a4845
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,candidate_plugin,58a3acdd594ab3f088985366dd5e043149863c67c7dcfbdca711395cacb7772d
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,product_candidate_withheld,true
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,compiled_before,65
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,compiled_after,65
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,new_admissions,0
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,kvm_calls,2
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,entries_executed,false
+sc-discarded-pointer-reads-20261014/validation.json.gz,0,json,differential_executed,false
+sc-discarded-pointer-reads-20261014/preparation/3888/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/baseline/types.bc"", ""--entry"", ""tsc_verify_tsc_adjust"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/baseline/driver.bc""], ""rc"": 0}"
+sc-discarded-pointer-reads-20261014/preparation/3888/driver.gz,1,json_log_field,rc,0
+sc-discarded-pointer-reads-20261014/preparation/3888/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/baseline/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/baseline/load.o""], ""rc"": 0}"
+sc-discarded-pointer-reads-20261014/preparation/3888/codegen.gz,1,json_log_field,rc,0
+sc-discarded-pointer-reads-20261014/preparation/3888/codegen.gz,1,field,mtriple,"bpf"","
+sc-discarded-pointer-reads-20261014/preparation/3888/codegen.gz,1,field,mcpu,"v3"","
+sc-discarded-pointer-reads-20261014/preparation/3888/codegen.gz,1,field,filetype,"obj"","
+sc-discarded-pointer-reads-20261014/preparation/3889/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/candidate/types.bc"", ""--entry"", ""tsc_verify_tsc_adjust"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/candidate/driver.bc""], ""rc"": 0}"
+sc-discarded-pointer-reads-20261014/preparation/3889/driver.gz,1,json_log_field,rc,0
+sc-discarded-pointer-reads-20261014/preparation/3889/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-discarded-pointer-reads-20261014/units/1944/candidate/load.o""], ""rc"": 0}"
+sc-discarded-pointer-reads-20261014/preparation/3889/codegen.gz,1,json_log_field,rc,0
+sc-discarded-pointer-reads-20261014/preparation/3889/codegen.gz,1,field,mtriple,"bpf"","
+sc-discarded-pointer-reads-20261014/preparation/3889/codegen.gz,1,field,mcpu,"v3"","
+sc-discarded-pointer-reads-20261014/preparation/3889/codegen.gz,1,field,filetype,"obj"","
+sc-discarded-pointer-reads-20261014:artifact-counts,0,json,regular_files,20
+sc-discarded-pointer-reads-20261014:artifact-counts,0,json,member_bytes,277771597
+sc-discarded-pointer-reads-20261014:artifact-counts,0,json,extensions..gz,20

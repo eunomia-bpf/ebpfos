@@ -1,0 +1,341 @@
+member,line_in_preview,record,key,value
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,rows,136141
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns.length,4
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[0],function
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[1],btf_id
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[2],offset
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,columns[3],size
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,malformed_rows,0
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,header_recognized,true
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,preface.length,0
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,schema_known,true
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,schema_source,named header
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,outcomes.length,0
+sc-described-pointer-reads-20261014/field-authority.tsv.gz,0,json,small_rows.length,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.rc,-2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.errno,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.stage,open
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.load_instructions,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.global_functions,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.verifier_log_bytes,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.verifier_log_full,false
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.verifier_log_level,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.verifier_log,
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,23979.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_rss_stat': -2
+"
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.rc,-2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.errno,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.stage,open
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.load_instructions,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.global_functions,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.verifier_log_bytes,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.verifier_log_full,false
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.verifier_log_level,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.verifier_log,
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,8817.libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping relo section(9) .rel.data for section(8) .data
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_sched_set_state_tp': -2
+"
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.rc,-2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.errno,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.stage,open
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.load_instructions,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.global_functions,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.verifier_log_bytes,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.verifier_log_full,false
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.verifier_log_level,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.verifier_log,
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,12641.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern '_find_next_bit' [29] section: -2
+"
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.rc,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.errno,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.stage,load
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.load_instructions,91
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.global_functions,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_bytes,18286
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_full,false
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log_level,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3888.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.rc,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.errno,0
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.stage,load
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.load_instructions,91
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.global_functions,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_bytes,18286
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_full,false
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log_level,2
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-described-pointer-reads-20261014/load-results.json.gz,0,json,3889.libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,.length,5
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].function,copy_page_range
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].id,11989
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_id,23979
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].arm,candidate
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].rc,-2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].errno,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].stage,open
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_instructions,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].global_functions,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_bytes,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_full,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log_level,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_log,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_rss_stat': -2
+"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].global_root_verified,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].admitted,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].stock_verifier_attempted,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verification,libbpf_failure
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_message,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_rss_stat': -2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].verifier_class,unresolved_symbol
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verification,libbpf_failure
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verifier_message,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_rss_stat': -2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].load_verifier_class,unresolved_symbol
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].subprogram_verdicts.length,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].failed_subprogram,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[0].own_body_verdict,not_checked
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].function,do_task_dead
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].id,4408
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_id,8817
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].arm,candidate
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].rc,-2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].errno,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].stage,open
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_instructions,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].global_functions,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_bytes,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_full,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log_level,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_log,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].libbpf_log,"libbpf: elf: skipping unrecognized data section(4) .ebpfos.exceptions
+libbpf: elf: skipping relo section(9) .rel.data for section(8) .data
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_sched_set_state_tp': -2
+"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].global_root_verified,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].admitted,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].stock_verifier_attempted,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verification,libbpf_failure
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_message,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_sched_set_state_tp': -2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].verifier_class,unresolved_symbol
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verification,libbpf_failure
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verifier_message,libbpf: failed to find BTF for extern '__ebpfos_bound_tp_func_sched_set_state_tp': -2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].load_verifier_class,unresolved_symbol
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].subprogram_verdicts.length,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].failed_subprogram,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[1].own_body_verdict,not_checked
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].function,run_timer_softirq
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].id,6320
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].load_id,12641
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].arm,candidate
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].rc,-2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].errno,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].stage,open
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].load_instructions,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].global_functions,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_log_bytes,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_log_full,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_log_level,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_log,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: failed to find BTF for extern '_find_next_bit' [29] section: -2
+"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].global_root_verified,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].admitted,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].stock_verifier_attempted,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verification,libbpf_failure
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_message,libbpf: failed to find BTF for extern '_find_next_bit' [29] section: -2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].verifier_class,unresolved_symbol
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].load_verification,libbpf_failure
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].load_verifier_message,libbpf: failed to find BTF for extern '_find_next_bit' [29] section: -2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].load_verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].load_verifier_class,unresolved_symbol
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].subprogram_verdicts.length,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].failed_subprogram,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[2].own_body_verdict,not_checked
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].function,tsc_verify_tsc_adjust
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].id,1944
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].load_id,3888
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].arm,baseline
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].rc,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].errno,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].stage,load
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].load_instructions,91
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].global_functions,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_log_bytes,18286
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_log_full,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_log_level,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].global_root_verified,true
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].admitted,true
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].stock_verifier_attempted,true
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verification,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_class,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].load_verification,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].load_verifier_message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].load_verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].load_verifier_class,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].subprogram_verdicts.length,1
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].subprogram_verdicts[0].function,tsc_verify_tsc_adjust
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].subprogram_verdicts[0].raw_function,__wk_btf_7473635f7665726966795f7473635f61646a757374
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].subprogram_verdicts[0].subprogram,1
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].subprogram_verdicts[0].verdict,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].failed_subprogram,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[3].own_body_verdict,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].function,tsc_verify_tsc_adjust
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].id,1944
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].load_id,3889
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].arm,candidate
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].rc,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].errno,0
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].stage,load
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].load_instructions,91
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].global_functions,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_log_capacity,8388608
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_log_bytes,18286
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_log_full,false
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_log_level,2
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_log,"func#0 @0
+func#1 @6
+topo_order[0] = __wk_btf_7473635f7665726966795f7473635f61646a757374
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_7473635f7665726966795f7473635f61646a757374') is safe for any args that match its prototype
+processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].libbpf_log,"libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].global_root_verified,true
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].admitted,true
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].stock_verifier_attempted,true
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verification,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_class,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].load_verification,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].load_verifier_message,
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].load_verifier_instruction,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].load_verifier_class,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].subprogram_verdicts.length,1
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].subprogram_verdicts[0].function,tsc_verify_tsc_adjust
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].subprogram_verdicts[0].raw_function,__wk_btf_7473635f7665726966795f7473635f61646a757374
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].subprogram_verdicts[0].subprogram,1
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].subprogram_verdicts[0].verdict,admitted
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].failed_subprogram,null
+sc-described-pointer-reads-20261014/verdicts.json.gz,0,json,[4].own_body_verdict,admitted
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,scope,119
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,changed.length,3
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,changed[0],copy_page_range
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,changed[1],do_task_dead
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,changed[2],run_timer_softirq
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,compiled_before,65
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,compiled_after,68
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,compilation_losses,0
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,regressions_remaining,6
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,previous_elfs_identical,65
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,final_kvm_loads,5
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,new_admissions,0
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,final_control_admissions,2
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,initial_control_transport_overwritten,true
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,initial_control_execution_credit,false
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,entries_executed,false
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,differential_executed,false
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,source_reach.CORE,1577
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,source_reach.image,14851
+sc-described-pointer-reads-20261014/summary.json.gz,0,json,source_reach.BusyBox,839
+sc-described-pointer-reads-20261014/pairs.json.gz,0,json,.length,119
+sc-described-pointer-reads-20261014/preparation/3888/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-described-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/baseline/types.bc"", ""--entry"", ""tsc_verify_tsc_adjust"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/baseline/driver.bc""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/3888/driver.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/3888/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/baseline/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/baseline/load.o""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/3888/codegen.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/3888/codegen.gz,1,field,mtriple,"bpf"","
+sc-described-pointer-reads-20261014/preparation/3888/codegen.gz,1,field,mcpu,"v3"","
+sc-described-pointer-reads-20261014/preparation/3888/codegen.gz,1,field,filetype,"obj"","
+sc-described-pointer-reads-20261014/preparation/12641/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-described-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/6320/candidate/types.bc"", ""--entry"", ""run_timer_softirq"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/6320/candidate/driver.bc""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/12641/driver.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/12641/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/6320/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/6320/candidate/load.o""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/12641/codegen.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/12641/codegen.gz,1,field,mtriple,"bpf"","
+sc-described-pointer-reads-20261014/preparation/12641/codegen.gz,1,field,mcpu,"v3"","
+sc-described-pointer-reads-20261014/preparation/12641/codegen.gz,1,field,filetype,"obj"","
+sc-described-pointer-reads-20261014/preparation/3889/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-described-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/candidate/types.bc"", ""--entry"", ""tsc_verify_tsc_adjust"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/candidate/driver.bc""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/3889/driver.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/3889/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/1944/candidate/load.o""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/3889/codegen.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/3889/codegen.gz,1,field,mtriple,"bpf"","
+sc-described-pointer-reads-20261014/preparation/3889/codegen.gz,1,field,mcpu,"v3"","
+sc-described-pointer-reads-20261014/preparation/3889/codegen.gz,1,field,filetype,"obj"","
+sc-described-pointer-reads-20261014/preparation/23979/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-described-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/11989/candidate/types.bc"", ""--entry"", ""copy_page_range"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/11989/candidate/driver.bc""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/23979/driver.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/23979/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/11989/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/11989/candidate/load.o""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/23979/codegen.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/23979/codegen.gz,1,field,mtriple,"bpf"","
+sc-described-pointer-reads-20261014/preparation/23979/codegen.gz,1,field,mcpu,"v3"","
+sc-described-pointer-reads-20261014/preparation/23979/codegen.gz,1,field,filetype,"obj"","
+sc-described-pointer-reads-20261014/preparation/8817/driver.gz,1,observation,text,"{""argv"": [""/workspaces/repository/.build/sc-described-pointer-reads-20261014/toolchain/driver"", ""--input"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/4408/candidate/types.bc"", ""--entry"", ""do_task_dead"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/4408/candidate/driver.bc""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/8817/driver.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/8817/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/4408/candidate/driver.bc"", ""-o"", ""/workspaces/repository/.build/sc-described-pointer-reads-20261014/units/4408/candidate/load.o""], ""rc"": 0}"
+sc-described-pointer-reads-20261014/preparation/8817/codegen.gz,1,json_log_field,rc,0
+sc-described-pointer-reads-20261014/preparation/8817/codegen.gz,1,field,mtriple,"bpf"","
+sc-described-pointer-reads-20261014/preparation/8817/codegen.gz,1,field,mcpu,"v3"","
+sc-described-pointer-reads-20261014/preparation/8817/codegen.gz,1,field,filetype,"obj"","
+sc-described-pointer-reads-20261014:artifact-counts,0,json,regular_files,23
+sc-described-pointer-reads-20261014:artifact-counts,0,json,member_bytes,850304
+sc-described-pointer-reads-20261014:artifact-counts,0,json,extensions..gz,23

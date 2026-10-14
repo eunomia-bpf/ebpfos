@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+v-native-forwarding-regressions-20261014.tar.gz,0,scope,inspection,inspection stopped: ReadError('unexpected end of data')

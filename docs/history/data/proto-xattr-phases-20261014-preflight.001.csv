@@ -1,0 +1,98 @@
+member,line_in_preview,record,key,value
+proto-xattr-phases-20261014-preflight/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/1.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/codegen-1.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-xattr-phases-20261014-preflight/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-xattr-phases-20261014-preflight/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-xattr-phases-20261014-preflight/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/qemu.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/shape"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/0.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/shape-0.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/0.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/stack-0.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/source.bc"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/clean.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-xattr-phases-20261014-preflight/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/native-ir.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/native-ir.log.gz,338,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xattr-phases-20261014-preflight/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/shape"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/1.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/shape-1.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,498,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,817,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,851,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,884,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xattr-phases-20261014-preflight/ir-1.log.gz,897,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xattr-phases-20261014-preflight/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/2.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/stack-2.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/shape"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/2.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/shape-2.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/compiler.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-xattr-phases-20261014-preflight/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/sources/xattr-phase-functions/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/reader.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/reader-build.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,459,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !218"
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,603,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,609,observation,text,"switch i64 %4, label %invalid ["
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,639,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,672,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xattr-phases-20261014-preflight/ir-0.log.gz,685,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xattr-phases-20261014-preflight/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/0.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/codegen-0.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-xattr-phases-20261014-preflight/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-xattr-phases-20261014-preflight/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-xattr-phases-20261014-preflight/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/2.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/codegen-2.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-xattr-phases-20261014-preflight/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-xattr-phases-20261014-preflight/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-xattr-phases-20261014-preflight/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/native.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/native-codegen.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-xattr-phases-20261014-preflight/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-xattr-phases-20261014-preflight/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/source.bc"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/combined.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/reader-link.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/source-ir.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/source-ir.log.gz,203,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xattr-phases-20261014-preflight/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/sources/xattr-phase-functions/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/shape""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/shape-build.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-xattr-phases-20261014-preflight/shape-build.log.gz,1,field,std,"c++17"","
+proto-xattr-phases-20261014-preflight/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/sources/xattr-phase-functions/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,wk_run,wk-busybox-open-scope-20261014T181433Z-result
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.function,xattr_resolve_name
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.compiled,True
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.own_body_admitted,False
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.closure_complete,False
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.own_body_verdict,rejected
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.verification,verifier_failure
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.owner,U
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.closure_obligation,
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,row.closure_owner,
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,previous,xattr-resolve-verified-steps; two generic cuts already measured
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,question,one independently checked function for each resume phase
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,original_admission_gain,0
+proto-xattr-phases-20261014-preflight/selection.json.gz,0,json,new_operations,0
+proto-xattr-phases-20261014-preflight/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/shape"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/native.bc""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/native-shape.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,460,observation,text,"br i1 %0, label %invalid, label %select, !dbg !250"
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,465,observation,text,"switch i64 %2, label %invalid ["
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,472,observation,text,"invalid:                                          ; preds = %select, %guard"
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,1315,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,1348,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-xattr-phases-20261014-preflight/ir-2.log.gz,1361,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-xattr-phases-20261014-preflight/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-xattr-phases-20261014-preflight/work/1.o""], ""rc"": 0}"
+proto-xattr-phases-20261014-preflight/stack-1.log.gz,1,json_log_field,rc,0
+proto-xattr-phases-20261014-preflight:artifact-counts,0,json,regular_files,43
+proto-xattr-phases-20261014-preflight:artifact-counts,0,json,member_bytes,173515
+proto-xattr-phases-20261014-preflight:artifact-counts,0,json,extensions..gz,43
