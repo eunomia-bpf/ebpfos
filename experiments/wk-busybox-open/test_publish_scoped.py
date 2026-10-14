@@ -80,6 +80,30 @@ class RootCompileCheckpointTests(unittest.TestCase):
         self.assertEqual([(r['function'], r['owner']) for r in losses], [('root_b', 'V')])
         self.assertIn('initial phase image', (output / 'analysis.md').read_text())
 
+    def test_active_status_receives_root_counts_and_preserves_other_measurements(self):
+        self.write_rows(self.roots)
+        (self.raw / 'identity.json.gz').write_bytes(gzip.compress(json.dumps(
+            dict(git='compiler fixture', input=dict(image='phase image'))).encode()))
+        status = self.base / 'experiments/wk-whole-kernel/STATUS.md'
+        status.parent.mkdir(parents=True)
+        status.write_text('# Batch\nScoped open boundary BusyBox: preceding measured result.\n'
+                          'Active BusyBox `raw`: compilation/own-body/closure pending; '
+                          'Serial queue: existing frozen plans.\n')
+        with patch.object(publisher, 'ROOT', self.base), \
+             patch.object(publisher, 'trace_names', return_value=self.names), \
+             patch.object(publisher, 'enrich_compiler_failures'), \
+             patch('hub_board.preserve', side_effect=lambda text: text), \
+             patch.object(publisher, 'submit') as submit:
+            self.assertTrue(publisher.publish_root_compile(
+                self.raw, self.base / 'extract', publish_git=True))
+        text = status.read_text()
+        self.assertIn('Root compilation: **1/2**', text)
+        self.assertNotIn('compilation/own-body/closure pending', text)
+        self.assertIn('own-body/closure pending', text)
+        self.assertIn('Serial queue: existing frozen plans.', text)
+        self.assertIn('Scoped open boundary BusyBox: preceding measured result.', text)
+        self.assertIn('experiments/wk-whole-kernel/STATUS.md', submit.call_args.args[1])
+
 
 class PhysicalObjectReadbackTests(unittest.TestCase):
     @classmethod

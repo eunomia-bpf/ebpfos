@@ -367,3 +367,12 @@ The [two-register result check/CSV](../../experiments/v-verifier/NATIVE-SCALAR-R
 ## Source read effects survive native import, 2026-10-14
 
 The [SC source-effect group/CSV](../../experiments/sc-static-calls/NATIVE-SOURCE-EFFECTS-20261014.md) checks all 376 saved opaque direct callee names. Complete original bodies prove three existing native entries read-only, removing 31 false call-write obligations while retaining opaque reads. LLVM marks volatile/atomic loads with conservative ordering effects; testing only `mayWriteToMemory()` initially refused the volatile-read control. Explicit load/fence treatment preserves their instructions and ordering. A second actual NativeSet invocation then erased the new fact after its source body disappeared; three repeated imports now retain it for the same validated native symbol. Segment-state decoding stays inside the complete-body proof: changing GS between separate assembly calls cannot justify a later per-CPU storage attribution. Forty-five new controls and the complete 31-call comparison pass, with no KVM or admission claim. Failed attempts and the withdrawn broader MC candidate remain in `results/sc-native-source-effects-20261014/`.
+
+The [October 14 composed-adapter handoff/CSV](../history/wk-runs/wk-busybox-adapter-compose-queue-20261014.md)
+initially refused to queue because WK equated 5,594 registered kfunc IDs with
+the declaration reader's 5,577 marking entries. The physical image includes
+17 extra packet/result adapter symbols; the metadata reader retains 5,801
+source mappings and 69 contracts and emits no function body or extra binding.
+The corrected handoff reports both counts and compares actual image, definition
+and metadata separately. The failed assertion and executed reader are retained
+under the cited raw handoff; registry availability supplies no caller admission.

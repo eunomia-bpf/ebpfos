@@ -1,0 +1,7 @@
+# Retire obsolete whole-image compiler workspaces
+
+Removed 13 inactive dated compiler workspaces inside `.build/wk-whole-kernel/`, accounting for 943,382,528 allocated bytes. Their citing analysis and small count CSVs match pushed `origin/main` bytes; no active command or active-build symlink points into them. The source snapshots, executables and preparations are rebuildable from their committed compiler pins. Observer logs are compressed before deletion. This includes the interrupted `025937Z` build, not its retained failure/verdict evidence.
+
+This extends the [top-level retirement/CSV](wk-build-retirement-20261014T2057Z.md) rather than retaining obsolete builds under one outer directory. The actual active compiler workspaces remain `114931Z` and scoped `200028Z`; minimal shared inventory-reader/guest assets, current orchestration plans and P9 caches remain. Raw directories, per-function tables, compressed diagnostics and KVM triplets were not deleted; no canonical input was copied. No compiler or KVM call occurred, and no measured count changed.
+
+[Small key data](wk-nested-build-retirement-20261014T2105Z.csv); compressed proof, path/inode allocation inventory, live-command observations and executed cleanup are retained under `results/wk-busybox-open-scope-20261014T200028Z/disk-retirement/` as `nested-retirement.json.gz`, `retire-nested.py.gz` and `logs/`. Allocation totals do not establish an equal filesystem free-space delta.

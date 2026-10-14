@@ -320,3 +320,13 @@ current uncompiled ranking. All 22 host controls pass. The first direct test
 module invocation executed no tests; corrected unittest discovery executes the
 four hub controls. Actual before/after texts and both invocations are retained
 in `results/wk-busybox-open-scope-20261014T125904Z/status-marker-controls/`.
+
+The [200028Z native-address checkpoint and status controls/CSVs](../history/wk-runs/wk-busybox-native-address-regressions-20261014.md)
+finds another label recurrence: the root publisher recognizes only the older
+`Pending scoped BusyBox:` label, while the current paragraph begins `Active
+BusyBox`. Recognize both matching-cohort labels and retain the serial queue
+and preceding measured result. Thirty-two host controls pass, including the
+current label reproduction. The 74 compilation losses among 119 native-address
+stops contain no previously admitted or closed roots; current admission and
+closure remain pending. Host fixture compilation is separate from zero-call
+measurement extraction and supplies no KVM verdict.

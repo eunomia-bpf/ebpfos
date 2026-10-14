@@ -287,8 +287,10 @@ Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is 
         status = ROOT / 'experiments/wk-whole-kernel/STATUS.md'
         lines = status.read_text().splitlines()
         for index, line in enumerate(lines):
-            if line.startswith('Pending scoped BusyBox:') and raw.name.split('-')[-1] in line:
-                lines[index] = (line.split(' Root compilation:')[0] +
+            if line.startswith(('Pending scoped BusyBox:', 'Active BusyBox ')) and raw.name.split('-')[-1] in line:
+                pending = line.split(' Root compilation:')[0].replace(
+                    'compilation/own-body/closure pending', 'own-body/closure pending')
+                lines[index] = (pending +
                     f" Root compilation: **{counts['compiled']}/{len(names)}**; {counts['gained']} gains/{counts['lost']} losses. "
                     f"[Compile worklist/CSVs](../../{output.relative_to(ROOT)}/analysis.md).")
                 from hub_board import preserve

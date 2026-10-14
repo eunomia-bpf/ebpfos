@@ -1,0 +1,9 @@
+metric,value
+host_controls,32
+returncode,0
+host_bpf_fixture_compiles,1
+metadata_reader_compiles,1
+linux_builds,0
+kvm_calls,0
+prior_own_admitted_among_119_native_address_stops,0
+prior_closed_among_119_native_address_stops,0
