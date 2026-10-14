@@ -637,3 +637,18 @@ limits and parent run inputs remain unchanged.
 ## Selected prepared input retirement, 2026-10-14
 
 The [native forwarding check/CSV](../../experiments/v-verifier/NATIVE-FORWARDING-REGRESSIONS-20261014.md) loses the older WK prepared file between its four-function readback and complete selected extraction. The failed extraction stays in the compressed checks archive; the next extraction uses WK's current prepared input in place, with both arms sharing that exact input. A separate caller-authority readback uses the wrong owned directory after compilation; repairing the path loads the fourteen saved objects without another compile. Neither setup failure is a verifier verdict. Freeze and record the selected input actually consumed, and recover completed work before repeating it. Raw: `results/v-native-forwarding-regressions-20261014/`.
+
+
+## Root members in retained work archives, October 14
+
+[RT's VMA protection layout analysis/CSVs](../../experiments/rt-component-runtime/protection-layout-analysis.md)
+finds a basename collision while comparing earlier generated migrations.
+`work/prior-vma/generated.c` silently replaces `work/generated.c` in the
+signal archive; a separately ordered root schema survives, so the report
+compares different components. Select exact `work/<requested-name>` members
+for direct and nested work archives; diagnostic/guest copies cannot satisfy
+missing roots. The corrected signal member equals its top-level compressed
+output and the regenerated output. Direct/nested duplicate-name and missing-
+root host controls pass. Initial and corrected reports remain retained;
+this is an artifact-selection correction, with no new execution or compiler
+identity claim for earlier runs.
