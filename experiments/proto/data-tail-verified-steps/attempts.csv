@@ -1,0 +1,4 @@
+stage,raw,outcome
+root preflight,results/proto-data-tail-20261014-preflight/,Root extraction exposes actual desc_read call; second extraction retains both actual bodies
+unqualified assembly preflight,results/proto-data-tail-20261014-preflight/,"Existing MC changed4/unmapped1; descriptor-array pointer value lacks alignment fact, scalar exchange remains unresolved; no guest"
+private aligned arrays and first KVM pair,results/proto-data-tail-20261014-01,"Fixture supplies four aligned pointer-load results; existing MC changed5/unmapped0, no new operation; 466 original/observed and 932 BPF comparisons pass; production alignment recovery remains open"

@@ -1,0 +1,16 @@
+category,original_calls,compiled_comparisons,errors
+false_unchanged_tail,210,420,0
+partial_changes_before_false,130,260,0
+successful_tail_exchange,168,336,0
+failed_tail_exchange,60,120,0
+arrived_without_own_tail_write,18,36,0
+failed_descriptor_exchange_ignored,60,120,0
+failed_walk_refreshed_tail,50,100,0
+outer_cut_resumed,78,156,0
+inner_cut_resumed,336,672,0
+unsigned_lpos_and_id_wrap,80,160,0
+data_less_target,16,32,0
+behind_target,16,32,0
+outside_ring_window,16,32,0
+target_inside_record,16,32,0
+empty_no_work,2,4,0

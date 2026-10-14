@@ -1,0 +1,46 @@
+word,byte_offset,definitions,source_expressions,raw
+0,0,,,results/proto-data-tail-20261014-01
+1,8,,,results/proto-data-tail-20261014-01
+2,16,,,results/proto-data-tail-20261014-01
+3,24,,,results/proto-data-tail-20261014-01
+4,32,1;2;3,,results/proto-data-tail-20261014-01
+5,40,reload word 39,,results/proto-data-tail-20261014-01
+6,48,%capture.v1,"%capture.v1 = load i64, ptr %capture.v0, align 8",results/proto-data-tail-20261014-01
+7,56,%capture.v4,"%capture.v4 = load i64, ptr %capture.v3, align 8",results/proto-data-tail-20261014-01
+8,64,%data_push_tail.bb.0.v0,"%data_push_tail.bb.0.v0 = getelementptr inbounds %struct.printk_ringbuffer, ptr %capture.v2, i64 0, i32 1",results/proto-data-tail-20261014-01
+9,72,%data_push_tail.bb.1.v0,"%data_push_tail.bb.1.v0 = getelementptr inbounds %struct.printk_ringbuffer, ptr %capture.v2, i64 0, i32 1, i32 3",results/proto-data-tail-20261014-01
+10,80,%data_push_tail.bb.1.v2,"%data_push_tail.bb.1.v2 = call i64 @probe_read(i64 %data_push_tail.bb.1.v1, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+11,88,%data_push_tail.bb.1.v8,%data_push_tail.bb.1.v8 = zext nneg i32 %data_push_tail.bb.1.v7 to i64,results/proto-data-tail-20261014-01
+12,96,%data_push_tail.bb.2.v0,"%data_push_tail.bb.2.v0 = getelementptr inbounds %struct.printk_ringbuffer, ptr %capture.v2, i64 0, i32 1, i32 1",results/proto-data-tail-20261014-01
+13,104,%data_push_tail.bb.2.v1,"%data_push_tail.bb.2.v1 = getelementptr inbounds %struct.prb_desc_ring, ptr %capture.v2, i64 0, i32 1",results/proto-data-tail-20261014-01
+14,112,%data_push_tail.bb.4.v12,"%data_push_tail.bb.4.v12 = call i64 @probe_read(i64 %data_push_tail.bb.4.v11, i64 8, i64 0, i64 0)",results/proto-data-tail-20261014-01
+15,120,%data_push_tail.bb.4.v19,"%data_push_tail.bb.4.v19 = and i64 %data_push_tail.bb.4.v12, %data_push_tail.bb.4.v18",results/proto-data-tail-20261014-01
+16,128,%data_push_tail.bb.4.v22,"%data_push_tail.bb.4.v22 = call i64 @probe_read(i64 %data_push_tail.bb.4.v21, i64 8, i64 1, i64 0)",results/proto-data-tail-20261014-01
+17,136,%data_push_tail.bb.4.v24,"%data_push_tail.bb.4.v24 = getelementptr %struct.prb_desc, ptr %data_push_tail.bb.4.v23, i64 %data_push_tail.bb.4.v19",results/proto-data-tail-20261014-01
+18,144,%data_push_tail.bb.4.v26,"%data_push_tail.bb.4.v26 = call i64 @probe_read(i64 %data_push_tail.bb.4.v25, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+19,152,%data_push_tail.bb.4.v31,"%data_push_tail.bb.4.v31 = select i1 %data_push_tail.bb.4.v28, i32 %data_push_tail.bb.4.v30, i32 -1",results/proto-data-tail-20261014-01
+20,160,%desc_read.bb.1.i.v3,"%desc_read.bb.1.i.v3 = call i64 @probe_read(i64 %desc_read.bb.1.i.v2, i64 8, i64 0, i64 0)",results/proto-data-tail-20261014-01
+21,168,%desc_read.bb.1.i.v6,"%desc_read.bb.1.i.v6 = call i64 @probe_read(i64 %desc_read.bb.1.i.v5, i64 8, i64 0, i64 0)",results/proto-data-tail-20261014-01
+22,176,%desc_read.bb.1.i.v9,"%desc_read.bb.1.i.v9 = call i64 @probe_read(i64 %desc_read.bb.1.i.v8, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+23,184,%desc_read.bb.1.i.v14,"%desc_read.bb.1.i.v14 = select i1 %desc_read.bb.1.i.v11, i32 %desc_read.bb.1.i.v13, i32 -1",results/proto-data-tail-20261014-01
+24,192,%data_push_tail.bb.9.v5,%data_push_tail.bb.9.v5 = zext nneg i32 %data_push_tail.bb.9.v4 to i64,results/proto-data-tail-20261014-01
+25,200,%data_push_tail.bb.10.v2,"%data_push_tail.bb.10.v2 = call i64 @probe_read(i64 %data_push_tail.bb.10.v1, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+26,208,%data_push_tail.bb.11.v2,"%data_push_tail.bb.11.v2 = call i64 @probe_cas(i64 %data_push_tail.bb.11.v1, i64 %data_push_tail.bb.3.v1, i64 %desc_read.exit.v1)",results/proto-data-tail-20261014-01
+27,216,%data_push_tail.bb.13.v6,%data_push_tail.bb.13.v6 = zext nneg i32 %data_push_tail.bb.13.v5 to i64,results/proto-data-tail-20261014-01
+28,224,reload word 11;reload word 27,,results/proto-data-tail-20261014-01
+29,232,reload word 10;reload word 44,,results/proto-data-tail-20261014-01
+30,240,0;reload word 43,,results/proto-data-tail-20261014-01
+31,248,0;reload word 42,,results/proto-data-tail-20261014-01
+32,256,reload word 24;reload word 28,,results/proto-data-tail-20261014-01
+33,264,reload word 40;reload word 42,,results/proto-data-tail-20261014-01
+34,272,reload word 20;reload word 30,,results/proto-data-tail-20261014-01
+35,280,reload word 21;reload word 31,,results/proto-data-tail-20261014-01
+36,288,reload word 19;reload word 23,,results/proto-data-tail-20261014-01
+37,296,reload word 18;reload word 22,,results/proto-data-tail-20261014-01
+38,304,reload word 25;reload word 26,,results/proto-data-tail-20261014-01
+39,312,0;1,,results/proto-data-tail-20261014-01
+40,320,reload word 29,,results/proto-data-tail-20261014-01
+41,328,reload word 33,,results/proto-data-tail-20261014-01
+42,336,reload word 35,,results/proto-data-tail-20261014-01
+43,344,reload word 34,,results/proto-data-tail-20261014-01
+44,352,reload word 38,,results/proto-data-tail-20261014-01

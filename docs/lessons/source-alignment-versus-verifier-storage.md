@@ -38,3 +38,18 @@ Test the same byte-aligned word in global and stack storage. Inspect the source 
 ## Related lessons
 
 [machine flags and atomicity](machine-flags-and-atomicity.md), [btf layout versus call alignment](btf-layout-versus-call-alignment.md), [descriptor ID drift](descriptor-id-drift.md).
+
+## Private array alignment is not production alignment recovery
+
+The [printk data-tail prototype](../../experiments/proto/data-tail-verified-steps/README.md)
+retains another distinction in `results/proto-data-tail-20261014-preflight/`.
+Existing MC lowering reports changed4/unmapped1: the reloaded descriptor-array
+pointer lacks a value-alignment fact for its scalar LOCK exchange. The private
+aligned arrays in `results/proto-data-tail-20261014-01/` supply that fixture
+precondition on four pointer loads; existing lowering then reports
+changed5/unmapped0, without a new operation. Separate word-index accessors
+still check private bounds/alignment, and 466 originals/932 compiled comparisons
+match with unchanged stock limits. The two loop cuts are measured under this
+private contract. Neither equal record offsets nor these successful fixtures
+establish alignment, lifetime or authority for an arbitrary live array pointer;
+production recovery remains open.

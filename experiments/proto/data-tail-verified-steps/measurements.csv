@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,scratch_bytes,spills,cuts,remaining_loops,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_step,independently_verified_atomic_accessor,independently_verified_group,cases,source_reads,volatile_reads,events,outer_edges,inner_edges,scratch_writes,atomic_attempts,source_writes,actor_writes,pending,maximum_pending,errors,rejection,raw
+0,-22,0,0,0,48,8,0,0,2,158,1000000,0,12,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,infinite loop detected at insn 80,results/proto-data-tail-20261014-01
+1,0,755,3885,103488,360,8,39,2,0,1189,1000000,2,91,91,1,1,0,466,49836,10382,71064,114,4358,5418,2822,2272,600,4472,117,0,,results/proto-data-tail-20261014-01
+16,0,818,4170,103488,360,8,39,2,0,1252,1000000,2,99,99,1,1,1,466,49836,10382,71064,114,4358,5418,2822,2272,600,152,7,0,,results/proto-data-tail-20261014-01

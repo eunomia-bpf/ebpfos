@@ -1,0 +1,121 @@
+value,expression,raw
+%capture.v0,"getelementptr i64, ptr %0, i64 0",results/proto-data-tail-20261014-01
+%capture.v1,"load i64, ptr %capture.v0, align 8",results/proto-data-tail-20261014-01
+%capture.v2,inttoptr i64 %capture.v1 to ptr,results/proto-data-tail-20261014-01
+%capture.v3,"getelementptr i64, ptr %0, i64 1",results/proto-data-tail-20261014-01
+%capture.v4,"load i64, ptr %capture.v3, align 8",results/proto-data-tail-20261014-01
+%data_push_tail.bb.0.v0,"getelementptr inbounds %struct.printk_ringbuffer, ptr %capture.v2, i64 0, i32 1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.0.v1,"and i64 %capture.v4, 1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.0.v2,"icmp eq i64 %data_push_tail.bb.0.v1, 0",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v0,"getelementptr inbounds %struct.printk_ringbuffer, ptr %capture.v2, i64 0, i32 1, i32 3",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v1,ptrtoint ptr %data_push_tail.bb.1.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v2,"call i64 @probe_read(i64 %data_push_tail.bb.1.v1, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v3,"xor i64 %data_push_tail.bb.1.v2, -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v4,"add i64 %data_push_tail.bb.1.v3, %capture.v4",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v5,ptrtoint ptr %data_push_tail.bb.0.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v6,"call i64 @probe_read(i64 %data_push_tail.bb.1.v5, i64 4, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v7,trunc i64 %data_push_tail.bb.1.v6 to i32,results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v8,zext nneg i32 %data_push_tail.bb.1.v7 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v9,"lshr i64 %data_push_tail.bb.1.v4, %data_push_tail.bb.1.v8",results/proto-data-tail-20261014-01
+%data_push_tail.bb.1.v10,"icmp eq i64 %data_push_tail.bb.1.v9, 0",results/proto-data-tail-20261014-01
+%data_push_tail.bb.2.v0,"getelementptr inbounds %struct.printk_ringbuffer, ptr %capture.v2, i64 0, i32 1, i32 1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.2.v1,"getelementptr inbounds %struct.prb_desc_ring, ptr %capture.v2, i64 0, i32 1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.3.v0,"phi i64 [ %data_push_tail.bb.1.v8, %data_push_tail.bb.2 ], [ %data_push_tail.bb.13.v6, %source.edge.1 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.3.v1,"phi i64 [ %data_push_tail.bb.1.v2, %data_push_tail.bb.2 ], [ %data_push_tail.bb.13.v0, %source.edge.1 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.3.v2,inttoptr i64 4294967488 to ptr,results/proto-data-tail-20261014-01
+%data_push_tail.bb.3.v3,ptrtoint ptr %data_push_tail.bb.3.v2 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v0,"phi i64 [ 0, %data_push_tail.bb.3 ], [ %desc_read.exit.v0, %source.edge.2 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v1,"phi i64 [ 0, %data_push_tail.bb.3 ], [ %desc_read.exit.v1, %source.edge.2 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v2,"phi i64 [ %data_push_tail.bb.3.v0, %data_push_tail.bb.3 ], [ %data_push_tail.bb.9.v5, %source.edge.2 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v3,"phi i64 [ %data_push_tail.bb.3.v1, %data_push_tail.bb.3 ], [ %desc_read.exit.v1, %source.edge.2 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v4,ptrtoint ptr %data_push_tail.bb.2.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v5,"call i64 @probe_read(i64 %data_push_tail.bb.4.v4, i64 8, i64 1, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v6,inttoptr i64 %data_push_tail.bb.4.v5 to ptr,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v7,"shl nsw i64 -1, %data_push_tail.bb.4.v2",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v8,"xor i64 %data_push_tail.bb.4.v7, -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v9,"and i64 %data_push_tail.bb.4.v3, %data_push_tail.bb.4.v8",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v10,"getelementptr i8, ptr %data_push_tail.bb.4.v6, i64 %data_push_tail.bb.4.v9",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v11,ptrtoint ptr %data_push_tail.bb.4.v10 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v12,"call i64 @probe_read(i64 %data_push_tail.bb.4.v11, i64 8, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v13,ptrtoint ptr %capture.v2 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v14,"call i64 @probe_read(i64 %data_push_tail.bb.4.v13, i64 4, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v15,trunc i64 %data_push_tail.bb.4.v14 to i32,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v16,zext nneg i32 %data_push_tail.bb.4.v15 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v17,"shl nsw i64 -1, %data_push_tail.bb.4.v16",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v18,"xor i64 %data_push_tail.bb.4.v17, -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v19,"and i64 %data_push_tail.bb.4.v12, %data_push_tail.bb.4.v18",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v20,"getelementptr inbounds %struct.prb_desc_ring, ptr %capture.v2, i64 0, i32 1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v21,ptrtoint ptr %data_push_tail.bb.4.v20 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v22,"call i64 @probe_read(i64 %data_push_tail.bb.4.v21, i64 8, i64 1, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v23,inttoptr i64 %data_push_tail.bb.4.v22 to ptr,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v24,"getelementptr %struct.prb_desc, ptr %data_push_tail.bb.4.v23, i64 %data_push_tail.bb.4.v19",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v25,ptrtoint ptr %data_push_tail.bb.4.v24 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v26,"call i64 @probe_read(i64 %data_push_tail.bb.4.v25, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v27,"and i64 %data_push_tail.bb.4.v26, 4611686018427387903",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v28,"icmp eq i64 %data_push_tail.bb.4.v27, %data_push_tail.bb.4.v12",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v29,"lshr i64 %data_push_tail.bb.4.v26, 62",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v30,trunc i64 %data_push_tail.bb.4.v29 to i32,results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v31,"select i1 %data_push_tail.bb.4.v28, i32 %data_push_tail.bb.4.v30, i32 -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v32,"add nsw i32 %data_push_tail.bb.4.v31, 1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.4.v33,"icmp ult i32 %data_push_tail.bb.4.v32, 2",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v1,"getelementptr %struct.prb_desc, ptr %data_push_tail.bb.4.v23, i64 %data_push_tail.bb.4.v19, i32 1",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v2,ptrtoint ptr %desc_read.bb.1.i.v1 to i64,results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v3,"call i64 @probe_read(i64 %desc_read.bb.1.i.v2, i64 8, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v4,"getelementptr inbounds i8, ptr %desc_read.bb.1.i.v1, i64 8",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v5,ptrtoint ptr %desc_read.bb.1.i.v4 to i64,results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v6,"call i64 @probe_read(i64 %desc_read.bb.1.i.v5, i64 8, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v8,ptrtoint ptr %data_push_tail.bb.4.v24 to i64,results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v9,"call i64 @probe_read(i64 %desc_read.bb.1.i.v8, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v10,"and i64 %desc_read.bb.1.i.v9, 4611686018427387903",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v11,"icmp eq i64 %desc_read.bb.1.i.v10, %data_push_tail.bb.4.v12",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v12,"lshr i64 %desc_read.bb.1.i.v9, 62",results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v13,trunc i64 %desc_read.bb.1.i.v12 to i32,results/proto-data-tail-20261014-01
+%desc_read.bb.1.i.v14,"select i1 %desc_read.bb.1.i.v11, i32 %desc_read.bb.1.i.v13, i32 -1",results/proto-data-tail-20261014-01
+%desc_read.exit.v0,"phi i64 [ %data_push_tail.bb.4.v0, %data_push_tail.bb.4 ], [ %desc_read.bb.1.i.v3, %desc_read.bb.1.i ]",results/proto-data-tail-20261014-01
+%desc_read.exit.v1,"phi i64 [ %data_push_tail.bb.4.v1, %data_push_tail.bb.4 ], [ %desc_read.bb.1.i.v6, %desc_read.bb.1.i ]",results/proto-data-tail-20261014-01
+%desc_read.exit.v2,"phi i32 [ %data_push_tail.bb.4.v31, %data_push_tail.bb.4 ], [ %desc_read.bb.1.i.v14, %desc_read.bb.1.i ]",results/proto-data-tail-20261014-01
+%desc_read.exit.v3,"phi i64 [ %data_push_tail.bb.4.v26, %data_push_tail.bb.4 ], [ %desc_read.bb.1.i.v9, %desc_read.bb.1.i ]",results/proto-data-tail-20261014-01
+%desc_read.exit.v4,inttoptr i64 4294967488 to ptr,results/proto-data-tail-20261014-01
+%desc_read.exit.v5,ptrtoint ptr %desc_read.exit.v4 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.5.v0,"icmp eq i64 %desc_read.exit.v0, %data_push_tail.bb.4.v3",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v0,"or i64 %data_push_tail.bb.4.v12, -9223372036854775808",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v1,"or i64 %data_push_tail.bb.4.v12, -4611686018427387904",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v2,ptrtoint ptr %data_push_tail.bb.2.v1 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v3,"call i64 @probe_read(i64 %data_push_tail.bb.6.v2, i64 8, i64 1, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v4,inttoptr i64 %data_push_tail.bb.6.v3 to ptr,results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v5,ptrtoint ptr %capture.v2 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v6,"call i64 @probe_read(i64 %data_push_tail.bb.6.v5, i64 4, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v7,trunc i64 %data_push_tail.bb.6.v6 to i32,results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v8,zext nneg i32 %data_push_tail.bb.6.v7 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v9,"shl nsw i64 -1, %data_push_tail.bb.6.v8",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v10,"xor i64 %data_push_tail.bb.6.v9, -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v11,"and i64 %data_push_tail.bb.4.v12, %data_push_tail.bb.6.v10",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v12,"getelementptr %struct.prb_desc, ptr %data_push_tail.bb.6.v4, i64 %data_push_tail.bb.6.v11",results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v14,ptrtoint ptr %data_push_tail.bb.6.v12 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.6.v15,"call i64 @probe_cas(i64 %data_push_tail.bb.6.v14, i64 %data_push_tail.bb.6.v0, i64 %data_push_tail.bb.6.v1)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.7.v0,"icmp eq i64 %desc_read.exit.v0, %data_push_tail.bb.4.v3",results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v0,"xor i64 %desc_read.exit.v1, -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v1,"add i64 %data_push_tail.bb.9.v0, %capture.v4",results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v2,ptrtoint ptr %data_push_tail.bb.0.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v3,"call i64 @probe_read(i64 %data_push_tail.bb.9.v2, i64 4, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v4,trunc i64 %data_push_tail.bb.9.v3 to i32,results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v5,zext nneg i32 %data_push_tail.bb.9.v4 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v6,"lshr i64 %data_push_tail.bb.9.v1, %data_push_tail.bb.9.v5",results/proto-data-tail-20261014-01
+%data_push_tail.bb.9.v7,"icmp eq i64 %data_push_tail.bb.9.v6, 0",results/proto-data-tail-20261014-01
+%data_push_tail.bb.10.v1,ptrtoint ptr %data_push_tail.bb.1.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.10.v2,"call i64 @probe_read(i64 %data_push_tail.bb.10.v1, i64 8, i64 0, i64 1)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.10.v3,"icmp eq i64 %data_push_tail.bb.10.v2, %data_push_tail.bb.3.v1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.11.v1,ptrtoint ptr %data_push_tail.bb.1.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.11.v2,"call i64 @probe_cas(i64 %data_push_tail.bb.11.v1, i64 %data_push_tail.bb.3.v1, i64 %desc_read.exit.v1)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.11.v3,"icmp eq i64 %data_push_tail.bb.11.v2, %data_push_tail.bb.3.v1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v0,"phi i64 [ %data_push_tail.bb.10.v2, %data_push_tail.bb.10 ], [ %data_push_tail.bb.11.v2, %data_push_tail.bb.11 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v1,"xor i64 %data_push_tail.bb.13.v0, -1",results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v2,"add i64 %data_push_tail.bb.13.v1, %capture.v4",results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v3,ptrtoint ptr %data_push_tail.bb.0.v0 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v4,"call i64 @probe_read(i64 %data_push_tail.bb.13.v3, i64 4, i64 0, i64 0)",results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v5,trunc i64 %data_push_tail.bb.13.v4 to i32,results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v6,zext nneg i32 %data_push_tail.bb.13.v5 to i64,results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v7,"lshr i64 %data_push_tail.bb.13.v2, %data_push_tail.bb.13.v6",results/proto-data-tail-20261014-01
+%data_push_tail.bb.13.v8,"icmp eq i64 %data_push_tail.bb.13.v7, 0",results/proto-data-tail-20261014-01
+%data_push_tail.bb.14.v0,"phi i1 [ true, %data_push_tail.bb.0 ], [ true, %data_push_tail.bb.1 ], [ false, %data_push_tail.bb.10 ], [ true, %data_push_tail.bb.13 ], [ true, %data_push_tail.bb.11 ]",results/proto-data-tail-20261014-01
+%data_push_tail.bb.14.v1,zext i1 %data_push_tail.bb.14.v0 to i64,results/proto-data-tail-20261014-01
