@@ -20,9 +20,34 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
   Function &owner=*loop.getHeader()->getParent();
   const auto &layout=owner.getParent()->getDataLayout();
   if (!hasMustProgress(&loop) || !owner.hasFnAttribute(Attribute::NoSync) ||
-      !loop.getSubLoops().empty() || layout.getPointerSize(0)!=8 ||
-      layout.getIndexSizeInBits(0)!=64 || !loop.getLoopPredecessor() ||
-      !loop.getLoopLatch())return std::nullopt;
+      layout.getPointerSize(0)!=8 || layout.getIndexSizeInBits(0)!=64 ||
+      !loop.getLoopPredecessor() || !loop.getLoopLatch())return std::nullopt;
+  // An outer transition includes complete inner traversals. Each inner loop
+  // must have its own source progress/state proof before the outer header's
+  // state can determine the next transition.
+  for (Loop *child:loop.getSubLoops())
+    if (!finiteMemoryLoopStateBits(*child))return std::nullopt;
+  // Removing the proved natural backedges must leave one acyclic traversal.
+  // Otherwise an irreducible interior cycle has uncounted carried state.
+  DenseMap<BasicBlock *,Loop *> headers{{loop.getHeader(),&loop}};
+  SmallVector<Loop *,8> children(loop.getSubLoops().begin(),loop.getSubLoops().end());
+  while(!children.empty()) {
+    Loop *child=children.pop_back_val();headers.try_emplace(child->getHeader(),child);
+    append_range(children,child->getSubLoops());
+  }
+  SmallPtrSet<BasicBlock *,32> activeBlocks,finishedBlocks;
+  std::function<bool(BasicBlock *)> acyclic=[&](BasicBlock *block) {
+    if(finishedBlocks.contains(block))return true;
+    if(!activeBlocks.insert(block).second)return false;
+    for(BasicBlock *next:successors(block)) {
+      if(!loop.contains(next))continue;
+      auto known=headers.find(next);
+      if(known!=headers.end() && known->second->contains(block))continue;
+      if(!acyclic(next))return false;
+    }
+    activeBlocks.erase(block);finishedBlocks.insert(block);return true;
+  };
+  for(BasicBlock *block:loop.blocks())if(!acyclic(block))return std::nullopt;
   unsigned bits=0;
   for (PHINode &phi:loop.getHeader()->phis()) {
     unsigned width=phi.getType()->isPointerTy() && !phi.getType()->getPointerAddressSpace() ? 64 :
@@ -105,8 +130,18 @@ inline std::optional<unsigned> finiteMemoryLoopStateBits(llvm::Loop &loop) {
       for (Instruction &body:instructions(*callee))if (!inspect(body,actual))return false;
       return true;
     }
-    // No address conversion, allocation, freeze/nondeterministic value,
-    // synchronization, exception edges or otherwise opaque instructions.
+    // Integral address words remain deterministic state, without becoming
+    // capabilities. Writes through reconstructed addresses still need the
+    // existing fixed-cell proof; the verifier checks every eventual access.
+    if(auto *cast=dyn_cast<PtrToIntInst>(&instruction))
+      return !cast->getOperand(0)->getType()->getPointerAddressSpace() &&
+          !layout.isNonIntegralPointerType(cast->getOperand(0)->getType()) &&
+          cast->getType()->getIntegerBitWidth()<=64;
+    if(auto *cast=dyn_cast<IntToPtrInst>(&instruction))
+      return !cast->getAddressSpace() && !layout.isNonIntegralPointerType(cast->getType()) &&
+          cast->getOperand(0)->getType()->getIntegerBitWidth()<=64;
+    // No allocation, freeze/nondeterministic value, synchronization,
+    // exception edges or otherwise opaque instructions.
     return isa<PHINode>(instruction) || isa<BinaryOperator>(instruction) ||
         isa<TruncInst>(instruction) || isa<ZExtInst>(instruction) || isa<SExtInst>(instruction) ||
         isa<GetElementPtrInst>(instruction) || isa<ICmpInst>(instruction) ||
@@ -253,11 +288,8 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
       auto &loops=functions.getResult<LoopAnalysis>(function);
       auto sourceLoops=loops.getLoopsInPreorder();
       if(sourceLoops.empty())continue;
-      // Separate natural loops have disjoint iterator lifetimes. Nested
-      // loops still need their enclosing re-entry and saved-state proof.
-      if(llvm::any_of(sourceLoops,[](Loop *loop){return !loop->getSubLoops().empty();}))continue;
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
-      Plan plan{&function,{}};unsigned digits=0;bool supported=true;
+      Plan plan{&function,{}};unsigned digits=0;
       for(Loop *loop:sourceLoops) {
         if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
         // Keep the established single-loop periodic representation exact.
@@ -269,19 +301,19 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
         auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
         if(!bits || !edge || !edge->isConditional() ||
             edge->getSuccessor(0)!=loop->getHeader() && edge->getSuccessor(1)!=loop->getHeader()) {
-          supported=false;break;
+          continue;
         }
         if(loop->contains(edge->getSuccessor(edge->getSuccessor(0)==loop->getHeader() ? 1 : 0))) {
-          supported=false;break;
+          continue;
         }
-        if(*bits>24*23 || digits>24-(*bits+22)/23){supported=false;break;}
+        if(*bits>24*23 || digits>24-(*bits+22)/23)continue;
         digits+=(*bits+22)/23;
         plan.loops.emplace_back(loop->getHeader(),*bits);
       }
-      if(supported && !plan.loops.empty())plans.push_back(std::move(plan));
+      if(!plan.loops.empty())plans.push_back(std::move(plan));
     }
     bool changed=false;
-    for(auto &plan:plans)for(auto [header,bits]:plan.loops) {
+    for(auto &plan:plans)for(auto [header,bits]:llvm::reverse(plan.loops)) {
       auto &loops=functions.getResult<LoopAnalysis>(*plan.function);
       Loop *loop=loops.getLoopFor(header);
       if(!loop || loop->getHeader()!=header)continue;

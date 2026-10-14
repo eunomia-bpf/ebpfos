@@ -30,6 +30,16 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Independent and nested finite loops](../../experiments/u-imports/nested-source-loops-20261014/analysis.md)
+plan source bounds before mutation and lower children before parents. Each
+child must have its own finite-state proof, and removing known natural
+backedges must leave an acyclic traversal. Each loop has independent iterator
+storage and original entry/exit effects. A sibling without a proof stays
+unchanged. Integral address-word conversions are deterministic operations,
+without granting pointer capabilities or memory facts. The complete71-function
+comparison gains four bodies/full loads; allocator metadata nullability and
+unproved source traversals remain independent stops.
+
 [Ordinary reader calls and pointer returns](../../experiments/u-imports/finite-readers-20261014/analysis.md)
 retain finite-state source bounds after load outlining. One shared check of
 the actual ordinary reader body replaces dependence on its memory attributes;

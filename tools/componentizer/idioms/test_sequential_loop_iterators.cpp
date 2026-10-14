@@ -59,9 +59,11 @@ int main() {
     for(Instruction &instruction:instructions(*module->getFunction("owner")))
       if(auto *call=dyn_cast<CallBase>(&instruction);call && call->getCalledFunction() &&
           call->getCalledFunction()->getName()=="bpf_iter_num_new")++initializers;
-    bool passed=!verifyModule(*module,&errs()) && (variant ?
-        preserved.areAllPreserved() && before==after && !initializers :
-        !preserved.areAllPreserved() && initializers==12);
+    unsigned expected=variant==1 ? 0 : variant==0 || variant==5 ? 12 : 6;
+    bool passed=!verifyModule(*module,&errs()) && initializers==expected &&
+        (expected ? !preserved.areAllPreserved() : preserved.areAllPreserved() && before==after);
+    // Independent or nested proved loops retain separate lifetimes. A sibling
+    // refusal leaves only that source loop unchanged.
     // Each 64-bit loop has three digits: entry initialization3 plus carry
     // reinitialization0+1+2. Both loops retain their cross-loop SSA values.
     errors+=!passed;

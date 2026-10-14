@@ -1,5 +1,13 @@
 # Different cohorts and recipes were compared as one compiler delta
 
+The October14 [nested-loop comparison/CSV](../../experiments/u-imports/nested-source-loops-20261014/analysis.md)
+finds the recorded L1 directory changed in place: its image hash differs and
+`vmlinux` disappears during the paired compiler run. The BTF parse failures
+supply no verifier result. Both arms are retyped against a retained published
+image and all76 pairs get fresh KVM checks. No old-image receipt is reused;
+source, BTF and images remain read in place. The initial failures and image
+readback remain compressed, with no new product identity gate.
+
 Counts from different images, compiler recipes, root sets or workload windows cannot be treated as the effect of one lowering rule.
 
 ## What happened
