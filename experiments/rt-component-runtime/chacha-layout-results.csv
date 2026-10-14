@@ -1,0 +1,5 @@
+run,mode,loads,closes,publications,requests,source_blocks,source_permutations,held_calls,refusals,rollbacks,failures
+rt-chacha-layout-20261014-01,native,9,9,9,152,304,304,8,109,8,0
+rt-chacha-layout-20261014-01,compiled,9,9,9,152,304,304,8,109,8,0
+rt-chacha-layout-regression-20261014-01,native,9,9,9,144,288,288,8,49,8,0
+rt-chacha-layout-regression-20261014-01,compiled,9,9,9,144,288,288,8,49,8,0

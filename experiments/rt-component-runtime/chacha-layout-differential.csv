@@ -1,0 +1,28 @@
+check,rows,result
+rt-chacha-layout-20261014-01 cases.csv,152,equal complete native/eBPF histories
+rt-chacha-layout-20261014-01 ownership.csv,94,equal complete native/eBPF histories
+rt-chacha-layout-20261014-01 held.csv,8,equal complete native/eBPF histories
+rt-chacha-layout-20261014-01 verdict.csv,1,equal complete native/eBPF histories
+rt-chacha-layout-20261014-01 migrations.csv,94,equal complete native/eBPF histories
+rt-chacha-layout-20261014-01 native counters,152,continuous full source operations; one unsigned wrap; exact current-state progress
+rt-chacha-layout-20261014-01 native migration,94,"complete bytes; cancellation, four refused inverses, current-state retry and atomic entry publication"
+rt-chacha-layout-20261014-01 compiled counters,152,continuous full source operations; one unsigned wrap; exact current-state progress
+rt-chacha-layout-20261014-01 compiled migration,94,"complete bytes; cancellation, four refused inverses, current-state retry and atomic entry publication"
+rt-chacha-layout-regression-20261014-01 cases.csv,144,equal complete native/eBPF histories
+rt-chacha-layout-regression-20261014-01 ownership.csv,34,equal complete native/eBPF histories
+rt-chacha-layout-regression-20261014-01 held.csv,8,equal complete native/eBPF histories
+rt-chacha-layout-regression-20261014-01 verdict.csv,1,equal complete native/eBPF histories
+rt-chacha-layout-regression-20261014-01 native counters,144,continuous full source operations; one unsigned wrap; exact current-state progress
+rt-chacha-layout-regression-20261014-01 compiled counters,144,continuous full source operations; one unsigned wrap; exact current-state progress
+preceding cases.csv,144,fresh regression equals retained complete preceding workflow
+preceding ownership.csv,34,fresh regression equals retained complete preceding workflow
+preceding held.csv,8,fresh regression equals retained complete preceding workflow
+preceding verdict.csv,1,fresh regression equals retained complete preceding workflow
+preceding v1.o,1,unchanged complete preceding executable sections
+preceding v2.o,1,unchanged complete preceding executable sections
+preceding component1.o,2,unchanged complete preceding executable sections
+preceding component2.o,2,unchanged complete preceding executable sections
+preceding manager.o,2,unchanged complete preceding executable sections
+layout v1.o,1,unchanged complete original Linux provider executable sections
+layout v2.o,1,unchanged complete original Linux provider executable sections
+BTF migration and actual objects,2,actual owned layout versions equal generated forward/reverse plan; callable ABI stays fixed

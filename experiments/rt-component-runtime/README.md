@@ -1816,3 +1816,24 @@ layout and WK's pending open-boundary total remain open.
 python3 experiments/rt-component-runtime/run_chacha.py --out results/NEW-RUN
 python3 experiments/rt-component-runtime/extract_chacha.py --run results/NEW-RUN --failed results/rt-chacha-group-20261014-01
 ```
+
+## ChaCha owned-container layout and rollback
+
+`run_chacha.py --layout` changes the owned container from 64 to 72 bytes,
+placing its unchanged Linux state behind an eight-byte reserved prefix. The
+existing BTF generator emits both copies and refuses a nonzero reverse prefix.
+Compiled C drains the entire two-block request, copies current state, and
+publishes both entry registrations with the new layout. Cancellation and a
+failed second registration preserve the active graph and completed source work.
+
+[Analysis and nineteen CSVs](chacha-layout-analysis.md) retain four passing KVM
+guests: 152 requests and eight layout switches per layout guest, plus the
+unchanged preceding-switch regression. Native/eBPF output and complete state
+histories match. The original Linux type/body layouts stay unchanged; real
+Linux object discovery and live routing remain open.
+
+```sh
+python3 experiments/rt-component-runtime/run_chacha.py --layout --out results/NEW-LAYOUT
+python3 experiments/rt-component-runtime/run_chacha.py --out results/NEW-REGRESSION
+python3 experiments/rt-component-runtime/extract_chacha_layout.py --run results/NEW-LAYOUT --regression results/NEW-REGRESSION
+```
