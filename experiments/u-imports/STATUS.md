@@ -1,5 +1,13 @@
 # U — generic effect compiler rules
 
+[Separate loops/CSV](sequential-loop-group-20261014/analysis.md): the same71-function
+group gains1 additional body and full load, thermal_thresholds_handle12239,
+with three real read helpers independently checked.70 byte-identical pairs
+reuse exact prior KVM receipts; all71 authority tables stay exact.6 selection
+controls,33 source controls, existing callback suite and2048 separate-native
+records pass. Two steps total4 bodies/3 full loads; WK pending, annotations+0/total1.
+Allocator closures still reject nullable md_blocks arithmetic682/877432 and63/60.
+
 [BusyBox loop group/CSV](busybox-loop-group-20261014/analysis.md): U greedy_80 share189;
 largest group71 infinite-loop failures checked together with real callees.
 Read-only multi-value state bounds gain3 named bodies and2 complete loads.

@@ -154,7 +154,7 @@ def readback():
       if not p:out[arm]={'compiled':r['arms'][arm]['compiled'],'checked':False};continue
       measured=json.load(gzip.open(p,'rt'));v=gzip.open(p.with_name(p.name.replace('.json.gz','.verifier.gz')),'rt').read();lib=gzip.open(p.with_name('retry-verbose-caller.load.log.gz' if p.name.startswith('retry-verbose') else p.name.replace('.json.gz','.load.log.gz')),'rt').read()
       checks=verdicts(v,measured['rc']!=0,verifier_failure);own=next((c for c in checks if c['function']==r['function']),None)
-      failure,insn=verifier_failure(v or lib)
+      failure,insn=('',None) if measured['rc']==0 else verifier_failure(v or lib)
       out[arm]=dict(compiled=True,checked=True,rc=measured['rc'],log_full=measured['verifier_log_full'],own=own['verdict'] if own else 'not_checked',failure=failure,cause=classify(failure),checks=checks)
       out[arm]['own_failure']=own.get('message','') if own else ''
      rows.append(out)

@@ -30,6 +30,14 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
+[Separate source loops](../../experiments/u-imports/sequential-loop-group-20261014/analysis.md)
+are planned together before generated calls change source memory attributes.
+Every unbounded loop must have its own complete-state bound; nested or
+unproved loops withhold this shape. Each loop retains its source effects,
+private iterator lifetime and outside cleanup. The same71-function group gains
+one additional complete load, thermal_thresholds_handle; unchanged artifacts
+reuse exact KVM receipts. No execution cap or memory contract is added.
+
 [Read-only carried state](../../experiments/u-imports/busybox-loop-group-20261014/analysis.md)
 extends the same complete-state proof to multiple integer or pointer PHIs.
 The source must already promise progress and nonsynchronization; ordinary

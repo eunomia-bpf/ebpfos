@@ -236,26 +236,51 @@ struct FiniteMemoryLoopIterators : llvm::PassInfoMixin<FiniteMemoryLoopIterators
   llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
     using namespace llvm;
     auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
-    SmallVector<std::pair<Function *,unsigned>,8> plans;
+    struct Plan {
+      Function *function;
+      SmallVector<std::pair<BasicBlock *,unsigned>,4> loops;
+    };
+    SmallVector<Plan,8> plans;
     for(Function &function:module) {
       if(function.isDeclaration())continue;
       auto &loops=functions.getResult<LoopAnalysis>(function);
-      // Keep overlapping iterator lifetimes and enclosing-loop re-entry out
-      // of this first generic shape. Unselected functions stay unchanged.
-      if(loops.getLoopsInPreorder().size()!=1)continue;
-      Loop *loop=loops.getLoopsInPreorder().front();
+      auto sourceLoops=loops.getLoopsInPreorder();
+      if(sourceLoops.empty())continue;
+      // Separate natural loops have disjoint iterator lifetimes. Nested
+      // loops still need their enclosing re-entry and saved-state proof.
+      if(llvm::any_of(sourceLoops,[](Loop *loop){return !loop->getSubLoops().empty();}))continue;
       auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
-      if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
-      // Keep the established single-counter read-only representation exact.
-      if(periodicReadLoopBound(*loop))continue;
-      if(auto bits=finiteMemoryLoopStateBits(*loop))plans.emplace_back(&function,*bits);
+      Plan plan{&function,{}};unsigned digits=0;bool supported=true;
+      for(Loop *loop:sourceLoops) {
+        if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)))continue;
+        // Keep the established single-loop periodic representation exact.
+        // In a multi-loop function, plan all unbounded source loops before
+        // iterator calls change the function's memory attributes.
+        if(sourceLoops.size()==1 && periodicReadLoopBound(*loop))continue;
+        auto bits=finiteMemoryLoopStateBits(*loop);
+        auto *latch=loop->getLoopLatch();
+        auto *edge=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
+        if(!bits || !edge || !edge->isConditional() ||
+            edge->getSuccessor(0)!=loop->getHeader() && edge->getSuccessor(1)!=loop->getHeader()) {
+          supported=false;break;
+        }
+        if(loop->contains(edge->getSuccessor(edge->getSuccessor(0)==loop->getHeader() ? 1 : 0))) {
+          supported=false;break;
+        }
+        if(*bits>24*23 || digits>24-(*bits+22)/23){supported=false;break;}
+        digits+=(*bits+22)/23;
+        plan.loops.emplace_back(loop->getHeader(),*bits);
+      }
+      if(supported && !plan.loops.empty())plans.push_back(std::move(plan));
     }
     bool changed=false;
-    for(auto [function,bits]:plans) {
-      auto &loops=functions.getResult<LoopAnalysis>(*function);
-      changed|=lower(*function,*loops.getLoopsInPreorder().front(),bits,
-          functions.getResult<DominatorTreeAnalysis>(*function),loops);
-      functions.invalidate(*function,PreservedAnalyses::none());
+    for(auto &plan:plans)for(auto [header,bits]:plan.loops) {
+      auto &loops=functions.getResult<LoopAnalysis>(*plan.function);
+      Loop *loop=loops.getLoopFor(header);
+      if(!loop || loop->getHeader()!=header)continue;
+      changed|=lower(*plan.function,*loop,bits,
+          functions.getResult<DominatorTreeAnalysis>(*plan.function),loops);
+      functions.invalidate(*plan.function,PreservedAnalyses::none());
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
