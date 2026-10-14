@@ -18,6 +18,15 @@ and the CSV separates them from the corrected checks. All are host diagnostics.
 
 ## Root cause
 
+The [October 14 scalar-group check/CSV](../../experiments/v-verifier/SOURCE-SLOT-READ-SLICES-20261014.md)
+recurs when reading cached WK verdicts: resolving their origin load IDs against
+the active inventory recovers only 18 of 124 requested roots. Those cache
+origins span older prepared modules. Reading each log's actual global root
+(including its existing encoded source name) recovers all 124. Both attempts
+remain in `results/v-scalar-access-group-20261014/source-checks.tar.gz`;
+the subsequent scoped run retains named source members and real callees.
+This is a readback correction, not an admission gain.
+
 On 2026-10-11 the same mistake recurred while inspecting CLI/STI failures:
 WK IDs 1216/1234/20722 selected `arch_install_hw_breakpoint`,
 `recalibrate_cpu_khz` and `seq_buf_print_seq` in the original canonical IR.

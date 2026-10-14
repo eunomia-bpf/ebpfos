@@ -1,6 +1,21 @@
 typedef unsigned long word;
 struct bytes { unsigned char data[16]; const void *marker; };
 struct list_head { struct list_head *next,*prev; };
+#ifdef RECORD_SLOT_READERS
+struct read_slot { word guard; const word *value; };
+__attribute__((noinline)) word observe_slot_identity(const struct read_slot *slot) {
+ asm volatile("" : : "r"(slot) : "memory");
+ return slot!=0;
+}
+__attribute__((noinline)) void update_slot_guard(struct read_slot *slot,word value) {
+ slot->guard=value;
+}
+__attribute__((noinline)) word read_slot_with_parent_effect(struct read_slot *slot,word value) {
+ update_slot_guard(slot,value);
+ word identity=observe_slot_identity(slot);
+ return (slot->value ? *(const volatile word *)slot->value : 7)^identity;
+}
+#endif
 #ifdef RECORD_STORED_ADDRESS
 struct address_word { word value,address; };
 __attribute__((noinline)) word store_address_bits(struct address_word *object) {
@@ -80,8 +95,15 @@ __attribute__((noinline)) word observe_bytes(word a,word b) {
  second.next=&first; second.prev=&first;
  word output;
  word links=read_link_with_output(&first,&output);
-#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS) || defined(RECORD_STORED_ADDRESS)
+#if defined(RECORD_CONTAINER_READ) || defined(RECORD_LATE_ATOMIC) || defined(RECORD_PATH_ACCESS) || defined(RECORD_STORED_ADDRESS) || defined(RECORD_SLOT_READERS)
  word result=fold_bytes(&bytes[0])^(fold_bytes(&bytes[1])*129)^links^(output*129);
+#ifdef RECORD_SLOT_READERS
+ word first_value=a*257,second_value=b*65537;
+ struct read_slot slot={0,(a&1) ? &first_value : &second_value};
+ result^=read_slot_with_parent_effect(&slot,b)^(slot.guard*8191);
+ slot.value=0;
+ result^=read_slot_with_parent_effect(&slot,a)^(slot.guard*65537);
+#endif
 #ifdef RECORD_CONTAINER_READ
  struct rb_root_cached cached;
  cached.rb_root.rb_node=(struct rb_node *)((a&255)+1);

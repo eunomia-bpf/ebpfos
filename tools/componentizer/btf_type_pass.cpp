@@ -5,6 +5,7 @@
 #include "whole_kernel/btf_function_names.h"
 #include "btf_object_layout.h"
 #include "debug_linkage.h"
+#include "component_link/promoted_pointer_debug.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
@@ -2479,6 +2480,7 @@ static unsigned readonlyChains(Module &module) {
   if (!Triple(module.getTargetTriple()).isBPF() ||
       module.getDataLayout().getPointerSizeInBits(0)!=64)return 0;
   SmallPtrSet<LoadInst *,32> selected;
+  component_link::PointerSourceDescriptions pointerSources(module);
   auto unqualified=[](DIType *type) {
     while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
       if (!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
@@ -2590,6 +2592,36 @@ static unsigned readonlyChains(Module &module) {
       if(ebpfos::chainReads(*load,function,reads)) {
         selected.insert(load);selected.insert(reads.begin(),reads.end());
       }
+    }
+    // A declared unowned pointer slot can have a closed read-only consumer
+    // even when the parent also has unrelated writes or output observations.
+    // Keep the original slot load and its incoming storage obligations. Only
+    // its complete read slice uses the existing independently checked reader;
+    // no loaded representation becomes a trusted or writable pointer.
+    auto ordinarySlot=[&](LoadInst &load) {
+      if(load.isAtomic() || !load.getType()->isPointerTy() ||
+          load.getType()->getPointerAddressSpace())return false;
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(unqualified(pointerSources.loadedPointer(load)));
+      return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+          pointer->getSizeInBits()==64 && !pointer->getDWARFAddressSpace() &&
+          pointer->getAnnotations().empty() && ImageTypes::pointerTags(pointer).empty() &&
+          (ebpfos::readonlySourcePointee(pointer->getBaseType()) ||
+           (isa_and_nonnull<DISubroutineType>(unqualified(pointer->getBaseType())) &&
+            ebpfos::numericPointerRead(load)));
+    };
+    for(Instruction &instruction:instructions(function)) {
+      auto *load=dyn_cast<LoadInst>(&instruction);
+      if(!load || !ordinarySlot(*load))continue;
+      auto *root=dyn_cast<Argument>(getUnderlyingObject(load->getPointerOperand()));
+      if(root && function.getAttributes().hasParamAttr(root->getArgNo(),"ebpfos.typed.object"))continue;
+      SmallVector<LoadInst *,8> reads;
+      if(!ebpfos::chainReads(*load,function,reads) ||
+          !all_of(reads,[&](LoadInst *read) {
+            return !read->getType()->isPointerTy() ?
+                !(read->getType()->isIntegerTy(64) && ebpfos::integerAddressUse(*read)) :
+                ordinarySlot(*read);
+          }))continue;
+      selected.insert(reads.begin(),reads.end());
     }
     // Indexed numeric global storage needs no pointee capability. Keep its
     // original GEP and check only the scalar read through the ordinary ABI.

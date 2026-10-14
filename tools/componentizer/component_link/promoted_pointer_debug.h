@@ -245,6 +245,12 @@ class PointerSourceDescriptions {
   }
 public:
   explicit PointerSourceDescriptions(llvm::Module &source) : module(source) {}
+  // Recover a loaded pointer's declared source slot, including its qualifiers.
+  // This describes representation and layout only, never pointee authority.
+  llvm::DIType *loadedPointer(llvm::LoadInst &load) {
+    llvm::SmallPtrSet<llvm::Value *,16> active;
+    return loadedType(&load,active);
+  }
   llvm::DIType *incoming(llvm::Argument &argument) {
     llvm::SmallPtrSet<llvm::Value *, 16> active{&argument};
     return incoming(argument, active);

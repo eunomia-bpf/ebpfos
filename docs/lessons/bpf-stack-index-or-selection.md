@@ -53,6 +53,15 @@ the remaining verifier work, and fixture agreement cannot substitute for it.
 
 ## Root cause
 
+The [October 14 pointer-slot control/CSV](../../experiments/v-verifier/SOURCE-SLOT-READ-SLICES-20261014.md)
+hits the same trap when constructing `&values[a & 1]`: LLVM emits stack
+pointer OR, and KVM rejects `R9 bitwise operator |= on pointer prohibited`
+before any BPF cases run. The native arm completes 2,048 cases. Using two
+separately declared source pointees and selecting between them preserves the
+read-slice question and passes 2,048 separate native/BPF pairs. Both attempts
+are retained in `results/v-scalar-access-group-20261014/differential*/`;
+this control adjustment supplies no general pointer-OR compiler repair.
+
 The [2026-10-11 pointer-predicate regression/CSVs](../../experiments/v-verifier/POINTER-PREDICATES-20261011.md)
 extends this instruction-selection trap beyond aligned addresses. WK `020934`
 lost `bpf_prog_load_check_attach`: its IR combines two pointer-null comparisons,
