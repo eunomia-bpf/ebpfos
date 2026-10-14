@@ -4,6 +4,22 @@ Existing generated output is not necessarily a completed build product. Reusing 
 
 ## What happened
 
+The [October 14 selected-image recovery/CSV](../history/wk-runs/wk-20261014T025937Z-input-retirement.md)
+finds a different stale producer: P's original image used SC's scalar-contract
+archive, whereas the first reconstruction used the older CR4 archive. The
+retained scalar archive identifies two retired generic BTF/verifier objects;
+they are rebuilt from the recorded SC pin while original common objects are
+reused in place. Recreating the owned thin archive with `llvm-ar ... r ...`
+does not delete members omitted from the new list: it keeps the two old
+objects alongside their replacements, growing 1,046 expected members to
+1,048. LLD rejects duplicate `bpf_subprog_is_global` and other definitions
+before any KVM call. Removing only that generated archive before recreation
+produces the exact 1,046-member list. Failed and corrected membership tables,
+commands and linker diagnostics remain compressed under
+`results/wk-20261014T025937Z/selected-image-relink/scalar-archive-recovery/`.
+An exact member list is still not an exact image: the existing final image/ELF
+comparisons remain necessary before the frozen checkpoint can resume.
+
 The [2026-06-13 attach-ABI report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-13-namei-ext-attach-abi-hardening.md) states that an interrupted incremental build left vmlinux.o unusable. Removing that experiment’s generated kernel output and rebuilding its committed configuration repaired the build. The image target also gained dependencies on touched source/UAPI files so it could not reuse a stale bzImage. The subsequent scoped KVM result was `results/phase1/20260613T180909Z-d82e6c0b/`; this collection did not rebuild it.
 
 The 2026-10-04 [e2812a88 atomic-gate comparison](https://github.com/eunomia-bpf/ebpfos/commit/e2812a88) exposed a completed but stale object: restoring old source timestamps let Kbuild reuse the earlier spinlock gate in the image labelled atomic. The [S record](https://github.com/eunomia-bpf/ebpfos/blob/e2812a88/experiments/s-composed-perf/README.md#twenty-five-providers-atomic-acquisition-gate) retains the invalid result under `results/s-composed-perf-20261004/twentyfive-atomic-gate-stale-build/INVALID-COMPARISON.txt`. Refreshing the owned small L1 source directory and copying the private gate header plus all three consumers rebuilt the intended variant. Compiled BTF showed the 32-byte atomic layout rather than the 40-byte spinlock layout; disassembly showed `lock cmpxchg` rather than the IRQ-saving lock call. The corrected final ABBA guest logs and drain checks are in `twentyfive-atomic-gate-final/` and `twentyfive-atomic-gate-final-drain/`. Incremental reuse stayed in one owned build directory; no canonical IR or image copy was required. The corrected ordinary routing gain did not establish a BusyBox speedup, and IRQ fixture admission remained unvalidated.
