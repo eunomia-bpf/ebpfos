@@ -1,0 +1,25 @@
+kind,name,value
+group,censused BusyBox roots,11
+group,censused calls,32
+group,affected roots,3
+binding,new native format entries,7
+compile,before,1
+compile,after,1
+compile,newly compiled,0
+compile,losses,0
+admission,new Linux admission,WK pending
+registration,IDs,1595
+registration,return,0
+btf,old graphs unchanged,1588
+native,original functions unchanged,301
+host,return/store comparisons,8192
+host,differences,0
+host,refusal controls,8
+host,mismatch controls,8
+execution,programs/original native entries,0
+identity,image SHA256,742338bb8476bac7d636ec31da96e6b6f39db45bc2b290ec7f9db9b41e5df5c8
+identity,kernel,215e4ffe8
+load,string-valid,0
+load,string-invalid,-13
+load,store-valid,0
+load,store-invalid,-22

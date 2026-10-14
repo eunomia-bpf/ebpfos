@@ -1,0 +1,4 @@
+function,before_compiled,after_compiled,before_slots,after_slots,rewritten_calls,remaining_stop
+psmouse_pre_receive_byte,1,1,112,99,1,
+ps2pp_detect,0,0,,,0,LLVM ERROR: native-set ps2pp_cmd: source ABI differs from matching-image FUNC_PROTO
+trackpoint_detect,0,0,,,0,LLVM ERROR: native-set trackpoint_sync: source ABI differs from matching-image FUNC_PROTO

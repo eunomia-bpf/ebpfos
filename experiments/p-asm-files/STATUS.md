@@ -4,6 +4,13 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Fixed-prefix formatted calls/CSVs](formatted-prefix-20261014.md): 11 BusyBox
+roots censused,3 affected;7 new native bindings, compilation1→1/losses0,
+admission WK pending. Generic8,192 host pairs match; KVM1,595 IDs/register0,
+existing load controls0/−13 and0/−22. WK next
+`.build/p-formatted-prefix-20261014/image-final`, `formatted-prefix-20261014.def`.
+V keeps nullable string prefixes and ps2pp_cmd/trackpoint_sync ABI; SC indirects.
+
 [Unified P/V native bindings/CSVs](unified-native-20261014.md): 37 affected
 BusyBox callers;11 scalar-record exports and25 format bindings in one image.
 Paired compilation13→28, gain15/loss0; Linux admission WK pending. KVM1,588

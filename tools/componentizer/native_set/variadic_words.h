@@ -153,14 +153,15 @@ inline VariadicWords recoverVariadicWords(llvm::CallInst &call) {
     } else return refuse("non-word variadic argument");
   }
   result.arguments = std::move(values);
-  if (result.fixed != 1 || !result.arguments[0]->getType()->isPointerTy())
-    return refuse("not a single-format C interface");
-  auto *formatGlobal = dyn_cast<GlobalVariable>(getUnderlyingObject(result.arguments[0]));
+  unsigned formatIndex = result.fixed - 1;
+  if (!result.arguments[formatIndex]->getType()->isPointerTy())
+    return refuse("last fixed argument is not a format pointer");
+  auto *formatGlobal = dyn_cast<GlobalVariable>(getUnderlyingObject(result.arguments[formatIndex]));
   auto *formatData = formatGlobal && formatGlobal->hasInitializer() ?
       dyn_cast<ConstantDataArray>(formatGlobal->getInitializer()) : nullptr;
   llvm::StringRef format;
   if (!formatGlobal || !formatGlobal->isConstant() || !formatData || !formatData->isCString() ||
-      !getConstantStringInfo(result.arguments[0], format)) return refuse("format is not a literal C string");
+      !getConstantStringInfo(result.arguments[formatIndex], format)) return refuse("format is not a literal C string");
   result.format = format.str();
   if (!variadicFormatMatches(format, result.profile)) return refuse("format requires another argument contract");
   return result;

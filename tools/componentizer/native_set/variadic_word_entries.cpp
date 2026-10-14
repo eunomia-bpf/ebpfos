@@ -97,8 +97,14 @@ int main(int argc, char **argv) {
   auto *string = variadicStringType(types, original->arg_size());
   std::ofstream fragment(argv[7]); if (!fragment) report_fatal_error("cannot write fragment");
   json::Array rows;
-  if (original->arg_size()!=1 || !string || !original->getReturnType()->isIntegerTy())
-    report_fatal_error("formatted entry requires one char-pointer argument and integer return");
+  if (!string || (!original->getReturnType()->isIntegerTy() &&
+                  !original->getReturnType()->isVoidTy()) ||
+      original->hasFnAttribute(Attribute::NoReturn))
+    report_fatal_error("formatted entry requires a final char format and integer or void return");
+  unsigned formatIndex = original->arg_size() - 1;
+  for (unsigned i = 0; i < formatIndex; ++i)
+    if (variadicStringType(types, i + 1))
+      report_fatal_error("char-pointer prefix requires its source buffer contract");
   for (const auto &item : profiles) {
     const auto &profile=item.first; const auto &format=item.second;
     if (profile.find_first_not_of("ws") != std::string::npos ||
@@ -133,8 +139,9 @@ int main(int argc, char **argv) {
     SmallVector<Value *> arguments;
     for (Argument &argument : helper->args()) {
       unsigned index=argument.getArgNo();
-      std::string name=index==0 ? "format__str" :
-          (profile[index-1]=='s' ? "text"+std::to_string(index)+"__str" : "word"+std::to_string(index));
+      std::string name=index==formatIndex ? "format__str" : index<original->arg_size() ?
+          "fixed"+std::to_string(index) :
+          (profile[index-original->arg_size()]=='s' ? "text"+std::to_string(index)+"__str" : "word"+std::to_string(index));
       argument.setName(name); arguments.push_back(&argument);
       auto *variable=debug.createParameterVariable(named,name,index+1,scope->getFile(),
           scope->getLine(),cast<DIType>(descriptions[index+1]),true);
@@ -143,7 +150,7 @@ int main(int argc, char **argv) {
     }
     auto *invalid=BasicBlock::Create(context,"invalid-format",helper);
     for (unsigned i=0; i<=format.size(); ++i) {
-      auto *value=builder.CreateLoad(builder.getInt8Ty(),builder.CreateConstGEP1_64(builder.getInt8Ty(),helper->getArg(0),i));
+      auto *value=builder.CreateLoad(builder.getInt8Ty(),builder.CreateConstGEP1_64(builder.getInt8Ty(),helper->getArg(formatIndex),i));
       auto *valid=BasicBlock::Create(context,"format-byte",helper);
       builder.CreateCondBr(builder.CreateICmpEQ(value,builder.getInt8(i<format.size() ? (unsigned char)format[i] : 0)),valid,invalid);
       builder.SetInsertPoint(valid);
@@ -153,7 +160,9 @@ int main(int argc, char **argv) {
         original->getAttributes().getRetAttrs(), attributes));
     if (original->hasFnAttribute(Attribute::NoReturn)) builder.CreateUnreachable();
     else if (original->getReturnType()->isVoidTy()) builder.CreateRetVoid(); else builder.CreateRet(call);
-    builder.SetInsertPoint(invalid); builder.CreateRet(ConstantInt::getSigned(original->getReturnType(),-22));
+    builder.SetInsertPoint(invalid);
+    if (original->getReturnType()->isVoidTy()) builder.CreateRetVoid();
+    else builder.CreateRet(ConstantInt::getSigned(original->getReturnType(),-22));
     fragment << "NATIVE_FUNCTION(\"" << source << "\", " << native << ", 0)\n";
     rows.push_back(json::Object{{"source", source}, {"native", native}, {"profile", profile}, {"format", format}, {"arguments", unsigned(arguments.size())}});
   }

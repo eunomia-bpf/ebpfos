@@ -1,0 +1,45 @@
+caller,callee,fixed,profile,format,new_binding,remaining_reason
+ps2pp_detect,__ebpfos_direct_varargs__dev_warn,2,w,"logips2pp: Detected unknown Logitech mouse model %d
+",1,
+ps2pp_detect,__ebpfos_direct_varargs__dev_err,2,w,"logips2pp: failed to create smartscroll sysfs attribute, error: %d
+",1,
+__fs_parse,__ebpfos_direct_varargs_logfc,4,,,0,variadic pointer is not a constant C string
+__fs_parse,__ebpfos_direct_varargs_logfc,4,,,0,variadic pointer is not a constant C string
+override_release,__ebpfos_direct_varargs_scnprintf,3,w,,0,variadic pointer is not a constant C string
+proc_self_get_link,__ebpfos_direct_varargs_sprintf,2,w,%u,0,buffer prefix needs source extent contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,Turning off swap in unprivileged tmpfs mounts unsupported,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,Quotas in unprivileged tmpfs mounts are unsupported,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,Quotas in unprivileged tmpfs mounts are unsupported,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,Quotas in unprivileged tmpfs mounts are unsupported,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,User quota block hardlimit too large.,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,Group quota block hardlimit too large.,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,User quota inode hardlimit too large.,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,Group quota inode hardlimit too large.,0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,"tmpfs: Kernel not built with CONFIG_UNICODE
+",0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,"tmpfs: Kernel not built with CONFIG_UNICODE
+",0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,"tmpfs: Kernel not built with CONFIG_UNICODE
+",0,char-pointer prefix needs nullable/string contract
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,,0,variadic pointer is not a constant C string
+shmem_parse_one,__ebpfos_direct_varargs_logfc,4,,,0,variadic pointer is not a constant C string
+vfs_parse_fs_param_source,__ebpfos_direct_varargs_logfc,4,,Non-string source,0,char-pointer prefix needs nullable/string contract
+vfs_parse_fs_param_source,__ebpfos_direct_varargs_logfc,4,,Multiple sources,0,char-pointer prefix needs nullable/string contract
+do_new_mount,__ebpfos_direct_varargs_logfc,4,,Mount too revealing,0,char-pointer prefix needs nullable/string contract
+vfs_parse_fs_param,__ebpfos_direct_varargs_logfc,4,,"Unnamed parameter
+",0,char-pointer prefix needs nullable/string contract
+vfs_parse_fs_param,__ebpfos_direct_varargs_logfc,4,,,0,more than five physical C arguments
+do_exit,__ebpfos_direct_varargs_panic,1,w,"Attempted to kill init! exitcode=0x%08x
+",0,noreturn interface
+psmouse_pre_receive_byte,__ebpfos_direct_varargs__dev_warn,2,,,0,variadic pointer is not a constant C string
+psmouse_pre_receive_byte,__ebpfos_direct_varargs__dev_warn,2,w,"unknown OOB_DATA type: 0x%02x
+",1,
+trackpoint_detect,__ebpfos_direct_varargs__dev_warn,2,,"trackpoint: failed to get extended button data, assuming 3 buttons
+",1,
+trackpoint_detect,__ebpfos_direct_varargs__dev_warn,2,,"trackpoint: got 0 in extended button data, assuming 3 buttons
+",1,
+trackpoint_detect,__ebpfos_direct_varargs__dev_err,2,w,"trackpoint: failed to create sysfs attributes, error: %d
+",1,
+trackpoint_detect,__ebpfos_direct_varargs__dev_info,2,,,0,more than five physical C arguments
+trackpoint_detect,__ebpfos_direct_varargs__dev_warn,2,w,"trackpoint: Failed to enable doubletap: %d
+",1,

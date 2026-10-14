@@ -562,3 +562,5 @@ Console's own body admits, but its real strcmp callee then rejects a loop at341.
 All27 reader controls preserve these distinctions;2,048 separate-native pairs
 cover NULL and actual reads. Body success is separate from full-load/closure
 success. Raw: `results/v-console-regression-20261013/`.
+
+The [fixed-prefix formatted-call report/CSVs](../../experiments/p-asm-files/formatted-prefix-20261014.md) catches a real additional character pointer in `logfc`: the format is the last fixed formal, while an earlier pointer has its own nullable/string requirements. A C char-pointer spelling supplies neither extent nor nullability. The generic exporter refuses that prefix and buffer-writing/noreturn interfaces instead of granting a contract; it retains actual device pointer types in seven new entries. Eight refusal and eight mismatch controls,8,192 host result/store comparisons and compressed `logfc-export.log.gz` retain the evidence. Existing KVM load controls and registration do not establish new Linux body admission.

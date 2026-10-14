@@ -16,8 +16,10 @@ inline std::string variadicWordSource(const VariadicWords &words) {
 }
 inline llvm::DIType *variadicStringType(llvm::DITypeRefArray types, unsigned fixed) {
   using namespace llvm;
-  for (unsigned i = 1; i <= fixed && i < types.size(); ++i) {
-    auto *type = types[i];
+  // The format is the last fixed formal. An earlier char pointer can be a
+  // writable output buffer and cannot supply the string argument contract.
+  if (fixed && fixed < types.size()) {
+    auto *type = types[fixed];
     while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
       if (derived->getTag() == dwarf::DW_TAG_pointer_type) {
         type = derived->getBaseType();
@@ -28,7 +30,7 @@ inline llvm::DIType *variadicStringType(llvm::DITypeRefArray types, unsigned fix
           type = qualifier->getBaseType();
         }
         auto *basic = dyn_cast_or_null<DIBasicType>(type);
-        if (basic && basic->getName() == "char" && basic->getSizeInBits() == 8) return types[i];
+        if (basic && basic->getName() == "char" && basic->getSizeInBits() == 8) return types[fixed];
         break;
       }
       if (derived->getTag() != dwarf::DW_TAG_const_type &&
