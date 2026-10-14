@@ -332,3 +332,13 @@ choosing an object. Pass the exact retained absolute member paths for the
 whole ten-module group; the existing unique-match check then succeeds. Both
 attempts remain in `results/p-native-count-bulk-20261014/`. No guard is removed,
 canonical inputs are reused in place, and every original body stays unchanged.
+
+2026-10-14 recurrence: the ABI regression relinker borrows generated member
+paths directly in its thin archive. Before handoff, move those **generated
+outputs** to `.build` and rewrite only that owned archive’s references;
+canonical members stay in place. An initial rename across `/tmp` and the
+workspace fails `EXDEV`; a cross-filesystem move of the generated outputs
+repairs it. Compressed relocation evidence and the unchanged1,086-function
+member audit are in `results/p-regression-native-20261014/`, cited by the
+[recovery/CSVs](../../experiments/p-asm-files/native-unused-formals-20261014.md).
+The image hash and registration result stay unchanged.

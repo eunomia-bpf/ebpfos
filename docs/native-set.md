@@ -103,6 +103,16 @@ WK next scoped image: `.build/p-native-count-bulk-20261014/image`, with
 Seven affected roots retain ABI stops; V keeps the promoted byte/native
 pointer diagnostic and type/extent work. SC keeps indirect target closure.
 
+P’s [retained ABI regression recovery/CSVs](../experiments/p-asm-files/native-unused-formals-20261014.md)
+processes all nine interfaces behind20 WK compilation losses: four exports
+remove only formals with no executable uses; **12 affected BusyBox roots
+compile0 →12**, stock admission pending. Five interfaces remain refused.
+All1,086 original functions/declarations remain intact, and live contracts
+stay. One owned KVM boot registers **1,549 IDs, return0**. WK next image:
+`.build/p-regression-native-20261014/image`; definition
+`experiments/p-asm-files/native-unused-formals-20261014.def`. Prior mutex/count
+exports stay; V retains pointer/layout checks and SC indirect target closure.
+
 ## What it is
 
 - A declared list of Linux functions that stay as the original native code

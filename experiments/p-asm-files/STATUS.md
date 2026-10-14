@@ -33,6 +33,15 @@ No new compiler rule or entry differential. WK next image:
 Seven affected roots retain other ABI stops, including a promoted byte
 versus native pointer for V; SC keeps indirect sets. Availability **1,410 / 1,480** stays.
 
+[Retained ABI regression recovery/CSVs](native-unused-formals-20261014.md):
+9 interfaces behind20 BusyBox compilation losses processed together;4 native
+live-formal exports recover12/12 affected roots from0, admission WK pending.
+Five interfaces remain refused on8 roots. Original1086 functions/declarations
+stay intact;13 generic controls/4096 host comparisons and owned KVM1549-ID
+registration pass. WK image `.build/p-regression-native-20261014/image`,
+`native-unused-formals-20261014.def`; prior mutex/count exports kept.
+V owns live pointer/layout contracts; SC keeps indirect targets.
+
 [Original-source ABI retention/CSVs](native-body-retention-20261014.md): **25 new
 native entries**, **1,408 / 1,480 provided**, **72 unavailable**; 16 original
 units cover 39 distinct BusyBox paths. Generic ABI/BTF controls pass, one

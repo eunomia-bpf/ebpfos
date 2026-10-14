@@ -1,0 +1,18 @@
+metric,value
+WK_compilation_loss_roots,20
+interfaces_processed,9
+interfaces_exported,4
+interfaces_refused,5
+affected_BusyBox_roots,12
+baseline_compiled,0
+candidate_compiled,12
+newly_compiled,12
+own_body_admission,WK pending
+unchanged_original_functions_declarations,1086
+generic_controls,13
+generic_host_differential_cases,4096
+registry_IDs,1549
+registration_return,0
+entry_execution,False
+image_sha256,47d1931e89a356e7a79b31dbbb13a9d38df20759456201e02081ff2533407ce3
+source_compiler,e88632190d0d0abf938c19e14786871c1eba9e2e

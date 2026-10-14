@@ -1,0 +1,21 @@
+interface,function,export_status,reason,original_arguments,live_arguments,baseline_compiled,candidate_compiled,candidate_instructions,remaining_stage,remaining_message,own_body_admission
+flush_sigqueue_mask,__send_signal_locked,exported,,3,2,0,1,665,compiled,,unmeasured
+flush_sigqueue_mask,do_sigaction,exported,,3,2,0,1,114,compiled,,unmeasured
+__timekeeping_advance,update_wall_time,refused,no unused formals or more than five live registers,,,,,,not replayed: refused export,,unmeasured
+inherit_task_group,perf_event_init_task,exported,,6,4,0,1,153,compiled,,unmeasured
+shmem_get_folio_gfp,shmem_file_read_iter,refused,"live source mapping, register type or removed-argument contract is unsupported",,,,,,not replayed: refused export,,unmeasured
+shmem_get_folio_gfp,shmem_file_splice_read,refused,"live source mapping, register type or removed-argument contract is unsupported",,,,,,not replayed: refused export,,unmeasured
+shmem_get_folio_gfp,shmem_fault,refused,"live source mapping, register type or removed-argument contract is unsupported",,,,,,not replayed: refused export,,unmeasured
+pcpu_block_refresh_hint,pcpu_block_update_hint_alloc,refused,no unused formals or more than five live registers,,,,,,not replayed: refused export,,unmeasured
+preload_this_cpu_lock,alloc_vmap_area,refused,no unused formals or more than five live registers,,,,,,not replayed: refused export,,unmeasured
+__free_slab,free_slab,refused,"live source mapping, register type or removed-argument contract is unsupported",,,,,,not replayed: refused export,,unmeasured
+__free_slab,___slab_alloc,refused,"live source mapping, register type or removed-argument contract is unsupported",,,,,,not replayed: refused export,,unmeasured
+slab_alloc_node,__kmalloc_node_track_caller_noprof,exported,,6,3,0,1,195,compiled,,unmeasured
+slab_alloc_node,kmem_cache_alloc_noprof,exported,,6,3,0,1,19,compiled,,unmeasured
+slab_alloc_node,kmem_cache_alloc_node_noprof,exported,,6,3,0,1,19,compiled,,unmeasured
+slab_alloc_node,kmem_cache_alloc_lru_noprof,exported,,6,3,0,1,20,compiled,,unmeasured
+slab_alloc_node,__kmalloc_noprof,exported,,6,3,0,1,196,compiled,,unmeasured
+slab_alloc_node,__kmalloc_node_noprof,exported,,6,3,0,1,197,compiled,,unmeasured
+slab_alloc_node,__kmalloc_cache_noprof,exported,,6,3,0,1,27,compiled,,unmeasured
+slab_alloc_node,__kmalloc_cache_node_noprof,exported,,6,3,0,1,26,compiled,,unmeasured
+file_tty_write,redirected_tty_write,exported,,3,2,0,1,33,compiled,,unmeasured

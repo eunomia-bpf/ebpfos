@@ -514,3 +514,19 @@ private-slot obligation, alongside seven affected roots' remaining ABI stops.
 Twelve other roots newly compile, with admission still WK's measurement.
 Original native entry bodies need no per-entry execution or differential;
 the bulk preserves 1,430 original functions/declarations across ten modules.
+
+## Retained private formals versus optimized caller ABI (2026-10-14)
+
+WK’s [checkpoint](../history/wk-runs/wk-busybox-open-scope-20261014T065004Z-compiler-checkpoint.md)
+loses20 BusyBox compilations after original private C prototype retention:
+retaining an address prevents argument elimination even when the argument has
+no executable use. `slab_alloc_node` retains6 formals while source callers
+use3; eight roots share that first stop. The
+[bulk recovery/CSV](../../experiments/p-asm-files/native-unused-formals-20261014.md)
+projects only wholly unused native formals into ordinary C entries. It copies
+instructions, keeps live argument/return descriptions and attributes, and
+refuses removed LLVM/source or explicit contracts. It never supplies a guessed
+missing operand. Four exports recover12 frozen host compilations; five refuse,
+including live-pointer specialization and unmapped converted formals. Original
+1,086 functions/declarations and four BTF live arities check; registration-only
+KVM succeeds. Caller layout/extent and stock admission remain separate.
