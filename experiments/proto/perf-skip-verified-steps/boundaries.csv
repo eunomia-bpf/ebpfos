@@ -1,0 +1,2 @@
+phase,latch,header,condition,saved_addr_word,saved_size_word,saved_length_word,conservative_words,record_bytes,native_backedges,compiled_pending,resumption,raw
+1,perf_output_skip.bb.3,perf_output_skip.bb.1,remaining bytes after this iteration are nonzero,19,20,21,24,192,9678,9678,use saved address size remaining length; initial handle loads not repeated; page reload and source handle writes stay in each iteration,results/proto-perf-skip-20261014-02

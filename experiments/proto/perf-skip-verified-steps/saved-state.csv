@@ -1,0 +1,25 @@
+word,byte_offset,meaning,stored_values,raw
+0,0,handle argument,,results/proto-perf-skip-20261014-02
+1,8,requested unsigned 32-bit length,,results/proto-perf-skip-20261014-02
+2,16,unused,,results/proto-perf-skip-20261014-02
+3,24,unused,,results/proto-perf-skip-20261014-02
+4,32,phase 0 initial / 1 saved loop header / 2 complete,1; 2,results/proto-perf-skip-20261014-02
+5,40,source unsigned return,0,results/proto-perf-skip-20261014-02
+6,48,captured handle,%capture.v1,results/proto-perf-skip-20261014-02
+7,56,captured length,%capture.v4,results/proto-perf-skip-20261014-02
+8,64,zero-extended original length,reload word 7,results/proto-perf-skip-20261014-02
+9,72,handle size field address,%perf_output_skip.bb.0.v1,results/proto-perf-skip-20261014-02
+10,80,handle addr field address,%perf_output_skip.bb.0.v2,results/proto-perf-skip-20261014-02
+11,88,initial available size,%perf_output_skip.bb.0.v4,results/proto-perf-skip-20261014-02
+12,96,initial data address,%perf_output_skip.bb.0.v6,results/proto-perf-skip-20261014-02
+13,104,handle rb field address,%perf_output_skip.bb.0.v8,results/proto-perf-skip-20261014-02
+14,112,handle page field address,%perf_output_skip.bb.0.v9,results/proto-perf-skip-20261014-02
+15,120,remaining bytes after subtraction,%perf_output_skip.bb.1.v4,results/proto-perf-skip-20261014-02
+16,128,advanced data address before optional page turn,%perf_output_skip.bb.1.v5,results/proto-perf-skip-20261014-02
+17,136,reduced available size,%perf_output_skip.bb.1.v9,results/proto-perf-skip-20261014-02
+18,144,selected next-page address,%perf_output_skip.bb.2.v22,results/proto-perf-skip-20261014-02
+19,152,loop current address PHI,reload word 12; reload word 22,results/proto-perf-skip-20261014-02
+20,160,loop available size PHI,reload word 11; reload word 23,results/proto-perf-skip-20261014-02
+21,168,loop remaining length PHI,reload word 15; reload word 8,results/proto-perf-skip-20261014-02
+22,176,latch selected address PHI,reload word 16; reload word 18,results/proto-perf-skip-20261014-02
+23,184,latch selected size PHI,4096; reload word 17,results/proto-perf-skip-20261014-02

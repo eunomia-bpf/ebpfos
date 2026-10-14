@@ -1,0 +1,9 @@
+category,original_calls,compiled_comparisons,events,writes,page_turns,backedges,errors,raw
+zero_length,120,240,720,360,30,0,0,results/proto-perf-skip-20261014-02
+empty_initial_page,240,480,27000,16032,2622,2532,0,results/proto-perf-skip-20261014-02
+zero_length_empty_page,30,60,360,180,30,0,0,results/proto-perf-skip-20261014-02
+exact_current_page,126,252,1512,756,126,0,0,results/proto-perf-skip-20261014-02
+multiple_ring_wraps,264,528,87984,52656,8700,8664,0,results/proto-perf-skip-20261014-02
+one_page_ring,192,384,18060,10716,1740,1686,0,results/proto-perf-skip-20261014-02
+reverse_page_table,480,960,51390,30534,4974,4839,0,results/proto-perf-skip-20261014-02
+start_last_page,512,1024,52480,31168,5072,4928,0,results/proto-perf-skip-20261014-02

@@ -1,0 +1,4 @@
+quantum,load_rc,instructions,jit_bytes,map_bytes,record_bytes,spills,source_loops,remaining_loops,cuts,processed,limit,total_states,peak_states,max_states_per_insn,independently_verified_step,independently_verified_group,cases,events,writes,pending,maximum_pending,errors,rejection,raw
+0,-7,0,0,0,48,0,1,1,0,1000001,1000000,10026,10026,4,0,0,0,0,0,0,0,0,BPF program is too large. Processed 1000001 insn,results/proto-perf-skip-20261014-02
+1,0,257,1308,107552,192,18,1,0,1,440,1000000,30,30,3,1,0,960,102780,61068,9678,66,0,,results/proto-perf-skip-20261014-02
+16,0,320,1593,107552,192,18,1,0,1,498,1000000,36,36,3,1,1,960,102780,61068,522,4,0,,results/proto-perf-skip-20261014-02

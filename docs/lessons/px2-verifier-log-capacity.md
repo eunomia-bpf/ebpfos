@@ -4,6 +4,17 @@ The recorded failure or scope limit shows why verbose verifier logs can fail a v
 
 ## What happened
 
+The [perf page-cursor prototype/CSVs](../../experiments/proto/perf-skip-verified-steps/analysis.md)
+repeats negative-log saturation: `results/proto-perf-skip-20261014-01/`
+returns ENOSPC with 67,108,863 bytes even though its tail reports
+1,000,001 processed instructions. Both accepted forms independently admit
+and all 1,920 comparisons match. Final `-02/` uses level-four negative
+logging and confirms E2BIG at the unchanged million-instruction limit,
+while retaining verbose accepted-body logs. Code and relocation sections
+and guest case streams match; rebuild debug paths differ, so entire-object
+identity is not claimed. The corrected controller begins negative controls
+with compact logging. No bytecode instruction or verifier budget changes.
+
 The [protection-batch scan prototype/CSVs](../../experiments/proto/mprotect-pte-verified-steps/analysis.md)
 repeats the negative-log saturation: its first uncut load returns ENOSPC
 with 67,108,863 bytes, while the tail records the 8,193-jump stop. The

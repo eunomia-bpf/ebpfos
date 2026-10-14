@@ -1,0 +1,7 @@
+stage,raw,outcome
+preflight build,results/proto-perf-skip-20261013-preflight/shape-build.log.gz,missing prototype fixture header during setup; added before extraction; no guest
+focused extraction,results/proto-perf-skip-20261013-preflight/,one actual root; layout checked; original helper already eliminated
+first KVM pair,results/proto-perf-skip-20261014-01/,960 originals and 1920 compiled comparisons match; negative log saturates 64 MiB and returns ENOSPC; accepted logs complete
+report audit,results/proto-perf-skip-20261014-02/report-scope-correction.json.gz,whole-bitcode equality assertion failed on diagnostic paths; actual ELF code and relocations match; stale context free-text annotation separately corrected
+native KVM,results/proto-perf-skip-20261014-02/native/,960 originals and observed clones agree
+compiled KVM,results/proto-perf-skip-20261014-02/compiled/,1920 comparisons; unsplit rejection and two independent admissions
