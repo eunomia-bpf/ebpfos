@@ -2460,34 +2460,32 @@ struct IndirectAnalysis {
     if(unsigned type=a.objectType(value)) {out.insert(type);return true;}
     if(auto *freeze=dyn_cast<FreezeInst>(value);freeze &&
         !a.freezePreservesInputs(freeze,nullptr))return false;
-    // A retained declaration may match several exact duplicate BTF graphs.
-    // Keep all their producer domains on reads, without selecting a nominal
-    // object type. Layout-only matches and non-dominating declarations cannot
-    // supply a field or prototype; ordinary pointer/write facts stay unchanged.
-    auto views=a.effectSourceViews.find(value);
-    if(views!=a.effectSourceViews.end()) {
-      std::set<unsigned> records;
-      for(auto &view:views->second)if(a.viewApplies(view,use)) {
+    // A retained declaration can describe an erased pointer's read domain
+    // without supplying a nominal SSA pointee. Keep every exact BTF graph's
+    // producers; shifted or disagreeing views cannot select a call field.
+    // Ordinary pointer types and write authority stay unchanged.
+    std::set<unsigned> records;
+    for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+      auto found=views->find(value);if(found==views->end())continue;
+      for(auto &view:found->second)if(a.viewApplies(view,use)) {
         if(view.offset)return false;
         records.insert(view.record);
       }
-      if(!records.empty()) {
-        for(unsigned record:records) {
-          std::set<std::pair<unsigned,unsigned>> seen;
-          if(!a.btf.sameGraph(*records.begin(),record,seen))return false;
-        }
-        for(auto &view:a.sourceViews[value])if(a.viewApplies(view,use)) {
-          std::set<std::pair<unsigned,unsigned>> seen;
-          if(view.offset || !a.btf.sameGraph(*records.begin(),view.record,seen))return false;
-          records.insert(view.record);
-        }
-        out.insert(records.begin(),records.end());return true;
+    }
+    if(!records.empty()) {
+      for(unsigned record:records) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(!a.btf.sameGraph(*records.begin(),record,seen))return false;
       }
+      out.insert(records.begin(),records.end());return true;
     }
     if(auto *phi=dyn_cast<PHINode>(value)) {
       if(!phi->getNumIncomingValues())return false;
-      for(auto &input:phi->incoming_values())
-        if(!readObjectTypes(input,out,active,depth+1,use))return false;
+      // Each incoming value is used on its own predecessor edge. A source
+      // declaration there need not dominate the eventual read after the PHI.
+      for(unsigned index=0;index<phi->getNumIncomingValues();++index)
+        if(!readObjectTypes(phi->getIncomingValue(index),out,active,depth+1,
+            phi->getIncomingBlock(index)->getTerminator()))return false;
       return true;
     }
     if(auto *select=dyn_cast<SelectInst>(value))

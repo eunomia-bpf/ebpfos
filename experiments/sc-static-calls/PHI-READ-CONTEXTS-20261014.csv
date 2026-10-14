@@ -1,0 +1,411 @@
+record,group,size,function,instruction,before_fields,after_fields,fields,prototypes,newly_admitted,verdict
+call,,,__common_interrupt,39,1,1,struct irq_desc.handle_irq,3397,0,unchanged
+call,,,__common_interrupt,52,1,1,struct irq_desc.handle_irq,3397,0,unchanged
+call,,,__d_alloc,117,1,1,struct dentry_operations.d_init,7675,0,unchanged
+call,,,__dentry_kill,27,1,1,struct dentry_operations.d_prune,7677,0,unchanged
+call,,,__dentry_kill,72,1,1,struct dentry_operations.d_release,7677,0,unchanged
+call,,,__do_fault,30,1,1,struct vm_operations_struct.fault,240,0,unchanged
+call,,,__flush_smp_call_function_queue,158,1,1,struct __call_single_data.func,271,0,unchanged
+call,,,__flush_smp_call_function_queue,232,1,1,struct __call_single_data.func,271,0,unchanged
+call,,,__follow_mount_rcu,33,2,2,struct dentry_operations.d_manage;struct dentry_operations.d_manage,1468;8430,0,unchanged
+call,,,__fput,32,1,1,struct file_operations.fasync,8619,0,unchanged
+call,,,__fput,40,1,1,struct file_operations.release,8613,0,unchanged
+call,,,__fs_parse,116,1,1,struct fs_parameter_spec.type,1355,0,unchanged
+call,,,__get_unmapped_area,65,0,0,,,0,unchanged
+call,,,__handle_irq_event_percpu,42,1,1,struct irqaction.handler,3407,0,unchanged
+call,,,__handle_irq_event_percpu,49,1,1,struct irqaction.handler,3407,0,unchanged
+call,,,__hrtimer_run_queues,157,1,1,struct hrtimer.function,275,0,unchanged
+call,,,__lookup_slow,45,1,1,struct dentry_operations.d_revalidate,7663,0,unchanged
+call,,,__lookup_slow,67,1,1,struct inode_operations.lookup,7658,0,unchanged
+call,,,__mark_inode_dirty,77,1,1,struct super_operations.dirty_inode,7696,0,unchanged
+call,,,__mark_inode_dirty,86,1,1,struct inode_operations.sync_lazytime,7694,0,unchanged
+call,,,__ns_ref_active_get,32,1,1,struct proc_ns_operations.owner,801,0,unchanged
+call,,,__ns_ref_active_put,28,1,1,struct proc_ns_operations.owner,801,0,unchanged
+call,,,__sched_balance_update_blocked_averages,52,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,__smp_call_single_queue,171,1,1,struct smp_ops.send_call_func_single_ipi,821,0,unchanged
+call,,,__split_vma,21,1,1,struct vm_operations_struct.may_split,8352,0,unchanged
+call,,,__split_vma,98,1,1,struct vm_operations_struct.open,8348,0,unchanged
+call,,,__traverse_mounts,44,1,1,struct dentry_operations.d_manage,1468,0,unchanged
+call,,,__traverse_mounts,132,1,1,struct dentry_operations.d_automount,164,0,unchanged
+call,,,__uart_start,36,1,1,struct uart_ops.start_tx,12096,0,unchanged
+call,,,__vfs_getxattr,31,1,1,struct xattr_handler.get,1447,0,unchanged
+call,,,__wake_up_common,28,1,1,struct wait_queue_entry.func,1271,0,unchanged
+call,,,__x64_sys_fcntl,166,2,2,struct file_operations.check_flags;struct file_operations.check_flags,1310;1310,0,unchanged
+call,,,__x64_sys_fcntl,182,2,2,struct file_operations.fasync;struct file_operations.fasync,1305;8619,0,unchanged
+call,,,activate_task,22,1,1,struct sched_class.enqueue_task,4961,0,unchanged
+call,,,alloc_fs_context,142,1,1,struct file_system_type.init_fs_context,169,0,unchanged
+call,,,alloc_inode,10,1,1,struct super_operations.alloc_inode,7692,0,unchanged
+call,,,anon_pipe_read,144,1,1,struct pipe_buf_operations.confirm,4520,0,unchanged
+call,,,anon_pipe_read,212,1,1,struct pipe_buf_operations.release,4522,0,unchanged
+call,,,anon_pipe_write,144,1,1,struct pipe_buf_operations.confirm,4520,0,unchanged
+call,,,attach_entity_load_avg,160,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,bprm_execve,313,1,1,struct linux_binfmt.load_binary,1219,0,unchanged
+call,,,call_proc_get_link,31,0,0,,,0,unchanged
+call,,,call_timer_fn,20,0,0,,,0,unchanged
+call,,,chrdev_open,111,2,2,struct file_operations.open;struct file_operations.open,1299;8613,0,unchanged
+call,,,clockevents_program_event,25,1,1,struct clock_event_device.set_next_ktime,3680,0,unchanged
+call,,,clockevents_program_event,81,1,1,struct clock_event_device.set_next_event,3678,0,unchanged
+call,,,clockevents_program_event,95,1,1,struct clock_event_device.set_next_event,3678,0,unchanged
+call,,,complete_walk,51,1,1,struct dentry_operations.d_weak_revalidate,145,0,unchanged
+call,,,d_path,34,1,1,struct dentry_operations.d_dname,162,0,unchanged
+call,,,d_same_name,76,1,1,struct dentry_operations.d_compare,7671,0,unchanged
+call,,,d_walk,51,0,0,,,0,unchanged
+call,,,d_walk,95,0,0,,,0,unchanged
+call,,,dentry_unlink_inode,69,1,1,struct dentry_operations.d_iput,7679,0,unchanged
+call,,,dequeue_entities,190,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,dequeue_entities,509,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,destroy_inode,44,1,1,struct super_operations.destroy_inode,7694,0,unchanged
+call,,,direct_file_splice_eof,12,2,2,struct file_operations.splice_eof;struct file_operations.splice_eof,1316;8529,0,unchanged
+call,,,direct_splice_actor,75,2,2,struct file_operations.splice_write;struct file_operations.splice_write,1312;8623,0,unchanged
+call,,,dl_server_start,24,0,0,,,0,unchanged
+call,,,do_dentry_open,177,0,0,,,0,unchanged
+call,,,do_new_mount,106,0,0,,,0,unchanged
+call,,,do_output_char,36,1,1,struct tty_operations.write,2492,0,unchanged
+call,,,do_output_char,88,1,1,struct tty_operations.write,2492,0,unchanged
+call,,,do_output_char,143,1,1,struct tty_operations.put_char,2494,0,unchanged
+call,,,do_output_char,148,1,1,struct tty_operations.write,2492,0,unchanged
+call,,,do_splice_read,53,1,1,struct file_operations.splice_read,1314,0,unchanged
+call,,,dup_mmap,414,1,1,struct vm_operations_struct.open,8348,0,unchanged
+call,,,enqueue_task_fair,91,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,enqueue_task_fair,193,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,enqueue_task_fair,251,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,enqueue_task_fair,370,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,evict,129,1,1,struct super_operations.evict_inode,7694,0,unchanged
+call,,,file_tty_write,164,1,1,struct tty_ldisc_ops.write,2532,0,unchanged
+call,,,filename_symlinkat,68,2,2,struct inode_operations.symlink;struct inode_operations.symlink,1495;8452,0,unchanged
+call,,,filp_flush,29,1,1,struct file_operations.flush,1301,0,unchanged
+call,,,finish_dput,47,1,1,struct dentry_operations.d_delete,7673,0,unchanged
+call,,,finish_task_switch,156,1,1,struct balance_callback.func,4965,0,unchanged
+call,,,finish_task_switch,194,1,1,struct sched_class.task_dead,4990,0,unchanged
+call,,,folio_batch_move_lru,75,0,0,,,0,unchanged
+call,,,free_pipe_info,53,1,1,struct pipe_buf_operations.release,4522,0,unchanged
+call,,,handle_edge_irq,42,1,1,struct irq_chip.irq_mask_ack,3339,0,unchanged
+call,,,handle_edge_irq,64,1,1,struct irq_chip.irq_mask,3339,0,unchanged
+call,,,handle_edge_irq,79,1,1,struct irq_chip.irq_ack,3339,0,unchanged
+call,,,handle_edge_irq,98,1,1,struct irq_chip.irq_ack,3339,0,unchanged
+call,,,handle_edge_irq,115,1,1,struct irq_chip.irq_mask,3339,0,unchanged
+call,,,handle_edge_irq,142,1,1,struct irq_chip.irq_unmask,3339,0,unchanged
+call,,,handle_softirqs,168,1,1,struct softirq_action.action,823,0,unchanged
+call,,,i8042_handle_data,177,0,0,,,0,unchanged
+call,,,i_callback,11,0,0,,,0,unchanged
+call,,,inode_permission,77,1,1,struct inode_operations.permission,8440,0,unchanged
+call,,,iput,105,1,1,struct super_operations.drop_inode,8372,0,unchanged
+call,,,irq_chip_ack_parent,9,1,1,struct irq_chip.irq_ack,3339,0,unchanged
+call,,,iter_file_splice_write,202,1,1,struct pipe_buf_operations.confirm,4520,0,unchanged
+call,,,iter_file_splice_write,296,1,1,struct file_operations.write_iter,200,0,unchanged
+call,,,iter_file_splice_write,363,1,1,struct pipe_buf_operations.release,4522,0,unchanged
+call,,,kobj_lookup,100,0,1,struct probe.lock,12400,0,changed
+call,,,kobj_lookup,146,0,0,,,0,unchanged
+call,,,ktime_get,58,1,1,struct clocksource.read,3433,0,unchanged
+call,,,ktime_get_update_offsets_now,62,1,1,struct clocksource.read,3433,0,unchanged
+call,,,ktime_get_with_offset,65,1,1,struct clocksource.read,3433,0,unchanged
+call,,,link_path_walk,296,1,1,struct dentry_operations.d_hash,147,0,unchanged
+call,,,lookup_dcache,24,1,1,struct dentry_operations.d_revalidate,7663,0,unchanged
+call,,,lookup_fast,50,1,1,struct dentry_operations.d_revalidate,7663,0,unchanged
+call,,,lookup_fast,72,1,1,struct dentry_operations.d_revalidate,7663,0,unchanged
+call,,,lookup_fast,94,1,1,struct dentry_operations.d_revalidate,7663,0,unchanged
+call,,,lookup_one_qstr_excl,26,1,1,struct inode_operations.lookup,7658,0,unchanged
+call,,,mmap_region,620,2,2,struct vm_operations_struct.close;struct vm_operations_struct.close,1235;8348,0,unchanged
+call,,,mmap_region,656,1,1,struct file_operations.mmap_prepare,8637,0,unchanged
+call,,,mmap_region,845,1,1,struct file_operations.mmap,8611,0,unchanged
+call,,,n_tty_write,190,1,1,struct tty_operations.write_room,2496,0,unchanged
+call,,,n_tty_write,287,1,1,struct tty_operations.write,2492,0,unchanged
+call,,,n_tty_write,397,1,1,struct tty_operations.write_room,2496,0,unchanged
+call,,,n_tty_write,456,1,1,struct tty_operations.flush_chars,2490,0,unchanged
+call,,,n_tty_write,513,1,1,struct tty_operations.write,2492,0,unchanged
+call,,,new_slab,244,1,1,struct kmem_cache.ctor,271,0,unchanged
+call,,,new_slab,270,1,1,struct kmem_cache.ctor,271,0,unchanged
+call,,,notifier_call_chain,52,0,0,,,0,unchanged
+call,,,notify_change,263,1,1,struct inode_operations.setattr,8460,0,unchanged
+call,,,perf_adjust_freq_unthr_context,68,1,1,struct pmu.pmu_disable,1102,0,unchanged
+call,,,perf_adjust_freq_unthr_context,98,1,1,struct pmu.pmu_enable,1102,0,unchanged
+call,,,pick_link,210,1,1,struct inode_operations.get_link,8438,0,unchanged
+call,,,pick_link,218,1,1,struct inode_operations.get_link,8438,0,unchanged
+call,,,pick_link,268,1,1,struct delayed_call.fn,271,0,unchanged
+call,,,process_echoes,118,1,1,struct tty_operations.flush_chars,2490,0,unchanged
+call,,,ps2_do_sendbyte,41,1,1,struct serio.write,12485,0,unchanged
+call,,,ps2_interrupt,13,1,1,struct ps2dev.pre_receive_handler,12526,0,unchanged
+call,,,ps2_interrupt,62,1,1,struct ps2dev.receive_handler,12528,0,unchanged
+call,,,ps2_interrupt,96,1,1,struct ps2dev.receive_handler,12528,0,unchanged
+call,,,psmouse_try_protocol,46,1,1,struct psmouse_protocol.detect,12592,0,unchanged
+call,,,psmouse_try_protocol,50,1,1,struct psmouse_protocol.detect,12592,0,unchanged
+call,,,psmouse_try_protocol,60,1,1,struct psmouse_protocol.init,12603,0,unchanged
+call,,,put_fs_context,25,1,1,struct fs_context_operations.free,174,0,unchanged
+call,,,put_prev_task_fair,83,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,rcu_core,349,1,1,struct callback_head.func,234,0,unchanged
+call,,,remove_vma,11,1,1,struct vm_operations_struct.close,8348,0,unchanged
+call,,,ret_from_fork,8,0,0,,,0,unchanged
+call,,,sched_cgroup_fork,25,1,1,struct sched_class.task_fork,4990,0,unchanged
+call,,,sched_exec,36,1,1,struct sched_class.select_task_rq,4979,0,unchanged
+call,,,sched_tick,84,1,1,struct sched_class.task_tick,4961,0,unchanged
+call,,,serial8250_default_handle_irq,11,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_handle_irq_locked,19,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_handle_irq_locked,74,1,1,struct uart_8250_dma.rx_dma,12152,0,unchanged
+call,,,serial8250_interrupt,38,0,0,,,0,unchanged
+call,,,serial8250_modem_status,9,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_start_tx,67,1,1,struct uart_8250_port.rs485_start_tx,12239,0,unchanged
+call,,,serial8250_start_tx,91,1,1,struct uart_8250_dma.tx_dma,12152,0,unchanged
+call,,,serial8250_start_tx,108,1,1,struct uart_port.serial_out,12080,0,unchanged
+call,,,serial8250_start_tx,124,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_start_tx,158,1,1,struct uart_port.serial_out,12080,0,unchanged
+call,,,serial8250_start_tx,163,1,1,struct uart_port.serial_out,12080,0,unchanged
+call,,,serial8250_tx_chars,20,1,1,struct uart_port.serial_out,12080,0,unchanged
+call,,,serial8250_tx_chars,103,1,1,struct uart_port.serial_out,12080,0,unchanged
+call,,,serial8250_tx_chars,111,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_tx_chars,120,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_tx_chars,134,1,1,struct uart_port.serial_in,12078,0,unchanged
+call,,,serial8250_tx_chars,188,1,1,struct tty_port_client_operations.write_wakeup,2465,0,unchanged
+call,,,serio_interrupt,25,1,1,struct serio_driver.interrupt,12494,0,unchanged
+call,,,set_next_task_fair,108,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,set_task_cpu,62,1,1,struct sched_class.migrate_task_rq,4981,0,unchanged
+call,,,special_mapping_close,10,1,1,struct vm_special_mapping.close,2615,0,unchanged
+call,,,special_mapping_fault,15,1,1,struct vm_special_mapping.fault,2610,0,unchanged
+call,,,splice_direct_to_actor,91,0,0,,,0,unchanged
+call,,,splice_direct_to_actor,157,1,1,struct splice_desc.splice_eof,10190,0,unchanged
+call,,,splice_direct_to_actor,188,1,1,struct pipe_buf_operations.release,4522,0,unchanged
+call,,,splice_from_pipe_next,140,1,1,struct pipe_buf_operations.release,4522,0,unchanged
+call,,,sync_lazytime,46,1,1,struct inode_operations.sync_lazytime,7694,0,unchanged
+call,,,task_tick_fair,82,1,1,struct update_util_data.func,5186,0,unchanged
+call,,,task_work_run,78,1,1,struct callback_head.func,234,0,unchanged
+call,,,touch_atime,68,1,1,struct inode_operations.update_time,1516,0,unchanged
+call,,,try_to_wake_up,145,1,1,struct sched_class.enqueue_task,4961,0,unchanged
+call,,,ttwu_do_activate,81,0,0,,,0,unchanged
+call,,,tty_wakeup,23,1,1,struct tty_ldisc_ops.write_wakeup,2490,0,unchanged
+call,,,vfs_get_tree,11,1,1,struct fs_context_operations.get_tree,169,0,unchanged
+call,,,vfs_getattr_nosec,49,1,1,struct inode_operations.getattr,8463,0,unchanged
+call,,,vfs_parse_fs_param,46,1,1,struct fs_context_operations.parse_param,178,0,unchanged
+call,,,vfs_parse_monolithic_sep,20,0,0,,,0,unchanged
+call,,,vfs_read,44,1,1,struct file_operations.read,193,0,unchanged
+call,,,vfs_read,97,1,1,struct file_operations.read_iter,200,0,unchanged
+call,,,vfs_readlink,104,1,1,struct inode_operations.readlink,8444,0,unchanged
+call,,,vfs_readlink,130,1,1,struct inode_operations.get_link,8438,0,unchanged
+call,,,vfs_readlink,216,1,1,struct delayed_call.fn,271,0,unchanged
+call,,,vfs_write,90,1,1,struct file_operations.write,197,0,unchanged
+call,,,vfs_write,143,1,1,struct file_operations.write_iter,200,0,unchanged
+call,,,wake_up_new_task,64,1,1,struct sched_class.task_woken,4983,0,unchanged
+call,,,wakeup_preempt,16,1,1,struct sched_class.wakeup_preempt,4961,0,unchanged
+call,,,wakeup_preempt,22,1,1,struct sched_class.wakeup_preempt,4961,0,unchanged
+cohort,indirect,2,__common_interrupt,,,,,,,source only; no verifier replay
+cohort,indirect,1,__d_alloc,,,,,,,source only; no verifier replay
+cohort,indirect,2,__dentry_kill,,,,,,,source only; no verifier replay
+cohort,indirect,1,__do_fault,,,,,,,source only; no verifier replay
+cohort,indirect,2,__flush_smp_call_function_queue,,,,,,,source only; no verifier replay
+cohort,indirect,1,__follow_mount_rcu,,,,,,,source only; no verifier replay
+cohort,indirect,2,__fput,,,,,,,source only; no verifier replay
+cohort,indirect,1,__fs_parse,,,,,,,source only; no verifier replay
+cohort,indirect,1,__get_unmapped_area,,,,,,,source only; no verifier replay
+cohort,indirect,2,__handle_irq_event_percpu,,,,,,,source only; no verifier replay
+cohort,indirect,1,__hrtimer_run_queues,,,,,,,source only; no verifier replay
+cohort,indirect,2,__lookup_slow,,,,,,,source only; no verifier replay
+cohort,indirect,2,__mark_inode_dirty,,,,,,,source only; no verifier replay
+cohort,indirect,1,__ns_ref_active_get,,,,,,,source only; no verifier replay
+cohort,indirect,1,__ns_ref_active_put,,,,,,,source only; no verifier replay
+cohort,indirect,1,__sched_balance_update_blocked_averages,,,,,,,source only; no verifier replay
+cohort,indirect,1,__smp_call_single_queue,,,,,,,source only; no verifier replay
+cohort,indirect,2,__split_vma,,,,,,,source only; no verifier replay
+cohort,indirect,2,__traverse_mounts,,,,,,,source only; no verifier replay
+cohort,indirect,1,__uart_start,,,,,,,source only; no verifier replay
+cohort,indirect,1,__vfs_getxattr,,,,,,,source only; no verifier replay
+cohort,indirect,1,__wake_up_common,,,,,,,source only; no verifier replay
+cohort,indirect,2,__x64_sys_fcntl,,,,,,,source only; no verifier replay
+cohort,indirect,1,activate_task,,,,,,,source only; no verifier replay
+cohort,indirect,1,alloc_fs_context,,,,,,,source only; no verifier replay
+cohort,indirect,1,alloc_inode,,,,,,,source only; no verifier replay
+cohort,indirect,2,anon_pipe_read,,,,,,,source only; no verifier replay
+cohort,indirect,1,anon_pipe_write,,,,,,,source only; no verifier replay
+cohort,indirect,1,attach_entity_load_avg,,,,,,,source only; no verifier replay
+cohort,indirect,1,bprm_execve,,,,,,,source only; no verifier replay
+cohort,indirect,1,call_proc_get_link,,,,,,,source only; no verifier replay
+cohort,indirect,1,call_timer_fn,,,,,,,source only; no verifier replay
+cohort,indirect,1,chrdev_open,,,,,,,source only; no verifier replay
+cohort,indirect,3,clockevents_program_event,,,,,,,source only; no verifier replay
+cohort,indirect,1,complete_walk,,,,,,,source only; no verifier replay
+cohort,indirect,1,d_path,,,,,,,source only; no verifier replay
+cohort,indirect,1,d_same_name,,,,,,,source only; no verifier replay
+cohort,indirect,2,d_walk,,,,,,,source only; no verifier replay
+cohort,indirect,1,dentry_unlink_inode,,,,,,,source only; no verifier replay
+cohort,indirect,2,dequeue_entities,,,,,,,source only; no verifier replay
+cohort,indirect,1,destroy_inode,,,,,,,source only; no verifier replay
+cohort,indirect,1,direct_file_splice_eof,,,,,,,source only; no verifier replay
+cohort,indirect,1,direct_splice_actor,,,,,,,source only; no verifier replay
+cohort,indirect,1,dl_server_start,,,,,,,source only; no verifier replay
+cohort,indirect,1,do_dentry_open,,,,,,,source only; no verifier replay
+cohort,indirect,1,do_new_mount,,,,,,,source only; no verifier replay
+cohort,indirect,4,do_output_char,,,,,,,source only; no verifier replay
+cohort,indirect,1,do_splice_read,,,,,,,source only; no verifier replay
+cohort,indirect,1,dup_mmap,,,,,,,source only; no verifier replay
+cohort,indirect,4,enqueue_task_fair,,,,,,,source only; no verifier replay
+cohort,indirect,1,evict,,,,,,,source only; no verifier replay
+cohort,indirect,1,file_tty_write,,,,,,,source only; no verifier replay
+cohort,indirect,1,filename_symlinkat,,,,,,,source only; no verifier replay
+cohort,indirect,1,filp_flush,,,,,,,source only; no verifier replay
+cohort,indirect,1,finish_dput,,,,,,,source only; no verifier replay
+cohort,indirect,2,finish_task_switch,,,,,,,source only; no verifier replay
+cohort,indirect,1,folio_batch_move_lru,,,,,,,source only; no verifier replay
+cohort,indirect,1,free_pipe_info,,,,,,,source only; no verifier replay
+cohort,indirect,6,handle_edge_irq,,,,,,,source only; no verifier replay
+cohort,indirect,1,handle_softirqs,,,,,,,source only; no verifier replay
+cohort,indirect,1,i8042_handle_data,,,,,,,source only; no verifier replay
+cohort,indirect,1,i_callback,,,,,,,source only; no verifier replay
+cohort,indirect,1,inode_permission,,,,,,,source only; no verifier replay
+cohort,indirect,1,iput,,,,,,,source only; no verifier replay
+cohort,indirect,1,irq_chip_ack_parent,,,,,,,source only; no verifier replay
+cohort,indirect,3,iter_file_splice_write,,,,,,,source only; no verifier replay
+cohort,indirect,2,kobj_lookup,,,,,,,source only; no verifier replay
+cohort,indirect,1,ktime_get,,,,,,,source only; no verifier replay
+cohort,indirect,1,ktime_get_update_offsets_now,,,,,,,source only; no verifier replay
+cohort,indirect,1,ktime_get_with_offset,,,,,,,source only; no verifier replay
+cohort,indirect,1,link_path_walk,,,,,,,source only; no verifier replay
+cohort,indirect,1,lookup_dcache,,,,,,,source only; no verifier replay
+cohort,indirect,3,lookup_fast,,,,,,,source only; no verifier replay
+cohort,indirect,1,lookup_one_qstr_excl,,,,,,,source only; no verifier replay
+cohort,indirect,3,mmap_region,,,,,,,source only; no verifier replay
+cohort,indirect,5,n_tty_write,,,,,,,source only; no verifier replay
+cohort,indirect,2,new_slab,,,,,,,source only; no verifier replay
+cohort,indirect,1,notifier_call_chain,,,,,,,source only; no verifier replay
+cohort,indirect,1,notify_change,,,,,,,source only; no verifier replay
+cohort,indirect,2,perf_adjust_freq_unthr_context,,,,,,,source only; no verifier replay
+cohort,indirect,3,pick_link,,,,,,,source only; no verifier replay
+cohort,indirect,1,process_echoes,,,,,,,source only; no verifier replay
+cohort,indirect,1,ps2_do_sendbyte,,,,,,,source only; no verifier replay
+cohort,indirect,3,ps2_interrupt,,,,,,,source only; no verifier replay
+cohort,indirect,3,psmouse_try_protocol,,,,,,,source only; no verifier replay
+cohort,indirect,1,put_fs_context,,,,,,,source only; no verifier replay
+cohort,indirect,1,put_prev_task_fair,,,,,,,source only; no verifier replay
+cohort,indirect,1,rcu_core,,,,,,,source only; no verifier replay
+cohort,indirect,1,remove_vma,,,,,,,source only; no verifier replay
+cohort,indirect,1,ret_from_fork,,,,,,,source only; no verifier replay
+cohort,indirect,1,sched_cgroup_fork,,,,,,,source only; no verifier replay
+cohort,indirect,1,sched_exec,,,,,,,source only; no verifier replay
+cohort,indirect,1,sched_tick,,,,,,,source only; no verifier replay
+cohort,indirect,1,serial8250_default_handle_irq,,,,,,,source only; no verifier replay
+cohort,indirect,2,serial8250_handle_irq_locked,,,,,,,source only; no verifier replay
+cohort,indirect,1,serial8250_interrupt,,,,,,,source only; no verifier replay
+cohort,indirect,1,serial8250_modem_status,,,,,,,source only; no verifier replay
+cohort,indirect,6,serial8250_start_tx,,,,,,,source only; no verifier replay
+cohort,indirect,6,serial8250_tx_chars,,,,,,,source only; no verifier replay
+cohort,indirect,1,serio_interrupt,,,,,,,source only; no verifier replay
+cohort,indirect,1,set_next_task_fair,,,,,,,source only; no verifier replay
+cohort,indirect,1,set_task_cpu,,,,,,,source only; no verifier replay
+cohort,indirect,1,special_mapping_close,,,,,,,source only; no verifier replay
+cohort,indirect,1,special_mapping_fault,,,,,,,source only; no verifier replay
+cohort,indirect,3,splice_direct_to_actor,,,,,,,source only; no verifier replay
+cohort,indirect,1,splice_from_pipe_next,,,,,,,source only; no verifier replay
+cohort,indirect,1,sync_lazytime,,,,,,,source only; no verifier replay
+cohort,indirect,1,task_tick_fair,,,,,,,source only; no verifier replay
+cohort,indirect,1,task_work_run,,,,,,,source only; no verifier replay
+cohort,indirect,1,touch_atime,,,,,,,source only; no verifier replay
+cohort,indirect,1,try_to_wake_up,,,,,,,source only; no verifier replay
+cohort,indirect,1,ttwu_do_activate,,,,,,,source only; no verifier replay
+cohort,indirect,1,tty_wakeup,,,,,,,source only; no verifier replay
+cohort,indirect,1,vfs_get_tree,,,,,,,source only; no verifier replay
+cohort,indirect,1,vfs_getattr_nosec,,,,,,,source only; no verifier replay
+cohort,indirect,1,vfs_parse_fs_param,,,,,,,source only; no verifier replay
+cohort,indirect,1,vfs_parse_monolithic_sep,,,,,,,source only; no verifier replay
+cohort,indirect,2,vfs_read,,,,,,,source only; no verifier replay
+cohort,indirect,3,vfs_readlink,,,,,,,source only; no verifier replay
+cohort,indirect,2,vfs_write,,,,,,,source only; no verifier replay
+cohort,indirect,1,wake_up_new_task,,,,,,,source only; no verifier replay
+cohort,indirect,2,wakeup_preempt,,,,,,,source only; no verifier replay
+cohort,admitted,0,___free_pages,,,,,,,source only; no verifier replay
+cohort,admitted,0,__accumulate_pelt_segments,,,,,,,source only; no verifier replay
+cohort,admitted,0,__file_ref_put,,,,,,,source only; no verifier replay
+cohort,admitted,0,__get_pfnblock_flags_mask,,,,,,,source only; no verifier replay
+cohort,admitted,0,__hrtimer_get_next_event,,,,,,,source only; no verifier replay
+cohort,admitted,0,__local_bh_enable_ip,,,,,,,source only; no verifier replay
+cohort,admitted,0,__pte_offset_map,,,,,,,source only; no verifier replay
+cohort,admitted,0,__x64_sys_rseq,,,,,,,source only; no verifier replay
+cohort,admitted,0,__zone_watermark_ok,,,,,,,source only; no verifier replay
+cohort,admitted,0,_raw_read_lock,,,,,,,source only; no verifier replay
+cohort,admitted,0,_raw_read_unlock,,,,,,,source only; no verifier replay
+cohort,admitted,0,account_system_time,,,,,,,source only; no verifier replay
+cohort,admitted,0,arch_align_stack,,,,,,,source only; no verifier replay
+cohort,admitted,0,arch_cpu_idle_exit,,,,,,,source only; no verifier replay
+cohort,admitted,0,arch_pick_mmap_layout,,,,,,,source only; no verifier replay
+cohort,admitted,0,arch_setup_new_exec,,,,,,,source only; no verifier replay
+cohort,admitted,0,avg_vruntime,,,,,,,source only; no verifier replay
+cohort,admitted,0,bprm_stack_limits,,,,,,,source only; no verifier replay
+cohort,admitted,0,calc_global_load,,,,,,,source only; no verifier replay
+cohort,admitted,0,calc_global_load_tick,,,,,,,source only; no verifier replay
+cohort,admitted,0,calc_wheel_index,,,,,,,source only; no verifier replay
+cohort,admitted,0,can_vma_merge_left,,,,,,,source only; no verifier replay
+cohort,admitted,0,can_vma_merge_right,,,,,,,source only; no verifier replay
+cohort,admitted,0,chacha_block_generic,,,,,,,source only; no verifier replay
+cohort,admitted,0,chacha_permute,,,,,,,source only; no verifier replay
+cohort,admitted,0,check_vma_flags,,,,,,,source only; no verifier replay
+cohort,admitted,0,choose_new_asid,,,,,,,source only; no verifier replay
+cohort,admitted,0,clear_inode,,,,,,,source only; no verifier replay
+cohort,admitted,0,copy_from_kernel_nofault_allowed,,,,,,,source only; no verifier replay
+cohort,admitted,0,current_save_fsgs,,,,,,,source only; no verifier replay
+cohort,admitted,0,current_time,,,,,,,source only; no verifier replay
+cohort,admitted,0,d_flags_for_inode,,,,,,,source only; no verifier replay
+cohort,admitted,0,d_op_flags,,,,,,,source only; no verifier replay
+cohort,admitted,0,entity_lag,,,,,,,source only; no verifier replay
+cohort,admitted,0,exact_match,,,,,,,source only; no verifier replay
+cohort,admitted,0,fast_mix,,,,,,,source only; no verifier replay
+cohort,admitted,0,fault_in_kernel_space,,,,,,,source only; no verifier replay
+cohort,admitted,0,flush_smp_call_function_queue,,,,,,,source only; no verifier replay
+cohort,admitted,0,flush_tlb_one_user,,,,,,,source only; no verifier replay
+cohort,admitted,0,fpstate_reset,,,,,,,source only; no verifier replay
+cohort,admitted,0,get_next_ino,,,,,,,source only; no verifier replay
+cohort,admitted,0,hrtimer_update_next_event,,,,,,,source only; no verifier replay
+cohort,admitted,0,i8042_aux_write,,,,,,,source only; no verifier replay
+cohort,admitted,0,i8042_wait_write,,,,,,,source only; no verifier replay
+cohort,admitted,0,init_file,,,,,,,source only; no verifier replay
+cohort,admitted,0,inode_init_always_gfp,,,,,,,source only; no verifier replay
+cohort,admitted,0,inode_just_drop,,,,,,,source only; no verifier replay
+cohort,admitted,0,io_serial_in,,,,,,,source only; no verifier replay
+cohort,admitted,0,io_serial_out,,,,,,,source only; no verifier replay
+cohort,admitted,0,irq_enter_rcu,,,,,,,source only; no verifier replay
+cohort,admitted,0,irq_fpu_usable,,,,,,,source only; no verifier replay
+cohort,admitted,0,is_mergeable_anon_vma,,,,,,,source only; no verifier replay
+cohort,admitted,0,is_valid_gup_args,,,,,,,source only; no verifier replay
+cohort,admitted,0,kernel_fpu_end,,,,,,,source only; no verifier replay
+cohort,admitted,0,kernfs_active,,,,,,,source only; no verifier replay
+cohort,admitted,0,lapic_next_deadline,,,,,,,source only; no verifier replay
+cohort,admitted,0,legitimize_links,,,,,,,source only; no verifier replay
+cohort,admitted,0,lru_add_drain,,,,,,,source only; no verifier replay
+cohort,admitted,0,memalloc_apply_gfp_scope,,,,,,,source only; no verifier replay
+cohort,admitted,0,mm_free_global_asid,,,,,,,source only; no verifier replay
+cohort,admitted,0,native_send_call_func_single_ipi,,,,,,,source only; no verifier replay
+cohort,admitted,0,native_smp_send_reschedule,,,,,,,source only; no verifier replay
+cohort,admitted,0,pcpu_block_update,,,,,,,source only; no verifier replay
+cohort,admitted,0,pid_child_should_wake,,,,,,,source only; no verifier replay
+cohort,admitted,0,pid_delete_dentry,,,,,,,source only; no verifier replay
+cohort,admitted,0,place_entity,,,,,,,source only; no verifier replay
+cohort,admitted,0,randomize_page,,,,,,,source only; no verifier replay
+cohort,admitted,0,randomize_stack_top,,,,,,,source only; no verifier replay
+cohort,admitted,0,raw_irqentry_exit_cond_resched,,,,,,,source only; no verifier replay
+cohort,admitted,0,rcu_core_si,,,,,,,source only; no verifier replay
+cohort,admitted,0,rcu_gp_slow,,,,,,,source only; no verifier replay
+cohort,admitted,0,rcu_gpnum_ovf,,,,,,,source only; no verifier replay
+cohort,admitted,0,rcu_is_cpu_rrupt_from_idle,,,,,,,source only; no verifier replay
+cohort,admitted,0,rcu_segcblist_accelerate,,,,,,,source only; no verifier replay
+cohort,admitted,0,rcu_segcblist_advance,,,,,,,source only; no verifier replay
+cohort,admitted,0,recalc_sigpending_tsk,,,,,,,source only; no verifier replay
+cohort,admitted,0,reusable_anon_vma,,,,,,,source only; no verifier replay
+cohort,admitted,0,rw_verify_area,,,,,,,source only; no verifier replay
+cohort,admitted,0,sane_fdtable_size,,,,,,,source only; no verifier replay
+cohort,admitted,0,sched_balance_trigger,,,,,,,source only; no verifier replay
+cohort,admitted,0,set_normalized_timespec64,,,,,,,source only; no verifier replay
+cohort,admitted,0,set_tracefs_inode_owner,,,,,,,source only; no verifier replay
+cohort,admitted,0,shmem_file_open,,,,,,,source only; no verifier replay
+cohort,admitted,0,sigaction_compat_abi,,,,,,,source only; no verifier replay
+cohort,admitted,0,terminate_walk,,,,,,,source only; no verifier replay
+cohort,admitted,0,timestamp_truncate,,,,,,,source only; no verifier replay
+cohort,admitted,0,tracefs_d_revalidate,,,,,,,source only; no verifier replay
+cohort,admitted,0,vm_stat_account,,,,,,,source only; no verifier replay
+cohort,admitted,0,vma_interval_tree_augment_rotate,,,,,,,source only; no verifier replay
+cohort,admitted,0,vma_set_page_prot,,,,,,,source only; no verifier replay
+cohort,admitted,0,vma_wants_writenotify,,,,,,,source only; no verifier replay
+cohort,admitted,0,vruntime_eligible,,,,,,,source only; no verifier replay
+cohort,admitted,0,workingset_activation,,,,,,,source only; no verifier replay
+reach,core,1577,,,,,,,,overlapping source reach; not admissions
+reach,image,14851,,,,,,,,overlapping source reach; not admissions
+reach,busybox,839,,,,,,,,overlapping source reach; not admissions
+check,new compiler controls,10,,,,,,,,pass; baseline fails first PHI read
+check,existing object-type suite,,,,,,,,,pass
+check,lost source field domains,0,,,,,,,,none across 186 calls
+check,closed target sets,0,,,,,,,,not established
+check,KVM/differential runs,0,,,,,,,,not run
+group,memory_flow+missing_btf_prototype+no_function_targets,11,,,,,,,0,complete group included in 122-root check; one field recovered

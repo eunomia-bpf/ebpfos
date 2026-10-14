@@ -336,3 +336,18 @@ indirect-call fixture and returned 2; the corrected invocation and both
 receipts are retained. Scalar provider/source screens with zero applicable
 bodies and unsafe wrapper refinements were withheld, rather than shipping
 unapplied rules.
+
+## Read declarations belong to incoming PHI edges, 2026-10-14
+
+The [complete current indirect-root check/CSV](../../experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md)
+finds `kobj_lookup`'s `probe.lock` field lost because its incoming source
+record declarations do not dominate the later call. A PHI uses each value on
+its predecessor edge. Query declarations there, keep every complete matching
+BTF producer graph, and retain ordinary source declarations when they supply
+no nominal SSA pointee. This changes read analysis, never pointer or write
+authority. Ten controls preserve branch scope and refuse unknown, late,
+shifted, conflicting and frozen inputs; the baseline fails the new PHI case.
+The full existing suite passes. Across 122 roots/186 calls one field recovers,
+none disappear, and nominal queries stay identical. Other writers remain;
+no closed target set, admission or execution follows. Raw:
+`results/sc-phi-read-contexts-20261014/evidence.tar.gz`.

@@ -2805,6 +2805,68 @@ int main(int argc,char **argv) {
   if(pointerEffects.readObjectTypes(unknownReadFreeze,frozenRecords,frozenActive,0,pointerUse) ||
      !frozenRecords.empty())return 1;
   outs()<<"Exact duplicate BTF read domains keep all fields; dominance, graph drift, shifted views, unknown freeze and additional declarations refuse; nominal/write facts unchanged: 11 controls pass\n";
+  {
+    auto *pointer=PointerType::getUnqual(context);
+    auto *owner=Function::Create(FunctionType::get(builder.getVoidTy(),
+      {builder.getInt1Ty(),pointer,pointer},false),GlobalValue::InternalLinkage,
+      "incoming_callback_read_controls",*module);
+    auto *entry=BasicBlock::Create(context,"entry",owner);
+    auto *left=BasicBlock::Create(context,"left",owner);
+    auto *right=BasicBlock::Create(context,"right",owner);
+    auto *join=BasicBlock::Create(context,"join",owner);
+    IRBuilder<> readBuilder(entry);readBuilder.CreateCondBr(owner->getArg(0),left,right);
+    readBuilder.SetInsertPoint(left);
+    auto *leftDescription=cast<Instruction>(readBuilder.CreateIsNotNull(owner->getArg(1)));
+    auto *leftSlot=readBuilder.CreateConstGEP1_64(builder.getInt8Ty(),owner->getArg(1),8);
+    auto *leftRead=readBuilder.CreateLoad(pointer,leftSlot);readBuilder.CreateBr(join);
+    readBuilder.SetInsertPoint(right);
+    auto *rightDescription=cast<Instruction>(readBuilder.CreateIsNotNull(owner->getArg(2)));
+    readBuilder.CreateBr(join);readBuilder.SetInsertPoint(join);
+    auto *selected=readBuilder.CreatePHI(pointer,2);
+    selected->addIncoming(owner->getArg(1),left);selected->addIncoming(owner->getArg(2),right);
+    auto *slot=readBuilder.CreateConstGEP1_64(builder.getInt8Ty(),selected,8);
+    auto *read=readBuilder.CreateLoad(pointer,slot);
+    auto *unselectedSlot=readBuilder.CreateConstGEP1_64(builder.getInt8Ty(),owner->getArg(1),8);
+    auto *unselectedRead=readBuilder.CreateLoad(pointer,unselectedSlot);
+    auto *finish=readBuilder.CreateRetVoid();
+    pointerSource.sourceViews[owner->getArg(1)]={{owner->getArg(1),0,unsigned(firstParent),{leftDescription}}};
+    pointerSource.sourceViews[owner->getArg(2)]={{owner->getArg(2),0,unsigned(consensusDuplicate),{rightDescription}}};
+    unsigned checks=0;
+    auto require=[&](bool condition,StringRef label) {
+      ++checks;if(!condition)report_fatal_error(Twine("incoming callback read: ")+label);
+    };
+    require(pointerEffects.readResidences(leftSlot,leftRead)==
+      std::set<IndirectAnalysis::Field>{{unsigned(firstParent),1}},"ordinary branch read");
+    require(pointerEffects.readResidences(slot,read)==duplicateReads,"all actual incoming domains");
+    require(pointerEffects.readResidences(unselectedSlot,unselectedRead).empty(),"unrelated use after join");
+    require(!pointerSource.objectType(selected) && !pointerSource.addressField(slot,0,read).first,
+      "no nominal or write identity from a read schema");
+    auto saved=pointerSource.sourceViews[owner->getArg(2)];
+    pointerSource.sourceViews.erase(owner->getArg(2));
+    require(pointerEffects.readResidences(slot,read).empty(),"unknown incoming source");
+    pointerSource.sourceViews[owner->getArg(2)]=saved;
+    pointerSource.sourceViews[owner->getArg(2)].front().definitions={finish};
+    require(pointerEffects.readResidences(slot,read).empty(),"late source declaration");
+    pointerSource.sourceViews[owner->getArg(2)]=saved;
+    pointerSource.sourceViews[owner->getArg(2)].front().offset=-8;
+    require(pointerEffects.readResidences(slot,read).empty(),"shifted source declaration");
+    pointerSource.sourceViews[owner->getArg(2)]=saved;
+    pointerSource.sourceViews[owner->getArg(2)].push_back(
+      {owner->getArg(2),0,unsigned(pointerShort),{rightDescription}});
+    require(pointerEffects.readResidences(slot,read).empty(),"disagreeing declaration");
+    pointerSource.sourceViews[owner->getArg(2)]=saved;
+    auto *unknown=new FreezeInst(UndefValue::get(pointer),"unknown_incoming",right->getTerminator());
+    pointerSource.sourceViews[unknown]={{unknown,0,unsigned(consensusDuplicate),{rightDescription}}};
+    selected->setIncomingValue(1,unknown);
+    require(pointerEffects.readResidences(slot,read).empty(),"unknown frozen input");
+    selected->setIncomingValue(1,owner->getArg(2));
+    pointerSource.sourceViews[owner->getArg(1)].push_back(
+      {owner->getArg(1),0,unsigned(consensusDuplicate),{leftDescription}});
+    require(pointerEffects.readResidences(slot,read)==duplicateReads,"repeated complete graph domains");
+    if(verifyFunction(*owner,&errs()))return 1;
+    outs()<<"Incoming source declarations retain every callback read domain on its PHI edge; late/shifted/conflicting/unknown/frozen inputs refuse; pointer/write facts unchanged: "
+          <<checks<<" controls pass\n";
+  }
   pointerBuilder.SetInsertPoint(pointerReturn);
   auto *pointerTransportBits=pointerBuilder.CreateLoad(builder.getInt64Ty(),pointerTail);
   pointerBuilder.CreateCall(target->getFunctionType(),pointerBuilder.CreateIntToPtr(pointerTransportBits,target->getType()),
