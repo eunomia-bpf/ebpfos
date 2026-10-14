@@ -1,0 +1,1481 @@
+function,native_symbol,cause,owner,callers,busybox_paths,trace_function,source_body,edge_kinds,existing_native_entry
+_raw_spin_unlock,_raw_spin_unlock,dependency not compiled,P/U/V/SC (callees),130,130,1,1,direct call,0
+preempt_schedule_thunk,preempt_schedule_thunk,dependency not compiled,P/U/V/SC (callees),127,127,0,1,direct call,0
+_raw_spin_lock,_raw_spin_lock,dependency not compiled,P/U/V/SC (callees),117,117,1,1,direct call,0
+_raw_spin_unlock_irqrestore,_raw_spin_unlock_irqrestore,dependency not compiled,P/U/V/SC (callees),66,66,1,1,direct call,0
+_raw_spin_lock_irqsave,_raw_spin_lock_irqsave,dependency not compiled,P/U/V/SC (callees),58,58,1,1,direct call,0
+__ebpfos_direct_varargs__printk,__ebpfos_direct_varargs__printk,dependency not compiled,P/U/V/SC (callees),40,40,0,1,direct call,0
+native_irq_disable,native_irq_disable,provided native; no eBPF admission,Native set,37,37,0,0,native call,1
+native_irq_enable,native_irq_enable,provided native; no eBPF admission,Native set,36,36,0,0,native call,1
+kfree,kfree,dependency not compiled,P/U/V/SC (callees),35,35,1,1,direct call,0
+up_write,up_write,dependency not compiled,P/U/V/SC (callees),34,34,1,1,direct call,0
+kmem_cache_free,kmem_cache_free,dependency not compiled,P/U/V/SC (callees),30,30,1,1,direct call,0
+_raw_spin_lock_irq,_raw_spin_lock_irq,dependency not compiled,P/U/V/SC (callees),29,29,1,1,direct call,0
+_raw_spin_unlock_irq,_raw_spin_unlock_irq,dependency not compiled,P/U/V/SC (callees),28,28,1,1,direct call,0
+dput,dput,dependency not compiled,P/U/V/SC (callees),24,24,1,1,direct call,0
+fput,fput,dependency not compiled,P/U/V/SC (callees),24,24,1,1,direct call,0
+__mutex_unlock_slowpath,__mutex_unlock_slowpath,dependency not compiled,P/U/V/SC (callees),22,22,0,1,direct call,0
+call_rcu,call_rcu,dependency not compiled,P/U/V/SC (callees),22,22,1,1,direct call,0
+cap_capable,cap_capable,dependency not compiled,P/U/V/SC (callees),21,21,1,1,direct call,0
+mod_node_page_state,mod_node_page_state,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,21,21,1,1,direct call,0
+__wake_up_common_lock,__wake_up_common_lock,dependency not compiled,P/U/V/SC (callees),19,19,1,1,direct call,0
+down_write,down_write,dependency not compiled,P/U/V/SC (callees),19,19,1,1,direct call,0
+kmem_cache_alloc_noprof,kmem_cache_alloc_noprof,dependency not compiled,P/U/V/SC (callees),19,19,1,1,direct call,0
+__do_trace_mmap_lock_acquire_returned,__do_trace_mmap_lock_acquire_returned,dependency not compiled,P/U/V/SC (callees),17,17,0,1,direct call,0
+__do_trace_mmap_lock_released,__do_trace_mmap_lock_released,dependency not compiled,P/U/V/SC (callees),17,17,0,1,direct call,0
+__mutex_lock_slowpath,__mutex_lock_slowpath,dependency not compiled,P/U/V/SC (callees),17,17,0,1,direct call,0
+percpu_counter_add_batch,percpu_counter_add_batch,dependency not compiled,P/U/V/SC (callees),17,17,0,1,direct call,0
+try_to_wake_up,try_to_wake_up,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,17,17,1,1,direct call,0
+__do_trace_mmap_lock_start_locking,__do_trace_mmap_lock_start_locking,dependency not compiled,P/U/V/SC (callees),16,16,0,1,direct call,0
+up_read,up_read,dependency not compiled,P/U/V/SC (callees),16,16,1,1,direct call,0
+__folio_put,__folio_put,dependency not compiled,P/U/V/SC (callees),15,15,0,1,direct call,0
+mntput_no_expire,mntput_no_expire,dependency not compiled,P/U/V/SC (callees),15,15,1,1,direct call,0
+mas_find,mas_find,other: pointer store: destination is not writable,V,14,14,0,1,direct call,0
+__vma_start_write,__vma_start_write,dependency not compiled,P/U/V/SC (callees),13,13,1,1,direct call,0
+down_write_killable,down_write_killable,dependency not compiled,P/U/V/SC (callees),13,13,1,1,direct call,0
+mas_prev_setup,mas_prev_setup,other: pointer store: destination is not writable,V,2,13,0,1,direct call,0
+mas_prev_slot,mas_prev_slot,pointer_provenance: # #-bit pointer arithmetic prohibited,V,2,13,0,1,direct call,0
+__do_trace_sched_set_state_tp,__do_trace_sched_set_state_tp,dependency not compiled,P/U/V/SC (callees),12,12,0,1,direct call,0
+down_read,down_read,dependency not compiled,P/U/V/SC (callees),12,12,1,1,direct call,0
+path_put,path_put,dependency not compiled,P/U/V/SC (callees),12,12,1,1,direct call,0
+schedule,schedule,dependency not compiled,P/U/V/SC (callees),12,12,1,1,direct call,0
+__alloc_frozen_pages_noprof,__alloc_frozen_pages_noprof,dependency not compiled,P/U/V/SC (callees),11,11,1,1,direct call,0
+__kmalloc_cache_noprof,__kmalloc_cache_noprof,dependency not compiled,P/U/V/SC (callees),11,11,1,1,direct call,0
+_raw_read_unlock,_raw_read_unlock,dependency not compiled,P/U/V/SC (callees),11,11,1,1,direct call,0
+_raw_read_lock,_raw_read_lock,dependency not compiled,P/U/V/SC (callees),10,10,1,1,direct call,0
+folio_wake_bit,folio_wake_bit,dependency not compiled,P/U/V/SC (callees),10,10,0,1,direct call,0
+lockref_get,lockref_get,dependency not compiled,P/U/V/SC (callees),10,10,0,1,direct call,0
+_copy_from_user,_copy_from_user,load_entry: kfunc btf_id # is not registered as a KOperation,V,9,9,0,1,direct call,1
+flush_tlb_mm_range,flush_tlb_mm_range,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,9,9,1,1,direct call,0
+queue_work_on,queue_work_on,dependency not compiled,P/U/V/SC (callees),9,9,0,1,direct call,0
+slab_alloc_node,slab_alloc_node,dependency not compiled,P/U/V/SC (callees),9,9,1,1,direct call,0
+strlen,strlen,verifier_limit: BPF program is too large. Processed # insn,U,9,9,0,1,direct call,0
+__wrmsrq,__wrmsrq,provided native; no eBPF admission,Native set,8,8,0,0,native call,1
+_raw_spin_trylock,_raw_spin_trylock,dependency not compiled,P/U/V/SC (callees),8,8,1,1,direct call,0
+finish_wait,finish_wait,dependency not compiled,P/U/V/SC (callees),8,8,1,1,direct call,0
+prepare_to_wait_event,prepare_to_wait_event,dependency not compiled,P/U/V/SC (callees),8,8,1,1,direct call,0
+pte_offset_map_lock,pte_offset_map_lock,dependency not compiled,P/U/V/SC (callees),8,8,1,1,direct call,0
+rcuwait_wake_up,rcuwait_wake_up,dependency not compiled,P/U/V/SC (callees),8,8,0,1,direct call,0
+update_rq_clock,update_rq_clock,dependency not compiled,P/U/V/SC (callees),8,8,1,1,direct call,0
+vm_area_free,vm_area_free,dependency not compiled,P/U/V/SC (callees),8,8,1,1,direct call,0
+__local_bh_enable_ip,__local_bh_enable_ip,dependency not compiled,P/U/V/SC (callees),7,7,1,1,direct call,0
+__task_pid_nr_ns,__task_pid_nr_ns,dependency not compiled,P/U/V/SC (callees),7,7,1,1,direct call,0
+ns_capable_common,ns_capable_common,dependency not compiled,P/U/V/SC (callees),7,7,0,1,direct call,0
+path_get,path_get,dependency not compiled,P/U/V/SC (callees),7,7,1,1,direct call,0
+rdpkru,rdpkru,provided native; no eBPF admission,Native set,6,7,0,0,native call,1
+___free_pages,___free_pages,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+__do_trace_kmalloc,__do_trace_kmalloc,dependency not compiled,P/U/V/SC (callees),6,6,0,1,direct call,0
+__ebpfos_asm_role___put_user_4_u_s_,__ebpfos_asm_role___put_user_4_u_s_,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,6,6,0,1,direct call,0
+__kmalloc_noprof,__kmalloc_noprof,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+__resched_curr,__resched_curr,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,6,6,1,1,direct call,0
+__vm_enough_memory,__vm_enough_memory,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+_raw_write_lock_irq,_raw_write_lock_irq,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+_raw_write_unlock_irq,_raw_write_unlock_irq,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+crng_make_state,crng_make_state,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+do_getname,do_getname,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+in_group_p,in_group_p,pointer_provenance: # invalid mem access '<symbol>',V,6,6,1,1,direct call,0
+inode_permission,inode_permission,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,6,6,1,1,direct call,0
+inode_set_ctime_current,inode_set_ctime_current,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+iput,iput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,6,6,1,1,direct call,0
+mas_preallocate,mas_preallocate,dependency not compiled,P/U/V/SC (callees),6,6,0,1,direct call,0
+mt_find,mt_find,dependency not compiled,P/U/V/SC (callees),6,6,0,1,direct call,0
+put_pid,put_pid,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+putname,putname,dependency not compiled,P/U/V/SC (callees),6,6,1,1,direct call,0
+touch_atime,touch_atime,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,6,6,1,1,direct call,0
+update_cfs_rq_load_avg,update_cfs_rq_load_avg,dependency not compiled,P/U/V/SC (callees),6,6,0,1,direct call,0
+___ratelimit,___ratelimit,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+__do_trace_rss_stat,__do_trace_rss_stat,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+__do_trace_write_msr,__do_trace_write_msr,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+__ebpfos_direct_varargs_logfc,__ebpfos_direct_varargs_logfc,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+__kmalloc_node_track_caller_noprof,__kmalloc_node_track_caller_noprof,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+__mmput,__mmput,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+__percpu_down_read,__percpu_down_read,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+__update_load_avg_se,__update_load_avg_se,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+anon_vma_interval_tree_insert,anon_vma_interval_tree_insert,pointer_provenance: # invalid mem access 'scalar',V,5,5,1,1,direct call,0
+d_invalidate,d_invalidate,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+dump_stack_lvl,dump_stack_lvl,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+fd_install,fd_install,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+folio_mark_accessed,folio_mark_accessed,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+folio_wait_bit_common,folio_wait_bit_common,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+mas_store_gfp,mas_store_gfp,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+mas_store_prealloc,mas_store_prealloc,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+p4d_clear_bad,p4d_clear_bad,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+perf_event_mmap,perf_event_mmap,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,5,5,1,1,direct call,0
+pgd_clear_bad,pgd_clear_bad,dependency not compiled,P/U/V/SC (callees),5,5,0,1,direct call,0
+recalc_sigpending,recalc_sigpending,btf_prototype: arg## fixed memory cannot erase typed write authority,V,5,5,1,1,direct call,0
+strcmp,strcmp,loop_bound: infinite loop detected at insn #,U,5,5,0,1,direct call,0
+tlb_finish_mmu,tlb_finish_mmu,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+try_to_unlazy,try_to_unlazy,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+update_curr,update_curr,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+vm_normal_page,vm_normal_page,dependency not compiled,P/U/V/SC (callees),5,5,1,1,direct call,0
+wrpkru,wrpkru,provided native; no eBPF admission,Native set,4,5,0,0,native call,1
+__SCT__apic_call_eoi,__SCT__apic_call_eoi,provided native; no eBPF admission,Native set,4,4,0,0,native call,1
+__do_trace_kmem_cache_alloc,__do_trace_kmem_cache_alloc,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+__do_trace_softirq_raise,__do_trace_softirq_raise,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+__inb,__inb,provided native; no eBPF admission,Native set,4,4,0,0,native call,1
+__kmalloc_large_node_noprof,__kmalloc_large_node_noprof,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+__legitimize_path,__legitimize_path,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+__lookup_mnt,__lookup_mnt,loop_bound: infinite loop detected at insn #,U,4,4,1,1,direct call,0
+__mod_zone_page_state,__mod_zone_page_state,pointer_provenance: # invalid mem access 'mem_or_null',V,4,4,1,1,direct call,1
+__p4d_alloc,__p4d_alloc,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+__pmd_alloc,__pmd_alloc,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+__pte_alloc,__pte_alloc,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+__pud_alloc,__pud_alloc,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+__put_cred,__put_cred,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+__sigqueue_free,__sigqueue_free,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+__tlb_gather_mmu,__tlb_gather_mmu,pointer_provenance: # invalid mem access '<symbol>',V,4,4,1,1,direct call,0
+alloc_fd,alloc_fd,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+anon_vma_clone,anon_vma_clone,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+capable_wrt_inode_uidgid,capable_wrt_inode_uidgid,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+current_time,current_time,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+do_send_sig_info,do_send_sig_info,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+do_vmi_munmap,do_vmi_munmap,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+expand_downwards,expand_downwards,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+filp_flush,filp_flush,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,4,4,1,1,direct call,0
+folio_add_lru_vma,folio_add_lru_vma,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+folio_add_new_anon_rmap,folio_add_new_anon_rmap,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+fput_close,fput_close,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+generic_permission,generic_permission,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+inode_owner_or_capable,inode_owner_or_capable,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+kernel_init_pages,kernel_init_pages,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,3,4,1,1,direct call,0
+kmem_cache_alloc_lru_noprof,kmem_cache_alloc_lru_noprof,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+mas_destroy,mas_destroy,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+mas_next_setup,mas_next_setup,other: pointer store: destination is not writable,V,1,4,0,1,direct call,0
+mas_next_slot,mas_next_slot,pointer_provenance: # #-bit pointer arithmetic prohibited,V,1,4,0,1,direct call,0
+mas_walk,mas_walk,other: pointer store: destination is not writable,V,3,4,0,1,direct call,0
+may_expand_vm,may_expand_vm,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+mnt_put_write_access,mnt_put_write_access,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+nbcon_device_release,nbcon_device_release,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+nbcon_device_try_acquire,nbcon_device_try_acquire,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+pte_offset_map_rw_nolock,pte_offset_map_rw_nolock,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+ptrace_notify,ptrace_notify,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+put_unused_fd,put_unused_fd,dependency not compiled,P/U/V/SC (callees),4,4,0,1,direct call,0
+queued_spin_lock_slowpath,queued_spin_lock_slowpath,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+rcu_accelerate_cbs,rcu_accelerate_cbs,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+rdtsc_ordered,rdtsc_ordered,provided native; no eBPF admission,Native set,4,4,0,0,native call,1
+schedule_timeout,schedule_timeout,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+shmem_get_folio_gfp,shmem_get_folio_gfp,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+step_into_slowpath,step_into_slowpath,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+task_dump_owner,task_dump_owner,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+unlink_anon_vmas,unlink_anon_vmas,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+vm_area_alloc,vm_area_alloc,dependency not compiled,P/U/V/SC (callees),4,4,1,1,direct call,0
+wakeup_preempt,wakeup_preempt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,4,4,1,1,direct call,0
+__cleanup_sighand,__cleanup_sighand,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__d_alloc,__d_alloc,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+__dentry_kill,__dentry_kill,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+__do_trace_rcu_utilization,__do_trace_rcu_utilization,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__do_trace_x86_fpu_regs_activated,__do_trace_x86_fpu_regs_activated,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__ebpfos_direct_varargs__dev_warn,__ebpfos_direct_varargs__dev_warn,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__fget_files,__fget_files,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__free_frozen_pages,__free_frozen_pages,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__get_unmapped_area,__get_unmapped_area,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+__loadsegment_fs,__loadsegment_fs,provided native; no eBPF admission,Native set,3,3,0,0,native call,1
+__mark_inode_dirty,__mark_inode_dirty,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+__mm_populate,__mm_populate,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__mmdrop,__mmdrop,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__mt_destroy,__mt_destroy,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__note_gp_changes,__note_gp_changes,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__ns_ref_active_put,__ns_ref_active_put,provided native; no eBPF admission,Native set,3,3,1,1,native call,1
+__pte_offset_map,__pte_offset_map,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__put_anon_vma,__put_anon_vma,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__schedule,__schedule,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,0,1,direct call,0
+__set_current_blocked,__set_current_blocked,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__vfs_getxattr,__vfs_getxattr,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+__vma_exclude_readers_for_detach,__vma_exclude_readers_for_detach,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+__wake_up_bit,__wake_up_bit,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+acct_arg_size,acct_arg_size,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+activate_task,activate_task,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+add_wait_queue,add_wait_queue,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+anon_vma_interval_tree_remove,anon_vma_interval_tree_remove,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,3,3,1,1,direct call,0
+asm_load_gs_index,asm_load_gs_index,unavailable body or binding,SC,3,3,0,0,direct call,0
+bad_page,bad_page,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+complete_walk,complete_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+complete_with_flags,complete_with_flags,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+d_path,d_path,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+dequeue_entities,dequeue_entities,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+do_dec_rlimit_put_ucounts,do_dec_rlimit_put_ucounts,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+do_notify_parent,do_notify_parent,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+down_read_killable,down_read_killable,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+drop_links,drop_links,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,0,1,direct call,0
+filename_lookup,filename_lookup,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+flush_tlb_batched_pending,flush_tlb_batched_pending,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+folio_mark_dirty,folio_mark_dirty,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,0,1,direct call,1
+free_pid,free_pid,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+free_pipe_info,free_pipe_info,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+free_to_partial_list,free_to_partial_list,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+get_free_pages_noprof,get_free_pages_noprof,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+get_pid_task,get_pid_task,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+get_random_u64,get_random_u64,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+get_task_pid,get_task_pid,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+handle_dots,handle_dots,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+inode_set_ctime_to_ts,inode_set_ctime_to_ts,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+input_set_capability,input_set_capability,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+invoke_rcu_core,invoke_rcu_core,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+kernel_read,kernel_read,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+kill_fasync,kill_fasync,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+ktime_get,ktime_get,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,1
+ktime_get_coarse_real_ts64_mg,ktime_get_coarse_real_ts64_mg,loop_bound: infinite loop detected at insn #,U,3,3,1,1,direct call,0
+kvfree,kvfree,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+ldsem_wake,ldsem_wake,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+link_path_walk,link_path_walk,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+local_clock,local_clock,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+lock_for_kill,lock_for_kill,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+lookup_fast,lookup_fast,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+mnt_drop_write,mnt_drop_write,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+mnt_get_write_access,mnt_get_write_access,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+munlock_folio,munlock_folio,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+mutex_unlock,mutex_unlock,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+path_init,path_init,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+pcpu_chunk_relocate,pcpu_chunk_relocate,pointer_provenance: # invalid mem access '<symbol>',V,3,3,1,1,direct call,0
+perf_event_exit_task_context,perf_event_exit_task_context,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+perf_event_task,perf_event_task,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+perf_pin_task_context,perf_pin_task_context,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+pmd_install,pmd_install,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+prepare_creds,prepare_creds,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+ps2_command,ps2_command,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+pte_alloc_one,pte_alloc_one,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+put_ctx,put_ctx,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+put_fs_context,put_fs_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+rcu_qs,rcu_qs,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+rcu_report_qs_rnp,rcu_report_qs_rnp,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+rdtsc,rdtsc,provided native; no eBPF admission,Native set,3,3,0,0,native call,1
+reattach_vmas,reattach_vmas,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+release_task,release_task,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+restore_fpregs_from_fpstate,restore_fpregs_from_fpstate,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,3,3,1,1,direct call,0
+restore_nameidata,restore_nameidata,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+sched_clock_cpu,sched_clock_cpu,dependency not compiled,P/U/V/SC (callees),3,3,0,1,direct call,0
+set_dumpable,set_dumpable,loop_bound: infinite loop detected at insn #,U,3,3,1,1,direct call,0
+strchr,strchr,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,3,3,0,1,direct call,0
+strnlen_user,strnlen_user,load_entry: kfunc btf_id # is not registered as a KOperation,V,3,3,0,1,direct call,1
+switch_task_namespaces,switch_task_namespaces,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+task_work_run,task_work_run,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,3,3,1,1,direct call,0
+terminate_walk,terminate_walk,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+tty_kref_put,tty_kref_put,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+unmap_region,unmap_region,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+uprobe_munmap,uprobe_munmap,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+vm_mmap_pgoff,vm_mmap_pgoff,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+vma_complete,vma_complete,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+vma_prepare,vma_prepare,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+vms_complete_munmap_vmas,vms_complete_munmap_vmas,dependency not compiled,P/U/V/SC (callees),3,3,1,1,direct call,0
+__SCT__apic_call_send_IPI,__SCT__apic_call_send_IPI,provided native; no eBPF admission,Native set,2,2,0,0,native call,1
+___d_drop,___d_drop,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+___task_rq_lock,___task_rq_lock,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__anon_vma_prepare,__anon_vma_prepare,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__const_udelay,__const_udelay,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,0,1,direct call,1
+__d_add,__d_add,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__d_instantiate,__d_instantiate,pointer_provenance: # invalid mem access 'scalar',V,2,2,1,1,direct call,0
+__d_lookup,__d_lookup,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__d_lookup_rcu,__d_lookup_rcu,no_diagnostic,V,2,2,1,1,direct call,0
+__d_lookup_unhash_wake,__d_lookup_unhash_wake,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__d_rehash,__d_rehash,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__dequeue_entity,__dequeue_entity,loop_bound: infinite loop detected at insn #,U,2,2,1,1,direct call,0
+__do_trace_ipi_send_cpu,__do_trace_ipi_send_cpu,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_mm_page_free,__do_trace_mm_page_free,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_pelt_se_tp,__do_trace_pelt_se_tp,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_read_msr,__do_trace_read_msr,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_sched_set_need_resched_tp,__do_trace_sched_set_need_resched_tp,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_sched_update_nr_running_tp,__do_trace_sched_update_nr_running_tp,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_sched_util_est_cfs_tp,__do_trace_sched_util_est_cfs_tp,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_sched_wake_idle_without_ipi,__do_trace_sched_wake_idle_without_ipi,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_sched_wakeup,__do_trace_sched_wakeup,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__do_trace_tlb_flush,__do_trace_tlb_flush,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,2,2,0,1,direct call,0
+__ebpfos_asm_role___get_user_nocheck_8_u_,__ebpfos_asm_role___get_user_nocheck_8_u_,codegen: aggregate returns are not supported,V,2,2,0,1,direct call,0
+__ebpfos_bound_tp_func_rss_stat,__ebpfos_bound_tp_func_rss_stat,unavailable body or binding,SC,2,2,0,0,direct call,0
+__ebpfos_callback_134,__ebpfos_callback_134,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__ebpfos_callback_151,__ebpfos_callback_151,pointer_provenance: # invalid mem access 'scalar',V,2,2,0,1,direct call,0
+__ebpfos_direct_varargs__dev_err,__ebpfos_direct_varargs__dev_err,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__enqueue_entity,__enqueue_entity,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__flush_smp_call_function_queue,__flush_smp_call_function_queue,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+__fput,__fput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+__fput_deferred,__fput_deferred,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__free_fdtable,__free_fdtable,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__free_slab,__free_slab,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__get_user_8,__get_user_8,codegen: aggregate returns are not supported,V,2,2,0,1,direct call,0
+__kill_pgrp_info,__kill_pgrp_info,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__kmalloc_cache_node_noprof,__kmalloc_cache_node_noprof,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__kmem_cache_free_bulk,__kmem_cache_free_bulk,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__legitimize_mnt,__legitimize_mnt,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__mutex_lock_interruptible_slowpath,__mutex_lock_interruptible_slowpath,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__ns_ref_active_get,__ns_ref_active_get,provided native; no eBPF admission,Native set,2,2,1,1,native call,1
+__outb,__outb,provided native; no eBPF admission,Native set,2,2,0,0,native call,1
+__percpu_counter_sum,__percpu_counter_sum,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__ptrace_unlink,__ptrace_unlink,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+__put_unused_fd,__put_unused_fd,pointer_provenance: # invalid mem access 'scalar',V,2,2,1,1,direct call,0
+__radix_tree_lookup,__radix_tree_lookup,loop_bound: infinite loop detected at insn #,U,1,2,0,1,direct call,0
+__rdmsr,__rdmsr,provided native; no eBPF admission,Native set,2,2,0,0,native call,1
+__remove_hrtimer,__remove_hrtimer,other: pointer store: destination is not writable,V,2,2,1,1,direct call,0
+__remove_shared_vm_struct,__remove_shared_vm_struct,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,2,2,1,1,direct call,0
+__sched_balance_update_blocked_averages,__sched_balance_update_blocked_averages,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+__set_task_comm,__set_task_comm,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__split_vma,__split_vma,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+__stop_tx,__stop_tx,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,0,1,direct call,0
+__uart_start,__uart_start,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+__unlock_mount,__unlock_mount,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__update_load_avg_blocked_se,__update_load_avg_blocked_se,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__vm_munmap,__vm_munmap,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__vma_link_file,__vma_link_file,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,2,2,1,1,direct call,0
+__vmalloc_node_noprof,__vmalloc_node_noprof,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__vmalloc_node_range_noprof,__vmalloc_node_range_noprof,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+abort_creds,abort_creds,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+add_device_randomness,add_device_randomness,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+alloc_empty_file,alloc_empty_file,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+alloc_fdtable,alloc_fdtable,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+alloc_file,alloc_file,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+alloc_fs_context,alloc_fs_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+alloc_inode,alloc_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+alloc_pipe_info,alloc_pipe_info,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+anon_pipe_put_page,anon_pipe_put_page,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+arch_align_stack,arch_align_stack,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+arch_get_unmapped_area,arch_get_unmapped_area,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+atime_needs_update,atime_needs_update,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+build_detached_freelist,build_detached_freelist,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+call_proc_get_link,call_proc_get_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+check_brk_limits,check_brk_limits,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+clear_inode,clear_inode,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+commit_creds,commit_creds,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+commit_merge,commit_merge,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+copy_page_to_iter,copy_page_to_iter,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+copy_string_kernel,copy_string_kernel,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+create_new_namespaces,create_new_namespaces,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+d_alloc_parallel,d_alloc_parallel,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+d_lookup,d_lookup,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+d_lru_del,d_lru_del,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+d_same_name,d_same_name,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+d_splice_alias_ops,d_splice_alias_ops,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+deactivate_super,deactivate_super,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+dentry_free,dentry_free,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+detach_if_pending,detach_if_pending,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+dl_server_update_idle,dl_server_update_idle,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+do_arch_prctl_64,do_arch_prctl_64,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,2,2,1,1,direct call,0
+do_brk_flags,do_brk_flags,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+do_file_open,do_file_open,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+do_group_exit,do_group_exit,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+do_lock_mount,do_lock_mount,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+do_notify_parent_cldstop,do_notify_parent_cldstop,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+do_softirq,do_softirq,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,P,2,2,0,1,direct call,0
+do_splice_read,do_splice_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+do_vmi_align_munmap,do_vmi_align_munmap,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+downgrade_write,downgrade_write,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+dup_fd,dup_fd,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+enable_cpuid,enable_cpuid,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+end_dirop,end_dirop,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+enqueue_hrtimer,enqueue_hrtimer,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+enqueue_timer,enqueue_timer,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+exit_files,exit_files,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+exit_fs,exit_fs,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+expand_files,expand_files,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+fast_dput,fast_dput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,0,1,direct call,0
+fdget,fdget,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+fdget_pos,fdget_pos,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+fdget_raw,fdget_raw,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+filemap_remove_folio,filemap_remove_folio,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+flush_sigqueue_mask,flush_sigqueue_mask,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+folios_put_refs,folios_put_refs,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+fpregs_mark_activate,fpregs_mark_activate,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+fpu__clear_user_states,fpu__clear_user_states,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",P,2,2,1,1,direct call,0
+fpu__drop,fpu__drop,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,2,2,1,1,direct call,0
+free_bprm,free_bprm,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_frozen_page_commit,free_frozen_page_commit,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_one_page,free_one_page,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+free_pages,free_pages,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_percpu,free_percpu,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_pgd_range,free_pgd_range,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_pgtables,free_pgtables,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_tail_page_prepare,free_tail_page_prepare,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+free_uid,free_uid,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+ftrace_dump,ftrace_dump,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+futex_cleanup,futex_cleanup,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+futex_cleanup_begin,futex_cleanup_begin,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+generic_fillattr,generic_fillattr,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+get_arg_page,get_arg_page,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+get_close_on_exec,get_close_on_exec,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+get_mm_exe_file,get_mm_exe_file,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+get_mountpoint,get_mountpoint,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+get_next_ino,get_next_ino,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+get_task_exe_file,get_task_exe_file,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+graft_tree,graft_tree,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+has_pid_permissions,has_pid_permissions,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+hrtimer_start_range_ns,hrtimer_start_range_ns,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+hrtimer_try_to_cancel,hrtimer_try_to_cancel,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+insert_vm_struct,insert_vm_struct,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+irq_work_queue,irq_work_queue,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+kick_process,kick_process,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+kmem_cache_alloc_node_noprof,kmem_cache_alloc_node_noprof,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+kobject_get_unless_zero,kobject_get_unless_zero,loop_bound: infinite loop detected at insn #,U,2,2,0,1,direct call,0
+kobject_put,kobject_put,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,0,1,direct call,0
+kvfree_call_rcu,kvfree_call_rcu,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+list_lru_del,list_lru_del,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+lock_hrtimer_base,lock_hrtimer_base,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+lock_timer_base,lock_timer_base,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+lockref_get_not_dead,lockref_get_not_dead,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+lookup_slow,lookup_slow,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+map_kernel_pages_prepare,map_kernel_pages_prepare,pointer_provenance: # invalid mem access 'mem_or_null',V,1,2,0,1,direct call,0
+maybe_free_mountpoint,maybe_free_mountpoint,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mm_get_unmapped_area_vmflags,mm_get_unmapped_area_vmflags,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mm_init,mm_init,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mm_release,mm_release,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mmap_write_unlock.13340,mmap_write_unlock.13340,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+mnt_want_write,mnt_want_write,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mnt_warn_timestamp_expiry,mnt_warn_timestamp_expiry,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mod_zone_page_state,mod_zone_page_state,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,2,2,0,1,direct call,0
+mprotect_fixup,mprotect_fixup,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+mtree_load,mtree_load,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+namespace_unlock,namespace_unlock,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+native_write_cr3,native_write_cr3,provided native; no eBPF admission,Native set,2,2,0,0,native call,1
+nd_jump_root,nd_jump_root,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+new_inode,new_inode,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+note_gp_changes,note_gp_changes,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+nsproxy_ns_active_get,nsproxy_ns_active_get,no_diagnostic,V,2,2,0,1,direct call,0
+open_exec,open_exec,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+pcpu_alloc_noprof,pcpu_alloc_noprof,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+pcpu_chunk_refresh_hint,pcpu_chunk_refresh_hint,loop_bound: infinite loop detected at insn #,U,2,2,1,1,direct call,0
+pcpu_free_area,pcpu_free_area,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,2,2,1,1,direct call,0
+perf_event_exit_event,perf_event_exit_event,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+perf_event_exit_task,perf_event_exit_task,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+perf_event_release_kernel,perf_event_release_kernel,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+perf_event_stop,perf_event_stop,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+pgd_free,pgd_free,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+pid_vnr,pid_vnr,pointer_provenance: # invalid mem access '<symbol>',V,2,2,1,1,direct call,0
+pipe_lock,pipe_lock,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+pipe_unlock,pipe_unlock,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+pmd_clear_bad,pmd_clear_bad,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+populate_vma_page_range,populate_vma_page_range,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+prep_compound_page,prep_compound_page,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,2,1,1,direct call,0
+prepend,prepend,load_entry: kfunc btf_id # is not registered as a KOperation,V,2,2,1,1,direct call,0
+print_bad_page_map,print_bad_page_map,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+proc_pid_make_inode,proc_pid_make_inode,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+ptrace_may_access,ptrace_may_access,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+pud_clear_bad,pud_clear_bad,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+put_arg_page,put_arg_page,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+put_files_struct,put_files_struct,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+put_link,put_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,0,1,direct call,0
+put_pipe_info,put_pipe_info,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+put_task_stack,put_task_stack,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+put_task_struct_rcu_user,put_task_struct_rcu_user,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+put_ucounts,put_ucounts,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+radix_tree_delete_item,radix_tree_delete_item,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+raise_softirq,raise_softirq,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+rb_erase_linked,rb_erase_linked,other: pointer store: destination is not writable,V,2,2,0,1,direct call,0
+rb_insert_color,rb_insert_color,pointer_provenance: # invalid mem access 'scalar',V,2,2,0,1,direct call,0
+rb_next,rb_next,loop_bound: infinite loop detected at insn #,U,2,2,0,1,direct call,0
+rcu_accelerate_cbs_unlocked,rcu_accelerate_cbs_unlocked,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+rcu_gp_kthread_wake,rcu_gp_kthread_wake,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+rcu_gp_slow,rcu_gp_slow,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+rcu_report_qs_rdp,rcu_report_qs_rdp,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+remap_pfn_range_prepare,remap_pfn_range_prepare,pointer_provenance: # invalid mem access 'mem_or_null',V,2,2,0,1,direct call,0
+remove_entity_load_avg,remove_entity_load_avg,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+remove_vma,remove_vma,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+retarget_shared_pending,retarget_shared_pending,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+rwsem_down_read_slowpath,rwsem_down_read_slowpath,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+rwsem_down_write_slowpath,rwsem_down_write_slowpath,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+rwsem_wake,rwsem_wake,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+save_fpregs_to_fpstate,save_fpregs_to_fpstate,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,2,2,1,1,direct call,0
+sched_balance_rq,sched_balance_rq,codegen: BPF stack limit exceeded,U,2,2,1,1,direct call,0
+select_task_rq,select_task_rq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,0,1,direct call,0
+serial8250_tx_chars,serial8250_tx_chars,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+set_pte_range,set_pte_range,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+set_root.14227,set_root.14227,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+set_task_cpu,set_task_cpu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+shmem_recalc_inode,shmem_recalc_inode,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+shrink_dentry_list,shrink_dentry_list,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+signal_wake_up_state,signal_wake_up_state,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+simple_setattr,simple_setattr,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+slab_free,slab_free,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+switch_mm_irqs_off,switch_mm_irqs_off,assembly: typed CPU/context storage binding required,U,2,2,1,1,direct call,0
+synchronize_rcu,synchronize_rcu,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+task_clear_jobctl_pending,task_clear_jobctl_pending,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+task_work_add,task_work_add,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+tear_down_vmas,tear_down_vmas,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+tlb_flush_mmu,tlb_flush_mmu,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+tlb_remove_table,tlb_remove_table,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+tlb_table_flush,tlb_table_flush,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+to_shrink_list,to_shrink_list,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+truncate_inode_pages_final,truncate_inode_pages_final,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+truncate_inode_pages_range,truncate_inode_pages_range,codegen: BPF stack limit exceeded,U,2,2,1,1,direct call,0
+try_to_unlazy_next,try_to_unlazy_next,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+ttwu_do_activate,ttwu_do_activate,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,2,2,1,1,direct call,0
+umount_tree,umount_tree,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+unlink_file_vma_batch_process,unlink_file_vma_batch_process,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+unmap_vmas,unmap_vmas,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+update_curr_dl_se,update_curr_dl_se,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+uprobe_mmap,uprobe_mmap,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+user_disable_single_step,user_disable_single_step,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+vfs_parse_fs_qstr,vfs_parse_fs_qstr,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+vm_area_dup,vm_area_dup,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+vma_expand,vma_expand,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+vma_interval_tree_insert,vma_interval_tree_insert,memory_bounds: access beyond BTF type bounds,V,2,2,1,1,direct call,0
+vma_interval_tree_remove,vma_interval_tree_remove,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,2,2,1,1,direct call,0
+vma_link_file,vma_link_file,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+vma_merge_new_range,vma_merge_new_range,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+vms_gather_munmap_vmas,vms_gather_munmap_vmas,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+wait_for_common,wait_for_common,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+wakeup_pipe_writers,wakeup_pipe_writers,dependency not compiled,P/U/V/SC (callees),2,2,0,1,direct call,0
+would_dump,would_dump,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+zap_other_threads,zap_other_threads,dependency not compiled,P/U/V/SC (callees),2,2,1,1,direct call,0
+__SCT__apic_call_read,__SCT__apic_call_read,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+__SCT__apic_call_write,__SCT__apic_call_write,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+___perf_sw_event,___perf_sw_event,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+___slab_alloc,___slab_alloc,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__alloc_pages_slowpath,__alloc_pages_slowpath,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__build_id_parse,__build_id_parse,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__d_lookup_rcu_op_compare,__d_lookup_rcu_op_compare,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+__d_lookup_unhash,__d_lookup_unhash,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__d_move,__d_move,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__d_unalias,__d_unalias,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+__default_send_IPI_dest_field,__default_send_IPI_dest_field,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__dequeue_signal,__dequeue_signal,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__detach_mounts,__detach_mounts,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_fault,__do_fault,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__do_loopback,__do_loopback,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_pipe_flags,__do_pipe_flags,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__do_trace_alloc_vmap_area,__do_trace_alloc_vmap_area,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_call_function_single_entry,__do_trace_call_function_single_entry,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_call_function_single_exit,__do_trace_call_function_single_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_cap_capable,__do_trace_cap_capable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_contention_begin.5500,__do_trace_contention_begin.5500,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_contention_end.5501,__do_trace_contention_end.5501,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_csd_function_entry,__do_trace_csd_function_entry,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_csd_function_exit,__do_trace_csd_function_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_ctime_ns_xchg,__do_trace_ctime_ns_xchg,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_ctime_xchg_skip,__do_trace_ctime_xchg_skip,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_exit_mmap,__do_trace_exit_mmap,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_hrtimer_cancel,__do_trace_hrtimer_cancel,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_hrtimer_setup,__do_trace_hrtimer_setup,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_hrtimer_start,__do_trace_hrtimer_start,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_inode_set_ctime_to_ts,__do_trace_inode_set_ctime_to_ts,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_ipi_send_cpu.7212,__do_trace_ipi_send_cpu.7212,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_irq_handler_entry,__do_trace_irq_handler_entry,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_irq_handler_exit,__do_trace_irq_handler_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_kfree,__do_trace_kfree,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_kmem_cache_free,__do_trace_kmem_cache_free,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_local_timer_entry,__do_trace_local_timer_entry,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_local_timer_exit,__do_trace_local_timer_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_filemap_map_pages,__do_trace_mm_filemap_map_pages,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_lru_activate,__do_trace_mm_lru_activate,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_lru_insertion,__do_trace_mm_lru_insertion,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_page_alloc,__do_trace_mm_page_alloc,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_page_alloc_extfrag,__do_trace_mm_page_alloc_extfrag,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_page_alloc_zone_locked,__do_trace_mm_page_alloc_zone_locked,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_mm_page_free_batched,__do_trace_mm_page_free_batched,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_notifier_run,__do_trace_notifier_run,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_pelt_cfs_tp,__do_trace_pelt_cfs_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_pelt_cfs_tp.4967,__do_trace_pelt_cfs_tp.4967,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_pelt_dl_tp,__do_trace_pelt_dl_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_pelt_rt_tp,__do_trace_pelt_rt_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_percpu_alloc_percpu,__do_trace_percpu_alloc_percpu,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_percpu_alloc_percpu_fail,__do_trace_percpu_alloc_percpu_fail,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_percpu_free_percpu,__do_trace_percpu_free_percpu,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_cpu_capacity_tp,__do_trace_sched_cpu_capacity_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_dl_replenish_tp,__do_trace_sched_dl_replenish_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_dl_server_start_tp,__do_trace_sched_dl_server_start_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_dl_throttle_tp,__do_trace_sched_dl_throttle_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_dl_update_tp,__do_trace_sched_dl_update_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_exit_tp,__do_trace_sched_exit_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_migrate_task,__do_trace_sched_migrate_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_prepare_exec,__do_trace_sched_prepare_exec,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_process_exec,__do_trace_sched_process_exec,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_process_exit,__do_trace_sched_process_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_process_fork,__do_trace_sched_process_fork,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_process_free,__do_trace_sched_process_free,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_process_wait,__do_trace_sched_process_wait,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_stat_runtime,__do_trace_sched_stat_runtime,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_util_est_se_tp,__do_trace_sched_util_est_se_tp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_wakeup_new,__do_trace_sched_wakeup_new,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sched_waking,__do_trace_sched_waking,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_signal_deliver,__do_trace_signal_deliver,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_signal_generate,__do_trace_signal_generate,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_sys_exit,__do_trace_sys_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_task_newtask,__do_trace_task_newtask,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_task_prctl_unknown,__do_trace_task_prctl_unknown,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_task_rename,__do_trace_task_rename,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_timer_cancel,__do_trace_timer_cancel,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_timer_expire_entry,__do_trace_timer_expire_entry,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_timer_expire_exit,__do_trace_timer_expire_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_timer_init,__do_trace_timer_init,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_timer_start,__do_trace_timer_start,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_vm_unmapped_area,__do_trace_vm_unmapped_area,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_writeback_dirty_inode,__do_trace_writeback_dirty_inode,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_writeback_dirty_inode_enqueue,__do_trace_writeback_dirty_inode_enqueue,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_writeback_dirty_inode_start,__do_trace_writeback_dirty_inode_start,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_writeback_lazytime,__do_trace_writeback_lazytime,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_writeback_mark_inode_dirty,__do_trace_writeback_mark_inode_dirty,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_x86_fpu_copy_dst,__do_trace_x86_fpu_copy_dst,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_x86_fpu_dropped,__do_trace_x86_fpu_dropped,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_x86_fpu_regs_activated.1377,__do_trace_x86_fpu_regs_activated.1377,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_x86_fpu_regs_deactivated.1364,__do_trace_x86_fpu_regs_deactivated.1364,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_trace_x86_fpu_xstate_check_failed,__do_trace_x86_fpu_xstate_check_failed,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__do_wait,__do_wait,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__ebpfos_asm_role___get_user_1_u_,__ebpfos_asm_role___get_user_1_u_,codegen: aggregate returns are not supported,V,1,1,0,1,direct call,0
+__ebpfos_asm_role___get_user_8_u_,__ebpfos_asm_role___get_user_8_u_,codegen: aggregate returns are not supported,V,1,1,0,1,direct call,0
+__ebpfos_asm_role___get_user_nocheck_4_u_,__ebpfos_asm_role___get_user_nocheck_4_u_,codegen: aggregate returns are not supported,V,1,1,0,1,direct call,0
+__ebpfos_asm_role___put_user_nocheck_4_u_s_,__ebpfos_asm_role___put_user_nocheck_4_u_s_,koperation_registration: kfunc btf_id # is not registered as a KOperation,U,1,1,0,1,direct call,0
+__ebpfos_bound_tp_func_csd_queue_cpu,__ebpfos_bound_tp_func_csd_queue_cpu,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_bound_tp_func_hrtimer_expire_entry,__ebpfos_bound_tp_func_hrtimer_expire_entry,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_bound_tp_func_hrtimer_expire_exit,__ebpfos_bound_tp_func_hrtimer_expire_exit,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_bound_tp_func_sched_set_state_tp,__ebpfos_bound_tp_func_sched_set_state_tp,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_bound_tp_func_softirq_entry,__ebpfos_bound_tp_func_softirq_entry,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_bound_tp_func_softirq_exit,__ebpfos_bound_tp_func_softirq_exit,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_bound_tp_func_timer_cancel,__ebpfos_bound_tp_func_timer_cancel,unavailable body or binding,SC,1,1,0,0,direct call,0
+__ebpfos_callback_122,__ebpfos_callback_122,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_123,__ebpfos_callback_123,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_124,__ebpfos_callback_124,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_125,__ebpfos_callback_125,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_135,__ebpfos_callback_135,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_136,__ebpfos_callback_136,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_137,__ebpfos_callback_137,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_138,__ebpfos_callback_138,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_139,__ebpfos_callback_139,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_140,__ebpfos_callback_140,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_141,__ebpfos_callback_141,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_148,__ebpfos_callback_148,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_152,__ebpfos_callback_152,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_callback_153,__ebpfos_callback_153,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_callback_154,__ebpfos_callback_154,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_callback_157,__ebpfos_callback_157,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_callback_158,__ebpfos_callback_158,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_callback_160,__ebpfos_callback_160,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_170,__ebpfos_callback_170,unresolved indirect source edge,SC,1,1,0,1,direct call,0
+__ebpfos_callback_171,__ebpfos_callback_171,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_173,__ebpfos_callback_173,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_43,__ebpfos_callback_43,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,1,1,0,1,direct call,0
+__ebpfos_callback_53,__ebpfos_callback_53,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_63,__ebpfos_callback_63,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_callback_64,__ebpfos_callback_64,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_callback_65,__ebpfos_callback_65,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+__ebpfos_direct_varargs__dev_info,__ebpfos_direct_varargs__dev_info,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_direct_varargs_kasprintf,__ebpfos_direct_varargs_kasprintf,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_direct_varargs_panic,__ebpfos_direct_varargs_panic,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_direct_varargs_scnprintf,__ebpfos_direct_varargs_scnprintf,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_direct_varargs_sprintf,__ebpfos_direct_varargs_sprintf,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ebpfos_dispatch_3,__ebpfos_dispatch_3,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__f_setown,__f_setown,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__fget_files_rcu,__fget_files_rcu,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__filemap_get_folio_mpol,__filemap_get_folio_mpol,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__filename_parentat,__filename_parentat,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__folio_batch_release,__folio_batch_release,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__follow_mount_rcu,__follow_mount_rcu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__free_pages_ok,__free_pages_ok,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__fs_parse,__fs_parse,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__get_file_rcu,__get_file_rcu,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__get_user_pages,__get_user_pages,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__get_vm_area_node,__get_vm_area_node,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__getname_maybe_null,__getname_maybe_null,codegen: only small returns supported,V,1,1,0,1,direct call,0
+__handle_irq_event_percpu,__handle_irq_event_percpu,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__hrtimer_cb_get_time,__hrtimer_cb_get_time,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__hrtimer_run_queues,__hrtimer_run_queues,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__hrtimer_setup,__hrtimer_setup,other: pointer store: destination is not writable,V,1,1,1,1,direct call,0
+__i8042_command,__i8042_command,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__inode_lru_list_add,__inode_lru_list_add,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__irq_disable,__irq_disable,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+__irq_move_irq,__irq_move_irq,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+__irq_wake_thread,__irq_wake_thread,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__kernel_read,__kernel_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__kmalloc_node_noprof,__kmalloc_node_noprof,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__kmem_cache_alloc_bulk,__kmem_cache_alloc_bulk,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__kvmalloc_node_noprof,__kvmalloc_node_noprof,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__ldsem_wake,__ldsem_wake,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__lookup_slow,__lookup_slow,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__mmap_complete,__mmap_complete,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__mod_timer,__mod_timer,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__mt_dup,__mt_dup,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__mutex_lock_killable_slowpath,__mutex_lock_killable_slowpath,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__native_read_cr3,__native_read_cr3,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+__page_cache_release,__page_cache_release,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__percpu_down_read_trylock,__percpu_down_read_trylock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__perf_event_task_sched_in,__perf_event_task_sched_in,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__perf_sw_event,__perf_sw_event,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__prefill_sheaf_pfmemalloc,__prefill_sheaf_pfmemalloc,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__process_echoes,__process_echoes,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+__ps2_command,__ps2_command,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__pte_alloc_kernel,__pte_alloc_kernel,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__ptrace_may_access,__ptrace_may_access,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__radix_tree_preload,__radix_tree_preload,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__rdgsbase_inactive,__rdgsbase_inactive,provided native; no eBPF admission,Native set,1,1,0,0,direct call,1
+__remove_inode_hash,__remove_inode_hash,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__report_bad_irq,__report_bad_irq,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__rht_bucket_nested,__rht_bucket_nested,memory_bounds: access beyond BTF type bounds,V,1,1,0,1,direct call,0
+__rmqueue_pcplist,__rmqueue_pcplist,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__sched_fork,__sched_fork,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__send_signal_locked,__send_signal_locked,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__set_task_blocked,__set_task_blocked,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__smp_call_single_queue,__smp_call_single_queue,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__start_dirop,__start_dirop,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__timekeeping_advance,__timekeeping_advance,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__tlb_remove_folio_pages_size,__tlb_remove_folio_pages_size,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__traverse_mounts,__traverse_mounts,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__try_to_del_timer_sync,__try_to_del_timer_sync,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__tty_check_change,__tty_check_change,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__tty_hangup,__tty_hangup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+__umount_mnt,__umount_mnt,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__update_idle_core,__update_idle_core,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__update_ref_ctr,__update_ref_ctr,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__vector_schedule_cleanup,__vector_schedule_cleanup,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__vfs_removexattr,__vfs_removexattr,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+__vma_start_exclude_readers,__vma_start_exclude_readers,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__vmap_pages_range_noflush,__vmap_pages_range_noflush,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__vmf_anon_prepare,__vmf_anon_prepare,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+__wake_up_common,__wake_up_common,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+__xa_alloc,__xa_alloc,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__xa_erase,__xa_erase,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+__zap_vma_range,__zap_vma_range,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+_copy_from_iter,_copy_from_iter,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+_copy_to_iter,_copy_to_iter,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+_install_special_mapping,_install_special_mapping,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+_raw_read_lock_irq,_raw_read_lock_irq,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+_raw_read_lock_irqsave,_raw_read_lock_irqsave,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+_raw_read_unlock_irq,_raw_read_unlock_irq,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+_raw_read_unlock_irqrestore,_raw_read_unlock_irqrestore,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+_task_rq_lock,_task_rq_lock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+account_process_tick,account_process_tick,pointer_provenance: # invalid mem access 'mem_or_null',V,1,1,1,1,direct call,0
+add_interrupt_randomness,add_interrupt_randomness,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+add_timer_on,add_timer_on,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+alloc_bprm,alloc_bprm,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_file_clone,alloc_file_clone,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_file_pseudo,alloc_file_pseudo,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_from_pcs,alloc_from_pcs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_frozen_pages_nolock_noprof,alloc_frozen_pages_nolock_noprof,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+alloc_new_pud,alloc_new_pud,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_pages_bulk_noprof,alloc_pages_bulk_noprof,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+alloc_pid,alloc_pid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_ucounts,alloc_ucounts,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+alloc_utask,alloc_utask,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+alloc_vfsmnt,alloc_vfsmnt,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+alloc_vmap_area,alloc_vmap_area,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+anon_vma_fork,anon_vma_fork,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+apic_ack_irq,apic_ack_irq,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+apic_mem_wait_icr_idle_timeout,apic_mem_wait_icr_idle_timeout,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+arch_do_signal_or_restart,arch_do_signal_or_restart,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+arch_get_unmapped_area_topdown,arch_get_unmapped_area_topdown,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+arch_mmap_rnd,arch_mmap_rnd,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+arch_pick_mmap_layout,arch_pick_mmap_layout,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+arch_prctl_spec_ctrl_set,arch_prctl_spec_ctrl_set,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+arch_scale_freq_tick,arch_scale_freq_tick,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+arch_setup_new_exec,arch_setup_new_exec,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+arch_uprobe_clear_state,arch_uprobe_clear_state,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+atomic_open,atomic_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+attach_entity_load_avg,attach_entity_load_avg,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+attach_recursive_mnt,attach_recursive_mnt,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+attach_task_ctx_data,attach_task_ctx_data,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,1,1,0,1,direct call,0
+backing_file_free,backing_file_free,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+barn_put_full_sheaf,barn_put_full_sheaf,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+begin_new_exec,begin_new_exec,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+blake2s_compress,blake2s_compress,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+blake2s_compress_avx512,blake2s_compress_avx512,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,1,0,1,direct call,0
+blake2s_compress_ssse3,blake2s_compress_ssse3,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,1,0,1,direct call,0
+blake2s_update,blake2s_update,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+blocking_notifier_call_chain,blocking_notifier_call_chain,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+bprm_change_interp,bprm_change_interp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+bprm_execve,bprm_execve,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+calculate_sigpending,calculate_sigpending,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+call_cpuidle,call_cpuidle,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+call_function_single_prep_ipi,call_function_single_prep_ipi,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+call_timer_fn,call_timer_fn,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+can_align_down,can_align_down,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+can_do_mlock,can_do_mlock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+can_migrate_task,can_migrate_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+cap_bprm_creds_from_file,cap_bprm_creds_from_file,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+cap_mmap_addr,cap_mmap_addr,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+cap_ptrace_access_check,cap_ptrace_access_check,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+cap_task_prctl,cap_task_prctl,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+cd_forget,cd_forget,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+change_protection,change_protection,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+check_new_page_bad,check_new_page_bad,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+choose_idle_cpu,choose_idle_cpu,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1,1,1,1,direct call,0
+choose_mountpoint,choose_mountpoint,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+choose_mountpoint_rcu,choose_mountpoint_rcu,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+choose_new_asid,choose_new_asid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+class_fd_prepare_destructor,class_fd_prepare_destructor,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+cleanup_group_ids,cleanup_group_ids,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+clockevents_program_event,clockevents_program_event,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+clockevents_program_min_delta,clockevents_program_min_delta,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+compat_vma_mmap,compat_vma_mmap,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+copy_creds,copy_creds,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_files,copy_files,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_fpstate_to_sigframe,copy_fpstate_to_sigframe,assembly: opcode=XGETBV; effect instruction requires its lowering: XGETBV,P,1,1,1,1,direct call,0
+copy_from_kernel_nofault,copy_from_kernel_nofault,load_entry: kfunc btf_id # is not registered as a KOperation,V,1,1,1,1,direct call,1
+copy_fs,copy_fs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_fs_struct,copy_fs_struct,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_mm,copy_mm,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_namespaces,copy_namespaces,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_oom_score_adj,copy_oom_score_adj,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_page_from_iter,copy_page_from_iter,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+copy_page_range,copy_page_range,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_process,copy_process,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,1,1,1,1,direct call,0
+copy_sighand,copy_sighand,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_siginfo_to_user,copy_siginfo_to_user,load_entry: kfunc btf_id # is not registered as a KOperation,V,1,1,0,1,direct call,0
+copy_signal,copy_signal,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+copy_splice_read,copy_splice_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+copy_strings,copy_strings,codegen: only small returns supported,V,1,1,1,1,direct call,0
+copy_thread,copy_thread,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+coredump_task_exit,coredump_task_exit,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,1,1,0,1,direct call,0
+count,count,codegen: only small returns supported,V,1,1,1,1,direct call,0
+count_mounts,count_mounts,verifier_limit: The sequence of # jumps is too complex.,U,1,1,1,1,direct call,0
+cp_new_stat,cp_new_stat,load_entry: kfunc btf_id # is not registered as a KOperation,V,1,1,1,1,direct call,0
+cpu_idle_poll,cpu_idle_poll,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+cpu_stop_queue_work,cpu_stop_queue_work,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+cpu_util,cpu_util,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1,1,1,1,direct call,0
+cpuhp_report_idle_dead,cpuhp_report_idle_dead,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+cpumask_any_and_distribute,cpumask_any_and_distribute,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,1,1,0,1,direct call,0
+cputime_adjust,cputime_adjust,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+create_elf_tables,create_elf_tables,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,1,1,1,1,direct call,0
+create_init_stack_vma,create_init_stack_vma,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+create_pipe_files,create_pipe_files,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+crng_fast_key_erasure,crng_fast_key_erasure,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,1,0,1,direct call,0
+ctx_resched,ctx_resched,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+ctx_sched_out,ctx_sched_out,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+current_save_fsgs,current_save_fsgs,provided native; no eBPF admission,Native set,1,1,1,1,native call,1
+d_add,d_add,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+d_alloc,d_alloc,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+d_find_alias,d_find_alias,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+d_find_any_alias,d_find_any_alias,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+d_flags_for_inode,d_flags_for_inode,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+d_instantiate,d_instantiate,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+d_lru_add,d_lru_add,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+d_make_persistent,d_make_persistent,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+d_set_mounted,d_set_mounted,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+deactivate_locked_super,deactivate_locked_super,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+deactivate_nsproxy,deactivate_nsproxy,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+default_idle_call,default_idle_call,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+delayed_uprobe_remove,delayed_uprobe_remove,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+delete_from_page_cache_batch,delete_from_page_cache_batch,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+dentry_needs_remove_privs,dentry_needs_remove_privs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+dentry_unlink_inode,dentry_unlink_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+dequeue_dl_entity,dequeue_dl_entity,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+dequeue_pushable_dl_task,dequeue_pushable_dl_task,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,1,0,1,direct call,0
+dequeue_signal,dequeue_signal,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+destroy_inode,destroy_inode,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+detach_task,detach_task,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+detach_task_ctx_data,detach_task_ctx_data,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+dget_parent,dget_parent,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+disassociate_ctty,disassociate_ctty,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+dissolve_on_fput,dissolve_on_fput,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+dl_scaled_delta_exec,dl_scaled_delta_exec,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1,1,0,1,direct call,0
+dl_server_start,dl_server_start,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+do_add_mount,do_add_mount,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_change_type,do_change_type,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_close_on_exec,do_close_on_exec,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_dentry_open,do_dentry_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+do_dup2,do_dup2,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_execveat_common,do_execveat_common,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_exit,do_exit,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_freezer_trap,do_freezer_trap,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_jobctl_trap,do_jobctl_trap,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_mmap,do_mmap,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_mount,do_mount,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_move_mount_old,do_move_mount_old,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_mseal,do_mseal,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_new_mount,do_new_mount,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+do_o_path,do_o_path,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_open_execat,do_open_execat,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_output_char,do_output_char,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+do_page_mkwrite,do_page_mkwrite,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+do_prlimit,do_prlimit,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_remap_pfn_range,do_remap_pfn_range,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_sendfile,do_sendfile,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_sigaction,do_sigaction,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_sigaltstack,do_sigaltstack,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_signal_stop,do_signal_stop,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_swap_page,do_swap_page,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_sys_open,do_sys_open,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_sys_openat2,do_sys_openat2,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_task_dead,do_task_dead,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_tmpfile,do_tmpfile,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+do_truncate,do_truncate,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+do_wait,do_wait,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+down_read_trylock,down_read_trylock,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+dput_to_list,dput_to_list,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+drop_rmap_locks,drop_rmap_locks,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+dup_mm_exe_file,dup_mm_exe_file,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+dup_mmap,dup_mmap,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+dup_task_struct,dup_task_struct,assembly: typed CPU/context storage binding required,U,1,1,1,1,direct call,0
+dup_user_cpus_ptr,dup_user_cpus_ptr,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+elf_load,elf_load,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+end_creating_path,end_creating_path,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+enqueue_dl_entity,enqueue_dl_entity,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+enqueue_task_dl,enqueue_task_dl,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+evict,evict,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+exchange_tids,exchange_tids,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+exec_mmap,exec_mmap,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+exec_task_namespaces,exec_task_namespaces,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+exit_creds,exit_creds,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+exit_oom_victim,exit_oom_victim,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+exit_pi_state_list,exit_pi_state_list,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+exit_ptrace,exit_ptrace,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+exit_robust_list,exit_robust_list,codegen: only small returns supported,V,1,1,1,1,direct call,0
+exit_signals,exit_signals,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+exit_tasks_rcu_finish,exit_tasks_rcu_finish,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+exit_tasks_rcu_start,exit_tasks_rcu_start,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+extract_entropy,extract_entropy,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+f_dupfd,f_dupfd,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+f_getown,f_getown,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+f_setown,f_setown,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+fault_dirty_shared_page,fault_dirty_shared_page,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+fault_in_readable,fault_in_readable,load_entry: kfunc btf_id # is not registered as a KOperation,V,1,1,0,1,direct call,0
+fc_mount,fc_mount,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+fd_install_slowpath,fd_install_slowpath,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+file_close_fd,file_close_fd,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+file_close_fd_locked,file_close_fd_locked,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+file_f_owner_allocate,file_f_owner_allocate,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+file_f_owner_release,file_f_owner_release,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+file_free,file_free,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+file_init_path,file_init_path,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+file_tty_write,file_tty_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+filemap_get_entry,filemap_get_entry,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+filename_create,filename_create,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+filename_symlinkat,filename_symlinkat,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+fill_mg_cmtime,fill_mg_cmtime,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+filter_chain,filter_chain,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+finalize_exec,finalize_exec,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+find_extend_vma_locked,find_extend_vma_locked,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+find_filesystem,find_filesystem,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+find_get_entries,find_get_entries,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+find_get_pid,find_get_pid,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+find_lock_entries,find_lock_entries,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+find_task_by_vpid,find_task_by_vpid,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+find_vmap_area,find_vmap_area,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+find_vpid,find_vpid,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+finish_automount,finish_automount,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+finish_dput,finish_dput,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+finish_fault,finish_fault,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+finish_mkwrite_fault,finish_mkwrite_fault,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+finish_rcuwait,finish_rcuwait,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+finish_swait,finish_swait,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+finish_task_switch,finish_task_switch,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+flush_sigqueue,flush_sigqueue,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+flush_smp_call_function_queue,flush_smp_call_function_queue,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+flush_thread,flush_thread,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+flush_tlb_func,flush_tlb_func,assembly: typed CPU/context storage binding required,U,1,1,1,1,direct call,0
+flush_tlb_multi,flush_tlb_multi,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+folio_activate,folio_activate,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+folio_add_file_rmap_ptes,folio_add_file_rmap_ptes,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+folio_batch_move_lru,folio_batch_move_lru,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+folio_pte_batch,folio_pte_batch,verifier_limit: The sequence of # jumps is too complex.,U,1,1,0,1,direct call,0
+folio_remove_rmap_ptes,folio_remove_rmap_ptes,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+folio_wait_writeback,folio_wait_writeback,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+force_sig_info_to_task,force_sig_info_to_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+force_sigsegv,force_sigsegv,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+fpu__restore_sig,fpu__restore_sig,"assembly: opcode=XRSTOR64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",P,1,1,1,1,direct call,0
+fpu_clone,fpu_clone,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+fpu_flush_thread,fpu_flush_thread,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+fpu_xstate_prctl,fpu_xstate_prctl,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,V,1,1,0,1,direct call,0
+fput_close_sync,fput_close_sync,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+free_fs_struct,free_fs_struct,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+free_large_kmalloc,free_large_kmalloc,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_mnt_ns,free_mnt_ns,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_page_is_bad,free_page_is_bad,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_pcppages_bulk,free_pcppages_bulk,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_ret_instance,free_ret_instance,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_signal_struct,free_signal_struct,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_slab,free_slab,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+free_task,free_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+free_to_pcs,free_to_pcs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+free_unref_folios,free_unref_folios,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+free_vmap_area_rb_augment_cb_propagate,free_vmap_area_rb_augment_cb_propagate,other: # is ptr_rb_node invalid negative access: off=-#,V,1,1,0,1,direct call,0
+ftrace_graph_init_task,ftrace_graph_init_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+futex_exec_release,futex_exec_release,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+futex_exit_release,futex_exit_release,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+futex_hash_allocate_default,futex_hash_allocate_default,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+futex_hash_free,futex_hash_free,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+futex_hash_prctl,futex_hash_prctl,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+futex_wake,futex_wake,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+generic_update_time,generic_update_time,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_current_tty,get_current_tty,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+get_fs_type,get_fs_type,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_old_pud,get_old_pud,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_page_from_freelist,get_page_from_freelist,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_random_bytes_user,get_random_bytes_user,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_random_u16,get_random_u16,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_random_u32,get_random_u32,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_sigframe,get_sigframe,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_signal,get_signal,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_user_pages_remote,get_user_pages_remote,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+get_vfs_caps_from_disk,get_vfs_caps_from_disk,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+getname_long,getname_long,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+getrusage,getrusage,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+gfp_pfmemalloc_allowed,gfp_pfmemalloc_allowed,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+group_send_sig_info,group_send_sig_info,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+gup_signal_pending,gup_signal_pending,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+gup_vma_lookup,gup_vma_lookup,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+handle_futex_death,handle_futex_death,"assembly: opcode=LOCK_PREFIX; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 5",P,1,1,0,1,direct call,0
+handle_irq_event,handle_irq_event,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+handle_irq_event_percpu,handle_irq_event_percpu,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+handle_lookup_down,handle_lookup_down,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+handle_mm_fault,handle_mm_fault,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+handle_softirqs,handle_softirqs,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+housekeeping_test_cpu,housekeeping_test_cpu,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,1,1,0,1,direct call,0
+hprobe_expire,hprobe_expire,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+hrtimer_active,hrtimer_active,pointer_provenance: # invalid mem access '<symbol>',V,1,1,1,1,direct call,0
+hrtimer_reprogram,hrtimer_reprogram,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+hrtimer_run_queues,hrtimer_run_queues,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+hrtimer_setup,hrtimer_setup,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+i8042_command,i8042_command,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+i8042_handle_data,i8042_handle_data,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+i8042_wait_write,i8042_wait_write,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+idr_alloc,idr_alloc,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+idr_alloc_cyclic,idr_alloc_cyclic,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+idr_preload,idr_preload,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+idr_replace,idr_replace,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+igrab,igrab,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+inc_rlimit_get_ucounts,inc_rlimit_get_ucounts,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+inherit_task_group,inherit_task_group,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+init_dl_entity,init_dl_entity,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+inode_init_always_gfp,inode_init_always_gfp,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+inode_init_owner,inode_init_owner,pointer_provenance: # invalid mem access '<symbol>',V,1,1,1,1,direct call,0
+inode_io_list_del,inode_io_list_del,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+inode_io_list_move_locked,inode_io_list_move_locked,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+inode_maybe_inc_iversion,inode_maybe_inc_iversion,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+inode_newsize_ok,inode_newsize_ok,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+inode_query_iversion,inode_query_iversion,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+inode_update_time,inode_update_time,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+inode_wait_for_writeback,inode_wait_for_writeback,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+input_alloc_absinfo,input_alloc_absinfo,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+input_event,input_event,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+insert_pages,insert_pages,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+insert_vmap_area,insert_vmap_area,other: # is ptr_rb_node invalid negative access: off=-#,V,1,1,1,1,direct call,0
+insert_vmap_area_augment,insert_vmap_area_augment,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V,1,1,1,1,direct call,0
+install_breakpoint,install_breakpoint,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+internal_create_groups,internal_create_groups,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+invent_group_ids,invent_group_ids,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+iov_iter_revert,iov_iter_revert,pointer_provenance: # invalid mem access 'mem_or_null',V,1,1,0,1,direct call,0
+iov_iter_zero,iov_iter_zero,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+irq_can_handle_pm,irq_can_handle_pm,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+irq_work_queue_on,irq_work_queue_on,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+irq_work_single,irq_work_single,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+irq_work_tick,irq_work_tick,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+irqhandler_duration_check,irqhandler_duration_check,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+is_current_pgrp_orphaned,is_current_pgrp_orphaned,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+is_subdir,is_subdir,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+kern_path,kern_path,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+kernel_clone,kernel_clone,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,1,1,1,1,direct call,0
+kernel_fpu_begin_mask,kernel_fpu_begin_mask,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,P,1,1,1,1,direct call,1
+kernel_fpu_end,kernel_fpu_end,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,1
+kernel_wait4,kernel_wait4,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+kernfs_active,kernfs_active,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+kernfs_refresh_inode,kernfs_refresh_inode,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+kick_pool,kick_pool,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+kill_orphaned_pgrp,kill_orphaned_pgrp,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+kill_pgrp,kill_pgrp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+kmalloc_fix_flags,kmalloc_fix_flags,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+kmem_dump_obj,kmem_dump_obj,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+kobj_lookup,kobj_lookup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+kref_put,kref_put,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+kstrdup,kstrdup,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+ksys_dup3,ksys_dup3,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+ksys_mmap_pgoff,ksys_mmap_pgoff,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+kthread_do_exit,kthread_do_exit,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ktime_expiry_to_cycles,ktime_expiry_to_cycles,loop_bound: infinite loop detected at insn #,U,1,1,1,1,direct call,0
+ktime_get_real_ts64,ktime_get_real_ts64,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,1
+ktime_get_real_ts64_mg,ktime_get_real_ts64_mg,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+ktime_get_update_offsets_now,ktime_get_update_offsets_now,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+ktime_get_with_offset,ktime_get_with_offset,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,1
+l1d_flush_evaluate,l1d_flush_evaluate,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ldsem_down_read,ldsem_down_read,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+legitimize_links,legitimize_links,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+legitimize_root,legitimize_root,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+list_lru_add,list_lru_add,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+llist_add.15339,llist_add.15339,verifier_limit: The sequence of # jumps is too complex.,U,1,1,0,1,direct call,0
+load_elf_interp,load_elf_interp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+load_elf_phdrs,load_elf_phdrs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+lock_mnt_tree,lock_mnt_tree,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+lookup_constant,lookup_constant,loop_bound: infinite loop detected at insn #,U,1,1,1,1,direct call,0
+lookup_dcache,lookup_dcache,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+lookup_mnt,lookup_mnt,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+lookup_mountpoint,lookup_mountpoint,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+lookup_one_qstr_excl,lookup_one_qstr_excl,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+lookup_open,lookup_open,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+lru_add_drain,lru_add_drain,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+lru_add_drain_cpu,lru_add_drain_cpu,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+make_visible,make_visible,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+map_anon_folio_pte_nopf,map_anon_folio_pte_nopf,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+map_anon_folio_pte_pf,map_anon_folio_pte_pf,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+map_vdso,map_vdso,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mas_empty_area_rev,mas_empty_area_rev,other: pointer store: destination is not writable,V,1,1,0,1,direct call,0
+mas_store,mas_store,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+may_create_dentry,may_create_dentry,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+may_o_create,may_o_create,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+may_open,may_open,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+may_setattr,may_setattr,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mem_dump_obj,mem_dump_obj,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+memalloc_apply_gfp_scope,memalloc_apply_gfp_scope,pointer_provenance: # invalid mem access '<symbol>',V,1,1,1,1,direct call,0
+memdup_user,memdup_user,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+memfd_check_seals_mmap,memfd_check_seals_mmap,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+memfd_fcntl,memfd_fcntl,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+memparse,memparse,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+misrouted_irq,misrouted_irq,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mlock_drain_local,mlock_drain_local,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mlock_folio,mlock_folio,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mlock_folio_batch,mlock_folio_batch,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mlock_future_ok,mlock_future_ok,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mlock_new_folio,mlock_new_folio,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mm_alloc,mm_alloc,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mmap_action_complete,mmap_action_complete,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+mmap_address_hint_valid,mmap_address_hint_valid,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+mmap_read_lock_killable,mmap_read_lock_killable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mmap_read_lock_maybe_expand,mmap_read_lock_maybe_expand,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mmap_read_trylock,mmap_read_trylock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mmap_read_unlock,mmap_read_unlock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mmap_read_unlock.13258,mmap_read_unlock.13258,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mmap_region,mmap_region,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+mmap_write_downgrade,mmap_write_downgrade,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mmap_write_unlock,mmap_write_unlock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mmap_write_unlock.13622,mmap_write_unlock.13622,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mnt_add_to_ns,mnt_add_to_ns,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+mnt_change_mountpoint,mnt_change_mountpoint,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mnt_get_writers,mnt_get_writers,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,V,1,1,0,1,direct call,0
+mnt_ns_loop,mnt_ns_loop,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mntns_get,mntns_get,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mntput_no_expire_slowpath,mntput_no_expire_slowpath,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mode_strip_sgid,mode_strip_sgid,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mount_capable,mount_capable,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+mount_too_revealing,mount_too_revealing,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+move_page_tables,move_page_tables,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+move_pgt_entry,move_pgt_entry,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mprotect_folio_pte_batch,mprotect_folio_pte_batch,verifier_limit: The sequence of # jumps is too complex.,U,1,1,1,1,direct call,0
+mtree_alloc_cyclic,mtree_alloc_cyclic,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mtree_erase,mtree_erase,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mutex_lock,mutex_lock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+mutex_trylock,mutex_trylock,pointer_provenance: # invalid mem access 'mem_or_null',V,1,1,1,1,direct call,0
+native_write_cr4,native_write_cr4,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+nd_alloc_stack,nd_alloc_stack,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+nd_jump_link,nd_jump_link,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+need_active_balance,need_active_balance,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+new_slab,new_slab,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+next_uptodate_folio,next_uptodate_folio,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+node_dirty_ok,node_dirty_ok,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+note_interrupt,note_interrupt,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+notifier_call_chain,notifier_call_chain,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+notify_change,notify_change,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+override_release,override_release,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pagecache_isize_extended,pagecache_isize_extended,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+path_from_stashed,path_from_stashed,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+path_is_under,path_is_under,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+path_lookupat,path_lookupat,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+path_mount,path_mount,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+path_openat,path_openat,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+path_parentat,path_parentat,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pcpu_alloc_area,pcpu_alloc_area,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,1,1,1,1,direct call,0
+pcpu_block_refresh_hint,pcpu_block_refresh_hint,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,1,1,1,direct call,0
+pcpu_block_update_hint_alloc,pcpu_block_update_hint_alloc,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,1,1,1,1,direct call,0
+pcpu_chunk_populated,pcpu_chunk_populated,btf_prototype: arg## fixed memory cannot erase typed write authority,V,1,1,0,1,direct call,0
+pcpu_create_chunk,pcpu_create_chunk,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pcpu_find_block_fit,pcpu_find_block_fit,loop_bound: infinite loop detected at insn #,U,1,1,1,1,direct call,0
+pcpu_next_fit_region,pcpu_next_fit_region,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,1,1,1,1,direct call,0
+pcpu_next_md_free_region,pcpu_next_md_free_region,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,1,1,1,1,direct call,0
+pcpu_populate_chunk,pcpu_populate_chunk,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pde_put,pde_put,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+perf_adjust_freq_unthr_context,perf_adjust_freq_unthr_context,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+perf_adjust_freq_unthr_events,perf_adjust_freq_unthr_events,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+perf_clear_dirty_counters,perf_clear_dirty_counters,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+perf_ctx_unlock,perf_ctx_unlock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+perf_event_comm,perf_event_comm,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_event_exec,perf_event_exec,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_event_fork,perf_event_fork,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_event_init_task,perf_event_init_task,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_event_namespaces,perf_event_namespaces,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_event_set_state,perf_event_set_state,other: # type=scalar expected=fp,V,1,1,0,1,direct call,0
+perf_event_task_disable,perf_event_task_disable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+perf_event_task_enable,perf_event_task_enable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+perf_event_task_tick,perf_event_task_tick,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_lock_task_context,perf_lock_task_context,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+perf_remove_from_owner,perf_remove_from_owner,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+perf_unpin_context,perf_unpin_context,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pgd_alloc,pgd_alloc,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pick_link,pick_link,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+pick_next_entity,pick_next_entity,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pick_task_fair,pick_task_fair,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pidfd_prepare,pidfd_prepare,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pidfs_add_pid,pidfs_add_pid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pidfs_exit,pidfs_exit,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pidfs_free_pid,pidfs_free_pid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pidfs_remove_pid,pidfs_remove_pid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+pipe_fcntl,pipe_fcntl,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pipe_is_unprivileged_user,pipe_is_unprivileged_user,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pipe_wait_readable,pipe_wait_readable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pipe_wait_writable,pipe_wait_writable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+pmd_lock,pmd_lock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+post_init_entity_util_avg,post_init_entity_util_avg,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+prctl_get_auxv,prctl_get_auxv,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+prctl_set_mdwe,prctl_set_mdwe,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+prctl_set_mm,prctl_set_mm,codegen: BPF stack limit exceeded,U,1,1,0,1,direct call,0
+prctl_set_thp_disable,prctl_set_thp_disable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+preempt_schedule_irq,preempt_schedule_irq,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+preload_this_cpu_lock,preload_this_cpu_lock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+prepare_to_swait_event,prepare_to_swait_event,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+prepend_name,prepend_name,load_entry: kfunc btf_id # is not registered as a KOperation,V,1,1,1,1,direct call,0
+prepend_path,prepend_path,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+print_cpu_stall,print_cpu_stall,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+print_dropped_signal,print_dropped_signal,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+print_other_cpu_stall,print_other_cpu_stall,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+proc_invalidate_siblings_dcache,proc_invalidate_siblings_dcache,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_lookup_de,proc_lookup_de,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+proc_pid_evict_inode,proc_pid_evict_inode,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_pid_instantiate,proc_pid_instantiate,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_pid_lookup,proc_pid_lookup,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_pid_make_base_inode,proc_pid_make_base_inode,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_pident_instantiate,proc_pident_instantiate,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_pident_lookup,proc_pident_lookup,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+proc_sys_evict_inode,proc_sys_evict_inode,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+process_echoes,process_echoes,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+process_unwind_deferred,process_unwind_deferred,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+propagate_mnt,propagate_mnt,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ps2_adjust_timeout,ps2_adjust_timeout,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ps2_do_sendbyte,ps2_do_sendbyte,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+ps2_handle_response,ps2_handle_response,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+ps2pp_cmd,ps2pp_cmd,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ps2pp_set_smartscroll,ps2pp_set_smartscroll,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+psmouse_apply_defaults,psmouse_apply_defaults,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+psmouse_report_standard_buttons,psmouse_report_standard_buttons,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptep_clear_flush,ptep_clear_flush,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+ptrace_event_pid,ptrace_event_pid,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptrace_has_cap,ptrace_has_cap,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptrace_init_task,ptrace_init_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptrace_report_syscall_exit.1307,ptrace_report_syscall_exit.1307,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptrace_signal,ptrace_signal,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptrace_trap_notify,ptrace_trap_notify,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+ptracer_capable,ptracer_capable,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+put_cred_rcu,put_cred_rcu,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+put_task_struct,put_task_struct,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+put_uprobe,put_uprobe,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+queue_delayed_work_on,queue_delayed_work_on,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+queued_read_lock_slowpath,queued_read_lock_slowpath,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+queued_write_lock_slowpath,queued_write_lock_slowpath,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+randomize_page,randomize_page,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+randomize_stack_top,randomize_stack_top,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+rb_erase,rb_erase,pointer_provenance: # invalid mem access 'scalar',V,1,1,0,1,direct call,0
+rb_next_postorder,rb_next_postorder,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+rb_prev,rb_prev,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+rcu_advance_cbs,rcu_advance_cbs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+rcu_cleanup_dead_rnp,rcu_cleanup_dead_rnp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_core,rcu_core,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+rcu_force_quiescent_state,rcu_force_quiescent_state,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_is_watching,rcu_is_watching,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_momentary_eqs,rcu_momentary_eqs,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_preempt_deferred_qs,rcu_preempt_deferred_qs,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_report_exp_cpu_mult,rcu_report_exp_cpu_mult,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_sched_clock_irq,rcu_sched_clock_irq,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+rcu_segcblist_extract_done_cbs,rcu_segcblist_extract_done_cbs,other: pointer store: destination is not writable,V,1,1,1,1,direct call,0
+rcu_softirq_qs,rcu_softirq_qs,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rcu_stall_kick_kthreads,rcu_stall_kick_kthreads,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+rcu_start_this_gp,rcu_start_this_gp,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+rcu_watching_snap_recheck,rcu_watching_snap_recheck,dependency not compiled,P/U/V/SC (callees),1,1,0,1,closed indirect target,0
+rcu_watching_snap_save,rcu_watching_snap_save,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1,1,1,1,closed indirect target,0
+reclaim_and_purge_vmap_areas,reclaim_and_purge_vmap_areas,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+reconfigure_super,reconfigure_super,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+reevaluate_vector,reevaluate_vector,assembly: typed CPU/context storage binding required,U,1,1,0,1,direct call,0
+refcount_dec_and_lock_irqsave,refcount_dec_and_lock_irqsave,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+refill_sheaf,refill_sheaf,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,P,1,1,0,1,direct call,0
+release_pages,release_pages,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+relocate_vma_down,relocate_vma_down,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+remove_arg_zero,remove_arg_zero,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+remove_hrtimer,remove_hrtimer,pointer_provenance: # invalid mem access 'mem_or_null',V,1,1,0,1,direct call,0
+replenish_dl_new_period,replenish_dl_new_period,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+requeue_delayed_entity,requeue_delayed_entity,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+resched_cpu,resched_cpu,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+resched_latency_warn,resched_latency_warn,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+reserve_highatomic_pageblock,reserve_highatomic_pageblock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+restore_altstack,restore_altstack,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+rhashtable_insert_slow,rhashtable_insert_slow,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+rht_bucket_nested_insert,rht_bucket_nested_insert,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rht_unlock.15334,rht_unlock.15334,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+rwsem_mark_wake,rwsem_mark_wake,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sched_balance_find_dst_cpu,sched_balance_find_dst_cpu,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sched_balance_trigger,sched_balance_trigger,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+sched_cgroup_fork,sched_cgroup_fork,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+sched_clock,sched_clock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sched_clock_tick,sched_clock_tick,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sched_exec,sched_exec,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+sched_fork,sched_fork,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+sched_tick,sched_tick,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+sched_ttwu_pending,sched_ttwu_pending,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+sched_use_asym_prio,sched_use_asym_prio,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1,1,1,1,direct call,0
+schedule_tail,schedule_tail,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+schedule_timeout_idle,schedule_timeout_idle,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+schedule_timeout_uninterruptible,schedule_timeout_uninterruptible,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+search_exception_tables,search_exception_tables,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+second_overflow,second_overflow,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+select_idle_core,select_idle_core,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,1,1,0,1,direct call,0
+send_sigio,send_sigio,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+serial8250_handle_irq,serial8250_handle_irq,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+serial8250_handle_irq_locked,serial8250_handle_irq_locked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+serial8250_modem_status,serial8250_modem_status,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+serial8250_rx_chars,serial8250_rx_chars,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+serial8250_stop_tx,serial8250_stop_tx,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+serio_interrupt,serio_interrupt,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+serio_queue_event,serio_queue_event,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+session_clear_tty,session_clear_tty,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+set_close_on_exec,set_close_on_exec,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+set_cpuid_faulting,set_cpuid_faulting,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+set_cred_ucounts,set_cred_ucounts,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+set_kthread_struct,set_kthread_struct,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+set_load_weight,set_load_weight,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+set_mm_exe_file,set_mm_exe_file,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+set_mount_attributes,set_mount_attributes,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+set_personality_64bit,set_personality_64bit,"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",V,1,1,1,1,direct call,0
+set_task_blockstep,set_task_blockstep,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+set_task_max_allowed_capacity,set_task_max_allowed_capacity,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+set_tsc_mode,set_tsc_mode,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+setattr_copy,setattr_copy,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+setattr_prepare,setattr_prepare,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+setattr_should_drop_sgid,setattr_should_drop_sgid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+setattr_should_drop_suidgid,setattr_should_drop_suidgid,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+setup_arg_pages,setup_arg_pages,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+setup_mnt,setup_mnt,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+setup_new_exec,setup_new_exec,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+shmem_add_to_page_cache,shmem_add_to_page_cache,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shmem_confirm_swap,shmem_confirm_swap,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shmem_falloc_wait,shmem_falloc_wait,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shmem_free_inode,shmem_free_inode,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shmem_get_inode,shmem_get_inode,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+shmem_init_fs_context,shmem_init_fs_context,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+shmem_inode_acct_blocks,shmem_inode_acct_blocks,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shmem_inode_unacct_blocks,shmem_inode_unacct_blocks,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shmem_reserve_inode,shmem_reserve_inode,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+shmem_zero_setup,shmem_zero_setup,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+show_regs,show_regs,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+shrink_dcache_tree,shrink_dcache_tree,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+sigaltstack_size_valid,sigaltstack_size_valid,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+signal_fault,signal_fault,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+signal_setup_done,signal_setup_done,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+simple_offset_add,simple_offset_add,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+smp_call_function_single_async,smp_call_function_single_async,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+speculation_ctrl_update,speculation_ctrl_update,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+splice_direct_to_actor,splice_direct_to_actor,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+splice_file_to_pipe,splice_file_to_pipe,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+splice_folio_into_pipe,splice_folio_into_pipe,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+splice_from_pipe_next,splice_from_pipe_next,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+start_dl_timer,start_dl_timer,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+start_poll_synchronize_rcu_common,start_poll_synchronize_rcu_common,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+start_thread,start_thread,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",P,1,1,1,1,direct call,0
+strncpy_from_user,strncpy_from_user,load_entry: kfunc btf_id # is not registered as a KOperation,V,1,1,0,1,direct call,1
+strndup_user,strndup_user,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+strnlen,strnlen,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",V,1,1,0,1,direct call,0
+strrchr,strrchr,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+swake_up_locked,swake_up_locked,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+swake_up_one,swake_up_one,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+switch_cred_namespaces,switch_cred_namespaces,no_diagnostic,V,1,1,0,1,direct call,0
+switch_fpu_return,switch_fpu_return,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+switch_hrtimer_base,switch_hrtimer_base,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sync_global_pgds,sync_global_pgds,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sync_lazytime,sync_lazytime,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+synchronize_rcu_expedited,synchronize_rcu_expedited,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+sysfs_create_file_ns,sysfs_create_file_ns,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+take_rmap_locks,take_rmap_locks,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+task_join_group_stop,task_join_group_stop,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+task_participate_group_stop,task_participate_group_stop,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+task_sched_runtime,task_sched_runtime,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+task_set_syscall_user_dispatch,task_set_syscall_user_dispatch,load_entry: # type=scalar expected=fp,V,1,1,0,1,direct call,0
+thread_group_cputime,thread_group_cputime,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+tick_periodic,tick_periodic,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+timekeeping_update_from_shadow,timekeeping_update_from_shadow,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+timekeeping_valid_for_hres,timekeeping_valid_for_hres,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+timerqueue_linked_add,timerqueue_linked_add,memory_bounds: access beyond BTF type bounds,V,1,1,0,1,direct call,0
+tlb_flush_rmaps,tlb_flush_rmaps,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+trackpoint_is_dt_capable,trackpoint_is_dt_capable,blocked_subprogram: other,V,1,1,0,1,direct call,0
+trackpoint_power_on_reset,trackpoint_power_on_reset,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+trackpoint_sync,trackpoint_sync,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+truncate_cleanup_folio,truncate_cleanup_folio,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+truncate_folio_batch_exceptionals,truncate_folio_batch_exceptionals,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+truncate_inode_partial_folio,truncate_inode_partial_folio,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+truncate_pagecache,truncate_pagecache,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+truncate_setsize,truncate_setsize,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+try_get_uprobe,try_get_uprobe,verifier_limit: The sequence of # jumps is too complex.,U,1,1,0,1,direct call,0
+try_grab_folio,try_grab_folio,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,1,1,1,1,direct call,0
+try_release_thread_stack_to_cache,try_release_thread_stack_to_cache,assembly: typed CPU/context storage binding required,U,1,1,1,1,direct call,0
+try_to_claim_block,try_to_claim_block,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+tsc_verify_tsc_adjust,tsc_verify_tsc_adjust,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+ttwu_queue_wakelist,ttwu_queue_wakelist,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+tty_get_pgrp,tty_get_pgrp,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+tty_ldisc_ref,tty_ldisc_ref,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+tty_ldisc_ref_wait,tty_ldisc_ref_wait,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+tty_lock,tty_lock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+tty_port_tty_get,tty_port_tty_get,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+tty_unlock,tty_unlock,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+tty_update_time,tty_update_time,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+tty_wakeup,tty_wakeup,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+tty_write_lock,tty_write_lock,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+uart_handle_cts_change,uart_handle_cts_change,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+uart_handle_dcd_change,uart_handle_dcd_change,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+uart_start,uart_start,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unlink_file_vma_batch_add,unlink_file_vma_batch_add,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unlock_page,unlock_page,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unmap_mapping_pages,unmap_mapping_pages,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unmap_mapping_range_tree,unmap_mapping_range_tree,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+unmapped_area,unmapped_area,pointer_provenance: # invalid mem access '<symbol>',V,1,1,0,1,direct call,0
+unmapped_area_topdown,unmapped_area_topdown,pointer_provenance: # invalid mem access '<symbol>',V,1,1,1,1,direct call,0
+unshare_fd,unshare_fd,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unshare_files,unshare_files,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unshare_sighand,unshare_sighand,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+unwind_deferred_task_exit,unwind_deferred_task_exit,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_deadline,update_deadline,btf_prototype: arg## fixed memory cannot erase typed write authority,V,1,1,1,1,direct call,0
+update_dl_rq_load_avg,update_dl_rq_load_avg,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_group_capacity,update_group_capacity,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_load_avg,update_load_avg,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+update_other_load_avgs,update_other_load_avgs,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_process_times,update_process_times,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_rt_rq_load_avg,update_rt_rq_load_avg,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_se,update_se,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+update_vsyscall,update_vsyscall,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+update_wall_time,update_wall_time,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+upgrade_mmap_lock_carefully,upgrade_mmap_lock_carefully,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+uprobe_copy_process,uprobe_copy_process,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+uprobe_deny_signal,uprobe_deny_signal,pointer_provenance: # invalid mem access '<symbol>',V,1,1,1,1,direct call,0
+uprobe_end_dup_mmap,uprobe_end_dup_mmap,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+uprobe_free_utask,uprobe_free_utask,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+uprobe_notify_resume,uprobe_notify_resume,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+uprobe_start_dup_mmap,uprobe_start_dup_mmap,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+user_path_at,user_path_at,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+va_alloc,va_alloc,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vfree,vfree,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vfs_create_mount,vfs_create_mount,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vfs_fstat,vfs_fstat,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vfs_fstatat,vfs_fstatat,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vfs_get_tree,vfs_get_tree,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+vfs_getattr_nosec,vfs_getattr_nosec,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+vfs_parse_fs_param,vfs_parse_fs_param,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+vfs_parse_fs_param_source,vfs_parse_fs_param_source,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vfs_read,vfs_read,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+vfs_readlink,vfs_readlink,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+vfs_statx,vfs_statx,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vfs_statx_path,vfs_statx_path,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vfs_write,vfs_write,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+vm_brk_flags,vm_brk_flags,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vm_unmapped_area,vm_unmapped_area,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vma_end_read.13207,vma_end_read.13207,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vma_end_read.13255,vma_end_read.13255,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vma_has_uprobes,vma_has_uprobes,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vma_interval_tree_insert_after,vma_interval_tree_insert_after,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0
+vma_iter_store_overwrite,vma_iter_store_overwrite,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vma_link,vma_link,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vma_modify,vma_modify,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vma_modify_flags,vma_modify_flags,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vma_shrink,vma_shrink,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+vma_start_read,vma_start_read,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vmalloc_to_page,vmalloc_to_page,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+vmap_range_noflush,vmap_range_noflush,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+wait_consider_task,wait_consider_task,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+wait_for_random_bytes,wait_for_random_bytes,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+wait_for_space,wait_for_space,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+wait_woken,wait_woken,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+wake_up_new_task,wake_up_new_task,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,1,1,direct call,0
+wake_up_q,wake_up_q,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+wakeup_kswapd,wakeup_kswapd,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+wakeup_pipe_readers,wakeup_pipe_readers,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+walk_page_range_mm_unsafe,walk_page_range_mm_unsafe,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,1,1,0,1,direct call,0
+warn_alloc,warn_alloc,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+warn_unsupported,warn_unsupported,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+wb_io_lists_depopulated,wb_io_lists_depopulated,memory_alignment: misaligned access off (#; #)+# size #,V,1,1,0,1,direct call,0
+wb_wakeup_delayed,wb_wakeup_delayed,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+will_become_orphaned_pgrp,will_become_orphaned_pgrp,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+workingset_activation,workingset_activation,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+wq_worker_running,wq_worker_running,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+wq_worker_sleeping,wq_worker_sleeping,dependency not compiled,P/U/V/SC (callees),1,1,1,1,direct call,0
+wq_worker_tick,wq_worker_tick,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+write_inode_now,write_inode_now,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+x64_setup_rt_frame,x64_setup_rt_frame,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,1,1,1,1,direct call,0
+x86_fsbase_read_task,x86_fsbase_read_task,dependency not compiled,P/U/V/SC (callees),1,1,0,1,direct call,0
+x86_gsbase_read_cpu_inactive,x86_gsbase_read_cpu_inactive,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+x86_gsbase_write_cpu_inactive,x86_gsbase_write_cpu_inactive,provided native; no eBPF admission,Native set,1,1,0,0,native call,1
+xas_find,xas_find,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+xas_load,xas_load,loop_bound: infinite loop detected at insn #,U,1,1,0,1,direct call,0
+xattr_resolve_name,xattr_resolve_name,pointer_provenance: # invalid mem access 'scalar',V,1,1,1,1,direct call,0

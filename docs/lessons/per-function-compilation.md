@@ -405,3 +405,29 @@ inventory. The published canonical table is `inventory/functions.tsv`.
 Its FileNotFoundError occurs after source emission; reading that retained
 flat table recovers the 26 original names without repeating Clang or KVM.
 Inventory file layout belongs to the producer, not to the function identity.
+
+## A call boundary differs from a code-dependency closure, 2026-10-14
+
+WK's [open BusyBox boundary and CSVs](../../experiments/wk-busybox-open/README.md)
+finds 112,925 saved dependency pairs absent from actual direct calls and closed
+indirect targets in its 1,057 measurement sources. `CodeDependencies` also
+retains function addresses in data and incomplete binding candidates; that is
+appropriate for the complete eBPF closure but does not establish a call into a
+native boundary. A read-only LLVM census distinguishes these cases. Its first
+version also treats recognized stock helper reads/selections as callbacks;
+the compiler's existing recognizers remove 56 false source flags. Compressed
+initial output, positive/negative controls and the fixed-point readback remain
+in `results/wk-busybox-open-20261014/`. Three previously imported trace bodies
+require the unchanged canonical source to census their original outgoing calls.
+
+The resulting 1,480-candidate list overlaps 785 measurement roots. An entry
+being native for another caller cannot remove its original body from its own
+independent eBPF test. Keep root-body measurement separate from native-call
+marking and record registration failures rather than providing replacement
+bodies. This host selection supplies no new verifier verdict or BusyBox gain.
+
+The same readback initially counts every `KVM batch complete` line in the
+append-only controller log: 455 spans earlier runs. Scoping after the current
+run's exact cache-join marker gives 27 returned batches at that observation.
+`controller-log-scope.json.gz` retains both counts; neither is a completed
+original-function admission total.

@@ -1,0 +1,17 @@
+metric,value
+parent,"""wk-20261013T184705Z"""
+trace_functions,1012
+measurement_sources,1057
+admitted_support_functions,45
+previous_trace_own_admitted,65
+boundary_functions,1480
+native_symbols,1480
+existing_native_symbols,39
+trace_functions_also_boundary,785
+measurement_sources_with_unresolved_indirect,141
+measurement_sources_without_prepared_body,"[""__ns_ref_active_get"", ""__ns_ref_active_put"", ""current_save_fsgs""]"
+measurement_sources_without_original_body,[]
+boundary_by_owner,"{""Native set"": 27, ""P"": 16, ""P/U/V/SC (callees)"": 1103, ""SC"": 160, ""U"": 39, ""V"": 135}"
+boundary_without_source_body,33
+boundary_non_identifier_symbols,"[""__do_trace_contention_begin.5500"", ""__do_trace_contention_end.5501"", ""__do_trace_ipi_send_cpu.7212"", ""__do_trace_pelt_cfs_tp.4967"", ""__do_trace_x86_fpu_regs_activated.1377"", ""__do_trace_x86_fpu_regs_deactivated.1364"", ""llist_add.15339"", ""mmap_read_unlock.13258"", ""mmap_write_unlock.13340"", ""mmap_write_unlock.13622"", ""ptrace_report_syscall_exit.1307"", ""rht_unlock.15334"", ""set_root.14227"", ""vma_end_read.13207"", ""vma_end_read.13255""]"
+excluded_noncall_dependency_pairs,112925
