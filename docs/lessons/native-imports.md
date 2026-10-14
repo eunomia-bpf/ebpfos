@@ -4,6 +4,14 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [retained-member audit/CSVs](../../experiments/p-asm-files/native-retained-aliases-20261014.md)
+initially stops before comparisons/KVM because definition-dump `entries` contain
+`macro`/`arguments`, whereas mapped `sources` contain `source`/`native`.
+Reading `entries.native` raises KeyError; the corrected audit uses the union of
+previously verified registry-name lists and checks all5,534 graphs unchanged.
+Raw `results/p-native-retained-aliases-20261014/audit-driver-initial-failure.json.gz`
+records the schema and correction. No candidate or verifier contract changed.
+
 The [current-image refusal correction/CSVs](../../experiments/p-asm-files/native-next-layer-bulk-20261014.md)
 rechecks4,142 entries with the current all-condition selector. The older cached
 binary reports only “symbol needs an import alias” for26 private numeric names;

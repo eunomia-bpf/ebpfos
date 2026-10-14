@@ -1,0 +1,20 @@
+metric,value
+group_entries,9
+owning_units,5
+new_registered,3
+refused,6
+native_ids,5537
+registration,0
+previous_full_graphs_checked,5534
+previous_full_graphs_changed,0
+new_first_level_abis_checked,3
+new_first_level_abis_changed,0
+direct_callers,0
+program_loads,0
+entry_execution,False
+caller_admission,WK pending
+leading_overlapping_busybox_paths,124
+bzImage,d86933ba9d517212cc68c0139f627795eb6d28beec330e3a0dcfcd8b7c48a226
+vmlinux,2dbb95b3ac765e44333fb87abee64f05ee1ab2093e655612983ffb4e486595ce
+definition,1b18182b94f0bc94eb38f41d27f3b58ba012dd5a25c4ad54cc82b058ae510673
+source_ir,6147ab43aab0c544ed2f8ed33bc9b2f30822af1819a0cf3d9833c5e8dfc47088

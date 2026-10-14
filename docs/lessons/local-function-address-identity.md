@@ -4,6 +4,15 @@ Instrumenting a native runtime can renumber local LLVM functions. Reusing a nume
 
 ## What happened
 
+The [retained-member bulk/CSVs](../../experiments/p-asm-files/native-retained-aliases-20261014.md)
+resolves9 previously unmatched source candidates through the exact prior archive
+replacement recipes, preserving older exports. Three complete providers register;
+1 body/ABI refusal and5 source-origin refusals remain. All5,534 prior prototype
+graphs stay unchanged;5,537 IDs register in KVM. Raw
+`results/p-native-retained-aliases-20261014/` retains all member recipes and refusals.
+An indexed output filename does not identify its owning C unit; the exporter
+still checks the original definition, and capture-wrapper units are not guessed.
+
 The [private C provider bulk/CSVs](../../experiments/p-asm-files/native-source-alias-bulk-20261014.md)
 uses the owning C unit plus definition file/line/name to distinguish73 source
 candidates across40 units;8 retained bodies gain stable namespaces and register,

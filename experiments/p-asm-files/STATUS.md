@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Retained-member provider bulk/CSVs](native-retained-aliases-20261014.md):
+complete9-name/5-unit group on124 overlapping WK163005Z BusyBox paths;
+3 complete original providers register,6 refusals stay. Owned KVM5,537 IDs/
+registration0/script0; all5,534 prior graphs unchanged,3 new word ABIs unchanged.
+No direct callers in borrowed WK181433Z IR, no root compilation/admission claim.
+WK next `.build/p-native-retained-aliases-20261014/image`
+SHAd86933ba9d51, `native-retained-aliases-20261014.def`;
+capture separate. SC keeps callable values/targets, V caller contracts.
+
 [Original private C providers/CSVs](native-source-alias-bulk-20261014.md):
 whole232-name group,73 C candidates/40 units;8 providers in5 retained members,
 224 refusals listed. Leading group124 overlapping paths. Owning-unit/file/line
