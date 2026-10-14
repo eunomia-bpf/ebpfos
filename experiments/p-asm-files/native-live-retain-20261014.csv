@@ -1,0 +1,12 @@
+function,status,usable,reason,native_symbol,original_arguments,live_arguments,paths
+alloc_isa_irq_from_domain,exported,True,,__ebpfos_native_live___ebpfos_native_unit_ed56c4b8b1ff_alloc_isa_irq_from_domain,5,4,124
+remove_nodes,exported,True,,__ebpfos_native_live___ebpfos_native_unit_6d5f5aff07e7_remove_nodes,4,3,124
+_cpu_down,refused,False,no unused formals or more than five live registers,,,,124
+_cpu_up,refused,False,no unused formals or more than five live registers,,,,124
+queue_stop_cpus_work,refused,False,no unused formals or more than five live registers,,,,124
+stop_cpus,refused,False,no unused formals or more than five live registers,,,,124
+alloc_cpu_data,exported,True,,__ebpfos_native_live___ebpfos_native_unit_446a57a3a878_alloc_cpu_data,2,1,124
+rb_range_buffer,refused,False,no unused formals or more than five live registers,,,,124
+rb_range_meta,refused,False,no unused formals or more than five live registers,,,,124
+__list_lru_walk_one,refused,False,no unused formals or more than five live registers,,,,124
+__set_pfnblock_flags_mask,exported,False,projected ABI still differs from source; not registered,__ebpfos_native_live___ebpfos_native_unit_cef95765dfd7___set_pfnblock_flags_mask,4,3,124

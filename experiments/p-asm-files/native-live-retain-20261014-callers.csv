@@ -1,0 +1,5 @@
+function,before_compiled,after_compiled,before_native_calls,after_native_calls,before_instructions,after_instructions
+devres_release_group,True,True,0,1,61,61
+mp_alloc_timer_irq,True,True,0,1,60,60
+rb_allocate_cpu_buffer,True,True,0,1,690,690
+ring_buffer_alloc_read_page,True,True,0,1,99,99

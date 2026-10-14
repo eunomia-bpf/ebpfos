@@ -1,5 +1,12 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [retained-provider unused-formal check/CSVs](../../experiments/p-asm-files/native-live-retain-20261014.md)
+imports the live pipeline after the scoped controller changes `sys.path`.
+The frozen-path assertion stops before any comparison; reinserting the frozen
+pipeline directory gives four valid caller pairs. Raw
+`results/p-native-live-retain-20261014/frozen-import-refusal.json.gz`
+retains the refusal; zero invalid rows receive comparison credit.
+
 The [remaining-binding image resumption/CSVs](../../experiments/p-asm-files/remaining-bindings-bulk-20261014.md)
 recurs when a small resumer moves to `/tmp` and loses its sibling
 `prepare_global_vars.cpp`. Resume from the retained tool directory with its
