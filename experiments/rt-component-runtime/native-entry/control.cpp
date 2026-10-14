@@ -53,6 +53,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #endif
 #ifdef RT_STEPPED_UPDATE
 #include "stepped_control.h"
+#ifdef RT_RECOVERY_STEPS
+#include "recovery_control.h"
+#endif
 #endif
 int main(int argc,char **argv){
  need(argc==2,"mode");
@@ -132,7 +135,11 @@ done[i].store(true);});
 bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req;};
 #ifdef RT_STEPPED_UPDATE
  std::unique_ptr<SteppedUpdates> stepped;
- if(compiled)stepped.reset(new SteppedUpdates(manager,state,write,raw_call));else SteppedUpdates::workload(0);
+ if(compiled)stepped.reset(new SteppedUpdates(manager,state,write,raw_call));else {SteppedUpdates::workload(0);
+#ifdef RT_RECOVERY_STEPS
+ for(unsigned i=0;i<64;++i)RecoverySteps::workload(i);RecoverySteps::effects(64);
+#endif
+ }
 #endif
  auto call=[&](unsigned operation,unsigned index=0,unsigned fd=0,unsigned epoch=0,unsigned group=0){
 #ifdef RT_STEPPED_UPDATE
@@ -223,6 +230,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
  wait_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,3);wait_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';wait_group.operations.flush();return result;});
 #endif
 #ifdef RT_STEPPED_UPDATE
+#ifdef RT_RECOVERY_STEPS
+ if(compiled){RecoverySteps recovery(manager,state,write,raw_call);recovery.run(fds[1]);}
+#endif
  if(compiled)stepped->failure_prefixes(fds[1]);
 #endif
 #ifdef RT_BUSYBOX_SETUP

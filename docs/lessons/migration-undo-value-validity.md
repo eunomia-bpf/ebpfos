@@ -342,3 +342,25 @@ held publications per guest preserve complete transaction/registration/layout
 state across 64 peer refusals, and the hook-free arrival/layout regression
 passes. Read the remaining wrapper paths when a shared core's release boundary
 changes; a correct core alone does not protect stores made after it returns.
+
+## Compiled component inverse re-entry, 2026-10-14
+
+The [BusyBox recovery step/CSVs](../../experiments/rt-component-runtime/native-entry/recovery-analysis.md)
+adds cancellation and one-entry inverse progress to the compiled C registration
+runtime. A valid begin token still returns EBUSY from the former recovery API
+while the group is UPDATING; cancellation first records RECOVERY without
+changing a binding. Eight trials cover prefixes zero through seven. Seven
+diagnostically damaged old descriptors cause actual typed BPF_LINK_UPDATE
+refusals; cursor, binding and damaged journal bytes remain unchanged. Repair
+only that descriptor from current metadata, then resume the compiled inverse.
+Do not restore a binding epoch or source snapshot to make retry appear safe.
+
+Separate native/compiled KVM matches all 64 BusyBox outputs and 64 retained
+append effects. Twenty-nine inverse invocations include empty-prefix completion;
+each other successful invocation reverses exactly one target. All eight trials
+restore the predecessor targets at the original group epoch and preserve the
+other three journals. Forty-eight stale/state refusals leave bytes unchanged.
+These are serialized code-only transactions with retained descriptors; the
+fault is deliberate journal damage, not a spontaneous failure of a valid
+handle. Owner-death recovery, arbitrary source frames and all-user layout
+migration remain open. Existing design safety retains the obligations.

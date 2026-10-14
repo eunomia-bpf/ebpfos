@@ -93,3 +93,13 @@ eight distinct failed prefixes, 248 unchanged-byte refusals and 116 BusyBox
 outputs matching separate native Linux. A fresh preceding synchronous mode
 passes 230 checks. Executable sections of all eight component objects remain
 identical; this adds runtime re-entry rather than another original function.
+
+[Cancellation and inverse re-entry](recovery-README.md), [analysis and 105 CSVs](recovery-analysis.md):
+`--busybox-recovery` adds 86 checks to the preceding 323. Eight paused prefixes
+cancel through compiled C, then reverse one binding per invocation. Seven
+actual typed inverse refusals retain the journal; repairing only their saved
+descriptor permits retry. Native and compiled KVM match all 64 outputs and
+retained append effects. The separate zone candidate compiles but its actual
+entry rejects after 213 verifier instructions; it is not attached or executed.
+Fresh preceding publication and initial-binding-failure modes also pass 323
+and 83 checks, including actual EMFILE prefix reversal and descriptor reuse.

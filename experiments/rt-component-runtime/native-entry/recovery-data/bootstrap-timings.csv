@@ -1,0 +1,9 @@
+metric,samples,minimum,median,maximum,unit
+six_entry_update,8,1474930880,2706560000.0,2721000210,ns
+failed_update_and_reverse,8,807688170,823496255.0,904729070,ns
+initial_EMFILE_and_prefix_reverse,1,411920360,411920360,411920360,ns
+initial_six_entry_retry,1,6939330,6939330,6939330,ns
+native_mmap_touch_munmap,8,3219.640625,68433.76171875,110566.67578125,ns/operation
+native_small_argument_fork_exec_wait,48,918890,1433647.0,3640840,ns
+compiled_mmap_touch_munmap,8,3998.984375,69839.66796875,111094.3359375,ns/operation
+compiled_small_argument_fork_exec_wait,48,1068830,1427500.0,5773740,ns

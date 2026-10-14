@@ -623,3 +623,10 @@ target list; token-bound invocations publish one compatible entry and retain
 recovery progress between requests. Four components pass 323 KVM checks,
 including every eight-entry failure prefix; the synchronous API passes a
 fresh 230-check regression. Individual grace periods remain synchronous.
+
+The [BusyBox cancellation/recovery step](../experiments/rt-component-runtime/native-entry/recovery-analysis.md)
+adds token-bound cancellation and one-entry inverse progress in compiled C.
+A refused inverse retains its prefix and recovery state. The synchronous API
+uses the same inverse steps. Eight cancelled prefixes, seven actual typed
+inverse refusals and 64 native-matching completed file effects pass in KVM;
+source layouts and ordinary component executable sections remain unchanged.

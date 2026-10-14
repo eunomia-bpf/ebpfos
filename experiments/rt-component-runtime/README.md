@@ -2442,3 +2442,10 @@ returning between entry updates. Separate native/compiled KVM passes 323
 current checks and a fresh 230-check synchronous regression. All 116 paused
 prefix workloads match native; the thirteen originals' executable sections
 remain identical. Changed layouts and general source effects remain open.
+
+[Cancellation and inverse re-entry](native-entry/recovery-analysis.md) passes
+409 current KVM checks across the same four BusyBox components. Eight cancelled
+prefixes recover, seven typed inverse refusals retain their cursor, and all
+64 completed file writes/outputs match separate native Linux. The attempted
+original zone-watermark entry rejects its unbounded index and receives no
+replacement credit. Complete source effects and all-user migration stay open.

@@ -502,3 +502,18 @@ pointer trust, layout substitution or verifier rule. Raw final:
 ## Executed native-object forwarder, October 14
 
 The [checked non-null/native-object control/CSV](../../experiments/v-verifier/NATIVE-NONNULL-CONTRACTS-20261014.md) first loads but does not execute its body: address 0 supplies no mapped VMA. Initialize the private VMA address from an actual executable mapping before loading, and require a body completion counter. After component load, both attempted private-map seed updates return EPERM; preserve that protection and pass numeric test inputs through the existing 304-byte call context instead. The corrected control completes 4,096 records matching separate native Linux, while all 69 originals still gain 0 admissions. The earlier runner also omitted the native-set component flag and was rejected at the native call; use the same load protocol as WK.
+
+## A real allocator entry lacked its scalar index contract, 2026-10-14
+
+The [RT cancellation/candidate check/CSV](../../experiments/rt-component-runtime/native-entry/recovery-analysis.md)
+selects WK-admitted `__zone_watermark_ok` from its matching original Linux
+unit and compiles its six-argument interface with the existing pipeline.
+Actual replacement entry BTF 30957 rejects after 213 processed instructions:
+`math between ptr_ pointer and register with unbounded min value is not allowed`.
+Instruction 190 adds the sign-extended `highest_zoneidx` before reading
+`zone.lowmem_reserve`. Its native prototype has an ordinary int, not a bounded
+index contract. A source or caller-context admission cannot supply this actual
+entry's missing range. The candidate is neither attached nor executed; it adds
+zero replaceable functions. No guard, input clamp, private packet or annotation
+is substituted for compiled caller obligations. Raw compilation and actual
+refusal are retained in `results/rt-zone-entry-20261014-01/` and `-02/`.

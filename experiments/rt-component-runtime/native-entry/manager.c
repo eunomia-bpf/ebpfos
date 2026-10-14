@@ -40,6 +40,10 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  case 15:r->result=ebpfos_tracing_set_update_begin(set,s->next,r->epoch);r->token=set->update_token;break;
  case 16:r->result=ebpfos_tracing_set_update_step(set,r->token);break;
  case 17:r->result=ebpfos_tracing_set_update_recover(set,r->token);break;
+#ifdef RT_RECOVERY_STEPS
+ case 18:r->result=ebpfos_tracing_set_update_cancel(set,r->token);break;
+ case 19:r->result=ebpfos_tracing_set_update_recover_step(set,r->token);break;
+#endif
 #endif
 #ifdef RT_PREPARE_TEST
  case 13:r->result=ebpfos_program_batch_load(&rt_candidates,r->epoch,&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;

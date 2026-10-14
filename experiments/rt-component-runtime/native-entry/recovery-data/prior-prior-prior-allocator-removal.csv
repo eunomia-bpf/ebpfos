@@ -1,0 +1,3 @@
+elapsed_ns,state,epoch,other_journals_unchanged,implementation
+70,0,0,1,native
+190631480,4,10,1,compiled

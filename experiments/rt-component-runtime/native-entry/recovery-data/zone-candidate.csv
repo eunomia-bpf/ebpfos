@@ -1,0 +1,2 @@
+function,wk_run,wk_admitted,native_btf_id,native_proto,arguments,compiled,load_result,processed,limit,executed,field,instruction,message,raw
+__zone_watermark_ok,20261014T181433Z,1,30957,16570,6,1,-22,213,1000000,0,zone.lowmem_reserve,190,math between ptr_ pointer and register with unbounded min value is not allowed,results/rt-zone-entry-20261014-02

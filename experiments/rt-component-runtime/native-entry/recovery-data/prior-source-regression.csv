@@ -1,0 +1,15 @@
+input,byte_equal,previous
+source.bc,1,results/rt-busybox-wait-20261014-14
+secondary-source.bc,1,results/rt-busybox-wait-20261014-14
+allocator-original.bc,1,results/rt-busybox-wait-20261014-14
+allocator-source.bc,1,results/rt-busybox-wait-20261014-14
+wait-original.bc,1,results/rt-busybox-wait-20261014-14
+wait-source.bc,1,results/rt-busybox-wait-20261014-14
+fields1.tsv,1,results/rt-busybox-wait-20261014-14
+fields2.tsv,1,results/rt-busybox-wait-20261014-14
+fields3.tsv,1,results/rt-busybox-wait-20261014-14
+fields4.tsv,1,results/rt-busybox-wait-20261014-14
+fields5.tsv,1,results/rt-busybox-wait-20261014-14
+fields6.tsv,1,results/rt-busybox-wait-20261014-14
+fields7.tsv,1,results/rt-busybox-wait-20261014-14
+fields8.tsv,1,results/rt-busybox-wait-20261014-14

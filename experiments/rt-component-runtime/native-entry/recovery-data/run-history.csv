@@ -1,0 +1,7 @@
+run,scope,native_rc,compiled_rc,outcome
+results/rt-zone-entry-20261014-01,host compiler only,,,original zone candidate emits; no KVM
+results/rt-zone-entry-20261014-02,actual entry load only,,0,candidate load -22; 213 processed; no attach or execution
+results/rt-recovery-steps-20261014-01,preliminary pair,0,0,323 prior checks; one native output oracle; 64 compiled effects
+results/rt-recovery-steps-20261014-02,full pair,0,0,409 checks; 64 native and compiled effects
+results/rt-recovery-stepped-regression-20261014-01,fresh preceding mode,0,0,323 preceding checks
+results/rt-recovery-bootstrap-20261014-01,fresh initial binding failure,0,0,83 checks with actual EMFILE inverse and retry

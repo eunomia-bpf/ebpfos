@@ -1,0 +1,9 @@
+object,sections,code_bytes,byte_equal
+component1.o.gz,12,12992,1
+component2.o.gz,12,13008,1
+component3.o.gz,5,2312,1
+component4.o.gz,5,2328,1
+component5.o.gz,4,4936,1
+component6.o.gz,4,4752,1
+component7.o.gz,2,2832,1
+component8.o.gz,2,2840,1

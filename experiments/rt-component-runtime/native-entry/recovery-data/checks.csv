@@ -1,0 +1,87 @@
+check,passed
+128 actual compiled recovery protocol invocations,1
+eight cancellation prefixes including zero,1
+48 refusal controls preserve every journal byte,1
+16 stale transaction commands refuse,1
+32 incompatible state commands refuse,1
+eight cancellations reserve recovery without rebinding,1
+28 forward publications stop before epoch commit,1
+seven real typed inverse refusals retain prefix,1
+29 inverse invocations include empty-prefix completion,1
+each inverse advances one entry or finishes empty prefix,1
+source group epoch remains one across abort and recovery,1
+cancelled prefix 0 fully restored independently,1
+cancelled prefix 1 fully restored independently,1
+cancelled prefix 2 fully restored independently,1
+cancelled prefix 3 fully restored independently,1
+cancelled prefix 4 fully restored independently,1
+cancelled prefix 5 fully restored independently,1
+cancelled prefix 6 fully restored independently,1
+cancelled prefix 7 fully restored independently,1
+native retains every completed append,1
+compiled retains every completed append,1
+completed source effects match separate native Linux,1
+BusyBox recovery output 0,1
+BusyBox recovery output 1,1
+BusyBox recovery output 2,1
+BusyBox recovery output 3,1
+BusyBox recovery output 4,1
+BusyBox recovery output 5,1
+BusyBox recovery output 6,1
+BusyBox recovery output 7,1
+BusyBox recovery output 8,1
+BusyBox recovery output 9,1
+BusyBox recovery output 10,1
+BusyBox recovery output 11,1
+BusyBox recovery output 12,1
+BusyBox recovery output 13,1
+BusyBox recovery output 14,1
+BusyBox recovery output 15,1
+BusyBox recovery output 16,1
+BusyBox recovery output 17,1
+BusyBox recovery output 18,1
+BusyBox recovery output 19,1
+BusyBox recovery output 20,1
+BusyBox recovery output 21,1
+BusyBox recovery output 22,1
+BusyBox recovery output 23,1
+BusyBox recovery output 24,1
+BusyBox recovery output 25,1
+BusyBox recovery output 26,1
+BusyBox recovery output 27,1
+BusyBox recovery output 28,1
+BusyBox recovery output 29,1
+BusyBox recovery output 30,1
+BusyBox recovery output 31,1
+BusyBox recovery output 32,1
+BusyBox recovery output 33,1
+BusyBox recovery output 34,1
+BusyBox recovery output 35,1
+BusyBox recovery output 36,1
+BusyBox recovery output 37,1
+BusyBox recovery output 38,1
+BusyBox recovery output 39,1
+BusyBox recovery output 40,1
+BusyBox recovery output 41,1
+BusyBox recovery output 42,1
+BusyBox recovery output 43,1
+BusyBox recovery output 44,1
+BusyBox recovery output 45,1
+BusyBox recovery output 46,1
+BusyBox recovery output 47,1
+BusyBox recovery output 48,1
+BusyBox recovery output 49,1
+BusyBox recovery output 50,1
+BusyBox recovery output 51,1
+BusyBox recovery output 52,1
+BusyBox recovery output 53,1
+BusyBox recovery output 54,1
+BusyBox recovery output 55,1
+BusyBox recovery output 56,1
+BusyBox recovery output 57,1
+BusyBox recovery output 58,1
+BusyBox recovery output 59,1
+BusyBox recovery output 60,1
+BusyBox recovery output 61,1
+BusyBox recovery output 62,1
+BusyBox recovery output 63,1

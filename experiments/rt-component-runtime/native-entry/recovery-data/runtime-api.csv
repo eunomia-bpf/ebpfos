@@ -1,0 +1,5 @@
+function,behavior
+update_cancel,saved token; UPDATING to RECOVERY; retain completed prefix
+update_recover_step,saved token; reverse one completed binding; retain cursor on error
+recover_step,common inverse for initial binding or compatible update
+recover,synchronous wrapper; at most eight common inverse steps

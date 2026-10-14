@@ -1,0 +1,5 @@
+operation,samples,minimum_ns,median_ns,maximum_ns
+begin,8,21430,22175.0,23290
+forward_entry,28,348207240,446150695.0,452371440
+cancel_reservation,8,21290,21925.0,29780
+inverse_entry,29,22630,444349940,459476320

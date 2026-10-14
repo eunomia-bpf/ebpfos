@@ -1,0 +1,5 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+wait_switch,compiled,8,209047510,432940790.0,441039590
+wait_removal,compiled,1,150009590,150009590,150009590
+fork_exec_observe_reap,native,256,11705746,12002288.0,19985737
+fork_exec_observe_reap,compiled,256,11906320,15953960.0,16209290

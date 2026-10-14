@@ -43,6 +43,13 @@ int ebpfos_tracing_set_update(struct ebpfos_tracing_set *,const unsigned *,ebpfo
 int ebpfos_tracing_set_update_begin(struct ebpfos_tracing_set *,const unsigned *,ebpfos_u64);
 int ebpfos_tracing_set_update_step(struct ebpfos_tracing_set *,ebpfos_u64);
 int ebpfos_tracing_set_update_recover(struct ebpfos_tracing_set *,ebpfos_u64);
+/* Cancel reserves recovery without changing a binding. Reverse steps undo
+ * one completed entry in reverse order: 1 retains a prefix, 0 finishes.
+ * A refused inverse leaves the cursor and recovery exclusion in place.
+ * Completed source work is never restored from a pre-update snapshot. */
+int ebpfos_tracing_set_update_cancel(struct ebpfos_tracing_set *,ebpfos_u64);
+int ebpfos_tracing_set_update_recover_step(struct ebpfos_tracing_set *,ebpfos_u64);
+int ebpfos_tracing_set_recover_step(struct ebpfos_tracing_set *);
 int ebpfos_tracing_set_recover(struct ebpfos_tracing_set *);
 /* Removal proceeds in reverse registration order, one synchronous inverse
  * per step. Its cursor survives a refusal, including descriptor cleanup
