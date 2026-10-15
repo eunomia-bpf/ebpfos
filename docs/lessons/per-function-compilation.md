@@ -678,3 +678,5 @@ advance to verifier checks, two remain at their earlier checks, none admits.
 All28 original/needed-helper LLVM comparisons and2,049 host oracle pairs agree;
 unknown physical ABI still refuses. Raw family and frozen replay:
 results/p-binding-regressions-20261015/reachable-helper-products/.
+
+The October15 [narrow-import exposure/CSVs](../history/wk-runs/wk-narrow-import-exposure-20261015/analysis.md) joins all34 scheduler ABI stops to SC's focused codegen controls:12 new joins clear,17 prior joins remain, five refuse. All five providers reached by the12 new joins retain measured body/dependency blockers, so these real logic/initialization advances are not12 own admissions or closure gains. Three still-refused imports even target already own-admitted providers; body safety and caller/callee ABI compatibility are separate obligations. Preserve both stops and the original145 regression attribution limits.

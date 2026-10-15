@@ -1,0 +1,15 @@
+metric,value
+selected_original_functions,1
+own_body_admitted_before,0
+own_body_admitted_after,1
+advanced_past_field_authority,1
+regressed,0
+compiler_body_recompiles,0
+field_tool_runs_total,2
+field_tool_runs_final_replay,1
+host_metadata_comparison_refusals_before_KVM,1
+actual_KVM_guests,1
+actual_KVM_loads,2
+whole_module_admission_credit,0
+new_real_entry_executions,0
+original_protocol_field_authority_equal,True

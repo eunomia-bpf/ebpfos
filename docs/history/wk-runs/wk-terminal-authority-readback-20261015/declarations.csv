@@ -1,0 +1,2 @@
+function,btf_id,offset,size,producer,declaration_in_prepared_source,declaration_in_terminal_source
+calc_global_load_tick,47220,0,8,unchanged967bf667 field-tool on actual terminal IR and matching0f682802 BTF,False,True

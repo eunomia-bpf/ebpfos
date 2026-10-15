@@ -1,0 +1,6 @@
+function,callee,mechanism,current_callee_cause,owner
+reweight_task_fair,entity_lag,preserve complete source-value/packet ABI; narrow extension reconciliation did not clear this join,admitted,P / SC
+fair_server_init,fair_server_pick_task,preserve complete source-value/packet ABI; narrow extension reconciliation did not clear this join,component_link: component unit ABI mismatch: <symbol>,P / SC
+find_lowest_rq,rt_task_fits_capacity,preserve complete source-value/packet ABI; narrow extension reconciliation did not clear this join,admitted,P / SC
+pull_dl_task,pick_earliest_pushable_dl_task,preserve complete source-value/packet ABI; narrow extension reconciliation did not clear this join,admitted,P / SC
+find_later_rq,cpudl_find,preserve complete source-value/packet ABI; narrow extension reconciliation did not clear this join,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",P / SC

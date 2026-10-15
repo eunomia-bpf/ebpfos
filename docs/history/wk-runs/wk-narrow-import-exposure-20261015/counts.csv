@@ -1,0 +1,16 @@
+metric,value
+scheduler_ABI_stop_pairs,34
+host_codegen_advanced,12
+previous_joins_unchanged,17
+joins_still_refused,5
+addressed_providers,5
+addressed_providers_own_admitted,0
+BusyBox_pairs,2
+BusyBox_advanced,1
+original_145_pairs,2
+original_145_advanced,1
+trace_wrapper_gains_measured,0
+new_KVM_admissions,0
+new_real_entry_executions,0
+new_compiler_runs,0
+new_KVM_runs,0
