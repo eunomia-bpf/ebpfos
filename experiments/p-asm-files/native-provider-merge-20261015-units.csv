@@ -1,0 +1,8 @@
+unit,export,exports_imported,original_bodies_preserved,original_initializers_preserved,llvm_verify_rc
+arch/x86/kernel/smp.c,__ebpfos_native_abi___do_trace_call_function_single_entry,1,23,24,0
+arch/x86/kernel/apic/apic.c,__ebpfos_native_abi___do_trace_local_timer_entry,1,73,138,0
+mm/mremap.c,__ebpfos_native_abi_can_align_down,1,18,2,0
+fs/namei.c,__ebpfos_native_abi_do_getname,1,158,80,0
+mm/memory.c,__ebpfos_native_abi_print_bad_page_map,1,83,51,0
+kernel/time/hrtimer.c,__ebpfos_native_abi_hrtimer_reprogram,1,45,27,0
+fs/proc/base.c,__ebpfos_native_abi_proc_pid_make_base_inode,1,83,121,0

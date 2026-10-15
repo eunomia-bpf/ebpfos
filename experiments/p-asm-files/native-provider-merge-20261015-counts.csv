@@ -1,0 +1,10 @@
+metric,value,scope
+retained_exports_imported,7,seven original native units; host LLVM composition
+original_bodies_preserved,483,same original LLVM instructions
+original_initializers_preserved,443,same original LLVM constants
+refusal_controls,16,host compiler diagnostics
+unchanged_original_machine_functions,4,family PoC; exact native object bytes
+final_kvm_cases,32768,userspace native/native composition family on existing c431e6a202d5 kernel
+final_kvm_differences,0,same bounded family
+source_functions_measured_for_admission,0,WK owns module batch
+complete_native_helpers_absent_before_replay,164,full native definition versus original catalog input; prior recorded census

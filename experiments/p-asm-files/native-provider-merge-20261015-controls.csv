@@ -1,0 +1,17 @@
+control,refused
+different-owning-unit,1
+different-source-definition,1
+calling-convention,1
+argument-width,1
+parameter-contract,1
+return-contract,1
+function-effects,1
+missing-body,1
+missing-callee,1
+duplicate-provider,2
+data-identity,1
+alias-identity,1
+weak-provider,1
+fastcc-provider,1
+repeated-export,2
+unavailable-source-origin,1

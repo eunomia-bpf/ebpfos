@@ -1,0 +1,5 @@
+function,bytes,same_machine_bytes
+oracle,28,True
+read_state,8,True
+reset_state,12,True
+target,46,True
