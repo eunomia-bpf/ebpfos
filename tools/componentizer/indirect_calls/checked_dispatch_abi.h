@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "checked_register_types.h"
 namespace ebpfos {
 // Wide calls keep every pointer in an ordinary typed argument register. Only
 // integer bits and the function address enter the initialized scalar buffer.
@@ -29,7 +30,7 @@ struct CheckedDispatchABI {
     return FunctionType::get(source->getReturnType(),args,false);
   }
   DISubroutineType *signature(DISubroutineType *original,DIBuilder &debug) const {
-    auto types=original->getTypeArray();SmallVector<Metadata *> args{types[0]};
+    auto types=original->getTypeArray();SmallVector<Metadata *> args{checkedRegisterDescription(llvm::dyn_cast_or_null<llvm::DIType>(types[0]),source->getReturnType(),debug)};
     auto *word=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
     if(packed) {
       for(unsigned i:pointers)args.push_back(types[i+1]);
@@ -48,7 +49,7 @@ struct CheckedDispatchABI {
         args.push_back(debug.createPointerType(status ? static_cast<DIType *>(word) : debug.createQualifiedType(dwarf::DW_TAG_const_type,word),64));
         args.push_back(debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned));
       }
-    } else {for(unsigned i=1;i<types.size();++i)args.push_back(types[i]);args.push_back(word);}
+    } else {for(unsigned i=1;i<types.size();++i)args.push_back(checkedRegisterDescription(llvm::dyn_cast_or_null<llvm::DIType>(types[i]),source->getParamType(i-1),debug));args.push_back(word);}
     return debug.createSubroutineType(debug.getOrCreateTypeArray(args));
   }
 };

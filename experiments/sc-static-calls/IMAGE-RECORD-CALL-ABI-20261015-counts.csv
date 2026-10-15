@@ -1,0 +1,19 @@
+metric,before,after,scope
+recorded_class_census_functions,2291,2291,read-only predicate census; not a whole-image compiler/admission batch
+affected_record_sites,3,3,all newly accepted record-register shapes in the recorded class
+affected_reference_sites,0,0,entire recorded class
+scope_source_calls,6,9,seven-function nine-conflict group; all six prior calls retain prototype IDs
+remaining_conflicting_sites,9,6,source-call prototype/ABI conflict group
+advanced_functions,0,2,all three sites; no original execution claim
+lost_prior_results,0,0,scoped before/after source lowering
+new_L1_requests,0,2,P registration pending
+new_type_controls,0,91,six real native C cases and refusal controls
+prior_type_controls,358,358,prior checked-dispatch class suite
+new_host_pairs,0,1542,native C versus generated native checked wrapper
+new_host_differences,0,0,"return values, global effects and object mutation"
+invalid_targets_or_spans_refused,0,4,"same-register wrong record, NULL, interior address, wrong span"
+BPF_direct_calls,0,12,six generic callers; codegen only
+BPF_callx,0,0,six generic callers
+new_admissions,unmeasured,unmeasured,WK only; P registration pending
+new_closures,unmeasured,unmeasured,WK only
+KVM_runs,0,0,host and LLVM diagnostics only

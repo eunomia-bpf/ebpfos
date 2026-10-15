@@ -1,0 +1,19 @@
+suite,metric,value
+new-native,KVM,False
+new-native,cases,6
+new-native,controls,91
+new-native,original_bodies_changed,0
+new-native,registered_host_targets,6
+new-host,host_pairs,1542
+new-host,invalid_targets_or_spans_refused,4
+new-host,differences,0
+new-host,KVM,False
+new-BPF-codegen,direct_calls,12
+new-BPF-codegen,callx,0
+new-BPF-codegen,deepest_direct_r10_offset,24
+prior,host_controls,checked_dispatch_controls=358 cases=11 host_only=1
+prior,cases,11
+prior,inputs,64
+prior,status_refusals,13
+prior,function_reference_matches,True
+prior,reference_phi_differential_pairs,1542

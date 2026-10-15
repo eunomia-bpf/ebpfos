@@ -126,10 +126,10 @@ struct CheckedPrototypeValues {
   bool callABI(CallBase *call,unsigned id) {
     auto *prototype=source.btf.type(id);
     if(!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=call->arg_size() ||
-       !abiType(source.btf,call->getType(),prototype->type))return false;
+       !ebpfos::checkedRegisterType(source.btf,call->getType(),prototype->type))return false;
     for(unsigned i=0;i<call->arg_size();++i)
       if(!btf_params(prototype)[i].type ||
-         !abiType(source.btf,call->getArgOperand(i)->getType(),btf_params(prototype)[i].type))return false;
+         !ebpfos::checkedRegisterType(source.btf,call->getArgOperand(i)->getType(),btf_params(prototype)[i].type))return false;
     return true;
   }
   bool local(Value *value,Instruction *use,std::set<unsigned> &candidates,std::set<unsigned> &preferred) {

@@ -1,0 +1,63 @@
+receipt,rc,seconds,scope
+actual-native-BTF-after.json.gz,0,0.020055770874023438,host/LLVM diagnostic; expected negative controls and failed preparation retained
+actual-native-BTF-before.json.gz,0,0.019582271575927734,host/LLVM diagnostic; expected negative controls and failed preparation retained
+actual-native-after.json.gz,0,0.042920827865600586,host/LLVM diagnostic; expected negative controls and failed preparation retained
+actual-native-before.json.gz,0,0.05270695686340332,host/LLVM diagnostic; expected negative controls and failed preparation retained
+census-build.json.gz,0,27.713623523712158,host/LLVM diagnostic; expected negative controls and failed preparation retained
+class-census.json.gz,0,144.34178614616394,host/LLVM diagnostic; expected negative controls and failed preparation retained
+diagnostic-build.json.gz,0,26.64407730102539,host/LLVM diagnostic; expected negative controls and failed preparation retained
+diagnostic.json.gz,0,32.55653953552246,host/LLVM diagnostic; expected negative controls and failed preparation retained
+emitted-graph-reader-build.json.gz,0,5.676029682159424,host/LLVM diagnostic; expected negative controls and failed preparation retained
+emitted-graphs-first-reader.json.gz,0,0.025305747985839844,host/LLVM diagnostic; expected negative controls and failed preparation retained
+emitted-graphs.json.gz,0,0.031563520431518555,host/LLVM diagnostic; expected negative controls and failed preparation retained
+source-after.json.gz,0,32.65692734718323,host/LLVM diagnostic; expected negative controls and failed preparation retained
+source-before.json.gz,0,32.21105241775513,host/LLVM diagnostic; expected negative controls and failed preparation retained
+source-build-after.json.gz,0,27.968580961227417,host/LLVM diagnostic; expected negative controls and failed preparation retained
+source-build-before.json.gz,0,27.954503536224365,host/LLVM diagnostic; expected negative controls and failed preparation retained
+record-ABI-final/fixture-IR,0,0.047396183013916016,native-host differential/codegen; no guest
+record-ABI-final/fixture-object,0,0.053826332092285156,native-host differential/codegen; no guest
+record-ABI-final/fixture-BTF,0,0.028440237045288086,native-host differential/codegen; no guest
+record-ABI-final/extract-source-BTF,0,0.0027742385864257812,native-host differential/codegen; no guest
+record-ABI-final/build-controls,0,7.661899566650391,native-host differential/codegen; no guest
+record-ABI-final/record-controls,0,0.01762676239013672,native-host differential/codegen; no guest
+record-ABI-final/BPF-codegen,0,0.027348995208740234,native-host differential/codegen; no guest
+record-ABI-final/body-record_s32_case,0,0.02145218849182129,native-host differential/codegen; no guest
+record-ABI-final/body-record_u32_case,0,0.01962876319885254,native-host differential/codegen; no guest
+record-ABI-final/body-record_u64_case,0,0.019255876541137695,native-host differential/codegen; no guest
+record-ABI-final/body-record_return_case,0,0.020009517669677734,native-host differential/codegen; no guest
+record-ABI-final/body-record_nested_case,0,0.017647504806518555,native-host differential/codegen; no guest
+record-ABI-final/body-record_device_case,0,0.01803421974182129,native-host differential/codegen; no guest
+record-ABI-final/native-IR-object,0,0.04715681076049805,native-host differential/codegen; no guest
+record-ABI-final/host-link,0,0.6829888820648193,native-host differential/codegen; no guest
+record-ABI-final/host-BTF,0,0.04281806945800781,native-host differential/codegen; no guest
+record-ABI-final/host-differential,0,0.006170749664306641,native-host differential/codegen; no guest
+prior-dispatch/build-controls,0,,native-host differential/codegen; no guest
+prior-dispatch/build-catalog,0,,native-host differential/codegen; no guest
+prior-dispatch/controls,0,,native-host differential/codegen; no guest
+prior-dispatch/build-reference-phi-before,0,,native-host differential/codegen; no guest
+prior-dispatch/reference-phi-before,0,,native-host differential/codegen; no guest
+prior-dispatch/build-reference-phi-after,0,,native-host differential/codegen; no guest
+prior-dispatch/reference-phi-after,0,,native-host differential/codegen; no guest
+prior-dispatch/bpf-callers,0,,native-host differential/codegen; no guest
+prior-dispatch/native-source,0,,native-host differential/codegen; no guest
+prior-dispatch/catalog,0,,native-host differential/codegen; no guest
+prior-dispatch/capture-contracts,0,,native-host differential/codegen; no guest
+prior-dispatch/retain-native-inputs,0,,native-host differential/codegen; no guest
+prior-dispatch/prototype-declaration-source,0,,native-host differential/codegen; no guest
+prior-dispatch/prototype-declaration,0,,native-host differential/codegen; no guest
+prior-dispatch/prototype-definition-source,0,,native-host differential/codegen; no guest
+prior-dispatch/prototype-definition,1,,native-host differential/codegen; no guest
+prior-dispatch/prototype-object,0,,native-host differential/codegen; no guest
+prior-dispatch/prototype-symbols,0,,native-host differential/codegen; no guest
+prior-dispatch/export-originals,0,,native-host differential/codegen; no guest
+prior-dispatch/initial-exports,0,,native-host differential/codegen; no guest
+prior-dispatch/extend-exports,0,,native-host differential/codegen; no guest
+prior-dispatch/extend-retained-body,0,,native-host differential/codegen; no guest
+prior-dispatch/extend-missing-catalog,1,,native-host differential/codegen; no guest
+prior-dispatch/extend-collision,-6,,native-host differential/codegen; no guest
+prior-dispatch/refuse-exports,0,,native-host differential/codegen; no guest
+prior-dispatch/build-differential,0,,native-host differential/codegen; no guest
+prior-dispatch/native-btf,0,,native-host differential/codegen; no guest
+prior-dispatch/native,0,,native-host differential/codegen; no guest
+prior-dispatch/checked,0,,native-host differential/codegen; no guest
+prior-dispatch/negative,0,,native-host differential/codegen; no guest

@@ -1,0 +1,3 @@
+entry,prototype,result,physical_parameters,original_record,typed_pointer_registers,packet_bytes,stock_semantics_match,choice
+__ebpfos_checked_status_p11825,11825,i32,ptr;i32,pm_message: one signed 32-bit event at offset zero,1,24,no; bpf_loop/tail_call use different callback and return/error contracts,existing checked-status L1 substrate; full C-record witness; P registration pending
+__ebpfos_checked_status_p11837,11837,i32,ptr;i32,pm_message: one signed 32-bit event at offset zero,1,24,no; bpf_loop/tail_call use different callback and return/error contracts,existing checked-status L1 substrate; full C-record witness; P registration pending

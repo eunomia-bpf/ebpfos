@@ -110,3 +110,16 @@ also retains an LLVM 18 build failure from treating a `DITypeRefArray` iterator
 as random access (`begin()+1`). Indexed traversal compiles and preserves the
 original logical witness alongside the changed native argument layout. The
 failed compiler stream and complete passing source snapshot are archived.
+
+
+The [single-record dispatch check/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
+repeats a producer-input distinction: compiling the C++ host driver with `-g`
+puts template/reference DIEs into pahole's input. Encoding stops on
+`template_type_parameter`, `GNU_template_parameter_pack` and
+`DW_TAG_reference_type`, before any host comparison. Compile only this C++
+orchestration driver with `-g0`; preserve the original C fixture and generated
+witness debug units, whose actual FUNC BTF is the guard's type proof. The final
+six-case host comparison passes, including refusal of a same-register wrong
+record. Failed and corrected commands remain in
+`results/sc-call-registers-20261016/evidence.tar.gz`; ordinary typed native
+interfaces still require their complete descriptions, and no guest ran here.

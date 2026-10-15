@@ -734,3 +734,18 @@ Control preparation also needs `llvm::cast<GEPOperator>` for an instruction
 (the operator facade is not a C++ base class) and an explicit int64 count for
 DIBuilder's zero subrange overload. Initial failed commands and final evidence:
 `results/sc-callback-gaps-20261015/evidence.tar.gz`. No KVM or admission claim.
+
+
+The [single-integer C-record ABI/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
+finds 3 calls in 2 functions whose retained `pm_message` parameter is a complete
+one-field C record but whose actual ABI argument is i32. Rejecting every
+record as a non-scalar loses those calls. Accept only exact 32/64-bit single
+integer storage, preserving the complete C graph in the actual native type
+witness; the public transport alone describes integer bits. Pointer fields,
+padding, bitfields, unions and argument expansion remain refused. The entire
+recorded 2,291-function predicate census finds only those 3 sites / 0 references.
+The complete 9-conflict group advances 3 sites with no prior result loss.
+Six real C fixtures retain their bodies and match 1,542 host result/state pairs;
+91 new/358 prior controls pass, with 12 BPF direct calls/0 callx. The two new
+L1 requests require P registration; this is no KVM or WK admission claim.
+Raw: `results/sc-call-registers-20261016/evidence.tar.gz` (October 15 commands).

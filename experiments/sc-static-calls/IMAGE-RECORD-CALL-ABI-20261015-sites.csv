@@ -1,0 +1,16 @@
+function,ordinal,before_prototype,after_prototype,before_status,after_status,advanced,lost
+__pnp_bus_suspend,0,8196,8196,typed_dispatch_emitted,typed_dispatch_emitted,0,0
+__pnp_bus_suspend,1,0,11825,refused,typed_dispatch_emitted,1,0
+__pnp_bus_suspend,2,0,11825,refused,typed_dispatch_emitted,1,0
+__regset_get,0,0,0,refused,refused,0,0
+bpf_rbtree_add,0,0,0,refused,refused,0,0
+card_suspend,0,0,11837,refused,typed_dispatch_emitted,1,0
+ebpfos_component_context_call,0,0,0,refused,refused,0,0
+internal_create_group,0,8547,8547,typed_dispatch_emitted,typed_dispatch_emitted,0,0
+internal_create_group,1,0,0,refused,refused,0,0
+internal_create_group,2,7647,7647,typed_dispatch_emitted,typed_dispatch_emitted,0,0
+internal_create_group,3,0,0,refused,refused,0,0
+internal_create_group,4,7647,7647,typed_dispatch_emitted,typed_dispatch_emitted,0,0
+internal_create_group,5,8539,8539,typed_dispatch_emitted,typed_dispatch_emitted,0,0
+sysfs_group_change_owner,0,0,0,refused,refused,0,0
+sysfs_group_change_owner,1,7647,7647,typed_dispatch_emitted,typed_dispatch_emitted,0,0

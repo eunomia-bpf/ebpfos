@@ -1072,3 +1072,23 @@ bpf_tail_call's nonreturning transfer do not match these returning kernel calls.
 [Combined1085/255 requests](../experiments/sc-static-calls/image-storage-call-types-20261015.requests.json)
 preserve all prior entries. No new original native body or KOperation is added;
 P's actual source/native graph checks and registration remain required.
+
+
+SC single-integer C-record callback ABI, 2026-10-15:
+[complete class and CSVs](../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md).
+Stock `bpf_loop` and `bpf_tail_call` use different callback, return/error and
+state semantics; neither supplies this checked kernel C invocation. Reuse the
+existing checked-status L1 substrate. The complete original C-record prototype
+remains in its native guard witness; only its exact integer representation is
+transported. No original Linux body becomes a substitute native kfunc.
+
+| Entry | Original arguments → return | Typed pointers / packet | Choice |
+|---|---|---|---|
+| `__ebpfos_checked_status_p11825` | `pnp_dev *`, `pm_message_t` → `int` | 1 pointer / 24 bytes; event i32 | Existing guarded-dispatch factory; new registration pending P |
+| `__ebpfos_checked_status_p11837` | `pnp_card_link *`, `pm_message_t` → `int` | 1 pointer / 24 bytes; event i32 | Existing guarded-dispatch factory; new registration pending P |
+
+[Two-entry extension request](../experiments/sc-static-calls/image-record-call-abi-20261015.requests.json)
+and [complete 1,087-dispatch/255-reference requests](../experiments/sc-static-calls/image-record-call-abi-20261015.combined.requests.json)
+retain every earlier request. Six native C cases/1,542 host pairs and generated
+BPF callers validate this ABI only; actual-image registration, original source
+admission and closure remain WK/P obligations. No new KOperation or verifier change.

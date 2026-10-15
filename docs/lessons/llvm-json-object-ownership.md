@@ -54,3 +54,14 @@ combined report is excluded. Own IDs/names with `.str()` before accumulating
 rows; rerunning both complete arms yields95 parseable matched input rows.
 The malformed report and producer binary remain in the cited raw; this is
 host reporting evidence, not a compiler/verifier rejection or execution.
+
+
+The [single-record dispatch check/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
+repeats borrowed JSON names in a diagnostic that frees one image BTF before
+serializing both arms. The first arm's parameter names were corrupted despite
+all graph comparisons passing. Copy each `btf__name_by_offset` string into an
+owned `std::string` while the BTF is alive; the repeated readback retains all
+20 matching graphs and exact parameter names. The initial diagnostic receipt
+and original reader source remain in
+`results/sc-call-registers-20261016/evidence.tar.gz`. This repairs reporting;
+it changes no compiler rule, BTF graph or admission result.

@@ -136,14 +136,7 @@ struct CheckedDispatch {
     if(dispatch && CheckedDispatchABI(physical,checkedStatus).packed)for(unsigned i=0;i<btf_vlen(p);++i)
       if(physical->getParamType(i)->isIntegerTy() &&
          StringRef(btf__name_by_offset(source.image.data,btf_params(p)[i].name_off)).contains("__"))return false;
-    auto abi=[&](Type *type,unsigned id) {
-      if(type->isVoidTy())return !id;
-      auto *t=source.image.type(source.image.strip(id));if(!t)return false;
-      if(type->isPointerTy())return btf_is_ptr(t);
-      return (btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t)) &&
-        (uint64_t(t->size)*8==type->getIntegerBitWidth() ||
-         (type->isIntegerTy(1) && btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_BOOL)));
-    };
+    auto abi=[&](Type *type,unsigned id) {return checkedRegisterType(source.image,type,id);};
     if(!abi(physical->getReturnType(),p->type))return false;
     for(unsigned i=0;i<btf_vlen(p);++i)
       if(!abi(physical->getParamType(i),btf_params(p)[i].type))return false;
@@ -153,14 +146,7 @@ struct CheckedDispatch {
   // an address can escape into an unchanged native callback registration.
   static bool nativeABI(Function &f,ImageTypes &source,unsigned prototype) {
     auto *p=source.image.type(prototype);
-    auto scalar=[&](Type *physical,unsigned id) {
-      if(physical->isVoidTy())return !id;
-      auto *t=source.image.type(source.image.strip(id));if(!t)return false;
-      if(physical->isPointerTy())return !physical->getPointerAddressSpace() && btf_is_ptr(t);
-      return physical->isIntegerTy() && (btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t)) &&
-        (physical->getIntegerBitWidth()==t->size*8 || (physical->isIntegerTy(1) &&
-         btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_BOOL)));
-    };
+    auto scalar=[&](Type *physical,unsigned id) {return checkedRegisterType(source.image,physical,id);};
     bool okay=p && btf_is_func_proto(p) && !f.isVarArg() && !f.getAddressSpace() &&
       f.getCallingConv()==CallingConv::C && btf_vlen(p)==f.arg_size() && scalar(f.getReturnType(),p->type);
     if(okay) {
