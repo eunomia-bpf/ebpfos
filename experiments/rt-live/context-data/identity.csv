@@ -1,0 +1,10 @@
+artifact,path,sha256,bytes
+image,.build/rt-scheduler-frontier-20261015-07/image-03/arch/x86/boot/bzImage,3f0f2bf272c2f874e10adae5583ce08a3684ba88e0283554b94c5d2fc7112472,3372032
+vmlinux,.build/rt-scheduler-frontier-20261015-07/image-03/vmlinux,55e9ef4881485ab7c979c25e95579045aeaea7da3798d97b500f9b0c8fe68d86,72176976
+component,.build/rt-scheduler-frontier-20261015-07/context-component/component.o,7e3b4412eab3f2ae2212d97695a1fe5e639c0e4854a3d2f68fde2bb81f6b922a,8020864
+fields,.build/rt-scheduler-frontier-20261015-07/context-component/fields.tsv,2c84125561942c5d91a25f383b80029566f00bca68028d526f389fc87b500dcc,1723
+sites,.build/rt-scheduler-frontier-20261015-07/context-component/entry-sites.json,23f6dee319a68df8b46525035cfebedadd310ad9c0842417b8732167f5e53519,21551
+controller,.build/rt-scheduler-frontier-20261015-07/controller,95d9aa906f12ff7189c61b824f478f373e048b12efbbfbd7f6ee58fffb6ea681,6885744
+manager,.build/rt-scheduler-frontier-20261015-07/function_entries.bpf.o,8d33919fec8696b55e7a0abc637060eae6f8031232ee26eac9d94bc14cfd7fd3,14144
+observer,.build/rt-scheduler-frontier-20261015-07/function_entries_observe.bpf.o,e97205ad678bbbce7c95d25db6bfc403c8e4615bbf0978e1974e66de0cb3364d,27144
+libbpf,.build/rt-scheduler-frontier-20261015-07/libbpf/libbpf.a,4362853a27e9c9650fcbab373c25b26836f7d68d151d2fc7daf86ba50c81ebea,3746182

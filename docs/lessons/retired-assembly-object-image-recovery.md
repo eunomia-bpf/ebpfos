@@ -81,3 +81,14 @@ arms and retain unrecovered requirements beside the restored bodies.
 [MC rules without image binding](mc-rule-without-image-binding.md),
 [Changed linked images](changed-vmlinux.md),
 [Scoped stock cohorts](partial-stock-cohort-scope.md).
+
+The October15 [RT context-substrate attempt](../../experiments/rt-live/context-analysis.md)
+retains the native LLVM aggregate but its thin archive still references two
+retired borrowed metadata objects, `common-catalog/probe.o` and
+`prototype-source/types.o`. Their absence stops relinking even though the
+existing executable image remains runnable. Linked instruction recovery does
+not reconstruct those exact relocatable type/registration inputs; do not omit
+them or invent replacements to complete the link. The candidate stays
+unexecuted and the unchanged existing image runs a generated compatible
+106-body subset. Active native-build dependencies include thin members,
+not only the small archive that names them.

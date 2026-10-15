@@ -162,3 +162,13 @@ argument producers from the final emitted contract instead of predicting a
 future typed contract from a native prototype. Private byte-memory load
 fixtures remain load-only; native entry preparation still checks the actual
 kernel caller contract before publication.
+
+The [current context-compatible scheduler set](context-analysis.md) activates
+103 entries together from a 106-original object, with one group journal and
+whole-set rollback. `--without-timed-loops` selects the current bare-entry
+interface's compatible subset from audited compiler facts and recorded callees;
+it preserves every excluded root and all remaining loop/source checks. Native
+and compiled BusyBox runs retain TSC-backed per-function costs and explicit
+missing differentials. The full 108-root object's stock timed-loop fixup needs
+cold L1 support; its candidate native rebuild remains blocked on two retired
+borrowed metadata objects, without changing the executed kernel.

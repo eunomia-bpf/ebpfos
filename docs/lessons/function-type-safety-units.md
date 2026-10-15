@@ -60,3 +60,13 @@ complete storage-layout equality.
 
 
 The [scheduler argument readback/CSVs](../../experiments/sc-static-calls/SCHED-ARGUMENT-READBACK-20261015.md) compares all four WK183356 fixed-memory own-loss pairs: original code bytes and normalized ELF relocations agree, while their generated callers differ. A changed whole-object hash alone did not locate a changed original computation. The typed kernel input cannot be downgraded to byte memory to erase its field authority. Existing inference also sees two2944-byte52-field `rq` records whose complete native graphs differ; three nominal pointer candidates do not match the complete source graph. Sizes, record names and module grouping cannot choose that interface. This additional missing proof is not isolated as the sole reason for inference0. Five terminal probes introduce no repair, admission or verifier change. WK retired its live unit files during initial preparation; recover SHA-checked terminal inputs from its retained ZIP rather than treating missing live files or diagnostic crashes as compiler failures.
+
+The [RT context-compatible scheduler group](../../experiments/rt-live/context-analysis.md)
+shows why emitted helper IDs alone do not describe a bare call's context:
+Linux's stock timed-loop fixup inserts `arch_bpf_timed_may_goto` after
+verification. Two such functions make the whole loaded graph fail a cold
+context check. Attribute actual translated calls, preserve the stock timeout,
+and propagate unsupported function dependencies when preparing a subset;
+never erase the loop guard. The unchanged-kernel fallback binds103 entries
+as one group, with55 actual authority records and explicit three-entry ABI
+refusals. Group installation still grants no extra field or caller contract.

@@ -21,6 +21,7 @@ def main():
     p.add_argument('--entry-sites',type=Path)
     p.add_argument('--largest-closed',action='store_true',help='report and omit roots reaching missing compiled dependencies')
     p.add_argument('--live-entries-only',action='store_true',help='also omit roots reaching a refused native entry ABI or text site')
+    p.add_argument('--without-timed-loops',action='store_true',help='report roots reaching timed-loop fixups unsupported by the current bare-entry interface')
     for name in ['image-link','source-btf','field-relocator']:
         p.add_argument('--'+name,type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
@@ -30,6 +31,8 @@ def main():
         p.error('entry-abi and entry-sites require each other and the ELF driver')
     if a.live_entries_only and not (a.largest_closed and a.entry_abi):
         p.error('live-entries-only requires largest-closed and entry-abi')
+    if a.without_timed_loops and not a.largest_closed:
+        p.error('without-timed-loops requires largest-closed')
     w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
     rows=json.loads(gzip.decompress(a.manifest.read_bytes()))
     if not rows or any(r['status']!='retained' for r in rows):
@@ -83,6 +86,9 @@ def main():
         if not a.largest_closed:break
         verdict=json.loads(audit);failures=verdict.get('dependency_failures',[])
         if verdict['binding_failures']:raise RuntimeError('instruction bindings refuse; no subset is emitted')
+        if not failures and a.without_timed_loops:
+            failures=[dict(function=row['function'],callee='',reason='native_entry_timed_loop',status='unsupported_context')
+                for row in verdict['functions']if row.get('checked_loop_branches',0)]
         if not failures and a.live_entries_only:
             members=w/('abi-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
             checked=w/('abi-selection'+suffix+'.json')

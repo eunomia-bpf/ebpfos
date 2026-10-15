@@ -106,6 +106,24 @@ def main():
  counts=dict(selected_originals=len(originals),originals_loaded_together=len(originals),support_globals_checked=support.pop(),register_abi_compatible=abi['compatible'],live_trace_candidates=capacity,functions_active_together=len(accepted),compiled_functions_observed=len(observed),first_version_functions_observed=observed_versions[1],second_version_functions_observed=observed_versions[2],differential_functions_checked=len(checked),differential_functions_failed=len(failed_functions),unique_same_input_cases=len(unique_common),versioned_case_comparisons=case_comparisons,active_functions_without_differential=len(accepted-checked),native_timing_samples=sum(map(len,timings['native'].values())),compiled_timing_samples=sum(map(len,timings['compiled'].values())),direct_entry_checks=len(code)//2,unobserved_jit_prefix_checks=len(code)//2,busybox_failure_group_rollback=True,verifier_limit=1000000,write_declarations=len(list(csv.DictReader(io.StringIO(read(a.raw/'entry-inputs/fields.tsv.gz')),delimiter='\t'))))
  save('counts',(dict(metric=k,value=v)for k,v in counts.items()));save('bindings',bindings);save('per-call',costs);save('differential',differences);save('differential-cases',examples);save('entry-code',code);save('admission',admissions);save('workloads',workloads)
  save('sampling',(dict(arm=arm,function=name,version=version,cpu=cpu,**values)for arm in ['native','compiled']for (name,version,cpu),values in sorted(counters[arm].items())))
+ # These are the actual cold options prepared for each load, separate from
+ # the compiler's input declarations. Older reports did not capture them.
+ bound=[]
+ for arm in ['compiled','failure']:
+  folder=folders[arm];path=folder/'field-authority.csv.gz'
+  if not path.exists():continue
+  prepared=re.findall(r'field-authority rc=0 functions=(\d+) records=(\d+)',read(folder/'controller.log.gz'))
+  actual=list(csv.reader(io.StringIO(read(path))));offset=0
+  assert len(prepared)==2
+  exported=rows(folder/'exports.csv.gz')
+  for version,(functions,count)in enumerate(prepared,1):
+   names=[row['function']for row in exported if int(row['version'])==version]
+   count=int(count);assert len(names)==int(functions)
+   batch=actual[offset:offset+count];assert len(batch)==count;offset+=count
+   for owner,btf_id,field_offset,size in batch:
+    bound.append(dict(arm=arm,version=version,function=names[int(owner)],func_info_idx=owner,btf_id=btf_id,offset=field_offset,size=size))
+  assert offset==len(actual)
+ save('bound-authority',bound)
  save('journal',(dict(arm=arm,**row)for arm in ['compiled','failure']for row in journals[arm]))
  save('identity',(dict(artifact=k,**v)for k,v in identity['artifacts'].items()))
  print(json.dumps(counts,indent=2),flush=True)

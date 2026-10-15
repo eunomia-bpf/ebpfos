@@ -1,0 +1,3 @@
+input,present,stage,kernel_candidate_executed,existing_image_retained
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/probe.o,False,thin-archive,False,True
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/prototype-source/types.o,False,thin-archive,False,True
