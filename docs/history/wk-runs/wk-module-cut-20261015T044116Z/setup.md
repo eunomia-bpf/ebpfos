@@ -1,5 +1,7 @@
 # Module-cut setup and real KVM registry
 
+**Superseded:** the operator selected the entire scheduler. See [scheduler setup](../wk-scheduler-cut-20261015T052501Z/setup.md) and [interrupted scope counts](superseded.md).
+
 One scoped run covers all 129 8250, 52 tracefs and 33 pidfs original functions. 8250 stays the default; admission and module selection remain pending. Compiler `1e7540f158012779e740fa7ebdbfe4d34dfa5383` is frozen across all arms. Every inside body is eBPF; outside original bodies and outside/unattributed generated specializations cannot become BPF support. A missing internal callee is a refusal, never a placeholder.
 
 The BTF/ELF bulk registrar selects 61 real outside native APIs. One additional missing compiler declaration, `bcmp`, was already registered; its exact `KF_DESTRUCTIVE` flags are retained. [All 62 declarations](native-selection.csv), [ten actual registry groups](registry.csv), [setup counts](setup.csv). All 5,700 IDs register with return0 in a real 4-CPU/4096-MiB KVM boot. Configuration and limits remain; no new KOperation, verifier extension or target-entry execution. [Member and source boundary selection](../../../../experiments/wk-module-cut/README.md).

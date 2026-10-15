@@ -1,0 +1,4 @@
+module,functions,compiled,planned_loads,own_body_admitted,status
+drivers/tty/serial/8250,129,56,47,not completed,operator superseded; first KVM guest interrupted
+fs/tracefs,52,not run,0,not run,superseded before start
+fs/pidfs.c,33,not run,0,not run,superseded before start

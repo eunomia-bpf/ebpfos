@@ -598,3 +598,7 @@ The repaired report uses captured source LLVM IR when the sidecar is absent,
 keeping local direct edges distinct from external declarations. Both input
 paths are checked without changing source, compiler transformations or
 admission; the original extraction failure stays with the raw run.
+
+## Module ownership after lowering, 2026-10-15
+
+The [superseded 8250 cut/CSV](../history/wk-runs/wk-module-cut-20261015T044116Z/superseded.md) finds that lowering can introduce an outside original dependency after the initial source-edge screen: `exc_invalid_op` appears during trap lowering. The dependency itself refuses before producing a compiled body; readback finds zero compiled outside bodies. The scoped controller now refuses any outside-original or outside-source specialization at dependency discovery, before compilation. This complements the per-root source-edge screen and keeps real inside callees. The operator cancels the first guest for the larger scheduler target, so 56 compiled roots and 47 prepared loads supply no completed module admission count. Evidence: compressed 129-root rows, source-ownership table and cancellation receipt under `results/wk-module-cut-20261015T044116Z/`.

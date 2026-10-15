@@ -1,0 +1,5 @@
+# Small module cuts superseded by the scheduler
+
+The operator replaces this experiment with the entire `kernel/sched` target on October 15. The 8250 arm completed original-root compilation (**56/129**) and prepared 47 real load objects, then its first KVM guest was interrupted on request. No completed admission or closure result is published. Tracefs and pidfs never started. [Counts](superseded.csv), [every original compiler row](superseded-functions.csv).
+
+Raw `results/wk-module-cut-20261015T044116Z/superseded-by-scheduler.json.gz` identifies the four stopped owned processes, including the guest. Compressed controller logs and partial guest output remain; original per-function compiler rows stay under `8250/`. The whole-image and BusyBox controllers were left running. This run's completed registry bootstrap and independently published 145-regression attribution remain valid for their stated scopes. Generated units and the superseded build retire after this analysis and CSV are pushed; the successor image has been independently relinked and booted.

@@ -1,0 +1,130 @@
+function,compiled,compiler_stage,cause,own_body_verdict
+serial8250_unregister_port,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+univ8250_console_write,True,compiled,not measured; interrupted guest,not completed
+univ8250_console_setup,True,compiled,not measured; interrupted guest,not completed
+univ8250_console_exit,True,compiled,not measured; interrupted guest,not completed
+univ8250_console_match,True,compiled,not measured; interrupted guest,not completed
+serial8250_setup_port,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_timeout,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+univ8250_setup_irq,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+univ8250_release_irq,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+univ8250_setup_timer,True,compiled,not measured; interrupted guest,not completed
+serial8250_backup_timeout,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial_do_unlink,True,compiled,not measured; interrupted guest,not completed
+serial8250_interrupt,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_suspend_port,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_resume_port,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_register_8250_port,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial_8250_overrun_backoff_work,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_get_port,True,compiled,not measured; interrupted guest,not completed
+__initstub__kmod_8250__353_518_univ8250_console_initcon,True,compiled,not measured; interrupted guest,not completed
+univ8250_console_init,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_register_ports,True,compiled,not measured; interrupted guest,not completed
+early_serial_setup,True,compiled,not measured; interrupted guest,not completed
+serial8250_exit,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_probe,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_remove,True,compiled,not measured; interrupted guest,not completed
+serial8250_suspend,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_resume,True,compiled,not measured; interrupted guest,not completed
+serial8250_set_isa_configurator,True,compiled,not measured; interrupted guest,not completed
+__initstub__kmod_8250__343_351_serial8250_init6,True,compiled,not measured; interrupted guest,not completed
+serial8250_init,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_isa_init_ports,True,compiled,not measured; interrupted guest,not completed
+__serial8250_isa_init_ports,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_pnp_init,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial_pnp_probe,False,codegen,"error: <unknown>:0:0: in function serial_pnp_probe i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",not compiled
+serial_pnp_remove,True,compiled,not measured; interrupted guest,not completed
+serial8250_pnp_exit,True,compiled,not measured; interrupted guest,not completed
+serial8250_update_uartclk,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_do_set_termios,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_get_divisor,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_set_divisor,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_set_mctrl,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_tx_chars,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_stop_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+__stop_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_set_defaults,True,compiled,not measured; interrupted guest,not completed
+set_io_from_upio,True,compiled,not measured; interrupted guest,not completed
+serial8250_tx_dma,True,compiled,not measured; interrupted guest,not completed
+serial8250_rx_dma,True,compiled,not measured; interrupted guest,not completed
+default_serial_dl_read,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+default_serial_dl_write,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+no_serial_in,True,compiled,not measured; interrupted guest,not completed
+io_serial_in,True,compiled,not measured; interrupted guest,not completed
+mem32be_serial_in,True,compiled,not measured; interrupted guest,not completed
+mem32_serial_in,True,compiled,not measured; interrupted guest,not completed
+mem16_serial_in,True,compiled,not measured; interrupted guest,not completed
+mem_serial_in,True,compiled,not measured; interrupted guest,not completed
+hub6_serial_in,True,compiled,not measured; interrupted guest,not completed
+no_serial_out,True,compiled,not measured; interrupted guest,not completed
+io_serial_out,True,compiled,not measured; interrupted guest,not completed
+mem32be_serial_out,True,compiled,not measured; interrupted guest,not completed
+mem32_serial_out,True,compiled,not measured; interrupted guest,not completed
+mem16_serial_out,True,compiled,not measured; interrupted guest,not completed
+mem_serial_out,True,compiled,not measured; interrupted guest,not completed
+hub6_serial_out,True,compiled,not measured; interrupted guest,not completed
+serial8250_default_handle_irq,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_handle_irq,True,compiled,not measured; interrupted guest,not completed
+serial8250_handle_irq_locked,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_rx_chars,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_modem_status,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_read_char,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+uart_handle_break,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_rpm_put,True,compiled,not measured; interrupted guest,not completed
+serial8250_rpm_get,True,compiled,not measured; interrupted guest,not completed
+serial8250_init_port,True,compiled,not measured; interrupted guest,not completed
+serial8250_tx_empty,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_get_mctrl,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_start_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_throttle,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_unthrottle,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_stop_rx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_enable_ms,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_break_ctl,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_startup,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_shutdown,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_flush_buffer,True,compiled,not measured; interrupted guest,not completed
+serial8250_set_termios,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_set_ldisc,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_pm,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_type,True,compiled,not measured; interrupted guest,not completed
+serial8250_release_port,True,compiled,not measured; interrupted guest,not completed
+serial8250_request_port,True,compiled,not measured; interrupted guest,not completed
+serial8250_config_port,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_verify_port,True,compiled,not measured; interrupted guest,not completed
+serial8250_request_std_resource,False,native-boundary,LLVM ERROR: native-set __ioremap_caller: source ABI differs from matching-image FUNC_PROTO,not compiled
+autoconfig_read_divisor_id,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+size_fifo,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial_icr_read,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_clear_fifos,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_release_std_resource,True,compiled,not measured; interrupted guest,not completed
+rx_trig_bytes_show,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+rx_trig_bytes_store,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_do_pm,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_do_set_ldisc,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_do_shutdown,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_do_startup,False,native-boundary,native-boundary: outside module function lacks a checked native binding,not compiled
+serial8250_tx_threshold_handle_irq,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+wait_for_xmitr,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+wait_for_lsr,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_fifo_wait_for_lsr_thre,True,compiled,not measured; interrupted guest,not completed
+serial8250_em485_stop_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_em485_start_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_em485_destroy,True,compiled,not measured; interrupted guest,not completed
+serial8250_em485_config,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_em485_handle_stop_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_em485_handle_start_tx,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_do_set_mctrl,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_do_set_divisor,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_do_get_mctrl,True,compiled,not measured; interrupted guest,not completed
+serial8250_clear_and_reinit_fifos,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_console_write,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_console_setup,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,not compiled
+serial8250_console_exit,True,compiled,not measured; interrupted guest,not completed
+early_serial8250_rs2_setup,True,compiled,not measured; interrupted guest,not completed
+early_serial8250_setup,True,compiled,not measured; interrupted guest,not completed
+serial8250_early_in,True,compiled,not measured; interrupted guest,not completed
+serial8250_early_out,True,compiled,not measured; interrupted guest,not completed
+init_port,True,compiled,not measured; interrupted guest,not completed
+early_serial8250_write,True,compiled,not measured; interrupted guest,not completed
+serial_putc,True,compiled,not measured; interrupted guest,not completed

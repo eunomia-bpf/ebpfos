@@ -1,18 +1,9 @@
-# Complete module cuts
+# Whole-subsystem module cuts
 
-One scoped experiment measures 8250 (129 original functions), tracefs (52) and
-pidfs (33), with the latest committed compiler frozen at launch. Every module
-member is retained as real eBPF; original functions outside that module must
-use registered native kfuncs. A missing outside binding is a boundary failure,
-never permission to compile that outside body or insert a placeholder.
+The operator target is the entire scheduler, `kernel/sched`:827 original image functions across four source units. The optional next scope is the VFS core, `fs/*.c`:1,684. [Complete membership](large-members.csv) comes from the committed read-only canonical census; [direct outside APIs](large-outside-apis.csv) retains every source edge, including unavailable native bindings.
 
-[members.csv](members.csv) retains the complete source-unit selections from
-[the readiness census](../../docs/history/wk-runs/wk-module-readiness-20261015/analysis.md).
-[outside-apis.csv](outside-apis.csv) selects direct outside APIs missing from
-the current compiler definition for the existing BTF/ELF bulk registrar.
-Original prototypes, native bodies, flags, trust/lifetime obligations and KVM
-configuration/limits remain. The measured compiler still refuses unresolved indirect targets; the next mechanism is checked open-boundary dispatch, with actual BTF and native C ABI checks.
+Every inside original remains eBPF. Every outside callee needs a real checked native kfunc; outside original bodies and outside-source specializations cannot become BPF support. Real inside callee bodies load as global subprograms. Missing dependencies, unavailable prototypes, unsupported ABIs, indirect calls and inline assembly remain explicit failures. The scheduler's context-switch assembly belongs at the smallest native primitive boundary, with its actual prototype and lifetime obligations.
 
-Default target is 8250. Compiler/own-body counts and normalized failure classes
-will decide whether its remaining work is clearly larger than tracefs. No
-module replacement or execution is claimed by load-only admission.
+`run.py` drives scheduler first, then VFS sequentially; `--scheduler-only` limits it to the target. Existing controllers can be adopted without restarting compilation. P9 compile/verdict caches remain; the selected compiler, guest configuration and verifier limits stay fixed. Reports give compiled/own-body/closure counts, cause-first classes and next mechanisms: typed globals, checked indirect dispatch, ABI adapters, source NULL guards, source-bounded iterations and native context-switch primitives. No new KOperation or verifier relaxation.
+
+`extend_boundary.py` relinks existing native code and registers eligible original APIs using the existing BTF/ELF registrar. It retains original flags and refuses absent prototypes or retired init/exit code. Checked indirect dispatch is a separate P/SC mechanism; the frozen default pipeline still reports unresolved targets. Admission loads do not establish module replacement or execution. Earlier8250/tracefs/pidfs cuts were superseded before admission completion; their selection/evidence files remain historical.
