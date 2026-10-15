@@ -1,0 +1,4 @@
+previous_normalized_cause,gained_functions
+types: unmaterialized native function address,76
+native-boundary: source ABI differs from matching-image FUNC_PROTO,22
+codegen: unsupported argument ABI,5
