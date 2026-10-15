@@ -61,7 +61,21 @@ int main(int argc,char **argv) {
    auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
    if(callee) {
     if(callee->isIntrinsic())continue;
-    if(!callee->isDeclaration()){++internal;callees.insert(callee->getName().str());}
+    if(!callee->isDeclaration()){
+     ++internal;callees.insert(callee->getName().str());
+     // Opaque-pointer LLVM linking permits a caller's specialized declaration
+     // to resolve to a different physical definition. A static component
+     // cannot call that definition with the old register order or convention.
+     // Report the caller; do not add an adapter or rewrite its arguments.
+     if(call->getFunctionType()!=callee->getFunctionType() ||
+        call->getCallingConv()!=callee->getCallingConv()) {
+      ++unresolved;
+      dependencies.push_back(json::Object{{"function",function.getName().str()},
+          {"callee",callee->getName().str()},{"reason","compiled_call_abi"},
+          {"status",call->getFunctionType()!=callee->getFunctionType()?
+              "physical_prototype":"calling_convention"}});
+     }
+    }
     else if(callee->getSection()==".ksyms")++native;
     else {++unresolved;dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",callee->getName().str()},{"reason","missing_compiled_body"}});}
    } else if(auto *cast=dyn_cast<ConstantExpr>(call->getCalledOperand());cast&&cast->getOpcode()==Instruction::IntToPtr&&isa<ConstantInt>(cast->getOperand(0)))++helpers;

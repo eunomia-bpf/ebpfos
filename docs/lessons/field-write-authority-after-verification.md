@@ -18,6 +18,15 @@ of the exact original WK object; both earlier control admissions remain.
 Pointer/nullability facts, source instructions and verifier budgets do not
 change. The complete scope records earlier binding/assembly stops separately.
 
+The [RT emitted-entry group](../../experiments/rt-live/entry-types-analysis.md)
+repeats the same bitmap loss when it retains only terminal-unit authority.
+Recover the original prepared-source rows as well, with the actual source
+BTF, and preserve them through image relocation before loading. Its separate
+initializer omission comes from typed formal annotations after unused pointer
+formals are erased: complete matching declared layouts can name that writer's
+footprints without recovering a callable signature, pointer lifetime or
+stored-value fact. Both omissions retain real failed KVM loads before repair.
+
 The [scheduler zero-fill comparison](../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
 reproduces another source-span omission: LLVM emits an eight-byte store over
 the last four-byte `sched_avg` member and its source-zeroed tail padding.

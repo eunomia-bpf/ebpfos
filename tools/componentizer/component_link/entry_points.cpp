@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Discover existing native entry trace sites for the register-compatible set.
 #include "../btf_image.h"
+#include "native_entry_abi.h"
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
 #include <llvm/Support/raw_ostream.h>
@@ -10,16 +11,19 @@
 #include <map>
 #include <set>
 #include <functional>
+#include <memory>
 using namespace llvm;
 struct Symbol {GElf_Sym value;GElf_Shdr section;};
 int main(int argc,char**argv) {
- if(argc!=3){errs()<<"usage: entry-points VMLINUX ABI_REPORT.json\n";return 2;}
+ if(argc!=3 && argc!=4){errs()<<"usage: entry-points VMLINUX ABI_REPORT.json [COMPILED_ELF]\n";return 2;}
  auto buffer=MemoryBuffer::getFile(argv[2]);if(!buffer)return 3;
  auto parsed=json::parse((*buffer)->getBuffer());if(!parsed)return 3;
  auto *object=parsed->getAsObject();auto *functions=object?object->getArray("functions"):nullptr;if(!functions)return 3;
  std::set<std::string> selected;std::map<std::string,bool> pure;
  for(auto &item:*functions){auto *row=item.getAsObject();if(row && row->getString("status")=="compatible"){auto name=row->getString("function");if(!name)return 3;selected.insert(name->str());pure[name->str()]=row->getBoolean("pure").value_or(false);}}
  ebpfos::BTF image(argv[1]);if(!image.data || elf_version(EV_CURRENT)==EV_NONE)return 4;
+ std::unique_ptr<ebpfos::BTF> compiled;
+ if(argc==4){compiled=std::make_unique<ebpfos::BTF>(argv[3]);if(!compiled->data)return 4;}
  int fd=open(argv[1],O_RDONLY);Elf *elf=fd<0?nullptr:elf_begin(fd,ELF_C_READ,nullptr);if(!elf)return 4;
  size_t strings=0;if(elf_getshdrstrndx(elf,&strings))return 4;
  std::map<std::string,std::vector<Symbol>> symbols;Elf_Scn *scn=nullptr;
@@ -49,6 +53,11 @@ int main(int argc,char**argv) {
  for(auto &name:selected){auto f=image.find(BTF_KIND_FUNC,name);auto symbol=symbols.find(name);
   json::Object row{{"function",name}};
   if(f.size()!=1 || symbol==symbols.end() || symbol->second.size()!=1){row["status"]="native_symbol";refused.push_back(std::move(row));continue;}
+  if(compiled){
+   auto functions=compiled->find(BTF_KIND_FUNC,name);
+   auto reason=functions.size()==1?ebpfos::component_link::entryTypeRefusal(image.data,f[0],compiled->data,functions[0]):"function";
+   if(!reason.empty()){row["status"]="emitted_native_contract_"+reason;refused.push_back(std::move(row));continue;}
+  }
   const auto &sym=symbol->second[0].value;
   if(sym.st_value<textStart || sym.st_value>=textLimit){row["status"]="outside_live_core_text";refused.push_back(std::move(row));continue;}
   auto site=sites.lower_bound(sym.st_value);

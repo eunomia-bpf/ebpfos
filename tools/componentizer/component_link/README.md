@@ -221,9 +221,18 @@ the executable-only archive; see the existing
 `entry_abi.cpp LIBRARY.bc IMAGE_BTF MEMBERS REPORT.json` audits logical and
 physical register contracts without changing IR. Unsupported packets, layouts
 and excess used formals remain explicit refusals (exit 6). `entry_points.cpp
-VMLINUX ABI_REPORT.json` discovers existing mcount sites in live core text;
+VMLINUX ABI_REPORT.json [COMPILED_ELF]` discovers existing mcount sites in live core text;
 initialization text and absent sites refuse. Pure scalar-check metadata comes
 from LLVM effects and the native prototype, not per-function configuration.
+With `COMPILED_ELF`, the plan also compares the actual emitted global types
+using L1's current native-entry shapes. This catches fixed-memory parameters
+and scalarized pointer returns introduced after source ABI auditing. It is
+not admission: L1 repeats its checks against the loaded program. Nineteen
+controls compare this type plan with the actual kernel cold comparator.
+`library_audit.cpp` reports `compiled_call_abi` when an internal call's physical
+prototype or calling convention differs from its definition, even if opaque
+pointer LLVM linking and verification succeeded. Closure selection reports
+the affected callers rather than inserting an adapter.
 `build-entry.sh OUTPUT` builds both read-only tools. The complete scheduler
 publication, real-caller observations and limitations are in
 `experiments/rt-live/entry-analysis.md`.

@@ -70,3 +70,17 @@ and propagate unsupported function dependencies when preparing a subset;
 never erase the loop guard. The unchanged-kernel fallback binds103 entries
 as one group, with55 actual authority records and explicit three-entry ABI
 refusals. Group installation still grants no extra field or caller contract.
+
+RT's emitted-entry audit also checks the final ELF BTF, after memory-contract
+lowering: a source-compatible `unsigned long *` can become a 24-byte window,
+an `rb_node *` a 240-byte enclosing window, or a pointer result a scalar address.
+The original DI/register audit cannot establish those final native call
+contracts. Plan from the emitted types, retain these refusals, and let L1
+re-check the loaded globals; do not create an adapter or relabel the memory.
+
+Opaque-pointer LLVM linking can also resolve a specialized caller declaration
+to an incompatible original definition without failing LLVM verification.
+The refreshed scheduler's `entity_eligible` passes `(scalar, pointer)` to a
+`vruntime_eligible` definition expecting `(pointer, scalar)`. Audit physical
+call types and conventions before emission and propagate that caller refusal;
+source names and a valid individual body do not establish a static-library ABI.

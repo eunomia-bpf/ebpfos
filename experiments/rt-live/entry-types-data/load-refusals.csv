@@ -1,0 +1,13 @@
+pair,arm,version,originals,actual_authority_rows,errno,processed,limit,failed_function,reason,active_together
+paired,compiled,first,120,344,-13,662,1000000,__init_swait_queue_head,pointer store: field authority missing for func#3 type=78113 off=0 size=4,0
+paired,compiled,second,120,344,-13,662,1000000,__init_swait_queue_head,pointer store: field authority missing for func#3 type=78113 off=0 size=4,0
+paired,failure,first,120,344,-13,662,1000000,__init_swait_queue_head,pointer store: field authority missing for func#3 type=78113 off=0 size=4,0
+paired,failure,second,120,344,-13,662,1000000,__init_swait_queue_head,pointer store: field authority missing for func#3 type=78113 off=0 size=4,0
+paired-02,compiled,first,120,350,-22,11092,1000000,entity_eligible,Caller passes invalid args into func#80 ('vruntime_eligible'),0
+paired-02,compiled,second,120,350,-22,11092,1000000,entity_eligible,Caller passes invalid args into func#80 ('vruntime_eligible'),0
+paired-02,failure,first,120,350,-22,11092,1000000,entity_eligible,Caller passes invalid args into func#80 ('vruntime_eligible'),0
+paired-02,failure,second,120,350,-22,11092,1000000,entity_eligible,Caller passes invalid args into func#80 ('vruntime_eligible'),0
+paired-03,compiled,first,119,350,-13,11279,1000000,init_rt_rq,pointer store: field authority missing for func#87 type=75757 off=0 size=8,0
+paired-03,compiled,second,119,350,-13,11279,1000000,init_rt_rq,pointer store: field authority missing for func#87 type=75757 off=0 size=8,0
+paired-03,failure,first,119,350,-13,11279,1000000,init_rt_rq,pointer store: field authority missing for func#87 type=75757 off=0 size=8,0
+paired-03,failure,second,119,350,-13,11279,1000000,init_rt_rq,pointer store: field authority missing for func#87 type=75757 off=0 size=8,0

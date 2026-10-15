@@ -19,7 +19,7 @@ def main():
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
-    p.add_argument('--largest-closed',action='store_true',help='report and omit roots reaching missing compiled dependencies')
+    p.add_argument('--largest-closed',action='store_true',help='report and omit roots reaching unavailable or incompatible compiled dependencies')
     p.add_argument('--live-entries-only',action='store_true',help='also omit roots reaching a refused native entry ABI or text site')
     p.add_argument('--without-timed-loops',action='store_true',help='report roots reaching timed-loop fixups unsupported by the current bare-entry interface')
     for name in ['image-link','source-btf','field-relocator']:
@@ -154,7 +154,7 @@ def main():
         # it creates no adapters and does not claim activation or admission.
         command('native-entry-abi',[a.entry_abi.resolve(),library,a.btf.resolve(),
             w/'entries',w/'native-abi.json'],accepted=(0,6))
-        data=command('native-entry-sites',[a.entry_sites.resolve(),a.btf.resolve(),w/'native-abi.json'])
+        data=command('native-entry-sites',[a.entry_sites.resolve(),a.btf.resolve(),w/'native-abi.json',w/'component.o'])
         (w/'entry-sites.json').write_bytes(data)
         (o/'native-abi.json.gz').write_bytes(gzip.compress((w/'native-abi.json').read_bytes()))
         (o/'entry-sites.json.gz').write_bytes(gzip.compress(data))

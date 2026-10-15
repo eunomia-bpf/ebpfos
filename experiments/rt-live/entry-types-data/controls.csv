@@ -1,0 +1,44 @@
+suite,case,result,reference,expected,pass_result
+emitted_native_types,equal,1,1,1,True
+emitted_native_types,callback_result,0,0,0,True
+emitted_native_types,callback_arity,0,0,0,True
+emitted_native_types,callback_argument,0,0,0,True
+emitted_native_types,const,0,0,0,True
+emitted_native_types,record_size,0,0,0,True
+emitted_native_types,field_offset,0,0,0,True
+emitted_native_types,field_signedness,0,0,0,True
+emitted_native_types,volatile,0,0,0,True
+emitted_native_types,type_tag,0,0,0,True
+emitted_native_types,parameter_name,1,1,1,True
+emitted_native_types,callback_varargs,0,0,0,True
+emitted_native_types,byte_window,0,0,0,True
+emitted_native_types,erased_scalar_input,1,1,1,True
+emitted_native_types,erased_pointer_result,0,0,0,True
+emitted_native_types,scalar_width,0,0,0,True
+emitted_native_types,unknown_pointer_result,0,0,0,True
+emitted_native_types,root_const,0,0,0,True
+emitted_native_types,typedef,1,1,1,True
+compiled_call_abi,equal,0,,compatible,True
+compiled_call_abi,argument_order,5,,physical_prototype,True
+compiled_call_abi,result_width,5,,physical_prototype,True
+compiled_call_abi,arity,5,,physical_prototype,True
+compiled_call_abi,calling_convention,5,,calling_convention,True
+source_storage,absent,0:8,complete declared layout and actual source store,0:8,True
+source_storage,changed_return,0:8,complete declared layout and actual source store,0:8,True
+source_storage,changed_arity,16:4,complete declared layout and actual source store,16:4,True
+source_storage,alias_writer,16:4,complete declared layout and actual source store,16:4,True
+source_storage,pointer_writer,8:8,complete declared layout and actual source store,8:8,True
+source_storage,zero_writer,8:8,complete declared layout and actual source store,8:8,True
+source_storage,crossed,,complete declared layout and actual source store,,True
+source_storage,outside,,complete declared layout and actual source store,,True
+source_storage,dynamic,,complete declared layout and actual source store,,True
+source_storage,qualified,,complete declared layout and actual source store,,True
+source_storage,incomplete,,complete declared layout and actual source store,,True
+source_storage,annotated,,complete declared layout and actual source store,,True
+source_storage,published_record,0:8,complete declared layout and actual source store,0:8,True
+source_storage,published_const,,complete declared layout and actual source store,,True
+source_storage,published_dynamic,,complete declared layout and actual source store,,True
+source_storage,published_crossed,,complete declared layout and actual source store,,True
+source_storage,published_outside,,complete declared layout and actual source store,,True
+source_storage,published_unmatched,,complete declared layout and actual source store,,True
+source_storage,published_pointer,8:8,complete declared layout and actual source store,8:8,True

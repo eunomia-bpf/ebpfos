@@ -123,6 +123,16 @@ tools with `tools/componentizer/component_link/build-entry.sh OUTPUT`; optional
 `KERNEL_SRC` selects the matching frozen kernel headers. This path creates no
 per-function adapters.
 
+The final `entry-points VMLINUX ABI_REPORT.json COMPILED_ELF` step also checks
+the emitted BTF against the native caller types. Source register compatibility
+alone misses lowered fixed-memory parameters and scalarized pointer returns.
+Refusals stay in the plan; the remaining entries prepare together. This is a
+read-only cold plan, and L1 still checks the actual admitted globals before
+publication. The two-input form remains available for pre-emission planning.
+The library audit also rejects internal callers whose physical prototype or
+calling convention differs from the linked definition. `--largest-closed`
+reports those callers and their dependent roots instead of building adapters.
+
 `function_entries.bpf.c` is the compiled cold manager; `native_switch.cpp`
 transports requests and runs BusyBox. `function_entries_observe.bpf.c` supplies
 removable, task/context-paired observers and automatic pure scalar checks.
@@ -172,3 +182,12 @@ and compiled BusyBox runs retain TSC-backed per-function costs and explicit
 missing differentials. The full 108-root object's stock timed-loop fixup needs
 cold L1 support; its candidate native rebuild remains blocked on two retired
 borrowed metadata objects, without changing the executed kernel.
+
+The [emitted-entry follow-up](entry-types-analysis.md) runs **116 entries
+together** from 119 originals, selected from WK's newer 193-source cohort.
+The emitted type plan enables one group open with zero single-entry probes;
+the journal rolls back the whole group on workload failure. It retains
+prepared and terminal source authority together, and rejects incompatible
+internal physical call interfaces before emission. Eight functions execute in
+both copies; per-call windows and the 115 missing function differentials remain
+explicit. Build the host tools together when updating this frontend.

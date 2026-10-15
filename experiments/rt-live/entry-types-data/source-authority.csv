@@ -1,0 +1,4 @@
+source,rows,origin,cache_blob,source_btf_elf_sha256
+WK prepared source,1155,/workspaces/repository/results/wk-sched-compiler-refresh-20261015T194939Z/sched,d4f1f5e6b2623309e73a49b1d2de9db5e37d351c68b270b5dc0b0582793fa77e,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941
+terminal source,1141,193 retained units of the same WK arm,,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941
+combined source,1156,union before image relocation,,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941

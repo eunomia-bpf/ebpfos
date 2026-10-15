@@ -1,0 +1,4 @@
+function,path,reason,native_kind,native_name,native_bytes,compiled_kind,compiled_name,compiled_array_elements,binding_granted
+get_avenrun,get_avenrun.arg0,kind,1,unsigned long,8,3,,24,False
+min_vruntime_cb_rotate,min_vruntime_cb_rotate.arg0,kind,4,rb_node,24,3,,240,False
+splice_balance_callbacks,splice_balance_callbacks.return,register_ptr,2,,47412,1,__ebpfos_address_result,,False

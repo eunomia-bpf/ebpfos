@@ -162,3 +162,15 @@ storage, normal returns and source/NULL/integer/unknown value classes. Opaque
 allocations and loaded roots remain unresolved. The input IR and default
 tables remain unchanged; no row supplies a pointee, publication, lifetime,
 concurrent stability or reader fact. [Rule, core counterexample and CSV](../../../experiments/u-imports/construction-calls-20261012.md).
+
+After typed-global publication, `ebpfos.typed.object` formals can retain
+pointer-role annotations while unused physical formals lose their original
+pointer types. If the whole native FUNC signature no longer matches, the
+existing layout-only source matcher can still identify that writer's complete
+declared object and exact source destinations. This contributes field-table
+rows only; it creates no callable ABI, pointer capability, non-nullness,
+stored-value or lifetime fact. Unmarked annotated formals retain the existing
+refusal. Preserve prepared-source authority as well as terminal-source rows:
+lowered bitmap writes can lose their earlier source footprint. The
+[RT group and controls](../../../experiments/rt-live/entry-types-analysis.md)
+retain both omissions and their actual KVM checks.
