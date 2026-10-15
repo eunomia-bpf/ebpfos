@@ -1,0 +1,5 @@
+kind,active,observed
+trace-forwarding wrappers,0,0
+tracepoint/perf instrumentation,42,0
+boot initstub wrappers,0,0
+scheduler logic and initialization,76,15

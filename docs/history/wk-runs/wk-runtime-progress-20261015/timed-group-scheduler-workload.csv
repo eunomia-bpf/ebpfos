@@ -1,0 +1,7 @@
+workload,arm,complete_blocks,partial_lines,complete_cpu_cycles,rr_batches,completed_rr_workers,rr_policy_checked,checksums_checked,online_cpus_after,errors,expected_failure
+cpu_hotplug,native,51,0,51,0,0,False,False,0;1;2;3,0,False
+cpu_hotplug,compiled,52,0,52,0,0,False,False,0;1;2;3,0,False
+cpu_hotplug,failure,15,26,16,0,0,False,False,0;1;2;3,2,True
+cpu_hotplug_and_rr,native,50,0,50,50,400,True,True,0;1;2;3,0,False
+cpu_hotplug_and_rr,compiled,50,0,50,50,400,True,True,0;1;2;3,0,False
+cpu_hotplug_and_rr,failure,15,20,16,16,128,True,True,0;1;2;3,2,True

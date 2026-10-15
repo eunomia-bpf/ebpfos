@@ -1,0 +1,16 @@
+function,canonical_trace_member,current_scheduler_own_admitted,current_scheduler_closure,first_observed,second_observed
+account_system_time,True,True,False,True,True
+arch_cpu_idle_exit,True,True,True,True,True
+arch_cpu_idle_prepare,False,True,True,True,True
+avg_vruntime,True,True,False,True,True
+balance_push_set,False,True,False,True,True
+calc_global_load,True,True,True,True,True
+cputime_adjust,True,True,False,True,True
+place_entity,True,True,False,True,True
+post_init_entity_util_avg,True,True,False,True,True
+rq_offline_fair,False,True,True,True,True
+rq_online_fair,False,True,True,True,True
+sched_cpu_starting,False,True,False,True,True
+sd_degenerate,False,False,False,True,True
+task_tick_stop,False,True,True,True,False
+vruntime_eligible,True,True,False,True,True
