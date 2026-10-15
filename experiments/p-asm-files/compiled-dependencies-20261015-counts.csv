@@ -1,0 +1,14 @@
+metric,value,scope
+focused_roots,1,internal_add_timer
+linked_original_bodies,2,caller and calc_wheel_index
+newly_own_admitted,1,focused KVM; not WK batch delta
+lost_own_admissions,0,one-root focused baseline/repair comparison only
+verified_globals,3,driver and two originals
+load_instructions,122,real load
+processed_instructions,135,unchanged 1000000 limit
+source_execution_pairs,0,load only; no timer execution or switch
+saved_binding_candidates,356,metadata join only; not advanced count
+routing_and_cache_tests,35,host only
+annotation_controls,7,host only; nonempty contract mismatches refuse
+pointee_host_comparisons,24,"same-size fields, recursion and array changes refuse"
+original_body_ir_differences,0,both actual caller/callee llvm-diff comparisons pass

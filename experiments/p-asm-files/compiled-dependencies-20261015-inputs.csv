@@ -1,0 +1,7 @@
+input,sha256,path
+source_caller,6034601721d96e5c068efe859047c5254aae0e852669f2ce0c60e5300be5cb76,/tmp/p-compiled-dependencies-20261015/6296.bc
+source_callee,5f1c21cfc539677d34d3ce9346114650c65aca7aa7f913631c75db7c1a0747f2,/tmp/p-compiled-dependencies-20261015/6294.bc
+linked_pair,26b2477974a5ea7580f1940a98200f42f6738043bee1002452a518bf433faf2d,/tmp/p-compiled-dependencies-20261015/linked.bc
+before_object,23457590938306670f63e1567871f15185c4b0d4f75d6c26852c43ffc8d27497,/tmp/p-compiled-dependencies-20261015/before.o
+after_object,c227aeba99fd8434a5fdff545ec549ac858048fe5d5ade7120e0ac3d015ef84e,/tmp/p-compiled-dependencies-20261015/after.o
+execution_image,5b663475275d4dbaa8e9b7322486dd06f4734ff7f71f5c8eda86317363a662c5,.build/p-native-binding-bulk-20261014/abi-bulk/image/arch/x86/boot/bzImage

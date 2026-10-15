@@ -1,12 +1,31 @@
 import unittest
 
-from native_dependencies import native_rows
+from native_dependencies import native_rows, available_compiled_members
 from reachability import Reachability
 from report import complete_functions, dependency_rank, cause
 from run import reachable
 
 
 class NativeDependencies(unittest.TestCase):
+    def test_open_graph_links_available_bodies_without_claiming_closure(self):
+        graph = {
+            'root': dict(id='1', callees='callee,failed,native,external', native_callees='native', indirect='0'),
+            'callee': dict(id='2', callees='root', indirect='0'),
+            'failed': dict(id='3', callees='unrelated', indirect='0'),
+            'unrelated': dict(id='4', callees='', indirect='0'),
+            'native': dict(id='5', callees='', native_entry='original', indirect='0')}
+        rows = {int(r['id']): dict(function=n, compiled=n!='failed', admitted=True,
+                                  native_entry=r.get('native_entry', '')) for n,r in graph.items()}
+        self.assertEqual(available_compiled_members('root',graph,rows), {'root','callee'})
+        self.assertEqual(available_compiled_members('failed',graph,rows), set())
+        self.assertEqual(available_compiled_members('external',graph,rows), set())
+        self.assertNotIn('root', complete_functions(list(rows.values()),graph))
+        # Source exception edges can disappear from the lowered body. Do not
+        # make an unrelated compiled handler another verification dependency.
+        rows[3]['compiled'] = True
+        actual = {'root': {'callee'}, 'callee': set()}
+        self.assertEqual(available_compiled_members('root',graph,rows,actual.__getitem__), {'root','callee'})
+
     def test_only_the_lowered_call_edge_is_satisfied(self):
         graph = {
             'lowered': dict(callees='native', native_callees='native', indirect='0'),

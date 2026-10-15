@@ -630,3 +630,16 @@ The [WK105555Z BusyBox audit/CSVs](../history/wk-runs/wk-busybox-open-scope-2026
 The [scheduler gain-kind replay/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T113914Z/gain-kinds.md) separates the latest27 non-trace gains into26 implementation/initialization functions and one generated boot-initstub wrapper. Trace gains remain zero; losses12 and closure losses22 are unchanged. The previous pair retains38 trace-forwarders/two implementation gains. The common reporter emits all three kinds and STATUS automatically; six real-cohort reporting controls pass. Root IR is hash-read from the retained admitted-source ZIP, not fabricated. Function-kind progress does not replace cause-first failure ranking or real-entry execution.
 
 The [scheduler134004 completion and transport-frontier CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T134004Z/completion.md) retains another pre-body stop: wait_bit_init returns BPF_PROG_LOAD E2BIG with21 instructions, zero checked globals and768 source-write rows. The normalizer’s trailing type_id/offset/size text is a BTF dump line, not a rejection reason. The old256-record metadata cap is the supported inference after RT’s separate05b transport controls; confirmation on this U image remains pending. Route the complete-table transport work to RT/U without altering instruction/state budgets or treating the missing body check as an own-body rejection. Exact loader/BTF output remains in the labelled compressed readback.
+
+The [available compiled-provider repair/CSVs](../../experiments/p-asm-files/compiled-dependencies-20261015.md)
+recovers internal_add_timer's missing calc_wheel_index binding. A failed source
+event dependency had selected the standalone route, which also omitted a real
+compiled callee. Join only available bodies actually named by undefined ELF
+symbols, stopping at failed/missing/native bodies; do not insert unrelated
+source-event descendants. Retained compiled units preserve the per-root native
+boundary, which a whole-image source relink would lose. The normal typed linker
+checks ABI/layout/storage and the verifier checks both original bodies. Both IR
+diffs pass; focused KVM changes -2 to a successful 135-processed load under
+the unchanged million budget. Existing source-event closure blockers remain;
+no timer execution or whole-class admission count is implied. Raw:
+results/p-compiled-dependencies-20261015/.

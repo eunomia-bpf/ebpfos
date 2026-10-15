@@ -1,0 +1,5 @@
+attempt,phase,rc,errno,stage,load_instructions,global_functions,verifier_log_capacity,verifier_log_bytes,verifier_log_full,verifier_log_level
+actual-regression,before,-2,2,open,0,0,8388608,0,False,2
+actual-regression,after,0,0,load,122,3,8388608,32591,False,2
+actual-regression-final,before,-2,2,open,0,0,8388608,0,False,2
+actual-regression-final,after,0,0,load,122,3,8388608,32591,False,2

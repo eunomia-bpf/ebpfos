@@ -6,6 +6,9 @@
 #include <set>
 
 namespace component_link {
+inline bool sameSourceAnnotations(llvm::DINodeArray left, llvm::DINodeArray right) {
+  return (left.empty() && right.empty()) || left.get() == right.get();
+}
 // Opaque LLVM pointers do not describe an interface's pointee layout. Compare
 // retained source types before the ordinary linker coalesces declarations.
 // File/line/scope identities and typedef aliases do not change the layout.
@@ -28,7 +31,7 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
   auto *a = dyn_cast<DICompositeType>(left), *b = dyn_cast<DICompositeType>(right);
   // A forward declaration has no field-layout evidence. Preserve that limit:
   // it is not evidence of a complete layout match or verifier admission.
-  if(a && b && a->getAnnotations().get()!=b->getAnnotations().get())return false;
+  if(a && b && !sameSourceAnnotations(a->getAnnotations(),b->getAnnotations()))return false;
   if (a && b && (a->isForwardDecl() || b->isForwardDecl()))
     return a->getName() == b->getName();
   if (left->getSizeInBits() != right->getSizeInBits() ||
@@ -41,7 +44,7 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
   }
   if (auto *derived = dyn_cast<DIDerivedType>(left)) {
     auto *other = dyn_cast<DIDerivedType>(right);
-    if (!other || derived->getAnnotations().get()!=other->getAnnotations().get() ||
+    if (!other || !sameSourceAnnotations(derived->getAnnotations(),other->getAnnotations()) ||
         derived->getDWARFAddressSpace()!=other->getDWARFAddressSpace() ||
         derived->isBitField()!=other->isBitField() ||
         (derived->isBitField() && derived->getStorageOffsetInBits()!=other->getStorageOffsetInBits()) ||

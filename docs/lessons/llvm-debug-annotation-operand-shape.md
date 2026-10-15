@@ -45,3 +45,13 @@ the host failure. The original assertion and corrected ordinary/explicit tag
 and repeat controls are retained under
 `results/rt-scheduler-publication-20261015-02/`. This is a metadata traversal
 repair, with no verifier or source execution claim.
+
+The [compiled-provider regression/CSVs](../../experiments/p-asm-files/compiled-dependencies-20261015.md)
+finds another representation distinction: regenerated pointer DI has an explicit
+empty annotation tuple, while its original compiled provider has no tuple.
+Comparing those metadata pointers rejected calc_wheel_index despite identical
+source types. Only the two empty representations now compare equally; actual
+nonempty contract arrays still must match. Seven controls retain trusted versus
+untrusted and absent versus tagged refusals. The real two-body LLVM comparisons
+pass, and focused KVM restores internal_add_timer admission without executing
+timer code. Raw: results/p-compiled-dependencies-20261015/.

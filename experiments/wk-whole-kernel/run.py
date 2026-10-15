@@ -753,6 +753,54 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
         created_folder = False
         logs = run/'link'/str(index)
         standalone = bool(row.get('closure_blocker'))
+        source_bytes = None
+        if standalone:
+            from native_dependencies import available_compiled_members
+            available = available_compiled_members(row['function'], graph, rows)
+            if len(available) > 1:
+                object_bytes = gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
+                unresolved = undefined_symbols(object_bytes, folder/'unit.o', logs/'symbols.gz')
+                created_folder = folder.exists()
+                symbols = {line.split()[-1] for line in unresolved.splitlines() if line.split()}
+                if symbols & (available - {row['function']}):
+                    required = {row['function']: symbols}
+                    def actual_imports(name):
+                        if name not in required:
+                            data = gzip.decompress((run/'objects'/f'{ids[name]}.o.gz').read_bytes())
+                            text = undefined_symbols(data, folder/f'compiled-{ids[name]}.o',
+                                                     logs/f'compiled-symbols-{ids[name]}.gz')
+                            required[name] = {line.split()[-1] for line in text.splitlines() if line.split()}
+                        return required[name]
+                    available = available_compiled_members(row['function'], graph, rows, actual_imports)
+                    # Preserve this caller's actual native imports and already
+                    # checked physical ABI. Rebuilding it from the whole image
+                    # would lose its per-root native boundary. The normal typed
+                    # linker joins the retained compiled providers instead.
+                    memberfile = folder/'compiled-members'
+                    memberfile.write_text('\n'.join(sorted(available))+'\n')
+                    table = folder/'compiled-units.tsv'
+                    inputs = {'members':memberfile}
+                    lines = ['function\tunit']
+                    for name in sorted(available):
+                        unit = folder/f'compiled-{ids[name]}.bc'
+                        unit.write_bytes(gzip.decompress((run/'units'/f'{ids[name]}.bc.gz').read_bytes()))
+                        inputs[name] = unit
+                        lines.append(name+'\t'+unit.name)
+                    table.write_text('\n'.join(lines)+'\n')
+                    inputs['units'] = table
+                    linked = folder/'compiled-source.bc'
+                    rc, text = cached_command('link/compiled-dependencies',[
+                        build/'linker','--units',table,'--members',memberfile,
+                        '--entry',row['function'],'--out',linked,'--graph',folder/'graph.tsv'],
+                        logs/'compiled-dependencies.gz',inputs,
+                        {'unit':linked,'graph':folder/'graph.tsv'})
+                    if rc:
+                        row.update(verification='link_failure',verifier_class='component_link',
+                                   verifier_message=message(text))
+                        shutil.rmtree(folder)
+                        return
+                    source_bytes = linked.read_bytes()
+                    row['partial_compiled_members'] = sorted(available)
         if not standalone and len(members) == 1:
             # A closed leaf with no undefined ELF symbols already contains
             # every source dependency. Reuse this run's independently compiled
@@ -761,13 +809,13 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             object_bytes = gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
             standalone = not undefined_symbols(object_bytes, unit_object, logs/'symbols.gz').strip()
             created_folder = folder.exists()
-        source_bytes = None
         preparation_key = None
         failure_keys = None
         if outcomes is not None:
             from cache import content
             if standalone:
-                source_bytes = gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes())
+                if source_bytes is None:
+                    source_bytes = gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes())
                 input_hash = content(source_bytes)
             else:
                 input_hash = CACHE.file(prepared)
