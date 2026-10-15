@@ -1,0 +1,9 @@
+measure,value
+P_KVM_candidates,111
+P_before_prepared,87
+P_after_prepared,110
+P_new_compatible,23
+matching_model_predictions,23
+P_after_refused,1
+P_after_active,0
+new_PX2_KVM_runs,0

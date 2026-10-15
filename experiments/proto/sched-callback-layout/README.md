@@ -36,3 +36,5 @@ There is no new KVM run or performance claim here. Verifier checks and limits
 are unchanged.
 
 Replay the host diagnosis: `python3 experiments/proto/sched-callback-layout/run.py --out results/proto-sched-callback-layout-20261015-01`.
+
+P's subsequent [paired KVM check](../../p-asm-files/entry-callback-layout-20261015.md) confirms **110 prepared together, zero activated**. [All 23 predicted names match](followup.csv); PX2 only reads those pushed journals, with no duplicate guest run. RT's retained handoff image is `.build/p-entry-callbacks-20261015/image-controlled/`.

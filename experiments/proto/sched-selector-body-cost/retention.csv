@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-selector-body-cost-20261015-01/work-retained.tar.gz,161,10,853849735,379147113,1f2f5b9d7cab01fd67d730f772a3b14b05e4cd5458231269b9dc05c1a6b2cc9d,1,1

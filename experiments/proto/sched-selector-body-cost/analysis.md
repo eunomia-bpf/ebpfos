@@ -144,3 +144,6 @@ Replay: `run.py --out <raw> --stage build`, `image.py --out <raw>`, then
 `run.py` stages `variants`, `native`, `compiled`, `clean`, `peel`, `paired`;
 `context.py`, `report.py`, `audit.py`, `details.py` take the same `--out`.
 All transformations are C++; Python only builds, runs guests and extracts data.
+
+
+Retained artifacts: `results/proto-sched-selector-body-cost-20261015-01/work-retained.tar.gz` preserves 161 regular files and 10 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore this work tree from its archive before reusing the diagnostic image; rebuild from current matching RT inputs when needed.
