@@ -1,0 +1,5 @@
+# Serialized committed-compiler follow-up
+
+Waiter3372063 waits for this active827-function scheduler cut to finish its real audit and push its current analysis/CSVs. It then retires generated inputs and starts one successor on the same verified storage-alias image `e10c2363fe9dcbb5fb66afe37779d1dc79a7ad783ec789da8c50658bf885df08`, four CPUs/4GiB and unchanged verifier limits. Commit `c95a0869c` changes fixed scalar-packet checked dispatch after this run froze; the waiter coalesces committed compiler changes at launch. Registered native providers and typed caller contracts still need to match the pinned image; the new compiler alone is no evidence of admission. No new preparation, guest, canonical copy or whole-image batch is launched by this queue. [Actual process/inputs](queued-refresh.csv).
+
+Raw request/receipt: `results/wk-sched-compiler-refresh-20261015T150941Z/queued-compiler-refresh{,-request}.json.gz`. The current run and the sole whole-image/BusyBox controllers continue unchanged. Compilation, body and closure deltas for this future successor remain pending.

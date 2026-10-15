@@ -40,6 +40,23 @@ def wait_for_publication(state):
         time.sleep(30)
 
 
+def carry_native_inline(previous, work, raw, image):
+    """Retain native frame source when a derived image omits build objects."""
+    source=Path(image)/'kernel/ebpfos/native_inline.o'
+    if source.is_file():
+        data=source.read_bytes()
+    else:
+        source=Path(previous)/'sched/native-inline.bc.gz'
+        if not source.is_file():return None
+        data=gzip.decompress(source.read_bytes())
+    target=Path(work)/'inputs/native-inline.bc'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_bytes(data)
+    receipt=dict(source=str(source),destination=str(target),bytes=len(data),sha256=digest(data))
+    packed(Path(raw)/'native-inline-handoff.json.gz',receipt)
+    return receipt
+
+
 def launch(state,revision,evidence):
     import importlib.util
     spec=importlib.util.spec_from_file_location('scoped_publication',ROOT/'experiments/wk-busybox-open/publish_scoped.py')
@@ -55,6 +72,7 @@ def launch(state,revision,evidence):
         (raw/filename).symlink_to(Path(inputs.get(filename,previous/filename)).resolve())
     image=Path(inputs.get('image',state['image'])).resolve(strict=True)
     image_view=build/'image';image_view.symlink_to(image)
+    carry_native_inline(previous,build/'sched',raw,image)
     definition=inputs.get('definition',state['definition'])
     image_sha=inputs.get('image_sha256',state['image_sha256'])
     parent=ROOT/'.build/wk-whole-kernel'/(name+'-run.py')

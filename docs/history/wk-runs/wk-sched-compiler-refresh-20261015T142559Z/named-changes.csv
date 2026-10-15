@@ -1,0 +1,4 @@
+function,previous_compiled,compiled,previous_own,own,previous_closed,closed,previous_cause,cause,mechanism,owner
+__pick_last_entity,True,True,False,True,False,False,ownership: Unreleased reference id=# alloc_insn=#,admitted,,
+cpu_attach_domain,False,True,False,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+dequeue_task_idle,False,True,False,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,pointer_provenance: Possibly NULL pointer passed to trusted arg2,NULL checks,V

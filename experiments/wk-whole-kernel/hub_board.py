@@ -95,6 +95,6 @@ def execution_columns(text):
         '|---|---|---|']
     for row in rows:
         lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
-    lines += ['', 'RT: isolated replacements, peak one, separate image/cohort; graph timings do not isolate activation cost. All135 selected originals plus14 support globals admit together; joint activation remains open. PX2 times63 exports from that object:59 trivial bodies within±0.31ns, PELT+2.19–3.44ns (32-call medians);72 untimed. PX2 fixtures add zero real-entry credit. [Execution scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md), [complete-object costs/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/px2-complete-object-cost.md).',EXECUTION_END]
+    lines += ['', 'RT: isolated replacements, peak one, separate image/cohort; graph timings do not isolate activation cost.135 originals admit together in sleepable context; native replacement admits an88-body subset, with full135 blocked at existing UD2 registration and joint activation open. PX2 times63 exports:59 trivial bodies within±0.31ns, PELT+2.19–3.44ns (32-call medians);72 untimed. PX2 fixtures add zero real-entry credit. [Execution/context scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md), [complete-object costs/CSV](../../docs/history/wk-runs/wk-runtime-progress-20261015/px2-complete-object-cost.md).',EXECUTION_END]
     first,rest=text.split('\n',1)
     return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()

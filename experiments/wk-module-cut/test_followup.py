@@ -1,5 +1,6 @@
 """A queued compiler rerun must preserve unpublished predecessor evidence."""
 import importlib.util
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -13,6 +14,34 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class FollowupPublication(unittest.TestCase):
+    def test_slim_image_retains_the_predecessors_native_frame_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);previous=root/'previous';work=root/'work';raw=root/'raw'
+            (previous/'sched').mkdir(parents=True);raw.mkdir()
+            body=b'host native frame source fixture; not executable IR'
+            (previous/'sched/native-inline.bc.gz').write_bytes(gzip.compress(body))
+            receipt=module.carry_native_inline(previous,work,raw,root/'slim-image')
+            self.assertEqual((work/'inputs/native-inline.bc').read_bytes(),body)
+            self.assertEqual(receipt['sha256'],module.digest(body))
+            shutil.rmtree(previous)
+            self.assertEqual((work/'inputs/native-inline.bc').read_bytes(),body)
+            self.assertEqual(json.loads(gzip.decompress((raw/'native-inline-handoff.json.gz').read_bytes())),receipt)
+
+    def test_new_images_actual_native_frame_source_takes_precedence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);previous=root/'previous';work=root/'work';raw=root/'raw';image=root/'image'
+            (previous/'sched').mkdir(parents=True);raw.mkdir();(image/'kernel/ebpfos').mkdir(parents=True)
+            (previous/'sched/native-inline.bc.gz').write_bytes(gzip.compress(b'old fixture'))
+            (image/'kernel/ebpfos/native_inline.o').write_bytes(b'new fixture')
+            module.carry_native_inline(previous,work,raw,image)
+            self.assertEqual((work/'inputs/native-inline.bc').read_bytes(),b'new fixture')
+
+    def test_missing_frame_sources_do_not_invent_an_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            self.assertIsNone(module.carry_native_inline(root/'previous',root/'work',root,root/'image'))
+            self.assertFalse((root/'work/inputs/native-inline.bc').exists())
+
     def test_doc_only_updates_do_not_trigger_a_different_compiler_snapshot(self):
         with patch.object(module.subprocess,'check_output',side_effect=['new-head\n','docs/implementation.md\ntools/componentizer/test_driver.cpp\n']):
             self.assertEqual(module.coalesced_revision('requested'),'requested')

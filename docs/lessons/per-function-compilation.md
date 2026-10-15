@@ -519,6 +519,8 @@ These are host orchestration repairs; genuine source/BTF ABI mismatches remain
 refusals, and the unchanged whole-image batch and guest budgets receive no
 new admission credit. Raw: `results/wk-busybox-open-scope-20261014/`.
 
+The [150941Z scheduler image-handoff repair/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T150941Z/native-inline-recovery.md) repeats this at whole-source preparation: a slim derived storage image omits the native-inline build object, so the compiler aborts before any function or guest check. Retain the previous captured234,188-byte derived source in the new scoped build's existing input slot, preferring a new image's actual object when present; keep it in the recipe/identity and retain all source/BTF checks. Eight host controls cover source lifetime, preference and absence. Preserve the failed logs before restarting the same frozen attempt, and report no per-function regression from a host input omission.
+
 The [scoped preparation preflight/CSV](../history/wk-runs/wk-busybox-open-scoped-20261014-reader.md)
 then finds that a compiled root's full recorded closure can include descendants
 beyond a failed callee, which were never requested for compilation. For
