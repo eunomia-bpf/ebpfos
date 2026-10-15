@@ -803,8 +803,15 @@ struct Analysis {
       if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace())continue;
       int64_t offset=0;
       auto *object=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout()));
-      if(!object || object->getAddressSpace() || !object->hasDefinitiveInitializer() ||
-         object->isExternallyInitialized() || !object->getSection().starts_with(".data..percpu"))continue;
+      if(!object || object->getAddressSpace() || object->isExternallyInitialized())continue;
+      // Exposure preserves the source template in metadata. The same exact
+      // current-CPU selector can still name its instance after storage becomes
+      // an external symbol. Require both the retained initializer and the
+      // original BTF per-CPU VAR/layout; a .ksyms declaration alone proves none.
+      bool defined=object->hasDefinitiveInitializer() &&
+        object->getSection().starts_with(".data..percpu");
+      bool exposed=ebpfos::cpuSelectionInitializer(*object) && cpuTemplateType(object);
+      if(!defined && !exposed)continue;
       unsigned native=objectType(object,depth+1);
       if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
       auto bytes=btf__resolve_size(btf.data,native);

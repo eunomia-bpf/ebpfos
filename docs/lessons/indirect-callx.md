@@ -351,3 +351,16 @@ The full existing suite passes. Across 122 roots/186 calls one field recovers,
 none disappear, and nominal queries stay identical. Other writers remain;
 no closed target set, admission or execution follows. Raw:
 `results/sc-phi-read-contexts-20261014/evidence.tar.gz`.
+
+
+### Exposed templates under the existing CPU selector, 2026-10-15
+
+The [complete SC source comparison/CSV](../../experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md)
+finds that the exact current-CPU offset reader still required the original
+per-CPU definition after the template became a `.ksyms` declaration. Retain
+its source identity only with the actual retained initializer, original BTF
+per-CPU VAR membership and complete physical layout; descriptor IDs do not
+index source BTF. Twenty-two controls preserve callback overlays, erased
+initializers, missing bindings and extents. Across463 bodies, one writer loses
+its last unresolved ordinary store; target sets and admission remain open.
+Raw: `results/sc-integer-origins-20261015/evidence.tar.gz`.

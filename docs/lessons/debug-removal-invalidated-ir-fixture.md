@@ -50,3 +50,16 @@ The [implicit-result control/CSV](../../experiments/v-verifier/IMPLICIT-INTEGER-
 ## Parameter debug insertion recurrence, 2026-10-12
 
 The [copy role controls/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012.md) initially report `Basic Block in function 'imported' does not have terminator!` after parameter debug insertion. Insert debug values before an existing terminator explicitly; only the final LLVM-valid inputs count toward the seventeen role controls and original source-call check. A retained observer excerpt in `results/v-copy-roles-20261012/argument-roles.tar.gz` identifies the initial diagnostic; the initial full log was overwritten by the retry. This is host input construction, not a verifier refusal.
+
+
+## A saved builder inserted after a terminator, 2026-10-15
+
+The [SC exposed-CPU controls/CSV](../../experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md)
+initially use a saved builder whose insertion point follows the block's return.
+The new scalar cast makes `getTerminator()` return null, causing a later
+`SetInsertPoint` crash. Insert through the builder anchored before the existing
+terminator; the corrected full suite and22 controls pass. The initial source,
+failed run and symbolized LLVM stack remain in
+`results/sc-integer-origins-20261015/evidence.tar.gz`. The optional ASan build
+also lacks its installed runtime; that linker failure is not a compiler-rule
+or verifier verdict.

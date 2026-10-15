@@ -1333,6 +1333,68 @@ int main(int argc,char **argv) {
      source.addressField(ordinaryObject).first || source.addressField(barrierOffset).first) {
     errs()<<"current CPU native source controls failed\n";return 1;
   }
+  {
+    // Storage exposure must preserve the existing exact CPU selector, its
+    // callback overlay and erased initializer. No arbitrary remote offset,
+    // unbound symbol or nominal layout can stand in for the source template.
+    std::vector<GlobalVariable *> exposed;
+    auto numbers=MDNode::get(context,{ConstantAsMetadata::get(builder.getInt32(7)),
+      ConstantAsMetadata::get(builder.getInt32(11))});
+    for(unsigned form=0;form<11;++form) {
+      auto *physical=(form==4 || form==10) ? static_cast<Type *>(builder.getInt64Ty()) : linkedObject->getValueType();
+      auto *object=new GlobalVariable(*module,physical,false,GlobalValue::ExternalLinkage,
+        Constant::getNullValue(physical),"exposed_cpu_source_"+Twine(form));
+      object->setSection(".data..percpu");
+      if(form==10)object->setInitializer(ConstantExpr::getPtrToInt(firstCallback,builder.getInt64Ty()));
+      ebpfos::retainCpuInitializer(*object);
+      object->setInitializer(nullptr);object->setSection(".ksyms");
+      object->setMetadata("ebpfos.percpu.symbol",numbers);
+      if(form==1)object->setMetadata("ebpfos.percpu.symbol",nullptr);
+      if(form==2)object->setMetadata("ebpfos.percpu.initializer",nullptr);
+      if(form==5)object->setConstant(true);
+      if(form==6)object->setExternallyInitialized(true);
+      if(form==7)object->setSection(".data");
+      if(form==8)object->setThreadLocalMode(GlobalVariable::GeneralDynamicTLSModel);
+      if(form==9)object->setMetadata("ebpfos.percpu.initializer",
+        MDNode::get(context,ConstantAsMetadata::get(builder.getInt64(0))));
+      int var=btf__add_var(source.btf.data,object->getName().str().c_str(),
+        BTF_VAR_GLOBAL_ALLOCATED,form==10 ? source.btf.type(source.prototype(firstCallback))->type :
+          source.objectType(linkedObject));
+      if(var<0 || btf__add_datasec(source.btf.data,form==3 ? ".data" : ".data..percpu",16)<0 ||
+         btf__add_datasec_var_info(source.btf.data,var,0,16)<0)return 2;
+      exposed.push_back(object);
+    }
+    auto path=std::string(argv[2])+".exposed-cpu.btf";uint32_t size=0;
+    auto *raw=btf__raw_data(source.btf.data,&size);std::error_code failure;
+    raw_fd_ostream output(path,failure);if(failure || !raw)return 2;
+    output.write(static_cast<const char *>(raw),size);output.close();
+    Analysis exposedSource(*module,path.c_str(),false);IndirectAnalysis effects(exposedSource);
+    unsigned checks=0;
+    auto require=[&](bool ok){++checks;if(!ok)report_fatal_error("exposed current CPU source");};
+    for(unsigned form=0;form<exposed.size();++form) {
+      auto *address=rebase(exposed[form],currentOffset);
+      auto found=exposedSource.currentCpuSource(address);
+      require(bool(found)==(form==0 || form==10));
+      if(form==10) {
+        require(effects.erasedCodeObjects.count(exposed[form]) && !effects.nonCodeSpan(address,8));
+        continue;
+      }
+      if(form)continue;
+      require(found->object==exposed[form] && !found->offset);
+      require(exposedSource.objectType(address)==source.objectType(linkedObject));
+      require(effects.nonCodeSpan(address,8));
+      require(!effects.nonCodeSpan(address,9));
+      require(!effects.nonCodeSpan(address,17));
+      require(!effects.nonCodeSpan(address,1,-1));
+      auto *code=machineReads.CreateConstGEP1_64(builder.getInt8Ty(),address,8);
+      require(exposedSource.addressField(code).first!=0);
+      require(effects.residence(code).first!=0 && !effects.nonCodeSpan(code,8));
+      require(!exposedSource.currentCpuSource(rebase(exposed[form],machineReads.CreateZExt(condition,builder.getInt64Ty()))));
+      require(!exposedSource.currentCpuSource(rebase(exposed[form],
+        cpuOffsetRead("movq %fs:$1, $0",cpuOffset))));
+    }
+    outs()<<"Exposed current-CPU template source/metadata/layout/extent/overlay controls: "<<checks<<" pass\n";
+  }
   auto *reader=module->getFunction("linked_reader");auto *otherView=module->getNamedGlobal("other_linked_pointer");
   if(!reader || !otherView)return 2;
   LoadInst *method=nullptr;
