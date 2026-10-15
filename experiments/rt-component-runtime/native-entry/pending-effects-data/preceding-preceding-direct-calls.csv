@@ -1,0 +1,5 @@
+version,caller,callee,kind,observation
+1,can_vma_merge_left,is_mergeable_anon_vma.observed,direct compiled subprogram,left
+1,can_vma_merge_right,is_mergeable_anon_vma,direct compiled subprogram,none
+2,can_vma_merge_left,is_mergeable_anon_vma.observed,direct compiled subprogram,left
+2,can_vma_merge_right,is_mergeable_anon_vma,direct compiled subprogram,none

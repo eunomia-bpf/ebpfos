@@ -1,0 +1,5 @@
+function,stage,result,kvm_submitted,barrier
+sane_fdtable_size,actual image BTF lookup,missing FUNC,0,original native entry has no attachment prototype
+rw_verify_area,actual interface and context rule inspection,not submitted,0,primitive position pointer has no verified target extent; no admission claim
+__file_ref_put,current C++ source write contract,refused,0,existing atomic64 operation is outside decoded scalar footprint support
+hrtimer_update_next_event,current C++ source write contract,refused,0,non-scalar write needs a separate contract

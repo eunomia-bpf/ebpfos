@@ -137,3 +137,9 @@ The [pending-signal source contract and preparation](pending-README.md) retain a
 `recalc_sigpending_tsk` writer as a ninth group, with actual byte-field
 permission checks, eight held switches and separate native signal/BusyBox
 results. See its [analysis and CSVs](pending-link-analysis.md).
+
+[Accepted signals through failed replacement](pending-effects-README.md)
+keeps queued realtime payloads across incompatible publication, failed entry
+removal and retry, while BusyBox handlers complete. Separate native/compiled
+KVM compares payload order, multiplicity, masks and all existing held switches;
+replacement coverage remains eighteen entries in nine groups.

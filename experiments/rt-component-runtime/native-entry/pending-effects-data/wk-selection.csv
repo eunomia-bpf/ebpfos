@@ -1,0 +1,6 @@
+function,compiled,own_body_admitted,closure_complete,completed_table
+recalc_sigpending_tsk,True,True,True,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/functions.csv
+sane_fdtable_size,True,True,True,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/functions.csv
+rw_verify_area,True,True,True,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/functions.csv
+__file_ref_put,True,True,True,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/functions.csv
+hrtimer_update_next_event,True,True,True,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/functions.csv

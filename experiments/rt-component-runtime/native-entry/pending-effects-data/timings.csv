@@ -1,0 +1,5 @@
+metric,samples,minimum_ns,median_ns,maximum_ns
+refused_publication,8,29660,31135.0,196280
+stale_inverse,8,21420,21695.0,29690
+refused_detach,1,22470,22470,22470
+excluded_publication,1,21330,21330,21330

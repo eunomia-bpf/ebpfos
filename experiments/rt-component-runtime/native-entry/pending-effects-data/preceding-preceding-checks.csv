@@ -1,0 +1,86 @@
+check,passed
+native controller completed,1
+native complete member snapshots,1
+native original member executes BusyBox and both Boolean results,1
+native observed left closure is isolated from right closure,1
+native real fork-remap topology and preserved bytes 0,1
+native real fork-remap topology and preserved bytes 1,1
+native real fork-remap topology and preserved bytes 2,1
+native real fork-remap topology and preserved bytes 3,1
+native real fork-remap topology and preserved bytes 4,1
+native real fork-remap topology and preserved bytes 5,1
+native real fork-remap topology and preserved bytes 6,1
+native real fork-remap topology and preserved bytes 7,1
+compiled controller completed,1
+compiled complete member snapshots,1
+compiled original member executes BusyBox and both Boolean results,1
+compiled observed left closure is isolated from right closure,1
+compiled real fork-remap topology and preserved bytes 0,1
+compiled real fork-remap topology and preserved bytes 1,1
+compiled real fork-remap topology and preserved bytes 2,1
+compiled real fork-remap topology and preserved bytes 3,1
+compiled real fork-remap topology and preserved bytes 4,1
+compiled real fork-remap topology and preserved bytes 5,1
+compiled real fork-remap topology and preserved bytes 6,1
+compiled real fork-remap topology and preserved bytes 7,1
+native Linux exact fork/remap behavior 0,1
+native Linux exact fork/remap behavior 1,1
+native Linux exact fork/remap behavior 2,1
+native Linux exact fork/remap behavior 3,1
+native Linux exact fork/remap behavior 4,1
+native Linux exact fork/remap behavior 5,1
+native Linux exact fork/remap behavior 6,1
+native Linux exact fork/remap behavior 7,1
+BusyBox after enclosing entries are removed,1
+eight old member calls explicitly released,1
+old member finishes in old caller graph 0,1
+old member finishes in old caller graph 1,1
+old member finishes in old caller graph 2,1
+old member finishes in old caller graph 3,1
+old member finishes in old caller graph 4,1
+old member finishes in old caller graph 5,1
+old member finishes in old caller graph 6,1
+old member finishes in old caller graph 7,1
+four held member calls per compiled version,1
+entry inverses stop both original member copies,1
+actual false results and BusyBox prefix 0,1
+actual false results and BusyBox prefix 1,1
+actual false results and BusyBox prefix 2,1
+actual false results and BusyBox prefix 3,1
+actual false results and BusyBox prefix 4,1
+actual false results and BusyBox prefix 5,1
+actual false results and BusyBox prefix 6,1
+actual false results and BusyBox prefix 7,1
+version 1 direct observed and unobserved source members,1
+version 2 direct observed and unobserved source members,1
+source.bc original source/authority unchanged,1
+secondary-source.bc original source/authority unchanged,1
+allocator-source.bc original source/authority unchanged,1
+wait-source.bc original source/authority unchanged,1
+fault-source.bc original source/authority unchanged,1
+sigabi-source.bc original source/authority unchanged,1
+tracefs-source.bc original source/authority unchanged,1
+timestamp-source.bc original source/authority unchanged,1
+fields1.tsv original source/authority unchanged,1
+fields2.tsv original source/authority unchanged,1
+fields3.tsv original source/authority unchanged,1
+fields4.tsv original source/authority unchanged,1
+fields5.tsv original source/authority unchanged,1
+fields6.tsv original source/authority unchanged,1
+fields7.tsv original source/authority unchanged,1
+fields8.tsv original source/authority unchanged,1
+fields9.tsv original source/authority unchanged,1
+fields10.tsv original source/authority unchanged,1
+fields11.tsv original source/authority unchanged,1
+fields12.tsv original source/authority unchanged,1
+fields13.tsv original source/authority unchanged,1
+fields14.tsv original source/authority unchanged,1
+fields15.tsv original source/authority unchanged,1
+fields16.tsv original source/authority unchanged,1
+native rt_anon_native_enter-verifier admitted unchanged budget,1
+native rt_anon_native_exit-verifier admitted unchanged budget,1
+compiled manager-verifier admitted unchanged budget,1
+compiled v1-can_vma_merge_left-verifier admitted unchanged budget,1
+compiled v1-can_vma_merge_right-verifier admitted unchanged budget,1
+compiled v2-can_vma_merge_left-verifier admitted unchanged budget,1
+compiled v2-can_vma_merge_right-verifier admitted unchanged budget,1

@@ -3,8 +3,14 @@
 #include <time.h>
 #include <sys/mount.h>
 #include <sys/timex.h>
+#ifdef RT_PENDING_EFFECTS
+#include "pending_effects_control.h"
+#endif
 struct PendingLinkGroup {
  using Invoke=SecondaryGroup::Invoke;
+ #ifdef RT_PENDING_EFFECTS
+ PendingEffects effects;
+ #endif
  bool compiled;Invoke invoke;struct rt_native_state *state=nullptr;std::function<void()> write;
  Blob journal,observations[2],trace[2],kinds[2],oracle;
  struct ReleaseTrace {unsigned long long mask,pending,task,parent,progress,seen,cpu;};
@@ -74,6 +80,21 @@ struct PendingLinkGroup {
  void snapshot(unsigned trial){for(unsigned v=0;v<2;++v){auto x=read(v);counts<<trial<<','<<v+1<<','<<x.entered<<','<<x.completed<<','<<x.zero<<','<<x.nonzero<<','<<x.busybox<<','<<x.held_entered<<','<<x.held_completed<<','<<x.first<<','<<x.last<<','<<x.work<<','<<x.bad<<'\n';}counts.flush();}
  void switch_version(unsigned trial,Blob &primary,Blob &secondary,Blob &allocator,Blob &wait,Blob &pending_fault,Blob &signal_hook,Blob &tracefs_hook,Blob &time_hook){
   Blob *others[8]={&primary,&secondary,&allocator,&wait,&pending_fault,&signal_hook,&tracefs_hook,&time_hook};ebpfos_tracing_set before[8]={},after[8]={},active={};unsigned next=current^1;
+  #ifdef RT_PENDING_EFFECTS
+  effects.begin(0,trial);
+  if(compiled){
+   for(unsigned i=0;i<8;++i)others[i]->read(&before[i],sizeof(before[i]));
+   ebpfos_tracing_set original={},wrong={},refused={};journal.read(&original,sizeof(original));primary.read(&wrong,sizeof(wrong));
+   unsigned saved=state->next[0];state->next[0]=wrong.bindings[0].program_fd;write();int failure=invoke(trial,6,0,0,original.epoch);journal.read(&refused,sizeof(refused));
+   bool binding=!memcmp(original.bindings,refused.bindings,sizeof(original.bindings)),same=true;
+   for(unsigned i=0;i<8;++i){others[i]->read(&after[i],sizeof(after[i]));same=same&&!memcmp(&before[i],&after[i],sizeof(before[i]));}
+   need(failure==-EINVAL&&binding&&same&&refused.state==EBPFOS_TRACING_SET_IDLE&&!refused.applied&&refused.epoch==original.epoch&&refused.update_token==original.update_token+1&&refused.failure==failure,"typed publication failure recovers without restoring source state");
+   effects.refusal("wrong_target",failure,refused,binding,same);effects.pending("publication_refused");
+   auto stable=refused;int stale=invoke(trial,10,0,0,original.epoch-1);journal.read(&refused,sizeof(refused));need(stale==-ESTALE&&!memcmp(&stable,&refused,sizeof(stable)),"stale signal inverse preserves journal");for(unsigned i=0;i<8;++i){others[i]->read(&after[i],sizeof(after[i]));same=same&&!memcmp(&before[i],&after[i],sizeof(before[i]));}need(same,"stale signal inverse preserves independent journals");effects.refusal("stale_inverse",stale,refused,true,same);
+   state->next[0]=saved;write();
+  }
+  workload(trial,"pending-abort");effects.pending("completed_work_after_abort");
+  #endif
   if(compiled){for(unsigned i=0;i<8;++i)others[i]->read(&before[i],sizeof(before[i]));state->next[0]=descriptors[next];write();}
   cpu_set_t previous,observer_cpu_set,publisher_cpu_set;CPU_ZERO(&observer_cpu_set);CPU_SET(2,&observer_cpu_set);CPU_ZERO(&publisher_cpu_set);CPU_SET(0,&publisher_cpu_set);if(compiled)need(!sched_getaffinity(0,sizeof(previous),&previous)&&!sched_setaffinity(0,sizeof(observer_cpu_set),&observer_cpu_set),"pending observer CPU");
   std::atomic<bool> start_publish{false},publisher_ready{false};std::thread publisher;int result=0,publisher_cpu=-1;
@@ -82,14 +103,38 @@ struct PendingLinkGroup {
   if(compiled){auto deadline=Clock::now()+std::chrono::seconds(8);while(read(current).held_entered==old.held_entered&&Clock::now()<deadline)std::this_thread::yield();need(read(current).held_entered>old.held_entered,"old pending call in flight");start_publish.store(true);ebpfos_tracing_set pending={};bool updating=false;do{journal.read(&pending,sizeof(pending));updating=pending.state==EBPFOS_TRACING_SET_UPDATING&&pending.bindings[0].state==EBPFOS_TRACING_UPDATING;if(updating)break;std::this_thread::yield();}while(Clock::now()<deadline);held=updating&&read(current).held_completed==old.held_completed;need(!kill(getpid(),SIGRTMAX),"explicit old pending release");publisher.join();need(sigwaitinfo(&release_set,nullptr)==SIGRTMAX&&!sigpending(&pending_signals)&&!sigismember(&pending_signals,SIGRTMAX),"consume pending release bit before next call");}
   auto elapsed=ns(start);int status=0;need(waitpid(children[trial],&status,0)==children[trial]&&!status,"held pending child values");auto completed=read(current);bool same=true;int observer_cpu=compiled?sched_getcpu():-1;
   if(compiled){need(!sched_setaffinity(0,sizeof(previous),&previous),"restore pending observer affinity");ReleaseTrace history[8]={};trace[current].read(history,sizeof(history));auto x=history[trial];std::ofstream gate("/output/pending-link-gate-"+std::to_string(trial)+".csv");gate<<"trial,version,mask,pending,task,parent,progress,seen,cpu,bad\n"<<trial<<','<<current+1<<','<<x.mask<<','<<x.pending<<','<<x.task<<','<<x.parent<<','<<x.progress<<','<<x.seen<<','<<x.cpu<<','<<completed.bad<<'\n';gate.close();need(x.seen==1&&x.progress>0&&x.progress<8388608&&x.cpu==1&&completed.bad==old.bad,"old pending explicitly released without expiry");for(unsigned i=0;i<8;++i)others[i]->read(&after[i],sizeof(after[i]));same=!memcmp(before,after,sizeof(before));journal.read(&active,sizeof(active));need(!result&&held&&completed.first==current+1&&completed.last==current+1&&completed.held_completed==old.held_completed+1&&active.epoch==trial+2&&same&&observer_cpu==2&&publisher_cpu==0,"pending whole-call switch and independent journals");}
-  trials<<trial<<','<<current+1<<','<<next+1<<','<<held<<','<<result<<','<<elapsed<<','<<active.epoch<<','<<completed.first<<','<<completed.last<<','<<same<<','<<observer_cpu<<','<<publisher_cpu<<'\n';trials.flush();auto retired=read(current);current=next;workload(trial);cases(trial);delivery(trial);
+  trials<<trial<<','<<current+1<<','<<next+1<<','<<held<<','<<result<<','<<elapsed<<','<<active.epoch<<','<<completed.first<<','<<completed.last<<','<<same<<','<<observer_cpu<<','<<publisher_cpu<<'\n';trials.flush();auto retired=read(current);current=next;
+#ifdef RT_PENDING_EFFECTS
+  effects.pending("switch_committed");effects.finish();
+#endif
+  workload(trial);cases(trial);delivery(trial);
   if(compiled){auto now=read(current^1);need(!memcmp(&now,&retired,sizeof(now)),"retired pending code stays quiescent");}snapshot(trial);
  }
  void remove(Blob &primary,Blob &secondary,Blob &allocator,Blob &wait,Blob &pending_fault,Blob &signal_hook,Blob &tracefs_hook,Blob &time_hook){
   Blob *others[8]={&primary,&secondary,&allocator,&wait,&pending_fault,&signal_hook,&tracefs_hook,&time_hook};ebpfos_tracing_set before[8]={},after[8]={},set={};if(compiled){for(unsigned i=0;i<8;++i)others[i]->read(&before[i],sizeof(before[i]));journal.read(&set,sizeof(set));}
 
-  auto start=Clock::now();if(compiled){need(!invoke(8,10,0,0,set.epoch),"pending inverse begin");need(!invoke(8,11,0,0,set.epoch),"pending inverse step");}auto elapsed=ns(start);Observation stopped[2]={read(0),read(1)};workload(0,"pending-absent");bool same=true;
+  #ifdef RT_PENDING_EFFECTS
+  effects.begin(1,0);
+  if(compiled){
+   need(!invoke(8,10,0,0,set.epoch),"pending inverse begin");ebpfos_tracing_set damaged={},refused={};journal.read(&damaged,sizeof(damaged));unsigned link=damaged.bindings[0].link_fd;damaged.bindings[0].link_fd=descriptors[current];journal.write(&damaged,sizeof(damaged));
+   int failure=invoke(8,11,0,0,set.epoch);journal.read(&refused,sizeof(refused));auto expected=damaged;expected.failure=failure;
+   need(failure==-EINVAL&&!memcmp(&expected,&refused,sizeof(expected))&&refused.state==EBPFOS_TRACING_SET_REMOVING&&!refused.applied,"failed signal detach retains binding and inverse cursor");bool independent=true;for(unsigned i=0;i<8;++i){others[i]->read(&after[i],sizeof(after[i]));independent=independent&&!memcmp(&before[i],&after[i],sizeof(before[i]));}need(independent,"refused signal detach preserves independent journals");effects.refusal("wrong_link_class",failure,refused,true,independent);effects.pending("inverse_refused");
+   auto stable=refused;int busy=invoke(8,6,0,0,set.epoch);journal.read(&refused,sizeof(refused));need(busy==-EBUSY&&!memcmp(&stable,&refused,sizeof(stable)),"failed inverse excludes publication");for(unsigned i=0;i<8;++i){others[i]->read(&after[i],sizeof(after[i]));independent=independent&&!memcmp(&before[i],&after[i],sizeof(before[i]));}need(independent,"excluded publication preserves independent journals");effects.refusal("update_during_inverse",busy,refused,true,independent);
+   // Repair only the diagnostically replaced descriptor. Retain the actual
+   // failure, cursor, epochs and every accepted source effect before retry.
+   refused.bindings[0].link_fd=link;journal.write(&refused,sizeof(refused));
+  }
+  workload(0,"pending-inverse-refused");effects.pending("completed_work_after_inverse_refusal");
+  #endif
+  auto start=Clock::now();if(compiled){
+#ifndef RT_PENDING_EFFECTS
+   need(!invoke(8,10,0,0,set.epoch),"pending inverse begin");
+#endif
+   need(!invoke(8,11,0,0,set.epoch),"pending inverse step");}auto elapsed=ns(start);Observation stopped[2]={read(0),read(1)};workload(0,"pending-absent");bool same=true;
   if(compiled){for(unsigned i=0;i<8;++i)others[i]->read(&after[i],sizeof(after[i]));same=!memcmp(before,after,sizeof(before));journal.read(&set,sizeof(set));need(same&&set.state==EBPFOS_TRACING_SET_ABSENT&&set.epoch==10,"pending removed independently");for(unsigned v=0;v<2;++v){auto now=read(v);need(!memcmp(&now,&stopped[v],sizeof(now))&&now.entered==now.completed&&now.entered==now.zero+now.nonzero&&!now.bad,"pending removal conserves calls");need(!invoke(8,5,0,descriptors[v],0),"pending descriptor close");}}
+  #ifdef RT_PENDING_EFFECTS
+  effects.pending("inverse_completed");effects.finish();
+  #endif
   std::ofstream categories("/output/pending-link-kinds.csv");categories<<"version,true_flag_checked,false_flag_set\n";for(unsigned v=0;v<(compiled?2U:1U);++v){unsigned long long values[2]={};kinds[v].read(values,sizeof(values));categories<<(compiled?v+1:0)<<','<<values[0]<<','<<values[1]<<'\n';}
   snapshot(8);std::ofstream("/output/pending-link-removal.csv")<<"elapsed_ns,state,epoch,other_journals_unchanged\n"<<elapsed<<','<<set.state<<','<<set.epoch<<','<<same<<'\n';if(!compiled)bpf_link__destroy(observer_link);bpf_object__close(observer);for(auto *object:objects)bpf_object__close(object);
  }
