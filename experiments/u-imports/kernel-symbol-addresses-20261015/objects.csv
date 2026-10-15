@@ -1,0 +1,10 @@
+id,function,const_void_ksyms,code_symbol_relocations,private_linux_globals,embedded_native_addresses,driver_input_map,source_offset_addends,object_sha256
+4431,in_sched_functions,4,4,0,0,1,"0,0,0,0",2fb98b8832b9224cdfcf7ab7e0917fd94849b0c4a5a0acfaa4f4f0c732c82d7b
+4562,cpu_in_idle,2,2,0,0,1,"0,0",9ec83a310bb7fa17298ba91ae3cac590ea5017a08bf168778c7ddfecf6ce95c6
+poc-lower,proof_lower,1,1,0,0,0,0,12b0d9904542e941f2b75ce4c204b48e583fdb360bd746394244ac614e1d918c
+poc-range,proof_range,2,2,0,0,0,"0,0",4b010aafc9528115e769b44fafd6664c892ce253b46b6708a9410436f1fba791
+poc-difference,proof_difference,2,2,0,0,0,"0,0",2af1bede6cd2ffa4133fd06d4c65ae72981eb1c520d61da6a559493aaf02d818
+poc-masked,proof_masked,1,1,0,0,0,0,c8155bd7e7ad8c7db20adee05e0d7671862aeb53f85f4767330c3faef2ee8b93
+poc-offset,proof_offset,1,1,0,0,0,0,a9312ffea32f6b2ec273e2c4f2dd1d5161fdf58e11d9af89b4980f5d9794a028
+poc-selected,proof_selected,2,2,0,0,0,"0,0",2d1ab7f4060eb058c0e0fc856a73a0826997fe03c2ae7998fcc80e1aa8a44be2
+negative-read,forbidden_read,1,1,0,0,0,0,bc26af942b894b790fa15440f2e23652d51fe8cadde32977e29a4999a97977d5

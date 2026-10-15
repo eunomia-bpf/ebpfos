@@ -1,0 +1,7 @@
+symbol,live_address,kind
+__lock_text_start,ffffffff815d7fe0,T
+__lock_text_end,ffffffff815d8c75,T
+__sched_text_start,ffffffff815d1fa0,T
+__sched_text_end,ffffffff815d7fd3,T
+__cpuidle_text_start,ffffffff815d05d5,T
+__cpuidle_text_end,ffffffff815d0bda,T

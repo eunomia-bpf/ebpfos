@@ -6,6 +6,7 @@
 #include "read_globals.h"
 #include "static_data_identity.h"
 #include "kernel_percpu_storage.h"
+#include "kernel_symbol_addresses.h"
 #include "../program_storage.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -109,12 +110,14 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         afterInit.insert(types.image.type(btf_var_secinfos(section)[i].type));
   }
   StaticDataIdentities locals(imagePath);
+  json::Array rows;
+  for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
+      kernelStorageUses(module).opaque))rows.push_back(std::move(row));
   DIBuilder debug(module,true);
   auto *file=debug.createFile("typed-kernel-storage","/");
   DICompileUnit *storageUnit=nullptr;
   SmallPtrSet<DIGlobalVariableExpression *,16> removed;
   SmallVector<DIGlobalVariableExpression *,16> added;
-  json::Array rows;
   bool boundCpuOffsets=false;
   SmallPtrSet<GlobalVariable *,16> boundGlobals;
   for(GlobalVariable &global:make_early_inc_range(module.globals())) {

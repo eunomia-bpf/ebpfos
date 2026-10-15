@@ -1,0 +1,13 @@
+id,function,before_compiled,before_stage,before_storage_errors,before_unbound_symbols,after_compiled,after_stage,after_storage_errors,after_unbound_symbols,advanced,newly_admitted
+4108,trace_raw_output_sched_switch,False,kernel-globals,1,trace_raw_output_sched_switch.__flags,False,kernel-globals,1,trace_raw_output_sched_switch.__flags,False,False
+4320,__schedule,False,kernel-globals,4,__sched_class_highest;__sched_class_lowest;init_mm;init_top_pgt,False,kernel-globals,4,__sched_class_highest;__sched_class_lowest;init_mm;init_top_pgt,False,False
+4329,sched_show_task,False,kernel-globals,1,task_index_to_char.state_char.7835,False,kernel-globals,1,task_index_to_char.state_char.7835,False,False
+4415,preempt_model_str,True,complete,0,,True,complete,0,,False,False
+4422,set_rq_online,False,kernel-globals,2,__sched_class_highest;__sched_class_lowest,False,kernel-globals,2,__sched_class_highest;__sched_class_lowest,False,False
+4423,set_rq_offline,False,kernel-globals,2,__sched_class_highest;__sched_class_lowest,False,kernel-globals,2,__sched_class_highest;__sched_class_lowest,False,False
+4431,in_sched_functions,False,kernel-globals,4,__lock_text_start;__lock_text_end;__sched_text_start;__sched_text_end,True,complete,0,,True,True
+4562,cpu_in_idle,False,kernel-globals,2,__cpuidle_text_start;__cpuidle_text_end,True,complete,0,,True,True
+4667,replenish_dl_entity,False,kernel-globals,1,replenish_dl_entity.__already_done,False,kernel-globals,1,replenish_dl_entity.__already_done,False,False
+4849,sched_clock_init_late,False,kernel-globals,1,__sched_clock_stable_early,False,kernel-globals,1,__sched_clock_stable_early,False,False
+4853,clear_sched_clock_stable,False,kernel-globals,1,__sched_clock_stable_early,False,kernel-globals,1,__sched_clock_stable_early,False,False
+4870,resched_latency_warn,True,complete,0,,True,complete,0,,False,False

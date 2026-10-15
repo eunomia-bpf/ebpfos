@@ -1,0 +1,25 @@
+id,function,role,path,sha256
+4320,__schedule,prepared source,.build/u-kernel-addresses-20261015/group/4320/assembly.bc,0132fe396cc40a1c6a2baf5e42a0821e07e2dfdcd75153d2e2a52ab11b8a4c1a
+4320,__schedule,original source,.build/u-kernel-addresses-20261015/group/4320/original.bc,308b7a7c3bd7fdda790a5daeb4656262f3f016bb4dd506b9dc11a7f4669505d0
+4422,set_rq_online,prepared source,.build/u-kernel-addresses-20261015/group/4422/assembly.bc,58b5953c1f0d952d8358aa5cffae82e9dc398cf4890f7acd935cb15de55f320c
+4422,set_rq_online,original source,.build/u-kernel-addresses-20261015/group/4422/original.bc,85fe5bf3d16f221f715a447fddf856afb4a0595c793a4d8b207cac3caa55cdca
+4423,set_rq_offline,prepared source,.build/u-kernel-addresses-20261015/group/4423/assembly.bc,2902089d3a8f7f2b0bbef07bfea191978b5d4b9f3a4c5c8217fe2f1f5e99bd7e
+4423,set_rq_offline,original source,.build/u-kernel-addresses-20261015/group/4423/original.bc,6befd2a0c38bfb1ba10b19c6c00c061c45c84400ce7aacd82da16919b4b105ad
+4431,in_sched_functions,prepared source,.build/u-kernel-addresses-20261015/group/4431/assembly.bc,2fd84a97419b34ae186c60fa2d284bd463f57a4b7aff363130397c905395f46c
+4431,in_sched_functions,original source,.build/u-kernel-addresses-20261015/group/4431/original.bc,c607ba8750b84cfd7f3c4a9a67a7e29a48596fb373b474d03b142e80b33a3856
+4562,cpu_in_idle,prepared source,.build/u-kernel-addresses-20261015/group/4562/assembly.bc,a90de97ee4b79104c698e53c8fe2391169baad7859e3f03949191f6018ee8d96
+4562,cpu_in_idle,original source,.build/u-kernel-addresses-20261015/group/4562/original.bc,76ec50c538eb752d3d02e0fd4853c53f827d17d89ca5d819c2c7180c0628ca39
+4108,trace_raw_output_sched_switch,prepared source,.build/u-kernel-addresses-20261015/group/4108/assembly.bc,088da4af165d971001df05c1e01f45867ab4023f9e46c1e06d00701fc68ff9de
+4108,trace_raw_output_sched_switch,original source,.build/u-kernel-addresses-20261015/group/4108/original.bc,bae31bf91dad10d1e4dad5d2af05c69b6c6b76a8f8f487a48fb53e86a1b69807
+4329,sched_show_task,prepared source,.build/u-kernel-addresses-20261015/group/4329/assembly.bc,a0e7592b951603d180b37d25d9a06993d5d917095c941ed536ee00ef30bc629b
+4329,sched_show_task,original source,.build/u-kernel-addresses-20261015/group/4329/original.bc,ab888b98d711d1ef40fcbda33f110e0a209f0a801afbeabb4891b149494a0b53
+4415,preempt_model_str,prepared source,.build/u-kernel-addresses-20261015/group/4415/assembly.bc,8be8661b66b92b7c21a969fe66896985fcdf9d325a1c092013b30f9605bf2cbc
+4415,preempt_model_str,original source,.build/u-kernel-addresses-20261015/group/4415/original.bc,1ef3cbc78c60c4d5431429c84e6c97c4343de59e35c35da18385633779e8dcf0
+4667,replenish_dl_entity,prepared source,.build/u-kernel-addresses-20261015/group/4667/assembly.bc,025fa595cfef78ad63620f2854211fbea3c65642d566cae0ddfc63fc87347147
+4667,replenish_dl_entity,original source,.build/u-kernel-addresses-20261015/group/4667/original.bc,d8d5bf5d1e85e91274d5c9828efc3864ea8fe82e839315d6cf2dc19f32d695e8
+4849,sched_clock_init_late,prepared source,.build/u-kernel-addresses-20261015/group/4849/assembly.bc,0e3d6b334fd00d37f1b006fa50137f238101ad965079266db94d75eda2e2f3a8
+4849,sched_clock_init_late,original source,.build/u-kernel-addresses-20261015/group/4849/original.bc,1160a6b08e07384fa2d34cff462ed7102f016ab6be6fabd7fe102e3afad23128
+4853,clear_sched_clock_stable,prepared source,.build/u-kernel-addresses-20261015/group/4853/assembly.bc,604e5dd0439a608c27563e8526debba4812ff1eb09ab97e0451d56e8ea8c2e78
+4853,clear_sched_clock_stable,original source,.build/u-kernel-addresses-20261015/group/4853/original.bc,3b9304c5de06708debab43516405a0f0048c8cc781fd22efc19a5ec384aad6df
+4870,resched_latency_warn,prepared source,.build/u-kernel-addresses-20261015/group/4870/assembly.bc,3cb5400e2f2fe9ac292d84a365a32027ad7eb795d835c2c6f3b4550c9b5473e0
+4870,resched_latency_warn,original source,.build/u-kernel-addresses-20261015/group/4870/original.bc,ee838e82753382828209a1af0ed9446b5fbf8051dbe7cb6a8f6821801fdef7dc

@@ -1,0 +1,6 @@
+id,function,original_bodies,outside_originals,original_names
+4397,nr_running,1,0,nr_running
+4607,init_sched_rt_class,1,0,init_sched_rt_class
+4345,__cond_resched_rwlock_write,1,0,__cond_resched_rwlock_write
+4431,in_sched_functions,1,0,in_sched_functions
+4562,cpu_in_idle,1,0,cpu_in_idle
