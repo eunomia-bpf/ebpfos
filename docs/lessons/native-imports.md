@@ -459,3 +459,10 @@ needs the compiler-generated authority table even when it contains no writes:
 that path selects component mode. Stale-ID and observer-mode attempts remain
 raw diagnostics, excluded from the38/38 recovery. Recreate an owned thin
 archive after retiring its old member paths; update mode still reads them.
+
+
+The coherent-boundary timing build also needs the generated
+`bpf_helper_defs.h`, absent from the frozen source-only header tree. Reuse the
+matching generated helper header and record it with the libbpf archive; do not
+silently substitute a different API. The initial two compiler refusals and
+successful commands remain in `results/p-native-coherent-20261015/boundary-cost/`.

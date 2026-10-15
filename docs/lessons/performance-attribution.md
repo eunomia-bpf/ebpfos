@@ -220,3 +220,14 @@ The [October15 shared-entry readback/CSVs](../history/wk-runs/wk-runtime-progres
 The [RT real-entry scheduler run](../../experiments/rt-live/entry-analysis.md) exposed a separate timer-pairing bug: per-CPU fentry/fexit depth shared timestamps between preempted tasks and produced impossible idle spans. Those first costs are withdrawn. Pair by task and execution context, count unmatched events, and distinguish same-CPU spans without task switches from complete call latency. The repaired TSC-backed spans still include observation effects; compare captured equal scalar inputs where available and do not assign an unpaired median difference solely to the activation jump. The no-epoll guest also needs ordinary map-record collection; links can own observer programs after userspace objects close, avoiding descriptor exhaustion without changing verifier budgets.
 
 The October15 [selector/query readback and32-table receipt](../history/wk-runs/wk-runtime-progress-20261015/query-selector-readback.md) reproduces two more controlled cohorts and joins names to97/135 historical timed bodies. Delaying iterator setup saves10.31ns on one node but adds a spill and loses1.88–2.19ns on the largest tested trees; inlining the actual checked argument reader saves1.56–2.81ns beyond ordinary cleanup while retaining its guard. Neither a removed helper call nor a cheaper short path establishes a universal speedup. Keep paired differences, unchanged controls, negative samples and real-entry counts separate; these fixtures add zero replacements.
+
+
+The [October 15 coherent native boundary](../../experiments/p-asm-files/native-coherent-20261015.md)
+measures three fresh direct-call diagnostic loads in one KVM guest. Every JIT
+calls original `nop_func` with one `E8`, with no adapter; its native body is
+`endbr64; ret`. At 4,096 calls, paired empty-loop deltas have medians
+1.206/0.908/1.208 ns per call. The counter registers and loaded text placement
+differ, and one 1,024-call pair reaches 22.364 ns per call. All 930 results match;
+all samples, negatives and outliers remain. Zero adapter instructions does
+not mean zero call latency, and loop deltas do not isolate instruction latency
+or establish scheduler throughput. Raw: `results/p-native-coherent-20261015/boundary-cost/`.

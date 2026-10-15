@@ -1,0 +1,11 @@
+path,files,allocated_bytes,removed,retained_archive
+.build/p-native-binding-bulk-20261014/coherent/original.bc,1,136630272,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/native.bc,1,135843840,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/objects,278,89923584,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/providers-08,565,174092288,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/source-retention,6,3383296,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/prototype-source,4,872448,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/probe.o,1,12288,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/native.a,1,8192,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/order.a,1,147456,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
+.build/p-native-binding-bulk-20261014/coherent/ir.rsp,1,81920,True,results/p-native-coherent-20261015/coherent-build-scratch.tar.gz
