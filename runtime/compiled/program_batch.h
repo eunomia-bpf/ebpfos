@@ -2,7 +2,11 @@
 #ifndef EBPFOS_COMPILED_PROGRAM_BATCH_H
 #define EBPFOS_COMPILED_PROGRAM_BATCH_H
 #include "load.h"
+/* Storage is chosen when compiling the component manager. It is not a
+ * verifier limit or a bound on the module's source function count. */
+#ifndef EBPFOS_PROGRAM_BATCH_CAPACITY
 #define EBPFOS_PROGRAM_BATCH_CAPACITY 8
+#endif
 /* One serialized owner prepares unpublished candidates. Every successful
  * load belongs to this journal until release. Never record already-owned or
  * published descriptors here. Buffers/BTF/maps remain separately owned.

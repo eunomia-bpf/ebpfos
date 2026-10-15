@@ -1,0 +1,7 @@
+attempt,mode,checks,failed_checks,console_exact_records,expected_records,refusal_cleanup_ns,full_harness_pass
+02,native,272,0,256,256,31910612,False
+02,compiled,272,0,254,256,2510534,False
+03,native,272,0,256,256,367387,False
+03,compiled,272,0,256,256,31045308,False
+04,native,272,0,256,256,722725,True
+04,compiled,272,0,256,256,708076,True

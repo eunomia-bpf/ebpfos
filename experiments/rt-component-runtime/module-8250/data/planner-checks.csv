@@ -1,0 +1,13 @@
+check,pass
+nested callback offsets,1
+pointer result refused,1
+integer result supported,1
+enum result currently refused,1
+void result supported,1
+folded name cannot replace variable BTF,1
+wrong table layout never names a BTF field,1
+IRQ callback argument retained,1
+table_reference retained,1
+table_copy retained,1
+unresolved_copy retained,1
+unresolved_call retained,1

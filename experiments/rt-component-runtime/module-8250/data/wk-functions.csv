@@ -1,0 +1,130 @@
+function,compiled,admitted,own_body_verdict,verification,instructions,compiler_stage,compiler_message
+__initstub__kmod_8250__343_351_serial8250_init6,True,False,not_checked,dependency_not_compiled,2,compiled,
+__initstub__kmod_8250__353_518_univ8250_console_initcon,True,False,not_checked,dependency_not_compiled,2,compiled,
+__serial8250_isa_init_ports,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+__stop_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+autoconfig_read_divisor_id,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+default_serial_dl_read,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+default_serial_dl_write,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+early_serial8250_rs2_setup,True,False,not_checked,pending,5,compiled,
+early_serial8250_setup,True,False,not_checked,pending,30,compiled,
+early_serial8250_write,True,False,not_checked,pending,18,compiled,
+early_serial_setup,True,False,not_checked,pending,55,compiled,
+hub6_serial_in,True,False,not_checked,pending,53,compiled,
+hub6_serial_out,True,False,not_checked,pending,55,compiled,
+init_port,True,False,not_checked,pending,57,compiled,
+io_serial_in,True,False,not_checked,pending,32,compiled,
+io_serial_out,True,False,not_checked,pending,34,compiled,
+mem16_serial_in,True,False,not_checked,pending,36,compiled,
+mem16_serial_out,True,False,not_checked,pending,9,compiled,
+mem32_serial_in,True,False,not_checked,pending,35,compiled,
+mem32_serial_out,True,False,not_checked,pending,15,compiled,
+mem32be_serial_in,True,False,not_checked,pending,30,compiled,
+mem32be_serial_out,True,False,not_checked,pending,32,compiled,
+mem_serial_in,True,False,not_checked,pending,36,compiled,
+mem_serial_out,True,False,not_checked,pending,6,compiled,
+no_serial_in,True,False,not_checked,pending,2,compiled,
+no_serial_out,True,False,not_checked,pending,1,compiled,
+rx_trig_bytes_show,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: __ebpfos_direct_varargs_sysfs_emit, do_no_restart_syscall"
+rx_trig_bytes_store,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: do_no_restart_syscall
+serial8250_backup_timeout,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_break_ctl,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_clear_and_reinit_fifos,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_clear_fifos,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_config_port,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: __ebpfos_direct_varargs__dev_warn
+serial8250_console_exit,True,False,not_checked,pending,2,compiled,
+serial8250_console_setup,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_console_write,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_default_handle_irq,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_get_mctrl,True,False,not_checked,dependency_not_compiled,4,compiled,
+serial8250_do_pm,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_set_divisor,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_set_ldisc,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_set_mctrl,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_set_termios,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_shutdown,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_do_startup,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: __ebpfos_direct_varargs__dev_err, __ebpfos_direct_varargs__dev_info, __ebpfos_direct_varargs__dev_warn"
+serial8250_early_in,True,False,not_checked,pending,79,compiled,
+serial8250_early_out,True,False,not_checked,pending,81,compiled,
+serial8250_em485_config,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_em485_destroy,True,False,not_checked,pending,22,compiled,
+serial8250_em485_handle_start_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_em485_handle_stop_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_em485_start_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_em485_stop_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_enable_ms,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_exit,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: uart_console_device
+serial8250_fifo_wait_for_lsr_thre,True,False,not_checked,dependency_not_compiled,14,compiled,
+serial8250_flush_buffer,True,False,not_checked,pending,1,compiled,
+serial8250_get_divisor,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_get_mctrl,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_get_port,True,False,not_checked,pending,8,compiled,
+serial8250_handle_irq,True,False,not_checked,pending,53,compiled,
+serial8250_handle_irq_locked,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_init,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: __ebpfos_direct_varargs__printk, id_show, numa_node_show, options_show, platform_dev_attrs_visible, platform_dma_cleanup, platform_dma_configure, platform_match, platform_probe, platform_remove, platform_shutdown, platform_uevent, pnp_bus_freeze, pnp_bus_match, pnp_bus_poweroff, pnp_bus_resume, pnp_bus_suspend, pnp_device_probe, pnp_device_remove, pnp_device_shutdown, pnp_uevent, resources_show, resources_store, uart_console_device"
+serial8250_init_port,True,False,not_checked,pending,13,compiled,
+serial8250_interrupt,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_isa_init_ports,True,False,not_checked,pending,22,compiled,
+serial8250_modem_status,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_pm,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_pnp_exit,True,False,not_checked,pending,5,compiled,
+serial8250_pnp_init,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: id_show, options_show, pnp_bus_freeze, pnp_bus_match, pnp_bus_poweroff, pnp_bus_resume, pnp_bus_suspend, pnp_device_probe, pnp_device_remove, pnp_device_shutdown, pnp_uevent, resources_show, resources_store"
+serial8250_probe,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: __ebpfos_direct_varargs__dev_err, __ebpfos_direct_varargs_dev_err_probe, acpi_fwnode_device_dma_supported, acpi_fwnode_device_get_dma_attr, acpi_fwnode_device_get_match_data, acpi_fwnode_device_is_available, acpi_fwnode_get_name, acpi_fwnode_get_name_prefix, acpi_fwnode_get_named_child_node, acpi_fwnode_get_parent, acpi_fwnode_get_reference_args, acpi_fwnode_graph_parse_endpoint, acpi_fwnode_irq_get, acpi_fwnode_property_present, acpi_fwnode_property_read_int_array, acpi_fwnode_property_read_string_array, acpi_get_next_present_subnode, acpi_graph_get_next_endpoint, acpi_graph_get_remote_endpoint, acpi_node_get_parent"
+serial8250_read_char,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_register_8250_port,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: __ebpfos_direct_varargs__dev_info, __probestub_timer_init, __traceiter_timer_init, acpi_fwnode_device_dma_supported, acpi_fwnode_device_get_dma_attr, acpi_fwnode_device_get_match_data, acpi_fwnode_device_is_available, acpi_fwnode_get_name, acpi_fwnode_get_name_prefix, acpi_fwnode_get_named_child_node, acpi_fwnode_get_parent, acpi_fwnode_get_reference_args, acpi_fwnode_graph_parse_endpoint, acpi_fwnode_irq_get, acpi_fwnode_property_present, acpi_fwnode_property_read_int_array, acpi_fwnode_property_read_string_array, acpi_get_next_present_subnode, acpi_graph_get_next_endpoint, acpi_graph_get_remote_endpoint, acpi_node_get_parent, delayed_work_timer_fn, do_no_restart_syscall, uart_console_device"
+serial8250_register_ports,True,False,not_checked,pending,15,compiled,
+serial8250_release_port,True,False,not_checked,pending,2,compiled,
+serial8250_release_std_resource,True,False,not_checked,pending,32,compiled,
+serial8250_remove,True,False,not_checked,dependency_not_compiled,15,compiled,
+serial8250_request_port,True,False,not_checked,dependency_not_compiled,2,compiled,
+serial8250_request_std_resource,False,False,not_compiled,not_compiled,,native-boundary,LLVM ERROR: native-set __ioremap_caller: source ABI differs from matching-image FUNC_PROTO
+serial8250_resume,True,False,not_checked,dependency_not_compiled,37,compiled,
+serial8250_resume_port,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: uart_console_device
+serial8250_rpm_get,True,False,not_checked,pending,1,compiled,
+serial8250_rpm_put,True,False,not_checked,pending,1,compiled,
+serial8250_rx_chars,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_rx_dma,True,False,not_checked,pending,2,compiled,
+serial8250_set_defaults,True,False,not_checked,pending,50,compiled,
+serial8250_set_divisor,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_set_isa_configurator,True,False,not_checked,pending,7,compiled,
+serial8250_set_ldisc,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_set_mctrl,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_set_termios,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_setup_port,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: __probestub_timer_init, __traceiter_timer_init"
+serial8250_shutdown,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_start_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_startup,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_stop_rx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_stop_tx,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_suspend,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: uart_console_device
+serial8250_suspend_port,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: uart_console_device
+serial8250_throttle,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_timeout,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_tx_chars,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_tx_dma,True,False,not_checked,pending,2,compiled,
+serial8250_tx_empty,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_tx_threshold_handle_irq,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_type,True,False,not_checked,pending,27,compiled,
+serial8250_unregister_port,False,False,not_compiled,not_compiled,,native-boundary,"outside module functions cannot become BPF support: do_no_restart_syscall, uart_console_device"
+serial8250_unthrottle,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial8250_update_uartclk,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: do_no_restart_syscall
+serial8250_verify_port,True,False,not_checked,pending,47,compiled,
+serial_8250_overrun_backoff_work,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial_do_unlink,True,False,not_checked,pending,47,compiled,
+serial_icr_read,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+serial_pnp_probe,False,False,not_compiled,not_compiled,,codegen,"error: <unknown>:0:0: in function serial_pnp_probe i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+serial_pnp_remove,True,False,not_checked,dependency_not_compiled,6,compiled,
+serial_putc,True,False,not_checked,pending,16,compiled,
+set_io_from_upio,True,False,not_checked,pending,56,compiled,
+size_fifo,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+uart_handle_break,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+univ8250_console_exit,True,False,not_checked,pending,2,compiled,
+univ8250_console_init,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: uart_console_device
+univ8250_console_match,True,False,not_checked,pending,119,compiled,
+univ8250_console_setup,True,False,not_checked,pending,15,compiled,
+univ8250_console_write,True,False,not_checked,dependency_not_compiled,29,compiled,
+univ8250_release_irq,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: do_no_restart_syscall
+univ8250_setup_irq,False,False,not_compiled,not_compiled,,native-boundary,outside module functions cannot become BPF support: do_no_restart_syscall
+univ8250_setup_timer,True,False,not_checked,pending,47,compiled,
+wait_for_lsr,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation
+wait_for_xmitr,False,False,not_compiled,not_compiled,,types,LLVM ERROR: unresolved indirect call target set before BPF code generation

@@ -18,6 +18,21 @@ Trusting a name is cheap but can fabricate typed registrations after folding. Re
 
 Historical discovery withheld uncorroborated BTF table versions and recorded the evidence used to resolve candidates. [Design Types and layouts](../design.md) owns source type identity and full shared-layout users; [AGENTS.md](../../AGENTS.md) owns C++ product analysis and unchanged stock verification. The inspected nominal lookup defect was repaired; general folded source identity and exclusive provider ownership remain open. [Whole initial status](https://github.com/eunomia-bpf/ebpfos/blob/9280f590/experiments/m3-components/STATUS.md), [source repair and wrong-alias control](https://github.com/eunomia-bpf/ebpfos/commit/9280f590), [binding-field refinement](https://github.com/eunomia-bpf/ebpfos/blob/0fac0591/experiments/m3-components/README.md), [restricted nominal fallback](https://github.com/eunomia-bpf/ebpfos/blob/100beaa0/experiments/m3-components/README.md).
 
+## Recurrence: 8250 entry holders (2026-10-15)
+
+The first RT entry planner repeated this error: three pointer slots of
+`univ8250_driver_ops` acquired timer-related names from an identically shaped
+folded LLVM struct. Matching all offsets and total size still selected the
+wrong meaning. The repair starts from a unique image BTF variable and carries
+its type through the aggregate, rather than looking up the LLVM struct name.
+Missing or ambiguous variables and mismatched layouts retain numeric slots.
+The host regression gives that real variable a misleading LLVM struct name;
+its fields remain `setup_irq`, `release_irq` and `setup_timer`. This names
+holders; it grants no callback argument authority or publication permission.
+[RT analysis](../../experiments/rt-component-runtime/module-8250/analysis.md)
+cites the interrupted initial output and final plan. The KVM part independently
+tests unpublished candidate cleanup, not source execution through these slots.
+
 ## Notice it early
 
 Give a table a misleading folded IR name, one matching typed callback and one conflicting or unknown slot. Inspect all occupied positions and actual BTF prototypes, then supply conflicting binding fields. Keep an untyped candidate explicitly untyped rather than copying a plausible version from its nominal name. [Whole initial status](https://github.com/eunomia-bpf/ebpfos/blob/9280f590/experiments/m3-components/STATUS.md), [source repair and wrong-alias control](https://github.com/eunomia-bpf/ebpfos/commit/9280f590), [binding-field refinement](https://github.com/eunomia-bpf/ebpfos/blob/0fac0591/experiments/m3-components/README.md), [restricted nominal fallback](https://github.com/eunomia-bpf/ebpfos/blob/100beaa0/experiments/m3-components/README.md).
