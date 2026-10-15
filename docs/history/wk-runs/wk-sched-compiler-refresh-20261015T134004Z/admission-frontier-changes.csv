@@ -1,0 +1,8 @@
+function,previous_cause,current_internal_closure,previous_owner,new_real_entry_credit
+cpu_idle_poll_ctrl,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,True,U / V,0
+double_rq_lock,field_authority: pointer store: field authority missing for func## type=# off=# size=#,False,U / V,0
+get_avenrun,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,True,U / V,0
+housekeeping_enabled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,True,U / V,0
+init_dl_bw,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,True,U / V,0
+sched_debug_setup,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,True,U / V,0
+set_sched_topology,other: pointer store: stored value is untrusted or expired,False,U / V,0

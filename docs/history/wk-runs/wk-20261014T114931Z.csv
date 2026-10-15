@@ -335,7 +335,7 @@ cache operation,link/codegen_executed,11367,operations,summary.json.gz
 cache operation,leaf_symbols_executed,2373,operations,summary.json.gz
 cache operation,stock_load_executed,26492,operations,summary.json.gz
 cache operation,stock_load_reused,8712,operations,summary.json.gz
-before report/audit,elapsed,95003.62438429054,seconds,summary.json.gz
+before report/audit,elapsed,95280.69812410232,seconds,summary.json.gz
 published immutable input retention,already_linked,37350,files,compiler-checkpoint.json.gz
 published immutable input retention,invalid_blob,0,files,compiler-checkpoint.json.gz
 published immutable input retention,linked,0,files,compiler-checkpoint.json.gz

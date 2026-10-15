@@ -1,0 +1,2 @@
+function,movement,previous_phase,previous_cause,previous_instruction,previous_function,current_phase,current_cause,current_instruction,current_function,repair_owner,mechanism
+wait_bit_init,regressed,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,wait_bit_init,load_or_dependency,other: type_id=# offset=# size=#,,wait_bit_init,WK,needs diagnostic triage

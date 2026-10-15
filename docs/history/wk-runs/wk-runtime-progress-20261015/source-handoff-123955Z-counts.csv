@@ -1,0 +1,14 @@
+metric,value
+current_own_admitted,198
+current_internal_closures,70
+current_retained_inputs,198
+current_missing_inputs,0
+archive_bytes,25554677
+latest_RT_executed_intersection,1
+latest_RT_emitted,75
+latest_RT_instruction_binding,43
+latest_RT_source_prototype_layout,3
+latest_RT_physical_pointer_layout,0
+not_selected_by_RT,77
+compiler_calls,0
+kvm_calls,0

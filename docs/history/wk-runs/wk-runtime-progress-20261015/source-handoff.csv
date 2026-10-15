@@ -113,6 +113,7 @@ cond_tick_broadcast_enter,True,retained,native_instruction_binding,0,units/4550.
 cond_tick_broadcast_exit,True,retained,native_instruction_binding,0,units/4551.bc.gz
 cpu_cluster_flags,True,retained,emitted,0,units/4899.bc.gz
 cpu_core_flags,True,retained,emitted,0,units/4901.bc.gz
+cpu_idle_poll_ctrl,True,retained,emitted,0,units/4560.bc.gz
 cpu_smt_flags,True,retained,emitted,0,units/4897.bc.gz
 cpufreq_remove_update_util_hook,False,retained,not_selected,0,units/4804.bc.gz
 cpufreq_this_cpu_can_update,False,retained,native_instruction_binding,0,units/4859.bc.gz
@@ -127,14 +128,18 @@ dl_param_changed,False,retained,native_instruction_binding,0,units/4700.bc.gz
 dl_scaled_delta_exec,False,retained,not_selected,0,units/4647.bc.gz
 dl_task_check_affinity,False,retained,not_selected,0,units/4725.bc.gz
 dl_task_needs_bw_move,False,retained,not_selected,0,units/4690.bc.gz
+double_rq_lock,False,retained,native_instruction_binding,0,units/4350.bc.gz
 effective_cpu_util,False,retained,not_selected,0,units/4513.bc.gz
 entity_lag,False,retained,native_instruction_binding,0,units/4476.bc.gz
 free_rt_sched_group,True,retained,source_prototype_layout,0,units/4567.bc.gz
+get_avenrun,True,retained,physical_pointer_layout,0,units/4871.bc.gz
 get_rr_interval_fair,False,retained,native_instruction_binding,0,units/4470.bc.gz
 get_rr_interval_rt,False,retained,native_instruction_binding,0,units/4593.bc.gz
 group_balance_cpu,False,retained,native_instruction_binding,0,units/4895.bc.gz
+housekeeping_enabled,True,retained,emitted,0,units/4797.bc.gz
 idle_cpu,False,retained,not_selected,0,units/4710.bc.gz
 init_cfs_rq,False,retained,emitted,0,units/4519.bc.gz
+init_dl_bw,True,retained,emitted,0,units/4680.bc.gz
 init_dl_rq_bw_ratio,False,retained,emitted,0,units/4558.bc.gz
 init_rt_rq,False,retained,native_instruction_binding,0,units/4565.bc.gz
 init_sched_dl_class,False,retained,not_selected,0,units/4691.bc.gz
@@ -165,6 +170,7 @@ sched_clock_cpu,False,retained,not_selected,0,units/4777.bc.gz
 sched_clock_stable,True,retained,emitted,0,units/4852.bc.gz
 sched_clock_tick,False,retained,not_selected,0,units/4775.bc.gz
 sched_cpu_starting,False,retained,not_selected,0,units/4427.bc.gz
+sched_debug_setup,True,retained,emitted,0,units/4746.bc.gz
 sched_get_rd,True,retained,native_instruction_binding,0,units/4891.bc.gz
 sched_init_granularity,True,retained,emitted,0,units/4438.bc.gz
 sched_post_fork,True,retained,emitted,0,units/4386.bc.gz
@@ -175,6 +181,7 @@ select_idle_core,False,retained,not_selected,0,units/4491.bc.gz
 select_task_rq_idle,False,retained,native_instruction_binding,0,units/4740.bc.gz
 select_task_rq_stop,False,retained,native_instruction_binding,0,units/4927.bc.gz
 set_next_task_stop,False,retained,native_instruction_binding,0,units/4926.bc.gz
+set_sched_topology,False,retained,emitted,0,units/4904.bc.gz
 single_task_running,False,retained,native_instruction_binding,0,units/4310.bc.gz
 sugov_effective_cpu_perf,True,retained,emitted,0,units/4860.bc.gz
 sugov_iowait_apply,False,retained,emitted,0,units/4839.bc.gz
