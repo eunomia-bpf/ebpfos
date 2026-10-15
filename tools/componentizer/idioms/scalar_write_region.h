@@ -5,11 +5,28 @@
 #include <cstdint>
 
 namespace ebpfos {
+// Only arrays of scalar values have no intervening pointer, member padding or
+// alternate representation. This is a destination-span check, not a stored
+// value or all-writer fact. Do not infer it from a record's total byte size.
+inline bool scalarArrayElements(const BTF &image,unsigned id) {
+  std::set<unsigned> seen;
+  for(unsigned depth=0;depth<64;++depth) {
+    id=image.strip(id);auto *type=image.type(id);
+    if(!type || !seen.insert(id).second)return false;
+    if(btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))
+      return btf__resolve_size(image.data,id)>0;
+    if(!btf_is_array(type) || !btf_array(type)->nelems ||
+        btf__resolve_size(image.data,id)<=0)return false;
+    id=btf_array(type)->type;
+  }
+  return false;
+}
 // Describe exactly the bytes written by a source scalar operation. Ordinary
 // crossed fields, bitfields and padding still refuse. Bitfield writes need
 // the existing maskedBitFields source proof, including preserved padding.
 inline bool scalarWriteRegion(const BTF &image,unsigned id,uint64_t offset,
-                              unsigned bytes,std::set<unsigned> &active) {
+                              unsigned bytes,std::set<unsigned> &active,
+                              bool scalarArraySpans=false) {
   id=image.strip(id);auto *type=image.type(id);
   int64_t size=type ? btf__resolve_size(image.data,id) : -1;
   if(!type || !bytes || bytes>8 || size<=0 || offset>=uint64_t(size) ||
@@ -20,7 +37,9 @@ inline bool scalarWriteRegion(const BTF &image,unsigned id,uint64_t offset,
   if(btf_is_array(type)) {
     auto *array=btf_array(type);int64_t width=btf__resolve_size(image.data,array->type);
     result=width>0 && offset/width<array->nelems && bytes<=uint64_t(width)-offset%width &&
-        scalarWriteRegion(image,array->type,offset%width,bytes,active);
+        scalarWriteRegion(image,array->type,offset%width,bytes,active,scalarArraySpans);
+    if(!result && scalarArraySpans && width>0 &&
+        scalarArrayElements(image,array->type))result=true;
   } else if(btf_is_union(type)) {
     std::set<unsigned> members;
     if(image.scalarStorage(id,members))
@@ -38,7 +57,7 @@ inline bool scalarWriteRegion(const BTF &image,unsigned id,uint64_t offset,
       if(finish<=begin || start>=end)continue;
       ++overlapping;
       if(!bits && !(start%8) && start<=begin && finish>=end)
-        result=scalarWriteRegion(image,field.type,offset-start/8,bytes,active);
+        result=scalarWriteRegion(image,field.type,offset-start/8,bytes,active,scalarArraySpans);
     }
     result &= overlapping==1;
   }

@@ -50,7 +50,13 @@ expected = {
     'union_low': {(0, 4)}, 'union_high': {(4, 4)}, 'union_all': {(0, 8)},
     'mixed_write': set(), 'bitfield_clear': {(8, 1)}, 'bitfield_insert': {(8, 1)},
     'bitfield_overwrite': set(), 'bitfield_stale': set(),
-    'zero_fields': {(24, 8), (32, 8)}, 'zero_partial_pointer': set(),
+    # The existing literal-zero rule retains the complete pointer slot and
+    # the scalar tail's supported partitions; partial pointers stay refused.
+    'zero_fields': {(24, 8), (32, 8), (32, 4), (36, 4),
+                    (32, 2), (34, 2), (36, 2), (38, 2),
+                    (32, 1), (33, 1), (34, 1), (35, 1),
+                    (36, 1), (37, 1), (38, 1), (39, 1)},
+    'zero_partial_pointer': set(),
     'zero_padding': set(), 'zero_dynamic': set(),
     'locked_set': {(16, 8)}, 'locked_clear': {(0, 4)}, 'locked_toggle': {(16, 8)},
     'locked_register': {(16, 8)}, 'locked_outside': set(), 'locked_dynamic': set(),

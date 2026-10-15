@@ -51,6 +51,14 @@ retain precisely the source access width; the stock checker decides whether
 that width/alignment is legal. Global writes are reported separately with
 exact LLVM/BTF allocation layouts; they grant no typed-pointer permission.
 All source instructions, volatility and atomic ordering remain unchanged.
+For load-time destination authority, a source scalar store may also span
+consecutive elements of a fixed integral or enum array, including nested
+arrays. The entire access must remain inside that array; pointer elements,
+record padding, crossed struct members and alternate union representations
+do not gain this permission. This describes the exact source write only.
+The all-writer facts and instruction-width lowering keep their existing
+single-element checks.
+[Scalar-array writer group and controls](../../../experiments/u-imports/scalar-array-writers-20261015/analysis.md).
 [Landed control and messages](../../../experiments/u-imports/typed-store-landing-20261010.md)
 exercise actual global contracts and final function ownership; the eight host
 binding checks are diagnostics, separate from the KVM matrix.

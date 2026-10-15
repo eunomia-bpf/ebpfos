@@ -1,0 +1,8 @@
+role,path,sha256,bytes
+storage image ELF,.build/u-storage-aliases-20261015/array-writers/image/vmlinux,bca2a268513bd1b9afa948d58081f76beb393842d8880ac7eda5799db5124c98,73811416
+storage image boot,.build/u-storage-aliases-20261015/array-writers/image/arch/x86/boot/bzImage,bbe24214fd23cd75def3d48322a6fb9931bf2c5b8fda4999aa88213a537234ce,3097600
+BusyBox ELF,.build/p-native-binding-bulk-20261014/abi-bulk/image/vmlinux,b9c6ec28fef19b919937b3869cdb9d86a3138772d27eae7d9205da482795691a,73485960
+BusyBox boot,.build/p-native-binding-bulk-20261014/abi-bulk/image/arch/x86/boot/bzImage,5b663475275d4dbaa8e9b7322486dd06f4734ff7f71f5c8eda86317363a662c5,3101696
+field tool before,.build/u-storage-aliases-20261015/array-writers/field-before,a1e225cf8e1fea41837ac159f3dca045b97cfc8ea6e3c5a84225e00f2f32d6f4,713600
+field tool after,.build/u-storage-aliases-20261015/array-writers/field-after,a0f3c6e2f3f7bfd31bc36cc9e466da2fd0757b5b832ec6d6f83474f0c81572ef,713664
+loader,.build/u-storage-aliases-20261015/array-writers/toolkit/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,3614512
