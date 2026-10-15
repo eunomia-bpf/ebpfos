@@ -1,0 +1,9 @@
+slot,source_id,function,native_parameters,compiled_parameters,result_bits
+0,4872,calc_load_fold_active,2,2,64
+1,4372,update_rq_avg_idle,1,1,0
+2,4837,sugov_iowait_boost,3,3,0
+3,4839,sugov_iowait_apply,3,3,64
+4,4531,__checkparam_dl,1,1,1
+5,4700,dl_param_changed,2,2,1
+6,4535,__setparam_dl,2,2,0
+7,4509,__setparam_fair,2,2,0
