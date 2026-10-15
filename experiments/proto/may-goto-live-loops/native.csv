@@ -1,0 +1,5 @@
+function,calls,errors,exhausted,reads,edges,max_edges,last_expected,last_actual
+strnlen,596,0,0,0,0,0,0,0
+strcmp,2854,0,0,0,0,0,0,0
+strncmp,0,0,0,0,0,0,0,0
+strlen,7118,0,0,0,0,0,0,0

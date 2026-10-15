@@ -1,0 +1,5 @@
+function,latch,header,lowering
+strnlen,11,6,split taken back edge; stock MAY_GOTO to widened -ETIMEDOUT return; PHIs follow normal edge
+strcmp,12,3,split taken back edge; stock MAY_GOTO to widened -ETIMEDOUT return; PHIs follow normal edge
+strncmp,14,.preheader,split taken back edge; stock MAY_GOTO to widened -ETIMEDOUT return; PHIs follow normal edge
+strlen,2,2,split taken back edge; stock MAY_GOTO to widened -ETIMEDOUT return; PHIs follow normal edge

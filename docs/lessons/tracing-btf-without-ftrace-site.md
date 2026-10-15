@@ -27,3 +27,7 @@ Inspect the configured tracer option and actual entry disassembly; record load a
 ## Related lessons
 
 [substitution hooks](substitution-hooks.md), [workload oracle boundaries](workload-oracle-boundaries.md).
+
+## Live-loop recurrence, 2026-10-15
+
+The [stock may_goto prototype](../../experiments/proto/may-goto-live-loops/analysis.md) repeats all-four fexit EBUSY after successful load on the existing diagnostic image. Paired kprobe/kretprobe links succeed without changing that image: x86 di/si/dx capture source arguments and ax supplies the original result, keyed by thread and function. Three actually exercised loops then match10,568 workload results; an admitted fourth candidate with zero calls gets no execution credit. Failed links, the initial missing /bin/sh launcher, and both final boots remain compressed under `results/proto-may-goto-live-20261015-03/` through `-08/`, with adjacent attempt/workload/stress CSVs. This observation route is not a substitute for a general entry ABI or a kernel replacement result.

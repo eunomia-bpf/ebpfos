@@ -371,3 +371,7 @@ scan's nullable-pointer refusal. Its877,432 processed instructions remain near
 the unchanged limit. Two iterator variants match4,096 separate-native records;
 the smaller test radix exercises carries without changing the production bound.
 This loop result grants no metadata validity or non-null field-read contract.
+
+## Stock may_goto has a real valid-input timeout, 2026-10-15
+
+The operator-requested [may_goto prototype](../../experiments/proto/may-goto-live-loops/analysis.md) tests an explicit error policy rather than claiming an equivalent product lowering. Three actual Linux loops match10,568 BusyBox-workload returns with zero exhaustion. Separate valid8-MiB inputs make all three transformed bodies return-ETIMEDOUT at65,536 back edges, while original Linux finishes with8,388,608/0/8,388,608. Stock x86 refreshes its counter subject to a time interval, so the instruction is not a fixed source trip bound. These read-only bodies avoid source-write rollback, but a caller still needs an error channel. Raw `results/proto-may-goto-live-20261015-08/` and adjacent workload/stress CSVs retain both observations; no verifier limit changed and no universal completion claim follows.

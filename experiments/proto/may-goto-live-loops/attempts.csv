@@ -1,0 +1,9 @@
+attempt,raw,outcome
+1,results/proto-may-goto-live-20261015-01,Host compile failed: Twine needed conversion to StringRef
+2,results/proto-may-goto-live-20261015-02,Shared byte reader refused nullable independent argument
+3,results/proto-may-goto-live-20261015-03,Byte reader admits; all fexit attachments EBUSY
+4,results/proto-may-goto-live-20261015-04,Paired kprobes attach; missing /bin/sh prevented workload
+5,results/proto-may-goto-live-20261015-05,Workload executes but only two initial candidates called
+6,results/proto-may-goto-live-20261015-06,Three actual loops execute; 10568 matches and zero exhaustion
+7,results/proto-may-goto-live-20261015-07,Stress controller return-type build error; no guest
+8,results/proto-may-goto-live-20261015-08,Three live loops and separate long-input escape controls pass

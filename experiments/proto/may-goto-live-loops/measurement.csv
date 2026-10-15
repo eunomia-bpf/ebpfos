@@ -1,0 +1,2 @@
+exercised_functions,unexercised_candidate,actual_calls,source_reads,backedges,maximum_backedges,workload_exhaustions,comparison_errors,long_input_exhaustions,escape_return,retained_last_program_processed,limit,raw
+3,strncmp,10568,123689,97381,33,0,0,3,-110,281,1000000,results/proto-may-goto-live-20261015-08
