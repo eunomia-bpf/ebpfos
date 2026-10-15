@@ -1,0 +1,16 @@
+metric,value
+installed_compiled_entries,87
+observed_distinct_compiled_bodies,6
+observed_scheduler,6
+observed_busybox,6
+native_candidates,111
+native_sampled_functions,9
+compiled_controller_errors,0
+successful_individual_preparations,87
+active_versions_observed,2
+matched_per_call_input_snapshots,0
+whole_call_epoch_drain_established,False
+current_wk208_own_admitted_intersection,5
+new_compiler_calls,0
+new_kvm_calls,0
+readback_csvs_reproduced,8

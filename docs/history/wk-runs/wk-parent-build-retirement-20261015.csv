@@ -1,0 +1,7 @@
+build_parent,published_prior_evidence,active_process_references,removed,regular_bytes,compressed_archive,compressed_bytes,canonical_assets_copied
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T074803Z,True,0,True,191,results/wk-20261015T143402Z/build-parent-retirement/wk-sched-compiler-refresh-20261015T074803Z.tar.gz,519,0
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T093420Z,True,0,True,47,results/wk-20261015T143402Z/build-parent-retirement/wk-sched-compiler-refresh-20261015T093420Z.tar.gz,471,0
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T150941Z,True,0,True,719,results/wk-20261015T143402Z/build-parent-retirement/wk-sched-compiler-refresh-20261015T150941Z.tar.gz,662,0
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T084851Z,True,0,True,95,results/wk-20261015T143402Z/build-parent-retirement/wk-sched-compiler-refresh-20261015T084851Z.tar.gz,510,0
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T103846Z,True,0,True,47,results/wk-20261015T143402Z/build-parent-retirement/wk-sched-compiler-refresh-20261015T103846Z.tar.gz,476,0
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-forward-refresh-20261015T065209Z,True,0,True,2510410,results/wk-20261015T143402Z/build-parent-retirement/wk-sched-forward-refresh-20261015T065209Z.tar.gz,445703,0

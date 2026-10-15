@@ -1,0 +1,7 @@
+function,retained_compiled_samples,compiled_p50_ns,compiled_p99_ns,compiled_max_ns,scheduler_member,busybox_trace_member,current_wk208_own_admitted,current_wk208_closure,same_call_inputs_recorded,real_entry_evidence
+__accumulate_pelt_segments,2086,50.0,270,21511,True,True,False,False,False,observer attached to loaded compiled GLOBAL; root never executed
+arch_cpu_idle_exit,6144,90.0,460,24360,True,True,True,True,False,observer attached to loaded compiled GLOBAL; root never executed
+avg_vruntime,4150,60.0,710,22831,True,True,True,False,False,observer attached to loaded compiled GLOBAL; root never executed
+calc_global_load,2048,220.0,450,1380,True,True,True,True,False,observer attached to loaded compiled GLOBAL; root never executed
+cputime_adjust,2048,80.0,410,21171,True,True,True,False,False,observer attached to loaded compiled GLOBAL; root never executed
+vruntime_eligible,4131,130,1220,110262,True,True,True,False,False,observer attached to loaded compiled GLOBAL; root never executed
