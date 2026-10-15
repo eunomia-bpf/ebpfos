@@ -1,0 +1,16 @@
+id,function,kind,advanced,admitted,lost,before_instruction,after_instruction,before_stop,after_stop
+4293,___task_rq_lock,scheduler logic,1,0,0,51,93,R1 must be referenced or trusted,At subprogram exit the register R0 is not a scalar value (ptr_)
+4313,_task_rq_lock,scheduler logic,1,0,0,38,67,R1 must be referenced or trusted,At subprogram exit the register R0 is not a scalar value (ptr_)
+4318,task_rq_unlock,scheduler logic,0,0,0,27,27,R1 must be referenced or trusted,R1 must be referenced or trusted
+4367,dup_user_cpus_ptr,scheduler logic,0,0,0,26,26,R1 must be referenced or trusted,R1 must be referenced or trusted
+4380,cpu_curr_snapshot,scheduler logic,1,0,0,32,64,R1 must be referenced or trusted,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_or_null_)
+4425,balance_push_set,scheduler logic,1,1,0,34,74,R1 must be referenced or trusted,admitted
+4533,task_rq_unlock.4934,scheduler logic,0,0,0,27,27,R1 must be referenced or trusted,R1 must be referenced or trusted
+4556,sched_dl_global_validate,scheduler logic,0,0,0,94,94,R1 must be referenced or trusted,R1 must be referenced or trusted
+4689,__dl_server_attach_root,scheduler logic,0,0,0,56,56,R1 must be referenced or trusted,R1 must be referenced or trusted
+4692,dl_add_task_root_domain,scheduler logic,0,0,0,95,95,R1 must be referenced or trusted,R1 must be referenced or trusted
+4703,dl_bw_manage,scheduler logic,0,0,0,38,38,R1 must be referenced or trusted,R1 must be referenced or trusted
+4828,__initstub__kmod_build_utility__840_950_schedutil_gov_init1,initstub,1,1,0,4,7,R1 must be referenced or trusted,admitted
+4841,get_next_freq,scheduler logic,0,0,0,37,37,R1 must be referenced or trusted,R1 must be referenced or trusted
+4842,sugov_kthread_stop,scheduler logic,0,0,0,24,24,R1 must be referenced or trusted,R1 must be referenced or trusted
+4917,housekeeping_update,scheduler logic,0,0,0,12,12,R1 must be referenced or trusted,R1 must be referenced or trusted

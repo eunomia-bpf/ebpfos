@@ -45,6 +45,7 @@
 #include "native_set/forwarded_addresses.h"
 #include "native_set/forwarded_scalar_bounds.h"
 #include "native_set/forwarded_trusted_arguments.h"
+#include "native_set/bound_object_consumers.h"
 #include "native_set/scalar_packet_calls.h"
 #include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
@@ -1985,7 +1986,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
     globalArguments+=ebpfos::native_set::importGlobalNativeObjects(module,types,path);
-    changed |= globalReads!=0 || globalArguments!=0;
+    unsigned boundConsumers=ebpfos::native_set::forwardBoundObjectConsumers(module,types,path);
+    changed |= globalReads!=0 || globalArguments!=0 || boundConsumers!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
@@ -1996,7 +1998,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         {"instruction_reader_contracts",instructionReaders},
         {"container_argument_contracts",containerArguments},
         {"indexed_object_arguments",indexedObjects},
-        {"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"forwarded_trusted_arguments",trustedArguments},
+        {"bound_object_consumers",boundConsumers},{"native_global_scalar_reads",globalReads},{"native_global_object_arguments",globalArguments},{"forward_enums",enums},{"read_chain_loads",chainLoads},{"typed_object_parameters",objectParameters},{"forwarded_trusted_arguments",trustedArguments},
         {"native_global_identities",globalIdentities},
         {"initializer_witnesses",initializerWitnesses},
         {"same_object_pointer_differences",pointerDifferences},
@@ -2603,6 +2605,19 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
     return PreservedAnalyses::none();
   }
 };
+// The same allocation/consumer rule is independently replayable on retained
+// lowered units; normal type recovery invokes it for every source module.
+struct BoundObjectConsumers : PassInfoMixin<BoundObjectConsumers> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if(!path)report_fatal_error("bound object consumers require matching-image BTF");
+    ImageTypes types(path,module.getDataLayout());
+    unsigned count=ebpfos::native_set::forwardBoundObjectConsumers(module,types,path);
+    if(verifyModule(module,&errs()))report_fatal_error("invalid bound object consumer");
+    outs()<<json::Value(json::Object{{"bound_object_consumers",count}})<<'\n';
+    return count ? PreservedAnalyses::none():PreservedAnalyses::all();
+  }
+};
 struct ReadChains : PassInfoMixin<ReadChains> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     ebpfos::markRecordWriterContracts(module);
@@ -2641,6 +2656,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
         else if (name=="ebpfos-btf-publication-arguments")passes.addPass(PublicationArguments());
+        else if (name=="ebpfos-btf-bound-object-consumers")passes.addPass(BoundObjectConsumers());
         else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
         else return false;
         return true;

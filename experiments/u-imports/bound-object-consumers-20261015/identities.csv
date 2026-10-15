@@ -1,0 +1,7 @@
+role,path,sha256,bytes
+image ELF,.build/u-storage-aliases-20261015/image/vmlinux,d506a4cc388885d7296f977c9d5f6531da8a0fadf8a2f37d6e06c8627a14e0ef,73811408
+image boot,.build/u-storage-aliases-20261015/image/arch/x86/boot/bzImage,e10c2363fe9dcbb5fb66afe37779d1dc79a7ad783ec789da8c50658bf885df08,3118080
+consumer tool,.build/u-storage-aliases-20261015/native-members/consumer-tool,55fd1b7ebd80e4650fe7beead26121abfd5c6abaf996f5cd51b171c177e568f6,173120
+final product plugin,.build/u-storage-aliases-20261015/native-members/types-final.so,764cf13374d3e983c39f5b4f4d96e43af7c4a754e53653120a8ebce0698401a1,2060952
+driver,.build/u-storage-aliases-20261015/native-members/toolkit/driver,0b7068551d42be6abe42dd081192a867964b9b6330c7223cde33c112b6e0e93f,2162344
+loader,.build/u-storage-aliases-20261015/native-members/toolkit/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,3614512

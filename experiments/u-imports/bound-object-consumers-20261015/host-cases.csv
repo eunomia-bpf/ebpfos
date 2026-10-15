@@ -1,0 +1,11 @@
+case,changed_calls,expected,source_unchanged
+global_whole,1,True,True
+global_member,1,True,True
+context_member,1,True,True
+current_cpu,1,True,True
+remote_cpu,1,True,True
+loaded_pointer,0,False,True
+dynamic_offset,0,False,True
+other_nominal,0,False,True
+init_lifetime,0,False,True
+changed_cpu_extent,0,False,True

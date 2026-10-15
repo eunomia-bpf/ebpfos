@@ -1,0 +1,2 @@
+source_units,deduplicated_forwarders,final_link_success,linked_IR_sha256,initial_failure,raw
+2,2,True,7014339ec5d324e9fed67c1d0d6f06a56ed11004092de0d358d8740e5f850b43,duplicate strong native-member symbols,results/u-native-members-20261015/link.log

@@ -56,7 +56,7 @@ inline const btf_type *checkedNativePrototype(llvm::CallBase &call,ImageTypes &t
 // callee is then checked again. No compiled function is registered as a kfunc.
 inline llvm::Function *nativeMemberForwarder(llvm::CallInst &call,ImageTypes &types,
     ebpfos::DebugTypes &debugTypes,llvm::DIBuilder &debug,llvm::DIFile *file,
-    llvm::DICompileUnit *unit) {
+    llvm::DICompileUnit *unit,bool composeContext=false) {
   using namespace llvm;
   auto *native=call.getCalledFunction();auto *proto=checkedNativePrototype(call,types);
   if(!proto || call.isMustTailCall() || call.arg_size()>5 ||
@@ -79,19 +79,33 @@ inline llvm::Function *nativeMemberForwarder(llvm::CallInst &call,ImageTypes &ty
     pointers.push_back(i);
   }
   auto ids=types.image.find(BTF_KIND_FUNC,native->getName());
+  SmallVector<Metadata *,4> contextTags;
   for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]]) {
     StringRef tag(name);
-    if(flag || index!=-1 || tag!="bpf_kfunc")return nullptr;
+    if(!flag && index==-1 && tag=="bpf_kfunc")continue;
+    if(!composeContext || flag || index!=-1 ||
+        !(tag.starts_with("context_acquire:") || tag.starts_with("context_release:") ||
+          tag.starts_with("context_try_acquire:")))return nullptr;
+    contextTags.push_back(MDTuple::get(native->getContext(),{
+        MDString::get(native->getContext(),"btf_decl_tag"),MDString::get(native->getContext(),tag)}));
   }
+  // The exact annotation text keeps the same source formal names/types and
+  // positions. No synchronization effect is removed or inferred here.
+  if(!contextTags.empty())for(unsigned i=0;i<call.arg_size();++i)
+    if(!btf_params(proto)[i].name_off)return nullptr;
   std::string name="__ebpfos_native_member_"+native->getName().str();
   auto &module=*native->getParent();
   if(module.getNamedValue(name))return nullptr;
   auto *signature=dyn_cast_or_null<DISubroutineType>(debugTypes.get(types.image.type(ids[0])->type));
   if(!signature || !debugTypes.supported)return nullptr;
   auto *function=Function::Create(native->getFunctionType(),GlobalValue::ExternalLinkage,name,module);
+  // Identical checked consumers from separately compiled units share one
+  // ordinary global definition at the component link, like other helpers.
+  if(composeContext)function->setLinkage(GlobalValue::LinkOnceODRLinkage);
   function->setCallingConv(native->getCallingConv());function->setSection(".text");
   function->addFnAttr(Attribute::NoInline);
-  auto *scope=debug.createFunction(file,name,name,file,1,signature,1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  auto *scope=debug.createFunction(file,name,name,file,1,signature,1,DINode::FlagPrototyped,
+      DISubprogram::SPFlagDefinition,nullptr,nullptr,nullptr,debug.getOrCreateArray(contextTags));
   scope->replaceUnit(unit);function->setSubprogram(scope);
   auto tags=debug.getOrCreateArray({MDTuple::get(module.getContext(),{
       MDString::get(module.getContext(),"btf_decl_tag"),MDString::get(module.getContext(),"arg:trusted")})});
@@ -99,7 +113,9 @@ inline llvm::Function *nativeMemberForwarder(llvm::CallInst &call,ImageTypes &ty
     bool pointer=llvm::is_contained(pointers,i);
     // Kernel BTF requires a retained name for every global-function input,
     // including scalars that carry no declaration tag.
-    debug.createParameterVariable(scope,pointer ? "object" : "scalar_"+std::to_string(i),
+    std::string parameter=contextTags.empty() ? (pointer ? "object" : "scalar_"+std::to_string(i)) :
+        btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off);
+    debug.createParameterVariable(scope,parameter,
         i+1,file,1,cast<DIType>(signature->getTypeArray()[i+1]),true,
         DINode::FlagZero,pointer ? tags:nullptr);
   }
