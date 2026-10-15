@@ -21,7 +21,7 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz',
             'prepared-image.json.gz', 'prepared-snapshot.json.gz', 'completed-clock.json.gz',
             'report-recovery.json.gz', 'abandoned.json.gz', 'admitted-sources-summary.json.gz',
-            'admitted-sources.zip')
+            'admitted-sources.zip', 'terminal-field-authority.json.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 

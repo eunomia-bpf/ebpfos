@@ -1,0 +1,3 @@
+function,rc,own_body_admitted,last,object_sha256
+calc_global_load_tick,0,True,24: (95) exit;Func#1 ('__wk_btf_63616c635f676c6f62616c5f6c6f61645f7469636b') is safe for any args that match its prototype;processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,eab022f4d4deeca866b61a13120c5c2b0b9c1d4dc8102c552181af47a4bcedfe
+asym_cpu_capacity_scan,-13,False,10: (7b) *(u64 *)(r1 +40) = r2;pointer store: field authority missing for func#1 type=68094 off=40 size=8;processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,55be5c59cd6e37c50a5313ea576c51ebde060f5bc2d6eaacd3fcdccfb52f08ec

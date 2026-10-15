@@ -32,7 +32,8 @@ def metadata(results, source):
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
              'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz',
              'completed-clock.json.gz', 'report-recovery.json.gz', 'abandoned.json.gz',
-             'whole-run-audit.json.gz', 'admitted-sources-summary.json.gz']
+             'whole-run-audit.json.gz', 'admitted-sources-summary.json.gz',
+             'terminal-field-authority.json.gz']
     if source.is_dir():
         import retention
         # A running batch can have imported retention before the clock helper
@@ -262,6 +263,11 @@ def render(name, data):
     output = io.StringIO()
     writer = csv.writer(output,lineterminator='\n')
     runtime_sources=data.get('admitted-sources-summary.json.gz')
+    terminal_authority=data.get('terminal-field-authority.json.gz')
+    if terminal_authority:
+        for metric,value in terminal_authority['summary'].items():
+            row('terminal-source write declarations',metric,value,'observations',
+                'terminal-field-authority.json.gz')
     if runtime_sources:
         for metric,value in runtime_sources.items():
             row('runtime typed source retention',metric,value,'bytes' if metric=='archive_bytes' else 'count',

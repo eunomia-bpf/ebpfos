@@ -1,0 +1,5 @@
+metric,value
+unit/terminal-field-authority_executed,3
+blob_decode_executed,6
+unit/terminal-field-authority_reused,3
+blob_decode_reused,3

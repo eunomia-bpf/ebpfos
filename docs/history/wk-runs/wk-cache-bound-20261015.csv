@@ -73,3 +73,5 @@ independent_cache_headroom_bytes_1844Z,7565049856
 collector_released_bytes_1836Z,2143047680
 independent_du_initial_rc_1843Z,1
 independent_du_retry_rc_1844Z,0
+independent_cache_bytes_1929Z,194191736832
+independent_cache_headroom_bytes_1929Z,5808263168

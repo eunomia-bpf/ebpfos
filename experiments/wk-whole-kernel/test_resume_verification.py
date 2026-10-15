@@ -40,7 +40,10 @@ class ResumeVerification(unittest.TestCase):
                 self.assertEqual(run.CACHE.context, {'image':'same image'})
                 self.assertEqual(run.CACHE.counts['function_result_executed'], 1)
                 self.assertEqual(run.CACHE.used, {'old-record'})
-                self.assertEqual(run.CACHE.pinned, {'old-blob'})
+                self.assertEqual(run.CACHE.blobs, {'old-blob'})
+                # Historical accounting does not promise to read each old
+                # blob again; only actual consumers acquire active GC pins.
+                self.assertEqual(run.CACHE.pinned, set())
                 self.assertEqual((build/'driver').read_bytes(), b'frozen driver')
                 run.CACHE.close(False)
                 return 'frozen'

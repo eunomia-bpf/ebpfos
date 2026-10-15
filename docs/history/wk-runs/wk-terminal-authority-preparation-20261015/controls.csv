@@ -1,0 +1,7 @@
+control,passed,observations
+final host suite,True,73
+new matching-image KVM loads,True,2
+unrelated object protocol unchanged,True,1
+metadata-only changed input reruns one unit,True,1
+whole-module admission credit,True,0
+new real-entry execution credit,True,0

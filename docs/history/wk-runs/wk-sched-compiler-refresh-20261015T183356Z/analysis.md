@@ -25,3 +25,7 @@ The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/un
 [Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.
 
 [Runtime source availability](runtime-source-inputs.csv) and the labelled `*-admitted-sources-01.csv` parts record every own-admitted typed input, including explicit missing sources. Each raw arm retains available final runtime inputs in `admitted-sources.zip`; generated unit/load-object directories can retire after this analysis and CSV push. Extract with `python3 experiments/wk-whole-kernel/admitted_sources.py RAW_ARM --extract RT_INPUTS`; the resulting artifact manifest works with RT’s existing `--units`/`--unit-manifest`. These are derived typed source artifacts, not copied canonical IR or new admission/execution.
+
+[Eight lost own-body admissions: exact paired inputs and assembled objects](own-loss-input-readback.md) preserve unchanged typed inputs alongside changed assembled contexts; no unique causal commit is inferred.
+
+[Completion and205 retained input readbacks](completion.md) preserve189 admitted and16 diagnostic sources before generated-unit retirement.

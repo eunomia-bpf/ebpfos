@@ -1410,6 +1410,9 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         for name, path in [('field-authority.tsv',fields),('scalar-authority.tsv',scalar),('write-sites.tsv',sites)]:
             packed(run/(name+'.gz'),path.read_bytes())
             path.unlink()
+    if KERNEL_BUILD and (build/'field-tool').is_file():
+        from terminal_authority import supplement as supplement_terminal_authority
+        supplement_terminal_authority(sys.modules[__name__],build,run,rows.values(),jobs=args.jobs)
     load_jobs = args.load_jobs or args.jobs
     print(f'load preparation workers {load_jobs}; compiler/KVM workers {args.jobs}', flush=True)
     assemble_all(build, run, prepared, inventory, rows, load_jobs)

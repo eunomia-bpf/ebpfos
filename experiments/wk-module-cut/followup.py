@@ -23,7 +23,8 @@ def coalesced_revision(requested):
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     paths=subprocess.check_output(['git','diff','--name-only',requested,head],cwd=ROOT,text=True).splitlines()
     recipes={'experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/pipeline.py',
-             'experiments/wk-whole-kernel/hub_sources.py','experiments/wk-busybox-open/scoped.py'}
+             'experiments/wk-whole-kernel/hub_sources.py','experiments/wk-busybox-open/scoped.py',
+             'experiments/wk-whole-kernel/terminal_authority.py'}
     changed=any(path in recipes or (path.startswith(('tools/componentizer/','tools/ownership/'))
         and Path(path).suffix in {'.c','.cpp','.h','.inc','.def'}
         and not Path(path).name.startswith('test_')) for path in paths)

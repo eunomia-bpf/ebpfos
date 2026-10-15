@@ -407,6 +407,8 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
     table_parts(output,'admitted-sources',runtime_records)
     table(output/'runtime-source-inputs.csv',['metric','value'],
           [dict(metric=k,value=v) for k,v in runtime_summary.items()])
+    from terminal_authority import publish_counts as publish_terminal_authority
+    terminal_authority_counts = publish_terminal_authority(raw, output)
     table(output / 'object-audit.csv',
           ['id', 'function', 'object_sha256', 'protocol_sha256', 'verdict_cache_key', 'verdict_cached'],
           physical)
@@ -558,6 +560,11 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         '[availability counts](runtime-source-inputs.csv) and `admitted-sources-01.csv` parts '
         'retain missing units explicitly. These derived runtime inputs survive generated-unit '
         'retirement and add no admission or execution.\n')
+    if terminal_authority_counts:
+        analysis += ('\n[Terminal-source write declarations](terminal-authority-counts.csv) '
+            'supplement the original prepared-source declarations before loading. The existing '
+            'field tool analyzes each real terminal unit through P9; only its original root name '
+            'contributes supplemental rows. Unit-local helper names receive no merged authority.\n')
     (output / 'analysis.md').write_text(analysis)
     relative = output.relative_to(ROOT)
     line = (f"Scoped open boundary BusyBox: **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) with closure**; "
@@ -597,6 +604,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
          'uncompiled-callees.csv', 'counts.csv', 'object-audit.csv']]
     selected += [str((output/'runtime-source-inputs.csv').relative_to(ROOT))]
     selected += [str(p.relative_to(ROOT)) for p in output.glob('admitted-sources-*.csv')]
+    if terminal_authority_counts:
+        selected.append(str(terminal_authority_counts.relative_to(ROOT)))
     if previous_scoped is not None:
         selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv',
             'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv',
