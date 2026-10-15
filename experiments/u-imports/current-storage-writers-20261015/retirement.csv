@@ -1,0 +1,2 @@
+result_commit,archive,archive_sha256,all_archive_members_verified,live_members_verified,deleted_regular_build_bytes,retained_U_build_trees,borrowed_files_deleted,raw_evidence_deleted,external_symlink_references,process_references
+9ff748076,results/u-storage-writers-20261015/build.tar.gz,d11c06a68a6ba9e4326ca6394fde16a444cbc2738ced94ae9c3787030ad694ba,231,231,31899313,0,0,0,0,0
