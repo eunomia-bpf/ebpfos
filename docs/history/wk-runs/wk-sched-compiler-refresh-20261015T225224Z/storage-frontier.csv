@@ -1,0 +1,7 @@
+function,compiled,own_body_admitted,current_first_stop,U_scoped_remaining,control
+__schedule,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,unresolved indirect targets,False
+sched_show_task,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,source _printk ABI,False
+sched_clock_init_late,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,inverted scheduler clock storage,False
+clear_sched_clock_stable,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,inverted scheduler clock storage,False
+cpu_in_idle,True,True,admitted,,True
+in_sched_functions,True,True,admitted,,True

@@ -1,0 +1,4 @@
+arm,controller_rc,expected_failure,errors,complete_busybox_blocks,partial_lines,block_contents_match,clock_before,clock_after
+native,0,False,0,51,0,True,tsc,tsc
+compiled,0,False,0,50,0,True,tsc,tsc
+failure,1,True,2,15,28,True,tsc,tsc

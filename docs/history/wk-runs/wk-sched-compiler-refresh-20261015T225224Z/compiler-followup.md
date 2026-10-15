@@ -1,0 +1,7 @@
+# Serial allocation-typing compiler follow-up
+
+U’s pushed `d47d14026` statically extended flexible-allocation repair is queued after the active225224Z scheduler cut. Its waiter requires that complete result, regression-source handoff, analysis/CSV push and generated-unit retirement before launching one successor; newer committed compiler changes are coalesced at launch. The initial request retained the verified7,029-ID image; the later [packet-image handoff](packet-class-handoff.md) supersedes only the queued image/definition with verified7,165-ID imageb2893972db36. The source reader, four-CPU/4-GiB configuration and limits stay unchanged. [Queue data](compiler-followup.csv).
+
+This request starts no compiler or guest now and changes no active whole-image or scoped input. The BusyBox serial waiter already coalesces this newer compiler before its own next launch. Actual future admissions and source-kind gains/losses remain pending. Raw request/state: `results/wk-sched-compiler-refresh-20261015T225224Z/compiler-followup/`.
+
+The [actual image readback](storage-image-readback.md) finds that the current7,029-ID image lacks the `init_mm` variable used by U’s paired repair. This compiler-only replay cannot establish that storage gain without a matching metadata refresh. SC’s subsequent pushed array-decay rule is eligible for the same coalesced successor; its published sample contains no scheduler originals and supplies no scheduler admission prediction.

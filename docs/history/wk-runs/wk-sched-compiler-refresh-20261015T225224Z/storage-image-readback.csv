@@ -1,0 +1,7 @@
+variant,elf,elf_sha256,variable,btf_var_id,present
+active_checked_7029,.build/p-native-binding-bulk-20261014/checked-class/image-03/vmlinux,f25ba6cb64f4517e27056aca69f009169364488b7c3b22eb633c86c6f09730d2,init_mm,-2,False
+active_checked_7029,.build/p-native-binding-bulk-20261014/checked-class/image-03/vmlinux,f25ba6cb64f4517e27056aca69f009169364488b7c3b22eb633c86c6f09730d2,__sched_clock_stable_early,-2,False
+U_diagnostic_5895,results/u-flexible-storage-20261015/image/vmlinux,866c1e8b982defb66b5cbfc5cc60c6b672693544a76fa0a2aa1b731a4814ee9d,init_mm,67773,True
+U_diagnostic_5895,results/u-flexible-storage-20261015/image/vmlinux,866c1e8b982defb66b5cbfc5cc60c6b672693544a76fa0a2aa1b731a4814ee9d,__sched_clock_stable_early,-2,False
+next_packet_7165,.build/p-native-binding-bulk-20261014/packet-class/image/vmlinux,ed05559246d73a54388fc91daef460656a9325456ad6fd5fe7af2aaca2b7d64a,init_mm,-2,False
+next_packet_7165,.build/p-native-binding-bulk-20261014/packet-class/image/vmlinux,ed05559246d73a54388fc91daef460656a9325456ad6fd5fe7af2aaca2b7d64a,__sched_clock_stable_early,-2,False

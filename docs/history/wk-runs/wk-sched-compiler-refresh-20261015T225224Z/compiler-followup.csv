@@ -1,0 +1,11 @@
+metric,value
+revision,d47d14026f3667d2fa26164f9fa494c93f6ba6d2
+initial_waiter_pid,4085770
+predecessor,wk-sched-compiler-refresh-20261015T225224Z
+initial_image_sha256,761333bc7163b39b43a91391ad13ddc7de0db80e9c328f59480415ae77099249
+native_boundary_changed,True
+compiler_calls,0
+kvm_calls,0
+canonical_inputs_copied,0
+current_scheduler_waiter_pid,4103285
+next_image_sha256,b2893972db36dc4b745cdcc32abcbaa793c48a6770f3a4061d5883b8db19eeba

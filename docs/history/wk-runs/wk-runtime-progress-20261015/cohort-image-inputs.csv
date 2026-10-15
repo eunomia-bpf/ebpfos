@@ -1,0 +1,5 @@
+role,path,sha256,bytes
+native base machine object,.build/p-native-binding-bulk-20261014/coherent/image-coherent/vmlinux.o,c2266e2afd4bd92456cf5d798f78c96999164ac3475beb6a6f33aa4eea304106,
+already-pushed entry source kernel,kernel/kernel/ebpfos/function_entries.c,2586ff8fadfabf11a9866d0ad6b1cc2a5ef923be85870b6618371c0a34cf073b,
+runtime native image,.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/arch/x86/boot/bzImage,da123ff079d62ae1bcf958236f855405aca7c4436113a0da02e3586805b0331f,3310592
+runtime native ELF,.build/rt-scheduler-frontier-20261015-07/coherent-substrate-image/vmlinux,d33310104045b143a8927c150c6c0550b5a8178c6c0de56ad44036111f0da524,70997552
