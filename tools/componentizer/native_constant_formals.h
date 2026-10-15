@@ -9,6 +9,9 @@
 #include <set>
 namespace ebpfos {
 inline constexpr char nativeConstantFormals[]="ebpfos.native.constant-formals";
+// Full source signatures can feed the existing sixteen-argument scalar packet
+// boundary. This is evidence capture, before choosing its five-register ABI.
+inline constexpr unsigned nativeConstantFormalLimit=16;
 inline bool nativeFormalType(llvm::DIType *type,llvm::Type *value) {
   using namespace llvm;std::set<DIType *> seen;
   while(auto *d=dyn_cast_or_null<DIDerivedType>(type)) {
@@ -58,7 +61,7 @@ inline llvm::MDNode *sourceNativeConstantFormals(llvm::Function &function) {
     }
   }
   auto signature=prototype->getTypeArray();
-  if(signature.size()<=function.arg_size()+1 || signature.size()>6)return nullptr;
+  if(signature.size()<=function.arg_size()+1 || signature.size()>nativeConstantFormalLimit+1)return nullptr;
   SmallVector<Value *,5> values(signature.size()-1,nullptr);SmallVector<bool,5> invalid(signature.size()-1,false);
   bool entry=true;
   for(Instruction &instruction:instructions(function)) {

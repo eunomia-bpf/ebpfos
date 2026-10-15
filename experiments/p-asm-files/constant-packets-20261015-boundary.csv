@@ -1,0 +1,3 @@
+arm,function,native_boundary,result,scope
+before,alloc_vmap_area,va_alloc,LLVM ERROR: native-set va_alloc: source ABI differs from matching-image FUNC_PROTO,native import pass only
+after,alloc_vmap_area,va_alloc,imported with checked scalar packet,native import pass only

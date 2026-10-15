@@ -1,0 +1,14 @@
+measure,value,scope
+packet_interfaces_screened,19,all current scalar-packet sources
+new_complete_wide_constant_maps,1,va_alloc
+real_call_boundaries_advanced,1,isolated native import in alloc_vmap_area
+new_admissions,0,none measured; WK pending
+prior_host_controls,43,26 constant-formal and 17 scalar-packet
+new_host_controls,11,composition family
+final_import_accepts,2,7 and 16 logical formals
+final_import_refusals,9,negative composition controls
+prior_positive_bitcode_losses,0,byte comparison of 5 retained positive products
+kvm_result_store_pairs,8192,userspace original/compiled caller composition
+kvm_aliased_global_pairs,5461,same family
+kvm_differences,0,same family
+active_scheduler_bodies,0,this run performs no switch

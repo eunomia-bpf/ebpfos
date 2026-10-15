@@ -1,0 +1,12 @@
+mode,rc,reason
+seven,0,
+sixteen,0,
+seventeen,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+poison,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+killed,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+missing_original,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+missing_wrapper,-6,LLVM ERROR: native-set __ebpfos_native_packet_operation: missing or ambiguous matching-image FUNC
+wrong_original,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+wrong_packet,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+tail_contract,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO
+direct,-6,LLVM ERROR: native-set operation: source ABI differs from matching-image FUNC_PROTO

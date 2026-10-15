@@ -21,10 +21,15 @@ inline unsigned bindConstantFormalCalls(llvm::Module &module,const List &list,Im
     auto *facts=ebpfos::sourceNativeConstantFormals(*source);
     auto *signature=facts && facts->getNumOperands()==2?dyn_cast_or_null<DISubroutineType>(facts->getOperand(0)):nullptr;
     auto *bindings=facts && facts->getNumOperands()==2?dyn_cast_or_null<MDNode>(facts->getOperand(1)):nullptr;
-    if(!signature || !bindings || bindings->getNumOperands()<=source->arg_size() || bindings->getNumOperands()>5 ||
+    StringRef original(target);bool packet=original.consume_front("__ebpfos_native_packet_");
+    if(!signature || !bindings || bindings->getNumOperands()<=source->arg_size() ||
+       bindings->getNumOperands()>(packet?ebpfos::nativeConstantFormalLimit:5) ||
        source->isVarArg() || source->getAddressSpace() || source->hasFnAttribute(Attribute::Naked) || source->hasFnAttribute("ebpfos.asm.register-abi") ||
        (source->getCallingConv()!=CallingConv::C && source->getCallingConv()!=CallingConv::Fast))continue;
-    auto ids=types.image.find(BTF_KIND_FUNC,target);auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
+    // Restore the original C interface before packing it. The following packet
+    // pass separately validates the registered five-slot export and its record;
+    // no widened call can become an import without that final ABI check.
+    auto ids=types.image.find(BTF_KIND_FUNC,original);auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
     auto logical=signature->getTypeArray();
     if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=bindings->getNumOperands() ||
        logical.size()!=btf_vlen(proto)+1 || !match(types,source->getReturnType(),proto->type))continue;

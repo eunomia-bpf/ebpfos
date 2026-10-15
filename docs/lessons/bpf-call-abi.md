@@ -791,3 +791,17 @@ cover both call shapes and unchanged source definitions; fresh KVM admission
 checks the resulting entries. The raw unconditional rejection is retained in
 results/rt-live-entry-inline-preflight-20261015-01/. This is an optimization
 restriction, not a new pointer permission or a verifier change.
+
+## Constant reconstruction must precede native argument packing, October 15
+
+The [constant/packet composition check and CSVs](../../experiments/p-asm-files/constant-packets-20261015.md)
+finds complete entry witnesses for va_alloc's seven original arguments, but
+the reconstruction pass capped capture at five and compared against the
+already packed export. Neither pass could bridge the shortened five-register
+source. Capture the supported full source signature, validate its original
+image FUNC, then let the existing packet pass check the registered record ABI.
+Missing, killed and poisoned values and incompatible prototypes still refuse.
+One real import advances; admission and whole-module execution remain pending.
+The retained KVM family compares8,192 complete result/store pairs, including
+5,461 aliased-global cases. Old prepared source cannot recreate erased witnesses;
+rebuild capture and preparation together. Raw: results/p-constant-packet-20261015/.
