@@ -1,0 +1,6 @@
+control,result
+complete members / missing selection,pass
+real outside BPF edges,refuse
+native storage initialization obligation removed after binding,source rejects / lowered passes
+outside edges in generated helpers / outside definitions,refuse; duplicate edges deduplicated
+marked declaration with an ordinary unbound edge,refuse; actual native edge satisfied

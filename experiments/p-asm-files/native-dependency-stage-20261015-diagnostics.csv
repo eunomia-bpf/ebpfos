@@ -1,0 +1,5 @@
+step,scope,result
+initial data readback,two retained BusyBox units; not module evidence,11 initializer dependencies absent after native storage lowering
+fresh representative compile,two prepared sources with all827 scheduler originals excluded from native imports,both codegen and complete post-lowering unit checks pass
+first KVM load,ordinary mode diagnostic,unbounded pointer arithmetic; no admission
+component KVM load,proper L1 component with empty source write set,same rejection at43; budget1000000; no source execution

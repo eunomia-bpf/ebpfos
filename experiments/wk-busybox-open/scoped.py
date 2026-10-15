@@ -210,6 +210,21 @@ def outside_bpf_dependencies(record, members, originals):
     return sorted(set(ebpf_callees(record)) & (originals-members))
 
 
+def outside_bpf_unit(records, members, originals):
+    """Check the emitted unit, including helpers introduced by lowering.
+
+    Native storage owns its existing initializers. Before that storage binds,
+    a source initializer can still name callbacks that the BPF unit never
+    emits. Conversely an outlined helper can retain a real outside edge.
+    """
+    outside=set()
+    for record in records:
+        if record.get('native_entry'):continue
+        if record['function'] in originals-members:outside.add(record['function'])
+        outside.update(outside_bpf_dependencies(record,members,originals))
+    return sorted(outside)
+
+
 def prepare(runner, build, raw):
     """Same full-source preparation inputs as WK, without a full compile batch."""
     rc,text=runner.invoke(['python3',runner.ROOT/'experiments/p-asm-files/prepare-batch.py',
@@ -419,15 +434,6 @@ def measure(args):
                     unit={r['function']:r for r in csv.DictReader((folder/'inventory/functions-0.tsv').open(),delimiter='\t')}
                     if name not in unit or unit[name].get('native_entry'):raise RuntimeError('native pass removed measured root: '+name)
                     own_graph=dict(unit[name],id=str(index))
-                    if module_mode:
-                        outside=outside_bpf_dependencies(own_graph,roots,originals)
-                        if outside:
-                            return index,dict(id=index,function=name,compiled=False,admitted=False,
-                                compiler_stage='native-boundary',
-                                compiler_cause='native-boundary: outside module function lacks a checked native binding',
-                                compiler_message='outside module functions cannot become BPF support: '+', '.join(outside),
-                                native_boundary_unavailable=outside,own_body_verdict='not_compiled',
-                                verification='not_compiled'),None
                     runner.CACHE.materialize(native)
                     source_bytes=native.read_bytes();input_hash=runner.CACHE.blob(source_bytes)
                     outcomes=CompileResults(runner,build);row=outcomes.restore(input_hash,index,name,raw)
@@ -443,6 +449,30 @@ def measure(args):
                             runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz',object_bytes)
                             runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',unit_bytes)
                         outcomes.save(row,object_bytes,unit_bytes,{p.name:p.read_bytes() for p in logs.glob('*.gz')})
+                    if module_mode and row['compiled']:
+                        # Check the exact retained IR supplied to codegen, on
+                        # both fresh compilation and terminal-cache restores.
+                        # This is after native storage binding and outlining;
+                        # never replace a still-live outside edge with a body.
+                        emitted=folder/'emitted.bc'
+                        with gzip.open(raw/'units'/f'{index}.bc.gz','rb') as stream:
+                            emitted.write_bytes(stream.read())
+                        rc,text=runner.inventory_table(build,emitted,folder/'emitted-inventory',
+                            logs/'emitted-inventory.gz','module/emitted-inventory')
+                        if rc:raise RuntimeError(text[-2000:])
+                        with (folder/'emitted-inventory/functions-0.tsv').open() as stream:
+                            records=list(csv.DictReader(stream,delimiter='\t'))
+                        emitted_roots=[record for record in records if record['function']==name]
+                        if len(emitted_roots)!=1 or emitted_roots[0].get('native_entry'):
+                            raise RuntimeError('lowering removed measured module root: '+name)
+                        outside=outside_bpf_unit(records,roots,originals)
+                        if outside:
+                            row.update(compiled=False,compiler_stage='native-boundary',
+                                compiler_cause='native-boundary: outside module function lacks a checked native binding',
+                                compiler_message='outside module functions cannot become BPF support: '+', '.join(outside),
+                                native_boundary_unavailable=outside,
+                                native_boundary_scope='post-lowering unit including generated helpers',instructions=None)
+                        else:own_graph=dict(emitted_roots[0],id=str(index))
                     row.update(admitted=False,own_body_verdict='not_checked' if row['compiled'] else 'not_compiled',verification='pending' if row['compiled'] else 'not_compiled')
                     return index,row,own_graph
                 finally:

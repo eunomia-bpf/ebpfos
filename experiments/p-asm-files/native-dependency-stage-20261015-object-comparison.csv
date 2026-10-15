@@ -1,0 +1,2 @@
+function,previous_scope,new_scope,bytes,sha256,complete_elf_same,text_bytes,text_same,execution_change
+cpu_util,WK BusyBox215234Z retained compiler ELF,focused strict scheduler-cut compilation,257888,f7243a9b9f15a4f3482bd3621ab833d130d46b1c62e25eb46f5a2679badce9c5,1,2152,1,none; module boundary accounting only

@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+prepared source (borrowed),/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T215234Z/prepared/linked.bc,155989756,e64a423ca3770924a237d9c7b0b806385a7fe4261d7fc7da9b0a24d2672b46a2
+source extractor,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T215234Z/units,1059496,2510544461e310f70f8ae11b97eb819a0dcb7137998cfc3188e27bfe2c76f454
+compiler driver,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T215234Z/driver,2172456,a2c38f3c61e7cb57f3ac448140c582fd8f1aa5db43fb8e36f08a20fb919381af
+native ABI plugin,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T215234Z/types.so,2066592,50eb3e00ce98dcf4d13973de1cb4ffff88b64f90a8fde7905a1e971da00f4362
+typed storage plugin,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T215234Z/kernel-globals.so,325872,3e9341181ccab82ecb06347923113a4b39bda7aa069e5ab67251217f86c828fe
+measurement loader,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T215234Z/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+image (borrowed),/workspaces/repository/.build/p-native-binding-bulk-20261014/coherent/image-coherent/arch/x86/boot/bzImage,3306496,fd393fbf0154c01d2fba5e8945fc1ae13d10e62cbd9a71c13856d7a1a93af8b3
+ELF/BTF (borrowed),/workspaces/repository/.build/p-native-binding-bulk-20261014/coherent/image-coherent/vmlinux,70882280,be93e0afc0e44188cd283281eb69d2e46d657869e074c0f1a653e47eb5c3ba6e
+component diagnostic ELF,/tmp/p-native-dependency-stage-20261015/load.o,247576,d7d466251ccb2bdcb62f969a474a7140b702b571fbcd71d5cc2a194b3798e5f0
+component empty write authority,/tmp/p-native-dependency-stage-20261015/empty-fields.tsv,28,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+module controller,/workspaces/repository/experiments/wk-busybox-open/scoped.py,40916,515109c1789a55e999812adb87a870fcad7a5a1cb1b63010349d099fcb50fc17
+controller tests,/workspaces/repository/experiments/wk-busybox-open/test_module_scope.py,2760,1a3049c4aa243d4fd69cb8c5dcdfd0d205bb4fe6a51c6a6cb65469cfa2c8bc65

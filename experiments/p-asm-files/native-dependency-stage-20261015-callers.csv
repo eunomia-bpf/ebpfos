@@ -1,0 +1,3 @@
+function,before_unavailable,before_guard,post_lowering_unavailable,post_lowering_guard,bpf_codegen,admission,scope
+cpu_util,do_no_restart_syscall,reject,,pass,success,WK pending,two actual prepared representatives; strict scheduler cut; not a module run
+__resched_curr,native_cpu_disable;native_kick_ap;native_play_dead;native_send_call_func_ipi;native_send_call_func_single_ipi;native_smp_cpus_done;native_smp_prepare_boot_cpu;native_smp_prepare_cpus;native_smp_send_reschedule;native_stop_other_cpus,reject,,pass,success,WK pending,two actual prepared representatives; strict scheduler cut; not a module run

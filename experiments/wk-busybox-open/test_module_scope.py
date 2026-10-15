@@ -14,4 +14,23 @@ class ModuleScopeTests(unittest.TestCase):
     def test_native_edges_are_satisfied_but_outside_bpf_support_is_refused(self):
         record=dict(callees='inside,outside,native,generated',native_callees='native',native_entry='')
         self.assertEqual(scoped.outside_bpf_dependencies(record,{'inside'},{'inside','outside','native'}),['outside'])
+    def test_native_storage_binding_removes_initializer_only_dependency(self):
+        members={'inside'};originals={'inside','outside','native'}
+        source=dict(function='inside',callees='outside,native',native_callees='native',native_entry='')
+        emitted=dict(source,callees='native')
+        self.assertEqual(scoped.outside_bpf_unit([source],members,originals),['outside'])
+        self.assertEqual(scoped.outside_bpf_unit([emitted],members,originals),[])
+    def test_outlined_helper_keeps_real_outside_edges(self):
+        members={'inside'};originals={'inside','outside','other'}
+        root=dict(function='inside',callees='generated',native_callees='',native_entry='')
+        helper=dict(function='generated',callees='outside',native_callees='',native_entry='')
+        self.assertEqual(scoped.outside_bpf_unit([root,helper],members,originals),['outside'])
+        self.assertEqual(scoped.outside_bpf_unit([dict(root,callees='outside'),helper],members,originals),['outside'])
+        self.assertEqual(scoped.outside_bpf_unit([root,dict(helper,function='other',callees='')],members,originals),['other'])
+    def test_marked_native_declaration_does_not_hide_ordinary_edge(self):
+        members={'inside'};originals={'inside','outside'}
+        declaration=dict(function='outside',callees='',native_callees='',native_entry='outside')
+        root=dict(function='inside',callees='outside',native_callees='',native_entry='')
+        self.assertEqual(scoped.outside_bpf_unit([root,declaration],members,originals),['outside'])
+        self.assertEqual(scoped.outside_bpf_unit([dict(root,native_callees='outside'),declaration],members,originals),[])
 if __name__=='__main__':unittest.main()
