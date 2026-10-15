@@ -1,0 +1,5 @@
+# Retire the unused U scheduler image
+
+The old `.build/u-scheduler-image-storage-20261015/` image is deleted after checking every remaining regular file and symlink against the already published raw archive. No active process command/open file or build symlink refers to this tree. The next scoped ownership check uses the newer U storage-alias image, which remains unchanged. [Counts](counts.csv), [all retained-file checks](files.csv).
+
+The archive is `results/u-scheduler-image-storage-20261015/final-build.tar.gz`, SHA256 `7b40af7a8b2aaf439600df6210fc18833629ff0b344aaeda98e358621207cf9b`. Its existing published archive receipt agrees. All native source/configuration/tool and machine-object symlink targets are borrowed and remain untouched. No raw evidence or canonical input is deleted. This retires 77683833 regular build bytes across 10 verified members. One U image tree remains; the next phase stays inside it and below2GB. No compilation, admission, execution or timing result is added. Raw retirement receipt: `results/u-image-retirement-20261015/receipt.json.gz`.

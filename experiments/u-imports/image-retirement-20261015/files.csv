@@ -1,0 +1,11 @@
+path,kind,bytes,sha256,target
+image/native-registration.def,file,508348,0902fd4e1021d267091e90ae77500f7414e0df469101151a8d52b6f00b636162,
+image/tools,symlink,0,,/var/tmp/sc-native-inline-cr4-20261012/image/tools
+image/native-preparation.def,file,11801,f8f965363a618082f7d08e7a4b2f0ed1e5b5c3109c4d65da2e4285fd8510bdf2,
+image/.config,symlink,0,,/var/tmp/sc-native-inline-cr4-20261012/image/.config
+image/vmlinux,file,73811416,b81f9c58e26f90035151af4f75fb0d5385c3e403e49e8a55709923bb0badf767,
+image/vmlinux.o,symlink,0,,/workspaces/repository/.build/p-native-binding-bulk-20261014/context-assembly/final/vmlinux.o
+image/scripts,symlink,0,,/var/tmp/sc-native-inline-cr4-20261012/image/scripts
+image/include,symlink,0,,/var/tmp/sc-native-inline-cr4-20261012/image/include
+image/arch/x86/boot/bzImage,file,3118080,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d,
+image/kernel/ebpfos/native_inline.o,file,234188,8b108fbf6fb5ebf0608af3d8cd2bcabfcbf280f10320d4ef948260e2bfcfb3f8,

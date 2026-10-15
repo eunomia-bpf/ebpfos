@@ -1,0 +1,2 @@
+removed_tree,removed_regular_bytes,verified_members,archive,archive_sha256,active_process_references,build_symlink_references,borrowed_targets_deleted,raw_deleted,remaining_U_image_trees
+.build/u-scheduler-image-storage-20261015,77683833,10,results/u-scheduler-image-storage-20261015/final-build.tar.gz,7b40af7a8b2aaf439600df6210fc18833629ff0b344aaeda98e358621207cf9b,0,0,0,0,1
