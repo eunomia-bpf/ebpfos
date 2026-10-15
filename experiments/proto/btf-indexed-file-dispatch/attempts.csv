@@ -1,0 +1,2 @@
+raw,native,linear_matches,indexed_matches,linear_refusals,indexed_refusals,errors,outcome
+results/proto-btf-indexed-dispatch-20261015-01,96,96,96,288,288,0,first complete construction and three separate KVM boots pass

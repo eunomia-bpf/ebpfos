@@ -118,10 +118,9 @@ prototype alone is not proof of physical calling convention or target
 lifetime. SC's guard refused every target until the fixture supplied that
 list; the safety check was kept intact.
 
-The current linear lookup is far too expensive for these callbacks. An index
-of immutable function starts and already resolved BTF prototypes is the next
-compiler/runtime representation question; no code cache or such optimization
-is implemented here. Arbitrary BPF JIT pointers and module targets remain
+The [follow-up](../btf-indexed-file-dispatch/README.md) measures resolving
+immutable function-start/BTF metadata once. This experiment retains the linear
+lookup and its measured cost. Arbitrary BPF JIT pointers and module targets remain
 refused. Calling compiled targets requires their verified published ABI
 entries and lifetimes; this prototype does not provide those or whole-caller
 admission. It adds no verifier change, KOperation, product rule, whole-image

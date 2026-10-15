@@ -1,0 +1,5 @@
+phase,operation
+construct,"For every callable core entry, resolve its complete unambiguous same-image FUNC_PROTO; require original checked_function(target,target); refuse before kfunc registration on failure"
+publish,"Sort (function_start:u64,prototype:u32,padding:4) records by exact address; reject duplicates; mark array __ro_after_init; no code or proof results stored"
+call,Binary-search target and internal witness addresses; reject missing exact starts; compare original BTF types with unchanged ebpfos_checked_type_equal; call through existing typed entry
+lifetime,Core function starts and vmlinux BTF stay live for this fixed image; program/module ownership pins the metadata; no publication/update protocol implemented
