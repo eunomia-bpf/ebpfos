@@ -1,0 +1,10 @@
+form,function,stack_bytes,spill_slots,spill_bytes
+base,vruntime_eligible,16,2,16
+clean,vruntime_eligible,16,2,16
+fast,vruntime_eligible,16,2,16
+outline_control,vruntime_eligible,0,0,0
+outline_control,__px2_signed_product_compare,16,2,16
+outlined,vruntime_eligible,0,0,0
+outlined,__px2_signed_product_compare,16,2,16
+reassoc,vruntime_eligible,0,0,0
+fast_reassoc,vruntime_eligible,0,0,0

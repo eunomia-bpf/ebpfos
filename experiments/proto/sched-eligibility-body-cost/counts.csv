@@ -1,0 +1,14 @@
+measure,value
+retained_originals,135
+latest_wk_admitted,208
+objects_loaded,36
+timing_object_admissions,33
+RT_native_context_admissions,3
+KVM_guests,10
+same_input_windows,252672
+timed_source_calls,2835840
+retained_body_coverage,74
+retained_untimed,61
+actual_linux_entries_switched_here,0
+fixture_bindings_together,2
+paired_windows,36096

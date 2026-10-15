@@ -1,0 +1,4 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes
+base,0,842,153,3533,15517,22692
+reassoc,0,842,153,3520,15478,22631
+fast_reassoc,0,842,153,3536,15496,22689

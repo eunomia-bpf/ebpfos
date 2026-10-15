@@ -1,0 +1,11 @@
+arm,label,image_sha256,clock_before,clock_after,vcpus,memory_mib,actual_linux_entries_switched
+native,02-native,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+base,03-compiled,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+clean,05-clean,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+fast,04-fast,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+outline_control,08-outline_control,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+outlined,06-outlined,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+reassoc,09-reassoc,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+fast_reassoc,10-fast_reassoc,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+paired,11-paired,1dbefd28b3f8417c0df916b44b2331994fc5606ef2137b16b40e414a8eb78d45,tsc,tsc,4,2048,0
+RT_native_context_admission_only,rt-context-01,e45dc6e9efbc219b5afebaa2833529ceecb3cbd7ad03b4b257ddfdc0fbc57397,tsc,tsc,4,2048,0
