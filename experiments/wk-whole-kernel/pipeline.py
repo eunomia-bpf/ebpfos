@@ -14,6 +14,9 @@ def optimizer_stages():
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets', 'loop-counts'],
          'function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
         ('memory-lowering', ['assembly'], 'p-x86-memory-lower'),
+        # Preserve closed loaded-pointer read slices before callback capture
+        # hides their source field descriptions. Incoming memory contracts stay.
+        ('read-chains', ['types'], 'ebpfos-btf-read-chains,verify'),
         # Close source read-address ABIs before callback contexts hide their
         # graphs. The final packet pass still handles newly generated helpers.
         ('refine', ['induction', 'loop-counts', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables', 'scalar-switches', 'arg-packets'],

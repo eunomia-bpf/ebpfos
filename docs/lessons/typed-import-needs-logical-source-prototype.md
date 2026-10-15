@@ -185,3 +185,7 @@ held-call switches over the complete576-byte file/credential state. A fresh
 page-protection pair preserves every prior history and three executable objects.
 This repairs checked ABI composition, not missing source return semantics or
 live Linux routing; the initializer result remains unobserved.
+
+## A late diagnostic caller bypassed address-packet lowering, October 15
+
+The [read-slice differential/CSV](../../experiments/v-verifier/READ-SLICES-BEFORE-CAPTURES-20261015.md) initially links a source `qstr *` caller after the actual callee has changed to a one-address-word packet. Both LLVM arguments spell `ptr`, so that diagnostic loads but mismatches1,026 of4,096 native results. Compiling the actual caller and original callee together through the existing ABI pass restores all4,096 matches; the old-pipeline control still rejects without execution. The seed also needs the saved kernel module’s two-byte `wchar_size` (`-fshort-wchar`) to link. Both the module-flag refusal and executed interface mismatch remain under `results/v-scalar-read-slices-20261015/differential/`; neither receives passing-test credit.

@@ -51,6 +51,8 @@ and callee. This preserves read-only address bits; it supplies no writable
 pointer, field lifetime or rbtree parent provenance. Raw:
 `results/v-read-before-loop-20261013/`; containing WK delta remains pending.
 
+The [October 15 read-slice comparison/CSV](../../experiments/v-verifier/READ-SLICES-BEFORE-CAPTURES-20261015.md) finds the related loaded-field graph lost before callbacks. Earlier argument-packet lowering alone does not close those reads. Moving the existing C++ read pass ahead of capture gains three of65 scalar failures in a complete matched KVM scope; reversing its selected reads restores all67 original/support IR bodies exactly. No incoming memory requirement or stored-pointer lifetime is promoted. Both trusted-frame walk regressions remain rejected; this ordering supplies no typed frame producer. Raw: `results/v-scalar-read-slices-20261015/`.
+
 The same rule also repairs the read-only map-metadata caller interface before
 nominal BTF recovery selects a 320-byte callee contract against its caller's
 zero-sized untrusted memory. All five real bodies admit in the paired scoped
