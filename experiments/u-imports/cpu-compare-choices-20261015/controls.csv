@@ -1,0 +1,4 @@
+control,cases,result
+finite CPU compare compiler,32,"pass: payload/source offsets, all four widths, bounded PHI/mask choices, constant identity, invalid bounds and missing bindings"
+existing GS compare compiler,20,"pass: existing fields, flags, excluded instructions and repeated-pass identity"
+actual original group,2,compile 0 to 2; both KVM loads refuse; original bodies executed zero

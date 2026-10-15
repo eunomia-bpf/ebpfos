@@ -1,0 +1,5 @@
+id,function,arm,compiled,stage,body,load_rc,instruction,message,processed,object_sha256,authority_sha256
+2718,try_release_thread_stack_to_cache,before,False,assembly-requirements,not_compiled,,,segmented opcode=CMPXCHG64rm; typed CPU/context storage binding required,,,
+2718,try_release_thread_stack_to_cache,after,True,compiled,rejected,-13,29,pointer store: stored value is not a BTF pointer,27,35bac49bd3d30a17966be01f1d7479894b5e7e5535bcbab4a3bb9aee0bcb14ea,672d55bf57718ea0c75c87a249445df4f9a32c17b3b5eb8bd1ca4864b094eb67
+2739,dup_task_struct,before,False,assembly-requirements,not_compiled,,,segmented opcode=CMPXCHG64rm; typed CPU/context storage binding required,,,
+2739,dup_task_struct,after,True,compiled,not_checked,-22,5,arg#0 fixed memory cannot erase typed write authority,5,52f023c3a54e96ee6fcb26f333b921432dc3f099c7ff7672758473bd0b4c5eff,616fa34fb657c73a5613b5bc6d90230db7553a78ff50ac1843fbc5d8eff8fd81

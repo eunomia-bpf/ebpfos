@@ -1,0 +1,7 @@
+id,function,btf_id,offset,size
+2718,try_release_thread_stack_to_cache,26211,81964,4
+2718,try_release_thread_stack_to_cache,26211,96976,8
+2718,try_release_thread_stack_to_cache,26211,96984,8
+2739,dup_task_struct,26211,81964,4
+2739,dup_task_struct,26211,96976,8
+2739,dup_task_struct,26211,96984,8

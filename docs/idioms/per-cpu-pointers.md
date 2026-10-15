@@ -83,6 +83,14 @@ without another load. Pointer exchanges remain outside this scalar rule.
 Original `mod_node_page_state` now compiles but its nullable entry argument
 still rejects before CPU storage. No annotation or read promotion is added.
 
+[Finite compare operands](../../experiments/u-imports/cpu-compare-choices-20261015/analysis.md)
+can dispatch a compiler-proved source index range to exact original-area
+offsets. The entire range must fit the source object; the sixteen-choice
+expansion limit changes no source loop bound. Each path executes the existing
+descriptor once and retains its ordinary load/store/type checks. Both current
+CPU-cache bodies compile; neither gains admission. Their remaining byte-memory
+input and typed writer-interface failures require checked source contracts.
+
 [Indexed original-global stores](../../experiments/u-imports/indexed-gs-stores-20261012.md)
 retain every source index. The constant symbol/field displacement goes into
 the existing GS MOV payload; its template operand retains only variable byte

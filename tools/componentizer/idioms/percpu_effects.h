@@ -348,11 +348,36 @@ inline Value *cpuNativeCompare(CallInst &source,Value *address,unsigned bits,
   unsigned id=koperation_data::descriptorId(*module,"percpu_area_cmpxchg"+std::to_string(bits));
   if (!id)return nullptr;
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
+  // A finite source index can select several exact descriptor payloads. The
+  // complete inferred range must fit the original object; an array declaration
+  // alone supplies no bound. Sixteen limits code expansion, never execution.
+  Value *index=nullptr;
+  SmallVector<std::pair<APInt,uint64_t>,16> choices;
+  if (field && !field->indices.empty()) {
+    if (field->indices.size()!=1)return nullptr;
+    auto [value,scale]=*field->indices.begin();
+    auto range=computeConstantRange(value,true).intersectWith(
+        ConstantRange::fromKnownBits(computeKnownBits(value,module->getDataLayout()),true),
+        ConstantRange::Signed);
+    if (range.isEmptySet())return nullptr;
+    auto first=range.getSignedMin().sextOrTrunc(128);
+    auto last=range.getSignedMax().sextOrTrunc(128);
+    if ((last-first).uge(16))return nullptr;
+    index=value;
+    for (auto n=first;n.sle(last);++n) {
+      auto offset=field->constant.sext(128)+scale.sext(128)*n;
+      if (offset.isNegative() || offset.getActiveBits()>64 ||
+          offset.getZExtValue()<field->first || offset.getZExtValue()>field->last)
+        return nullptr;
+      choices.emplace_back(n.sextOrTrunc(value->getType()->getIntegerBitWidth()),
+                           offset.getZExtValue());
+    }
+  }
   Value *root=nullptr;uint64_t offset=0;
   if (field) {
-    if (!field->indices.empty() || !cpuAreaBound(*field->global) ||
+    if (!cpuAreaBound(*field->global) ||
         !field->global->getMetadata("ebpfos.percpu.symbol") ||
-        field->first+cpuAreaNumber(*field->global,2)>0xffffff)return nullptr;
+        field->last+cpuAreaNumber(*field->global,2)>0xffffff)return nullptr;
     exposeCpuSymbol(*field->global);root=cpuTemplate(*field->global);
     offset=field->first+cpuAreaNumber(*field->global,2);
   } else {
@@ -361,16 +386,33 @@ inline Value *cpuNativeCompare(CallInst &source,Value *address,unsigned bits,
     root=operand->root;offset=operand->offset;
   }
   if (!root)return nullptr;
-  IRBuilder<> builder(&source);builder.SetCurrentDebugLocation(source.getDebugLoc());
-  auto *result=koperation_data::emitKoperation(builder,id,offset,
-      {root,builder.CreateZExtOrBitCast(desired,builder.getInt64Ty()),
-            builder.CreateZExtOrBitCast(expected,builder.getInt64Ty())},64,true,0,false,true,true);
-  auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
-  call->setMetadata("ebpfos.koperation.percpu-cmpxchg",MDNode::get(module->getContext(),{
-      ConstantAsMetadata::get(builder.getInt32(bits)),
-      ConstantAsMetadata::get(builder.getInt32(offset))}));
-  if (field)retainCpuEffectSource(*call,*field->global,field->first);
-  return result;
+  auto emit=[&](Instruction *point,uint64_t selected)->Value * {
+    IRBuilder<> builder(point);builder.SetCurrentDebugLocation(source.getDebugLoc());
+    auto *result=koperation_data::emitKoperation(builder,id,selected,
+        {root,builder.CreateZExtOrBitCast(desired,builder.getInt64Ty()),
+              builder.CreateZExtOrBitCast(expected,builder.getInt64Ty())},64,true,0,false,true,true);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(result)->getAggregateOperand());
+    call->setMetadata("ebpfos.koperation.percpu-cmpxchg",MDNode::get(module->getContext(),{
+        ConstantAsMetadata::get(builder.getInt32(bits)),
+        ConstantAsMetadata::get(builder.getInt32(selected))}));
+    if (field)retainCpuEffectSource(*call,*field->global,selected-cpuAreaNumber(*field->global,2));
+    return result;
+  };
+  if (!index)return emit(&source,offset);
+  std::function<Value *(unsigned,Instruction *)> dispatch;
+  dispatch=[&](unsigned n,Instruction *point)->Value * {
+    auto selected=choices[n].second+cpuAreaNumber(*field->global,2);
+    if (n+1==choices.size())return emit(point,selected);
+    IRBuilder<> builder(point);builder.SetCurrentDebugLocation(source.getDebugLoc());
+    auto *condition=builder.CreateICmpEQ(index,ConstantInt::get(index->getType(),choices[n].first));
+    Instruction *yes,*no;
+    SplitBlockAndInsertIfThenElse(condition,point,&yes,&no);
+    auto *left=emit(yes,selected),*right=dispatch(n+1,no);
+    auto *result=PHINode::Create(builder.getInt64Ty(),2,"cpu.compare.old",point);
+    result->addIncoming(left,yes->getParent());result->addIncoming(right,no->getParent());
+    return result;
+  };
+  return dispatch(0,&source);
 }
 
 // Keep GS selection and arithmetic at the source instruction. A source

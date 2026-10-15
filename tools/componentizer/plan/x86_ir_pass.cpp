@@ -8,6 +8,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Intrinsics.h"
 #include "llvm/IR/Metadata.h"
+#include "llvm/IR/ValueHandle.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
 #include "llvm/Analysis/ScalarEvolution.h"
@@ -1260,8 +1261,7 @@ struct Lower : PassInfoMixin<Lower> {
     std::set<Instruction *> pendingReloadWrites;
     // String stores and source-selected GS reads/RMW split blocks. Snapshot
     // source calls before changing the
-    // CFG; the following per-block instruction traversal must not cross a
-    // moved block's end iterator.
+    // CFG. Collect their source sites before the remaining instruction pass.
     SmallVector<CallInst *> stringStores;
     for (Function &F : M)
       for (Instruction &I : instructions(F))
@@ -1276,9 +1276,17 @@ struct Lower : PassInfoMixin<Lower> {
           (x86Source && asm_lifter::liftXadd(call,
               cast<InlineAsm>(call->getCalledOperand())))) ++changed;
     SmallPtrSet<const Instruction *, 16> privateBitAccesses;
-    for (Function &F : M)
-      for (BasicBlock &B : F)
-        for (Instruction &I : make_early_inc_range(B)) {
+    for (Function &F : M) {
+      // Memory lowering can split a source block. Its remaining instructions
+      // then belong to another list, invalidating even an early-increment
+      // block iterator. Handles also track instructions erased by a preceding
+      // multi-instruction lowering.
+      SmallVector<WeakTrackingVH,128> sourceInstructions;
+      for (Instruction &instruction:instructions(F))sourceInstructions.emplace_back(&instruction);
+      for (auto &handle:sourceInstructions) {
+          auto *instruction=dyn_cast_or_null<Instruction>(handle);
+          if (!instruction)continue;
+          Instruction &I=*instruction;
           if (pendingReloadWrites.erase(&I)) {
             I.eraseFromParent();
             continue;
@@ -1371,6 +1379,7 @@ struct Lower : PassInfoMixin<Lower> {
           ++unmapped;
 
         }
+    }
     // The BPF backend has unsigned division, but no signed division. Express
     // the signed result with unsigned magnitudes so the generated arithmetic
     // remains visible to the ordinary verifier.
