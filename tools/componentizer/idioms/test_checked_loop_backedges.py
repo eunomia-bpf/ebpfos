@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Check source bounds, explicit loop escape and unchanged loop-carried SSA."""
+import argparse,json,os,re,subprocess
+from pathlib import Path
+
+SOURCE=r'''
+extern unsigned long next_word(unsigned long);
+extern volatile unsigned long flag;
+unsigned long fixed(unsigned long x) { for(unsigned i=0;i<7;i++)x=next_word(x);return x; }
+unsigned long ranged(unsigned n,unsigned long x) { if(n>16)return x;for(unsigned i=0;i<n;i++)x=next_word(x);return x; }
+unsigned long retry(unsigned long x) { while(flag)x=next_word(x);return x; }
+unsigned long walk(unsigned long x) { while(x)x=next_word(x);return x; }
+unsigned long nested(unsigned long x) { while(x){for(unsigned i=0;i<3;i++)x=next_word(x);if(flag)break;}return x; }
+unsigned long two(unsigned long x) { while(x)x=next_word(x);while(flag)x=next_word(x);return x; }
+unsigned long multiple(unsigned long x) { for(;;){x=next_word(x);if(!x)return x;if(x&1)continue;x=next_word(x);} }
+unsigned long no_loop(unsigned long x) { return next_word(x); }
+'''
+
+def main():
+ p=argparse.ArgumentParser(__doc__)
+ for name in ('plugin','bindings','image','out'):p.add_argument('--'+name,type=Path,required=True)
+ a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[];env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
+ def run(name,args):
+  args=list(map(str,args));r=subprocess.run(args,env=env,capture_output=True,text=True);commands.append(dict(argv=args,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands));(a.out/(name+'.log')).write_text(r.stdout+r.stderr);r.check_returncode();return r
+ (a.out/'source.c').write_text(SOURCE)
+ run('compile',['clang-18','-O1','-g','-fno-unroll-loops','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
+ run('bind',['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-passes=ebpfos-koperation-bindings,verify',a.out/'source.bc','-o',a.out/'bound.bc'])
+ run('before',['llvm-dis-18',a.out/'bound.bc','-o',a.out/'before.ll'])
+ for name,source in [('after','bound.bc'),('again','after.bc')]:
+  run(name,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,verify',a.out/source,'-o',a.out/(name+'.bc')])
+  run(name+'-dis',['llvm-dis-18',a.out/(name+'.bc'),'-o',a.out/(name+'.ll')])
+ texts={n:(a.out/(n+'.ll')).read_text()for n in ('before','after','again')}
+ def body(text,name):return re.sub(r'!\d+', '!N', text.split('@'+name+'(',1)[1].split('\n}',1)[0])
+ checks=[]
+ for name in ('fixed','ranged','no_loop'):
+  assert body(texts['before'],name)==body(texts['after'],name),name
+  checks.append(dict(case='proven-or-acyclic-'+name,passed=True))
+ for name in ('retry','walk','nested','two','multiple'):
+  b=body(texts['after'],name);assert 'callbr void asm sideeffect' in b and 'loop.exhausted' in b and 'unreachable' in b,name
+  assert 'alloca ' not in b and 'bpf_iter_' not in b and '__ebpfos_loop' not in b,name
+  checks.append(dict(case='whole-loop-register-SSA-'+name,passed=True))
+ assert 'edges=0'not in (a.out/'again.log').read_text()
+ assert (a.out/'again.log').read_text().strip().endswith('total=0 source_proved=2')
+ assert texts['after'].split('\n',1)[1]==texts['again'].split('\n',1)[1]
+ checks.append(dict(case='idempotent',passed=True))
+ # An unsigned OR upper test bounds its no-wrap source induction. Without
+ # that source promise a wrapping counter must still get an explicit escape.
+ for mode,flag in [('rank','nuw'),('wrapping','')]:
+  ir=f"""declare i64 @next_word(i64)
+  define i64 @or_{mode}(i64 %x) {{
+  entry:
+   br label %loop
+  loop:
+   %i=phi i64 [0,%entry],[%next,%loop]
+   %v=phi i64 [%x,%entry],[%word,%loop]
+   %word=call i64 @next_word(i64 %v)
+   %next=add {flag} i64 %i,1
+   %both=or i64 %word,%next
+   %exit=icmp ugt i64 %both,7
+   br i1 %exit,label %done,label %loop
+  done:
+   ret i64 %word
+  }}
+  """
+  (a.out/(mode+'.ll')).write_text(ir)
+  run(mode+'-bind',['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-passes=ebpfos-koperation-bindings,verify',a.out/(mode+'.ll'),'-o',a.out/(mode+'.bc')])
+  run(mode,['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-checked-loop-backedges,verify','-S',a.out/(mode+'.bc'),'-o',a.out/(mode+'-after.ll')])
+  text=(a.out/(mode+'-after.ll')).read_text()
+  assert ('callbr void asm sideeffect' in text)==(mode=='wrapping'),mode
+  checks.append(dict(case='source-OR-upper-bound-'+mode,passed=True))
+ (a.out/'checks.json').write_text(json.dumps(checks));print(json.dumps(dict(checks=len(checks),passed=len(checks))))
+if __name__=='__main__':main()

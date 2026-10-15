@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Express compiler-proven constant loop counts with an independent scalar IV.
+#include "checked_loop_backedges.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -138,6 +139,9 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-checked-loop-backedges") {
+        passes.addPass(ebpfos::CheckedLoopBackedges()); return true;
+      }
       if (name=="ebpfos-source-loop-iterators") {
         passes.addPass(ebpfos::SourceLoopIterators()); return true;
       }

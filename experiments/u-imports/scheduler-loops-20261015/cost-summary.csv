@@ -1,0 +1,5 @@
+iterations,pairs,before_median_ns,after_median_ns,paired_added_median_ns,copy_added_min_ns,copy_added_max_ns,exhausted,scope
+16,21,21.99609375,35.5546875,13.40234375,13.28125,13.9453125,0,diagnostic register loop; not scheduler existing callers
+32,21,49.5390625,69.5078125,19.69140625,19.37890625,20.28125,0,diagnostic register loop; not scheduler existing callers
+64,21,118.62109375,143.46875,24.53515625,21.29296875,25.82421875,0,diagnostic register loop; not scheduler existing callers
+128,21,258.109375,279.24609375,21.1328125,20.90234375,21.1796875,0,diagnostic register loop; not scheduler existing callers

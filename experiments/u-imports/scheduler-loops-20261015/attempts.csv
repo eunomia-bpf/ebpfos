@@ -1,0 +1,9 @@
+phase,result,raw
+early-budget-emission,9 candidate source-x86 requirement refusals; zero loads,initial-assembly-refusal/
+first-short-escape,8 advanced/admitted;2 controls retained;20 KVM loads;superseded by long trampoline,first-loaded/
+final-long-escape,8 advanced/admitted;2 controls retained;20 KVM loads,group-phase/
+socket-auto-type,missing BPF program type; no execution,cost/
+socket-explicit-type,load EINVAL; no execution,cost-final/
+socket-type-diagnostic,load EINVAL with retained BTF log; no execution,cost-logged/
+syscall-8192,8193-jump complexity rejection; no execution; no budget raised,cost-syscall/
+syscall-256,168 aggregate oracle matches;43008 calls;zero exhaustion,cost-256/

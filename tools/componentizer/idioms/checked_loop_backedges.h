@@ -1,0 +1,120 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../btf_image.h"
+#include "../plan/koperation_binding.h"
+#include "../plan/asm_terminal_trap.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/IR/InlineAsm.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
+
+namespace ebpfos {
+// Preserve source-proved bounds and whole-function register state. Unknown
+// backedges get the stock timed escape, with an explicit terminal failure;
+// they acquire no fabricated source bound or resumable state.
+struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
+  // A nearby escape trampoline uses stock JMP32 JA for the distant failure
+  // target. Never truncate a forward label to a signed sixteen-bit offset.
+  static constexpr const char *assembly =
+      "1:.byte 0xe5,0,1,0; .long 0\n"
+      ".byte 0x05,0,1,0; .long 0\n"
+      ".byte 0x06,0,0,0; .long (${0:l} - 1b - 24) / 8";
+  static bool guarded(llvm::BasicBlock *latch) {
+    using namespace llvm;
+    if(latch->size()!=1)return false;
+    auto *gate=latch->getSinglePredecessor();
+    auto *branch=gate ? dyn_cast<CallBrInst>(gate->getTerminator()) : nullptr;
+    auto *operation=branch ? dyn_cast<InlineAsm>(branch->getCalledOperand()) : nullptr;
+    return operation && operation->getAsmString()==assembly &&
+        operation->getConstraintString()=="!i" && operation->hasSideEffects() &&
+        branch->getDefaultDest()==latch && branch->getNumIndirectDests()==1;
+  }
+  // A source unsigned upper test on an OR also bounds each operand.
+  // Keep an existing no-wrap induction whole when SCEV cannot recover that
+  // relation through the combined bitmap/counter condition. Add no counter.
+  static bool sourceRank(llvm::Loop &loop) {
+    using namespace llvm;
+    auto *latch=loop.getLoopLatch();
+    auto *branch=latch ? dyn_cast<BranchInst>(latch->getTerminator()) : nullptr;
+    if(!branch || !branch->isConditional())return false;
+    unsigned continuing=branch->getSuccessor(0)==loop.getHeader() ? 0 : 1;
+    if(branch->getSuccessor(continuing)!=loop.getHeader() ||
+        loop.contains(branch->getSuccessor(1-continuing)))return false;
+    auto *comparison=dyn_cast<ICmpInst>(branch->getCondition());
+    auto *limit=comparison ? dyn_cast<ConstantInt>(comparison->getOperand(1)) : nullptr;
+    if(!limit || limit->isMinusOne())return false;
+    auto predicate=continuing ? comparison->getInversePredicate() : comparison->getPredicate();
+    if(predicate!=ICmpInst::ICMP_ULE && predicate!=ICmpInst::ICMP_ULT)return false;
+    SmallVector<Value *,4> values{comparison->getOperand(0)};
+    while(!values.empty()) {
+      auto *value=values.pop_back_val();auto *operation=dyn_cast<BinaryOperator>(value);
+      if(operation && operation->getOpcode()==Instruction::Or) {
+        values.push_back(operation->getOperand(0));values.push_back(operation->getOperand(1));continue;
+      }
+      if(!operation || operation->getOpcode()!=Instruction::Add || !operation->hasNoUnsignedWrap())continue;
+      auto *step=dyn_cast<ConstantInt>(operation->getOperand(1));
+      auto *phi=dyn_cast<PHINode>(operation->getOperand(0));
+      if(!step || step->isZero() || !phi || phi->getParent()!=loop.getHeader() ||
+          phi->getNumIncomingValues()!=2 || phi->getIncomingValueForBlock(latch)!=operation)continue;
+      unsigned outside=phi->getIncomingBlock(0)==latch ? 1 : 0;
+      if(!loop.contains(phi->getIncomingBlock(outside)) &&
+          isa<ConstantInt>(phi->getIncomingValue(outside)))return true;
+    }
+    return false;
+  }
+  llvm::PreservedAnalyses run(llvm::Module &module,llvm::ModuleAnalysisManager &analyses) {
+    using namespace llvm;
+    auto &functions=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
+    unsigned checked=0,proved=0;
+    for(Function &function:module)if(!function.isDeclaration()) {
+      auto &loops=functions.getResult<LoopAnalysis>(function);
+      auto &evolution=functions.getResult<ScalarEvolutionAnalysis>(function);
+      SmallVector<std::pair<BasicBlock *,BasicBlock *>,8> edges;
+      for(Loop *loop:loops.getLoopsInPreorder()) {
+        // Only a concrete source proof qualifies. Neither mustprogress nor
+        // a guessed workload limit says how many source iterations execute.
+        if(isa<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop)) || sourceRank(*loop)) {
+          ++proved;continue;
+        }
+        SmallVector<BasicBlock *,4> latches;loop->getLoopLatches(latches);
+        for(BasicBlock *latch:latches)
+          if(!guarded(latch))edges.push_back({latch,loop->getHeader()});
+      }
+      if(edges.empty())continue;
+      const char *path=std::getenv("EBPFOS_TYPE_BTF");
+      if(!path || !module.getNamedMetadata("ebpfos.koperation.bindings"))
+        report_fatal_error("checked loop backedges require matching-image bindings");
+      BTF image(path);
+      unsigned abort=koperation_data::descriptorId(module,"ud2_terminal");
+      auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
+      if(!abort || ids.size()!=1 || ids.front()!=abort)
+        report_fatal_error("checked loop backedges require existing terminal UD2");
+      auto *failed=BasicBlock::Create(module.getContext(),"loop.exhausted",&function);
+      IRBuilder<> builder(failed);asm_lifter::emitTerminalTrap(builder,abort);
+      builder.CreateUnreachable();
+      for(auto [latch,header]:edges) {
+        auto *gate=SplitEdge(latch,header);
+        if(!gate)report_fatal_error("cannot split checked loop backedge");
+        gate->setName("loop.backedge");
+        auto *normal=BasicBlock::Create(module.getContext(),"loop.continue",&function,header);
+        builder.SetInsertPoint(normal);builder.CreateBr(header);
+        header->replacePhiUsesWith(gate,normal);
+        auto *old=gate->getTerminator();builder.SetInsertPoint(old);
+        builder.SetCurrentDebugLocation(latch->getTerminator()->getDebugLoc());
+        auto *type=FunctionType::get(builder.getVoidTy(),false);
+        auto *operation=InlineAsm::get(type,assembly,"!i",true);
+        builder.CreateCallBr(type,operation,normal,{failed});old->eraseFromParent();
+        ++checked;
+      }
+      for(auto attribute:{Attribute::Memory,Attribute::NoSync,Attribute::NoFree,
+                          Attribute::WillReturn,Attribute::MustProgress})
+        function.removeFnAttr(attribute);
+      functions.invalidate(function,PreservedAnalyses::none());
+      errs()<<"checked_loop_backedges "<<function.getName()<<" edges="<<edges.size()<<'\n';
+    }
+    errs()<<"checked_loop_backedges total="<<checked<<" source_proved="<<proved<<'\n';
+    return checked ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+  }
+};
+} // namespace ebpfos

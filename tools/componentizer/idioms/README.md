@@ -10,6 +10,17 @@ old word. Retry effects, unrelated aggregate uses, incompatible ordering and
 unknown memory domains refuse. Permissions and bounds still belong to the
 verifier. [Product controls and CSVs](../../../experiments/u-imports/atomic-retry-20261011.md).
 
+## Checked whole-function loops
+
+`ebpfos-checked-loop-backedges` preserves concrete source-derived bounds and
+checks remaining natural backedges with stock `may_goto`. An unproved escape
+terminates through the image's existing UD2 binding. Source exits and PHIs
+stay in the same function; no saved iteration state or split callback is
+introduced. Emit this after source-x86 assembly requirements. A nearby stock
+long-jump trampoline keeps distant failure labels exact. The [scheduler group
+and isolated cost](../../../experiments/u-imports/scheduler-loops-20261015/analysis.md)
+retain proof controls, final KVM loads and the actual measurement limits.
+
 ## Typed field authority
 
 `field_write_table.cpp` emits named source write sets and conservative

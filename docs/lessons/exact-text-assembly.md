@@ -133,3 +133,15 @@ it aborts with `unable to write nop sequence of 7 bytes`. Source-reference
 inspection does not discharge assembly lowering. That case now checks only
 unchanged source IR; separate assembly-free cases check native FUNC BTF and
 call relocations. The initial failure remains in the compressed evidence.
+
+The [scheduler loop check/CSVs](../../experiments/u-imports/scheduler-loops-20261015/analysis.md)
+initially emitted stock BPF `may_goto` before `p-x86-require-lowered`; nine
+candidates then correctly refused with `MC instruction parse failed` because
+that check still interprets unclassified assembly as source x86. The final
+compiler emits its BPF escape after the unchanged source-assembly check.
+Twenty final KVM loads admit the complete eight-function loop group and retain
+two controls. A separate40,000-instruction MC check uses a32-bit escape
+trampoline rather than truncating a16-bit displacement. Neither phase order
+nor the emitted opcode grants a bound, pointer fact or verifier exemption.
+Raw failed preparation and both loaded candidates remain in
+`results/u-scheduler-loop-bounds-20261015/`.

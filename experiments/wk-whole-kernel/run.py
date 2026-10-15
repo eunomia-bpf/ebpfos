@@ -523,6 +523,9 @@ def stages(build, source, work):
         *optimizer_stages(),
         ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers', *null_checks], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,'+checked_uses+'verify'),
         ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
+        # Emit stock BPF escapes after source-x86 checks and proven loop
+        # bounds. Preserve whole-function state; unknown loops fail explicitly.
+        *([('loop-checks', ['loop-counts'], 'ebpfos-checked-loop-backedges,verify')] if KERNEL_BUILD else []),
     ]
 
 
