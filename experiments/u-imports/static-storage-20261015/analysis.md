@@ -23,3 +23,5 @@ The old BusyBox pair is not rerun: `pcpu_next_md_free_region` last admits; `pcpu
 Raw `results/u-static-storage-20261015/` retains source/encoder identities, complete failed/final preparation logs, scoped IR/object/table receipts, image/type comparisons and all KVM serial, command, output, verifier and load artifacts. Work uses a phase directory inside the existing U image tree, below2GB, while both earlier images stay untouched. The complete phase is archived and checked before its intermediates are retired after publication.
 
 The checked build archive is SHA `91643d319d48adfaca086be5ca0291b1f16694572119fa1b11faa45f1e8e3424`,235349859 bytes. All815 members match live hashes/symlink targets; it retains467599781 regular phase bytes and the actual before image/boot. [Archive receipt](archive.csv).
+
+After result `614dc6313` was pushed, all815 archive members and813 live build members were verified again. The complete phase directory is deleted (467599781 regular bytes); both retained images pass their unchanged hash checks before and after deletion. Raw evidence and borrowed files remain untouched. [Retirement receipt](retirement.csv).
