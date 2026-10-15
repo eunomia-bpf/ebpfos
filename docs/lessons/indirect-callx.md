@@ -668,3 +668,17 @@ covering119 sites in all95 WK indirect failures. Preserve explicit original-body
 exclusions and contracts; source-class lowering is not admission. Both actual
 images retain nine incompatible reference graphs. No full/module batch or KVM
 ran; WK must rebuild preparation.
+
+
+The [call-ABI alternative rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALL-ABI-ALTERNATIVES-20261015.md)
+separates overlapping field alternatives from independent declarations. A real
+call's argument/result ABI excludes an impossible union-field signature; it
+cannot choose between complete pointee graphs with the same register shape.
+Require every independent whole-value/object fact, then the unchanged complete
+L1 target check. The six remaining signature sites advance1, retaining two
+same-ABI conflicts and three missing container views. All1,438 scoped prototype
+results preserve prior IDs;38 new and3,123 prior LLVM controls pass. This is
+source/LLVM evidence only, with P registration and WK admissions pending.
+The initial site-derived selection omitted53 address-only functions; original
+function manifests restore the complete1,006-source/159-scheduler scope.
+Raw: `results/sc-call-alternatives-20261015/evidence.tar.gz`.

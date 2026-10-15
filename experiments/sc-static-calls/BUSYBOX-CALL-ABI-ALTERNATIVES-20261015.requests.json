@@ -1,0 +1,14 @@
+{
+  "checked_status": true,
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 11429,
+      "result": "void"
+    }
+  ],
+  "references": []
+}

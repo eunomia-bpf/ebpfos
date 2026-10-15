@@ -123,6 +123,15 @@ struct CheckedPrototypeValues {
     }
     result.erase(0);return result;
   }
+  bool callABI(CallBase *call,unsigned id) {
+    auto *prototype=source.btf.type(id);
+    if(!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=call->arg_size() ||
+       !abiType(source.btf,call->getType(),prototype->type))return false;
+    for(unsigned i=0;i<call->arg_size();++i)
+      if(!btf_params(prototype)[i].type ||
+         !abiType(source.btf,call->getArgOperand(i)->getType(),btf_params(prototype)[i].type))return false;
+    return true;
+  }
   bool local(Value *value,Instruction *use,std::set<unsigned> &candidates,std::set<unsigned> &preferred) {
     candidates=objects(value,use);
     auto projected=objects(value,use,0,true);
@@ -144,6 +153,18 @@ struct CheckedPrototypeValues {
     std::set<unsigned> whole,fields;
     if(!collect(debugPointers.get(value,use,0,true,false),whole) ||
        !collect(debugPointers.get(value,use,0,false,true),fields))return false;
+    // Overlapping fields describe alternative source signatures. The actual
+    // call instruction constrains their argument/result ABI; it cannot choose
+    // between different complete pointee graphs with the same register shape.
+    // Independent whole-value/object declarations remain mandatory below.
+    // The emitted L1 dispatch still checks the target's complete prototype.
+    if(auto *call=dyn_cast<CallBase>(use);call && !call->getFunctionType()->isVarArg() &&
+       value->stripPointerCastsAndAliases()==call->getCalledOperand()->stripPointerCastsAndAliases() &&
+       fields.size()>1) {
+      for(auto it=fields.begin();it!=fields.end();)
+        if(!callABI(call,*it))it=fields.erase(it);else ++it;
+      if(fields.empty())return false;
+    }
     if(!whole.empty() && !fields.empty()) {
       std::set<unsigned> compatible;
       for(unsigned field:fields) {
@@ -229,9 +250,7 @@ struct CheckedPrototypeValues {
     unsigned selected=0;
     for(unsigned id:candidates) {
       auto *p=source.btf.type(id);
-      if(!p || !btf_is_func_proto(p) || btf_vlen(p)!=call->arg_size() || !abiType(source.btf,call->getType(),p->type))return 0;
-      for(unsigned i=0;i<call->arg_size();++i)
-        if(!btf_params(p)[i].type || !abiType(source.btf,call->getArgOperand(i)->getType(),btf_params(p)[i].type))return 0;
+      if(!callABI(call,id))return 0;
       if(selected) {
         std::set<std::pair<unsigned,unsigned>> seen;
         if(!source.btf.sameGraph(selected,id,seen))return 0;

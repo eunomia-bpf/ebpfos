@@ -15,7 +15,8 @@ int main(int argc,char **argv) {
   bool requireAffine=argc==6 && StringRef(argv[5])=="require-affine";
   bool requireFragment=argc==6 && StringRef(argv[5])=="require-fragment";
   bool requireSymbol=argc==6 && StringRef(argv[5])=="require-symbol";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol)return 2;
+  bool requireAlternatives=argc==6 && StringRef(argv[5])=="require-alternatives";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -51,6 +52,7 @@ int main(int argc,char **argv) {
   unsigned affineGroups=0,displacementRefusals=0,unseededCycles=0;
   unsigned fragmentGroups=0,invalidFragments=0,fragmentConflicts=0;
   unsigned symbolGroups=0,symbolRefusals=0,lazyPreserved=0;
+  unsigned alternativeGroups=0,independentABIConflicts=0,alternativeConflicts=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -65,6 +67,21 @@ int main(int argc,char **argv) {
     for(auto &arg:f->args())require(before[arg.getArgNo()]==source.objectType(&arg));
     require(!source.sourceCallPrototype(call,0));
     auto row=source.site(call);row["prototype"]=proto;rows.push_back(std::move(row));
+    if(requireAlternatives) {
+      stage="call ABI constrains field alternatives";unsigned incompatible=0;
+      for(auto *type:values.debugPointers.get(call->getCalledOperand(),call,0,false,true))
+        for(unsigned id:values.description(type))if(!values.callABI(call,id))incompatible=id;
+      require(incompatible);++alternativeGroups;
+      DIBuilder debug(*module,true);auto *file=debug.createFile("checked_alternatives.c","test");
+      ebpfos::DebugTypes descriptions(values.types(),debug,file,true);
+      auto *signature=descriptions.get(incompatible);require(signature && descriptions.supported);
+      auto *variable=debug.createAutoVariable(f->getSubprogram(),"independent_callback",file,1,
+        debug.createPointerType(signature,64));
+      auto *declaration=debug.insertDbgValueIntrinsic(call->getCalledOperand(),variable,debug.createExpression(),
+        DILocation::get(c,1,0,f->getSubprogram()),call);
+      CheckedPrototypeValues contradictory(source);require(!contradictory.get(call));++independentABIConflicts;
+      declaration->eraseFromParent();debug.finalize();
+    }
     if(requireWhole) {
       stage="missing whole-value constraint";
       int64_t targetAt=0;auto *base=GetPointerBaseWithConstantOffset(call->getCalledOperand(),targetAt,module->getDataLayout());
@@ -348,6 +365,19 @@ int main(int argc,char **argv) {
       CheckedPrototypeValues conflicting(source);require(!conflicting.get(call));++conflicts;
       sameABIConflicts+=sameABI;
       injected->eraseFromParent();
+      if(requireAlternatives) {
+        stage="same-ABI conflicting field alternative";
+        auto *load=dyn_cast<LoadInst>(target->stripPointerCastsAndAliases());require(load && sameABI);
+        auto *member=debug.createMemberType(f->getSubprogram(),"other_callback",file,1,64,64,0,
+          DINode::FlagZero,debug.createPointerType(signature,64));
+        auto *record=debug.createUnionType(f->getSubprogram(),"conflicting_alternative",file,1,64,64,
+          DINode::FlagZero,debug.getOrCreateArray({member}));
+        auto *variable=debug.createAutoVariable(f->getSubprogram(),"other_cell",file,1,debug.createPointerType(record,64));
+        auto *declaration=debug.insertDbgValueIntrinsic(load->getPointerOperand(),variable,debug.createExpression(),
+          DILocation::get(c,1,0,f->getSubprogram()),load);
+        CheckedPrototypeValues contradictory(source);require(!contradictory.get(call));++alternativeConflicts;
+        declaration->eraseFromParent();
+      }
       if(requireFragment) {
         stage="same-ABI conflicting global fragment";
         auto *load=dyn_cast<LoadInst>(target->stripPointerCastsAndAliases());
@@ -461,6 +491,9 @@ int main(int argc,char **argv) {
     {"unseeded_cycle_refusals",unseededCycles},
     {"lazy_symbol_groups",symbolGroups},{"lazy_symbol_bodies_unmaterialized",lazyPreserved},
     {"invalid_source_symbols_refused",symbolRefusals},
+    {"call_abi_alternative_groups",alternativeGroups},
+    {"independent_incompatible_abi_declarations_refused",independentABIConflicts},
+    {"same_abi_field_alternatives_refused",alternativeConflicts},
     {"global_fragment_groups",fragmentGroups},{"invalid_global_fragments_refused",invalidFragments},
     {"conflicting_global_fragments_refused",fragmentConflicts},
     {"erased_without_whole_declarations_refused",erased},
