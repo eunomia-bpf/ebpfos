@@ -18,6 +18,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <fstream>
+#include <optional>
 
 using namespace llvm;
 
@@ -110,6 +111,68 @@ static bool registerType(DIType *source, Type *physical) {
        (physical->isIntegerTy(1) && basic->getEncoding() == dwarf::DW_ATE_boolean));
 }
 
+struct RecordField { DIType *type; uint64_t offset, width; };
+// Project only complete, ordinary value records. Each leaf remains a typed
+// pointer or a same-width integer; unions, padding and field contracts need
+// their own representation rather than an integer encoding of an address.
+static bool recordFields(DIType *type, SmallVectorImpl<RecordField> &fields,
+                         uint64_t base, std::set<DIType *> &active) {
+  if (!type || !active.insert(type).second) return false;
+  auto done = [&](bool okay) { active.erase(type); return okay; };
+  if (auto *alias = dyn_cast<DIDerivedType>(type)) {
+    if (!alias->getAnnotations().empty()) return done(false);
+    auto tag = alias->getTag();
+    if (tag == dwarf::DW_TAG_typedef || tag == dwarf::DW_TAG_const_type ||
+        tag == dwarf::DW_TAG_volatile_type || tag == dwarf::DW_TAG_restrict_type)
+      return done(recordFields(alias->getBaseType(), fields, base, active));
+    if (tag != dwarf::DW_TAG_pointer_type || alias->getSizeInBits() != 64)
+      return done(false);
+    fields.push_back({type, base, 64}); return done(true);
+  }
+  auto *record = dyn_cast<DICompositeType>(type);
+  if (!record) {
+    if (!scalar(type) || !type->getSizeInBits() || type->getSizeInBits() > 64)
+      return done(false);
+    fields.push_back({type, base, type->getSizeInBits()}); return done(true);
+  }
+  if (record->getTag() == dwarf::DW_TAG_enumeration_type) {
+    if (!record->getAnnotations().empty() || !record->getSizeInBits() || record->getSizeInBits() > 64)
+      return done(false);
+    fields.push_back({type, base, record->getSizeInBits()}); return done(true);
+  }
+  if (record->getTag() != dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+      !record->getAnnotations().empty() || !record->getSizeInBits() ||
+      record->getSizeInBits() > 128 || record->getElements().empty()) return done(false);
+  uint64_t end = 0;
+  for (auto *node : record->getElements()) {
+    auto *field = dyn_cast<DIDerivedType>(node);
+    if (!field || field->getTag() != dwarf::DW_TAG_member || field->isBitField() ||
+        field->isStaticMember() || !field->getAnnotations().empty() ||
+        field->getOffsetInBits() != end || !field->getSizeInBits() ||
+        !field->getBaseType() || field->getBaseType()->getSizeInBits() != field->getSizeInBits() ||
+        field->getSizeInBits() > record->getSizeInBits() - end ||
+        !recordFields(field->getBaseType(), fields, base + end, active)) return done(false);
+    end += field->getSizeInBits();
+  }
+  return done(end == record->getSizeInBits());
+}
+
+static SmallVector<RecordField, 4> recordFields(DIType *type) {
+  DIType *storage = type; std::set<DIType *> seen;
+  while (auto *alias = dyn_cast_or_null<DIDerivedType>(storage)) {
+    auto tag = alias->getTag();
+    if (!seen.insert(storage).second || !alias->getAnnotations().empty() ||
+        (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+         tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type)) return {};
+    storage = alias->getBaseType();
+  }
+  if (!isa_and_nonnull<DICompositeType>(storage) ||
+      storage->getTag() != dwarf::DW_TAG_structure_type) return {};
+  SmallVector<RecordField, 4> fields; seen.clear();
+  if (!recordFields(type, fields, 0, seen)) fields.clear();
+  return fields;
+}
+
 // A scalar-only C value record can be passed in one machine integer register.
 // Describe that actual optimized register at the native entry, without
 // reconstructing a record or erasing any pointer-valued member capability.
@@ -174,6 +237,12 @@ static bool scalarRecord(DIType *source, std::set<DIType *> &seen) {
 
 static DIType *physicalDescription(DIBuilder &debug, DIType *source, Type *physical, bool &adapted) {
   if (registerType(source, physical)) return source;
+  auto fields = recordFields(source);
+  if (physical->isPointerTy() && !physical->getPointerAddressSpace() &&
+      fields.size() == 1 && fields[0].offset == 0 &&
+      registerType(fields[0].type, physical)) {
+    adapted = true; return fields[0].type;
+  }
   DIType *storage = source;
   std::set<DIType *> qualifiers;
   while (auto *derived = dyn_cast_or_null<DIDerivedType>(storage)) {
@@ -263,6 +332,7 @@ int main(int argc, char **argv) {
     auto *scope = body->getSubprogram();
     SmallVector<DILocalVariable *, 8> variables(body->arg_size(), nullptr);
     SmallVector<uint64_t, 8> fragments(body->arg_size(), 0);
+    SmallVector<std::optional<RecordField>, 8> recordParts(body->arg_size());
     bool mapping = scope && scope->getType();
     if (mapping) for (Instruction &instruction : instructions(*body))
       if (auto *value = dyn_cast<DbgValueInst>(&instruction)) {
@@ -271,7 +341,22 @@ int main(int argc, char **argv) {
             value->getNumVariableLocationOps() != 1 || !value->getValue()) continue;
         auto *argument = dyn_cast<Argument>(value->getValue()); uint64_t mask = ~uint64_t(0);
         if (!value->getExpression()->getElements().empty()) {
-          if (!(argument && ebpfos::native_set::booleanDescription(*value, *argument)) &&
+          bool field = false;
+          auto fragment = value->getExpression()->getFragmentInfo();
+          if (argument && argument->getParent() == body && fragment &&
+              value->getExpression()->getNumElements() == 3 &&
+              native->getDataLayout().isLittleEndian() &&
+              native->getDataLayout().getPointerSizeInBits() == 64 &&
+              (!argument->getType()->isPointerTy() || !argument->getType()->getPointerAddressSpace()))
+            for (auto part : recordFields(variable->getType()))
+              if (part.offset == fragment->OffsetInBits && part.width == fragment->SizeInBits &&
+                  registerType(part.type, argument->getType())) {
+                auto &prior = recordParts[argument->getArgNo()];
+                if (prior && (prior->type != part.type || prior->offset != part.offset || prior->width != part.width))
+                  mapping = false;
+                prior = part; field = true;
+              }
+          if (!field && !(argument && ebpfos::native_set::booleanDescription(*value, *argument)) &&
               (!native->getDataLayout().isLittleEndian() || !registerFragment(*value, argument, mask))) continue;
         }
         if (!argument || argument->getParent() != body) continue;
@@ -282,13 +367,36 @@ int main(int argc, char **argv) {
       }
     auto signature = mapping ? scope->getType()->getTypeArray() : DITypeRefArray();
     std::set<unsigned> live;
+    std::map<unsigned, SmallVector<unsigned, 4>> split;
     SmallVector<Metadata *, 8> types;
     if (mapping && signature.size()) {
       types.push_back(signature[0]);
-      for (auto *variable : variables) {
-        if (!variable || variable->getArg() >= signature.size() ||
-            !live.insert(variable->getArg() - 1).second) { mapping = false; break; }
-        types.push_back(signature[variable->getArg()]);
+      for (unsigned i = 0; i < variables.size(); ++i) {
+        auto *variable = variables[i];
+        if (!variable || variable->getArg() >= signature.size()) { mapping = false; break; }
+        unsigned index = variable->getArg() - 1;
+        bool unique = live.insert(index).second;
+        if (recordParts[i]) {
+          if (!unique && !split.count(index)) mapping = false;
+          if (variable->getType() != signature[index + 1] || !variable->getAnnotations().empty())
+            mapping = false;
+          split[index].push_back(i);
+          types.push_back(recordParts[i]->type);
+        } else {
+          if (!unique || split.count(index)) mapping = false;
+          types.push_back(signature[index + 1]);
+        }
+      }
+      for (auto &[index, registers] : split) {
+        auto fields = recordFields(cast<DIType>(signature[index + 1]));
+        if (fields.size() != registers.size()) { mapping = false; continue; }
+        for (auto field : fields) {
+          unsigned count = 0;
+          for (unsigned reg : registers)
+            count += recordParts[reg]->type == field.type && recordParts[reg]->offset == field.offset &&
+                     recordParts[reg]->width == field.width;
+          if (count != 1) mapping = false;
+        }
       }
       for (Argument &argument : body->args()) if (argument.getType()->isIntegerTy()) {
         unsigned bits = argument.getType()->getIntegerBitWidth();
@@ -296,7 +404,7 @@ int main(int argc, char **argv) {
         mapping &= (fragments[argument.getArgNo()] & mask) == mask;
       }
     } else mapping = false;
-    bool dropped = mapping && signature.size() >= body->arg_size() + 1;
+    bool dropped = mapping;
     bool droppedPointer = false;
     if (dropped) for (unsigned i = 1; i < signature.size(); ++i) if (!live.count(i - 1)) {
       auto *type = dyn_cast_or_null<DIType>(signature[i]);
@@ -312,6 +420,8 @@ int main(int argc, char **argv) {
     for (Argument &arg : body->args()) abi &= registers(arg.getType());
     bool adapted = false;
     std::set<unsigned> adaptedArguments;
+    for (auto &[index, registers] : split) adaptedArguments.insert(index);
+    adapted |= !split.empty();
     if (mapping) {
       auto *result = physicalDescription(debug, dyn_cast_or_null<DIType>(types[0]), body->getReturnType(), adapted);
       abi &= body->getReturnType()->isVoidTy() || result;
@@ -331,7 +441,7 @@ int main(int argc, char **argv) {
     // Ordinary C bodies already have their complete source argument list;
     // only their scalar-record register description needs adaptation.
     if (body->getCallingConv() == CallingConv::C)
-      abi &= adapted && signature.size() == body->arg_size() + 1;
+      abi &= adapted && live.size() + 1 == signature.size();
     bool contracts = true;
     if (droppedPointer && (StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_ACQUIRE") ||
         StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_RELEASE"))) contracts = false;

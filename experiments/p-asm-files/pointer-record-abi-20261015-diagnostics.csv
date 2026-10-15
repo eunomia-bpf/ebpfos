@@ -1,0 +1,27 @@
+function,arm,host_native_import_rc,diagnostic,scope,admitted
+__timekeeping_advance,old,-6,native-set _printk: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__timekeeping_advance,new,-6,native-set _printk: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__x64_sys_brk,old,-6,native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__x64_sys_brk,new,-6,native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__x64_sys_execve,old,-6,native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__x64_sys_execve,new,-6,native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__zap_vma_range,old,-6,native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+__zap_vma_range,new,-6,native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+do_execveat_common,old,-6,native-set _printk: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+do_execveat_common,new,-6,native-set _printk: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+move_page_tables,old,-6,native-set can_align_down: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+move_page_tables,new,-6,native-set can_align_down: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+path_mount,old,-6,native-set _printk: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+path_mount,new,-6,native-set _printk: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+pcpu_block_update_hint_alloc,old,-6,native-set pcpu_block_refresh_hint: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+pcpu_block_update_hint_alloc,new,-6,native-set pcpu_block_refresh_hint: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+switch_mm_irqs_off,old,-6,native-set choose_new_asid: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+switch_mm_irqs_off,new,-6,native-set choose_new_asid: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+tlb_flush_mmu,old,-6,native-set release_pages: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+tlb_flush_mmu,new,-6,native-set release_pages: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+update_wall_time,old,-6,native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+update_wall_time,new,-6,native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+vm_area_free,old,-6,native-set kref_put: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+vm_area_free,new,-6,native-set kref_put: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+vm_brk_flags,old,-6,native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
+vm_brk_flags,new,-6,native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,selected raw canonical extraction; not WK prepared input,0
