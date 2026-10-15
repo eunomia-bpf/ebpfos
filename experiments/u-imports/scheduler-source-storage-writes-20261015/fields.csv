@@ -1,0 +1,15 @@
+function,btf_id,offset,size
+__initstub__kmod_core__1269_8858_migration_initearly,24576,0,8
+__initstub__kmod_core__1269_8858_migration_initearly,27547,158688,8
+cpu_curr_snapshot,27547,158368,4
+sched_cpu_starting,24576,0,8
+sched_cpu_starting,27547,158688,8
+__update_idle_core,61009,8,4
+dl_bw_visited,60723,112,8
+__dl_server_attach_root,27547,157968,8
+__dl_server_attach_root,60723,80,8
+dl_bw_manage,27547,157968,8
+dl_bw_manage,60723,80,8
+sched_clock_cpu,27547,150992,8
+cpufreq_remove_update_util_hook,27547,97136,8
+cpufreq_add_update_util_hook,27547,97136,8

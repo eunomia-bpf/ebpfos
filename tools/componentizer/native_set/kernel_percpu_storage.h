@@ -3,6 +3,7 @@
 #include "global_storage_views.h"
 #include "../idioms/percpu_symbol_types.h"
 #include "../idioms/percpu_effects.h"
+#include "../idioms/percpu_instance_expression.h"
 #include "llvm/IR/InstIterator.h"
 
 namespace ebpfos::native_set {
@@ -38,35 +39,8 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     if(auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
   unsigned changed=0;
   for(auto *address:addresses) {
-    if(address->getType()->getPointerAddressSpace())continue;
-    auto *sum=dyn_cast<BinaryOperator>(address->getOperand(0));
-    if(!sum || sum->getOpcode()!=Instruction::Add || !sum->getType()->isIntegerTy(64))continue;
-    LoadInst *load=nullptr;Value *templateAddress=nullptr;
-    for(unsigned side=0;side<2;++side) {
-      auto *candidate=dyn_cast<LoadInst>(sum->getOperand(side));
-      auto *cast=dyn_cast<Operator>(sum->getOperand(1-side));
-      if(candidate && cast && cast->getOpcode()==Instruction::PtrToInt) {
-        load=candidate;templateAddress=cast->getOperand(0);break;
-      }
-    }
-    if(!load || load->isVolatile() || load->isAtomic() || !load->getType()->isIntegerTy(64))continue;
-    auto *slot=dyn_cast<GEPOperator>(load->getPointerOperand());
-    auto *array=slot ? dyn_cast<ArrayType>(slot->getSourceElementType()):nullptr;
-    if(!slot || slot->getPointerOperand()!=offsets || !array ||
-        !array->getElementType()->isIntegerTy(64) || slot->getNumIndices()!=2)continue;
-    auto first=slot->idx_begin();auto *zero=dyn_cast<ConstantInt>(first->get());
-    if(!zero || !zero->isZero())continue;
-    Value *cpu=(++first)->get();
-    // The stock helper's CPU formal is u32. Preserve the original bits;
-    // never silently truncate an arbitrary 64-bit source index.
-    if(auto *extension=dyn_cast<CastInst>(cpu))
-      if((extension->getOpcode()==Instruction::SExt || extension->getOpcode()==Instruction::ZExt) &&
-          extension->getSrcTy()->isIntegerTy() && extension->getSrcTy()->getIntegerBitWidth()<=32)
-        cpu=extension->getOperand(0);
-    if(!cpu->getType()->isIntegerTy())continue;
-    if(cpu->getType()->getIntegerBitWidth()>32 &&
-        (cpu->getType()->getIntegerBitWidth()>64 ||
-         computeKnownBits(cpu,module.getDataLayout()).getMaxValue().getActiveBits()>32))continue;
+    auto source=ebpfos::cpuInstanceExpression(*address,offsets);if(!source)continue;
+    Value *cpu=source->cpu,*templateAddress=source->templateAddress;
     auto field=x86_effects::cpuFieldAddress(templateAddress,1,module.getDataLayout());
     Value *root=nullptr;uint64_t displacement=0;
     if(field && field->indices.empty() && x86_effects::cpuAreaBound(*field->global) &&

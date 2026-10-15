@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "percpu_symbol_types.h"
 #include "percpu_selection.h"
+#include "percpu_instance_expression.h"
 #include "percpu_store_footprint.h"
 #include "locked_bits_footprint.h"
 #include "atomic_memory_footprint.h"
@@ -20,6 +21,9 @@
 #include "../plan/asm_lifter.h"
 #include "../plan/mc_locked_bit_update.h"
 #include "../plan/mc_bit_update.h"
+#include "../native_set/global_storage_views.h"
+#include "../native_set/read_globals.h"
+#include "../native_set/static_data_identity.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Dominators.h"
@@ -540,15 +544,111 @@ static bool nativeArrayAt(const ebpfos::BTF &image,unsigned id,uint64_t offset,
 // L1 still proves the runtime bounds and checks each actual store. Unknown
 // extents and unknown scalar stepping grant nothing. Optimized scalar GEPs
 // may also join explicit source constants in a PHI/select; retain that set.
+// Bind the original source declaration to its actual allocated VAR, including
+// the field-at-zero representation used for scalar/pointer global storage.
+// This is used only for load-time write declarations, never writer facts.
+static const ebpfos::native_set::StaticDataIdentities &sourceStorageSymbols() {
+  static ebpfos::native_set::StaticDataIdentities symbols(Image.c_str());return symbols;
+}
+static unsigned sourceGlobalStorage(GlobalVariable &global,const ebpfos::BTF &image) {
+  if(!StorageTypes || (!global.hasDefinitiveInitializer() &&
+      !(global.isDeclaration() && global.hasExternalLinkage())) || global.isConstant() ||
+      global.isThreadLocal() || global.isExternallyInitialized() || global.getAddressSpace())return 0;
+  auto ids=image.find(BTF_KIND_VAR,global.getName());
+  if(ids.size()!=1 || StorageTypes->declarationTags.count(ids[0]))return 0;
+  auto *variable=image.type(ids[0]);unsigned storage=variable->type;
+  unsigned value=ebpfos::native_set::globalStorageValue(image.data,storage);
+  if(!value)value=storage;
+  if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN ||
+      !ebpfos::native_set::persistentGlobalVariables(*StorageTypes).contains(variable))return 0;
+  unsigned sourceType=value;
+  if(!x86_effects::matchesStorage(*StorageTypes,global.getValueType(),sourceType)) {
+    if(global.getSection()!=".ksyms" ||
+        !x86_effects::matchesStorage(*StorageTypes,global.getValueType(),storage))return 0;
+    sourceType=storage;
+  }
+  auto bytes=btf__resolve_size(image.data,value);
+  if(bytes<=0 || (btf_var(variable)->linkage==BTF_VAR_STATIC &&
+      !sourceStorageSymbols().contains(global.getName(),bytes)))return 0;
+  SmallVector<DIGlobalVariableExpression *,2> descriptions;
+  ebpfos::sourceGlobalDebug(global,descriptions);
+  if(descriptions.empty())return 0;
+  for(auto *source:descriptions)
+    if(source->getExpression()->getNumElements() ||
+        !source->getVariable()->getAnnotations().empty() ||
+        !ebpfos::objectParameterLayout(*StorageTypes,sourceType,
+            source->getVariable()->getType()))return 0;
+  return image.strip(storage);
+}
+static bool immutableCpuOffsets(GlobalVariable &global,const ebpfos::BTF &image) {
+  if(!sourceGlobalStorage(global,image))return false;
+  auto ids=image.find(BTF_KIND_VAR,global.getName());
+  auto *variable=image.type(ids.front());
+  for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
+    auto *section=image.type(id);
+    if(!btf_is_datasec(section) || !StringRef(image.name(id)).contains("ro_after_init"))continue;
+    for(unsigned n=0;n<btf_vlen(section);++n)
+      if(btf_var_secinfos(section)[n].type==ids.front())return true;
+  }
+  auto bytes=btf__resolve_size(image.data,variable->type);
+  return bytes>0 && sourceStorageSymbols().readonlyAfterInit(global.getName(),bytes);
+}
+// The lowering and this read-only analysis share the same source CPU selector.
+// Recover coordinates before lowering as well as after helper153/154 emission.
+// Neither the CPU index nor a loaded pointer acquires trust, bounds or a
+// non-null fact. The real selected pointer and value still need verification.
+static Binding sourceStorageBinding(Value *destination,const ebpfos::BTF &image,
+    const DataLayout &layout,SmallPtrSetImpl<Value *> &active) {
+  Binding result;result.unresolvedStorage=true;
+  if(!destination->getType()->isPointerTy() || destination->getType()->getPointerAddressSpace() ||
+      !active.insert(destination).second)return result;
+  Value *base=GetPointerBaseWithConstantOffset(destination,result.offset,layout);
+  if(result.offset<0) {active.erase(destination);return result;}
+  if(auto *global=dyn_cast<GlobalVariable>(base)) {
+    result.root=sourceGlobalStorage(*global,image);result.origin="source_global_storage";
+  } else if(auto *address=dyn_cast<IntToPtrInst>(base)) {
+    auto *offsets=address->getModule()->getGlobalVariable("__per_cpu_offset",true);
+    auto source=ebpfos::cpuInstanceExpression(*address,offsets);
+    if(source && immutableCpuOffsets(*offsets,image)) {
+      auto field=x86_effects::cpuFieldAddress(source->templateAddress,1,layout);
+      if(field && field->indices.empty())if(auto area=originalCpuArea(*field->global,image)) {
+        int64_t offset;
+        if(!__builtin_add_overflow(int64_t(area->second),int64_t(field->first),&offset) &&
+            !__builtin_add_overflow(result.offset,offset,&result.offset)) {
+          result.root=area->first;result.origin="source_percpu_storage";
+        }
+      }
+    }
+  } else if(auto *load=dyn_cast<LoadInst>(base);load && load->getType()->isPointerTy()) {
+    auto cell=sourceStorageBinding(load->getPointerOperand(),image,layout,active);
+    if(cell.root && cell.offset>=0) {
+      std::set<unsigned> path;
+      auto leaf=scalarLeaf(image,cell.root,cell.offset,layout.getPointerSize(0),path,true);
+      if(leaf.reason.empty()) {
+        result.root=image.strip(image.type(leaf.id)->type);
+        result.origin="source_loaded_storage";
+      }
+    }
+  }
+  if(result.root)result.reason="";
+  active.erase(destination);return result;
+}
 static std::vector<Binding> loadingBindings(Value *destination, Function &function,
     const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
   SmallPtrSet<Value *,32> active;
   auto exact=pointerBinding(destination,function,signature,image,active);
+  if(!exact.root && !bounded) {
+    active.clear();exact=sourceStorageBinding(destination,image,function.getParent()->getDataLayout(),active);
+  }
   if (exact.root)return {exact};
   auto *gep=dyn_cast<GEPOperator>(destination);
   if (!gep)return {};
   active.clear();
   auto base=pointerBinding(gep->getPointerOperand(),function,signature,image,active);
+  if(!base.root && !bounded) {
+    active.clear();base=sourceStorageBinding(gep->getPointerOperand(),image,
+        function.getParent()->getDataLayout(),active);
+  }
   if (!base.root || base.offset<0)return {};
   const auto &layout=function.getParent()->getDataLayout();
   Type *type=gep->getSourceElementType();
