@@ -1,0 +1,13 @@
+# Resume the scope with the killed-formal fix
+
+The failed `wk-busybox-open-scope-20261015T003254Z` scope resumes at committed compiler **`25490598d10fd972d9a9837232ebbd0da1e76bca`**, after its [reproduced SIGSEGV, repair and CSV](wk-killed-formal-preparation-20261015.md) are pushed. It had compiled **zero roots** and issued **zero KVM loads** before failing; no partial verdict is replaced. Initial identities, stage outputs, reader binary and traceback remain compressed under the same raw run’s `prepare-recovery/` directory.
+
+This coherent source snapshot includes U’s [source-unreachable exits/CSVs](../../../experiments/u-imports/unreachable-exits-20261015/analysis.md): the focused two-function group gained one admission with no losses, but WK acceptance is pending. The kernel image stays `c74a822dde65`, with four CPUs,4,096 MiB, unchanged configuration/budgets and the last audited `221552Z` real eBPF support. Completed P9 stages remain eligible by their actual consumed inputs/binaries; no cache is cleared and no whole-image batch is restarted.
+
+The tested metadata reader is pinned separately with its actual binary hash. All91 consumed source dependencies match the committed continuation exactly. Its repaired full preparation and21,625-row inventory pass, as does real `tk_setup_internals` extraction;26 host controls and five identical positive bitcodes are retained in the preceding analysis. Those diagnostics confer no verifier admission.
+
+The old observer and old waiting plan are retired. One new observer watches this resumed scope, and one replacement waiter directly names it as predecessor. The 5,635-ID image and declaration are unchanged; its compiler/reader are refreshed to the same fix. That next scope still requires the current run’s real audit, exact result push and build retirement. The sole full controller remains on its existing inputs.
+
+Latest completed scoped counts remain **704 compiled /91 own-body admitted /78 closure-complete**. Admission, closure and combined compiler/image deltas for both pending scopes remain unmeasured; no BusyBox replacement execution is claimed.
+
+Raw commands/PIDs and actual identities: `results/wk-busybox-open-scope-20261015T003254Z/resumed-launch.json.gz`; compressed failed-stage and replacement-plan evidence: `prepare-recovery/`. [Key continuation data](wk-killed-formal-continuation-20261015.csv). After exact pushed fix evidence and pinning the needed reader, all temporary diagnostic tools, source copies and intermediate prepared units under the scoped build’s `recovery/` were removed; `diagnostic-retirement.json.gz` records the bytes. Raw diagnosis remains compressed.
