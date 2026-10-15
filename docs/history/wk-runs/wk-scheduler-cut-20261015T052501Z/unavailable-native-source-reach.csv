@@ -1,0 +1,5 @@
+function,direct_callers,source_roots_reaching,reason,mechanism,owner,measured_admission_credit
+__switch_to_asm,1,36,no original BTF FUNC prototype (missing or inline-only),native context-switch assembly / original ABI,P / SC,0
+__register_sysctl_init,4,4,"not live executable code (data, zero extent, or init/exit lifetime)",native initialization lifetime / phase interface,P / RT,0
+__memblock_alloc_or_panic,1,3,"not live executable code (data, zero extent, or init/exit lifetime)",native initialization lifetime / phase interface,P / RT,0
+memblock_free,1,1,"not live executable code (data, zero extent, or init/exit lifetime)",native initialization lifetime / phase interface,P / RT,0

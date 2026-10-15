@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One three-arm scoped module-cut experiment, using the existing WK compiler."""
+"""Scoped whole-subsystem module cuts using the existing WK compiler."""
 import argparse
 from collections import Counter
 import csv
@@ -28,19 +28,21 @@ def table(path,fields,rows):
 
 def mechanism(cause):
     lower=cause.lower()
+    if 'switch_to' in lower or 'context-switch' in lower:
+        return 'native context-switch assembly','P / SC','register the smallest original assembly primitive with its actual ABI; keep scheduler logic eBPF'
     if 'indirect' in lower or 'function address' in lower:
         return 'checked indirect dispatch','SC','check actual callback/ops target BTF and native C ABI at the open boundary; preserve source receiver types'
-    if 'or_null' in lower or 'non-null' in lower or 'nonnull' in lower:
-        return 'NULL checks','V','retain original source NULL guards and nullable pointer transport; no invented guard'
+    if any(s in lower for s in ['or_null','non-null','nonnull','possibly null','null-check']):
+        return 'NULL checks','V','preserve source guards and nullable transport; require an explicit checked failure path at an unproved dereference'
     if any(s in lower for s in ['abi','prototype','native binding','native-boundary','argument register','stack arguments']):
         if 'write authority' not in lower:
             return 'ABI adapters','P / V','match the actual native prototype and retained source arguments; preserve contracts'
-    if any(s in lower for s in ['loop','jump','limit','stack']):
+    if 'stack' in lower and not any(s in lower for s in ['loop','jump']):
+        return 'ABI adapters / typed private frames','U / P','preserve original local state across checked frame interfaces within unchanged stack limits'
+    if any(s in lower for s in ['loop','jump','limit']):
         return 'source-bounded iteration','U','prove original iteration progress or preserve resumable source state; never raise verifier budgets'
     if any(s in lower for s in ['pointer','scalar','trusted','authority','ownership','global','unresolved extern']):
         return 'typed globals / checked argument transport','U / V','preserve typed Linux objects, field ownership, stored-value type and source lifetime'
-    if 'switch_to' in lower or 'context-switch' in lower:
-        return 'native context-switch assembly','P / SC','register the smallest original assembly primitive with its actual ABI; keep scheduler logic eBPF'
     if 'assembly' in lower:
         return 'hardware leaf boundary / ABI adapters','P / SC','use the smallest declared hardware primitive; keep surrounding driver logic eBPF'
     return 'needs diagnostic triage','WK','inspect the exact retained compiler/verifier stop before claiming a mechanism fixes it'
@@ -49,7 +51,7 @@ def mechanism(cause):
 def publish(args,completed):
     raw=args.raw;out=args.output;out.mkdir(parents=True,exist_ok=True)
     with args.members.open() as f:members=list(csv.DictReader(f))
-    counts=[];functions=[];groups=[];objects=[]
+    counts=[];functions=[];groups=[];objects=[];blockers=[];cut_audits=[]
     spec=importlib.util.spec_from_file_location('cut_audit',ROOT/'experiments/wk-busybox-open/publish_scoped.py')
     audit_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit_module)
     for label,module in MODULES:
@@ -68,6 +70,35 @@ def publish(args,completed):
         assert sum(row['admitted'] for row in rows)==result['admitted']
         assert {x['function'] for x in rows}==selected and len(rows)==len(selected)
         assert audit['complete_triplets']==result['ready'] and audit['own_body_evidence_matches']
+        outside=set(read(arm/'module-source-ownership.json.gz')['outside_or_unattributed'])
+        with Path('/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv').open() as stream:
+            outside.update(r['function'] for r in csv.DictReader(stream,delimiter='\t') if r['function'] not in selected)
+        illegal=[r['function'] for r in all_rows if r['compiled'] and not r.get('native_entry') and r['function'] in outside]
+        if illegal:raise ValueError('outside original body compiled inside strict cut: '+str(illegal))
+        from hub_checks import global_bodies
+        from subprograms import source_name
+        inspected=0
+        for obj in (arm/'load-objects').glob('*.o.gz'):
+            definitions={source_name(n) for n in global_bodies(gzip.decompress(obj.read_bytes()))}
+            if forbidden:=definitions&outside:raise ValueError('loaded outside original BPF bodies: '+str(sorted(forbidden)))
+            inspected+=1
+        cut_receipt=arm/'module-cut-audit.json.gz'
+        if (arm/'load-objects').exists():
+            if inspected!=result['ready']:raise ValueError('strict cut requires every actual load object')
+            cut_result=dict(module=module,objects_inspected=inspected,compiled_outside_original_bodies=0,loaded_outside_original_bodies=0)
+            packed(cut_receipt,cut_result)
+        elif not result['ready']:
+            cut_result=dict(module=module,objects_inspected=0,compiled_outside_original_bodies=0,loaded_outside_original_bodies=0)
+            packed(cut_receipt,cut_result)
+        else:
+            cut_result=read(cut_receipt)
+            if cut_result['objects_inspected']!=result['ready']:raise ValueError('retired cut receipt has incomplete prior readback')
+        cut_audits.append(cut_result)
+        blocked=Counter(callee for row in rows for callee in set(row.get('blocking_callees',[])))
+        for callee,n in sorted(blocked.items(),key=lambda x:(-x[1],x[0])):
+            target=by_name.get(callee);reason=audit_module.body_cause(target) if target and not target.get('native_entry') else 'unavailable checked binding'
+            fix,owner,obligation=mechanism(reason+' '+callee)
+            blockers.append(dict(module=module,callee=callee,functions_blocked=n,compiled=bool(target and target['compiled']),cause=reason,mechanism=fix,owner=owner))
         counts.append(dict(module=module,functions=len(selected),compiled=result['compiled'],own_body_admitted=result['admitted'],closure_complete=result['closure_complete'],loads=result['ready']))
         if result['ready']:
             checked=audit_module.physical_object_readback(arm,all_rows)
@@ -88,18 +119,29 @@ def publish(args,completed):
     table(out/'counts.csv',list(counts[0]),counts)
     if functions:table(out/'functions.csv',list(functions[0]),functions)
     if groups:table(out/'failure-classes.csv',list(groups[0]),groups)
+    table(out/'blocking-callees.csv',list(blockers[0]) if blockers else ['module','callee','functions_blocked','compiled','cause','mechanism','owner'],blockers)
+    table(out/'module-cut-audit.csv',list(cut_audits[0]) if cut_audits else ['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
     table(out/'object-audit.csv',list(objects[0]) if objects else ['module','id','function','object_sha256','protocol_sha256','verdict_cache_key','verdict_cached'],objects)
     setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')
     lines=['# Whole-subsystem module cuts','',
         'Target: **the entire scheduler (`kernel/sched`)**. VFS core is the optional next arm. The comparison keeps every original function in each selected module as eBPF and prohibits original outside functions, outside-source specializations and unattributed generated bodies from becoming BPF support. Outside calls must cross the actual registered native boundary. Real compiled internal callee bodies are global subprograms; an unavailable internal body remains a dependency refusal. No placeholders or native-body admission credit.','',
         '| Module | Original functions | Compiled | Own body admitted | Internal closure | KVM loads |','|---|---:|---:|---:|---:|---:|']
     for row in counts:lines.append('| '+ ' | '.join(str(row[k]) for k in ['module','functions','compiled','own_body_admitted','closure_complete','loads'])+' |')
-    lines += ['', '[Every function](functions.csv), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
+    lines += ['', '[Every function](functions.csv), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv), [strict-cut readback](module-cut-audit.csv) and [overlapping dependency ranking](blocking-callees.csv) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
         f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. The registration-only extension booted in real KVM: **{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**. Existing native flags and contracts are retained. Four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
         f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. Bootstrap: `registry.json.gz` / `registry.serial.log.gz`; real native-body selection: `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent.", '',
         'Status: '+ ('all requested subsystem cuts completed; scheduler remains the operator target.' if len(completed)==len(MODULES) else 'partial scoped experiment; remaining subsystem verdicts are pending.')]
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')
     selected=[str(p.relative_to(ROOT)) for p in out.glob('*') if p.is_file()]
+    scheduler=next((row for row in counts if row['module']=='kernel/sched'),None)
+    if scheduler and scheduler['compiled']!='pending':
+        status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
+        before=next((line for line in text.splitlines() if line.startswith('Target **kernel/sched')),None)
+        if before:
+            after=(f"Target **kernel/sched (827 originals)**: **{scheduler['compiled']} compiled / {scheduler['own_body_admitted']} own-body admitted / {scheduler['closure_complete']} closure-complete**; "
+                   f"compiler `{setup['revision'][:9]}`, image `{registry['image_sha256'][:12]}`; VFS core ({next((r['functions'] for r in counts if r['module']=='fs/*.c'),1684)}) follows. "
+                   f"[Counts/classes/mechanisms](../../{(out/'analysis.md').relative_to(ROOT)}).")
+            status.write_text(text.replace(before,after));selected.append(str(status.relative_to(ROOT)))
     submit(ROOT,selected)
     print('published or queued scoped module checkpoint',len(completed),flush=True)
 

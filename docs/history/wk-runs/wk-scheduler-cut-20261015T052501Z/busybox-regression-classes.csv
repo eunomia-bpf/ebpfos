@@ -1,0 +1,3 @@
+cause,functions,lost_admissions,owners
+pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,8,2,"{""U (per-CPU entry producer); WK (diagnostic reader)"": 8}"
+btf_prototype: arg## fixed memory cannot erase typed write authority,6,1,"{""U (entry producer); V (callee contract)"": 6}"

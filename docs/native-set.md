@@ -53,6 +53,25 @@ largest failure groups among the 1,012 functions. RT switches admitted
 BusyBox functions.
 
 
+## Whole-subsystem cuts (operator, 2026-10-15)
+
+The target is the entire scheduler, `kernel/sched` (827 original functions).
+The optional next scope is VFS core, `fs/*.c` (1,684). Every inside original
+body stays eBPF; outside functions require checked native kfuncs. The BTF/ELF
+registrar adds eligible live APIs with their original prototypes and flags.
+No outside eBPF fallback, placeholder, new KOperation or verifier relaxation.
+
+The context-switch assembly belongs in the smallest native primitive.
+`__switch_to_asm` has original machine code but no BTF FUNC prototype in the
+measured image, so its binding remains unavailable; P/SC must supply the
+original checked ABI before callers can admit. Its existing declaration is
+`struct task_struct *__switch_to_asm(struct task_struct *, struct task_struct *)`
+in `kernel/arch/x86/include/asm/switch_to.h:9`; the source declaration alone
+is not registration or a checked lifetime/effect contract. No scheduler policy or full
+scheduler function is moved into the declared native set for this reason.
+[Complete source selections and measurement](../experiments/wk-module-cut/README.md).
+
+
 P's [bulk registration handoff/CSV](../experiments/p-asm-files/busybox-open-20261014.md)
 provides **1,383 / 1,480** generated boundary symbols: **1,338 new**, 45 existing,
 97 unavailable with reasons. The one image registers **1,524 distinct IDs** in
