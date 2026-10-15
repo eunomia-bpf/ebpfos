@@ -1,0 +1,169 @@
+member,line_in_preview,record,key,value
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv.length,16
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[2],-cpu
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[3],host
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[4],-smp
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[5],4
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[6],-m
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[7],1024
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[8],-kernel
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/owned-frames/image/arch/x86/boot/bzImage
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[10],-initrd
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[11],/tmp/p-native-record-callers-20261015/generated-caller-terminal.initramfs.gz
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[12],-append
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[14],-nographic
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,argv[15],-no-reboot
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,image_sha256,9c1972c4742a8b4f2e92a19c6d75d3901785dcc3a90c7fbd6c82a2b35cdd71c7
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.bin/execute,d87ba904eed55776f9956e994e1d48f97f8c9849049bd8a36e666121abdbf6ec
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.caller-0.o,d43ce0d50b59d9d3f49233af7897c5c3db529a8c95412fc539abf356d07b364a
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.fields-0.tsv,d5e6e228608291ec204aea92341a9270c5a88ce75908e9e0ee143145411e60af
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.caller-1.o,c9abc37f67a6f1311a4729a8a8a9b9d2c22f2ec8cd00855e7c1ddf5626cf5ff9
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.fields-1.tsv,205df746a622df977d28849cf1dd1082cd1af3243fc6db8bb4033ca64b4bd510
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.caller-2.o,8d015a8198b5048603487f5ca439a09faaef9e5c652caed7975097020099e927
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.fields-2.tsv,c48dcdd0582afc66ee894ecf2026614aa1ba4bb1343ae30195b29a43e34ac56c
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.caller-3.o,a420f15641b353f92a2d7a9e010943ed1e9b2e543426b83e37f0143d0cc25f84
+p-native-record-callers-20261015/generated-caller-terminal.command.json.gz,0,json,inputs.fields-3.tsv,6385098ed1f03e164c78ade4e46893d4c0b3cebd7a5d488d06c80efcb9f89951
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv.length,18
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[0],gcc
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[1],-O2
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[2],-g
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[3],-static
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[4],-Ikernel/tools/lib
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[5],-Ikernel/tools/include
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[6],-Ikernel/include/uapi
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[7],-Itools/componentizer/idioms
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[8],tools/componentizer/native_set/test_record_frames_execute.c
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[9],/tmp/p-native-owned-frames-20261015/poc-check/native.o
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[10],tools/componentizer/idioms/field_authority.c
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[11],tools/componentizer/idioms/field_authority_load.c
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[12],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[13],-lelf
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[14],-lz
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[15],-lzstd
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[16],-o
+p-native-record-callers-20261015/execute-build.json.gz,0,json,argv[17],/tmp/p-native-record-callers-20261015/execute
+p-native-record-callers-20261015/execute-build.json.gz,0,json,rc,0
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv.length,21
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[0],clang++-18
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[1],-O2
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[2],-I/usr/lib/llvm-18/include
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[3],-std=c++17
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[4],-fno-exceptions
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[5],-funwind-tables
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[6],-D_GNU_SOURCE
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[8],-D__STDC_FORMAT_MACROS
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[9],-D__STDC_LIMIT_MACROS
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[10],-L/usr/lib/llvm-18/lib
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[11],-lLLVM-18
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[12],-std=c++17
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[13],-Ikernel/tools/lib
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[14],-Ikernel/tools/include
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[15],tools/componentizer/native_set/record_adapters.cpp
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[16],-l:libbpf.so.1
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[17],-lelf
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[18],-lz
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[19],-o
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,argv[20],/tmp/p-native-record-callers-20261015/record-adapters
+p-native-record-callers-20261015/record-adapters-terminal-build.json.gz,0,json,rc,0
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv.length,16
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[2],-cpu
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[3],host
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[4],-smp
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[5],4
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[6],-m
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[7],1024
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[8],-kernel
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/owned-frames/image/arch/x86/boot/bzImage
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[10],-initrd
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[11],/tmp/p-native-record-callers-20261015/generated-caller-family.initramfs.gz
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[12],-append
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[14],-nographic
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,argv[15],-no-reboot
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,image_sha256,9c1972c4742a8b4f2e92a19c6d75d3901785dcc3a90c7fbd6c82a2b35cdd71c7
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.bin/execute,d87ba904eed55776f9956e994e1d48f97f8c9849049bd8a36e666121abdbf6ec
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.caller-0.o,33d79bee36ffaeb422c39e1fb123debcb63b5868e64b0946aa1ee37af8b5bc8a
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.fields-0.tsv,d5e6e228608291ec204aea92341a9270c5a88ce75908e9e0ee143145411e60af
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.caller-1.o,fe16800d9a5e832ca9065443a1326a18dc9b273e72a1c21a8e2638234fa559c9
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.fields-1.tsv,205df746a622df977d28849cf1dd1082cd1af3243fc6db8bb4033ca64b4bd510
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.caller-2.o,8b92b6c2dfadb8c0420770da666fd649c725838600536b446ab010dae260f655
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.fields-2.tsv,c48dcdd0582afc66ee894ecf2026614aa1ba4bb1343ae30195b29a43e34ac56c
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.caller-3.o,181029838f12fd9387dfc1a41461bde2c8f9f7d1e14726fbf8e72e6261e0c42c
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.fields-3.tsv,6385098ed1f03e164c78ade4e46893d4c0b3cebd7a5d488d06c80efcb9f89951
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.caller-error.o,adb537caf49dbaa9a4de226c4ad22984cdd3477a597c6c1b1ed71c6d8ad9f644
+p-native-record-callers-20261015/generated-caller-family.command.json.gz,0,json,inputs.fields-error.tsv,2d9ec788360419355513b6229c6904f1f7a257671e5f7df80f4c4fcbc4ac58d5
+p-native-record-callers-20261015/generated-caller-terminal.guest.json.gz,0,json,complete,true
+p-native-record-callers-20261015/generated-caller-terminal.guest.json.gz,0,json,returncode,0
+p-native-record-callers-20261015/generated-caller-terminal.guest.json.gz,0,json,elapsed_seconds,8.54572209250182
+p-native-record-callers-20261015/generated-caller-terminal.guest.json.gz,0,json,host_reclaimed,true
+p-native-record-callers-20261015/generated-caller-terminal.guest.json.gz,0,json,source_admission_claim,false
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv.length,21
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[0],clang++-18
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[1],-O2
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[2],-I/usr/lib/llvm-18/include
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[3],-std=c++17
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[4],-fno-exceptions
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[5],-funwind-tables
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[6],-D_GNU_SOURCE
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[8],-D__STDC_FORMAT_MACROS
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[9],-D__STDC_LIMIT_MACROS
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[10],-L/usr/lib/llvm-18/lib
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[11],-lLLVM-18
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[12],-std=c++17
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[13],-Ikernel/tools/lib
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[14],-Ikernel/tools/include
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[15],tools/componentizer/native_set/record_calls.cpp
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[16],-l:libbpf.so.1
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[17],-lelf
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[18],-lz
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[19],-o
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,argv[20],/tmp/p-native-record-callers-20261015/record-calls
+p-native-record-callers-20261015/record-calls-terminal-build.json.gz,0,json,rc,0
+p-native-record-callers-20261015/generated-caller-family.guest.json.gz,0,json,complete,true
+p-native-record-callers-20261015/generated-caller-family.guest.json.gz,0,json,returncode,0
+p-native-record-callers-20261015/generated-caller-family.guest.json.gz,0,json,elapsed_seconds,8.070297427475452
+p-native-record-callers-20261015/generated-caller-family.guest.json.gz,0,json,host_reclaimed,true
+p-native-record-callers-20261015/generated-caller-family.guest.json.gz,0,json,source_admission_claim,false
+p-native-record-callers-20261015/generated-caller-family/2.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/2.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/2.txt.gz,5,observation,text,libbpf: failed to load object '/caller-2.o'
+p-native-record-callers-20261015/generated-caller-family/error.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/error.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/error.txt.gz,5,observation,text,libbpf: failed to load object '/caller-error.o'
+p-native-record-callers-20261015/generated-caller-family/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-record-callers-20261015/generated-caller-family/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-record-callers-20261015/generated-caller-family/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-record-callers-20261015/generated-caller-family/0.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/0.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/0.txt.gz,5,observation,text,libbpf: failed to load object '/caller-0.o'
+p-native-record-callers-20261015/generated-caller-family/3.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/3.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/3.txt.gz,5,observation,text,libbpf: failed to load object '/caller-3.o'
+p-native-record-callers-20261015/generated-caller-family/1.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/1.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -ENOTSUPP
+p-native-record-callers-20261015/generated-caller-family/1.txt.gz,5,observation,text,libbpf: failed to load object '/caller-1.o'
+p-native-record-callers-20261015/generated-caller-terminal/2.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/2.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/2.txt.gz,5,observation,text,libbpf: failed to load object '/caller-2.o'
+p-native-record-callers-20261015/generated-caller-terminal/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-record-callers-20261015/generated-caller-terminal/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-record-callers-20261015/generated-caller-terminal/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-record-callers-20261015/generated-caller-terminal/0.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/0.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/0.txt.gz,5,observation,text,libbpf: failed to load object '/caller-0.o'
+p-native-record-callers-20261015/generated-caller-terminal/3.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/3.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/3.txt.gz,5,observation,text,libbpf: failed to load object '/caller-3.o'
+p-native-record-callers-20261015/generated-caller-terminal/1.txt.gz,3,observation,text,libbpf: prog 'record_case': BPF program load failed: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/1.txt.gz,4,observation,text,libbpf: prog 'record_case': failed to load: -EACCES
+p-native-record-callers-20261015/generated-caller-terminal/1.txt.gz,5,observation,text,libbpf: failed to load object '/caller-1.o'
+p-native-record-callers-20261015:artifact-counts,0,json,regular_files,46
+p-native-record-callers-20261015:artifact-counts,0,json,member_bytes,47078
+p-native-record-callers-20261015:artifact-counts,0,json,extensions..gz,46

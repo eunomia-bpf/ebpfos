@@ -1,0 +1,203 @@
+member,line_in_preview,record,key,value
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,branch,main
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/btf_debug_types.h.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/btf_debug_types.h.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/btf_debug_types.h
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/btf_debug_types.h.base_sha256,332c937c17d3a4523658e3d12d56da4819f162b70e8037a00c08b2e7d9059ddc
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_dispatch.h.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_dispatch.h.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/checked_dispatch.h
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_dispatch.h.base_sha256,af716be79d041d5606908341b424c73641e56a99518e8ee2c23b25124cb9e729
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_exports.h.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_exports.h.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/checked_exports.h
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_lower.h.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_lower.h.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/checked_lower.h
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_lower.h.base_sha256,acc1f1497c068c74b1369bbdd6264d4835e8b014f8fac485724b6df9837b5c48
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/checked_dispatch_poc.cpp
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.base_sha256,87a5767f1d40dae752dc092f7c8ca9ff5459d2e11c8c3cc51338679474359006
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/native_function_catalog.cpp.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/native_function_catalog.cpp.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/native_function_catalog.cpp
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/native_function_catalog.cpp.base_sha256,d54ff26d7730f63fc89fb1a95d4cce294787f501fb9c418c3006607a3d1e7b3b
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/test_checked_dispatch.cpp
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.base_sha256,1d225a8d4ba97751493a176ff459f9b54cfa3fdb922dd52976f42e86679bc2ff
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/test_checked_dispatch.py.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/test_checked_dispatch.py.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/tools/componentizer/indirect_calls/test_checked_dispatch.py
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.tools/componentizer/indirect_calls/test_checked_dispatch.py.base_sha256,a87c92e045288ee853a82d97f34d63a6e2f2f09f0c0107614b80e40b1ae76042
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/scheduler-dispatch-20261015.def.kind,file
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.experiments/sc-static-calls/scheduler-dispatch-20261015.def.source,/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/scheduler-dispatch-20261015.def
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/lessons/indirect-callx.md.kind,append
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/lessons/indirect-callx.md.addition,"
+The [scheduler class check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+materializes all 827 selected scheduler functions. Its first function-reference
+rewrite inserts a getter before a PHI and fails LLVM verification. Materialize
+each reference in its incoming predecessor instead; the getter only returns
+the linked symbol address, so execution on a critical edge's other successor
+adds no source-visible effect. The repaired complete scope and a critical-edge
+control verify. Native export generation also runs in the original module:
+private definitions retain their linkage/body, while missing or incompatible
+definitions refuse. Source lowering is not L1 registration or KVM admission.
+"
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/lessons/btf-generator-debug-format-crash.md.kind,append
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/lessons/btf-generator-debug-format-crash.md.addition,"
+The [scheduler dispatch check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+finds a different invalid description in the same toolchain: an enum's unnamed
+DWARF integer base makes pahole emit `INT (anon) Error emitting BTF type`.
+Give that base its ordinary signed/unsigned C spelling at the original width;
+the enumeration retains its own name, values and nominal identity. The actual
+scheduler entry object then encodes successfully. The failed object/streams,
+repaired DWARF/BTF and enum control remain in the report's raw archive.
+"
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/native-set.md.kind,append
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/native-set.md.addition,"
+
+The [complete scheduler class check/CSVs](../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+requests 30 typed dispatch entries and 32 exact symbol-reference accessors.
+[Each entry and its existing-interface choice](../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv)
+is recorded separately; the stock-helper semantics comparison above applies.
+The C++ provider consumes the requests in the original native module, retaining
+private definitions and refusing missing/incompatible originals. These 62
+requests are not registrations. P must supply the matching linked image before
+WK enables the lowering; scheduler admission and published eBPF target leases
+remain pending.
+"
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/implementation.md.kind,row
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/implementation.md.prefix,| SC |
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/implementation.md.old,"| SC | assistant B (model-6.1-sol) | Checked indirect calls and typed function references, whole class with P | [Checked-dispatch PoC/CSV](../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md): 7 calls and 5 address uses advance across 5/7 scoped source functions; 86 compiler controls and 8 signatures × 64 host inputs pass, five invalid targets trap. Guard/native-effect objects compile. Zero admission credit; P registration, published eBPF ABI leases, missing prototypes, larger ABIs/global initializers and WK/KVM remain pending. [Previous source domains](../experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md) stay pushed. |"
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,entries.docs/implementation.md.new,"| SC | assistant B (model-6.1-sol) | Checked indirect calls and function references; scheduler target | [Scheduler class check/CSVs](../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md): all827 source functions LLVM-valid;105/152 calls and66/66 direct address uses advance across114 functions, no LLVM-validity losses.30 typed dispatch +32 symbol requests ready for P original-module export/registration; missing or incompatible originals refuse.94 compiler controls;8×64 separate host comparisons and5 target traps pass. No KVM/admission credit;47 missing source prototypes (43 trace probes), global initializers and published eBPF ABI lifetimes remain open. WK matching-image module-cut acceptance pending. |"
+sc-scheduler-dispatch-20261015/publication-spec.json.gz,0,json,subject,SC: apply checked dispatch to the scheduler source cut
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,commit,8832b240addb28ded23f3d9b2462cff4d181c100
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,remote,8832b240addb28ded23f3d9b2462cff4d181c100
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths.length,18
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[0],docs/implementation.md
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[1],docs/lessons/btf-generator-debug-format-crash.md
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[2],docs/lessons/indirect-callx.md
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[3],docs/native-set.md
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[4],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[5],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[6],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[7],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[8],experiments/sc-static-calls/scheduler-dispatch-20261015.def
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[9],experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[10],tools/componentizer/btf_debug_types.h
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[11],tools/componentizer/indirect_calls/checked_dispatch.h
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[12],tools/componentizer/indirect_calls/checked_dispatch_poc.cpp
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[13],tools/componentizer/indirect_calls/checked_exports.h
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[14],tools/componentizer/indirect_calls/checked_lower.h
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[15],tools/componentizer/indirect_calls/native_function_catalog.cpp
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[16],tools/componentizer/indirect_calls/test_checked_dispatch.cpp
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,owned_paths[17],tools/componentizer/indirect_calls/test_checked_dispatch.py
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,foreign_index_preserved,true
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,raw_sha256,6b739958adfcb37617999450c98efa5ea4a643e68f5b7d0229075bce22b25ef2
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,retired_build,.build/sc-scheduler-dispatch-20261015
+sc-scheduler-dispatch-20261015/post-push-audit.json.gz,0,json,retired_bytes,64355339
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,repo,/workspaces/repository
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,commit,8832b240addb28ded23f3d9b2462cff4d181c100
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,parent,a806a84bfdbc205f70d784ae22e761ccc909569e
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths.length,18
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[1],docs/lessons/btf-generator-debug-format-crash.md
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[2],docs/lessons/indirect-callx.md
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[3],docs/native-set.md
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[4],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[5],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[6],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[7],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[8],experiments/sc-static-calls/scheduler-dispatch-20261015.def
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[9],experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[10],tools/componentizer/btf_debug_types.h
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[11],tools/componentizer/indirect_calls/checked_dispatch.h
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[12],tools/componentizer/indirect_calls/checked_dispatch_poc.cpp
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[13],tools/componentizer/indirect_calls/checked_exports.h
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[14],tools/componentizer/indirect_calls/checked_lower.h
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[15],tools/componentizer/indirect_calls/native_function_catalog.cpp
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[16],tools/componentizer/indirect_calls/test_checked_dispatch.cpp
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,paths[17],tools/componentizer/indirect_calls/test_checked_dispatch.py
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/btf_debug_types.h.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/btf_debug_types.h.oid,fc4bae5f310cd525e691ae478952ddb665d7068a
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/btf_debug_types.h.sha256,d07a891ddf4294eb31b42d3468d57ee1a3f97bde721eca9690ad597064fd1225
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch.h.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch.h.oid,8cc226446836511500932fe22bbb9b3fb658dca4
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch.h.sha256,2f6bff10b9d20cce00e8f9f1765299b7bf1161a548861339d6e80a7c15b68fce
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_exports.h.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_exports.h.oid,71b9c108b1977349ea16cacb326ae70f71c2a8bf
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_exports.h.sha256,c1b258f765a42c595432f68011a8d9554c981ff2ca302c44a28d871d4d945956
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_lower.h.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_lower.h.oid,492b80a3e5516003951ce097c7b5043b79706b53
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_lower.h.sha256,3d80806c73085013673875b98d6524f18016c31cba5b8771707da831a858b705
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.oid,38b1c3a1dbbdadaa27b729a7ff2767dc43de568e
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.sha256,d9f0013dc4477aac25834d81ec467078025a9ee24d4b9f79fcf5bc85287170e2
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/native_function_catalog.cpp.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/native_function_catalog.cpp.oid,111ceb18e5dfb651bcb65f65c77fab7db5178822
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/native_function_catalog.cpp.sha256,ae3bd7cb30df9d4ffae5f5c665802faf22c73d9ebd7bdf4861a8d3cc1b4609b0
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.oid,0c8794273675b8ec85fe8b39481be4f3b3a54757
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.sha256,b531802cf2cf2a66d4d5fbc14b2c7543b4afec2c6721af19f4ff2a0a1646a416
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.py.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.py.oid,6bac0cefbae72ebb3ff1264ad4018c1ae37c7f38
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.py.sha256,f88b3f6dc40de8c95f6344ac5955e6e6d69a445f42cf169ef93d92df5b6633ba
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md.oid,9ce8f4607d5b5f7c20dcf8be516fb0605b2febfc
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md.sha256,4a9bf2cdb19b884b0dc1c854a16487adb17b14f3eb38d698bc9f9728a8c36001
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv.oid,eb76a33f7257beecc3e5c2239924b726ef101437
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv.sha256,0bbe0fed9a119aad50de4401420eae20f0c0d8e6fb77c0db20002f98b5444b41
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv.oid,626975f45ded12c4a75406d215725e2cd7b862b1
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv.sha256,58dd513a0cca8bfd070b9d46c0ea48075e11a47fd42a421bd9905f8b6ac62b60
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.oid,750034535ce0348476bdcb7706631211d29aa076
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.sha256,f9194c773c8b0c4abba92d02dd180336c16baaeaeb3f2ab22c366f533f0f5c32
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json.oid,a2db559bb48adb0c00a6ea5d25d2dfd07361a08c
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/scheduler-dispatch-20261015.requests.json.sha256,19a7d36224540732f07613759f61e12a3eb40fa28e17e3181b75e8e5f252eece
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/scheduler-dispatch-20261015.def.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/scheduler-dispatch-20261015.def.oid,2e7c179c0e9ebeaf8c6c884ef8327626d93e5074
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.experiments/sc-static-calls/scheduler-dispatch-20261015.def.sha256,de123745fd9c3d2e5d5cc0885d3a3a2e3506286ebdb4a87497a7ada6ddf30f51
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/lessons/indirect-callx.md.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/lessons/indirect-callx.md.oid,1f6901027166f65aed9f1da0f201e8e93985987a
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/lessons/indirect-callx.md.sha256,70343e65023e11c0b8a96b6ea5e4e680f07edfc1f31760f9b38e3acb73354dfc
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/lessons/btf-generator-debug-format-crash.md.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/lessons/btf-generator-debug-format-crash.md.oid,216ed44c765e0ce55f37f2f638fdcf17cb7e9513
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/lessons/btf-generator-debug-format-crash.md.sha256,b293c18427a827ff45b0840b3a6f875287d150a6530aef86788f723137a31552
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/native-set.md.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/native-set.md.oid,3a5598409df67019b553936c28d56a56be2a0fda
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/native-set.md.sha256,a608469bdb0494c6f8527ce98d6bfec77a582dd8b658f4ea7e25840772b3f6c1
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/implementation.md.mode,100644
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/implementation.md.oid,d63f87ed93f82430dc5effab3773f02cae0ca5ba
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,staged.docs/implementation.md.sha256,d26378ed3d14d6dcfe39c3c518a3f3bbf84c571d02e7a43cc0f2dae9da7fabc8
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,foreign_staged.length,0
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,foreign_index_preserved,true
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,attempts.length,1
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,attempts[0].parent,a806a84bfdbc205f70d784ae22e761ccc909569e
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,attempts[0].commit,8832b240addb28ded23f3d9b2462cff4d181c100
+sc-scheduler-dispatch-20261015/publication.json.gz,0,json,attempts[0].cas_rc,0
+sc-scheduler-dispatch-20261015/push.json.gz,0,json,commit,8832b240addb28ded23f3d9b2462cff4d181c100
+sc-scheduler-dispatch-20261015/push.json.gz,0,json,rc,0
+sc-scheduler-dispatch-20261015/push.json.gz,0,json,stdout,
+sc-scheduler-dispatch-20261015/push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   a806a84bf..8832b240a  8832b240addb28ded23f3d9b2462cff4d181c100 -> main
+"
+sc-scheduler-dispatch-20261015/archive.json,0,json,bytes,17859393
+sc-scheduler-dispatch-20261015/archive.json,0,json,sha256,6b739958adfcb37617999450c98efa5ea4a643e68f5b7d0229075bce22b25ef2
+sc-scheduler-dispatch-20261015/archive.json,0,json,canonical_inputs_copied,false
+sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz,0,json,failure,diff --cached --check refused CSV CRLF as trailing whitespace; no ref/index updated
+sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz,0,json,repair,CSV LF line endings; data unchanged
+sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz,0,json,files.length,3
+sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz,0,json,files[0],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv
+sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz,0,json,files[1],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-functions.csv
+sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz,0,json,files[2],experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv
+sc-scheduler-dispatch-20261015:artifact-counts,0,json,regular_files,8
+sc-scheduler-dispatch-20261015:artifact-counts,0,json,member_bytes,17885024
+sc-scheduler-dispatch-20261015:artifact-counts,0,json,extensions..gz,7
+sc-scheduler-dispatch-20261015:artifact-counts,0,json,extensions..json,1
