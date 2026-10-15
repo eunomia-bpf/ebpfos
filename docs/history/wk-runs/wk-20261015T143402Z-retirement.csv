@@ -1,0 +1,13 @@
+scope,metric,value,unit,raw_source
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
+post-publication retention,completed_old_payload_paths_removed,419,paths,completed-run-retirement/receipt.json.gz
+post-publication retention,completed_old_build_helper_paths_removed,15,paths,completed-run-retirement/build-retirement.json.gz
+post-publication retention,canonical_inputs_removed_by_retirement,0,paths,completed-run-retirement/build-retirement.json.gz
+post-publication retention,canonical_inputs_copied_by_retirement,0,paths,completed-run-retirement/build-retirement.json.gz
+post-publication retention,active_scheduler_image_readable_after_retirement,True,boolean,completed-run-retirement/build-retirement.json.gz
+active setup,sole_controller_pid,3324154,pid,active-launch-readback.json.gz
+active setup,compiler_source_key_prefix,2896cca7973c,SHA256 prefix,active-launch-readback.json.gz
+active setup,selected_image_sha256,5b663475275d4dbaa8e9b7322486dd06f4734ff7f71f5c8eda86317363a662c5,SHA256,active-launch-readback.json.gz
+active setup,planned_guest_cpus,4,CPUs,active-launch-readback.json.gz
+active setup,planned_guest_memory_mb,4096,MiB,active-launch-readback.json.gz
+active setup,guest_started_at_launch_readback,False,boolean,active-launch-readback.json.gz
