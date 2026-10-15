@@ -1,0 +1,5 @@
+artifact,bytes,sha256,role
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,borrowed canonical IR
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,borrowed canonical BTF
+/workspaces/repository/.build/sc-busybox-class-20261015/finalized-native.btf,2563923,63a7c488af88f4d116386644d4d5047b420f40e0e0f83bc8f653b61dbb32ea65,borrowed derived matching-image BTF from prior raw archive
+/workspaces/repository/results/sc-busybox-class-20261015/evidence.tar.gz,3484344,f5a859f1caf51c337de5493714301a73477aba2644b0431b6ac78706ecbba564,compressed scoped diagnostic evidence

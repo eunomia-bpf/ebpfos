@@ -1,0 +1,5 @@
+group,instances,functions,core_functions,busybox_executed_functions,current_busybox_sc_functions,max_historical_paths_blocked,advanced_instances,advanced_functions,admission,lost
+missing_source_call_prototype:load,87,74,4,6,6,841,15,13,unmeasured,0
+unsupported_native_dispatch_abi,25,20,4,3,3,843,0,0,unmeasured,0
+missing_source_call_prototype:phi,10,8,0,3,3,841,0,0,unmeasured,0
+missing_source_call_prototype:constant_or_argument,1,1,0,0,0,841,0,0,unmeasured,0

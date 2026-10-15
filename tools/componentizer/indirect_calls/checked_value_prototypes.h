@@ -34,7 +34,7 @@ struct CheckedPrototypeValues {
     }
     return described.emplace(debug,std::move(result)).first->second;
   }
-  std::set<unsigned> objects(Value *value,Instruction *use,unsigned depth=0) {
+  std::set<unsigned> objects(Value *value,Instruction *use,unsigned depth=0,bool projected=false) {
     std::set<unsigned> result;if(depth>16 || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return result;
     value=value->stripPointerCastsAndAliases();
     if(unsigned known=source.objectType(value))result.insert(known);
@@ -45,12 +45,57 @@ struct CheckedPrototypeValues {
       if(!source.viewApplies(view,use))continue;
       auto &ids=description(dbg->getVariable()->getType());result.insert(ids.begin(),ids.end());
     }
-    if(auto *load=dyn_cast<LoadInst>(value)) {
+    if(auto *load=dyn_cast<LoadInst>(value);load && projected) {
+      // Signature facts only: a source container view selects the field's
+      // declared pointee. It grants no receiver type, bounds or write right.
+      int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(
+        load->getPointerOperand(),offset,source.m.getDataLayout());
+      auto project=[&](unsigned record,int64_t at) {
+        auto bytes=btf__resolve_size(source.btf.data,record);
+        auto width=source.m.getDataLayout().getPointerSize();
+        if(at<0 || bytes<0 || uint64_t(at)>uint64_t(bytes) || width>uint64_t(bytes)-uint64_t(at))return;
+        auto *pointer=source.btf.type(source.btf.strip(source.atOffset(record,at)));
+        // An untyped cell supplies no signature; explicit, incompatible
+        // pointee graphs remain candidates and are refused by get().
+        if(!pointer || !btf_is_ptr(pointer) || !source.btf.strip(pointer->type))return;
+        result.insert(source.btf.strip(pointer->type));
+      };
+      auto *gep=dyn_cast<GEPOperator>(load->getPointerOperand()->stripPointerCastsAndAliases());
+      for(unsigned record:objects(base,load,depth+1,true)) {
+        if(gep && !gep->getSourceElementType()->isIntegerTy(8) &&
+           !matchesStorage(types(),gep->getSourceElementType(),record))continue;
+        project(record,offset);
+      }
+      for(auto *views:{&source.sourceViews,&source.effectSourceViews}) {
+        auto found=views->find(base);if(found==views->end())continue;
+        for(auto &view:found->second) {
+          bool valid=false;
+          for(auto *definition:view.definitions)if(auto *dbg=dyn_cast<DbgValueInst>(definition)) {
+            if(dbg->getNumVariableLocationOps()!=1 || dbg->isKillLocation() || !dbg->getValue() ||
+               !dbg->getValue()->getType()->isPointerTy() || dbg->getValue()->getType()->getPointerAddressSpace())continue;
+            SmallVector<uint64_t,8> operations(dbg->getExpression()->getElements());
+            if(!operations.empty() && operations.back()==dwarf::DW_OP_stack_value)operations.pop_back();
+            auto *expression=DIExpression::get(source.m.getContext(),operations);int64_t adjustment=0,at=0;
+            if(!expression->isValid() || !expression->extractIfOffset(adjustment))continue;
+            auto *root=GetPointerBaseWithConstantOffset(dbg->getValue(),at,source.m.getDataLayout());
+            if(root!=base || __builtin_add_overflow(at,adjustment,&at) || at!=view.offset)continue;
+            Analysis::SourceView current{base,at,view.record,{dbg}};
+            if(!source.viewApplies(current,load))continue;
+            for(unsigned candidate:description(dbg->getVariable()->getType())) {
+              std::set<std::pair<unsigned,unsigned>> seen;
+              valid |= source.btf.sameGraph(candidate,view.record,seen);
+            }
+          }
+          int64_t at;
+          if(valid && !__builtin_sub_overflow(offset,view.offset,&at))project(view.record,at);
+        }
+      }
+    } else if(auto *load=dyn_cast<LoadInst>(value)) {
       auto *gep=dyn_cast<GEPOperator>(load->getPointerOperand()->stripPointerCastsAndAliases());
       if(!gep || gep->getPointerAddressSpace())return result;
       APInt offset(source.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       if(!gep->accumulateConstantOffset(source.m.getDataLayout(),offset) || offset.isNegative() || offset.getActiveBits()>63)return result;
-      auto roots=objects(gep->getPointerOperand(),load,depth+1);
+      auto roots=objects(gep->getPointerOperand(),load,depth+1,projected);
       for(unsigned root:roots) {
         auto *record=source.btf.type(source.btf.strip(root));
         if(!record || !btf_is_struct(record))continue;
@@ -69,6 +114,8 @@ struct CheckedPrototypeValues {
   unsigned get(CallBase *call) {
     if(call->isInlineAsm() || call->hasOperandBundles() || call->getFunctionType()->isVarArg())return 0;
     auto candidates=objects(call->getCalledOperand(),call);
+    auto projected=objects(call->getCalledOperand(),call,0,true);
+    candidates.insert(projected.begin(),projected.end());
     unsigned selected=0;
     for(unsigned id:candidates) {
       auto *p=source.btf.type(id);

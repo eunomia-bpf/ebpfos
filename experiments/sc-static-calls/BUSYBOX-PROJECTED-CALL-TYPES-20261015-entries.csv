@@ -1,0 +1,8 @@
+entry,prototype,pointer_registers,packet_bytes,choice,stock_comparison,state
+__ebpfos_checked_status_p88,88,1,16,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending
+__ebpfos_checked_status_p142,142,3,24,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending
+__ebpfos_checked_status_p592,592,2,16,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending
+__ebpfos_checked_status_p1247,1247,1,32,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending
+__ebpfos_checked_status_p5852,5852,1,16,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending
+__ebpfos_checked_status_p5855,5855,1,16,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending
+__ebpfos_checked_status_p11367,11367,1,16,typed L1 status dispatch,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither calls this arbitrary kernel prototype,request only; P registration pending

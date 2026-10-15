@@ -612,3 +612,13 @@ The module publisher initially omitted the whole-image reporter's existing `depe
 The [093420 scheduler completion/two-object CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T093420Z/completion.md) records a closure-only change with identical loaded ELF and authority protocol. `wait_bit_init` still admits, but its independent source object now retains invalid-op hardware-event entries absent from the optimized loaded object. The conservative source join expands6,383 transitive blockers; that is neither6,383 direct calls nor a verifier regression. Keep body evidence, pre-load event obligations and final-object edges separate; remove no hardware edge without proving which operations survive source optimization. The recorded135 own admissions/91 closures and529 fresh receipts remain unchanged.
 
 The [103846 scheduler audit/named-forwarder CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T103846Z/completion.md) adds40 own admissions but only one internal closure. Thirty-eight gains are actual raw-trace wrappers whose retained typed roots call original bpf_trace_runN through the checked native boundary; direct disassembly distinguishes them from empty callback stubs. The two other gains update scheduler state. Every175 input remains available, but real scheduler-entry execution stays2. Report function-body class, native calls, internal closure and execution separately: neither a trace-like name nor a return-only excerpt establishes an empty body or scheduling-policy replacement. All529 load receipts and unchanged external inputs remain in the same analysis.
+
+
+The [complete SC source-type check/availability CSV](../../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
+initially fails on the generated name `__ebpfos_bound_amd_pmu_branch_add` when
+replaying a historical greedy_80 list against canonical original IR. A read-only
+symbol-presence join finds 1,006 original bodies and 243 generated/absent names
+in the combined worklist. All 157 current BusyBox SC functions are present.
+Measure the available originals together and retain the unavailable names;
+do not fabricate their bodies or count them as source repairs. The failed
+attempt and complete availability table are retained beside the class check.

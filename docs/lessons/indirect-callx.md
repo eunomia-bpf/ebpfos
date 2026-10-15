@@ -502,3 +502,17 @@ the source instructions/globals. All 159 scheduler class functions produce the
 same 61 dispatch/32 reference requests as the published PoC handoff. Unknown
 prototypes still emit no request; the actual-image 152 call/52 address statuses
 remain identical. This supplies P's input, not registration or admission.
+
+
+The [complete BusyBox SC type group/CSVs](../../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
+finds 87 callback-load prototype failures, the largest remaining source-type
+cause. Dominating full record/container declarations recover 15 calls in 13
+functions without changing receiver facts. Always combine recovered prototypes:
+a fallback used only when ordinary candidates are empty can hide a conflicting
+same-ABI declaration. Untyped intermediate fields supply no prototype; treating
+them as contradictory signatures caused 18 source-lowering losses in a rejected
+candidate. Full declared pointee disagreements still refuse. Fragment controls
+must cover affine declarations too and compare against killed declarations;
+independent source BTF can legitimately preserve one signature. Final: all
+1,006 source bodies valid, zero losses, 2,390 controls; no new KVM/admission.
+Intermediate failures remain in `results/sc-busybox-class-20261015/`.

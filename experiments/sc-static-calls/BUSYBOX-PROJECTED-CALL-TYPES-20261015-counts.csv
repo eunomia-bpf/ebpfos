@@ -1,0 +1,30 @@
+metric,value,scope
+selected_names,1249,complete greedy_80 SC plus current BusyBox SC
+original_bodies_available,1006,all 157 current BusyBox SC functions included
+generated_or_absent_names,243,availability only; no original-source or admission credit
+callback_loads_missing_prototype,87,largest group; 74 functions
+advanced_call_instances,15,15 of 87 load sites; all 1421 scoped calls compared
+advanced_functions,13,source lowering; admission unmeasured
+advanced_current_busybox_sc_functions,3,handle_mm_fault; lookup_open; serial8250_interrupt
+before_checked_calls,1298,all 1006 original functions
+after_checked_calls,1313,all 1006 original functions
+remaining_call_refusals,108,72 loads; 10 phis; 1 constant-or-argument; 25 unsupported ABIs
+reference_uses_preserved,159,158 emitted; 1 unchanged refusal
+llvm_valid_functions,1006,all selected original functions verify
+llvm_validity_losses,0,source LLVM only
+prior_dispatch_losses,0,all before-emitted calls retained
+scheduler_functions,159,same class as prior source pipeline
+scheduler_checked_calls,152,exact prior report equality
+scheduler_checked_references,52,14 conflicting uses still unchanged
+scheduler_reference_conflicts,9,existing full source/native graph mismatch; 14 uses
+source_type_controls,2390,all 15 new sites
+same_register_abi_conflicts_refused,15,full nominal signature disagreements
+erased_declarations_refused,14,fragment and killed-declaration results agree
+independent_source_signature_preserved,1,does not depend on debug declarations
+empty_debug_locations_ignored,1094,restored mutation controls
+host_dispatch_controls,208,unchanged status ABI; ten prototypes
+host_native_checked_matches,640,host diagnostic; no new source-function execution
+host_status_refusals,11,invalid target or packet length
+additional_provider_signatures,7,request only; not registration
+new_kvm_runs,0,none; WK owns source admission
+new_source_admissions,unmeasured,P provider and WK pending

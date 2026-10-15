@@ -1,0 +1,24 @@
+command,exit_code,scope,note
+before-class.json.gz,2,host LLVM/source diagnostic,stopped on generated historical name; no original body fabricated
+before-original-class.json.gz,0,host LLVM/source diagnostic,passing command
+build-complete-projection.json.gz,0,host LLVM/source diagnostic,passing command
+build-final-controls.json.gz,0,host LLVM/source diagnostic,passing command
+build-input-filter.json.gz,0,host LLVM/source diagnostic,passing command
+build-labelled-controls.json.gz,0,host LLVM/source diagnostic,passing command
+build-poc.json.gz,0,host LLVM/source diagnostic,passing command
+build-projected-poc.json.gz,0,host LLVM/source diagnostic,passing command
+build-projected-union-poc.json.gz,0,host LLVM/source diagnostic,passing command
+build-prototype-controls.json.gz,0,host LLVM/source diagnostic,passing command
+build-trace.json.gz,0,host LLVM/source diagnostic,passing command
+build-type-inspector.json.gz,0,host LLVM/source diagnostic,passing command
+complete-original-class.json.gz,0,host LLVM/source diagnostic,passing command
+dispatch-status-differential.json.gz,0,host LLVM/source diagnostic,passing command
+final-prototype-controls.json.gz,0,host LLVM/source diagnostic,passing command
+labelled-prototype-controls.json.gz,-6,host LLVM/source diagnostic,same failed fragment assumption labelled platform_remove; final control covers affine declarations and independent source facts
+projected-original-class.json.gz,0,host LLVM/source diagnostic,passing command
+scheduler-matching-image.json.gz,0,host LLVM/source diagnostic,passing command
+source-availability.json.gz,0,host LLVM/source diagnostic,passing command
+trace-projection.json.gz,0,host LLVM/source diagnostic,passing command
+union-original-class.json.gz,0,host LLVM/source diagnostic,rejected candidate: 13 call gains and 18 prior lowering losses; untyped intermediate cell mistaken for contradiction
+union-prototype-controls.json.gz,-6,host LLVM/source diagnostic,test assumption failed: fragment control omitted affine declarations; no product or admission credit
+unknown-source-types.json.gz,0,host LLVM/source diagnostic,passing command

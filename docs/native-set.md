@@ -927,3 +927,13 @@ lock obligations remain visible to the verifier; the live-file leak control
 refuses. No new KOperation or kernel verifier change. The 61 entries remain
 requests pending P's matching image and WK's scheduler admission; the nine
 reference type conflicts and published eBPF entry leases remain unresolved.
+
+
+The [retained-record callback type rule/CSVs](../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
+adds seven signature requests to the existing checked-status mechanism, not
+seven native function bodies. [Per-entry choices](../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015-entries.csv)
+compare stock `bpf_loop`/`bpf_tail_call` semantics; neither supplies a returning,
+typed arbitrary kernel call. P can consume `busybox-projected-types-20261015.requests.json`
+with the same typed-register/status ABI and guard. Stock `bpf_throw` remains the
+BPF failure exit. These are requests only; scheduler provider registration,
+source admission and published eBPF target lifetimes remain pending.

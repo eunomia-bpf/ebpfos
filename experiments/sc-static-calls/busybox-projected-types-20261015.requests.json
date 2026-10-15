@@ -1,0 +1,61 @@
+{
+  "checked_status": true,
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 88,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 142,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 592,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64"
+      ],
+      "prototype": 1247,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5852,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 5855,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 11367,
+      "result": "i1"
+    }
+  ],
+  "references": []
+}
