@@ -1,0 +1,4 @@
+path,removed,active_references,allocated_bytes,regular_bytes,analysis,canonical_assets_copied
+.build/wk-whole-kernel/gs-boundary-publication,True,0,8552448,8539137,docs/history/wk-runs/wk-native-gs-boundary-selection-20261013.md,0
+.build/wk-whole-kernel/native-inventory-132940,True,0,2482176,2474361,docs/history/wk-runs/wk-20261013T132940Z-native-inventory.md,0
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T161029Z,True,0,16384,767,docs/history/wk-runs/wk-sched-compiler-refresh-20261015T161029Z/completion.md,0

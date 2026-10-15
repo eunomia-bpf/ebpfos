@@ -81,10 +81,13 @@ class RootCompileCheckpointTests(unittest.TestCase):
         self.assertEqual([(r['function'], r['owner']) for r in losses], [('root_b', 'V')])
         with (output / 'root-causes.csv').open() as stream:
             causes = list(csv.DictReader(stream))
-        self.assertEqual(sum(int(r['functions']) for r in causes), 1)
+        self.assertEqual(sum(int(r['functions']) for r in causes if r['scope']=='compiler first stop'), 1)
         self.assertEqual({r['cause'] for r in causes if r['functions'] == '0'},
-                         {'dependency not compiled', 'assembly: inline asm',
+                         {'assembly: inline asm',
                           'codegen: unimplemented opcode'})
+        dependency=next(r for r in causes if r['cause']=='dependency not compiled')
+        self.assertEqual((dependency['functions'],dependency['scope']),('pending','load/closure not measured'))
+        self.assertEqual([dependency[o] for o in ('SC','V','P','U','other')],['']*5)
         self.assertIn('initial phase image', (output / 'analysis.md').read_text())
 
     def test_active_status_receives_root_counts_and_preserves_other_measurements(self):

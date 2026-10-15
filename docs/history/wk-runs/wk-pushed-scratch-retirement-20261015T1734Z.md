@@ -1,0 +1,7 @@
+# Retire published WK scratch and the completed scheduler parent
+
+Removed **three inactive paths/11,051,008 allocated bytes**: old GS-boundary temporary Git indexes, the completed `nop_func` inventory diagnostic scratch, and the remaining161029Z scheduler parent. Their analyses and small CSVs match pushed origin/main bytes. [Per-path data](wk-pushed-scratch-retirement-20261015T1734Z.csv). The scheduler's four large generated paths had already retired automatically after the168-admission result and all current extracts were pushed in `ec8368481`.
+
+Process command paths, resolved aliases, working directories, executable paths, open descriptors, mappings and active Git-index settings showed no consumer of the three candidates. Shared readers remain outside the removed parent; the active172810Z scheduler, BusyBox and whole-image builds stay intact. The borrowed-image symlink is archived as metadata without dereferencing it. No canonical image/BTF/IR is copied, followed or deleted. The disposable diagnostic IR and Git indexes are not archived.
+
+Raw: `results/wk-20261015T143402Z/pushed-scratch-retirement-1734Z/`. The compressed collector, per-file hashes, exact publication comparisons, metadata-only parent archive and inventory readback script retain the evidence. This is host disk maintenance, with zero compiler/KVM calls or admission/execution credit. Temporary collector source may retire after this analysis and CSV are pushed.

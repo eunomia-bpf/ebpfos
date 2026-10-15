@@ -297,10 +297,12 @@ def publish_root_compile(raw, output, previous=None, publish_git=False, update_s
     cause_rows = []
     for row in complete_cause_counts({c: sum(group.values()) for c, group in causes.items()}):
         group = causes.get(row['cause'], Counter())
-        cause_rows.append(dict(cause=row['cause'], functions=row['functions'],
-            **{o: group[o] for o in ('SC', 'V', 'P', 'U')},
-            other=sum(n for o, n in group.items() if o not in ('SC', 'V', 'P', 'U'))))
-    table(output / 'root-causes.csv', ['cause', 'functions', 'SC', 'V', 'P', 'U', 'other'], cause_rows)
+        dependency = row['cause'] == 'dependency not compiled'
+        cause_rows.append(dict(cause=row['cause'], functions='pending' if dependency else row['functions'],
+            scope='load/closure not measured' if dependency else 'compiler first stop',
+            **{o: '' if dependency else group[o] for o in ('SC', 'V', 'P', 'U')},
+            other='' if dependency else sum(n for o, n in group.items() if o not in ('SC', 'V', 'P', 'U'))))
+    table(output / 'root-causes.csv', ['cause', 'functions', 'scope', 'SC', 'V', 'P', 'U', 'other'], cause_rows)
     table(output / 'root-owners.csv', ['owner', 'functions'],
           [dict(owner=o, functions=n) for o, n in owners.most_common()])
     identity = read(raw / 'identity.json.gz')
@@ -313,7 +315,7 @@ def publish_root_compile(raw, output, previous=None, publish_git=False, update_s
 
 **{counts['compiled']}/{len(names)} roots compiled.**{comparison} Own-body admission and closure remain **pending**. This is joined host compilation feedback, with no new compiler or KVM calls for the extract. Default unchecked admission flags in this checkpoint are not admission losses.
 
-[Every root](functions.csv), [compile losses](losses.csv), [counts](counts.csv), [cause-ranked groups](root-causes.csv) and [owner totals](root-owners.csv) read `{raw_name}/root-compile-checkpoint.json.gz` and the actual compiler diagnostics under `compile/`. The snapshot is captured only after the entire compressed root table can be read and all {len(names)} canonical names have joined. Additional real callee compilation and verification continue; no placeholder bodies satisfy dependencies. Uncompiled owners: {owner_text}.
+[Every root](functions.csv), [compile losses](losses.csv), [counts](counts.csv), [cause-ranked groups](root-causes.csv) and [owner totals](root-owners.csv) read `{raw_name}/root-compile-checkpoint.json.gz` and the actual compiler diagnostics under `compile/`. The snapshot is captured only after the entire compressed root table can be read and all {len(names)} canonical names have joined. Dependency-not-compiled load/closure counts are pending, not zero. Additional real callee compilation and verification continue; no placeholder bodies satisfy dependencies. Uncompiled owners: {owner_text}.
 
 Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is `{previous.name if previous else 'uncompared'}`. Recorded identities determine which compiler, image and boundary inputs changed; this pair alone does not isolate one compiler rule. Normalized cause alone determines rank; owners are a breakdown. Full verifier and closure results will supersede this partial phase.
 ''')

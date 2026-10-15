@@ -21,3 +21,5 @@ The corrected family captures fixed values before varying the source and
 inputs, and also covers shared MC consumers and carry: 1,024 pairs match with
 zero invariant failures. Raw `results/p-runtime-capture-20261012/` retains
 both designs; the original boot and user-memory fault paths remain unexecuted.
+
+The [161059Z BusyBox compilation readback/CSVs](../history/wk-runs/wk-busybox-open-scope-20261015T161059Z-compile/analysis.md) retains74 new storage-binding refusals. Actual `unbound_kernel_storage` records include generated runtime captures for USER_PTR_MAX in11 roots and d_hash_shift in4, alongside missing established bindings for real Linux objects. Preserve the refusal: a generated capture symbol does not prove its boot/runtime value or trusted backing. The named ranking is overlapping source-binding work, not proof of absent native symbols, new native-function candidates or a causal compiler commit. No compiler or KVM call is added by the saved-log readback.
