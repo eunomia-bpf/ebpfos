@@ -1,0 +1,2 @@
+result_commit,archive,archive_sha256,all_archive_members_verified,live_build_members_verified,deleted_regular_build_bytes,retained_U_build_trees,retained_handoff_elf_bytes,borrowed_files_deleted,raw_evidence_deleted,process_references,external_build_symlink_references
+8ff88b870,results/u-composed-storage-20261015/build.tar.gz,5e6419c28123fe475858a59ce9c5d93e12ec1227064d0534f1b60d1f75ed8c52,683,680,376868980,0,72065728,0,0,0,0
