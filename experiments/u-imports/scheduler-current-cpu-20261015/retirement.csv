@@ -1,0 +1,5 @@
+metric,value
+archive_members_verified,757
+bytes_removed,63380330
+retained_build,.build/u-scheduler-loop-bounds-20261015
+old_build_absent,True
