@@ -1,0 +1,1 @@
+Removed63 published SC raw result paths and1 published SC build tree: **4,399,202,929 logical bytes** (4,406,022,144 allocated); every result has a pushed citing analysis and adjacent CSVs, and no active process or build symlink referenced it. [Exact paths and retained analyses/CSVs](PUSHED-RAW-RETIREMENT-20261015.csv).
