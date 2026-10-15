@@ -1,0 +1,14 @@
+arm,measure,value
+native,declared_bindings,111
+native,observers,111
+native,controller_errors,0
+native,functions_with_retained_samples,9
+native,cpu_slots_with_open_depth,1
+native,actual_clock,tsc
+compiled,declared_bindings,87
+compiled,observers,87
+compiled,controller_errors,0
+compiled,functions_with_retained_samples,6
+compiled,cpu_slots_with_open_depth,0
+compiled,actual_clock,tsc
+compiled,successful_individual_preparations,87

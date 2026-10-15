@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-linked-state-cost-20261015-01/work-retained.tar.gz,120,20,858112235,348451752,2c5ac840a122690e8fce92f3f612c1371368c8330e3b92c65c0a0e4ac108e71b,1,1

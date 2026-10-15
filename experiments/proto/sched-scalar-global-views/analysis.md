@@ -109,3 +109,6 @@ large and small compiler improvements in their own cohorts. These scalar views
 add another measured small-body improvement; they do not rank every untimed
 body, establish a spill or saved-state price, or publish real scheduler entries.
 All actual in-place switching/BusyBox/quiescence/journal evidence stays RT's.
+
+
+Retained artifacts: `results/proto-sched-scalar-global-views-20261015-01/work-retained.tar.gz` preserves 122 regular files and 10 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore the prior state fixture and this work tree from their archives before reproduction.

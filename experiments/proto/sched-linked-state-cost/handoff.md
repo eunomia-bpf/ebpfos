@@ -38,3 +38,14 @@ admitted originals; all ten new names are present. Re-emission and execution
 of that larger linked set remain open. The earlier large arithmetic and
 checked-input compiler changes are linked from analysis.md; do not mix their
 absolute times with this image or claim a completed whole-set ranking.
+
+RT's first entry-set guest now has a separate
+[readback](rt-readback-counts.csv):87 installed entries, six distinct compiled
+functions with retained samples, and successful version changes/rollback.
+Its native comparison observes nine functions from111 candidates. Keep those
+counts separate. The observer intervals lack matching input snapshots; a native
+PELT slot has final depth2 and some native maxima are about26.6seconds. Preserve
+those data and resolve observer scope before pricing activation. The current
+draft's post-update CPU visibility point and retained old frames do not prove
+whole-call epoch drain; the requested quiescent switch remains a separate RT
+obligation. This readback changes no code or ownership.

@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-scalar-global-views-20261015-01/work-retained.tar.gz,122,10,569555283,253048837,2deb01a322ec25caacc0877f0aae7fb9a8d4ba8c9d727212a275e2bdbf3c8c67,1,1

@@ -95,3 +95,32 @@ measured costs. Those different objects/images/protocols cannot be summed into
 a whole-set runtime ranking. Spills and saved loop state still lack an
 independent causal price over the remaining set. This result supplies no new
 compiler optimization, WK admission gain or real-entry execution count.
+
+RT's subsequent shared-object run is read back independently by
+`rt_readback.py`, without running another guest. Raw
+`results/rt-scheduler-switch-20261015-05/entry-kvm-01-{native,compiled}/`
+records111 native candidates and87 installed compiled entries,87 compiled
+observers, zero controller errors, successful whole-set version changes,
+cancel/rollback and a stale-version refusal. [Counts](rt-readback-counts.csv),
+[journal](rt-readback-journal.csv), [every timing row](rt-readback-timing.csv).
+Six compiled functions have retained source samples;87 installed entries do
+not establish87 distinct executions. The native arm samples nine functions.
+
+Those RT fentry/fexit intervals use TSC-backed `bpf_ktime_get_ns` and retain
+observer work. They carry no matching per-call inputs, and the native candidate
+set differs. A native PELT CPU slot ends with depth2; idle and average-runtime
+samples contain roughly26.6-second maxima. These observations remain in the
+extract. They cannot price direct binding or replace the same-input body
+measurements above; no causal native/compiled ratio is calculated.
+
+The current RT draft, retained separately in
+`results/proto-sched-linked-state-cost-20261015-01/rt-readback/`, explicitly
+permits old frames while keeping old code pinned. Its stop-machine callback
+follows the text update and establishes publication visibility. This does not
+establish the design's stronger whole-call epoch drain. RT owns completing and
+reporting that property; this readback certifies neither the uncommitted draft
+nor physical retirement. It adds no prototype-owned real-entry count and does
+not alter RT's switch implementation.
+
+
+Retained artifacts: `results/proto-sched-linked-state-cost-20261015-01/work-retained.tar.gz` preserves 120 regular files and 20 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore the prior state fixture and this work tree from their archives before reproduction.
