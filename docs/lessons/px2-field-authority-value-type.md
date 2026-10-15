@@ -2,6 +2,16 @@
 
 A write contract that checks destination type, offset and width can authorize the right field while failing to verify that the stored value has the pointer type, lifetime and authority required by that field.
 
+The [October15 publication-input check](../../experiments/u-imports/pointer-publication-20261015/analysis.md)
+also distinguishes compare-exchange's desired value from its expected word.
+The initial compiler requirement misclassified an expected-only comparison
+as publication; the valid host counterexample fails that candidate. Only the
+unchanged desired formal may acquire the checked trusted-or-NULL input
+requirement. A NULL caller verifies the unchanged cache body, while its real
+task-field caller still rejects untrusted provenance. Largest ownership17
+retains1 admission and the two cache loads gain0; no original executes. Field
+permission, pointer representation and a live producer remain separate.
+
 ## What happened
 
 On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.

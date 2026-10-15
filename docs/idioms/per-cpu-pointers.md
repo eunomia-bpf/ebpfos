@@ -91,6 +91,16 @@ descriptor once and retains its ordinary load/store/type checks. Both current
 CPU-cache bodies compile; neither gains admission. Their remaining byte-memory
 input and typed writer-interface failures require checked source contracts.
 
+[Publication input contracts](../../experiments/u-imports/pointer-publication-20261015/analysis.md)
+preserve an unchanged source pointer carried through the scalar assembly ABI
+as a checked trusted-or-NULL argument requirement. Only the desired stored
+value participates; comparing an expected word supplies no publication
+requirement. The native slot type and complete source layout must match,
+and every caller/store keeps its actual type and lifetime checks. A literal
+NULL caller verifies the unchanged cache body, while the actual task-field
+caller still rejects its untrusted pointer. Both normal cache loads remain
+unadmitted; no loaded field or scalar becomes trusted.
+
 [Indexed original-global stores](../../experiments/u-imports/indexed-gs-stores-20261012.md)
 retain every source index. The constant symbol/field displacement goes into
 the existing GS MOV payload; its template operand retains only variable byte

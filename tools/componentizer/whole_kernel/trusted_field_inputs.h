@@ -5,6 +5,28 @@
 #include <queue>
 namespace ebpfos {
 struct TrustedInputField { unsigned offset; bool nullable; bool embedded=false; };
+// One ordinary field of the real producer. This does not promise trust or
+// non-nullness: the load retains its verifier type and the global call must
+// accept that actual value. Qualified pointers need their own producer scope.
+inline std::optional<unsigned> ordinaryInputFieldOffset(BTF &image,unsigned start,unsigned target) {
+  auto *record=image.type(start);std::optional<unsigned> found;
+  if(!record || !btf_is_struct(record))return {};
+  for(unsigned n=0;n<btf_vlen(record);++n) {
+    auto member=btf_members(record)[n];unsigned id=member.type;
+    while(id && btf_is_typedef(image.type(id)))id=image.type(id)->type;
+    auto *pointer=image.type(id);
+    if(!pointer || !btf_is_ptr(pointer))continue;
+    id=pointer->type;
+    while(id && btf_is_typedef(image.type(id)))id=image.type(id)->type;
+    if(id!=target || !btf_is_struct(image.type(id)) || !image.type(id)->size)continue;
+    unsigned bits=btf_member_bit_offset(record,n),bytes=btf__pointer_size(image.data);
+    if(btf_member_bitfield_size(record,n) || bits%8 || bits/8>record->size ||
+        !bytes || bytes>record->size-bits/8)continue;
+    if(found)return {};
+    found=bits/8;
+  }
+  return found;
+}
 // Embedded records remain part of the producer's allocation. Only ordinary,
 // byte-aligned struct fields participate; pointer/union/array edges do not.
 inline std::optional<unsigned> embeddedInputOffset(BTF &image,unsigned start,unsigned target) {

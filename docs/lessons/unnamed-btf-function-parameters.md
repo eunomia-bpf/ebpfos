@@ -1,5 +1,14 @@
 # The generated global’s unnamed parameter invalidated program BTF
 
+The [October15 publication caller control](../../experiments/u-imports/pointer-publication-20261015/analysis.md)
+recurs with a new independently verified global: creating a parameter variable
+alone emitted neither its name nor its untrusted tag. The first rejection
+was BTF `Invalid arg#1`, not the intended pointer-contract rejection. A debug
+value and subprogram finalization retain both; the corrected KVM control
+reaches the global call and rejects the actual untrusted pointer at5. The
+initial BTF receipt stays separate from the six final caller controls in
+`results/u-pointer-publication-20261015/`. No invalid caller executes.
+
 ## Synchronous loop callbacks, 2026-10-13
 
 The [bounded-loop rule and CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md)

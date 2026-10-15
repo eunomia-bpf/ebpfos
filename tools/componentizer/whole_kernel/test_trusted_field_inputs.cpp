@@ -5,6 +5,7 @@
 int main(int argc,char **argv) {
   assert(argc==2);
   auto *data=btf__new_empty();assert(!libbpf_get_error(data));
+  assert(btf__add_int(data,"long unsigned int",8,0)>0);
   unsigned leaf=btf__add_struct(data,"leaf",8);
   unsigned other=btf__add_struct(data,"other",8);
   unsigned leafPtr=btf__add_ptr(data,leaf),otherPtr=btf__add_ptr(data,other);
@@ -51,6 +52,12 @@ int main(int argc,char **argv) {
   assert(btf__add_field(data,"object",containingPtr,0,0)==0);
   assert(btf__add_struct(data,"indirect__safe_trusted_or_null",8)>0);
   assert(btf__add_field(data,"object",containingPtr,0,0)==0);
+  unsigned ambiguous=btf__add_struct(data,"ambiguous",16);
+  assert(btf__add_field(data,"first",leafPtr,0,0)==0);
+  assert(btf__add_field(data,"second",leafPtr,64,0)==0);
+  unsigned user=btf__add_type_tag(data,"user",leaf),userPointer=btf__add_ptr(data,user);
+  unsigned userHolder=btf__add_struct(data,"user_holder",8);
+  assert(btf__add_field(data,"leaf",userPointer,0,0)==0);
   __u32 length=0;auto *raw=btf__raw_data(data,&length);assert(raw);
   std::ofstream(argv[1],std::ios::binary).write(static_cast<const char *>(raw),length);
   btf__free(data);ebpfos::BTF image(argv[1]);assert(image.data);
@@ -76,5 +83,15 @@ int main(int argc,char **argv) {
   assert((*path)[1].embedded && (*path)[1].offset==8 && !(*path)[1].nullable);
   assert(!ebpfos::trustedInputPath(image,readonly,leaf));
   assert(!ebpfos::trustedInputPath(image,outside,leaf));
+  // Ordinary fields retain nullable/untrusted verifier state; no trusted
+  // schema is needed or inferred. Indirect paths and bad extents stay out.
+  assert(ebpfos::ordinaryInputFieldOffset(image,root,leaf)==8);
+  assert(ebpfos::ordinaryInputFieldOffset(image,root,middle)==0);
+  assert(!ebpfos::ordinaryInputFieldOffset(image,root,other));
+  assert(!ebpfos::ordinaryInputFieldOffset(image,outside,leaf));
+  assert(!ebpfos::ordinaryInputFieldOffset(image,holder,leaf));
+  assert(!ebpfos::ordinaryInputFieldOffset(image,readonly,leaf));
+  assert(!ebpfos::ordinaryInputFieldOffset(image,ambiguous,leaf));
+  assert(!ebpfos::ordinaryInputFieldOffset(image,userHolder,leaf));
   return 0;
 }

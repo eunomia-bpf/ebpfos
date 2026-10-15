@@ -22,6 +22,7 @@
 #include "idioms/writable_source_record_arguments.h"
 #include "idioms/container_argument_contracts.h"
 #include "idioms/typed_scalar_store_widths.h"
+#include "idioms/percpu_store_footprint.h"
 #include "idioms/optional_record_writers.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
@@ -1117,7 +1118,8 @@ static DIType *objectFieldSource(DIType *source,int64_t offset,uint64_t bytes) {
 // Unresolved/dynamic addresses and integer pointer representations keep their
 // existing lowering. Every loaded pointer must have a matching complete object
 // layout before its offsets can reach ordinary BTF reads or writes.
-static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned pointer,DIType *source) {
+static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned pointer,DIType *source,
+                                bool &publication) {
   struct State {Value *value;unsigned object;DIType *source;int64_t offset;};
   SmallVector<State,16> work;
   DenseMap<Value *,std::tuple<unsigned,DIType *,int64_t>> seen;
@@ -1175,6 +1177,36 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         // The independently checked callee contract governs its accesses.
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
         if (!enter(instruction,state.object,state.source,state.offset))return false;
+      } else if (auto *bits=dyn_cast<PtrToIntInst>(instruction)) {
+        // Linux's scalar assembly ABI can carry a pointer unchanged into a
+        // typed CPU slot. That consumer requires a BTF pointer at the compiled
+        // entry, even when the source never dereferences this argument. This
+        // is an incoming typed-object requirement, not a scalar-to-pointer
+        // conversion or a lifetime fact. Every call and store remains checked.
+        if (state.value!=&argument || state.offset || !bits->getType()->isIntegerTy(64) ||
+            types.layout.getPointerSizeInBits(0)!=64 ||
+            types.layout.isNonIntegralAddressSpace(0) || bits->use_empty())return false;
+        for (Use &use:bits->uses()) {
+          if (isa<DbgInfoIntrinsic>(use.getUser()))continue;
+          auto *call=dyn_cast<CallInst>(use.getUser());
+          unsigned id=call ? ebpfos::koperationFunction(*call):0;
+          auto *native=types.image.type(id);
+          auto memory=call ? ebpfos::percpuStoreFootprint(*call,types.image):std::nullopt;
+          auto *record=call ? ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.percpu-cmpxchg"):nullptr;
+          auto *width=record && record->getNumOperands()==2 ? mdconst::dyn_extract<ConstantInt>(record->getOperand(0)):nullptr;
+          auto *offset=width ? mdconst::dyn_extract<ConstantInt>(record->getOperand(1)):nullptr;
+          auto *root=call && call->arg_size()==3 ? dyn_cast<GlobalVariable>(call->getArgOperand(0)):nullptr;
+          auto area=ebpfos::cpuAreaView(types.image);
+          if (!native || !btf_is_func(native) ||
+              types.image.name(id)!="bpf_ebpfos_kop_percpu_area_cmpxchg64" ||
+              !memory || memory->bytes!=8 || !width || width->getZExtValue()!=64 ||
+              !offset || !root || root->getName()!="__percpu_area" || !area ||
+              !call->isArgOperand(&use) || call->getArgOperandNo(&use)!=1)return false;
+          auto field=types.field(area->type,offset->getZExtValue(),8);
+          if (!field || !types.equivalent(types.image.strip(*field,false),
+                                         types.image.strip(pointer,false)))return false;
+        }
+        publication=true;
       } else return false;
     }
   }
@@ -1183,6 +1215,8 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
 
 // Read-only kernel object arguments use existing untrusted BTF contracts,
 // including functions that write through other arguments or global storage.
+// A value published into a typed pointer slot instead requires the checked
+// trusted-or-NULL contract: an untrusted entry would fail the stored-value rule.
 // Writers still need typed caller producers before their contract can change.
 // These tags do not establish field non-nullness, ownership or live phase.
 static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
@@ -1231,17 +1265,19 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
       auto *pointer=types.image.type(id);
       unsigned target=pointer && btf_is_ptr(pointer) ? types.image.strip(pointer->type,false) : 0;
       auto *record=types.image.type(target);
+      bool publication=false;
       if (!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
           argument->hasByValAttr() || variable->getType()!=source || !record ||
           !btf_is_struct(record) || !record->size || types.image.name(target).empty() ||
-          !objectParameterUses(types,*argument,id,source)) {retained.push_back(node);continue;}
+          !objectParameterUses(types,*argument,id,source,publication)) {retained.push_back(node);continue;}
       // The stock resolver requires an unambiguous kernel record name.
       std::string wanted=types.image.name(target);
       if (names[StringRef(wanted).split("___").first.str()]!=1) {retained.push_back(node);continue;}
       SmallVector<Metadata *,1> annotations;
       auto tag=[&](StringRef name) {annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,name)}));};
-      tag("arg:untrusted");
+      tag(publication ? "arg:trusted" : "arg:untrusted");
+      if(publication)tag("arg:nullable");
       auto *next=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
           variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
           MDTuple::get(context,annotations));

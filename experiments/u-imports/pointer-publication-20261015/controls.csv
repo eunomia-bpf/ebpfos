@@ -1,0 +1,6 @@
+control,cases,result
+actual source publication requirement,9,"all pass, including expected-only counterexample, loaded pointer, scalar slot, narrowing, arithmetic, missing bindings and unknown escapes"
+existing object arguments,20,"all pass, eight unchanged source bodies, layout/qualifier refusals, unused inputs, repeat identity and wide packet"
+ordinary source-field inputs,8,"all new cases pass; previous trusted/embedded path controls retained; bad extents, qualified, duplicate and indirect fields refuse"
+original paired KVM scope,19,largest ownership17 retained1; publication2 retained0; final objects exact measured objects; all text/authority equal
+load-only callers,6,literal NULL admits independently; scalar/map/interior/wrong-record/explicit untrusted reject; no normal admission credit

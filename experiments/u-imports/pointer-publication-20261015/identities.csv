@@ -1,0 +1,12 @@
+path,bytes,sha256
+.build/u-pointer-publication-20261015/types-before.so,8184904,aba906228f8fe49d3a26c2cb0982e7c2bc37940897347d4edb38e0c24578d28e
+.build/u-pointer-publication-20261015/types-after.so,8225240,8951cbc31ab71ecd2258910fa602c98db034c74aea565be5c45397c0f1797d72
+.build/u-pointer-publication-20261015/driver-before,2173856,1c7031bd6f1e358761e4c999300aceb4d22d16a160adb739c08a5b502ca12f9b
+.build/u-pointer-publication-20261015/driver-after,2178016,ca8a2642a3454cc6aa9d4498b58432ba2b5ba1af302fbe4a946f544858ef4fa8
+.build/u-pointer-publication-20261015/publication-controls,5295616,5f5a6801ac1850d906acf202a3a41409e2c7b1a4d068f67ca59b9ae7f23b57ab
+.build/u-pointer-publication-20261015/field-controls,223856,cd23392aeee484434d27a741ee5080334a75162e44b53c960d2e1809db7d6662
+.build/u-pointer-publication-20261015/binaries/loader,3614512,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+.build/p-native-next-layer-bulk-20261014/image/vmlinux,71791624,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage,3097600,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+.build/p-native-binding-bulk-20261014/erased-pointers/image/vmlinux,72945464,97a92b81cc8b531419019c18fc86966fb5810d4ce8f6de49f78b9c3250732d8c
+.build/p-native-binding-bulk-20261014/erased-pointers/image/arch/x86/boot/bzImage,3101696,c74a822dde6512173ccf0908a5109b1998287871f5b1df73550a9c0f347c8778

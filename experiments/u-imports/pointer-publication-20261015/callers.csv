@@ -1,0 +1,7 @@
+caller,rc,instruction,message,processed,normal_original_admission_credit,executed
+null,0,,,113,0,0
+scalar,-22,2,Caller passes invalid args into func#1 ('__wk_btf_7472795f72656c656173655f7468726561645f737461636b5f746f5f6361636865'),3,0,0
+map,-13,3,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",3,0,0
+interior,-13,2,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",3,0,0
+wrong-record,-13,2,Caller passes invalid args into func#1 ('__wk_btf_7472795f72656c656173655f7468726561645f737461636b5f746f5f6361636865'),3,0,0
+untrusted,-13,5,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6,0,0
