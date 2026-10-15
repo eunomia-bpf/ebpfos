@@ -1,0 +1,2 @@
+function,missing_binding,callee_compiled,callee_own_body_admitted,callee_own_body_verdict,remaining_mechanism
+internal_add_timer,calc_wheel_index,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder

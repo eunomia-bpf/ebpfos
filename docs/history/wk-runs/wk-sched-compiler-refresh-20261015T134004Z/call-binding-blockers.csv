@@ -1,0 +1,102 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+kernel/sched,update_rq_clock,8,internal BPF linkage,True,dependency not compiled,__getparam_dl;active_load_balance_cpu_stop;migration_cpu_stop;sched_balance_softirq;sched_init_dl_servers
+kernel/sched,update_se,8,internal BPF linkage,True,dependency not compiled,dequeue_task_rt;put_prev_task_rt;put_prev_task_stop;task_tick_rt;update_curr
+kernel/sched,try_to_wake_up,7,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,autoremove_wake_function;default_wake_function;swake_up_all;swake_up_locked;var_wake_function
+kernel/sched,__wake_up_common_lock,6,internal BPF linkage,True,dependency not compiled,__wake_up;__wake_up_bit;__wake_up_on_current_cpu;__wake_up_pollfree;__wake_up_sync
+kernel/sched,_sched_setscheduler,6,internal BPF linkage,True,dependency not compiled,sched_set_fifo;sched_set_fifo_low;sched_set_fifo_secondary;sched_set_stop_task;sched_setscheduler
+kernel/sched,__accumulate_pelt_segments,4,internal BPF linkage,True,"other: # is ptr___btf_global_storage_7688 invalid variable offset: off=#, var_off=(#; #)",__update_load_avg_cfs_rq;__update_load_avg_se;update_dl_rq_load_avg;update_rt_rq_load_avg
+kernel/sched,__resched_curr,4,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,prio_changed_fair;resched_cpu;wake_up_if_idle;wakeup_preempt_dl
+kernel/sched,_task_rq_lock,4,internal BPF linkage,True,ownership: # must be referenced or trusted,__set_cpus_allowed_ptr;force_compatible_cpus_allowed_ptr;set_user_nice;task_dead_fair
+kernel/sched,dl_bw_manage,4,internal BPF linkage,True,ownership: # must be referenced or trusted,dl_bw_alloc;dl_bw_deactivate;dl_bw_free;sched_cpu_deactivate
+kernel/sched,sched_clock_cpu,4,internal BPF linkage,True,admitted,proc_sched_show_task;sched_clock_idle_sleep_event;ttwu_queue_wakelist;update_rq_clock
+kernel/sched,swake_up_locked,4,internal BPF linkage,True,dependency not compiled,complete_all;complete_with_flags;swake_up_all_locked;swake_up_one
+kernel/sched,update_curr,4,internal BPF linkage,True,dependency not compiled,pick_task_fair;reweight_task_fair;update_curr_fair;wakeup_preempt_fair
+kernel/sched,__do_trace_sched_update_nr_running_tp,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,call_trace_sched_update_nr_running;dequeue_task_stop;enqueue_task_stop
+kernel/sched,avg_vruntime,3,internal BPF linkage,True,admitted,place_entity;print_cfs_rq;update_deadline
+kernel/sched,dl_server_update_idle,3,internal BPF linkage,True,dependency not compiled,put_prev_task_idle;task_tick_idle;update_curr_idle
+kernel/sched,pull_rt_task,3,internal BPF linkage,True,dependency not compiled,balance_rt;prio_changed_rt;switched_from_rt
+kernel/sched,push_rt_task,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,push_rt_tasks;rto_push_irq_work_func;task_woken_rt
+kernel/sched,update_curr_dl,3,internal BPF linkage,True,dependency not compiled,get_prio_dl;put_prev_task_dl;task_tick_dl
+kernel/sched,vruntime_eligible,3,internal BPF linkage,True,admitted,can_migrate_task;entity_eligible;pick_next_entity
+kernel/sched,__do_trace_sched_dl_replenish_tp,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,replenish_dl_new_period;setup_new_dl_entity
+kernel/sched,__sched_clock_gtod_offset,2,internal BPF linkage,True,admitted,sched_clock_init;sched_clock_tick_stable
+kernel/sched,__set_cpus_allowed_ptr,2,internal BPF linkage,True,dependency not compiled,housekeeping_affine;set_cpus_allowed_ptr
+kernel/sched,__update_load_avg_blocked_se,2,internal BPF linkage,True,dependency not compiled,remove_entity_load_avg;sched_balance_find_dst_cpu
+kernel/sched,__wake_up_bit,2,internal BPF linkage,True,dependency not compiled,wake_up_bit;wake_up_var
+kernel/sched,complete_with_flags,2,internal BPF linkage,True,dependency not compiled,complete;complete_on_current_cpu
+kernel/sched,cpu_util,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,sched_cpu_util;sugov_get_util
+kernel/sched,cpudl_heapify,2,internal BPF linkage,True,dependency not compiled,cpudl_clear;cpudl_set
+kernel/sched,cpupri_set,2,internal BPF linkage,True,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",dequeue_rt_stack;rq_online_rt
+kernel/sched,dl_rq_change_utilization,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dl_server_apply_params;sched_dl_overflow
+kernel/sched,do_sched_setscheduler,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sched_setparam;__x64_sys_sched_setscheduler
+kernel/sched,double_rq_lock,2,internal BPF linkage,True,admitted,pull_dl_task;pull_rt_task
+kernel/sched,find_later_rq,2,internal BPF linkage,True,dependency not compiled,find_lock_later_rq;select_task_rq_dl
+kernel/sched,find_lowest_rq,2,internal BPF linkage,True,dependency not compiled,find_lock_lowest_rq;select_task_rq_rt
+kernel/sched,init_dl_entity,2,internal BPF linkage,True,dependency not compiled,__sched_fork;fair_server_init
+kernel/sched,init_dl_rq_bw_ratio,2,internal BPF linkage,True,admitted,init_dl_rq;sched_dl_do_global
+kernel/sched,pull_dl_task,2,internal BPF linkage,True,dependency not compiled,balance_dl;prio_changed_dl
+kernel/sched,push_dl_task,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,push_dl_tasks;task_woken_dl
+kernel/sched,requeue_task_rt,2,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',wakeup_preempt_rt;yield_task_rt
+kernel/sched,set_cpus_allowed_common,2,internal BPF linkage,True,other: pointer store: nullable value for nonnull field,set_cpus_allowed_dl;set_cpus_allowed_fair
+kernel/sched,sugov_iowait_boost,2,internal BPF linkage,True,admitted,sugov_update_shared;sugov_update_single_freq
+kernel/sched,update_curr_dl_se,2,internal BPF linkage,True,dependency not compiled,dl_server_update;dl_server_update_idle
+kernel/sched,update_rt_rq_load_avg,2,internal BPF linkage,True,dependency not compiled,switched_to_rt;update_other_load_avgs
+kernel/sched,__balance_push_cpu_stop,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,balance_push
+kernel/sched,__do_trace_pelt_se_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__update_load_avg_blocked_se
+kernel/sched,__do_trace_sched_cpu_capacity_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,update_group_capacity
+kernel/sched,__do_trace_sched_dl_server_stop_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dl_server_stop
+kernel/sched,__do_trace_sched_dl_throttle_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,update_curr_dl_se
+kernel/sched,__do_trace_sched_set_need_resched_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__trace_set_need_resched
+kernel/sched,__do_trace_sched_stat_runtime,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,update_se
+kernel/sched,__do_trace_sched_util_est_cfs_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dequeue_task_fair
+kernel/sched,__do_trace_sched_wake_idle_without_ipi,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,call_function_single_prep_ipi
+kernel/sched,__getparam_dl,1,internal BPF linkage,True,dependency not compiled,get_params
+kernel/sched,__sched_setaffinity,1,internal BPF linkage,True,dependency not compiled,relax_compatible_cpus_allowed_ptr
+kernel/sched,__update_idle_core,1,internal BPF linkage,True,other: pointer store: destination is not writable,set_next_task_idle
+kernel/sched,__update_load_avg_cfs_rq,1,internal BPF linkage,True,dependency not compiled,update_cfs_rq_load_avg
+kernel/sched,__wake_up_common,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__wake_up_common_lock
+kernel/sched,account_guest_time,1,internal BPF linkage,True,admitted,account_system_time
+kernel/sched,account_system_time,1,internal BPF linkage,True,dependency not compiled,account_process_tick
+kernel/sched,asym_cpu_capacity_scan,1,internal BPF linkage,True,dependency not compiled,sched_init_domains
+kernel/sched,balance_push_set,1,internal BPF linkage,True,ownership: # must be referenced or trusted,sched_cpu_activate
+kernel/sched,cpudl_clear,1,internal BPF linkage,True,dependency not compiled,rq_offline_dl
+kernel/sched,cpudl_find,1,internal BPF linkage,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",find_later_rq
+kernel/sched,cpudl_heapify_up,1,internal BPF linkage,True,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,cpudl_heapify
+kernel/sched,cpudl_set,1,internal BPF linkage,True,dependency not compiled,rq_online_dl
+kernel/sched,cputime_adjust,1,internal BPF linkage,True,admitted,task_cputime_adjusted
+kernel/sched,dequeue_pushable_dl_task,1,internal BPF linkage,True,other: pointer store: destination is not writable,set_next_task_dl
+kernel/sched,dequeue_pushable_task,1,internal BPF linkage,True,other: # is ptr_list_head invalid negative access: off=-#,set_next_task_rt
+kernel/sched,dequeue_rt_stack,1,internal BPF linkage,True,dependency not compiled,enqueue_task_rt
+kernel/sched,destroy_sched_domain,1,internal BPF linkage,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",destroy_sched_domains_rcu
+kernel/sched,dl_clear_root_domain,1,internal BPF linkage,True,admitted,dl_clear_root_domain_cpu
+kernel/sched,dl_cpuset_cpumask_can_shrink,1,internal BPF linkage,True,"other: # is ptr___btf_global_storage_4022 invalid variable offset: off=#, var_off=(#; #)",cpuset_cpumask_can_shrink
+kernel/sched,dl_task_check_affinity,1,internal BPF linkage,True,admitted,__sched_setaffinity
+kernel/sched,dl_task_timer,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,init_dl_entity
+kernel/sched,free_asym_cap_entry,1,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),asym_cpu_capacity_scan
+kernel/sched,free_rootdomain,1,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),sched_put_rd
+kernel/sched,housekeeping_setup,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,housekeeping_isolcpus_setup
+kernel/sched,init_rootdomain,1,internal BPF linkage,True,dependency not compiled,init_defrootdomain
+kernel/sched,local_clock,1,internal BPF linkage,True,dependency not compiled,running_clock
+kernel/sched,local_clock_noinstr,1,internal BPF linkage,True,admitted,local_clock
+kernel/sched,move_queued_task,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__migrate_task
+kernel/sched,pick_task_fair,1,internal BPF linkage,True,dependency not compiled,fair_server_pick_task
+kernel/sched,preempt_schedule_common,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,preempt_schedule
+kernel/sched,print_cfs_rq,1,internal BPF linkage,True,dependency not compiled,print_cfs_stats
+kernel/sched,print_dl_rq,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,print_dl_stats
+kernel/sched,print_rt_rq,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,print_rt_stats
+kernel/sched,remove_entity_load_avg,1,internal BPF linkage,True,dependency not compiled,migrate_task_rq_fair
+kernel/sched,rt_task_fits_capacity,1,internal BPF linkage,True,admitted,find_lowest_rq
+kernel/sched,rto_next_cpu,1,internal BPF linkage,True,admitted,tell_cpu_to_push
+kernel/sched,rto_push_irq_work_func,1,internal BPF linkage,True,dependency not compiled,init_rootdomain
+kernel/sched,sched_balance_softirq,1,internal BPF linkage,True,dependency not compiled,init_sched_fair_class
+kernel/sched,sched_clock_tick,1,internal BPF linkage,True,admitted,sched_clock_idle_wakeup_event
+kernel/sched,sched_setaffinity,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sched_setaffinity
+kernel/sched,sched_use_asym_prio,1,internal BPF linkage,True,admitted,need_active_balance
+kernel/sched,schedule,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,schedule_preempt_disabled
+kernel/sched,set_cpus_allowed_force,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,select_fallback_rq
+kernel/sched,set_rq_offline,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,rq_attach_root
+kernel/sched,set_task_max_allowed_capacity,1,internal BPF linkage,True,memory_bounds: access beyond BTF type bounds,task_fork_fair
+kernel/sched,sugov_update_shared,1,internal BPF linkage,True,dependency not compiled,sugov_start
+kernel/sched,thread_group_cputime,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,thread_group_cputime_adjusted
+kernel/sched,update_load_avg,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,switched_to_fair
+kernel/sched,yield_task_fair,1,internal BPF linkage,True,dependency not compiled,yield_to_task_fair

@@ -1,0 +1,7 @@
+previous_cause,functions,names,new_real_entry_credit
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",8,"___free_pages,__sched_fork,apic_ack_irq,generic_fillattr,handle_irq_event_percpu,tty_port_default_wakeup,uart_flush_chars,vm_unmapped_area",0
+loop_bound: infinite loop detected at insn #,6,"__lookup_mnt,hrtimer_active,ktime_expiry_to_cycles,ktime_get_coarse_real_ts64_mg,set_dumpable,tick_handle_periodic",0
+btf_prototype: arg## fixed memory cannot erase typed write authority,1,uprobe_munmap,0
+pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,1,wakeup_preempt_idle,0
+unresolved_symbol: unresolved extern or call binding,1,deactivate_super,0
+verifier_limit: The sequence of # jumps is too complex.,1,count_mounts,0

@@ -1,0 +1,7 @@
+# The complete selected scheduler object now admits
+
+RT’s committed424b8aa83 loads **all135 selected scheduler originals and14 support globals in one component**, with all842 source-write records and unchanged verifier budgets. Its matching image is1e7b550a4476, kernel05b8a1dbb. The load checks3,533 emitted/15,517 processed instructions. This supersedes the old transport and per-CPU-rebinding stops for that fixed historical135-body selection; it is separate from WK’s current198 admitted scheduler originals. [Counts](rt-reemit-counts.csv), [primary analysis and every function](../../../../experiments/rt-live/reemit-analysis.md).
+
+**Joint activation, compiled differentials and whole-set per-call cost remain unmeasured.** Active together0; originals with a per-call measurement in this run0. A separate native BusyBox guest exits0, with both guest clocks TSC, but no compiled workload executes. Earlier RT actual entry results stay2 scheduler/13 BusyBox, peak one, with their separate instrumented costs. No admission load supplies replacement coverage.
+
+WK reruns the committed extractor against `results/rt-scheduler-reemit-20261015-04/` and confirms byte equality for all seven committed tables. [Readback](rt-reemit-readback.csv). It adds zero compiler/KVM calls. The compressed source, extraction stdout and derived tables are retained under `results/wk-20261014T114931Z/runtime-reemit-readback/`. Source/image layout and authority controls remain in RT’s primary analysis; no further kernel or verifier change is made here.

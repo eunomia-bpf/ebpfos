@@ -9,3 +9,5 @@ Historical handoff/completion notes link this correction; the original source ar
 This is a read-only producer/log/archive audit with zero compiler/KVM calls. Raw `results/wk-sched-compiler-refresh-20261015T123955Z/sched/retained-stage-readback/` retains the exact producer selections and hashes, compressed source snapshots and executed extraction. Small key data is the adjacent CSV.
 
 Original raw archive manifests are preserved. Their legacy final-stage field wording is superseded by `retained-ir-stage-roles.json.gz` beside each corrected regression archive; underlying bitcode and recorded hashes do not change.
+
+BusyBox124019 has now completed: all106 admitted inputs andthree failed inputs retain the actual final loop-checks.bc. The frozen producer and all three failed roots’ codegen commands are read back in [its completion/CSV](wk-busybox-open-scope-20261015T124019Z-result/completion.md); this fills the previously pending mapping without changing historical bytes or counts.

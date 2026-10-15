@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import sys
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('scoped_publisher',
@@ -98,7 +99,7 @@ class RootCompileCheckpointTests(unittest.TestCase):
         with patch.object(publisher, 'ROOT', self.base), \
              patch.object(publisher, 'trace_names', return_value=self.names), \
              patch.object(publisher, 'enrich_compiler_failures'), \
-             patch('hub_board.preserve', side_effect=lambda text: text), \
+             patch.object(publisher, 'refresh_status_page', side_effect=lambda text: text), \
              patch.object(publisher, 'submit') as submit:
             self.assertTrue(publisher.publish_root_compile(
                 self.raw, self.base / 'extract', publish_git=True))
@@ -109,6 +110,27 @@ class RootCompileCheckpointTests(unittest.TestCase):
         self.assertIn('Serial queue: existing frozen plans.', text)
         self.assertIn('Scoped open boundary BusyBox: preceding measured result.', text)
         self.assertIn('experiments/wk-whole-kernel/STATUS.md', submit.call_args.args[1])
+
+
+class CurrentHeadlineTests(unittest.TestCase):
+    def test_existing_observer_adopts_renderer_changed_after_import(self):
+        import importlib
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'hub_board.py'
+            source.write_text("def preserve(text): return text+' stale transport cap'\n")
+            existing = sys.modules.pop('hub_board', None)
+            try:
+                with patch.object(sys, 'path', [directory] + sys.path):
+                    stale = importlib.import_module('hub_board')
+                    self.assertIn('stale transport cap', stale.preserve('Admission counts'))
+                    source.write_text("def preserve(text): return text+' current per-CPU rebinding frontier'\n")
+                    actual = publisher.refresh_status_page('Admission counts')
+                    self.assertIn('current per-CPU rebinding frontier', actual)
+                    self.assertNotIn('stale transport cap', actual)
+            finally:
+                sys.modules.pop('hub_board', None)
+                if existing is not None:
+                    sys.modules['hub_board'] = existing
 
 
 class CompleteCauseCountsTests(unittest.TestCase):

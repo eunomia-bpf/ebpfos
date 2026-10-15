@@ -24,6 +24,14 @@ def read(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
+def refresh_status_page(text):
+    # A long-running compiler observer may have imported this renderer before
+    # newer RT evidence landed. Admission work must not restore an old caption.
+    import importlib
+    import hub_board
+    return importlib.reload(hub_board).preserve(text)
+
+
 def table(path, fields, rows):
     with path.open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
@@ -321,8 +329,7 @@ Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is 
                 lines[index] = (pending +
                     f" Root compilation: **{counts['compiled']}/{len(names)}**; {counts['gained']} gains/{counts['lost']} losses. "
                     f"[Compile worklist/CSVs](../../{output.relative_to(ROOT)}/analysis.md).")
-                from hub_board import preserve
-                status.write_text(preserve('\n'.join(lines) + '\n'))
+                status.write_text(refresh_status_page('\n'.join(lines) + '\n'))
                 selected.append(str(status.relative_to(ROOT)))
                 break
     if publish_git:
@@ -529,8 +536,7 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     position = next((i for i,text in enumerate(lines) if text.startswith('BusyBox worklist')),
                     next((i for i,text in enumerate(lines) if text.startswith('Last completed full-run causes')),len(lines)))
     lines.insert(position, line)
-    from hub_board import preserve
-    status.write_text(preserve('\n'.join(lines) + '\n'))
+    status.write_text(refresh_status_page('\n'.join(lines) + '\n'))
     selected = [str((output / name).relative_to(ROOT)) for name in
         ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv',
          'uncompiled-callees.csv', 'counts.csv', 'object-audit.csv']]

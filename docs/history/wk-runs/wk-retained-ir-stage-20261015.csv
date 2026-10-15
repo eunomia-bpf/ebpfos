@@ -7,4 +7,4 @@ wk-sched-compiler-refresh-20261015T113914Z,sched,results/wk-sched-compiler-refre
 wk-sched-compiler-refresh-20261015T123955Z,sched,results/wk-sched-compiler-refresh-20261015T123955Z/scoped.py.gz,last codegen-input stage,198,loop-checks.bc,efb7374cf5b2870c2082070100d6121667445deb
 wk-busybox-open-scope-20261015T085237Z,,results/wk-busybox-open-scope-20261015T085237Z/controller.py.gz,types.bc before late checks,85,loop-checks.bc,dc49e853b9faeb1761cf324adb39f79ad675d90d
 wk-busybox-open-scope-20261015T105555Z,,results/wk-busybox-open-scope-20261015T105555Z/controller.py.gz,types.bc before late checks,91,loop-checks.bc,02e3cac517d86ee1916eb15bd3e49ed28ec3bd90
-wk-busybox-open-scope-20261015T124019Z,,results/wk-busybox-open-scope-20261015T124019Z/controller.py.gz,last codegen-input stage,not yet captured,not yet inspected,3e3055f5f2e478092b790b5619bc2ed57e764fa8
+wk-busybox-open-scope-20261015T124019Z,,results/wk-busybox-open-scope-20261015T124019Z/controller.py.gz,last codegen-input stage,106,loop-checks.bc,3e3055f5f2e478092b790b5619bc2ed57e764fa8

@@ -12,6 +12,59 @@ from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_runtime_source_bundle_keeps_admitted_auxiliary_callees(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)/'wk-host-control'
+            (run/'units').mkdir(parents=True)
+            (run/'whole-run-audit.json.gz').write_bytes(gzip.compress(b'{}'))
+            for filename, index, name in [('per-function.jsonl.gz', 1, 'original'),
+                                          ('auxiliary-functions.jsonl.gz', 2, 'callee')]:
+                row = dict(function=name, id=index, admitted=True,
+                           own_body_verdict='admitted')
+                (run/filename).write_bytes(gzip.compress((json.dumps(row)+'\n').encode()))
+                (run/'units'/f'{index}.bc.gz').write_bytes(gzip.compress(b'typed fixture'))
+            data = metadata(run.parent, run)
+            self.assertEqual(data['admitted-sources-summary.json.gz']['retained'], 2)
+            with ZipFile(run/'admitted-sources.zip') as archive:
+                names = {row['function'] for row in json.loads(archive.read('manifest.json'))}
+            self.assertEqual(names, {'original', 'callee'})
+
+    def test_named_losses_render_without_publication_filesystem_context(self):
+        from admission_losses import measure
+        losses = measure([dict(function='lost', compiled=True, admitted=False,
+            closure_complete=False, verifier_class='ownership',
+            verification='verifier_failure', own_body_verdict='rejected',
+            verifier_message='unreleased reference')],
+            dict(admitted={'lost'}, closure_complete={'lost'}), 'previous')
+        text, _ = render('wk-host-control', {'summary.json.gz': dict(
+            diagnostic=False, denominator=1, compiled=1, admitted=0,
+            closure_complete=0, admission_losses=losses)})
+        self.assertIn('wk-host-control-losses-01.csv', text)
+
+    def test_source_manifest_is_published_even_without_admission_losses(self):
+        from unittest.mock import patch
+        from zipfile import ZipFile
+        import evidence
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            run = root/'results/wk-host-control'
+            run.mkdir(parents=True)
+            records = [dict(function='retained', id=1, status='retained',
+                            member='units/1.bc.gz', ir_sha256='fixture')]
+            with ZipFile(run/'admitted-sources.zip', 'w') as archive:
+                archive.writestr('manifest.json', json.dumps(records))
+            data = {'summary.json.gz': dict(diagnostic=False, denominator=1,
+                compiled=1, admitted=1, closure_complete=1)}
+            with patch.object(evidence, 'ROOT', root), \
+                 patch.object(evidence, 'metadata', return_value=data), \
+                 patch('publication.submit', return_value=True) as submit:
+                self.assertTrue(evidence.publish(run.parent, [run]))
+            name = 'docs/history/wk-runs/wk-host-control-admitted-sources-01.csv'
+            self.assertIn(name, submit.call_args.args[1])
+            with (root/name).open() as stream:
+                self.assertEqual(next(csv.DictReader(stream))['function'], 'retained')
+
     def test_native_dependency_extract_keeps_caller_and_same_run_path_counts(self):
         data = {'summary.json.gz': dict(diagnostic=False, denominator=2,
             compiled=2, admitted=0, closure_complete=0,

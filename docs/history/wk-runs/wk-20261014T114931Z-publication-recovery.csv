@@ -1,0 +1,19 @@
+metric,value
+originals,20965
+compiled,18147
+own_body_admitted,3697
+closure_complete,3245
+complete_distinct_loads,17602
+complete_archive_files,204
+cached_loads,8259
+fresh_distinct_loads,9343
+failed_loads_retaining_global_success,351
+closure_fixed_point_rounds,6
+evidence_controls_passed,16
+new_compiler_calls_for_recovery,0
+new_KVM_calls_for_recovery,0
+original_publisher_error,NameError: source is not defined
+old_renderer_failure_reproduced,True
+full_auxiliary_rows,660
+compiled_auxiliary,528
+admitted_auxiliary,48

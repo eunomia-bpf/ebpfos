@@ -1,0 +1,8 @@
+control,observed
+already imported old renderer,old transport caption remains until reload
+changed renderer adopted,new per-CPU rebinding caption
+publisher_suite,27 passed; includes one tiny host-built BPF ELF fixture
+headline_suite,6 passed
+kernel_IR_compiles,0
+KVM_calls,0
+admission_or_execution_delta,0

@@ -1,0 +1,9 @@
+function,own_body_admitted,source_event_entries_reachable,blocking_names,current_closure_blocker,same_loaded_ELF
+flush_tlb_batched_pending,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+futex_cleanup,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+migrate_task_rq_fair,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+ptrace_may_access,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+swake_up_one,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+task_fork_fair,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+truncate_inode_pages_final,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+truncate_setsize,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False

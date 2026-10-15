@@ -1,0 +1,4 @@
+function,current_cause,current_owner,own_body_verdict,missing_binding,raw_first_stop,instruction,same_loaded_ELF,same_authority_protocol,previous_closed
+__pte_offset_map,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,,Caller passes invalid args into func#1 ('__wk_btf_5f5f7074655f6f66667365745f6d6170'),,False,True,False
+internal_add_timer,unresolved_symbol: unresolved extern or call binding,P,not_checked,calc_wheel_index,libbpf: failed to find BTF for extern 'calc_wheel_index' [44] section: -2,,False,True,True
+signal_wake_up_state,pointer_provenance: # invalid mem access '<symbol>',V,rejected,,R1 invalid mem access 'trusted_ptr_or_null_',11,False,False,True

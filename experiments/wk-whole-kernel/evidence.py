@@ -46,7 +46,12 @@ def metadata(results, source):
                 and (source/'units').is_dir()):
             from admitted_sources import capture
             with gzip.open(source/'per-function.jsonl.gz','rt') as stream:
-                capture(source,[json.loads(line) for line in stream])
+                rows = [json.loads(line) for line in stream]
+            auxiliary = source/'auxiliary-functions.jsonl.gz'
+            if auxiliary.is_file():
+                with gzip.open(auxiliary, 'rt') as stream:
+                    rows.extend(json.loads(line) for line in stream)
+            capture(source, rows)
         return {name:json.loads(gzip.decompress((source/name).read_bytes()))
                 for name in names if (source/name).exists()}
     # Retention has already preserved compact metadata from external archives.
@@ -282,18 +287,11 @@ def render(name, data):
         from busybox_coverage import line as busybox_line
         text += busybox_line(busybox)+'\n\n'
     if runtime_sources:
-        text += ('Final admitted typed source inputs are retained as `admitted-sources.zip` before generated unit/object directories retire. '
+        text += ('Admitted typed source inputs are retained as `admitted-sources.zip` before generated unit/object directories retire. '
                  'The adjacent `*-admitted-sources-01.csv` parts record available and missing inputs. '
                  'These derived runtime inputs add no new admission or execution; canonical IR/images are not copied.\n\n')
     if losses and losses['functions']:
         from admission_losses import csv_parts
-        if source.is_dir() and (source/'admitted-sources.zip').is_file():
-            from zipfile import ZipFile
-            from module_readiness import table_parts
-            with ZipFile(source/'admitted-sources.zip') as archive:
-                records=json.loads(archive.read('manifest.json'))
-            table_parts(directory,name+'-admitted-sources',records)
-            paths.extend(str(p.relative_to(ROOT)) for p in directory.glob(name+'-admitted-sources-*.csv'))
         links = ', '.join(f'[part {index}]({path})' for index, path in
                           enumerate(csv_parts(losses, name), 1))
         text += (f'Named losses versus `{losses["previous"]}`: {links}. '
@@ -407,6 +405,13 @@ def publish(results, sources, extra_paths=()):
         for suffix,body in [('md',text),('csv',table)]:
             path=directory/(name+'.'+suffix);path.write_text(body)
             paths.append(str(path.relative_to(ROOT)))
+        if source.is_dir() and (source/'admitted-sources.zip').is_file():
+            from zipfile import ZipFile
+            from module_readiness import table_parts
+            with ZipFile(source/'admitted-sources.zip') as archive:
+                records=json.loads(archive.read('manifest.json'))
+            table_parts(directory,name+'-admitted-sources',records)
+            paths.extend(str(p.relative_to(ROOT)) for p in directory.glob(name+'-admitted-sources-*.csv'))
         from admission_losses import csv_parts
         losses = data.get('summary.json.gz', {}).get('admission_losses', {})
         for filename, body in csv_parts(losses, name).items():

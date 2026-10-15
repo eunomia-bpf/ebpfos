@@ -1,0 +1,75 @@
+scope,cause,functions
+own body,unresolved_symbol: unresolved extern or call binding,370
+own body,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,125
+closure only,callee closure not complete,82
+own body,ownership: # must be referenced or trusted,46
+own body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,39
+own body,pointer_provenance: # invalid mem access 'scalar',33
+own body,types: unmaterialized native function address,33
+own body,btf_prototype: arg## fixed memory cannot erase typed write authority,26
+own body,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,18
+own body,other: pointer store: destination is not writable,18
+own body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",16
+own body,native-boundary: source ABI differs from matching-image FUNC_PROTO,14
+own body,other: # type=scalar expected=fp,14
+own body,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",13
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,11
+own body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),10
+own body,codegen: unsupported argument ABI,9
+own body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,9
+own body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,9
+own body,pointer_provenance: # invalid mem access '<symbol>',8
+own body,other: # cannot write into rdonly_untrusted_mem,7
+own body,btf_metadata: pointer store: stored value is not a BTF pointer,4
+own body,memory_bounds: access beyond BTF type bounds,4
+own body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",4
+own body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,4
+own body,memory_alignment: misaligned access off (#; #)+# size #,3
+own body,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",3
+own body,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,2
+own body,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,2
+own body,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,2
+own body,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,2
+own body,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,2
+own body,other: # is ptr_list_head invalid negative access: off=-#,2
+own body,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",2
+own body,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",2
+own body,other: arg1 expected pointer to func,2
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,2
+own body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),2
+own body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),2
+closure only,loaded global bodies not admitted,1
+own body,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1
+own body,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,1
+own body,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",1
+own body,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",1
+own body,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",1
+own body,btf_prototype: Arg## type UNION in <function>() is not supported yet.,1
+own body,codegen: BPF stack limit exceeded,1
+own body,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",1
+own body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",1
+own body,other: # is ptr_inode invalid negative access: off=-#,1
+own body,"other: # is ptr_ps2dev invalid variable offset: off=#, var_off=(#; #)",1
+own body,other: # is ptr_rb_node invalid negative access: off=-#,1
+own body,other: # is ptr_sched_dl_entity invalid negative access: off=-#,1
+own body,other: # is ptr_sched_entity invalid negative access: off=-#,1
+own body,"other: # is ptr_slab_sheaf invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",1
+own body,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",1
+own body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",1
+own body,other: __tss_limit_invalid type_id=# bits_offset=#,1
+own body,other: cannot access ptr member next with moff # in struct callback_head with off # size #,1
+own body,other: math between trusted_ptr_ pointer and # is not allowed,1
+own body,other: negative offset trusted_ptr_ ptr # off=-# disallowed,1
+own body,pointer_provenance: # bitwise operator &= on pointer prohibited,1
+own body,pointer_provenance: # bitwise operator |= on pointer prohibited,1
+own body,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",1
+own body,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",1
+own body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1
+own body,pointer_provenance: # pointer arithmetic with >>= operator prohibited,1
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg3,1
+own body,pointer_provenance: nonzero byte count requires a non-NULL buffer,1
+own body,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),1
+own body,codegen: unimplemented opcode,0
+own body,dependency not compiled,0

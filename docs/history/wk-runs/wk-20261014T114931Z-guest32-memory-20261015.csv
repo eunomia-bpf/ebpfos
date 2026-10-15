@@ -16,3 +16,7 @@ individual_retry_complete_at_1402Z,False
 guest32_planned_loads,128
 neighbor_plan_controls_matched,3
 complete_retry_readback_at_plan_control,False
+complete_individual_retry_records,131
+guest32_complete_retry_records,128
+whole_run_audited_distinct_loads,17602
+whole_run_audit_passed,True

@@ -1,0 +1,32 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+___free_pages,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+__lookup_mnt,own_body_admitted,gained,False,True,,,callee closure not complete
+__sched_fork,own_body_admitted,gained,False,True,,,callee closure not complete
+apic_ack_irq,own_body_admitted,gained,False,True,,,callee closure not complete
+count_mounts,own_body_admitted,gained,False,True,,,callee closure not complete
+deactivate_super,own_body_admitted,gained,False,True,,,callee closure not complete
+generic_fillattr,own_body_admitted,gained,False,True,,,callee closure not complete
+handle_irq_event_percpu,own_body_admitted,gained,False,True,,,callee closure not complete
+hrtimer_active,own_body_admitted,gained,False,True,,,callee closure not complete
+ktime_expiry_to_cycles,own_body_admitted,gained,False,True,,,callee closure not complete
+ktime_get_coarse_real_ts64_mg,own_body_admitted,gained,False,True,,,callee closure not complete
+set_dumpable,own_body_admitted,gained,False,True,,,callee closure not complete
+tick_handle_periodic,own_body_admitted,gained,False,True,,,callee closure not complete
+tty_port_default_wakeup,own_body_admitted,gained,False,True,,,callee closure not complete
+uart_flush_chars,own_body_admitted,gained,False,True,,,callee closure not complete
+uprobe_munmap,own_body_admitted,gained,False,True,,,callee closure not complete
+vm_unmapped_area,own_body_admitted,gained,False,True,,,callee closure not complete
+wakeup_preempt_idle,own_body_admitted,gained,False,True,,,callee closure not complete
+__pte_offset_map,own_body_admitted,lost,True,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,
+internal_add_timer,own_body_admitted,lost,True,False,unresolved_symbol: unresolved extern or call binding,P,
+signal_wake_up_state,own_body_admitted,lost,True,False,pointer_provenance: # invalid mem access '<symbol>',V,
+flush_tlb_batched_pending,closure_complete,lost,True,False,,,callee closure not complete
+futex_cleanup,closure_complete,lost,True,False,,,callee closure not complete
+internal_add_timer,closure_complete,lost,True,False,unresolved_symbol: unresolved extern or call binding,P,
+migrate_task_rq_fair,closure_complete,lost,True,False,,,callee closure not complete
+ptrace_may_access,closure_complete,lost,True,False,,,callee closure not complete
+signal_wake_up_state,closure_complete,lost,True,False,pointer_provenance: # invalid mem access '<symbol>',V,
+swake_up_one,closure_complete,lost,True,False,,,callee closure not complete
+task_fork_fair,closure_complete,lost,True,False,,,callee closure not complete
+truncate_inode_pages_final,closure_complete,lost,True,False,,,callee closure not complete
+truncate_setsize,closure_complete,lost,True,False,,,callee closure not complete
