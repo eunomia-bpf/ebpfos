@@ -1,0 +1,24 @@
+suite,control,accepted,result,message
+metadata_witness,previous-metadata-witness-refusal,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,metadata-witness-retained,1,pass,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+metadata_witness,nested-metadata-only-constant,1,pass,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+metadata_witness,direct-call-and-witness,1,pass,"unused_pointer_import __probestub_hrtimer_cancel calls=1
+compiled_import __probestub_hrtimer_cancel"
+metadata_witness,external-storage,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,private-storage,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,metadata-witness-also-in-storage,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,noncallee-code-use,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,callee-also-passed-as-data,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,musttail-caller,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,operand-bundle-caller,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,provider-observes-word,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+metadata_witness,source-layout-mismatch,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=0
+metadata_witness,register-contract-mismatch,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+prior_direct,previous-valid-refusal,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior_direct,bind-unused-pointer,1,pass,"unused_pointer_import __x64_sys_rseq calls=1
+compiled_import __x64_sys_rseq"
+prior_direct,provider-observes-value,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior_direct,import-address-escapes,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior_direct,source-layout-mismatch,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=0

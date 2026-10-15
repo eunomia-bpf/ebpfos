@@ -4,6 +4,7 @@
 // be bound only when every direct caller discards the original C result.
 #include "unit_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -64,6 +65,28 @@ static bool discardedResult(const Function &caller,const Function &provider)
  }
  return true;
 }
+// Constant source witnesses are not runtime address uses. Walk every user:
+// global storage (even unreferenced/external), instructions and aliases escape.
+// Keep the complete constant/metadata graph and retarget only its symbol leaf.
+static bool metadataOnlyConstant(const User *value,SmallPtrSetImpl<const User *> &seen)
+{
+ if(!isa<Constant>(value) || isa<GlobalValue>(value))return false;
+ if(!seen.insert(value).second)return true;
+ for(auto *user:value->users())if(!metadataOnlyConstant(user,seen))return false;
+ return value->isUsedByMetadata() || !value->use_empty();
+}
+static bool unusedPointerUses(const Function &function)
+{
+ SmallPtrSet<const User *,16> seen;
+ for(auto &use:function.uses()){
+  if(auto *call=dyn_cast<CallInst>(use.getUser())){
+   if(!call->isCallee(&use) || call->getCalledFunction()!=&function ||
+      call->getFunctionType()!=function.getFunctionType() || call->isMustTailCall() ||
+      call->hasOperandBundles())return false;
+  }else if(!metadataOnlyConstant(use.getUser(),seen))return false;
+ }
+ return true;
+}
 static bool unusedPointerArguments(const Function &caller,const Function &provider)
 {
  auto *a=caller.getFunctionType(),*b=provider.getFunctionType();
@@ -82,12 +105,7 @@ static bool unusedPointerArguments(const Function &caller,const Function &provid
   for(auto *user:provider.getArg(i)->users())if(!isa<DbgInfoIntrinsic>(user))return false;
   changed=true;
  }
- for(auto *user:caller.users()){
-  auto *call=dyn_cast<CallInst>(user);
-  if(!call || call->getCalledFunction()!=&caller || call->getFunctionType()!=a ||
-     call->isMustTailCall() || call->hasOperandBundles())return false;
- }
- return changed;
+ return changed && unusedPointerUses(caller);
 }
 static Function *bindUnusedPointerArguments(Function &old,const Function &provider)
 {
@@ -104,7 +122,7 @@ static Function *bindUnusedPointerArguments(Function &old,const Function &provid
  };
  entry->setAttributes(attributes(old.getAttributes()));entry->setSubprogram(old.getSubprogram());
  SmallVector<CallInst *,8> calls;
- for(auto *user:old.users())calls.push_back(cast<CallInst>(user));
+ for(auto *user:old.users())if(auto *call=dyn_cast<CallInst>(user))calls.push_back(call);
  for(auto *call:calls){
   SmallVector<Value *,8> arguments;
   for(unsigned i=0;i<old.arg_size();++i)arguments.push_back(
@@ -116,6 +134,10 @@ static Function *bindUnusedPointerArguments(Function &old,const Function &provid
   replacement->setDebugLoc(call->getDebugLoc());replacement->takeName(call);
   call->replaceAllUsesWith(replacement);call->eraseFromParent();
  }
+ // Every remaining ordinary use was proved metadata-only above. LLVM opaque
+ // code pointers keep the witness's original shape and retained source types;
+ // no callable adapter, pointer bits or runtime evaluation is invented.
+ old.replaceAllUsesWith(entry);
  outs()<<"unused_pointer_import "<<entry->getName()<<" calls="<<calls.size()<<'\n';
  old.eraseFromParent();return entry;
 }

@@ -1,0 +1,9 @@
+group,size,metric,before,after,detail
+metadata-only function source witnesses,1,importer_rc,1,0,hrtimer_try_to_cancel imports __probestub_hrtimer_cancel
+metadata-only function source witnesses,1,ordinary_runtime_calls_rewritten,0,0,preserve constant source witness; do not invent a runtime call
+metadata-only function source witnesses,1,runtime_root_body_equal,,1,llvm-diff-18 compares hrtimer_try_to_cancel unchanged
+metadata-only function source witnesses,1,constant_source_witness_equal,,1,original metadata payload and complete logical source ABI retained
+metadata-only function source witnesses,1,advanced_past_importer,0,1,not a verifier or closure result
+metadata-only function source witnesses,1,original_admissions,unmeasured,unmeasured,WK owns original regression replay
+metadata-only function source witnesses,1,executions,0,0,host-only diagnostics; no KVM run
+interface controls,19,failures,,0,14 metadata controls plus5 prior direct controls; no loss in these controls

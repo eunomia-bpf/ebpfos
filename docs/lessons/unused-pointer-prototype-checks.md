@@ -86,6 +86,9 @@ existing compiled importer correctly refuses its direct-call-only rewrite:
 physical pointer/zero-word interfaces differ although complete logical source
 records and register contracts agree. A constant User is not necessarily a
 runtime escape, and a source witness is not permission to invent a callable
-mapping. Preserve that witness and refusal until the source-value ABI mapping
-is checked; do not add a zero-word call where none exists. Raw host-only use
+mapping. The source-value ABI mapping must preserve that witness without adding a
+zero-word call where none exists; the checked repair is recorded below. Raw host-only use
 walk and actual importer refusal: results/p-binding-regressions-20261015/abi-poc/.
+
+
+The [metadata-only import repair/CSVs](../../experiments/sc-static-calls/METADATA-CALL-ABI-20261015.md) walks every constant user and permits only graphs ending in metadata alongside checked direct calls. Reject global storage even with no local readers, and reject a witness that is also stored or whose code address appears as a call argument. Retarget the symbol leaf only after the existing complete source/register checks and actual-provider unused-input proof; preserve the constant witness and logical ABI. No runtime call is invented. The original hrtimer body compares unchanged;14 metadata and5 prior direct controls pass, with admission left to WK. The first negative test changed the physical hrtimer debug record but left its separate logical-source record intact; mutate both actual complete encodings to test a source-layout conflict. Raw failures and final controls: `results/sc-metadata-call-abi-20261015/`.
