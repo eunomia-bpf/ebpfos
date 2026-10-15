@@ -1,0 +1,19 @@
+metric,value
+revision,8ab67c2ba3b16bfe773dc5c7806eb4a8347868c9
+kernel_build,/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image
+native_set,/workspaces/repository/experiments/p-asm-files/native-erased-pointers-20261015.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261014T221552Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/arch/x86/boot/bzImage,c74a822dde6512173ccf0908a5109b1998287871f5b1df73550a9c0f347c8778
+/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/vmlinux,97a92b81cc8b531419019c18fc86966fb5810d4ce8f6de49f78b9c3250732d8c
+/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/kernel/ebpfos/native_inline.o,1e1e9fc80cb476936a15ca5dbbcf3c9165c7d171f91134652475079613163d37
+/workspaces/repository/experiments/p-asm-files/native-erased-pointers-20261015.def,bfb03cc2a8f829f0a862932bc4011621e62afb584c5adb675717250a66090073
+/workspaces/repository/results/wk-busybox-open-scope-20261014T221552Z/next-erased-pointers/candidate-definition.json.gz,7cbf7078e36c6960b0775c61b21c5388c0085dc8894029854155f14f454caade
+/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/constant-formals-c8c3aeb2c/units,e1f0e380cfb4c8cfef922a120e78d44cca38acbf5d123630495f942550b09221

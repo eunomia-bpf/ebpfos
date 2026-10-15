@@ -2,6 +2,15 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+The [October 15 walk-interface readback/CSV](../history/wk-runs/wk-walk-admission-regressions-20261015.md)
+finds two lost own-body admissions while the closure total stays 78. Actual
+saved ELF BTF changes each generated step's `nameidata *` requirement from
+`arg:nonnull` to `arg:trusted`; the outer root still receives bounded memory.
+Current KVM logs reject that caller before reaching the older step-body
+failures. Preserve the stronger obligation and repair source-derived argument
+transport; an unchanged closure count neither cancels the loss nor isolates
+its causal compiler commit. The four-object/log readback adds no new load.
+
 The [October 13 loss attribution/CSVs](../history/wk-runs/wk-admission-losses-20261013.md)
 reproduces all 88 admission losses and 63 closure losses in the changed
 compiler/image context. Sixty-four bodies now stop before checking at an

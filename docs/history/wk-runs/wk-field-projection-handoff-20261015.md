@@ -1,0 +1,13 @@
+# Queue the scalar-field native boundary
+
+One next BusyBox scope fixes compiler **`8668e5a4075694a416dbfc35dcc1b476c13bfcd3`** and P's **5,635-ID image `20bbcdd04882`**, with `native-field-projections-20261015.def`. [P’s complete one-caller comparison/CSVs](../../../experiments/p-asm-files/native-field-projections-20261015.md) clears `path_openat`’s `lookup_open` ABI mismatch and then stops at SC’s unresolved indirect target: **zero newly compiled, zero losses, admission pending**. The 243-path reach is overlapping source reach, not gained closures.
+
+The image supplies one additional integer-field projection through unique whole-value source witnesses. P retains original IR, all 5,634 earlier BTF graphs and 26,122 allocated machine payloads; its generic C-family KVM control has 16,384 matching result/store pairs, without original-entry or BPF execution. No pointer authority, verifier rule, budget or KOperation changes.
+
+Readback matches the committed image, BTF and declaration hashes and unchanged configuration. The C++ preprocessor parser reads **5,577 marking entries /5,801 source mappings /69 unchanged contracts**. All **91 actual dependencies** of the previously tested metadata reader match this compiler pin, so its existing binary is reused. Canonical IR/BTF/images are borrowed in place; this handoff builds only the small definition parser and starts no whole-image reader or KVM guest.
+
+The current `wk-busybox-open-scope-20261015T003254Z` controller remains frozen at `8ab67c2ba` with the 5,634-ID image; its compilation and verdicts are pending. One waiter points directly to that active scope and can launch only after its real object audit, exact result publication and build retirement. It will regenerate prepared source, retain real admitted support from its actual predecessor and use P9 content-addressed compile/verdict caches with four CPUs/4,096 MiB and unchanged limits. The sole whole-image controller continues its current run with unchanged inputs; a boundary refresh is applied only after that full run and a published scoped result.
+
+Latest completed scope remains **704 compiled /91 own-body admitted /78 closure-complete (7.71%)**; delta **0/−2/0**. [The two named interface losses](wk-walk-admission-regressions-20261015.md) remain open. This queued image supplies no admission or replacement-workload credit.
+
+Compressed raw: `results/wk-busybox-open-scope-20261015T003254Z/next-field-projection/`, including parser build, definition delta, reader dependency readback, exact plan and waiting-process readback. [Key inputs/counts](wk-field-projection-handoff-20261015.csv). The small parser workspace retires after this analysis and CSV are pushed; the image and reader remain borrowed active inputs.

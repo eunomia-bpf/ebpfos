@@ -1,5 +1,13 @@
 # Default CSV line endings failed the Git whitespace check
 
+WK's [October 15 walk-interface readback/CSV](../history/wk-runs/wk-walk-admission-regressions-20261015.md)
+repeats default CRLF in its five-record extract and a 27-record image handoff.
+The shared publisher stops at its staged whitespace check before committing.
+Explicit LF preserves every parsed field; initial extracts, refusal and
+`publication-lf-repair.json.gz` remain under the cited compressed readback.
+Check staged new files as well as tracked worktree diffs: the latter omitted
+these newly created CSVs and did not expose their line endings.
+
 V's [October 11 KOperation reader report/CSV](../../experiments/v-verifier/KOPERATION-READ-BOUNDS-20261011.md)
 repeated the default CSV terminator error. The staged whitespace check stopped
 the dependent commit. Normalizing the 27 data rows to LF preserves every parsed
