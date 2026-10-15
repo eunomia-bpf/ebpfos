@@ -173,3 +173,5 @@ all-task old-frame drain. Published graphs stay resident; physical retirement
 is open. Rollback restores bindings, not completed state effects. Runqueue
 and task layouts stay unchanged. This run switches two loaded copies of the
 same compiled object, not incompatible data or scheduling-policy versions.
+
+Cleanup (2026-10-15): removed one cited, pushed raw run and 47 inactive build outputs/intermediates (1323986944 allocated bytes); retained one active RT input tree, including the native aggregate consumed by P's image archive; [exact paths](entry-types-data/cleanup.csv).
