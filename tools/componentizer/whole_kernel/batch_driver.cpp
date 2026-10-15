@@ -10,6 +10,7 @@
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
 #include "../idioms/container_argument_contracts.h"
+#include "../native_set/forwarded_trusted_arguments.h"
 #include <linux/bpf.h>
 #include <cstdlib>
 #include "../idioms/writable_source_record_arguments.h"
@@ -217,6 +218,7 @@ int main(int argc, char **argv) {
   DenseMap<Argument *,StorageInput> storageInputs;
   std::set<std::string> selectedStorageNames;
   SmallPtrSet<Argument *,4> storageObjectArguments;
+  SmallPtrSet<Argument *,4> nominalStorageOutputs;
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
@@ -267,12 +269,15 @@ int main(int argc, char **argv) {
       if(!valid || !record || record->isForwardDecl() ||
           record->getTag()!=dwarf::DW_TAG_structure_type || !record->getAnnotations().empty() ||
           pointer->getSizeInBits()!=m->getDataLayout().getPointerSizeInBits(0))return std::nullopt;
-      bool matched=false;
+      bool matched=false,hasPointers=false;
       // Pointer-graph recovery can fail while the incoming record's complete
       // physical layout matches. Compare that pointee directly; the stock
       // helper supplies its actual pointer type. Field accesses remain checked.
       for(unsigned id:image.image.find(BTF_KIND_STRUCT,record->getName()))
-        matched |= ebpfos::objectParameterLayout(image,id,record);
+        if(ebpfos::objectParameterLayout(image,id,record)) {
+          matched=true;
+          hasPointers |= ebpfos::native_set::nativeStorageHasPointer(image,id);
+        }
       if(!matched)return std::nullopt;
       // A plain native record prototype has the same checked global input
       // contract even when no explicit arg annotation was needed in source.
@@ -290,7 +295,14 @@ int main(int argc, char **argv) {
         trusted=observed;
       }
       if(!observed)return std::nullopt;
-      if(trusted && !untrusted)storageObjectArguments.insert(&argument);
+      if(trusted && !untrusted) {
+        storageObjectArguments.insert(&argument);
+        // writeonly describes effects, not an allocation's identity. A
+        // pointer-bearing nominal object still needs a real typed producer;
+        // a private output map cannot satisfy that checked caller contract.
+        // Scalar-only output records keep their ordinary buffer inputs.
+        if(hasPointers)nominalStorageOutputs.insert(&argument);
+      }
       return ebpfos::ContainerArgument{pointer,record,0};
     };
     if(image.image.data && ebpfos::hasContainerArgumentContracts(image.image))
@@ -329,7 +341,8 @@ int main(int argc, char **argv) {
                 for(auto storage:ebpfos::nativeStorageInputs(image.image,target,&storageIdentities)) {
                   bool local=btf_var(image.image.type(storage.variable))->linkage==BTF_VAR_STATIC;
                   if(local!=fileLocal || (local && (!storageObjectArguments.contains(&argument) ||
-                      argument.hasAttribute(Attribute::WriteOnly))))continue;
+                      (argument.hasAttribute(Attribute::WriteOnly) &&
+                       !nominalStorageOutputs.contains(&argument)))))continue;
                   // An unused source declaration can name the same allocation;
                   // existing definitions and source uses stay untouched.
                   auto *existing=m->getNamedValue(storage.name);
@@ -344,10 +357,11 @@ int main(int argc, char **argv) {
               }
             // An untrusted record may instead carry a fixed-memory ABI.
             // Only a checked object contract accepts a containing native
-            // allocation; output-only storage keeps its caller-memory role.
+            // allocation; scalar-only outputs keep their caller-memory role.
             // This exclusion grants no contract from optimization attributes.
             if(!fieldInputs.count(&argument) && !storageInputs.count(&argument) &&
-                storageObjectArguments.contains(&argument) && !argument.hasAttribute(Attribute::WriteOnly))
+                storageObjectArguments.contains(&argument) &&
+                (!argument.hasAttribute(Attribute::WriteOnly) || nominalStorageOutputs.contains(&argument)))
               for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
                 if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
                 for(auto member:ebpfos::nativeStorageMembers(image.image,target,&storageIdentities)) {
