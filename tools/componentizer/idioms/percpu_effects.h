@@ -10,6 +10,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
@@ -97,6 +98,38 @@ inline unsigned exposeCpuTemplateAddresses(Module &module) {
     if (size.isScalable() || offset>extent || size.getFixedValue()>extent-offset)continue;
     auto *root=cpuTemplate(*source);if (!root)continue;
     exposeCpuSymbol(*source);
+    // Stock this_cpu_ptr requires the unmodified template, even when the
+    // source symbol denotes a member of the original whole CPU area. Select
+    // that same CPU instance first; only the selected pointer takes the field
+    // displacement. A template-relative scalar is never a selected object.
+    SmallVector<std::pair<CallInst *,uint64_t>,4> selections;
+    for(Function &function:module)for(Instruction &instruction:instructions(function)) {
+      auto *call=dyn_cast<CallInst>(&instruction);
+      auto *cast=call ? dyn_cast<ConstantExpr>(call->getCalledOperand()):nullptr;
+      auto *id=cast && cast->getOpcode()==Instruction::IntToPtr ?
+          dyn_cast<ConstantInt>(cast->getOperand(0)):nullptr;
+      if(!id || id->getZExtValue()!=154 || call->arg_size()!=1 ||
+          call->hasOperandBundles() || call->isMustTailCall() ||
+          call->getCallingConv()!=CallingConv::C || !call->getType()->isPointerTy() ||
+          call->getType()->getPointerAddressSpace() ||
+          !call->getArgOperand(0)->getType()->isPointerTy() ||
+          call->getArgOperand(0)->getType()->getPointerAddressSpace())continue;
+      int64_t member=0;
+      auto *base=GetPointerBaseWithConstantOffset(call->getArgOperand(0),member,
+                                                module.getDataLayout());
+      if(base!=source || member<0 || uint64_t(member)>=size.getFixedValue())continue;
+      selections.push_back({call,uint64_t(offset)+uint64_t(member)});
+    }
+    for(auto [call,displacement]:selections) {
+      call->setArgOperand(0,root);
+      if(!displacement)continue;
+      call->setTailCallKind(CallInst::TCK_None);
+      auto *member=GetElementPtrInst::Create(Type::getInt8Ty(module.getContext()),call,
+          {ConstantInt::get(Type::getInt64Ty(module.getContext()),displacement)},
+          "cpu.selected.member",call->getNextNode());
+      member->setDebugLoc(call->getDebugLoc());
+      call->replaceUsesWithIf(member,[&](Use &use){return use.getUser()!=member;});
+    }
     auto *address=ConstantExpr::getGetElementPtr(Type::getInt8Ty(module.getContext()),
         root,ConstantInt::get(Type::getInt64Ty(module.getContext()),offset));
     // Source-effect metadata retains the original variable and footprint;

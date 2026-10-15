@@ -155,6 +155,49 @@ int main() {
     for(auto &block:*f)for(auto &instruction:block)calls+=isa<CallInst>(instruction);
     expect(calls==((mode<3 || mode==5)?2U:0U));
   }
+  // Select a CPU before applying a member offset in its original layout.
+  // The argument to stock this_cpu_ptr must remain the whole template.
+  for(unsigned mode=0;mode<9;++mode) {
+    LLVMContext c;Module m("CPU template selection order",c);
+    m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    IRBuilder<> b(c);DIBuilder debug(m,true);
+    auto *file=debug.createFile("cpu-selection.c","/");
+    auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"host control",false,"",0);
+    auto *array=ArrayType::get(b.getInt8Ty(),64);
+    auto *g=new GlobalVariable(m,array,false,GlobalValue::ExternalLinkage,nullptr,"member");
+    g->setSection(".ksyms");
+    auto *description=debug.createBasicType("member",512,dwarf::DW_ATE_unsigned);
+    g->addDebugInfo(debug.createGlobalVariableExpression(unit,"member","member",file,1,
+        description,false,false,debug.createExpression()));debug.finalize();
+    if(mode!=7)g->setMetadata("ebpfos.percpu.symbol",MDNode::get(c,{
+        ConstantAsMetadata::get(b.getInt32(1)),ConstantAsMetadata::get(b.getInt32(2))}));
+    if(mode!=8)g->setMetadata("ebpfos.percpu.area",MDNode::get(c,{
+        ConstantAsMetadata::get(b.getInt32(1)),ConstantAsMetadata::get(b.getInt32(2)),
+        ConstantAsMetadata::get(b.getInt32(mode==2?0:256)),ConstantAsMetadata::get(b.getInt32(4096))}));
+    auto *f=Function::Create(FunctionType::get(b.getPtrTy(),{b.getInt64Ty()},false),
+        GlobalValue::ExternalLinkage,"select",m);
+    b.SetInsertPoint(BasicBlock::Create(c,"entry",f));
+    Value *index=b.getInt64(mode==1?8:mode==3?64:mode==4?-1:0);
+    if(mode==5)index=f->getArg(0);
+    auto *address=b.CreateGEP(b.getInt8Ty(),g,index);
+    auto *helper=ConstantExpr::getIntToPtr(b.getInt64(mode==6?153:154),b.getPtrTy());
+    SmallVector<Type *,2> parameters{b.getPtrTy()};SmallVector<Value *,2> args{address};
+    if(mode==6){parameters.push_back(b.getInt32Ty());args.push_back(b.getInt32(0));}
+    auto *call=b.CreateCall(FunctionType::get(b.getPtrTy(),parameters,false),helper,args);
+    auto *ret=b.CreateRet(call);
+    x86_effects::exposeCpuTemplateAddresses(m);
+    auto *root=m.getGlobalVariable("__percpu_area",true);
+    bool reordered=mode<3;
+    expect((root && call->getArgOperand(0)==root)==reordered);
+    if(reordered) {
+      int64_t displacement=0;
+      auto *base=GetPointerBaseWithConstantOffset(ret->getReturnValue(),displacement,m.getDataLayout());
+      expect(base==call && displacement==(mode==2?0:mode==1?264:256));
+      expect(call->getNextNode()==ret || call->getNextNode()==ret->getReturnValue());
+      expect(root->isDeclaration() && root->getSection()==".ksyms");
+    } else expect(ret->getReturnValue()==call);
+    expect(!verifyModule(m,&errs()));
+  }
   DataLayout layout("e-p:64:64-i64:64-n8:16:32:64-S128");
   auto *record = StructType::get(context, {Type::getInt64Ty(context), PointerType::get(context, 0)});
   expect(!x86_effects::pointerBytes(record, 0, 8, layout));

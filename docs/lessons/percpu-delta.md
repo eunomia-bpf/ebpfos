@@ -73,3 +73,7 @@ publishes the unit-offset pointer before the base and fills the table afterward.
 Those separate non-NULL states cannot stand for a completed construction phase.
 The possible-CPU mask retains 103 unresolved escapes; the query is not an
 all-writer or allocation-lifetime proof. No annotation or KVM gain follows.
+
+## Select the template before its field offset, 2026-10-15
+
+The [three-regression compiler comparison/CSVs](../../experiments/u-imports/percpu-selection-order-20261015/analysis.md) finds that generated callers applied a155776-byte original-layout offset before stock `this_cpu_ptr`, which refuses a modified template. The existing core address exposure now selects the whole original CPU area first, then applies only the source's constant in-bounds field displacement. It adds no helper, allocation, scalar-to-pointer authority or verifier relaxation.205 host assertions keep dynamic/negative/out-of-object/nullable selections outside the new reordering. Twelve final KVM loads retain three controls: advanced3/admitted2/lost0; the third caller reaches the independent native write-contract check. Two initial attempts omitted the standard native-boundary pass and are retained separately. No original execution or per-call cost is measured. Raw: `results/u-percpu-selection-20261015/`.
