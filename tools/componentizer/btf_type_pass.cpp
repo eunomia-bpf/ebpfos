@@ -2456,10 +2456,34 @@ static unsigned readonlyChains(Module &module) {
     for(Instruction &instruction:instructions(function)) {
       auto *load=dyn_cast<LoadInst>(&instruction);
       if(!load || !ordinarySlot(*load))continue;
-      // A typed parent keeps its original field load and capability. Only
-      // the loaded value's complete read-only consumer graph crosses the
-      // existing checked reader ABI; no value may escape, store or become
-      // a native argument through this rule.
+      // Keep the original pointer field load and its checked capability.
+      // Fixed scalar observations may use a different record view; other
+      // read slices still require their complete read-only consumer graph.
+      auto *sourcePointer=cast<DIDerivedType>(unqualified(pointerSources.loadedPointer(*load)));
+      auto *sourceRecord=dyn_cast_or_null<DICompositeType>(unqualified(sourcePointer->getBaseType()));
+      if(sourceRecord && sourceRecord->getTag()==dwarf::DW_TAG_structure_type &&
+          !sourceRecord->isForwardDecl() && sourceRecord->getSizeInBits() &&
+          !(sourceRecord->getSizeInBits()%8)) {
+        // A source record view may also escape to a native consumer. Keep
+        // that pointer, its stores/calls and all their checked obligations.
+        // Only fixed scalar reads outside the nominal loaded member use the
+        // ordinary untrusted reader; they produce no pointer capability.
+        for(Instruction &use:instructions(function)) {
+          auto *read=dyn_cast<LoadInst>(&use);
+          if(!read || read->isAtomic() || !read->getType()->isIntegerTy() ||
+              (read->getType()->getIntegerBitWidth()!=8 &&
+               read->getType()->getIntegerBitWidth()!=16 &&
+               read->getType()->getIntegerBitWidth()!=32 &&
+               read->getType()->getIntegerBitWidth()!=64))continue;
+          int64_t offset=0;
+          if(GetPointerBaseWithConstantOffset(read->getPointerOperand(),offset,
+              module.getDataLayout())!=load)continue;
+          uint64_t bytes=sourceRecord->getSizeInBits()/8;
+          uint64_t width=read->getType()->getIntegerBitWidth()/8;
+          if(offset<0 || uint64_t(offset)>bytes || width>bytes-uint64_t(offset))
+            selected.insert(read);
+        }
+      }
       auto *root=dyn_cast<Argument>(getUnderlyingObject(load->getPointerOperand()));
       if(root && function.getAttributes().hasParamAttr(root->getArgNo(),"ebpfos.typed.object")) {
         auto *pointer=cast<DIDerivedType>(unqualified(pointerSources.loadedPointer(*load)));

@@ -1,0 +1,16 @@
+measure,value,scope
+group_size,18,18-member standalone class comparison; not a module or whole-image admission count
+advanced,13,18-member standalone class comparison; not a module or whole-image admission count
+newly_admitted,0,18-member standalone class comparison; not a module or whole-image admission count
+lost,0,18-member standalone class comparison; not a module or whole-image admission count
+objects_changed,13,18-member standalone class comparison; not a module or whole-image admission count
+new_reader_calls,39,18-member standalone class comparison; not a module or whole-image admission count
+net_inserted_checks,16,18-member standalone class comparison; not a module or whole-image admission count
+net_static_bpf_slots,401,18-member standalone class comparison; not a module or whole-image admission count
+remaining_pointer_bounds,4,18-member standalone class comparison; not a module or whole-image admission count
+final_group_receipts,36,18-member standalone class comparison; not a module or whole-image admission count
+final_group_fresh_reloads,0,18-member standalone class comparison; not a module or whole-image admission count
+all_scoped_class_kvm_loads,60,18-member standalone class comparison; not a module or whole-image admission count
+differential_matches,4096,18-member standalone class comparison; not a module or whole-image admission count
+source_controls,18,18-member standalone class comparison; not a module or whole-image admission count
+original_scheduler_executions,0,18-member standalone class comparison; not a module or whole-image admission count
