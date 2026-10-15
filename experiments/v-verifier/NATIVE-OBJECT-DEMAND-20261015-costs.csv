@@ -1,0 +1,17 @@
+original,function,baseline_inserted_null_checks,candidate_inserted_null_checks,additional_checks,additional_bpf_slots,runtime_cycles
+task_rq_unlock,task_rq_unlock,2,2,0,0,unmeasured
+task_rq_unlock,__wk_load_test,0,0,0,0,unmeasured
+__cond_resched_rwlock_write,__cond_resched_rwlock_write,1,1,0,0,unmeasured
+__cond_resched_rwlock_write,__wk_load_test,0,0,0,0,unmeasured
+__cond_resched_rwlock_read,__cond_resched_rwlock_read,1,1,0,0,unmeasured
+__cond_resched_rwlock_read,__wk_load_test,0,0,0,0,unmeasured
+__cond_resched_lock,__cond_resched_lock,1,1,0,0,unmeasured
+__cond_resched_lock,__wk_load_test,1,1,0,0,unmeasured
+init_cfs_rq,init_cfs_rq,1,1,0,0,unmeasured
+init_cfs_rq,__wk_load_test,1,1,0,0,unmeasured
+task_rq_unlock.4934,task_rq_unlock.4934,1,1,0,0,unmeasured
+task_rq_unlock.4934,__wk_load_test,0,0,0,0,unmeasured
+init_dl_rq_bw_ratio,init_dl_rq_bw_ratio,3,3,0,0,unmeasured
+init_dl_rq_bw_ratio,__wk_load_test,1,1,0,0,unmeasured
+__init_waitqueue_head,__init_waitqueue_head,1,1,0,0,unmeasured
+__init_waitqueue_head,__wk_load_test,0,0,0,0,unmeasured

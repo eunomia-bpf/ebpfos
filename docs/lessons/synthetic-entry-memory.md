@@ -588,3 +588,7 @@ The [optional nominal input class/CSVs](../../experiments/v-verifier/OPTIONAL-NO
 
 
 The October15 [typed-memory regression replay/CSV](../../experiments/v-verifier/TYPED-MEMORY-REGRESSIONS-20261015.md) withdraws a caller candidate that supplied a native enclosing object to a proved writable memory-window output. The VMA callback moved from a body child-bound rejection back to fixed-memory/write-authority refusal. A physically large enough typed allocation cannot replace that checked memory role. Both constant-offset RCU pointer-cell loads already yield rdonly_untrusted_mem, so bounding their array indices would not create a BTF pointer or lifetime. Raw results/v-typed-memory-regressions-20261015/ retains all paired failures and exact register logs; three existing V regressions now admit under landed lowering, without isolated attribution.
+
+## A typed storage input still carried a typedef ID, October15
+
+The [five-function scheduler ownership class/CSVs](../../experiments/v-verifier/NATIVE-OBJECT-DEMAND-20261015.md) gains one body but moves two rwlock bodies to earlier caller refusals. Actual KVM logs show `tasklist_lock` arriving as `ptr_rwlock_t`, where the compiled formal requires the underlying `rwlock` record: native VAR62168 points to TYPEDEF59539, then STRUCT59538. Equal physical layout does not repair that verifier type-ID mismatch. These two bodies receive no advancement credit; canonical typed-global input production belongs to U. No storage or verifier workaround was added.

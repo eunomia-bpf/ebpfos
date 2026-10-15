@@ -1339,7 +1339,13 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
           variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
           MDTuple::get(context,annotations));
       retained.push_back(next);replacements[variable]=next;
-      argument->addAttr(Attribute::get(context,"ebpfos.typed.object"));++count;
+      argument->addAttr(Attribute::get(context,"ebpfos.typed.object"));
+      // This inferred read interface may precede layout recovery. A later
+      // matching native consumer can impose a stronger checked object role;
+      // explicit source annotations are never marked or replaced here.
+      if(!publication && !writer)
+        argument->addAttr(Attribute::get(context,"ebpfos.inferred.read.object"));
+      ++count;
     }
     scope->replaceRetainedNodes(MDTuple::get(context,retained));
     for (Instruction &instruction:instructions(function)) {

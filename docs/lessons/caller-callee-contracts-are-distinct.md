@@ -37,3 +37,7 @@ The October15 [optional nominal input comparison/CSVs](../../experiments/v-verif
 
 
 The October15 [forwarded-input comparison/CSVs](../../experiments/v-verifier/FORWARDED-OPTIONAL-INPUTS-20261015.md) applies the same distinction to concrete nominal forwarders: a consumer's required object does not prove the original input non-NULL. Share source fact handling with ordinary object writers and expose the same interface to the common diagnostic caller. Existing checked memory preconditions remain intact; a host expectation that one should become optional was wrong.78 ordinary/early controls pass. The34-original scoped comparison advances1, admits0, loses0;44 additional checks cost152 static BPF slots, while runtime cycles remain unmeasured. Raw results/v-forwarded-optional-object-inputs-20261015/ retains failed/final controls and KVM evidence.
+
+## Native object demand across an intervening call, October15
+
+The [scheduler ownership class/CSVs](../../experiments/v-verifier/NATIVE-OBJECT-DEMAND-20261015.md) admits `__cond_resched_lock` after a mandatory object access on every normally returning path is allowed to follow an earlier call. That demand supplies no non-NULL fact. Only a compiler-marked inferred read interface may be refined to a matching native-object precondition; explicit source annotations and writable-buffer roles remain intact. All actual callers still prove type and lifetime.83 host controls per pipeline include the retained-marker and explicit-annotation counterexample.

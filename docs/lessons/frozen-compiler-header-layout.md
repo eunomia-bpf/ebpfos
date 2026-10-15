@@ -798,3 +798,7 @@ Freeze the selected existing positive family and the complete runner dependency
 before launch. The corrected unique guest completes4096 result/store pairs
 with no differences; the two stopped host preparations remain in
 results/p-native-owner-generation-20261015/. Neither receives guest credit.
+
+## Matching the execution helper archive, October15
+
+The [native-object-demand evidence/CSVs](../../experiments/v-verifier/NATIVE-OBJECT-DEMAND-20261015.md) retains a failed differential linked against the older October1 libbpf: the loader rejects before instruction analysis (`fd4 is not pointing to valid bpf_map`). Relinking the same helper against the measured image’s October12 archive clears that setup stop; failed attempts earn no control credit. The initial C++ build also records LLVM18’s `Argument::removeAttr` accepting AttrKind, not a string; use `Function::removeParamAttr(index, name)` for the string attribute.

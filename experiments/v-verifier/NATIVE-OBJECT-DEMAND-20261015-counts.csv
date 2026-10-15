@@ -1,0 +1,13 @@
+measure,value,scope
+class_size,5,WK093420 scheduler ownership class
+originals,8,complete class plus three admitted controls
+paired_loads,16,one scoped KVM guest; same source and source authority per pair
+advanced,1,own-body rejection to admission
+newly_admitted,1,own-body only; no module closure or execution credit
+lost,0,three baseline own-body admissions retained
+earlier_interface_stops,2,rwlock_t typedef versus rwlock record; no advancement credit
+additional_checks,0,all eight originals and diagnostic callers
+additional_bpf_slots,0,all executable sections equal
+host_controls,83,each of ordinary and early pipelines
+differential_observations,4096,prepared inferred-read contract; compiled forwarding versus direct native-call program
+existing_scheduler_caller_executions,0,WK/RT common in-place execution pending

@@ -212,14 +212,13 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         // a consumer's demand does not prove this input non-NULL. Preserve
         // checked source facts, otherwise the normal NULL-use pass checks
         // each unproved required use instead of guessing a live object.
-        if(nativeRecordHasPointer(types,type) &&
-            !ebpfos::provenNonnullObjectInput(*function.getArg(index)))mayNull=true;
+        if(!ebpfos::provenNonnullObjectInput(*function.getArg(index)))mayNull=true;
         auto [old,inserted]=selected.emplace(index,type);
         if(!inserted && !types.equivalent(old->second,type))old->second=0;
         if(inserted && mayNull)selectedNullable.insert(index);
         if(!mayNull)selectedNullable.erase(index);
       };
-      auto sourceRequiresNonNull=[&](Argument *argument) {
+      auto sourceRequiresObject=[&](Argument *argument) {
         // Optimization-only attributes do not establish a checked incoming
         // interface. A mandatory source access below can require a valid
         // object; conditional forwarding alone cannot do so.
@@ -250,10 +249,34 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             address=gep->getPointerOperand();
           }
           if(address==argument)return true;
-          // A preceding call can terminate execution before a later access.
           if(isa<CallBase>(instruction) && !isa<DbgInfoIntrinsic>(instruction))break;
         }
-        return false;
+        // A preceding call can terminate, but every normal returning path may
+        // still require this same object. Reuse that source demand proof;
+        // it supplies no incoming non-NULL fact. Existing writable-memory
+        // roles keep their ordinary buffer interface.
+        auto attrs=function.getAttributes();
+        if(attrs.hasParamAttr(argument->getArgNo(),"ebpfos.record.writer.extent") ||
+            attrs.hasParamAttr(argument->getArgNo(),"ebpfos.enclosing.writer.extent"))return false;
+        DIType *source=dyn_cast_or_null<DIType>(signature[argument->getArgNo()+1]);
+        while(auto *alias=dyn_cast_or_null<DIDerivedType>(source)) {
+          if(alias->getTag()!=dwarf::DW_TAG_typedef)break;
+          source=alias->getBaseType();
+        }
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+        // Typedefs/qualifiers on the pointee do not change its physical extent.
+        DIType *object=pointer ? pointer->getBaseType() : nullptr;
+        while(auto *alias=dyn_cast_or_null<DIDerivedType>(object)) {
+          if(alias->getTag()!=dwarf::DW_TAG_typedef && alias->getTag()!=dwarf::DW_TAG_const_type &&
+              alias->getTag()!=dwarf::DW_TAG_volatile_type && alias->getTag()!=dwarf::DW_TAG_restrict_type)break;
+          object=alias->getBaseType();
+        }
+        auto *record=dyn_cast_or_null<DICompositeType>(object);
+        return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+            !pointer->getDWARFAddressSpace() && record && !record->isForwardDecl() &&
+            record->getTag()==dwarf::DW_TAG_structure_type && record->getSizeInBits() &&
+            !(record->getSizeInBits()%8) &&
+            ebpfos::requiresIncomingMemoryObject(*argument,record->getSizeInBits()/8);
       };
       for(Instruction &instruction:instructions(function)) {
         auto *call=dyn_cast<CallInst>(&instruction);
@@ -277,7 +300,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           auto *argument=exact && !offset.isNegative() && offset.isIntN(31) ? dyn_cast<Argument>(value) : nullptr;
           if(argument && argument->getParent()==&function &&
               argument->getType()->isPointerTy() && !argument->getType()->getPointerAddressSpace() &&
-              (call->getParent()==&function.getEntryBlock() || sourceRequiresNonNull(argument) ||
+              (call->getParent()==&function.getEntryBlock() || sourceRequiresObject(argument) ||
                (function.getAttributes().hasParamAttr(argument->getArgNo(),ebpfos::ClosedImageNonnullAttribute) &&
                 nativeRecordHasPointer(types,nativeType))))
           {
@@ -418,9 +441,12 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
               auto *pair=dyn_cast<MDTuple>(annotation);
               auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)) : nullptr;
               auto *value=kind ? dyn_cast<MDString>(pair->getOperand(1)) : nullptr;
-              valid &= kind && value && kind->getString()=="btf_decl_tag" &&
+              bool inferredRead=kind && value && kind->getString()=="btf_decl_tag" &&
+                  value->getString()=="arg:untrusted" &&
+                  function.getAttributes().hasParamAttr(index,"ebpfos.inferred.read.object");
+              valid &= inferredRead || (kind && value && kind->getString()=="btf_decl_tag" &&
                   value->getString()=="arg:nonnull" && !selectedNullable.count(index) &&
-                  nativeRecordHasPointer(types,id);
+                  nativeRecordHasPointer(types,id));
             }
             variables.push_back(variable);
           }
@@ -442,6 +468,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           replacements[variable]=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
               variable->getLine(),source,index+1,variable->getFlags(),variable->getAlignInBits(),MDTuple::get(context,annotations));
         if(selectedNullable.count(index))nullable[&function].insert(index);
+        function.removeParamAttr(index,"ebpfos.inferred.read.object");
         required[&function][index]=id;++count;changed=true;
       }
       if(replacements.empty())continue;

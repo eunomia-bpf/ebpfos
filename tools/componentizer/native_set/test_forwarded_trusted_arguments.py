@@ -137,6 +137,12 @@ long erased_user(void __attribute__((btf_type_tag("user"))) *p) { return consume
 long erased_scalar(void *p) { return scalar_consume(p); }
 '''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
 SOURCE+='\nlong inferred_direct(struct item *p) { return consume(p); }\nlong closed_direct(struct item *p) { return consume(p); }\n'
+SOURCE+=r'''long delayed_read(struct item *p,int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
+long delayed_unused(struct item *p,int flag) { long n=opaque_scalar();return n+(flag ? consume(p) : 3); }
+long delayed_explicit(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
+long delayed_inferred(struct item *p __attribute__((btf_decl_tag("arg:untrusted"))),int flag) { long n=opaque_scalar();n+=*(volatile long *)&p->value;return n+(flag ? consume(p) : 3); }
+long delayed_scalar_writer(struct scalar *p,int flag) { long n=opaque_scalar();p->value=n;return flag ? scalar_consume(p) : n; }'''
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--early-contracts',action='store_true',help='also infer native requirements before later object typing')
@@ -159,6 +165,12 @@ def main():
  assert n==1
  # These are already-retained source facts, distinct from an optimization-only
  # nonnull attribute or a native consumer's demand. Both must survive forwarding.
+ incoming,n=re.subn(r'(^define[^\n]*@delayed_scalar_writer\(ptr)( )',
+     r'\1 "ebpfos.record.writer.extent"="8"\2',incoming,flags=re.M)
+ assert n==1
+ incoming,n=re.subn(r'(^define[^\n]*@delayed_inferred\(ptr)( )',
+     r'\1 "ebpfos.inferred.read.object"\2',incoming,flags=re.M)
+ assert n==1
  for name,fact in [('inferred_direct','ebpfos.inferred.nonnull'),('closed_direct','ebpfos.closed.image.nonnull')]:
   incoming,n=re.subn(r'(^define[^\n]*@'+name+r'\(ptr)( )',
       r'\1 "'+fact+r'"\2',incoming,flags=re.M)
@@ -176,6 +188,8 @@ def main():
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  positive.update({'scalar_union_forward','scalar_union_alias_forward'})
  positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer','inferred_direct','closed_direct'})
+ positive.update({'delayed_read','delayed_inferred'})
+ negative.update({'delayed_unused','delayed_explicit','delayed_scalar_writer'})
  negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
  negative.update({'scalar_union_conditional','scalar_union_bad_offset','pointer_union_forward'})
  negative.add('scalar_pointer_union_forward')
@@ -191,8 +205,11 @@ def main():
  nullable={'source_guarded_caller','conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
  nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
  nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
+ nullable.update({'scalar_union_forward','scalar_union_alias_forward','delayed_read','delayed_inferred','late_write_conditional'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
+ assert 'ebpfos.inferred.read.object' in re.search(r'^define[^\n]*@delayed_unused\([^\n]*',after,re.M)[0]
+ assert 'ebpfos.inferred.read.object' not in re.search(r'^define[^\n]*@delayed_inferred\([^\n]*',after,re.M)[0]
  assert 'context_release:source_lock' in before and 'context_release:source_lock' in after
  selected_body=re.search(r'^define[^\n]*@choose_nullable\([^\n]*\{\n(.*?)^}',after,re.M|re.S)[1]
  assert 'nullable.pointer.slot' in selected_body and 'store volatile ptr null' in selected_body
