@@ -1,0 +1,6 @@
+command,exit_status,credit,note
+reference-finalized-btf,5,0,declaration-shaped witness refuses in scoped object; excluded
+reference-finalized-product-btf,5,0,product encoder flags do not close those forward declarations; excluded
+export-reference-group-full,-6,0,full debug witness unsupported; excluded
+build-btf-import-controls,1,0,struct tag qualifier compile error; corrected diagnostic only
+reference-full-source-btf,5,0,scoped object is a different metadata cohort; excluded from native image counts

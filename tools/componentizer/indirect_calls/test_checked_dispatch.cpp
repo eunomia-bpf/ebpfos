@@ -59,7 +59,7 @@ int main(int argc,char **argv) {
   __u32 size=0;const void *data=btf__raw_data(b,&size);assert(data && size);
   {std::ofstream out(argv[1],std::ios::binary);out.write((const char *)data,size);assert(out);}
   ebpfos_checked_types checks{b,getType,getName};unsigned count=0;
-  auto require=[&](bool condition){++count;assert(condition);};
+  auto require=[&](bool condition){++count;if(!condition)errs()<<"failed_control="<<count<<"\n";assert(condition);};
   require(ebpfos_checked_type_equal(&checks,prototypes[0],prototypes[1],0));
   require(ebpfos_checked_type_equal(&checks,prototypes[5],aliased,0));
   require(!ebpfos_checked_type_equal(&checks,prototypes[0],pointerWrong,0));
@@ -184,6 +184,59 @@ int main(int argc,char **argv) {
     require(exports.getInteger("reference_entries")==1);
     require(privateTarget->hasInternalLinkage() && privateTarget->getEntryBlock().size()==1 &&
       privateTarget->getEntryBlock().getTerminator()==ret && ret->getReturnValue()==privateTarget->getArg(0));
+    require(!verifyModule(original,&errs()));
+  }
+  // A source prototype and identical physical register types do not prove
+  // the native ABI. These addresses can escape through callback registration.
+  std::ofstream abiMap(std::string(argv[2])+".reference-abi.csv");
+  abiMap<<"attribute,expected_exports,actual_exports\n";
+  for(auto attribute:{Attribute::None,Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,
+      Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError,
+      Attribute::StructRet,Attribute::SExt}) {
+    Module original("reference-abi-attributes",c);original.setDataLayout(native.getDataLayout());
+    unsigned index=attribute==Attribute::StructRet ? 3 : attribute==Attribute::SExt ? 9 : 0;
+    auto *f=Function::Create(physical[index],GlobalValue::InternalLinkage,"original",original);
+    IRBuilder<> body(BasicBlock::Create(c,"entry",f));
+    if(f->getReturnType()->isVoidTy())body.CreateRetVoid();
+    else body.CreateRet(Constant::getNullValue(f->getReturnType()));
+    auto *p=source.image.type(prototypes[index]);
+    for(auto &arg:f->args()) {
+      auto kind=ebpfos::CheckedDispatch::extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
+      if(kind!=Attribute::None)f->addParamAttr(arg.getArgNo(),kind);
+    }
+    unsigned argument=attribute==Attribute::InAlloca ? 3 : attribute==Attribute::SExt ? 1 : 0;
+    if(attribute==Attribute::ByVal || attribute==Attribute::ByRef || attribute==Attribute::Preallocated ||
+       attribute==Attribute::InAlloca || attribute==Attribute::StructRet)
+      f->addParamAttr(argument,Attribute::get(c,attribute,StructType::get(i64)));
+    else if(attribute!=Attribute::None) {
+      if(attribute==Attribute::SExt)f->removeParamAttr(argument,Attribute::ZExt);
+      f->addParamAttr(argument,attribute);
+    }
+    {
+      DIBuilder debug(original);auto *file=debug.createFile("original.c","test");
+      debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+      original.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+      ebpfos::DebugTypes types(source,debug,file,true);
+      f->setSubprogram(debug.createFunction(file,"original","original",file,1,
+        cast<DISubroutineType>(types.get(prototypes[index])),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition));
+      debug.finalize();
+    }
+    require(!verifyModule(original,&errs()));
+    json::Array args;for(auto *type:f->getFunctionType()->params())
+      args.push_back(type->isPointerTy() ? "ptr" : "i"+std::to_string(type->getIntegerBitWidth()));
+    json::Object requests{{"dispatch",json::Array{}},{"references",json::Array{json::Object{
+      {"prototype",prototypes[index]},{"symbol","original"},{"result",f->getReturnType()->isVoidTy() ? "void" : "i64"},
+      {"parameters",std::move(args)}}}}};
+    std::string definitions;raw_string_ostream output(definitions);
+    auto exports=ebpfos::checkedExports(original,source,requests,output);
+    auto expected=unsigned(attribute==Attribute::None);
+    abiMap<<(attribute==Attribute::None ? "none" : Attribute::getNameFromAttrKind(attribute).str())
+      <<','<<expected<<','<<*exports.getInteger("reference_entries")<<std::endl;
+    require(exports.getInteger("reference_entries")==expected);
+    if(!expected) {
+      auto *row=(*exports.getArray("entries"))[0].getAsObject();
+      require(row && row->getString("reason")=="original native ABI attributes differ from requested BTF");
+    }
     require(!verifyModule(original,&errs()));
   }
   {

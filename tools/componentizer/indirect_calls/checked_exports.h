@@ -59,6 +59,8 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
     else if(target->getCallingConv()!=CallingConv::C)refusal="original native calling convention is not C";
     else if(target->getFunctionType()!=physical)refusal="original native physical parameters or result differ";
     else if(!scope || !scope->getType())refusal="original native source prototype is unavailable";
+    else if(!CheckedDispatch::nativeABI(*target,source,unsigned(*id)))
+      refusal="original native ABI attributes differ from requested BTF";
     else if(!source.describes(unsigned(*id),scope->getType(),matched,true,true))
       refusal="original native source prototype differs from requested BTF";
     auto *entry=refusal.empty() ? dispatch.reference(*target,unsigned(*id)) : nullptr;

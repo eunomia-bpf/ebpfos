@@ -133,13 +133,10 @@ struct CheckedDispatch {
       if(!abi(physical->getParamType(i),btf_params(p)[i].type))return false;
     return true;
   }
-  // This operates on P's actual native module, before its final link. A BTF
-  // FUNC alone cannot prove the machine calling convention or live formals.
-  // Taking only these checked C addresses also keeps their ABI live through
-  // subsequent native optimization. This catalog is shared by all call sites.
-  static std::pair<unsigned,unsigned> nativeCatalog(Module &module,ImageTypes &source) {
-    auto &c=module.getContext();auto *word=Type::getInt64Ty(c);
-    SmallVector<Constant *> addresses;unsigned refused=0;
+  // Physical C ABI obligations apply to references as well as dispatch targets:
+  // an address can escape into an unchanged native callback registration.
+  static bool nativeABI(Function &f,ImageTypes &source,unsigned prototype) {
+    auto *p=source.image.type(prototype);
     auto scalar=[&](Type *physical,unsigned id) {
       if(physical->isVoidTy())return !id;
       auto *t=source.image.type(source.image.strip(id));if(!t)return false;
@@ -148,31 +145,42 @@ struct CheckedDispatch {
         (physical->getIntegerBitWidth()==t->size*8 || (physical->isIntegerTy(1) &&
          btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_BOOL)));
     };
+    bool okay=p && btf_is_func_proto(p) && !f.isVarArg() && !f.getAddressSpace() &&
+      f.getCallingConv()==CallingConv::C && btf_vlen(p)==f.arg_size() && scalar(f.getReturnType(),p->type);
+    if(okay) {
+      auto kind=extension(source,f.getReturnType(),p->type);
+      if(kind!=Attribute::None)okay &= f.hasRetAttribute(kind);
+    }
+    if(okay)for(auto &arg:f.args()) {
+      okay &= scalar(arg.getType(),btf_params(p)[arg.getArgNo()].type);
+      auto kind=extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
+      if(kind!=Attribute::None)okay &= arg.hasAttribute(kind);
+      for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
+                    Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
+        okay &= !arg.hasAttribute(kind);
+    }
+    return okay;
+  }
+  // This operates on P's actual native module, before its final link. A BTF
+  // FUNC alone cannot prove the machine calling convention or live formals.
+  // Taking only these checked C addresses also keeps their ABI live through
+  // subsequent native optimization. This catalog is shared by all call sites.
+  static std::pair<unsigned,unsigned> nativeCatalog(Module &module,ImageTypes &source) {
+    auto &c=module.getContext();auto *word=Type::getInt64Ty(c);
+    SmallVector<Constant *> addresses;unsigned refused=0;
     for(auto &f:module) {
       if(f.isDeclaration() || f.isIntrinsic())continue;
       auto ids=source.image.find(BTF_KIND_FUNC,f.getName());
       auto *p=ids.size()==1 ? source.image.type(source.image.type(ids[0])->type) : nullptr;
       bool okay=f.getCallingConv()==CallingConv::C && !f.isVarArg() && !f.getAddressSpace() &&
         !f.hasFnAttribute(Attribute::Naked) && !f.hasAvailableExternallyLinkage() && !f.isWeakForLinker() &&
-        p && btf_is_func_proto(p) && btf_vlen(p)==f.arg_size() && scalar(f.getReturnType(),p->type);
+        p && nativeABI(f,source,source.image.type(ids[0])->type);
       if(okay) {
         auto tags=source.image.storageDeclTags.find(ids[0]);
         // A prototype cannot stand in for acquire/release or special kfunc
         // effects. Those entries need their original checked interface.
         if(tags!=source.image.storageDeclTags.end())
           for(auto &tag:tags->second)if(std::get<2>(tag)=="bpf_kfunc")okay=false;
-      }
-      if(okay) {
-        auto kind=extension(source,f.getReturnType(),p->type);
-        if(kind!=Attribute::None)okay &= f.hasRetAttribute(kind);
-      }
-      if(okay)for(auto &arg:f.args()) {
-        okay &= scalar(arg.getType(),btf_params(p)[arg.getArgNo()].type);
-        auto kind=extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
-        if(kind!=Attribute::None)okay &= arg.hasAttribute(kind);
-        for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
-                      Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
-          okay &= !arg.hasAttribute(kind);
       }
       if(okay)addresses.push_back(ConstantExpr::getPtrToInt(&f,word));else ++refused;
     }

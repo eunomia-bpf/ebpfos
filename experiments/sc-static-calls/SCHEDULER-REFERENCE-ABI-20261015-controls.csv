@@ -1,0 +1,11 @@
+attribute,expected_exports,actual_exports,old_observed_exports
+none,1,1,1
+byval,0,0,1
+byref,0,0,not_run
+inalloca,0,0,not_run
+preallocated,0,0,not_run
+nest,0,0,not_run
+swiftself,0,0,not_run
+swifterror,0,0,not_run
+sret,0,0,not_run
+signext,0,0,not_run

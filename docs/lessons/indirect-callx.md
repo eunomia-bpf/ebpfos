@@ -463,3 +463,15 @@ qualifiers, pointer tags, contract names, special-function tags and conflicting
 same-name prototypes. This does not repair the separate nine source-export
 refusals, establish source admission or execute a callback. Finalize before
 resolving IDs; do not substitute structural matching in the runtime guard.
+
+
+The [reference ABI check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
+records an actual export bug: the old compiler accepts a `byval` parameter as an
+ordinary pointer-valued function reference. Identical LLVM register types and a
+matching source prototype do not encode ABI attributes. Reference exports now
+reuse the native catalog's extension and special-parameter checks; all nine
+negative attribute cases refuse, while all 23 scheduler reference exports stay.
+The full-source/native BTF census independently confirms nine conflicting
+prototype graphs behind 14 uses. A declaration-shaped witness does not establish
+those full graphs; keep the refusals until P supplies matching emitted types.
+The 156 host controls and source LLVM checks are not admission or execution.

@@ -423,3 +423,10 @@ Production code and measured admission flags are unchanged; no new compiler
 or KVM call follows from this host diagnostic.
 
 WK's [generic RT extraction](../history/wk-runs/wk-runtime-progress-20261015/analysis.md) repeated the same CRLF boundary on October15: copying the upstream CSV bytes kept carriage returns, and the batched staged check stopped before commit. Normalizing the four `generic-*.csv` extracts to LF preserved every parsed cell; guarded publication then pushed `ba37b2996`. This is a report-format repair, with no new execution or changed timing values.
+
+
+SC's [reference ABI analysis/CSVs](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
+repeats the CSV boundary: default CRLF stops the guarded staged check before
+commit. The retained extractor now requests LF; parsed cells remain identical.
+Raw `results/sc-reference-finalize-20261015/publication-preflight-crlf.json.gz`
+and `csv-format-diagnostic.json.gz` retain the refusal. Foreign staging stays.
