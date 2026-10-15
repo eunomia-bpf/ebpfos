@@ -327,10 +327,13 @@ instruction lowering. The shared MC decoder supplies a locked bit update's
 address and word width; a register index must be a proved constant inside
 that word. Scalar union access requires every alternative to be pointer-free.
 Bitfield access reuses the source mask proof for the current cell, complete
-changed fields and preserved other bits. A fixed zero-fill records scalar
-spans and whole pointer cells; padding, mixed pointer overlays and partial
-pointers remain refused. These declarations supply destination authority
-only. Every actual store still passes L1's type, value, nullability, address
+changed fields and preserved other bits. A fixed literal-zero fill records
+its explicit source byte span, including adjacent scalar fields and record
+padding, while retaining complete pointer slots. Mixed pointer overlays,
+partial pointers and unknown extents remain refused. An ordinary scalar store alone
+supplies no padding permission. These declarations supply destination authority
+only; member access remains a separate verifier check. Every actual store
+still passes L1's type, value, nullability, address
 space and lifetime checks; no field read is promoted. The
 [complete three-function check/CSV](../../experiments/u-imports/scalar-storage-authority-20261014/analysis.md)
 gains two independent bodies/full loads with unchanged ELFs and2,048 matching

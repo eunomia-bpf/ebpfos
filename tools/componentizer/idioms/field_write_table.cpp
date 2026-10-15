@@ -7,6 +7,7 @@
 #include "locked_bits_footprint.h"
 #include "atomic_memory_footprint.h"
 #include "scalar_write_region.h"
+#include "zero_fill_write_region.h"
 #include "bitfield_writes.h"
 #include "pointer_field_postconditions.h"
 #include "image_field_construction.h"
@@ -1072,7 +1073,7 @@ int main(int argc,char **argv) {
       // A fixed source zero-fill writes its complete span. Name only the
       // scalar bytes and whole pointer cells in that span; L1 still checks
       // the actual store's value, nullability, type and lifetime. Padding and
-      // pointer overlays receive no authority. This changes no memset IR.
+      // pointer overlays receive no ordinary scalar authority. No memset IR changes.
       if(loadTable)if(auto *set=dyn_cast<MemSetInst>(&instruction)) {
         auto *fill=dyn_cast<ConstantInt>(set->getValue());
         auto *length=dyn_cast<ConstantInt>(set->getLength());
@@ -1097,6 +1098,16 @@ int main(int argc,char **argv) {
               if(accepted)loadDeclarations.emplace(binding.root,binding.offset+offset,accepted);
               offset+=accepted ? accepted : 1;
             }
+            // LLVM may lower this same complete zeroed byte span with wider
+            // stores crossing adjacent scalar fields or source-written padding.
+            // Retain every earlier leaf declaration and add each BPF width's
+            // source-relative partition; partial pointer slots still refuse.
+            for(unsigned width:{8U,4U,2U,1U})
+              for(uint64_t at=0;at+width<=count;at+=width) {
+                std::set<unsigned> active;
+                if(ebpfos::zeroFillWriteRegion(image,binding.root,binding.offset+at,width,active))
+                  loadDeclarations.emplace(binding.root,binding.offset+at,width);
+              }
           }
       }
       // LLVM can combine adjacent source u64 stores into one fixed vector.

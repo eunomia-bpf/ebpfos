@@ -33,6 +33,24 @@ Unproved fields remain nullable. No safety-proof annotation or non-null read
 promotion is currently enabled; [the memory model](../../../docs/idioms/memory-model.md)
 owns the remaining construction/publication obligation.
 
+For a literal-zero, fixed-size source `memset`, `zero_fill_write_region.h`
+describes the bytes explicitly cleared, including adjacent scalar members and
+record padding. The load table retains its previous entries and adds the
+source-relative partitions for BPF store widths. Every overlapped pointer
+must remain a complete slot; pointer-bearing unions, partial pointers and
+unknown extents receive no new entries. Ordinary scalar-store analysis,
+pointer/nullability facts and executable IR stay unchanged. This describes
+the source write set only: the verifier still checks member access, stored
+values and lifetime. The [scheduler comparison](../../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
+records the remaining member-boundary rejection separately.
+
+```sh
+python3 tools/componentizer/idioms/test_zero_fill_write_table.py \
+  --before .build/u-scheduler-zero-writes-20261015/field-before \
+  --after .build/u-scheduler-zero-writes-20261015/field-production \
+  --out results/u-zero-fill-controls
+```
+
 ## Post-LTO parameter declarations
 
 `debug_parameters.h` supplies nominal source-BTF parameter types to the write
