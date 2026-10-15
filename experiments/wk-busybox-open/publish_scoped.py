@@ -292,7 +292,7 @@ def publish_root_compile(raw, output, previous=None, publish_git=False, update_s
 
 [Every root](functions.csv), [compile losses](losses.csv), [counts](counts.csv), [cause-ranked groups](root-causes.csv) and [owner totals](root-owners.csv) read `{raw_name}/root-compile-checkpoint.json.gz` and the actual compiler diagnostics under `compile/`. The snapshot is captured only after the entire compressed root table can be read and all {len(names)} canonical names have joined. Additional real callee compilation and verification continue; no placeholder bodies satisfy dependencies. Uncompiled owners: {owner_text}.
 
-Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is `{previous.name if previous else 'uncompared'}`. Changed compiler/image/boundary prevent isolated causal attribution. Normalized cause alone determines rank; owners are a breakdown. Full verifier and closure results will supersede this partial phase.
+Compiler `{identity['git']}`, matching image `{image}`. The preceding cohort is `{previous.name if previous else 'uncompared'}`. Recorded identities determine which compiler, image and boundary inputs changed; this pair alone does not isolate one compiler rule. Normalized cause alone determines rank; owners are a breakdown. Full verifier and closure results will supersede this partial phase.
 ''')
     selected = [str((output / name).relative_to(ROOT)) for name in
                 ('analysis.md', 'functions.csv', 'losses.csv', 'counts.csv', 'root-causes.csv', 'root-owners.csv')]

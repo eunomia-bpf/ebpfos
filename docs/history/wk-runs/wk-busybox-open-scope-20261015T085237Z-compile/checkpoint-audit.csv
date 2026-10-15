@@ -1,0 +1,11 @@
+metric,value
+canonical_root_names,1012
+duplicate_names,0
+compiled,823
+gains,3
+losses,1
+common_input_hashes_unchanged,11
+input_hash_changes,0
+compiler_calls,0
+kvm_calls,0
+existing_publisher_controls_passed,23
