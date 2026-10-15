@@ -1,0 +1,27 @@
+function,current_cause,current_owner,own_body_verdict,missing_binding,raw_first_stop,instruction,same_loaded_ELF,same_authority_protocol,previous_closed
+__x64_sys_arch_prctl,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+arch_align_stack,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+arch_setup_new_exec,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+atime_needs_update,unresolved_symbol: unresolved extern or call binding,P,not_checked,current_time,libbpf: failed to find BTF for extern 'current_time' [170] section: -2,,False,False,True
+bprm_stack_limits,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,False,True,True
+can_vma_merge_left,unresolved_symbol: unresolved extern or call binding,P,not_checked,is_mergeable_anon_vma,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [11] section: -2,,False,True,True
+can_vma_merge_right,unresolved_symbol: unresolved extern or call binding,P,not_checked,is_mergeable_anon_vma,libbpf: failed to find BTF for extern 'is_mergeable_anon_vma' [11] section: -2,,False,True,True
+chacha_block_generic,unresolved_symbol: unresolved extern or call binding,P,not_checked,chacha_permute,libbpf: failed to find BTF for extern 'chacha_permute' [19] section: -2,,False,True,True
+current_save_fsgs,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+current_time,unresolved_symbol: unresolved extern or call binding,P,not_checked,timestamp_truncate,libbpf: failed to find BTF for extern 'timestamp_truncate' [118] section: -2,,False,True,True
+fpstate_reset,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked,,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,False,True,True
+has_pid_permissions,unresolved_symbol: unresolved extern or call binding,P,not_checked,ptrace_may_access,libbpf: failed to find BTF for extern 'ptrace_may_access' [533] section: -2,,False,False,True
+irq_enter_rcu,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+lru_add_drain,unresolved_symbol: unresolved extern or call binding,P,not_checked,mlock_drain_local,libbpf: failed to find BTF for extern 'mlock_drain_local' [11] section: -2,,False,True,True
+memalloc_apply_gfp_scope,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+randomize_stack_top,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+raw_irqentry_exit_cond_resched,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+rcu_gp_slow,unresolved_symbol: unresolved extern or call binding,P,not_checked,rcu_sr_normal_gp_cleanup_work,libbpf: failed to find BTF for extern 'rcu_sr_normal_gp_cleanup_work': -2,,False,False,False
+rcu_segcblist_accelerate,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,,pointer store: stored value is not a BTF pointer,75,False,True,True
+rcu_segcblist_advance,btf_metadata: pointer store: stored value is not a BTF pointer,V,rejected,,pointer store: stored value is not a BTF pointer,39,False,True,True
+sane_fdtable_size,unresolved_symbol: unresolved extern or call binding,P,not_checked,_find_last_bit,libbpf: failed to find BTF for extern '_find_last_bit' [15] section: -2,,False,True,True
+set_tracefs_inode_owner,memory_bounds: access beyond BTF type bounds,V,rejected,,access beyond struct inode at off 528 size 8,28,False,True,True
+signal_setup_done,unresolved_symbol: unresolved extern or call binding,P,not_checked,do_no_restart_syscall,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2,,False,True,False
+tsc_verify_tsc_adjust,unresolved_symbol: unresolved extern or call binding,P,not_checked,vprintk_emit,libbpf: failed to find BTF for extern 'vprintk_emit' [34] section: -2,,False,False,False
+vma_interval_tree_augment_rotate,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked,,Caller passes invalid args into func#2 ('__wk_btf_766d615f696e74657276616c5f747265655f6175676d656e745f726f74617465'),,False,True,True
+vma_wants_writenotify,unresolved_symbol: unresolved extern or call binding,P,not_checked,vma_fs_can_writeback,libbpf: failed to find BTF for extern 'vma_fs_can_writeback' [46] section: -2,,False,True,True

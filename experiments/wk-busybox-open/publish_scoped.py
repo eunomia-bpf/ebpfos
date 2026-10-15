@@ -453,8 +453,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
             f"({r['gained']} gained/{r['lost']} lost, net {r['net']:+d})" for r in delta)
         previous_name = str(previous_scoped.relative_to(ROOT))
         analysis += (f'\n[Same-root comparison](cohort-delta.csv) and [every changed flag](cohort-changes.csv) '
-            f'to `{previous_name}/result.json.gz`: {movement}. Compiler, image/BTF and native definition '
-            'differ; no isolated rule attribution. Comparison reads retained verdicts without new compiler or KVM calls.\n')
+            f'to `{previous_name}/result.json.gz`: {movement}. Recorded identities determine which compiler, '
+            'image/BTF and native definition inputs changed; no isolated rule attribution. Comparison reads retained verdicts without new compiler or KVM calls.\n')
         from first_stop import write as write_first_stops, status_summary
         stop_counts, stop_classes = write_first_stops(raw, previous_scoped, output,
             names, body_cause, table)

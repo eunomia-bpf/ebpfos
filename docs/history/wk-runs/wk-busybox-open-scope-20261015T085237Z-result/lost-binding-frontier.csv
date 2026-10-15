@@ -1,0 +1,21 @@
+function,missing_binding,callee_compiled,callee_own_body_admitted,callee_own_body_verdict,remaining_mechanism
+__x64_sys_arch_prctl,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+arch_align_stack,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+arch_setup_new_exec,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+atime_needs_update,current_time,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+can_vma_merge_left,is_mergeable_anon_vma,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+can_vma_merge_right,is_mergeable_anon_vma,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+chacha_block_generic,chacha_permute,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+current_save_fsgs,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+current_time,timestamp_truncate,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+has_pid_permissions,ptrace_may_access,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+irq_enter_rcu,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+lru_add_drain,mlock_drain_local,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+memalloc_apply_gfp_scope,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+randomize_stack_top,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+raw_irqentry_exit_cond_resched,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+rcu_gp_slow,rcu_sr_normal_gp_cleanup_work,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+sane_fdtable_size,_find_last_bit,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+signal_setup_done,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+tsc_verify_tsc_adjust,vprintk_emit,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+vma_wants_writenotify,vma_fs_can_writeback,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
