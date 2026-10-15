@@ -48,6 +48,7 @@
 #include "native_set/scalar_result_calls.h"
 #include "native_set/data_descriptions.h"
 #include "native_set/constant_formal_calls.h"
+#include "native_set/nullable_result_calls.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
 #include "native_set/stock_helper_reads.h"
@@ -765,8 +766,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         bool arguments=result && btf_is_ptr(result);
         for(Argument &argument:source->args())
           arguments &= matches(types,argument.getType(),btf_params(proto)[argument.getArgNo()].type);
-        if(arguments)
+        if(arguments) {
           if(auto *restored=ebpfos::restoreSingleSymbolResult(*source))source=restored;
+          else if(auto *restored=ebpfos::native_set::restoreNullableArgumentResult(*source))source=restored;
+        }
       }
       if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto) ||
           source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||

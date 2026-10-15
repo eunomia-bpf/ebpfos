@@ -1,0 +1,4 @@
+function,compiled_before,compiled_after,advanced,lost,instructions,admitted
+copy_mm,False,True,True,False,79,WK pending
+mm_alloc,False,True,True,False,20,WK pending
+uprobe_mmap,False,True,True,False,317,WK pending

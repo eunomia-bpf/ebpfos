@@ -4,6 +4,12 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native nullable results/CSVs](native-nullable-results-20261015.md): 2 interfaces,
+4 call instances, 3 roots: advanced 3, admitted WK pending, lost 0; all 3 newly
+compile. One generic KVM family 8,192 pairs/zero differences; 21 controls.
+Same 5,639-ID image/definition. The next priority is the operator's whole-class
+BTF adapter generator and extern bindings; SC keeps checked indirect dispatch.
+
 [Native value ABI bulk/CSVs](native-abi-bulk-20261015.md): 4 interfaces/5 BusyBox
 callers, leading 244 overlapping paths. Fixed integer-array records join the existing
 record/packet exports; compilation 0→3/no losses, admission WK pending. KVM 5,639

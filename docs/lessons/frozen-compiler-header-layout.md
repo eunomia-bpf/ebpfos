@@ -716,3 +716,10 @@ The October15 [early native-contract diagnostic/CSV](../../experiments/v-verifie
 [RT's original signal-entry switch/CSVs](../../experiments/rt-component-runtime/native-entry/pending-link-analysis.md) recovers39 missing members from a1046-member native thin archive. Compact relocated member ordinals differ from original exporter ordinals: the first recovery supplies timekeeping for an event object and the linker refuses duplicate symbols. Replaying the recorded relocation map and prior export composition recovers the actual providers. Recompiling those older objects with current BPF headers then produces conflicting x86_pmu BTF graphs; the unchanged prototype resolver refuses EEXIST. Their recorded e6c841aa0 header version restores strict linking while the four newer L1 replacement objects remain. No BTF ambiguity check is weakened.
 
 The same relink changes numeric BTF IDs and exposes older reports' fixed authority comparisons and attachment numbers. Reports now accept the fresh same-image source comparison and use libbpf descriptions of the executed image for target IDs, retaining exact comparisons and the older measured defaults. The metadata command runs after the guests without changing any BPF execution;103 new signal checks and the existing109-check historical report both pass. Compressed source commands, failures, ready image and39 recovered objects remain under results/rt-pending-entry-image-20261015-01/; the pushed step build is retired. This is a recurrence of the existing snapshot problem, not another rule or a new verifier permission.
+
+The [native nullable-result comparison/CSVs](../../experiments/p-asm-files/native-nullable-results-20261015.md)
+recurs when the live shared pass includes another lane's unfinished method while
+its snapshot header is committed. The initial build fails at
+`hasFunctionArgumentContracts`; the final pair starts from one complete committed
+archive and applies only its own include and import hunk. Both builds and relative
+source trees remain in `results/p-native-nullable-results-20261015/compiler-and-checks.tar.gz`.

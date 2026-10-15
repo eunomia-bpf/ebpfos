@@ -695,3 +695,15 @@ incoming register has no whole debug binding; a later modified stack variable
 cannot replace that evidence. Native forwarding also preserves the measured
 seventh stack argument; BTF alone does not encode a calling convention. Raw:
 `results/p-native-abi-bulk-20261015/`.
+
+## Native nullable result decoders, 2026-10-15
+
+The [native nullable-result comparison/CSVs](../../experiments/p-asm-files/native-nullable-results-20261015.md)
+finds four argument-or-NULL selector calls at two registered boundaries. Reverse
+only the complete generated pointer decoder after matching the actual native
+prototype. Comparing the native pointer to guess a selector would be ambiguous
+when the actual argument is NULL; replace the decoded pointer view directly.
+Source debug formal counts can exceed physical formals after IPO; the retained
+result description and checked physical prototype have different roles. Three
+callers advance/compile, zero losses; KVM matches 8,192 generic pairs including
+2,048 NULL inputs and 3,072 aliases. Raw: `results/p-native-nullable-results-20261015/`.

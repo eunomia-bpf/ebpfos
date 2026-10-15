@@ -1,0 +1,4 @@
+function,dependency,encoded_calls,class_instances_removed,historical_worklist_overlapping_paths
+mm_alloc,mm_init,1,1,841
+copy_mm,mm_init,1,1,841
+uprobe_mmap,try_get_uprobe,2,2,841
