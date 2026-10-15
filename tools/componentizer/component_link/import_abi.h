@@ -158,16 +158,21 @@ static Function *bindDiscardedResult(Function &old,const Function &provider)
  outs()<<"discarded_result_import "<<entry->getName()<<" calls="<<calls.size()<<'\n';
  old.eraseFromParent();return entry;
 }
+} // namespace component_link::compiled_import
+#include "packet_import.h"
+namespace component_link::compiled_import {
 // Used only with a real compiled definition and a declaration in another unit.
-// Full logical source types and the original register contracts still match;
-// only proved unused pointer words can change at this join.
+// Full logical source types and register contracts still match. Only proved
+// unused words or private packet values can change their physical transport.
 inline Function *adapt(Function &declaration,const Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
-    declaration.getFunctionType()==provider.getFunctionType() ||
     declaration.getCallingConv()!=provider.getCallingConv() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
     !declaration.getSubprogram() || !provider.getSubprogram() ||
-    !completeArgumentRecords(declaration) || !completeArgumentRecords(provider) ||
+    !completeArgumentRecords(declaration) || !completeArgumentRecords(provider))return nullptr;
+ if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
+  return restorePacketArguments(declaration,provider);
+ if(declaration.getFunctionType()==provider.getFunctionType() ||
     !component_link::sameUnitSourceTypes(declaration,provider))return nullptr;
  if(!unusedPointerArguments(declaration,provider) || !sameRegisterABI(declaration,provider))return nullptr;
  Function *result=bindUnusedPointerArguments(declaration,provider);

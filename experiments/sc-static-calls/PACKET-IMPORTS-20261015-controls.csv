@@ -1,0 +1,105 @@
+suite,case,accepted,detail
+packet,2-32-pointer-register-before,0,component unit ABI mismatch: provider
+packet,2-32-pointer-register,1,restored_packet_import provider calls=1
+packet,2-32-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,2-32-pointer-packet,1,restored_packet_import provider calls=1
+packet,2-32-all-packet-before,0,component unit ABI mismatch: provider
+packet,2-32-all-packet,1,restored_packet_import provider calls=1
+packet,2-64-pointer-register-before,0,component unit ABI mismatch: provider
+packet,2-64-pointer-register,1,restored_packet_import provider calls=1
+packet,2-64-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,2-64-pointer-packet,1,restored_packet_import provider calls=1
+packet,2-64-all-packet-before,0,component unit ABI mismatch: provider
+packet,2-64-all-packet,1,restored_packet_import provider calls=1
+packet,3-32-pointer-register-before,0,component unit ABI mismatch: provider
+packet,3-32-pointer-register,1,restored_packet_import provider calls=1
+packet,3-32-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,3-32-pointer-packet,1,restored_packet_import provider calls=1
+packet,3-32-all-packet-before,0,component unit ABI mismatch: provider
+packet,3-32-all-packet,1,restored_packet_import provider calls=1
+packet,3-64-pointer-register-before,0,component unit ABI mismatch: provider
+packet,3-64-pointer-register,1,restored_packet_import provider calls=1
+packet,3-64-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,3-64-pointer-packet,1,restored_packet_import provider calls=1
+packet,3-64-all-packet-before,0,component unit ABI mismatch: provider
+packet,3-64-all-packet,1,restored_packet_import provider calls=1
+packet,4-32-pointer-register-before,0,component unit ABI mismatch: provider
+packet,4-32-pointer-register,1,restored_packet_import provider calls=1
+packet,4-32-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,4-32-pointer-packet,1,restored_packet_import provider calls=1
+packet,4-32-all-packet-before,0,component unit ABI mismatch: provider
+packet,4-32-all-packet,1,restored_packet_import provider calls=1
+packet,4-64-pointer-register-before,0,component unit ABI mismatch: provider
+packet,4-64-pointer-register,1,restored_packet_import provider calls=1
+packet,4-64-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,4-64-pointer-packet,1,restored_packet_import provider calls=1
+packet,4-64-all-packet-before,0,component unit ABI mismatch: provider
+packet,4-64-all-packet,1,restored_packet_import provider calls=1
+packet,5-32-pointer-register-before,0,component unit ABI mismatch: provider
+packet,5-32-pointer-register,1,restored_packet_import provider calls=1
+packet,5-32-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,5-32-pointer-packet,1,restored_packet_import provider calls=1
+packet,5-32-all-packet-before,0,component unit ABI mismatch: provider
+packet,5-32-all-packet,1,restored_packet_import provider calls=1
+packet,5-64-pointer-register-before,0,component unit ABI mismatch: provider
+packet,5-64-pointer-register,1,restored_packet_import provider calls=1
+packet,5-64-pointer-packet-before,0,component unit ABI mismatch: provider
+packet,5-64-pointer-packet,1,restored_packet_import provider calls=1
+packet,5-64-all-packet-before,0,component unit ABI mismatch: provider
+packet,5-64-all-packet,1,restored_packet_import provider calls=1
+packet,runtime-address,0,component unit ABI mismatch: provider
+packet,captured-packet,0,component unit ABI mismatch: provider
+packet,repeated-store,0,component unit ABI mismatch: provider
+packet,volatile-store,0,component unit ABI mismatch: provider
+packet,missing-store,0,component unit ABI mismatch: provider
+packet,arithmetic-address,0,component unit ABI mismatch: provider
+packet,arbitrary-address,0,component unit ABI mismatch: provider
+packet,packet-read,0,component unit ABI mismatch: provider
+packet,null-packet,0,component unit ABI mismatch: provider
+packet,missing-source,0,component unit ABI mismatch: provider
+packet,malformed-descriptor,0,component unit ABI mismatch: provider
+packet,unbounded-descriptor,0,component unit ABI mismatch: provider
+packet,wrong-width,0,component unit ABI mismatch: provider
+packet,wrong-extension,0,component unit ABI mismatch: provider
+packet,extra-call,0,component unit ABI mismatch: provider
+packet,operand-bundle,0,component unit ABI mismatch: provider
+packet,call-convention,0,component unit ABI mismatch: provider
+packet,observed-packet-offset,0,component unit ABI mismatch: provider
+packet,changed-source-layout,0,component unit ABI mismatch: provider
+packet,ordinary-source-mode,0,component unit ABI mismatch: provider
+packet,reverse-unit-order,1,restored_packet_import zz_provider calls=1
+prior-abi-controls-final,previous-metadata-witness-refusal,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,metadata-witness-retained,1,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+prior-abi-controls-final,nested-metadata-only-constant,1,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+prior-abi-controls-final,direct-call-and-witness,1,"unused_pointer_import __probestub_hrtimer_cancel calls=1
+compiled_import __probestub_hrtimer_cancel"
+prior-abi-controls-final,external-storage,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,private-storage,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,metadata-witness-also-in-storage,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,noncallee-code-use,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,callee-also-passed-as-data,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,musttail-caller,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,operand-bundle-caller,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,provider-observes-word,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+prior-abi-controls-final,source-layout-mismatch,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=0
+prior-abi-controls-final,register-contract-mismatch,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+prior-abi-controls-final,byref-register-contract-mismatch,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+prior-abi-controls-final,compiled-unit-provider-first,1,unused_pointer_import __probestub_hrtimer_cancel calls=0
+prior-abi-controls-final,ordinary-source-mode-unchanged,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior-abi-controls-final,compiled-unit-caller-first,1,unused_pointer_import zz___probestub_hrtimer_cancel calls=0
+prior-abi-controls-final,compiled-unit-runtime-escape,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior-abi-controls-final,compiled-unit-source-layout-mismatch,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior-abi-controls-final,compiled-unit-observed-provider,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior-abi-controls-final,compiled-unit-register-mismatch,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior-abi-controls-final,compiled-unit-byref-mismatch,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior-direct-controls,previous-valid-refusal,0,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior-direct-controls,bind-unused-pointer,1,"unused_pointer_import __x64_sys_rseq calls=1
+compiled_import __x64_sys_rseq"
+prior-direct-controls,provider-observes-value,0,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior-direct-controls,import-address-escapes,0,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior-direct-controls,source-layout-mismatch,0,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=0
+pointees,24 host comparisons,1,changed source layouts refuse
+helpers,2049 native host pairs,1,private helper identities retained; shared mutable state refuses
+packet,3096 native host pairs,1,24 physical shapes;32/64-bit scalar boundaries and pointer memory effects
