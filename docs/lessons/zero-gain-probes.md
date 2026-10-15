@@ -9,7 +9,7 @@ restore the image's declaration list before measuring callers. The corrected
 Both attempts remain compressed in `results/p-remaining-bindings-bulk-20261014/`;
 the preliminary arm receives no causal credit or admission claim.
 
-A probe may be semantically useful yet have no chance of increasing admission in the current image. Treating it as cluster repair obscures the dependencies that actually block progress.
+A sound rule can advance a function past its current failure while another cause still prevents admission. Report advancement and admission separately; unchanged totals alone do not justify withholding that rule. A probe with no applicable compiler change or changed first failure remains diagnostic evidence.
 
 The [SC incoming-span follow-up/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
 traces all 62 actual pointer inputs in the same complete 20-body per-CPU scope.
@@ -320,13 +320,13 @@ Typed native imports avoided private snapshots and repaired one historical linke
 
 ## Decision and rule location
 
-[Implementation lane rules](../implementation.md) requires expected gain from WK rows before attempting a rule; [design Measurement](../design.md) accepts rules through measured image movement and representative differential evidence.
+[Implementation lane rules](../implementation.md) follows the coordinator's October 15 progress criterion: derive the affected group from WK rows, then land a sound rule when the scoped check shows no losses and advances functions past that class. Report "advanced N, admitted M, lost 0" even when M is zero; a later instruction or different first cause is measurable progress. [Design Measurement](../design.md) still requires honest compiler/verifier identities and appropriate fidelity evidence.
 
 ## Notice it early
 
 The 2026-10-10 [9243eb55](https://github.com/eunomia-bpf/ebpfos/commit/9243eb55) scoped `hrtimer_bases_first` candidate targeted an actual core loop rejection with no recorded blocking dependencies. Nevertheless, both faithful count/scan variants still fail unchanged stock budgets and neither executes. [Analysis/CSV](../../experiments/u-imports/bit-iteration-20261010.md), raw `results/u-bit-iteration-20261010.tar.gz`, retain all four baseline/candidate loads, saturated-log errnos and terminal diagnostics. Removing the product candidate avoids maintaining a zero-admission rule; [the final range lesson](population-count-range-reformation.md) owns the distinct optimized-code mechanism. Selecting a relevant row helps prioritize work but does not predict a successful repair.
 
-List functions that would become admissible if this rule alone succeeded. If the list is empty, classify the work as a deciding semantic control or choose the actual first barrier.
+List functions whose current first failure this rule should clear, including functions with later known barriers. Check the complete scoped group and retain both first failures. If neither applicable compiler output nor a measured first failure changes, classify the work as a deciding semantic control or choose the actual first barrier.
 
 ## Related lessons
 

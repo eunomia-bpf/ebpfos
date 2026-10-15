@@ -2440,6 +2440,29 @@ static unsigned readonlyChains(Module &module) {
   }
   return ebpfos::outlineReadLoads(module,selected);
 }
+// Infer source-required native object inputs while their establishing accesses
+// are still visible. This adds checked caller obligations, never pointer facts.
+struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if(!path)report_fatal_error("native object arguments require EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    DIBuilder debug(module,true);
+    auto *file=debug.createFile("matching-image-object-arguments","/");
+    DebugTypes descriptions(types,debug,file,true);
+    unsigned count=ebpfos::native_set::describeForwardedTrustedArguments(module,types,
+        [&](unsigned id)->DIType * {
+          auto *type=descriptions.get(id);
+          return descriptions.supported ? type : nullptr;
+        });
+    debug.finalize();
+    if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
+    outs()<<json::Value(json::Object{{"native_object_arguments",count}})<<'\n';
+    // Nullable forwarding may also preserve a pointer selection as control
+    // flow without adding an argument description.
+    return PreservedAnalyses::none();
+  }
+};
 struct ReadChains : PassInfoMixin<ReadChains> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     ebpfos::markRecordWriterContracts(module);
@@ -2462,6 +2485,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
+        else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
         else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
         else return false;
         return true;

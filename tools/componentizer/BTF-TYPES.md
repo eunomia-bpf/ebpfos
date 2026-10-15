@@ -162,6 +162,14 @@ new `call_parameters` tags. This is a dead-argument compiler optimization;
 the stock verifier checks the resulting program normally.
 This runs automatically in `ebpfos-btf-types`; the separate
 `ebpfos-btf-call-types` pass applies only the call descriptions.
+The `ebpfos-btf-native-object-arguments` pass composes existing native
+argument requirements before read outlining and loop captures hide their
+establishing source accesses. WK runs it immediately after memory lowering.
+It retains checked trusted/nullable entry requirements; every actual caller
+still has to satisfy them. It grants no trust, non-nullness or lifetime to
+loaded fields. Later type recovery composes the same requirements again for
+newly generated functions. Compare both first failures and admissions when a
+later provenance check still prevents admission.
 See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md).
 The [original-global measurement](../../experiments/v-verifier/BTF-SOURCE-GLOBALS.md)
 records the definition-side recovery and its full canonical stock load.

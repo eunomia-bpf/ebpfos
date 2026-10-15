@@ -125,7 +125,9 @@ long interior(struct item *p) { return consume(p+1); }
 long wrong_type(long *p) { return consume((struct item *)p); }
 '''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
 def main():
- p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--early-contracts',action='store_true',help='also infer native requirements before later object typing')
+ a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  commands=[]
  def run(label,args,env=None):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True,env=env);(a.out/(label+'.log')).write_text(r.stdout+r.stderr);commands.append(dict(label=label,argv=args,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands));r.check_returncode();return r.stdout
@@ -145,7 +147,9 @@ def main():
  (a.out/'incoming.ll').write_text(incoming)
  run('incoming-assemble',['llvm-as-18',a.out/'incoming.ll','-o',a.out/'imports.bc'])
  before=run('before',['llvm-dis-18',a.out/'imports.bc','-o','-'])
- run('types',['opt-18',plugin,'-passes=ebpfos-btf-object-types,verify',a.out/'imports.bc','-o',a.out/'types.bc'],env)
+ passes='ebpfos-btf-object-types,verify'
+ if a.early_contracts:passes='ebpfos-btf-native-object-arguments,'+passes
+ run('types',['opt-18',plugin,'-passes='+passes,a.out/'imports.bc','-o',a.out/'types.bc'],env)
  after=run('after',['llvm-dis-18',a.out/'types.bc','-o','-'])
  run('object',['llc-18','-mtriple=bpf','-filetype=obj',a.out/'types.bc','-o',a.out/'program.o'])
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}

@@ -1,0 +1,6 @@
+control,cases,result
+native argument controls,65,pass without early pass
+native argument controls with early pass,65,pass; unchanged source bodies and exclusions
+frozen object argument controls,20,"pass; eight source bodies unchanged, repeat identity, wide packet"
+saved V early modules,67,all byte-identical including both walk regressions
+new ownership ELF/authority pairs,17,all pairs identical; no candidate admission loss
