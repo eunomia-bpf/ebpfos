@@ -1,0 +1,14 @@
+metric,value
+requested_reference_symbols,32
+matching_symbols,23
+incompatible_symbols,9
+blocked_reference_uses,14
+blocked_caller_functions,13
+canonical_file_bytes,168
+common_file_bytes,160
+advanced,0
+admitted,unmeasured
+lost,0
+canonical_cfi,0
+common_cfi,0
+new_kvm_runs,0

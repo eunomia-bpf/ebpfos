@@ -1,0 +1,9 @@
+artifact,sha256
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+/workspaces/canonical/20261006-2d3e88d9f/kernel.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+.build/p-native-binding-bulk-20261014/common-catalog/native-early-final.bc,4a13542e79c0089d637922408b48e9dd58717164ccb3b994984e0e3bc68bc12a
+.build/p-native-binding-bulk-20261014/common-catalog/early-ready/vmlinux,3dd723a0fc83bb5561ceb1c4a461208c296ef89c0e4875da2f19198752d0a426
+.build/p-native-binding-bulk-20261014/common-catalog/early-ready/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+experiments/sc-static-calls/scheduler-status-20261015.requests.json,3c4c2f7f1206675650c2447f046ead2cd73c00aca0e8d5263e1ba74fdc30cadf
+results/sc-reference-graphs-20261015/evidence.tar.gz,bb688d46fa583b1af321dfe66999d1fa61418f99eb9f350e43b85ab9929e1bdd

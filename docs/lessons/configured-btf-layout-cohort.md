@@ -124,3 +124,15 @@ the actual product-emitted entries without duplicating dispatch logic. Their
 registration of every generated source prototype. The unchanged nine full
 provider reference conflicts still refuse. Raw final cohort:
 `results/sc-checked-status-20261015/kvm-error/`.
+
+
+The [SC complete scheduler reference check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md)
+reproduces all9 refused symbols behind14 uses in13 callers against P's common
+image. Their first actual failed comparison is canonical `file`168 bytes with
+`f_ebpfos_route` versus retained native DI160 bytes. Every `file` record reachable
+from the nine actual image FUNCs is also160 bytes without that field. Both
+configurations disable CFI. Keep all23 matching references and the strict
+refusals; ordinary configuration equality does not establish source-patch/layout
+identity. A first independent-subgraph walker stopped at recursive parent edges;
+instrumenting the unchanged comparison supplies the actual first failed node.
+Raw: `results/sc-reference-graphs-20261015/`; no new compiler rule or KVM gain.

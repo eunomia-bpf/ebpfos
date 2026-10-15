@@ -1,0 +1,15 @@
+function,symbol,prototype,instruction,status
+sched_init,fair_server_pick_task,18292,152,refused; actual source/native layout mismatch
+fair_server_init,fair_server_pick_task,18292,12,refused; actual source/native layout mismatch
+find_lowest_rq,rt_task_fits_capacity,21514,49,refused; actual source/native layout mismatch
+set_next_task_rt,push_rt_tasks,13804,55,refused; actual source/native layout mismatch
+switched_from_rt,pull_rt_task,16953,31,refused; actual source/native layout mismatch
+switched_to_rt,push_rt_tasks,13804,56,refused; actual source/native layout mismatch
+prio_changed_rt,pull_rt_task,16953,41,refused; actual source/native layout mismatch
+set_next_task_dl,push_dl_tasks,13804,53,refused; actual source/native layout mismatch
+switched_from_dl,pull_dl_task,16953,122,refused; actual source/native layout mismatch
+switched_to_dl,push_dl_tasks,13804,117,refused; actual source/native layout mismatch
+prio_changed_dl,pull_dl_task,16953,37,refused; actual source/native layout mismatch
+sugov_init,sugov_work,13825,67,refused; actual source/native layout mismatch
+sugov_init,sugov_irq_work,16142,144,refused; actual source/native layout mismatch
+init_rootdomain,rto_push_irq_work_func,14062,49,refused; actual source/native layout mismatch

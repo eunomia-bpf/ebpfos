@@ -819,3 +819,12 @@ image or execution used that mixture. Restoring the frozen dependency set passes
 executed image and later host layout keep separate identities.
 Raw: results/p-native-common-catalog-20261015/controls-publish.log.gz and
 host-snapshot-scope.json.gz.
+
+
+The SC scheduler reference diagnostic's initial instrumentation preparation
+assumed exact method-closing whitespace and asserted before writing source.
+A following newline-separated build still ran the previous diagnostic. Preserve
+that failed preparation and build as diagnostic, then locate the method boundary
+and run preparation/build sequentially. The final instrumented reader reproduces
+all32 original match verdicts. Evidence: `results/sc-reference-graphs-20261015/`
+and [class report](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md).
