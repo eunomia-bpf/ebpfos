@@ -117,3 +117,8 @@ writes with equal LLVM instructions. An expired ValueAsMetadata operand is
 NULL after its source global is erased; dyn_cast_or_null preserves the actual
 footprint instead of crashing. Failed and repaired controls remain compressed
 in `results/sc-window-effects-20261013/`. No new operation or admission credit.
+
+
+## Scheduler callback grouping recurrence, 2026-10-15
+
+The [priority-callback cost prototype/CSV](../../experiments/proto/sched-priority-callback-groups/analysis.md) rebuilds a helper callback after cloning its source visits. Retaining attributes alone loses its `DISubprogram` through LLVM18 `deleteBody()`. In real KVM, the unmodified one-step control admits, but libbpf stops all three grouped objects before checking with `missing .BTF.ext function info` / `-ENOENT`. They execute zero grouped source calls. Restoring every original function metadata attachment and the original linkage produces BTF function records again; all four complete135-original objects then admit in RT's native-entry context with17052/17795/19586/23260 processed instructions under the unchanged million limit. The source checks and writer permissions stay intact. Failed objects, loader logs and corrected admission receipts remain in `results/proto-sched-priority-callback-groups-20261015-01/`. This is another instance of the existing metadata-loss rule, not a new checker or binding identity requirement.

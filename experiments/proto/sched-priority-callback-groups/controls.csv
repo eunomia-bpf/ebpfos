@@ -1,0 +1,12 @@
+control,passed
+original_divisible_allowance,1
+zero_count_refused,1
+invalid_helper_count_refused,1
+nondivisible_count_refused,1
+flags_refused,1
+helper_result_used_refused,1
+callback_index_used_refused,1
+shared_callback_refused,1
+nested_driver_refused,1
+dynamic_count_refused,1
+original_restored,1

@@ -1,0 +1,5 @@
+form,result,phase,reason,source_calls
+clean,0,admitted,,0
+pair,-2,libbpf_relocation_before_verifier,callback function metadata lost around deleteBody,0
+quad,-2,libbpf_relocation_before_verifier,callback function metadata lost around deleteBody,0
+oct,-2,libbpf_relocation_before_verifier,callback function metadata lost around deleteBody,0

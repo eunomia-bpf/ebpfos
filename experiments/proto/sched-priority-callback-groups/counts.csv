@@ -1,0 +1,12 @@
+measure,value
+KVM_guests,9
+successful_full_object_admissions,35
+loader_refusals_before_verifier,3
+verifier_refusals,0
+matching_timing_windows,207552
+timed_source_calls,2329440
+historical_fixed_object_timed,100
+untimed_fixed_object,35
+latest_WK_own_admitted,189
+historically_timed_and_latest_admitted,99
+actual_linux_entries_activated,0
