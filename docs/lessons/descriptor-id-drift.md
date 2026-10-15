@@ -2,6 +2,19 @@
 
 Numeric BTF function IDs are local to an image. Reusing a frozen object against a rebuilt image can resolve an old KOperation ID to a different function.
 
+The [October15 RT transport rebuild/CSVs](../../experiments/rt-live/transport-analysis.md)
+exposes storage coordinates as a separate image-dependent input. Resolving all
+79 instruction uses by symbol clears the read-only ID audit, but the native
+per-CPU area changes from159104 to159040 bytes. Permission relocation refuses
+the complete842-row table without emitting a prefix. A distant enum extension
+behind pointers does not change the root's write permissions; the containing
+storage layout, source offsets, qualifiers and native pointer targets remain
+the relevant boundary. Thirteen host controls check that distinction. The
+component still needs source emission with the execution image's typed-global
+and symbolic per-CPU bindings. Twelve KVM metadata-copy controls and successful
+separate native BusyBox workloads do not establish source execution, a native
+entry ABI or a call-cost improvement. Raw: `results/rt-scheduler-transport-20261015-03/`.
+
 The [October13 initializer control/CSV](../../experiments/u-imports/initializer-field-effects-20261013.md)
 hits the same ID-domain distinction without an image rebuild. Its first
 `bpf_obj_new_impl` request uses target-type relocation for a program-local

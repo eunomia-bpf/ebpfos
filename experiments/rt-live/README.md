@@ -93,3 +93,14 @@ write declarations survive physical ABI lowering. The complete library has
 zero active entries: its complete 842-row authority table exceeds the current
 256-record L1 transport cap. The checked body prefix, whole-set refusals,
 caller controls and unavailable timings remain separate in the linked report.
+
+The [complete-table transport follow-up](transport-analysis.md) removes the
+one-page allocation cap in L1 without changing verifier work budgets or store
+checks. Twelve KVM controls validate copying and the last record; none executes
+source code. `component_link/field_relocate.cpp` preserves exact source write
+permissions across equal native storage layouts, with no call-ABI or pointer
+fact inferred from them. Thirteen host controls protect that boundary. The
+rebuilt native per-CPU area differs from the retained cohort's image, so its
+complete table refuses and emits no partial output. Source emission with U's
+typed global/per-CPU bindings must precede the next whole-set load. Functions
+active together remain zero; per-call costs remain unmeasured.
