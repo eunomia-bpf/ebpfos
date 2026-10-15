@@ -1,0 +1,14 @@
+function,instruction,prototype,parameters,pointers,contracted_scalars,reason,core,busybox_executed
+__traceiter_devres_log,22,13420,6,5,,more_than_four_pointer_registers,0,0
+__vfs_getxattr,31,1447,6,5,,more_than_four_pointer_registers,0,1
+__vfs_removexattr,36,1449,8,6,,more_than_four_pointer_registers,0,0
+__vfs_setxattr,37,1449,8,6,,more_than_four_pointer_registers,0,0
+ftrace_process_regex,102,6022,6,5,,more_than_four_pointer_registers,0,0
+hidinput_configure_usage,88,12903,6,6,,more_than_four_pointer_registers,0,0
+hidinput_configure_usage,1816,12903,6,6,,more_than_four_pointer_registers,0,0
+irq_create_fwspec_mapping,41,3375,6,5,,more_than_four_pointer_registers,0,0
+trigger_process_regex,107,6244,5,5,,more_than_four_pointer_registers,0,0
+unpack_to_rootfs,101,12985,7,6,,more_than_four_pointer_registers,0,0
+vfs_getxattr_alloc,38,1447,6,5,,more_than_four_pointer_registers,0,0
+vfs_getxattr_alloc,63,1447,6,5,,more_than_four_pointer_registers,0,0
+vfs_rename,202,8458,6,5,,more_than_four_pointer_registers,0,0

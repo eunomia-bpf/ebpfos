@@ -17,7 +17,8 @@ int main(int argc,char **argv) {
   bool requireSymbol=argc==6 && StringRef(argv[5])=="require-symbol";
   bool requireAlternatives=argc==6 && StringRef(argv[5])=="require-alternatives";
   bool requireStorage=argc==6 && StringRef(argv[5])=="require-storage";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives && !requireStorage)return 2;
+  bool requireDecay=argc==6 && StringRef(argv[5])=="require-decay";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives && !requireStorage && !requireDecay)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -55,6 +56,7 @@ int main(int argc,char **argv) {
   unsigned symbolGroups=0,symbolRefusals=0,lazyPreserved=0;
   unsigned alternativeGroups=0,independentABIConflicts=0,alternativeConflicts=0;
   unsigned storageGroups=0,storageRefusals=0,arraySubobjectGroups=0,multidimensionalGroups=0;
+  unsigned decayGroups=0,decayRefusals=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -69,6 +71,63 @@ int main(int argc,char **argv) {
     for(auto &arg:f->args())require(before[arg.getArgNo()]==source.objectType(&arg));
     require(!source.sourceCallPrototype(call,0));
     auto row=source.site(call);row["prototype"]=proto;rows.push_back(std::move(row));
+    if(requireDecay) {
+      stage="complete decayed array";
+      auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCastsAndAliases());
+      auto *gep=load ? dyn_cast<GetElementPtrInst>(load->getPointerOperand()) : nullptr;
+      auto *global=gep ? dyn_cast<GlobalVariable>(gep->getPointerOperand()->stripPointerCastsAndAliases()) : nullptr;
+      require(global && gep->getSourceElementType()->isStructTy() && !gep->hasAllConstantIndices());
+      ++decayGroups;
+      auto *physical=gep->getSourceElementType();auto *leading=gep->getOperand(1);
+      for(int64_t index:{int64_t(-1),INT64_MAX}) {
+        gep->setOperand(1,ConstantInt::getSigned(leading->getType(),index));
+        CheckedPrototypeValues outside(source);require(!outside.get(call));++decayRefusals;
+      }
+      gep->setOperand(1,leading);
+      auto bytes=module->getDataLayout().getTypeAllocSize(physical).getFixedValue();
+      SmallVector<Type *,8> wrongFields(cast<StructType>(physical)->getNumElements(),
+                                      ArrayType::get(Type::getInt8Ty(c),bytes+8));
+      gep->setSourceElementType(StructType::get(c,wrongFields));
+      {CheckedPrototypeValues wrongStride(source);require(!wrongStride.get(call));++decayRefusals;}
+      gep->setSourceElementType(physical);
+      auto *descriptions=global->getMetadata(LLVMContext::MD_dbg);require(descriptions);
+      global->setMetadata(LLVMContext::MD_dbg,nullptr);
+      {CheckedPrototypeValues undeclared(source);require(!undeclared.get(call));++decayRefusals;}
+      global->setMetadata(LLVMContext::MD_dbg,descriptions);
+      // Exercise the shared complete-dimension validator with two equal-size
+      // row layouts, missing/negative extents, nonzero lower bounds and overflow.
+      CheckedDebugPointers projection(source);DIBuilder builder(*module);
+      auto *word=builder.createBasicType("array_control_word",64,dwarf::DW_ATE_unsigned);
+      auto dimension=[&](Metadata *first,Metadata *second,uint64_t bits,
+                         bool expected,uint64_t expectedCount=0,uint64_t expectedInner=0) {
+        SmallVector<Metadata *,2> ranges{first};if(second)ranges.push_back(second);
+        auto *array=builder.createArrayType(bits,64,word,builder.getOrCreateArray(ranges));
+        uint64_t count=0,inner=0;bool valid=projection.arrayDimension(array,0,count,inner);
+        require(valid==expected);if(valid)require(count==expectedCount && inner==expectedInner);
+      };
+      dimension(builder.getOrCreateSubrange(0,3),builder.getOrCreateSubrange(0,5),960,true,3,320);
+      dimension(builder.getOrCreateSubrange(0,5),builder.getOrCreateSubrange(0,3),960,true,5,192);
+      dimension(builder.getOrCreateSubrange(1,3),nullptr,192,false);
+      dimension(builder.getOrCreateSubrange(0,-1),nullptr,192,false);
+      dimension(builder.getOrCreateSubrange(0,int64_t(0)),nullptr,0,false);
+      dimension(builder.getOrCreateSubrange(0,INT64_MAX),nullptr,64,false);
+      dimension(builder.getOrCreateSubrange(0,3),nullptr,256,false);
+      // An invalid decayed array must not fall through the record-first-field
+      // rule merely because its first element starts at byte zero.
+      // Reuse the actual callback-bearing record as the array element, so
+      // projection would succeed if it skipped the invalid lower bound.
+      SmallVector<DIGlobalVariableExpression *,2> globalDescriptions;global->getDebugInfo(globalDescriptions);
+      require(globalDescriptions.size()==1);
+      auto *declared=dyn_cast<DICompositeType>(CheckedDebugPointers::unqualified(globalDescriptions[0]->getVariable()->getType()));
+      require(declared && declared->getTag()==dwarf::DW_TAG_array_type);
+      auto *invalid=builder.createArrayType(bytes*3*8,64,declared->getBaseType(),
+        builder.getOrCreateArray({builder.getOrCreateSubrange(1,3)}));
+      gep->setOperand(1,ConstantInt::get(leading->getType(),0));
+      require(projection.indexed(cast<GEPOperator>(gep),projection.addressOf(invalid)).empty());++decayRefusals;
+      gep->setOperand(1,leading);
+      builder.finalize();
+      require(values.get(call)==proto);
+    }
     if(requireStorage) {
       stage="complete declared storage";
       SmallVector<DbgDeclareInst *,2> declarations;
@@ -565,6 +624,7 @@ int main(int argc,char **argv) {
     {"same_abi_field_alternatives_refused",alternativeConflicts},
     {"global_fragment_groups",fragmentGroups},{"invalid_global_fragments_refused",invalidFragments},
     {"conflicting_global_fragments_refused",fragmentConflicts},
+    {"array_decay_groups",decayGroups},{"array_decay_refusals",decayRefusals},
     {"declared_storage_groups",storageGroups},{"array_subobject_groups",arraySubobjectGroups},
     {"multidimensional_groups",multidimensionalGroups},{"storage_refusals",storageRefusals},
     {"erased_without_whole_declarations_refused",erased},

@@ -1,0 +1,13 @@
+metric,before,after,scope
+missing_source_sites,12,11,complete eight-function missing-declared-view group
+functions_with_missing_source_sites,8,7,complete missing-declared-view group
+scoped_source_calls,55,56,39 affected source/array regression functions; 67 call sites
+scoped_source_reference_results,7,7,39 affected regression functions; all prototype/status values equal
+lost_prior_call_results,0,0,55 prior emitted calls; same prototype IDs
+matching_image_calls,12,13,eight functions; actual registered P7029 image
+matching_image_addresses,2,2,eight functions; prior values unchanged
+LLVM_controls,0,1676,68 new +1254 prior indexed +354 prior storage
+new_native_bindings,0,0,p3784 already registered by P
+new_admissions,unmeasured,unmeasured,next WK full/module run only
+new_closures,unmeasured,unmeasured,next WK only
+KVM_runs,0,0,no execution claim

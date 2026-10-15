@@ -718,3 +718,19 @@ The complete12-root replay joins, all54 original unit bodies remain LLVM-identic
 and96 controls/8,738 host result pairs pass. This is no pointer authority or
 admission proof; WK owns the next module verdict. Raw:
 `results/sc-promoted-joins-20261015/evidence.tar.gz`.
+
+
+The [array-decay callback rule/CSVs](../../experiments/sc-static-calls/IMAGE-ARRAY-DECAY-20261015.md)
+checks all12 remaining missing-view sites in8 functions. LLVM indexes a declared
+array with its element record as the GEP source type in `ptrace_regset`; requiring
+the GEP to retain the array spelling loses the callback type. Consume exactly
+one validated source dimension, retaining every inner dimension and stride.
+Failed array validation must not fall through the record-first-field rule:
+a zero index cannot repair a nonzero lower bound or malformed array shape.
+The class advances1; the actual registered-image check also advances1, with
+all55 prior calls/7 reference results unchanged in39 affected functions.
+The1,676 LLVM controls include that refusal and the prior indexed/storage groups.
+Control preparation also needs `llvm::cast<GEPOperator>` for an instruction
+(the operator facade is not a C++ base class) and an explicit int64 count for
+DIBuilder's zero subrange overload. Initial failed commands and final evidence:
+`results/sc-callback-gaps-20261015/evidence.tar.gz`. No KVM or admission claim.

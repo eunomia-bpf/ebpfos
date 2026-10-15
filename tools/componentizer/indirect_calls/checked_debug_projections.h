@@ -129,6 +129,29 @@ struct CheckedDebugPointers {
       if(stride && size%stride==0)subobjects(record->getBaseType(),at%stride,bits,result,depth+1);
     }
   }
+  // Validate the complete declared array, including dimensions outside the
+  // current projection. A matching byte count alone cannot establish a row.
+  bool arrayDimension(DICompositeType *description,unsigned dimension,
+                      uint64_t &count,uint64_t &inner) {
+    if(!description || description->isForwardDecl() ||
+       description->getTag()!=dwarf::DW_TAG_array_type ||
+       dimension>=description->getElements().size())return false;
+    auto *element=unqualified(description->getBaseType());
+    uint64_t total=element ? element->getSizeInBits() : 0;
+    if(!total)return false;
+    for(unsigned d=description->getElements().size();d-- >0;) {
+      auto *range=dyn_cast_or_null<DISubrange>(description->getElements()[d]);
+      auto *extent=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+      auto *lower=range ? range->getLowerBound().dyn_cast<ConstantInt *>() : nullptr;
+      if(!extent || extent->isNegative() || extent->getValue().getActiveBits()>64 ||
+         (range->getRawLowerBound() && (!lower || !lower->isZero())) ||
+         range->getRawUpperBound() || range->getRawStride() ||
+         !extent->getZExtValue() || total>UINT64_MAX/extent->getZExtValue())return false;
+      if(d==dimension){inner=total;count=extent->getZExtValue();}
+      total*=extent->getZExtValue();
+    }
+    return total==description->getSizeInBits();
+  }
   std::set<DIType *> indexed(GEPOperator *gep,DIType *type) {
     std::set<DIType *> result;auto *p=pointer(type);if(!p)return result;
     auto &layout=source.m.getDataLayout();auto *physical=gep->getSourceElementType();
@@ -145,13 +168,30 @@ struct CheckedDebugPointers {
     std::set<Cell> cells;
     if(plain->getSizeInBits()==size(physical))cells.insert({p->getBaseType(),0});
     else {
+      // Array decay can index a declared array using its element/row as the
+      // GEP source type. Consume precisely its first dimension, then keep
+      // every remaining dimension for the ordinary indexed projection.
+      auto *description=dyn_cast<DICompositeType>(plain);
+      uint64_t count=0,inner=0;
+      if(arrayDimension(description,0,count,inner) && inner==size(physical)) {
+        auto *constant=dyn_cast<ConstantInt>(*gep->idx_begin());
+        if(constant && (constant->isNegative() || constant->getValue().getActiveBits()>64 ||
+                       constant->getZExtValue()>=count))return result;
+        if(description->getElements().size()==1)cells.insert({description->getBaseType(),0});
+        else cells.insert({description,1});
+      }
       // An array GEP can start at a record's first array member without an
       // intervening zero-offset GEP. Only a zero leading index keeps that
       // source subobject; another index would use the wrong record stride.
       auto *leading=dyn_cast<ConstantInt>(*gep->idx_begin());
-      if(!leading || !leading->isZero())return result;
-      std::set<DIType *> fields;subobjects(p->getBaseType(),0,size(physical),fields);
-      for(auto *field:fields)cells.insert({field,0});
+      if(cells.empty()) {
+        auto *record=dyn_cast<DICompositeType>(plain);
+        if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
+                       record->getTag()!=dwarf::DW_TAG_union_type) ||
+           !leading || !leading->isZero())return result;
+        std::set<DIType *> fields;subobjects(p->getBaseType(),0,size(physical),fields);
+        for(auto *field:fields)cells.insert({field,0});
+      }
     }
     bool first=true;
     for(auto &index:gep->indices()) {
@@ -176,24 +216,8 @@ struct CheckedDebugPointers {
           auto *description=dyn_cast_or_null<DICompositeType>(unqualified(cell));
           if(!description || description->getTag()!=dwarf::DW_TAG_array_type ||
              dimension>=description->getElements().size())continue;
-          auto *declared=unqualified(description->getBaseType());
-          uint64_t total=declared ? declared->getSizeInBits() : 0,inner=total,count=0;
-          bool complete=total!=0;
-          // Clang encodes C multidimensional arrays as one DI array with
-          // several ranges. Validate every extent and preserve the remaining
-          // dimension, rather than treating its base element as a whole row.
-          for(unsigned d=description->getElements().size();d-- >0;) {
-            auto *range=dyn_cast_or_null<DISubrange>(description->getElements()[d]);
-            auto *extent=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
-            auto *lower=range ? range->getLowerBound().dyn_cast<ConstantInt *>() : nullptr;
-            if(!extent || extent->isNegative() || extent->getValue().getActiveBits()>64 ||
-               (range->getRawLowerBound() && (!lower || !lower->isZero())) ||
-               range->getRawUpperBound() || range->getRawStride() ||
-               !extent->getZExtValue() || total>UINT64_MAX/extent->getZExtValue()) {complete=false;break;}
-            if(d==dimension){inner=total;count=extent->getZExtValue();}
-            total*=extent->getZExtValue();
-          }
-          if(!complete || total!=description->getSizeInBits() ||
+          uint64_t inner=0,count=0;
+          if(!arrayDimension(description,dimension,count,inner) ||
              count!=array->getNumElements() || inner!=stride)continue;
           if(dimension+1==description->getElements().size())next.insert({description->getBaseType(),0});
           else next.insert({description,dimension+1});
