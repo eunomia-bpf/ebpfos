@@ -1,0 +1,2 @@
+path,borrowed_target,bytes,sha256,reason
+/workspaces/repository/results/u-storage-class-refresh-20261015/image/kernel/bpf/helpers.o,/var/tmp/sc-native-inline-cr4-20261012/image/kernel/bpf/helpers.o,711160,581639cab00295cdf7a31f9de32db09f358f26a230774ac42728e7b810000252,"compiler reads adjacent helper IR; raw retirement removed its symlink, not the borrowed object"

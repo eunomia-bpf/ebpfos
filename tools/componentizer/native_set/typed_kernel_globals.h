@@ -39,8 +39,9 @@ inline bool anonymousKernelConstant(llvm::GlobalVariable &global) {
 
 // Publication cannot turn a Linux allocation into private program state.
 // Follow executable operands and every live initializer, excluding debug
-// witnesses. Unknown source assembly prevents proving that any source object
-// is dead, so that case remains an explicit compiler refusal.
+// witnesses. Unknown source assembly prevents proving that an allocation is
+// dead. An unreferenced external declaration allocates no program memory;
+// unresolved assembly still has to pass ordinary lowering and verification.
 struct KernelStorageUses {
   llvm::SmallPtrSet<llvm::Constant *,32> live;
   bool opaque=false;
@@ -76,7 +77,8 @@ inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
     if(global.getSection()==".ksyms" || global.getSection()==".maps" ||
         anonymousKernelConstant(global) || ebpfos::isProgramStorage(global))continue;
     SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
-    if(!uses.live.contains(&global) && (!uses.opaque || source.empty()))continue;
+    if(!uses.live.contains(&global) &&
+        (global.isDeclaration() || !uses.opaque || source.empty()))continue;
     failures.push_back(json::Object{{"symbol",global.getName().str()},
         {"status","live allocation is not bound to kernel storage"}});
   }

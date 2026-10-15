@@ -1,0 +1,16 @@
+function,same_driver,same_assembly_input,before_stage,after_stage
+__schedule,True,True,kernel-globals,types
+clear_sched_clock_stable,True,True,kernel-globals,kernel-globals
+enqueue_task_dl,True,,native-boundary,native-boundary
+preempt_model_str,True,,native-boundary,native-boundary
+replenish_dl_entity,True,,native-boundary,native-boundary
+resched_latency_warn,True,,native-boundary,native-boundary
+sched_clock_init_late,True,True,kernel-globals,kernel-globals
+sched_show_task,True,,native-boundary,native-boundary
+set_rq_offline,True,True,types,types
+set_rq_online,True,True,types,types
+trace_raw_output_sched_switch,True,,native-boundary,native-boundary
+__cond_resched_rwlock_read,True,True,complete,complete
+__cond_resched_rwlock_write,True,True,complete,complete
+cpu_in_idle,True,True,complete,complete
+in_sched_functions,True,True,complete,complete
