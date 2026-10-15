@@ -1340,3 +1340,106 @@ No direct callers in borrowed WK181433Z IR, no root compilation/admission claim.
 WK next `.build/p-native-retained-aliases-20261014/image`
 SHAd86933ba9d51, `native-retained-aliases-20261014.def`;
 capture separate. SC keeps callable values/targets, V caller contracts.
+
+## Archived 20261015/retained 20261014 experiment narrative (before the 2026-10-15 ninth P condense)
+
+[Native value ABI bulk/CSVs](native-abi-bulk-20261015.md): 4 interfaces/5 BusyBox
+callers, leading 244 overlapping paths. Fixed integer-array records join the existing
+record/packet exports; compilation 0→3/no losses, admission WK pending. KVM 5,639
+IDs/register 0; all5,635 old FUNC graphs/26,122 old payloads preserved. One generic
+8,192-pair family/44 host controls pass; no native-entry tests or new KOperations.
+WK image `.build/p-native-binding-bulk-20261014/abi-bulk/image`, SHA 5b663475275d;
+`native-abi-bulk-20261015.def`. SC keeps the two exposed native function-address
+stops; V keeps pointer contracts. `do_brk_flags` still lacks a source-register map.
+
+[Registered packet markers/CSVs](native-packet-markers-20261015.md):7 registered
+interfaces/10 BusyBox callers; leading243 overlapping paths. Reuse the existing
+registration-marker classification; compilation0→7/no losses, admission WK pending.
+One ABI family matches8,192 KVM result/store pairs including4,096 alias cases;
+17 controls retain contract/pointee/ABI refusals. Image/definition unchanged.
+SC keeps the exposed indirect stop; P keeps the record/overwide bindings.
+
+[Ignored native pointer results/CSVs](native-ignored-pointer-20261015.md):1
+interface/1 BusyBox root,244 overlapping paths. `schedule_tail` newly compiles
+0→1 at29 instructions with current type passes; admission remains WK pending.
+One ABI family matches8,192 KVM result/store pairs;24 compiler controls pass.
+WK needs the new extractor and importer, unchanged native-data image/definition.
+SC keeps code values/indirect sets; V keeps caller/pointee contracts.
+
+[Native-boundary applicability/CSVs](native-boundary-screen-20261015.md):63
+old ABI roots checked in current prepared source;39 pass native-boundary stage,
+24 refuse (no whole-body/admission claim).21 variadic roots/39 calls include9
+existing mappings; pointer/width contracts remain. The243-path `path_mount`
+pointer-field candidate is withdrawn: full graph reaches `file`168 with
+`f_ebpfos_route` at160, but matching image has160. V keeps this layout/caller
+obligation; SC keeps code values/indirect sets. No product/image/KVM change.
+
+[Native data descriptions/CSVs](native-data-20261015.md):2 symbols/13 roots;
+leading blockers244 overlapping BusyBox paths. Seven new checked `.ksyms`
+imports; compilation11→11/no losses, admission WK pending. KVM5,635 IDs,
+all prior FUNC graphs/26,122 machine payloads unchanged; generic8,192-pair C
+family/19 host controls pass. Loader-only program resolves both readonly VARs;
+no original body or BPF execution claim. WK image
+`.build/p-native-binding-bulk-20261014/native-data/image`, SHA7141de957149;
+existing `native-field-projections-20261015.def`; new caller pass reads image
+BTF automatically. SC keeps code-value/indirect bindings; V/U keep array and
+caller/storage contracts. No new KOperations or entry tests.
+
+[Promoted integer fields/CSVs](native-field-projections-20261015.md):1 binding/1
+caller; `path_openat` blocks243 overlapping BusyBox paths. Its native ABI stop
+clears, then SC's indirect-target stop remains:0 newly compiled, admission WK
+pending. KVM5,635 IDs/all5,634 previous BTF graphs and26,122 machine payloads
+unchanged; one generic16,384-pair family and27 host controls pass. WK image
+`.build/p-native-binding-bulk-20261014/promoted-fields/image`,
+SHA20bbcdd04882; `native-field-projections-20261015.def`. V keeps caller types;
+SC keeps indirect closure. No new KOperations or per-entry tests.
+
+[Erased uncontracted pointer inputs/CSVs](native-erased-pointers-20261015.md):4
+bindings/5 BusyBox callers, compilation0→2/no losses; leading lookup blocker243
+paths. All five initial ABI stops clear. KVM5,634 IDs/all5,630 previous BTF graphs
+unchanged; generic C ABI family8,192 pairs and38 host controls pass. No per-entry
+tests; admission WK pending. WK image
+`.build/p-native-binding-bulk-20261014/erased-pointers/image`,
+`native-erased-pointers-20261015.def`; use concrete-formal compiler or successor.
+V keeps caller/pointee typing;SC keeps indirect/target closure.
+
+[Scalar-record/packet composition/CSVs](native-record-packets-20261014.md):2 bindings/3
+BusyBox callers, compilation0→1/no losses; leading vmalloc blocker243 paths.
+KVM5,630 IDs register/all5,628 old BTF graphs unchanged; one generic C ABI
+family8,192 pairs,44 host controls. Admission WK pending; no entry tests.
+WK image `.build/p-native-binding-bulk-20261014/record-packets/image`,
+`native-record-packets-20261014.def`; compiler unchanged from concrete formals.
+V keeps caller/pointee typing;SC keeps code-value/indirect closure.
+
+[Retained scalar-formal bulk/CSVs](native-live-inputs-20261014.md):3 exports/3 BusyBox
+callers, compilation0→2/no losses; leading blocker244 paths. KVM5,628 IDs
+register, all5,625 prior BTF graphs/native payloads unchanged. No per-entry
+differentials;29 generic host controls. Admission WK pending. WK image
+`.build/p-native-binding-bulk-20261014/live-inputs/image`,
+`native-live-inputs-20261014.def`; use queued concrete-formal compiler.
+V keeps caller/pointee typing;SC keeps code-value/indirect closure.
+
+[Constant native formals/CSVs](native-constant-formals-20261014.md):13 complete source
+interfaces/17 BusyBox callers, compilation0→7/no losses; leading crng path244.
+One generic ABI family24,576 KVM pairs/24 host controls pass; admission WK pending.
+Concrete integers/NULL/global addresses survive normalization and extraction;
+missing/poison/callback/special-ABI/type mismatches refuse. Image/native bodies
+unchanged: WK new compiler, existing5,625-ID `scalar-loads/image` SHA4ea1f49743d1,
+`native-projected-loads-20261014.def`; regenerate prepared source.
+V keeps pointee/caller types;SC keeps indirect/code-value closure.
+
+[Native scalar-load projection/CSVs](native-projected-loads-20261014.md):5 interfaces,
+3 exports cover4 callers, compilation0→4/no losses; admission WK pending.
+Leading `free_to_partial_list` blocks245 overlapping BusyBox paths.
+KVM5,625 IDs/all registration0; one generic family16,384 pairs/11 host controls.
+342 originals/26,113 allocated payloads/all5,622 previous BTF graphs unchanged.
+WK image `.build/p-native-binding-bulk-20261014/scalar-loads/image`,
+SHA4ea1f49743d1; `native-projected-loads-20261014.def`.
+V keeps caller typing;SC keeps indirect/code-value closure. P owns ABI/bindings.
+
+
+[Native nullable results/CSVs](native-nullable-results-20261015.md): 2 interfaces,
+4 call instances, 3 roots: advanced 3, admitted WK pending, lost 0; all 3 newly
+compile. One generic KVM family 8,192 pairs/zero differences; 21 controls.
+Same 5,639-ID image/definition. The next priority is the operator's whole-class
+BTF adapter generator and extern bindings; SC keeps checked indirect dispatch.
