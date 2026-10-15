@@ -1153,7 +1153,11 @@ struct IndirectAnalysis {
       if(context->dominators.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(edge)),use->getParent()))
         return true;
     }
-    return false;
+    // LLVM also proves non-null values through source selections and
+    // dominating compound conditions. This excludes only the literal NULL
+    // alternative; every surviving storage view and extent stays checked.
+    return isKnownNonZero(value,a.m.getDataLayout(),0,&context->assumptions,use,
+        &context->dominators);
   }
   template<class Visit,class Merged,class CyclicViews> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,
       const std::set<Value *> &merges,Visit visit,Merged merged,CyclicViews cyclicViews,Instruction *use=nullptr) {

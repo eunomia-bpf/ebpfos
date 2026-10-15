@@ -43,3 +43,24 @@ crossing controls refuse. The full 464-function source comparison reduces
 unknown stores 698→692 with unchanged identities and operands, not admission
 or execution. Failed controls, the interrupted broader diagnostic and paired
 outputs remain in `results/sc-cyclic-null-spans-20261015/evidence.tar.gz`.
+
+## Contextual non-null facts and test anchors, 2026-10-15
+
+The [SC contextual-span comparison/CSV](../../experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md)
+checks the complete 57-store/20-function NULL-refusal group. LLVM 18 proves
+selected pointers nonzero at seven uses without a direct guarding
+comparison; all 38 examined contexts retain `null_pointer_is_valid`. Use that
+source fact only to exclude literal NULL, retaining every surviving input,
+cyclic storage view, callback overlay and extent. A logically nonzero negative
+compound condition remains unproved by this LLVM query and stays unresolved.
+Twelve new controls and the full object suite pass; baseline fails the positive.
+
+The new query exposed a cyclic test's unconditional pre-guard store through
+the nullable pointer. That marker itself supplied a non-null inference where
+NULL was invalid, so the opposite-edge negative failed. A comparison that
+accesses no memory restores that negative. Acyclic controls also use a pure
+anchor and retain the kernel's null-valid attribute. The initial return-value
+cast build error, failed expectation, anchor failure and corrected checks
+remain under `results/sc-argument-domains-20261015/evidence.tar.gz`. The full
+464-function pair removes nine unknown stores across five functions; identities
+and operands stay unchanged. No admission or execution gain is claimed.

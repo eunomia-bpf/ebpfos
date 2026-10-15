@@ -1871,32 +1871,40 @@ int main(int argc,char **argv) {
       auto *f=Function::Create(FunctionType::get(builder.getVoidTy(),
         {builder.getInt1Ty(),builder.getInt1Ty(),recordArray->getType()},false),
         GlobalValue::InternalLinkage,name,*module);
+      f->addFnAttr(Attribute::NullPointerIsValid);
       auto *entry=BasicBlock::Create(context,"entry",f);
       auto *yes=BasicBlock::Create(context,"nonnull",f),*no=BasicBlock::Create(context,"null",f);
-      IRBuilder<> b(entry);Value *seed=variant==5 ? add : variant==4 || variant==9 ?
+      IRBuilder<> b(entry);Value *seed=variant==5 || variant==14 ? add : variant==4 || variant==9 || variant==13 ?
         static_cast<Value *>(f->getArg(2)) : recordArray;
       Value *selected=b.CreateSelect(f->getArg(0),seed,ConstantPointerNull::get(cast<PointerType>(seed->getType())));
       if(variant==2 || variant==8)selected=b.CreateSelect(f->getArg(1),selected,
         ConstantPointerNull::get(cast<PointerType>(seed->getType())));
       if(variant==9)selected=b.CreateFreeze(selected);
-      auto *before=b.CreateStore(b.getInt64(0),selected);
-      Value *checked=variant==3 ? static_cast<Value *>(f->getArg(2)) : variant==6 ?
+      auto *before=b.CreateICmpEQ(f->getArg(2),ConstantPointerNull::get(cast<PointerType>(seed->getType())));
+      Value *checked=variant==3 || variant==16 ? static_cast<Value *>(f->getArg(2)) : variant==6 ?
         b.CreateConstGEP1_64(b.getInt8Ty(),selected,8) : selected;
       Value *left=variant==7 ? ConstantPointerNull::get(cast<PointerType>(seed->getType())) : checked;
       Value *right=variant==7 ? checked : ConstantPointerNull::get(cast<PointerType>(seed->getType()));
-      auto *condition=variant==1 ? b.CreateICmpEQ(left,right) : b.CreateICmpNE(left,right);
-      b.CreateCondBr(condition,variant==1 ? no : yes,variant==1 ? yes : no);
+      Value *condition=variant==1 || variant==15 ? b.CreateICmpEQ(left,right) : b.CreateICmpNE(left,right);
+      if(variant>=10)condition=variant==11 || variant==15 ?
+        b.CreateOr(condition,f->getArg(1)) : b.CreateAnd(condition,f->getArg(1));
+      bool inverse=variant==1 || variant==12 || variant==15;
+      b.CreateCondBr(condition,inverse ? no : yes,inverse ? yes : no);
       b.SetInsertPoint(yes);auto *view=b.CreateICmpEQ(f->getArg(2),ConstantPointerNull::get(cast<PointerType>(seed->getType())));
       auto *inside=b.CreateStore(b.getInt64(0),selected);b.CreateRetVoid();
       b.SetInsertPoint(no);auto *outside=b.CreateStore(b.getInt64(0),selected);b.CreateRetVoid();
       if(verifyFunction(*f,&errs()))report_fatal_error("invalid guarded span control");
-      return GuardedSpan{selected,cast<Instruction>(view),before,inside,outside};
+      return GuardedSpan{selected,cast<Instruction>(view),cast<Instruction>(before),inside,outside};
     };
     auto checked=make("checked_null_span",0),inverse=make("inverse_null_span",1);
     auto nested=make("nested_null_span",2),stale=make("other_pointer_null_check",3);
     auto unknown=make("unknown_null_span",4),code=make("callback_null_span",5);
     auto shifted=make("shifted_pointer_null_check",6),swapped=make("swapped_null_span",7);
     auto overlay=make("overlay_null_span",8),frozen=make("frozen_unknown_null_span",9);
+    auto compound=make("compound_null_span",10),disjunction=make("disjunctive_null_span",11);
+    auto wrongEdge=make("compound_wrong_edge",12),compoundUnknown=make("compound_unknown_span",13);
+    auto compoundCode=make("compound_callback_span",14),negative=make("negative_compound_span",15);
+    auto otherCompound=make("compound_other_pointer",16);
     recovered.sourceViews[overlay.selected].push_back({overlay.selected,0,expected,{overlay.anchor}});
     IndirectAnalysis guardedSpans(recovered);unsigned checks=0;
     auto require=[&](bool value,StringRef label) {++checks;if(!value)report_fatal_error(Twine("NULL span guard: ")+label);};
@@ -1916,6 +1924,18 @@ int main(int argc,char **argv) {
     require(guardedSpans.writeSpanFields(code.selected,8,0,code.inside,affected) &&
       affected==std::set<IndirectAnalysis::Field>{{expected,0}},"callback write stays on its field");
     require(!guardedSpans.nonCodeSpan(overlay.selected,8,0,overlay.inside),"intermediate callback view");
+    require(guardedSpans.nonCodeSpan(compound.selected,8,0,compound.inside),"compound condition");
+    require(!guardedSpans.nonCodeSpan(negative.selected,8,0,negative.inside),"unproved negative compound condition");
+    require(!guardedSpans.nonCodeSpan(compound.selected,8),"compound condition needs context");
+    require(!guardedSpans.nonCodeSpan(compound.selected,8,0,compound.before),"compound condition is later");
+    require(!guardedSpans.nonCodeSpan(compound.selected,8,0,compound.outside),"compound opposite edge");
+    require(!guardedSpans.nonCodeSpan(disjunction.selected,8,0,disjunction.inside),"disjunction permits NULL");
+    require(!guardedSpans.nonCodeSpan(wrongEdge.selected,8,0,wrongEdge.inside),"false conjunction permits NULL");
+    require(!guardedSpans.nonCodeSpan(compoundUnknown.selected,8,0,compoundUnknown.inside),"compound unknown storage");
+    require(!guardedSpans.nonCodeSpan(compoundCode.selected,8,0,compoundCode.inside),"compound callable storage");
+    require(!guardedSpans.nonCodeSpan(otherCompound.selected,8,0,otherCompound.inside),"compound checks another pointer");
+    require(!guardedSpans.nonCodeSpan(compound.selected,169,0,compound.inside),"compound overrun");
+    require(!guardedSpans.nonCodeSpan(compound.selected,41,0,compound.inside),"compound crosses callback");
     outs()<<"Explicit NULL span guards: "<<checks<<" controls pass; stale, shifted, unknown, frozen and callback domains remain unresolved\n";
   }
   // An exact guard constrains this dynamic SSA value even in a cyclic
@@ -1931,7 +1951,9 @@ int main(int argc,char **argv) {
       auto *latch=BasicBlock::Create(context,"latch",f);IRBuilder<> b(entry);b.CreateBr(loop);
       b.SetInsertPoint(loop);auto *p=b.CreatePHI(recordArray->getType(),2);
       p->addIncoming(variant==1 ? add : variant==2 ? static_cast<Value *>(f->getArg(1)) : recordArray,entry);
-      auto *before=b.CreateStore(b.getInt64(0),p);
+      // An anchor must not dereference the nullable value before its check:
+      // that would itself imply non-null on functions where NULL is invalid.
+      auto *before=b.CreateICmpEQ(f->getArg(1),ConstantPointerNull::get(b.getPtrTy()));
       Value *checked=variant==6 ? static_cast<Value *>(f->getArg(1)) : variant==7 ? b.CreateConstGEP1_64(b.getInt8Ty(),p,8) : p;
       auto *condition=variant==5 ? b.CreateICmpEQ(ConstantPointerNull::get(b.getPtrTy()),checked) :
         b.CreateICmpNE(checked,ConstantPointerNull::get(b.getPtrTy()));
@@ -1942,7 +1964,7 @@ int main(int argc,char **argv) {
       auto *next=b.CreateSelect(f->getArg(0),value,ConstantPointerNull::get(b.getPtrTy()));
       p->addIncoming(next,latch);b.CreateBr(loop);
       if(verifyFunction(*f,&errs()))report_fatal_error("invalid cyclic NULL span control");
-      return GuardedCycle{p,next,before,inside,outside};
+      return GuardedCycle{p,next,cast<Instruction>(before),inside,outside};
     };
     auto data=make("checked_cyclic_data",0),code=make("checked_cyclic_callback",1);
     auto unknown=make("checked_cyclic_unknown",2),advancing=make("checked_cyclic_advancing",3);
