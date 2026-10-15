@@ -10,3 +10,9 @@ result_end_seen,False
 completion_seen,False
 compiler_calls,0
 kvm_calls_for_readback,0
+first_pass_missing_load_records,131
+individual_retry_started,True
+individual_retry_complete_at_1402Z,False
+guest32_planned_loads,128
+neighbor_plan_controls_matched,3
+complete_retry_readback_at_plan_control,False
