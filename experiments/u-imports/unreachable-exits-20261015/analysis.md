@@ -87,6 +87,7 @@ Raw evidence is retained under `results/u-unreachable-exits-20261015/`:
 full before/after IR and disassembly, final compiler/test logs, actual native
 ID/flag table bytes, frozen compiler source and tools. The earlier source-only
 ownership inspection remains in `results/u-mandatory-native-inputs-20261015/`;
-it adds no KVM or admission claim. Both U build trees (under 60 MiB combined)
-are archived and removed after this analysis and the CSVs are pushed. Raw
-outputs remain. Each committed CSV is below 1 MB.
+it adds no KVM or admission claim. Both U build trees were removed after evidence commit `4ad86cd96` was
+pushed, freeing 57,548,856 file bytes; the final derived tools and source
+remain archived ([retirement receipt](retirement.csv)). Raw outputs remain.
+Each committed CSV is below 1 MB.
