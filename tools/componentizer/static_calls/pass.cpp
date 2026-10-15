@@ -533,7 +533,7 @@ struct Analysis {
     // objects and contradictory descriptions cannot supply an object type.
     std::set<AllocaInst *> rejected,effectRejected;std::map<AllocaInst *,unsigned> matched;
     DenseMap<DIType *,SmallVector<unsigned,2>> effectCandidates;
-    auto recordCandidates=[&](DIType *source)->const SmallVector<unsigned,2> & {
+    auto storageCandidates=[&](DIType *source)->const SmallVector<unsigned,2> & {
       auto found=effectCandidates.find(source);
       if(found!=effectCandidates.end())return found->second;
       DIType *recordSource=source;
@@ -553,6 +553,27 @@ struct Analysis {
           if(!types.declarationTags.count(id) && effectStorageDescription(types,id,recordSource,seen))
             candidates.push_back(id);
         }
+      // The allocation may hold a pointer rather than a record. Its native
+      // pointee graph can be ambiguous while every matching cell still holds
+      // a data-record address. Keep all alternatives for effects without
+      // choosing a pointee, callback field or parameter contract.
+      if(auto *pointer=dyn_cast_or_null<DIDerivedType>(recordSource);
+         pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type) {
+        DIType *pointee=pointer->getBaseType();
+        while(auto *qualifier=dyn_cast_or_null<DIDerivedType>(pointee)) {
+          auto tag=qualifier->getTag();
+          if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+             tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+          pointee=qualifier->getBaseType();
+        }
+        if(auto *target=dyn_cast_or_null<DICompositeType>(pointee);target &&
+           (target->getTag()==dwarf::DW_TAG_structure_type || target->getTag()==dwarf::DW_TAG_union_type))
+          for(unsigned id:types.pointers) {
+            std::set<std::pair<unsigned,DIType *>> seen;
+            if(!types.declarationTags.count(id) && effectStorageDescription(types,id,recordSource,seen))
+              candidates.push_back(id);
+          }
+      }
       return effectCandidates.try_emplace(source,std::move(candidates)).first->second;
     };
     for(auto &f:m)for(auto &i:instructions(f)) {
@@ -579,7 +600,7 @@ struct Analysis {
       auto *local=address ? dyn_cast<AllocaInst>(address->stripPointerCasts()) : nullptr;
       if(!local)continue;
       auto *count=dyn_cast<ConstantInt>(local->getArraySize());
-      auto &records=recordCandidates(variable->getType());
+      auto &records=storageCandidates(variable->getType());
       bool effectValid=wholeStorage && local->getAddressSpace()==0 &&
         count && count->isOne() && !records.empty();
       for(auto record:records)effectValid &= matchesStorage(types,local->getAllocatedType(),record);

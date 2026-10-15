@@ -64,3 +64,18 @@ Evidence: compressed `results/p-native-record-abi-20261014/`.
 [typed-memory obligations](typed-memory-model.md).
 
 The [2026-10-14 result-ABI controls](../../experiments/v-verifier/IMPLICIT-RESULT-READERS-20261014.md) repeat this trap: Clang18 describes the caller object with `dbg.assign`, so the declaration-only positive control failed. Both complete forms are now read; value fragments, differing source records, short allocations, escaped functions and absent callers refuse. The separate-native 2,048-pair comparison agrees; all six Linux readers still reject their input prototypes.
+
+The [October 15 pointer-cell repair/CSV](../../experiments/sc-static-calls/STACK-POINTER-STORAGE-20261015.md)
+finds the related storage-kind gap in whole `dbg.value(DW_OP_deref)` records.
+The effect lookup considered records, while a stack slot containing a data
+pointer also needs a storage description when its complete pointee graph has
+no unique BTF identity. Retain every matching native pointer cell, checking
+its exact width, source pointee kind, qualifiers and tags; do not recover its
+pointee identity or callable ABI. Existing code transport and callable loads
+mark the entire allocation when no native member can represent the slot.
+Fifteen new controls retain fragments, address-only descriptions, short/multiple
+allocations, overruns and code-value refusals; the baseline fails the positive.
+The complete35-store/21-function stack group, within464 checked bodies, loses
+13 unknown stores in11 functions. Pointer identities and call-field sets stay
+unchanged. Raw is compressed under `results/sc-stack-storage-20261015/`; no
+admission or execution gain is claimed.

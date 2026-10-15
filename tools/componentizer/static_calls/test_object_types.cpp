@@ -2363,8 +2363,56 @@ int main(int argc,char **argv) {
   auto *localStorageOnlyCode=builder.CreateStructGEP(literalRecord,localStorageOnly,1);
   auto *wrongPointerCode=builder.CreateStructGEP(literalRecord,wrongPointerKind,1);
   builder.CreateStore(firstCallback,localStorageOnlyCode);builder.CreateStore(firstCallback,wrongPointerCode);
+  // The pointer cell's byte layout is independent of its data pointee's
+  // complete native identity. Keep that ambiguity and all code-use refusals.
+  auto *dataPointerDescription=localDebug.createPointerType(
+      storageDescription(localDebug.createPointerType(differentSignature,64)),64);
+  auto *pointerCell=builder.CreateAlloca(builder.getPtrTy(),nullptr,"data_pointer_cell");
+  auto *pointerCellFragment=builder.CreateAlloca(builder.getPtrTy(),nullptr,"partial_pointer_cell");
+  auto *pointerCellValue=builder.CreateAlloca(builder.getPtrTy(),nullptr,"pointer_address_only");
+  auto *pointerCellSmall=builder.CreateAlloca(builder.getInt32Ty(),nullptr,"short_pointer_cell");
+  auto *pointerCellMany=builder.CreateAlloca(builder.getPtrTy(),builder.getInt64(2),"multiple_pointer_cells");
+  auto *pointerCellCode=builder.CreateAlloca(builder.getPtrTy(),nullptr,"code_in_data_pointer_cell");
+  auto *pointerCellBits=builder.CreateAlloca(builder.getPtrTy(),nullptr,"code_bits_in_pointer_cell");
+  auto *pointerCellCall=builder.CreateAlloca(builder.getPtrTy(),nullptr,"called_data_pointer_cell");
+  for(auto *cell:{pointerCell,pointerCellSmall,pointerCellMany,pointerCellCode,pointerCellBits,pointerCellCall})
+    describeAddress(cell,dataPointerDescription,localDebug.createExpression({dwarf::DW_OP_deref}));
+  describeAddress(pointerCellFragment,dataPointerDescription,
+      localDebug.createExpression({dwarf::DW_OP_deref,dwarf::DW_OP_LLVM_fragment,0,32}));
+  describeAddress(pointerCellValue,dataPointerDescription,localDebug.createExpression());
+  builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),pointerCell);
+  builder.CreateStore(firstCallback,pointerCellCode);
+  builder.CreateStore(builder.CreatePtrToInt(firstCallback,builder.getInt64Ty()),pointerCellBits);
+  auto *calledCell=builder.CreateLoad(builder.getPtrTy(),pointerCellCall);
+  builder.CreateCall(firstCallback->getFunctionType(),calledCell,{builder.getInt64(0)});
+  auto *pointerEscape=new GlobalVariable(*module,builder.getPtrTy(),false,GlobalValue::ExternalLinkage,
+      ConstantPointerNull::get(builder.getPtrTy()),"pointer_cell_escape");
+  SmallVector<StoreInst *,8> pointerEscapes;
+  for(auto *cell:{pointerCell,pointerCellFragment,pointerCellValue,pointerCellSmall,pointerCellMany,
+                 pointerCellCode,pointerCellBits,pointerCellCall})pointerEscapes.push_back(builder.CreateStore(cell,pointerEscape));
   localDebug.finalize();
   Analysis stackSource(*module,argv[2],false);IndirectAnalysis stackEffects(stackSource);
+  unsigned pointerCellChecks=0;
+  auto pointerCellCheck=[&](bool valid,StringRef label) {
+    ++pointerCellChecks;if(!valid)report_fatal_error(Twine("data pointer storage: ")+label);
+  };
+  pointerCellCheck(!stackSource.localEffectStorage[pointerCell].empty(),"all native pointer alternatives retained");
+  pointerCellCheck(!stackSource.objectType(pointerCell),"no nominal cell identity");
+  pointerCellCheck(!stackSource.objectType(calledCell),"no loaded pointee identity");
+  pointerCellCheck(stackEffects.nonCodeSpan(pointerCell,8),"complete data cell");
+  pointerCellCheck(stackEffects.nonCodeSpan(pointerCell,4),"partial data bytes");
+  pointerCellCheck(!stackEffects.nonCodeSpan(pointerCell,9),"cell overrun");
+  pointerCellCheck(!stackEffects.nonCodeSpan(pointerCell,1,-1),"negative cell offset");
+  pointerCellCheck(!stackEffects.nonCodeSpan(pointerCell,2,7),"cross cell end");
+  pointerCellCheck(stackSource.localEffectStorage[pointerCellFragment].empty(),"fragment remains incomplete");
+  pointerCellCheck(stackSource.localEffectStorage[pointerCellValue].empty(),"address value is not contents");
+  pointerCellCheck(stackSource.localEffectStorage[pointerCellSmall].empty(),"physical width mismatch");
+  pointerCellCheck(stackSource.localEffectStorage[pointerCellMany].empty(),"multiple allocation elements");
+  pointerCellCheck(!stackEffects.nonCodeSpan(pointerCellCode,8),"direct code transport");
+  pointerCellCheck(!stackEffects.nonCodeSpan(pointerCellBits,8),"integer code transport");
+  pointerCellCheck(!stackEffects.nonCodeSpan(pointerCellCall,8),"callable load marks the whole cell");
+  for(auto *escape:pointerEscapes)escape->eraseFromParent();pointerEscape->eraseFromParent();
+  outs()<<"Data pointer cells: "<<pointerCellChecks<<" controls pass; pointee identity, extents and code use remain checked\n";
   errs()<<"storage_effect_views="<<stackSource.localEffectStorage[localStorageOnly].size()<<" object="<<stackSource.objectType(localStorageOnly)
     <<" field="<<stackSource.addressField(localStorageOnlyCode).first<<" erased="<<stackEffects.erasedCodeObjects.count(localStorageOnly)
     <<" data="<<stackEffects.nonCodeSpan(localStorageOnly,8)<<" crossing="<<stackEffects.nonCodeSpan(localStorageOnly,9)
