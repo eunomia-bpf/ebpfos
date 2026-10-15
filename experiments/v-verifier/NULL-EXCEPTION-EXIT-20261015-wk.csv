@@ -1,0 +1,6 @@
+function,previous_run,current_run,previous,current,previous_cause,current_cause,newly_admitted,lost,scope
+__cond_resched_lock,WK113914,WK123955,rejected,admitted,ownership: # must be referenced or trusted,admitted,1,0,"prior NATIVE-OBJECT-DEMAND rule; combined compiler changes, same2ce9 image"
+__cond_resched_rwlock_read,WK113914,WK123955,rejected,not_checked,ownership: # must be referenced or trusted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),0,0,"prior NATIVE-OBJECT-DEMAND rule; combined compiler changes, same2ce9 image"
+__cond_resched_rwlock_write,WK113914,WK123955,rejected,not_checked,ownership: # must be referenced or trusted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),0,0,"prior NATIVE-OBJECT-DEMAND rule; combined compiler changes, same2ce9 image"
+task_rq_unlock,WK113914,WK123955,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,0,0,"prior NATIVE-OBJECT-DEMAND rule; combined compiler changes, same2ce9 image"
+task_rq_unlock.4934,WK113914,WK123955,rejected,rejected,ownership: # must be referenced or trusted,ownership: # must be referenced or trusted,0,0,"prior NATIVE-OBJECT-DEMAND rule; combined compiler changes, same2ce9 image"

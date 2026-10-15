@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // An explicit checked failure exit never supplies pointer type or lifetime.
 #include "../btf_image_types.h"
+#include "../btf_debug_types.h"
 #include "image_nonnull_arguments.h"
 #include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Object/ObjectFile.h"
@@ -99,6 +100,59 @@ bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &type
     if (!flag && argument==int(index) && (tag=="arg:nullable" || tag=="arg:untrusted"))return false;
   return true;
 }
+// x86 stock exceptions require the native ORC unwinder. BTF registration
+// alone does not establish JIT support. A raw BTF file or another architecture
+// retains the existing terminal exit; no host configuration is guessed.
+bool hasStockExceptionUnwinder(StringRef path) {
+  auto image=object::ObjectFile::createObjectFile(path);
+  if(!image) {consumeError(image.takeError());return false;}
+  if(image->getBinary()->getArch()!=Triple::x86_64)return false;
+  bool unwind=false,ips=false;
+  for(auto section:image->getBinary()->sections()) {
+    auto name=section.getName();
+    if(!name) {consumeError(name.takeError());return false;}
+    unwind |= *name==".orc_unwind" && section.getSize();
+    ips |= *name==".orc_unwind_ip" && section.getSize();
+  }
+  return unwind && ips;
+}
+// The stock exception exit returns an error through the checked BPF entry.
+// Import only the image's actual stock prototype. A local definition or
+// incompatible declaration is never replaced, and absence retains the prior
+// terminal-instruction path. Resource/lock obligations remain verifier checks.
+Function *exceptionExit(Module &module,ebpfos::ImageTypes &types) {
+  auto ids=types.image.find(BTF_KIND_FUNC,"bpf_throw");
+  if(ids.size()!=1)return nullptr;
+  auto *native=types.image.type(ids.front());
+  auto *proto=types.image.type(native->type);
+  if(!proto || !btf_is_func_proto(proto) || proto->type || btf_vlen(proto)!=1)return nullptr;
+  auto *cookie=types.image.type(types.image.strip(btf_params(proto)[0].type));
+  if(!cookie || !btf_is_int(cookie) || cookie->size!=8 ||
+      btf_int_bits(cookie)!=64 || btf_int_encoding(cookie))return nullptr;
+  // Stock __bpf_kfunc supplies no BTF declaration tag. The kernel's real
+  // kfunc registration and program-type restrictions are checked at load.
+  auto *physical=FunctionType::get(Type::getVoidTy(module.getContext()),
+      {Type::getInt64Ty(module.getContext())},false);
+  auto *prior=module.getFunction("bpf_throw");
+  if(prior && (!prior->isDeclaration() || prior->getFunctionType()!=physical ||
+      prior->getCallingConv()!=CallingConv::C || prior->getAddressSpace() ||
+      prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
+  DIBuilder debug(module,true);
+  auto *file=debug.createFile("checked-null-uses",".");
+  ebpfos::DebugTypes source(types,debug,file,true);
+  auto *signature=dyn_cast_or_null<DISubroutineType>(source.get(native->type));
+  if(!signature || !source.supported) {debug.finalize();return nullptr;}
+  auto *entry=prior ? prior : Function::Create(physical,GlobalValue::ExternalLinkage,"bpf_throw",module);
+  entry->setSection(".ksyms");entry->setDSOLocal(false);
+  // Conservative IR effects retain the structural BPF epilogue even when a
+  // prior declaration spelled this stock nonlocal exit as noreturn/readnone.
+  entry->setMemoryEffects(MemoryEffects::unknown());
+  for(auto attr:{Attribute::NoReturn,Attribute::WillReturn,Attribute::NoUnwind,
+      Attribute::NoFree,Attribute::NoSync,Attribute::Speculatable})entry->removeFnAttr(attr);
+  entry->setSubprogram(debug.createFunction(file,"bpf_throw","bpf_throw",file,0,
+      signature,0,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
+  debug.finalize();return entry;
+}
 unsigned failureExit(Module &module,ebpfos::ImageTypes &types) {
   // Reuse the image's already registered exact terminal instruction. Never
   // synthesize a descriptor or guess an ID on unsupported configurations.
@@ -115,6 +169,22 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("checked NULL uses require matching-image BTF");
     ebpfos::ImageTypes types(path,module.getDataLayout());
+    // Stock exceptions cannot unwind through helper callback frames. An
+    // address-taken body may be a callback; retain the terminal exit in it
+    // and every compiled callee it reaches. LLVM retention roots alone are
+    // not callback uses. No function-name list or caller trust is introduced.
+    SmallPtrSet<Function *,16> callbackReachable;
+    SmallVector<Function *,16> pendingCallbacks;
+    for(Function &function:module)
+      if(!function.isDeclaration() && function.hasAddressTaken(nullptr,false,true,true)) {
+        callbackReachable.insert(&function);pendingCallbacks.push_back(&function);
+      }
+    while(!pendingCallbacks.empty())
+      for(Instruction &instruction:instructions(pendingCallbacks.pop_back_val()))
+        if(auto *call=dyn_cast<CallBase>(&instruction))
+          if(auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+              callee && !callee->isDeclaration() && callbackReachable.insert(callee).second)
+            pendingCallbacks.push_back(callee);
     SmallVector<std::pair<Instruction *,Value *>,32> uses;
     for (Function &function:module)for (Instruction &instruction:instructions(function)) {
       Value *pointer=nullptr;
@@ -141,6 +211,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     DenseMap<Function *,std::unique_ptr<DominatorTree>> trees;
     DenseMap<Function *,unsigned> inserted,comparisons,proven,conflicting;
     unsigned count=0,conflicts=0;
+    Function *exception=nullptr;bool exitResolved=false;
     for (auto [use,pointer]:uses) {
       // Use the same zero-offset identity for emitting and reusing a guard.
       pointer=pointer->stripPointerCasts();
@@ -159,13 +230,55 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       IRBuilder<> before(use);
       auto *condition=before.CreateICmpEQ(pointer,ConstantPointerNull::get(cast<PointerType>(pointer->getType())),"null.use");
       if (auto *constant=dyn_cast<ConstantInt>(condition);constant && constant->isZero())continue;
-      unsigned abort=failureExit(module,types);
+      if(!exitResolved) {
+        exception=hasStockExceptionUnwinder(path) ? exceptionExit(module,types) : nullptr;
+        exitResolved=true;
+      }
+      auto *stockExit=callbackReachable.contains(function) ? nullptr : exception;
+      unsigned abort=stockExit ? 0 : failureExit(module,types);
       comparisons[function]+=isa<ICmpInst>(condition);
       DomTreeUpdater update(*tree,DomTreeUpdater::UpdateStrategy::Eager);
       Instruction *end=SplitBlockAndInsertIfThen(condition,use,true,nullptr,&update);
       IRBuilder<> failure(end);
-      asm_lifter::emitTerminalTrap(failure,abort);
+      if(stockExit) {
+        // -EFAULT is an error, not a substitute value for the failed load.
+        // Stock bpf_throw exits the entire program and checks live resources.
+        failure.CreateCall(stockExit,{failure.getInt64(uint64_t(int64_t(-14)))});
+        // BPF still requires a structural exit after a final kfunc call.
+        // The verifier knows bpf_throw exits the complete program, so this
+        // typed epilogue is unreachable at runtime and grants no continuation.
+        auto *result=function->getReturnType();
+        if(result->isVoidTy())failure.CreateRetVoid();
+        else failure.CreateRet(result->isIntegerTy() ?
+            ConstantInt::get(result,uint64_t(int64_t(-14))) : Constant::getNullValue(result));
+        end->eraseFromParent();
+        function->setMemoryEffects(MemoryEffects::unknown());
+        for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,
+            Attribute::NoSync,Attribute::Speculatable})function->removeFnAttr(attr);
+      } else asm_lifter::emitTerminalTrap(failure,abort);
       ++count;++inserted[function];
+    }
+    if(exception) {
+      // Newly exceptional callees invalidate optimization-only control and
+      // memory promises on their source callers too. Keep all pointer/caller
+      // contracts intact; this changes no verifier resource obligation.
+      SmallPtrSet<Function *,16> mayThrow;
+      mayThrow.insert(exception);
+      bool changed=true;
+      while(changed) {
+        changed=false;
+        for(Function &function:module)for(Instruction &instruction:instructions(function)) {
+          auto *call=dyn_cast<CallBase>(&instruction);
+          if(!call || !mayThrow.contains(call->getCalledFunction()))continue;
+          call->setMemoryEffects(MemoryEffects::unknown());
+          function.setMemoryEffects(MemoryEffects::unknown());
+          for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,
+              Attribute::NoSync,Attribute::Speculatable}) {
+            call->removeFnAttr(attr);function.removeFnAttr(attr);
+          }
+          changed |= mayThrow.insert(&function).second;
+        }
+      }
     }
     if (verifyModule(module,&errs()))report_fatal_error("invalid checked NULL use lowering");
     json::Array functions;

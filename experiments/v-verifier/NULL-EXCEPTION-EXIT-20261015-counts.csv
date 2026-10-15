@@ -1,0 +1,18 @@
+measure,value,scope
+compatibility_originals,45,all previous scalar/argument/negative-container cohort plus regression controls
+exact_prior_object_matches,45,"same ELF and image; reuse prior KVM receipts, no45-function fresh load loop"
+retained_admissions,4,prior VMA regression recovery plus three admitted controls
+advanced,0,new exception selector on current no-ORC image
+newly_admitted,0,new exception selector on current no-ORC image
+lost,0,all45 unchanged
+extra_current_image_checks,0,all45 originals and helpers
+extra_current_image_bpf_slots,0,all45 complete objects
+orc_differential_matches,4096,generated container class; real task objects versus native fork PID
+checked_error_paths,1,-EFAULT exits complete BPF program; no later counter write
+negative_control_refusals,3,"original typed-container first stop, private map input, live acquired reference"
+orc_guarded_ir_functions,3,"two1-comparison guards and one constant-NULL failure, same checks as existing pass"
+orc_extra_static_slots_vs_unguarded,11,host-only diagnostic code generation; runtime cycles unmeasured
+host_source_controls_each_mode,16,"ORC and existing terminal fallback; idempotence, effects, compatible/invalid declarations"
+initial_unsupported_jit_loads,16,withdrawn8-function PoC; candidate loses4 admissions before ORC capability repair
+original_scheduler_executions,0,differential is generated class interface; no module publication/execution
+whole_image_runs,0,WK owns full image/module batches

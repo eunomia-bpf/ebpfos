@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 
@@ -18,7 +19,8 @@ word open_join(struct object *a, struct object *b, int choose) {
   if (!a) return 0;
   return (choose ? a : b)->value;
 }
-word unproved(struct object *p) { return p->value; }
+__attribute__((pure,noinline)) word unproved(struct object *p) { return p->value; }
+word transitive(struct object *p) { return unproved(p); }
 word source_guard(struct object *p) { return p ? p->value : 0; }
 word checked(struct object *p __attribute__((btf_decl_tag("arg:nonnull")))) {
   return p->value;
@@ -54,6 +56,7 @@ def main():
     parser=argparse.ArgumentParser(__doc__)
     for name in ('plugin','image','input','out'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--expect-stock-exception',action='store_true')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     commands=[];env=dict(os.environ,EBPFOS_TYPE_BTF=str(args.image.resolve()))
     def run(label,argv):
@@ -80,7 +83,7 @@ def main():
     expected={'join':0,'open_join':1,'unproved':1,'source_guard':0,'checked':0,
         'trusted':0,'nullable':1,'optimizer_only':1,'literal_null':1,'required':0,
         'known_null_call':0,'remote_cpu':1,'current_cpu':1,
-        'checked_cpu':0,'wrong_cpu_abi':0}
+        'checked_cpu':0,'wrong_cpu_abi':0,'transitive':0}
     for name,count in expected.items():
         assert rows[name]['inserted_checks']==count,(name,rows[name])
         assert rows[name]['runtime_cycles'] is None,rows[name]
@@ -93,7 +96,39 @@ def main():
     assert repeat['checked_null_uses']==0,repeat
     assert all(row['inserted_checks']==0 for row in repeat['functions']),repeat
     run('unchanged',['llvm-diff-18',args.out/'guards.bc',args.out/'repeat.bc'])
-    print(json.dumps(dict(controls=len(expected),repeat_insertions=0,kvm_run=False)))
+    ir=run('guard-ir',['llvm-dis-18',args.out/'guards.bc','-o','-'])
+    assert ('call void @bpf_throw('in ir)==args.expect_stock_exception
+    if args.expect_stock_exception:
+        assert 'i64 -14)'in ir,'exception cookie is -EFAULT'
+        groups=dict(re.findall(r'^attributes #(\d+) = (.*)$',ir,re.M))
+        for name in ['unproved','transitive']:
+            header=re.search(r'^define[^\n]*@'+name+r'\([^\n]*#(\d+)',ir,re.M)
+            assert header and all(x not in groups[header[1]] for x in ['nounwind','willreturn','memory(read)','memory(none)']),name
+
+        original=run('input-ir',['llvm-dis-18',args.out/'input.bc','-o','-'])
+        assert '@bpf_throw('not in original
+        compatible=args.out/'compatible.ll'
+        compatible.write_text(original+'\ndeclare void @bpf_throw(i64) noreturn nounwind memory(none)\n')
+        run('compatible',[*command,compatible,'-o',args.out/'compatible.bc'])
+        compatible_ir=run('compatible-ir',['llvm-dis-18',args.out/'compatible.bc','-o','-'])
+        declaration=re.search(r'^declare[^\n]*@bpf_throw[^\n]*$',compatible_ir,re.M)[0]
+        assert 'noreturn'not in declaration and 'memory(none)'not in declaration,declaration
+        run('compatible-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',args.out/'compatible.bc','-o',args.out/'compatible.o'])
+
+        for name,body in [('wrong-cookie','declare void @bpf_throw(i32)'),
+                          ('local-definition','define void @bpf_throw(i64 %cookie) { ret void }'),
+                          ('callback','@callback_slot = global ptr @unproved'),
+                          ('callback-callee','@callback_slot = global ptr @transitive')]:
+            source=args.out/(name+'.ll');source.write_text(original+'\n'+body+'\n')
+            argv=[*command,str(source),'-o',str(args.out/(name+'.bc'))]
+            rejected=subprocess.run(argv,env=env,capture_output=True,text=True)
+            (args.out/(name+'.log')).write_text(rejected.stdout+rejected.stderr)
+            commands.append(dict(argv=argv,rc=rejected.returncode))
+            assert rejected.returncode,'a conflicting declaration or callback must retain the prior exit'
+            assert 'checked NULL uses require the existing terminal UD2 descriptor'in rejected.stderr,name
+        (args.out/'commands.json').write_text(json.dumps(commands))
+    print(json.dumps(dict(controls=len(expected),repeat_insertions=0,
+        stock_exception=args.expect_stock_exception,kvm_run=False)))
 
 
 if __name__=='__main__':main()
