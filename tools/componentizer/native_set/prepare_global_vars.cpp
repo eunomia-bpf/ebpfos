@@ -14,6 +14,7 @@
 #include <vector>
 #include "global_storage_views.h"
 #include "finalize_btf.h"
+#include "flexible_storage_extent.h"
 
 struct Allocation { std::string name,section; uint64_t offset,size; };
 int main(int argc,char **argv) {
@@ -49,12 +50,24 @@ int main(int argc,char **argv) {
       const char *name=btf__name_by_offset(input,var->name_off);
       const char *area=btf__name_by_offset(input,type->name_off);
       int64_t bytes=btf__resolve_size(input,var->type);
+      bool flexible=ebpfos::native_set::flexibleStorageElement(input,var->type,cell.size);
       unsigned matches=0;
       for(auto &object:objects)
         matches+=object.name==name && object.section==area && object.offset==cell.offset &&
-            object.size==cell.size && bytes>=0 && uint64_t(bytes)==object.size;
+            object.size==cell.size && bytes>=0 &&
+            ebpfos::native_set::allocatedStorageExtent(input,var->type,object.size);
+      if(flexible && btf_var(var)->linkage!=BTF_VAR_STATIC &&
+          btf_var(var)->linkage!=BTF_VAR_GLOBAL_ALLOCATED)matches=0;
+      // A flexible tail has a proven allocation extent beyond the C record.
+      // Do not publish an aliased view of those additional bytes.
+      if(flexible)for(auto &object:objects)
+        if(object.section==area &&
+            (object.name!=name || object.offset!=cell.offset || object.size!=cell.size) &&
+            uint64_t(cell.offset)<object.offset+object.size &&
+            object.offset<uint64_t(cell.offset)+cell.size)matches=0;
       // LTO can shrink an object without changing its source DWARF type.
       // Such a VAR must not claim its old source extent in the live image.
+      // A checked flexible-array allocation is larger, not a shrunk object.
       if(matches!=1 || cell.offset<end || !cell.size || cell.offset>=type->size ||
          cell.size>type->size-cell.offset) {
         remove.insert(cell.type);

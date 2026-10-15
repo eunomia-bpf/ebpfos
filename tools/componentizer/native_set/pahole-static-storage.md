@@ -42,12 +42,24 @@ contracts. Pass fresh native storage BTF from the patched encoder as
 `relink_registered_image.py`. Its C++ `append_static_vars.cpp` adds every
 eligible missing static allocation in one step. It checks the actual retained
 ELF name, section, offset and complete extent, then requires an exact existing
-type graph, including annotations. Every record in that graph must have one
-nominal identity, including records below pointers or arrays. Ambiguity,
+type graph, including annotations. A unique complete named record fixes its
+child identities through its existing edges; other roots require independently
+unique nominal records, including records below pointers or arrays. Ambiguity,
 overlap, changed layout, variable contracts and init/exit/per-CPU storage
-refuse. Existing VARs, function prototypes and all existing non-DATASEC type
-descriptions remain unchanged; DATASEC entries gain only the selected cells.
+refuse. Function prototypes and record graphs stay unchanged. Existing VARs
+may receive the ordinary typedef/storage-view normalization; DATASEC coordinates
+rebase to the actual ELF before selected cells are appended.
 The ordinary storage views describe the appended non-record values.
+
+Fresh `prepare_global_vars.cpp` and retained projection share the scalar
+flexible-tail extent check in `flexible_storage_extent.h`. A complete zero-length
+scalar array at the nominal record end can have a larger real allocation,
+containing a whole number of elements. Its VAR keeps the C record type and
+linkage while DATASEC keeps the exact ELF extent. Aliases and extern-only
+descriptions refuse; smaller or otherwise incompatible allocations still refuse.
+The compiler separately checks source layouts and direct accesses against the
+real extent, and refuses unproved offsets. This changes no pointer or store
+contract. [Default preparation check](../../../experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
 
 The retained path needs LLVM18 development libraries to build the projector.
 Without `--storage-btf`, retained storage-view refresh and fresh image

@@ -1,0 +1,10 @@
+function,same_output_or_refusal
+__schedule,True
+clear_sched_clock_stable,True
+sched_clock_init_late,True
+set_rq_offline,True
+set_rq_online,True
+__cond_resched_rwlock_read,True
+__cond_resched_rwlock_write,True
+cpu_in_idle,True
+in_sched_functions,True

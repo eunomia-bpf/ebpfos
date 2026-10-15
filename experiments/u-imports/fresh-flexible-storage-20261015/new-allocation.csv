@@ -1,0 +1,2 @@
+symbol,section,offset,bytes,type,linkage
+init_mm,.data,808000,1224,53887,1
