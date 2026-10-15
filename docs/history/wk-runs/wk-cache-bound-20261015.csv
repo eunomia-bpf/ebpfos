@@ -81,3 +81,7 @@ independent_cache_rc_2056Z,0
 independent_cache_bytes_2142Z,194137440256
 independent_cache_headroom_bytes_2142Z,5862559744
 independent_cache_rc_2142Z,0
+independent_cache_bytes_2218Z,192365297664
+independent_cache_headroom_bytes_2218Z,7634702336
+independent_cache_rc_2218Z,0
+collector_released_bytes_2218Z,1567272960
