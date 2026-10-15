@@ -1,5 +1,15 @@
 # A negative control used a proven-dead select arm
 
+The [NULL-check counter control/CSVs](../../experiments/v-verifier/NULL-CHECK-COST-20261015.md)
+recurs at a call boundary: BPF optimization specializes away a deliberately
+NULL formal, even with the original function marked noinline/weak. The test
+then observes a NULL store in a zero-argument specialization, rather than the
+intended checked call conflict. Preserve the frontend control and run only
+SSA promotion before the pass under test; inspect the actual call operand.
+The corrected conflict remains visible and inserts no always-trapping call
+replacement. Initial optimized controls and the final11-control host result
+remain in `results/v-null-check-cost-20261015/checks.tar.gz`; no execution is claimed.
+
 A negative needs a feasible unsafe path. An oversized select arm cannot
 establish a write-bound failure when the same source condition proves that
 arm dead at the write.

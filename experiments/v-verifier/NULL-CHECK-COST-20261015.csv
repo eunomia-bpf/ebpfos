@@ -1,0 +1,49 @@
+function,id,cohort,baseline_checks,candidate_checks,avoided_checks,baseline_historical_object_exact,kvm_run,original_body_checks,original_body_guard_bpf_slots,original_body_guard_code_bytes,runtime_cycles,previous_guarded_elf_unchanged,baseline_verdict,candidate_verdict,before,after
+alloc_pid,3557,nullable,18,18,0,True,False,16,49,392,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+unlock_page,11083,nullable,2,2,0,True,False,2,6,48,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+__tlb_remove_folio_pages_size,12091,nullable,7,7,0,True,False,7,21,168,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+__tlb_gather_mmu,12102,nullable,2,2,0,True,False,2,5,40,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+folio_remove_rmap_ptes,12216,nullable,9,9,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+___slab_alloc,12612,nullable,13,13,0,True,False,13,40,320,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+__get_file_rcu,13544,nullable,1,1,0,True,False,1,3,24,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+prepend,14186,nullable,11,11,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+find_task_by_pid_ns,3565,nullable,1,1,0,True,False,1,3,24,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+task_dead_fair,4467,nullable,3,3,0,True,False,2,6,48,unmeasured,True,admitted,admitted,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+rcu_report_qs_rnp,5824,nullable,6,5,1,True,True,5,15,120,unmeasured,False,rejected,rejected,R1 type=scalar expected=fp,R1 type=scalar expected=fp
+rcu_qs,5827,nullable,2,2,0,True,False,2,6,48,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+perf_event_fork,10563,nullable,2,2,0,True,False,1,3,24,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+truncate_pagecache,11176,nullable,3,3,0,True,False,2,6,48,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+shmem_get_unmapped_area,11365,nullable,2,2,0,True,False,2,6,48,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+memdup_user,11437,nullable,1,1,0,True,False,1,3,24,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+pcpu_block_refresh_hint,11676,nullable,4,4,0,True,False,2,17,136,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+set_pte_range,11971,nullable,9,9,0,True,False,7,23,184,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+mlock_future_ok,12055,nullable,8,8,0,True,False,4,12,96,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+ksys_mmap_pgoff,12057,nullable,3,3,0,True,False,2,7,56,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+commit_merge,12350,nullable,17,15,2,True,True,14,43,344,unmeasured,False,rejected,rejected,R8 invalid mem access 'scalar',R8 invalid mem access 'scalar'
+vma_link_file,12376,nullable,2,2,0,True,False,1,3,24,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+unmapped_area_topdown,12388,nullable,5,5,0,True,False,3,11,88,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+get_free_pages_noprof,12404,nullable,0,0,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+kernel_init_pages,12428,nullable,2,2,0,True,False,2,7,56,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+free_tail_page_prepare,12439,nullable,8,7,1,True,True,4,12,96,unmeasured,False,rejected,rejected,math between mem pointer and register with unbounded min value is not allowed,math between mem pointer and register with unbounded min value is not allowed
+kmem_cache_prefill_sheaf,12646,nullable,14,13,1,True,True,13,39,312,unmeasured,False,rejected,rejected,R6 invalid mem access 'scalar_or_null',R6 invalid mem access 'scalar_or_null'
+generic_fillattr,12968,nullable,6,6,0,True,False,2,7,56,unmeasured,True,admitted,admitted,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+anon_pipe_put_page,13067,nullable,4,4,0,True,False,4,12,96,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+__d_rehash,13331,nullable,4,4,0,True,False,4,10,80,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+inode_newsize_ok,13502,nullable,9,9,0,True,False,4,12,96,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+do_dup2,13571,nullable,22,22,0,True,False,20,58,464,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+ksys_dup3,13574,nullable,8,8,0,True,False,7,20,160,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+get_fs_type,13582,nullable,3,3,0,True,False,3,10,80,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+mnt_put_write_access,13631,nullable,1,1,0,True,False,1,3,24,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+vfs_parse_fs_qstr,14248,nullable,6,6,0,True,False,2,6,48,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+load_elf_phdrs,14411,nullable,6,6,0,True,False,3,10,80,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+proc_exe_link,14522,nullable,1,1,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+kernfs_refresh_inode,14780,nullable,10,10,0,True,False,3,10,80,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+i8042_command,19176,nullable,1,1,0,True,False,1,3,24,unmeasured,True,admitted,admitted,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+__ps2_command,19218,nullable,9,9,0,True,False,6,21,168,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+rcu_gp_kthread_wake,5801,walk-regression,1,0,1,True,True,0,0,0,unmeasured,False,rejected,rejected,"arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar","arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar"
+truncate_inode_pages_final,11182,admitted-control,1,1,0,True,False,0,0,0,unmeasured,True,admitted,admitted,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+pcpu_next_md_free_region,11663,walk-regression,14,14,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+pcpu_next_fit_region,11677,walk-regression,14,14,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+terminate_walk,13101,walk-regression,7,7,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+legitimize_links,13104,walk-regression,4,4,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM
+name_to_int,14684,walk-regression,5,5,0,True,False,0,0,0,unmeasured,True,rejected,rejected,unchanged ELF; prior scoped KVM,unchanged ELF; prior scoped KVM

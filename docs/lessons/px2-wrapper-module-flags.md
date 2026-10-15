@@ -1,5 +1,12 @@
 # Kernel IR wrappers need matching LLVM module flags
 
+The [proof-first NULL controls/CSVs](../../experiments/v-verifier/NULL-CHECK-COST-20261015.md)
+recur at the same two-byte `wchar_size` boundary. The generic compiler control
+uses `-fshort-wchar` before linking the saved Linux input; no module flag is
+deleted. Its final11 controls are host checks, not entry execution. The
+observed initial refusal and corrected commands are recorded under
+`results/v-null-check-cost-20261015/`.
+
 The recorded failure or scope limit shows why kernel IR wrappers need matching LLVM module flags.
 
 ## What happened

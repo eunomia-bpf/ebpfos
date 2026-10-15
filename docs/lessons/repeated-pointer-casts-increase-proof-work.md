@@ -1,5 +1,16 @@
 # Repeated pointer casts enlarged the verifier's work
 
+The [proof-first NULL check/CSVs](../../experiments/v-verifier/NULL-CHECK-COST-20261015.md)
+finds the same reuse requirement for explicit guards: the shared source-contract
+proof refuses reconstructed address origins, even after an exact dominating
+comparison has checked those bits. Replacing the existing branch proof caused
+one duplicate wrapper guard on a second pass. Keep that exact branch proof
+before the stricter grounded source proof. The corrected11 host controls and
+all48 original/support programs insert zero checks on repetition; six
+source-proven checks disappear, with18 fewer emitted BPF slots. Raw failed
+repeat and corrected results are in `results/v-null-check-cost-20261015/`;
+static counts establish no runtime latency or new admission.
+
 A compiler scan performed before inserting pointer conversions can report the same requirement at every later access. Emitting every report enlarges loop bodies and repeated verifier work even where one conversion still describes the same register value. Removing the repeats needs actual control-flow and overwrite facts; a smaller program alone does not establish Linux equivalence or admission. [September 18 repair](https://github.com/eunomia-bpf/ebpfos/commit/c20ce7dc7d6aa63e01e833f1958b2e278699efb8).
 
 ## What happened

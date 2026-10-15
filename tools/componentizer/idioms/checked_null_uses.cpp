@@ -15,7 +15,7 @@
 #include <cstdlib>
 using namespace llvm;
 namespace {
-bool checkedArgument(Argument &argument) {
+bool checkedArgument(const Argument &argument) {
   if (ebpfos::checkedNonnullArgument(argument))return true;
   auto *scope=argument.getParent()->getSubprogram();
   if (!scope)return false;
@@ -44,7 +44,17 @@ bool sourceNonnull(Value *pointer,Instruction &use,DominatorTree &dominance) {
   if (isa<GetElementPtrInst>(pointer))return true;
   if (isa<AllocaInst>(pointer) || isa<GlobalValue>(pointer))return true;
   if (auto *argument=dyn_cast<Argument>(pointer);argument && checkedArgument(*argument))return true;
-  return ebpfos::image_nonnull_detail::sourceNonnullByBranch(pointer,use,dominance);
+  // An exact dominating comparison also checks reconstructed address bits.
+  // The source-contract proof below deliberately has stricter origin rules.
+  if (ebpfos::image_nonnull_detail::sourceNonnullByBranch(pointer,use,dominance))return true;
+  SmallPtrSet<const Argument *,1> inferred;
+  ebpfos::ImageNonnullOptions facts;
+  facts.checkedNonnull=[](const Argument &argument) {
+    return checkedArgument(argument);
+  };
+  // Reuse grounded source joins and checked whole-image argument contracts.
+  // A nominal BTF type alone, LLVM nonnull or a dereference is no proof.
+  return ebpfos::sourceNonnullAt(pointer,use,dominance,inferred,facts);
 }
 bool unreachableByConstantBranch(Instruction &use,DominatorTree &dominance) {
   for (auto *node=dominance.getNode(use.getParent());node;node=node->getIDom()) {
@@ -115,6 +125,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       if (pointer)uses.push_back({&instruction,pointer});
     }
     DenseMap<Function *,std::unique_ptr<DominatorTree>> trees;
+    DenseMap<Function *,unsigned> inserted,comparisons,proven,conflicting;
     unsigned count=0,conflicts=0;
     for (auto [use,pointer]:uses) {
       // Use the same zero-offset identity for emitting and reusing a guard.
@@ -124,23 +135,37 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       auto &tree=trees[function];if (!tree)tree=std::make_unique<DominatorTree>(*function);
       if (!tree->isReachableFromEntry(use->getParent()))continue;
       if (unreachableByConstantBranch(*use,*tree))continue;
-      if (sourceNonnull(pointer,*use,*tree))continue;
+      if (sourceNonnull(pointer,*use,*tree)) {++proven[function];continue;}
       // A source call deliberately passing NULL conflicts with this boundary's
       // nonnullable prototype. Keep the ordinary call/checker refusal visible;
       // an always-trapping replacement would conceal a live source operation.
-      if (isa<ConstantPointerNull>(pointer) && isa<CallBase>(use)) {++conflicts;continue;}
+      if (isa<ConstantPointerNull>(pointer) && isa<CallBase>(use)) {
+        ++conflicts;++conflicting[function];continue;
+      }
       IRBuilder<> before(use);
       auto *condition=before.CreateICmpEQ(pointer,ConstantPointerNull::get(cast<PointerType>(pointer->getType())),"null.use");
       if (auto *constant=dyn_cast<ConstantInt>(condition);constant && constant->isZero())continue;
       unsigned abort=failureExit(module,types);
+      comparisons[function]+=isa<ICmpInst>(condition);
       DomTreeUpdater update(*tree,DomTreeUpdater::UpdateStrategy::Eager);
       Instruction *end=SplitBlockAndInsertIfThen(condition,use,true,nullptr,&update);
       IRBuilder<> failure(end);
       asm_lifter::emitTerminalTrap(failure,abort);
-      ++count;
+      ++count;++inserted[function];
     }
     if (verifyModule(module,&errs()))report_fatal_error("invalid checked NULL use lowering");
-    outs()<<json::Value(json::Object{{"checked_null_uses",count},{"null_contract_conflicts",conflicts}})<<'\n';
+    json::Array functions;
+    for (Function &function:module)if (!function.isDeclaration()) {
+      unsigned checks=inserted.lookup(&function);
+      functions.push_back(json::Object{{"function",function.getName()},
+          {"inserted_checks",checks},{"proven_nonnull_uses",proven.lookup(&function)},
+          {"null_contract_conflicts",conflicting.lookup(&function)},
+          {"added_ir_comparisons",comparisons.lookup(&function)},
+          {"added_ir_conditional_branches",checks},
+          {"added_ir_terminal_calls",checks},{"runtime_cycles",nullptr}});
+    }
+    outs()<<json::Value(json::Object{{"checked_null_uses",count},
+        {"null_contract_conflicts",conflicts},{"functions",std::move(functions)}})<<'\n';
     return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
