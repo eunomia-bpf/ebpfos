@@ -1,0 +1,6 @@
+operation,source_btf_id,execution_btf_id
+atomic32,33059,32755
+percpu_area_add64,33154,32850
+percpu_area_read32,33177,32873
+percpu_area_read64,33178,32874
+ud2_terminal,33266,32962

@@ -1,0 +1,12 @@
+attempt,failed,final_timing
+01-build,True,False
+02-build,False,False
+03-load,True,False
+04-scalars-build,False,False
+05-native,False,True
+06-compiled,True,False
+07-scalars-build,True,False
+08-scalars-build,False,False
+09-compiled,False,True
+10-build,False,False
+11-load,False,False

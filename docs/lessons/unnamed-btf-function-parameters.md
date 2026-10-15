@@ -145,3 +145,13 @@ a later context-output restriction was fixed in the diagnostic return transport,
 without changing the helper body. The final named helper admits and matches
 2,048 separate-native records. Initial units and receipts remain compressed
 alongside the final receipts; neither earlier failure receives admission credit.
+
+The [scheduler-set binding prototype](../../experiments/proto/sched-set-binding/README.md)
+recurs on64 generated scalar globals: all256 parameter names are absent and
+libbpf discards program BTF. The diagnostic stops before publication when
+callable function records are missing; that ordinary fallback load is not an
+independent-global success. Naming retained parameters repairs BTF while the
+entire `.text` and root BPF instruction bytes remain identical. Two final
+KVM loads retain65 function records and64 explicit global validations each;
+all238896 compiled-arm timing windows use that corrected mode. The adjacent metadata CSV
+and compressed failed objects keep the256→0 missing-name count explicit.

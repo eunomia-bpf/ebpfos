@@ -1,0 +1,5 @@
+attempt,final,shape,members,functions_including_load_root,result,processed,limit,loaded,published,first_stop,callee,clock_before,clock_after
+03-load,0,collapsed,135,153,-22,0,1000000,0,0,stale_operation_id,,tsc-early,tsc
+03-load,0,relocated,135,153,-13,601,1000000,0,0,caller_map_value_to_typed_kernel_object,calc_global_load_tick,tsc-early,tsc
+11-load,1,collapsed,135,153,-22,0,1000000,0,0,stale_operation_id,,tsc,tsc
+11-load,1,relocated,135,153,-13,297,1000000,0,0,caller_map_value_to_typed_kernel_object,update_rq_avg_idle,tsc,tsc
