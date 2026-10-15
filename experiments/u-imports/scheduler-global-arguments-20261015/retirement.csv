@@ -1,0 +1,2 @@
+build,members_checked,bytes_deleted,archive,archive_sha256,archive_bytes,retained_image,retained_image_sha256,raw_deleted,borrowed_paths_deleted
+.build/u-scheduler-global-arguments-20261015,914,291374189,results/u-scheduler-global-arguments-20261015/final-build.tar.gz,49a6299d358789373720ba6f75a6e6846b0f6c47130a011ccb1134c2c2e67d29,143680046,.build/u-scheduler-image-storage-20261015/image/arch/x86/boot/bzImage,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d,False,False
