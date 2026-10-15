@@ -5,6 +5,7 @@
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/InstrTypes.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Linker/Linker.h"
@@ -66,6 +67,66 @@ bool sameABI(Function &a,Function &b) {
     if(!sameAttributes(a.getAttributes().getParamAttrs(i),b.getAttributes().getParamAttrs(i)))return false;
   return true;
 }
+// Opaque LLVM pointers encode neither record layout nor qualifiers. Reusing a
+// private symbol therefore also requires its complete original C type graph.
+// Unknown debug descriptions refuse rather than becoming layout equivalence.
+struct SourceTypes {
+  std::set<std::pair<Metadata *,Metadata *>> seen;
+  bool equal(Metadata *a,Metadata *b) {
+    if(a==b && (!a || (!isa<DIType>(a) && !isa<MDTuple>(a))))return true;
+    if(!a || !b || a->getMetadataID()!=b->getMetadataID())return false;
+    if(!seen.insert({a,b}).second)return true;
+    if(auto *x=dyn_cast<MDString>(a))return x->getString()==cast<MDString>(b)->getString();
+    if(auto *x=dyn_cast<ConstantAsMetadata>(a)) {
+      auto *u=dyn_cast<ConstantInt>(x->getValue());
+      auto *v=dyn_cast<ConstantInt>(cast<ConstantAsMetadata>(b)->getValue());
+      return u && v && u->getValue()==v->getValue();
+    }
+    if(auto *x=dyn_cast<MDTuple>(a)) {
+      auto *y=cast<MDTuple>(b);if(x->getNumOperands()!=y->getNumOperands())return false;
+      for(unsigned i=0;i<x->getNumOperands();++i)if(!equal(x->getOperand(i),y->getOperand(i)))return false;
+      return true;
+    }
+    if(auto *x=dyn_cast<DIType>(a)) {
+      auto *y=cast<DIType>(b);
+      if(x->getTag()!=y->getTag() || x->getName()!=y->getName() || x->getSizeInBits()!=y->getSizeInBits() ||
+          x->getAlignInBits()!=y->getAlignInBits() || x->getOffsetInBits()!=y->getOffsetInBits() ||
+          x->getFlags()!=y->getFlags())return false;
+      if(auto *u=dyn_cast<DIBasicType>(x))return u->getEncoding()==cast<DIBasicType>(y)->getEncoding();
+      if(auto *u=dyn_cast<DIDerivedType>(x)) {
+        auto *v=cast<DIDerivedType>(y);
+        return u->getDWARFAddressSpace()==v->getDWARFAddressSpace() &&
+          equal(u->getBaseType(),v->getBaseType()) && equal(u->getExtraData(),v->getExtraData()) &&
+          equal(u->getRawAnnotations(),v->getRawAnnotations());
+      }
+      if(auto *u=dyn_cast<DICompositeType>(x)) {
+        auto *v=cast<DICompositeType>(y);
+        if(u->getIdentifier()!=v->getIdentifier() || u->getRuntimeLang()!=v->getRuntimeLang() ||
+            u->getRawVTableHolder() || v->getRawVTableHolder() || u->getRawDataLocation() ||
+            v->getRawDataLocation() || u->getRawAssociated() || v->getRawAssociated() ||
+            u->getRawAllocated() || v->getRawAllocated() || u->getRawRank() || v->getRawRank() ||
+            !u->getTemplateParams().empty() || !v->getTemplateParams().empty())return false;
+        return equal(u->getBaseType(),v->getBaseType()) && equal(u->getRawElements(),v->getRawElements()) &&
+          equal(u->getRawAnnotations(),v->getRawAnnotations());
+      }
+      if(auto *u=dyn_cast<DISubroutineType>(x)) {
+        auto *v=cast<DISubroutineType>(y);
+        return u->getCC()==v->getCC() && equal(u->getRawTypeArray(),v->getRawTypeArray());
+      }
+      return false;
+    }
+    if(auto *x=dyn_cast<DIEnumerator>(a)) {
+      auto *y=cast<DIEnumerator>(b);
+      return x->getName()==y->getName() && x->getValue()==y->getValue() && x->isUnsigned()==y->isUnsigned();
+    }
+    if(auto *x=dyn_cast<DISubrange>(a)) {
+      auto *y=cast<DISubrange>(b);
+      return equal(x->getRawCountNode(),y->getRawCountNode()) && equal(x->getRawLowerBound(),y->getRawLowerBound()) &&
+        equal(x->getRawUpperBound(),y->getRawUpperBound()) && equal(x->getRawStride(),y->getRawStride());
+    }
+    return false;
+  }
+};
 std::string filePath(DIFile *file) {
   if(!file)return {};
   SmallString<256> path(file->getFilename());
@@ -106,10 +167,14 @@ int main(int argc,char **argv) {
       auto *original=base->getFunction(f->getName());
       if(!original)refuse(f->getName(),"callee absent from owning native unit");
       else if(original->isDeclaration()!=f->isDeclaration())refuse(f->getName(),"callee definition availability differs");
+      else if(f->isDeclaration())refuse(f->getName(),"callee body and complete source prototype are unavailable");
       else if(!sameABI(*original,*f))refuse(f->getName(),"callee physical ABI or attributes differ");
       else if(original->getLinkage()!=f->getLinkage())refuse(f->getName(),"callee linkage differs");
       else if(!f->isDeclaration() && !sameOrigin(*original,*f))
         refuse(f->getName(),"callee owning unit or source definition differs or is unavailable");
+      else if(!f->isDeclaration() && (!original->getSubprogram()->getType() || !f->getSubprogram()->getType() ||
+          !SourceTypes().equal(original->getSubprogram()->getType(),f->getSubprogram()->getType())))
+        refuse(f->getName(),"callee complete source prototype differs or is unsupported");
       else dependencies.insert(original);
       return;
     }
@@ -129,8 +194,12 @@ int main(int argc,char **argv) {
         f->getCallingConv()!=CallingConv::C || f->hasFnAttribute(Attribute::Naked)) {
       refuse(name,"no strong generated C definition");continue;
     }
-    for(auto &i:instructions(f))for(auto &operand:i.operands())
-      if(auto *constant=dyn_cast<Constant>(operand))inspect(inspect,constant);
+    for(auto &i:instructions(f)) {
+      if(auto *call=dyn_cast<CallBase>(&i);call && call->isInlineAsm())
+        refuse(name,"inline assembly requires its original owning unit");
+      for(auto &operand:i.operands())
+        if(auto *constant=dyn_cast<Constant>(operand))inspect(inspect,constant);
+    }
     if(f->hasPersonalityFn() || f->hasPrefixData() || f->hasPrologueData())refuse(name,"extra function data requires owning-unit identity");
   }
   if(!reasons.empty()) {

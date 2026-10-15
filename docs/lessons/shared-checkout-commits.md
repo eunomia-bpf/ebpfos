@@ -430,3 +430,5 @@ repeats the CSV boundary: default CRLF stops the guarded staged check before
 commit. The retained extractor now requests LF; parsed cells remain identical.
 Raw `results/sc-reference-finalize-20261015/publication-preflight-crlf.json.gz`
 and `csv-format-diagnostic.json.gz` retain the refusal. Foreign staging stays.
+
+The native-provider follow-up (`results/p-native-provider-merge-20261015/typed-publication-failure.json.gz`) hit an outdated ownership assertion: its expected list included unchanged report files. The private-index guard created no commit and preserved the shared index/work. A shell wrapper nevertheless attempted the dependent push (reported “Everything up-to-date”) and then failed to read the absent commit receipt. The retry compares actual changed path hashes and runs publication, receipt checks and push sequentially with checked subprocess return codes. No source or measurement gain is assigned to that failed publication.

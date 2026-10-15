@@ -15,3 +15,9 @@ weak-provider,1
 fastcc-provider,1
 repeated-export,2
 unavailable-source-origin,1
+declaration-only,1
+assembly-unit-identity,1
+record-layout,1
+record-name,1
+record-field-name,1
+record-qualifier,1

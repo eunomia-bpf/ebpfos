@@ -103,5 +103,60 @@ control('weak-provider',target,target+export.replace('define i64 @exported','def
 control('fastcc-provider',target,target+export.replace('define i64 @exported','define fastcc i64 @exported'))
 control('repeated-export',target,target+export,'exported\nexported\n')
 control('unavailable-source-origin',target,target+export)
+control('declaration-only','declare fastcc i64 @target(i64)\n','declare fastcc i64 @target(i64)\n'+export)
+control('assembly-unit-identity',target,'define i64 @exported(i64 %v) { call void asm sideeffect "nop", ""()\n ret i64 %v }\n')
+(w/'record-unit.c').write_text(r'''
+#include <stdint.h>
+#ifndef FIELD
+#define FIELD uint64_t
+#endif
+#ifndef NAME
+#define NAME node
+#endif
+#ifndef MEMBER
+#define MEMBER value
+#endif
+#ifndef QUALIFIER
+#define QUALIFIER
+#endif
+struct NAME { FIELD MEMBER; struct NAME *next; };
+static uint64_t record_target(QUALIFIER struct NAME *p) {
+ ((struct NAME *)p)->MEMBER+=1;return p->MEMBER;
+}
+uint64_t record_oracle(struct NAME *p) {return record_target(p);}
+#ifdef PROVIDERS
+uint64_t record_export(struct NAME *p) {return record_target(p);}
+#endif
+''')
+(w/'record.names').write_text('record_export\n')
+for label,flags in [('record-base',[]),('record-provider',['-DPROVIDERS']),
+        ('record-layout',['-DPROVIDERS','-DFIELD=uint32_t']),
+        ('record-name',['-DPROVIDERS','-DNAME=other_node']),
+        ('record-field-name',['-DPROVIDERS','-DMEMBER=other_field']),
+        ('record-qualifier',['-DPROVIDERS','-DQUALIFIER=const'])]:
+    run('compile-'+label,['clang-18','-O2','-g','-fno-inline','-emit-llvm','-c',*flags,w/'record-unit.c','-o',w/(label+'.bc')])
+    if label=='record-base':continue
+    failure=label!='record-provider'
+    result=json.loads(run(label,[a.tool,w/'record-base.bc',w/(label+'.bc'),w/'record.names',w/(label+'-merged.bc')],1 if failure else 0))
+    if failure:
+        assert result['imported']==0 and any('complete source prototype' in x['reason'] for x in result['refused'])
+        controls.append({'control':label,'refused':len(result['refused'])})
+    else:assert result['imported']==1 and not result['refused']
+# Reuse the family rather than making a per-provider fixture. The recursive
+# pointer record now also crosses an imported original source prototype.
+driver=driver.replace('extern void reset_state(void);',r'''
+extern void reset_state(void);
+struct node { uint64_t value; struct node *next; };
+extern uint64_t record_oracle(struct node *),record_export(struct node *);
+''').replace('digest^=actual.a+actual.b;',r'''
+struct node original={random,0}, transformed={random,0};
+original.next=&original;transformed.next=&transformed;
+uint64_t pointer_expected=record_oracle(&original),pointer_actual=record_export(&transformed);
+if(pointer_expected!=pointer_actual || original.value!=transformed.value || transformed.next!=&transformed)return 4;
+digest^=actual.a+actual.b+pointer_actual;
+''')
+(w/'driver.c').write_text(driver)
+run('complete-native-link',['clang-18','-O2','-static',w/'driver.c',w/'merged.bc',w/'record-provider-merged.bc','-o',w/'native-merge-family'])
+run('complete-host-diagnostic',[w/'native-merge-family'])
 (w/'controls.json').write_text(json.dumps(controls,indent=2)+'\n')
-print(f'exports=2 controls={len(controls)} host_diagnostic_only=1')
+print(f'exports=3 controls={len(controls)} host_diagnostic_only=1')
