@@ -1,0 +1,14 @@
+id,function,before_rc,after_rc,before_unbound,after_unbound,removed_instances,advanced,newly_admitted,lost_admissions,remaining_symbols
+4320,__schedule,-6,-6,5,4,1,0,0,0,__sched_class_highest;__sched_class_lowest;init_mm;init_top_pgt
+4419,init_idle,-6,0,1,0,1,1,0,0,
+4108,trace_raw_output_sched_switch,-6,-6,1,1,0,0,0,0,trace_raw_output_sched_switch.__flags
+4329,sched_show_task,-6,-6,1,1,0,0,0,0,task_index_to_char.state_char.7835
+4415,preempt_model_str,-6,-6,1,1,0,0,0,0,preempt_model_str.buf
+4422,set_rq_online,-6,-6,2,2,0,0,0,0,__sched_class_highest;__sched_class_lowest
+4423,set_rq_offline,-6,-6,2,2,0,0,0,0,__sched_class_highest;__sched_class_lowest
+4431,in_sched_functions,-6,-6,4,4,0,0,0,0,__lock_text_end;__lock_text_start;__sched_text_end;__sched_text_start
+4562,cpu_in_idle,-6,-6,2,2,0,0,0,0,__cpuidle_text_end;__cpuidle_text_start
+4667,replenish_dl_entity,-6,-6,1,1,0,0,0,0,replenish_dl_entity.__already_done
+4849,sched_clock_init_late,-6,-6,1,1,0,0,0,0,__sched_clock_stable_early
+4853,clear_sched_clock_stable,-6,-6,1,1,0,0,0,0,__sched_clock_stable_early
+4870,resched_latency_warn,-6,-6,1,1,0,0,0,0,resched_latency_warn.latency_check_ratelimit

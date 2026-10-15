@@ -1,0 +1,11 @@
+role,path,bytes,sha256
+image ELF,.build/u-storage-aliases-20261015/arrays/image/vmlinux,73811408,d506a4cc388885d7296f977c9d5f6531da8a0fadf8a2f37d6e06c8627a14e0ef
+image boot,.build/u-storage-aliases-20261015/arrays/image/arch/x86/boot/bzImage,3118080,e10c2363fe9dcbb5fb66afe37779d1dc79a7ad783ec789da8c50658bf885df08
+source layout before,.build/u-storage-aliases-20261015/arrays/btf_object_layout-before.h,5487,2e94ea6bdc909121606f501c452261b43bcccb8693b92aafe45791eb5dd500fd
+source layout after,.build/u-storage-aliases-20261015/arrays/source/tools/componentizer/btf_object_layout.h,7369,ff1c9aeade3523b213c8dda3ac50a871520f237cd844882a38ff83a5842d0a7a
+before storage plugin,.build/u-storage-aliases-20261015/arrays/kernel-globals-before.so,287576,328fdae97146692297dd7b68df4b4da204fe4afc5721cd0ebc41c2576887f250
+after storage plugin,.build/u-storage-aliases-20261015/arrays/kernel-globals-final.so,291824,25b9281d4052cfe10752f0994c1a7f9bd806dfdee1745fa42221ea5f053d9bcb
+field tool,.build/u-storage-aliases-20261015/arrays/toolkit/field-tool,2259024,1fc5f706e8bc933741e1e9e1130a22b229fc1ec7d660fcc931403fba7cb78378
+loader,.build/u-storage-aliases-20261015/arrays/toolkit/loader,3614512,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+driver,.build/u-storage-aliases-20261015/arrays/toolkit/driver,2162344,0b7068551d42be6abe42dd081192a867964b9b6330c7223cde33c112b6e0e93f
+loop checks,.build/u-storage-aliases-20261015/arrays/toolkit/loop-counts-final.so,985176,839eedc4db4402f2dca99bdef0a8bc68dbde32441cc86faefd82a0648518ce65

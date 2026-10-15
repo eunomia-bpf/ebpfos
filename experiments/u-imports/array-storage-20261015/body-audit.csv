@@ -1,0 +1,8 @@
+id,function,arm,selected_original_bodies,outside_original_bodies,undefined_inside_callees
+4397,nr_running,before,1,0,
+4397,nr_running,after,1,0,
+4565,init_rt_rq,before,1,0,
+4565,init_rt_rq,after,1,0,
+4607,init_sched_rt_class,before,1,0,
+4607,init_sched_rt_class,after,1,0,
+4419,init_idle,after,1,0,set_cpus_allowed_common

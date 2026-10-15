@@ -74,13 +74,48 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
   }
   if (btf_is_array(native)) {
     auto *array=dyn_cast<DICompositeType>(source);
-    if (!array || tag!=dwarf::DW_TAG_array_type || array->getElements().size()!=1)return false;
-    auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
-    auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
-    bool flexible=count && count->getValue().isAllOnes() && !source->getSizeInBits() && !btf_array(native)->nelems;
-    return count && (flexible || (count->getValue().isIntN(32) &&
-        count->getZExtValue()==btf_array(native)->nelems)) &&
-        objectParameterLayout(types,btf_array(native)->type,array->getBaseType(),pointerTarget,false,visited);
+    if (!array || tag!=dwarf::DW_TAG_array_type)return false;
+    if (array->getElements().size()==1) {
+      auto *range=dyn_cast_or_null<DISubrange>(array->getElements()[0]);
+      auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+      bool flexible=count && count->getValue().isAllOnes() &&
+          !source->getSizeInBits() && !btf_array(native)->nelems;
+      if(count && (flexible || (count->getValue().isIntN(32) &&
+          count->getZExtValue()==btf_array(native)->nelems)))
+        return objectParameterLayout(types,btf_array(native)->type,array->getBaseType(),pointerTarget,false,visited);
+    }
+    // BTF coalesces C array dimensions. Clang describes them either as a
+    // subrange list or nested array types. Normalize only fixed, nonempty
+    // array layers; compare the complete leaf type with all qualifiers and
+    // pointer contracts still present. This changes no access or extent.
+    DIType *leaf=source;uint64_t sourceCount=1,nativeCount=1;
+    SmallPtrSet<DIType *,8> sourceArrays;
+    while(auto *layer=dyn_cast_or_null<DICompositeType>(leaf)) {
+      if(layer->getTag()!=dwarf::DW_TAG_array_type)break;
+      if(!sourceArrays.insert(layer).second || sourceArrays.size()>64 ||
+          layer->getElements().empty())return false;
+      for(auto *element:layer->getElements()) {
+        auto *range=dyn_cast_or_null<DISubrange>(element);
+        auto *count=range ? range->getCount().dyn_cast<ConstantInt *>():nullptr;
+        if(!count || count->getValue().getActiveBits()>64 ||
+            count->getValue().isNegative() || !count->getZExtValue() ||
+            __builtin_mul_overflow(sourceCount,count->getZExtValue(),&sourceCount))return false;
+      }
+      leaf=layer->getBaseType();
+    }
+    unsigned element=id;std::set<unsigned> nativeArrays;
+    while(auto *layer=types.image.type(element)) {
+      if(!btf_is_array(layer))break;
+      auto *shape=btf_array(layer);
+      if(!nativeArrays.insert(element).second || nativeArrays.size()>64 || !shape->nelems ||
+          __builtin_mul_overflow(nativeCount,uint64_t(shape->nelems),&nativeCount))return false;
+      element=shape->type;
+    }
+    int64_t bytes=btf__resolve_size(types.image.data,id);
+    if(array->getElements().size()>1 && (bytes<=0 ||
+        uint64_t(bytes)>UINT64_MAX/8 || array->getSizeInBits()!=uint64_t(bytes)*8))return false;
+    return sourceCount==nativeCount &&
+        objectParameterLayout(types,element,leaf,pointerTarget,false,visited);
   }
   if (btf_is_func_proto(native)) {
     auto *signature=dyn_cast<DISubroutineType>(source);

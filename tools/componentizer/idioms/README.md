@@ -47,6 +47,14 @@ Write declarations are generated against the selected image's actual storage
 ID. The [scheduler alias group](../../../experiments/u-imports/storage-aliases-20261015/analysis.md)
 checks every affected retained load object and preserves native function types.
 
+`btf_object_layout.h` also compares fixed C array dimensions in their Clang
+subrange-list, nested-debug and coalesced BTF forms. Checked multiplication
+preserves the complete extent; the leaf comparison retains element types,
+qualifiers and checked pointer contracts. Unknown dimensions and overflowing
+counts refuse, while existing single-dimension empty/flexible rules remain.
+The [scheduler array storage check](../../../experiments/u-imports/array-storage-20261015/analysis.md)
+records removed layout errors separately from later callee binding failures.
+
 `field_write_table.cpp` emits named source write sets and conservative
 whole-image pointer-field facts. `field_authority.c` binds those names to the
 final libbpf `func_info` order before `BPF_PROG_LOAD`; callees do not inherit
