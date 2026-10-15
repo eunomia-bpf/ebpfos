@@ -98,5 +98,6 @@ The two older allocator stops are unchanged and **not rechecked**:
 `pcpu_chunk_refresh_hint` has a scalar-only native `pcpu_chunk` pointee at
 **35**. The current open-boundary storage group takes priority. Handwritten
 safety annotations **+0, total 1**; test-only safety annotations +0. No
-whole-image batch was run. The sole U build is below 100 MB and will be
-archived and deleted after this result is pushed.
+whole-image batch was run. After evidence commit `a72d0fe95` reached `origin/main`, all compressed
+archives were hash-checked and the sole U build was deleted: **89,799,917
+bytes** retired. Raw evidence stays. [Retirement record](retirement.csv).
