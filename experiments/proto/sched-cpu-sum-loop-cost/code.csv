@@ -1,0 +1,13 @@
+form,function,jit_bytes,direct_call_sites,protected_read_range_guards,static_frame_operands,branch_sites
+compiled,nr_running,235,3,2,2,7
+compiled,nr_iowait,235,3,2,2,7
+compiled,nr_context_switches,240,3,2,2,7
+compiled,nr_iowait_cpu,88,1,1,0,3
+fused,nr_running,220,2,2,0,7
+fused,nr_iowait,220,2,2,0,7
+fused,nr_context_switches,224,2,2,0,7
+fused,nr_iowait_cpu,88,1,1,0,3
+inline,nr_running,306,1,2,0,11
+inline,nr_iowait,306,1,2,0,11
+inline,nr_context_switches,310,1,2,0,11
+inline,nr_iowait_cpu,88,1,1,0,3

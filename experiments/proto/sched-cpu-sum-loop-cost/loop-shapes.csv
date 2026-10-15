@@ -1,0 +1,13 @@
+form,function,pure_scalar_calls,per_cpu_pointer_helper_sites,native_source_calls,source_loops,inserted_null_checks,external_saved_loop_bytes,backend_spill_bytes,configured_bitmap_bits
+compiled,nr_context_switches,2,1,0,1,1,0,8,8
+compiled,nr_iowait,2,1,0,1,1,0,8,8
+compiled,nr_iowait_cpu,0,1,0,0,1,0,0,8
+compiled,nr_running,2,1,0,1,1,0,8,8
+fused,nr_context_switches,1,1,0,1,1,0,0,8
+fused,nr_iowait,1,1,0,1,1,0,0,8
+fused,nr_iowait_cpu,0,1,0,0,1,0,0,8
+fused,nr_running,1,1,0,1,1,0,0,8
+inline,nr_context_switches,0,1,0,1,1,0,0,8
+inline,nr_iowait,0,1,0,1,1,0,0,8
+inline,nr_iowait_cpu,0,1,0,0,1,0,0,8
+inline,nr_running,0,1,0,1,1,0,0,8

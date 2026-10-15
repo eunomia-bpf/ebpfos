@@ -1,0 +1,5 @@
+function,bit_scan_sites,direct_call_sites,instructions
+nr_context_switches,1,0,26
+nr_iowait,1,0,26
+nr_iowait_cpu,0,0,9
+nr_running,1,0,26

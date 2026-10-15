@@ -1,0 +1,5 @@
+slot,diagnostic_id,function,native_parameters,native_arg_names,compiled_parameters,result_bits,packet,source_unit
+0,0,nr_running,0,,0,32,0,4397
+1,1,nr_iowait,0,,0,32,0,4401
+2,2,nr_context_switches,0,,0,64,0,4399
+3,3,nr_iowait_cpu,1,cpu;,1,32,0,4400

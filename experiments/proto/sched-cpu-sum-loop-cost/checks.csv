@@ -1,0 +1,9 @@
+stage,matching_windows,timed_calls
+native,36096,405120
+compiled,36096,405120
+fused,36096,405120
+inline,36096,405120
+paired,35532,398790
+non_sleepable_entry_context,0,0
+eight_cpu_native,36096,405120
+eight_cpu_paired,35532,398790

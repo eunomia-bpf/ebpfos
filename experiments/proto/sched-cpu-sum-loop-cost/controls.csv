@@ -1,0 +1,10 @@
+control,passed
+original_three_pairs,1
+effectful_function_refuses,1
+throwing_function_refuses,1
+possibly_nonterminating_refuses,1
+different_increment_refuses,1
+different_expression_refuses,1
+different_overflow_flags_refuse,1
+wide_intermediate_refuses,1
+different_arguments_refuse,1

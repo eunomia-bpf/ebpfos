@@ -1,0 +1,16 @@
+path,bytes,sha256
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/component-final.bc,17556464,5ad8679ca7116acb6a23e7974080113c030c20a6f390a3d4fd62c81c989ffd78
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/component.o,8020864,7e3b4412eab3f2ae2212d97695a1fe5e639c0e4854a3d2f68fde2bb81f6b922a
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/fields.tsv,1723,2c84125561942c5d91a25f383b80029566f00bca68028d526f389fc87b500dcc
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/fused.bc,17556336,f95345819cd7256847d184e1832a16009925d5b42ddea18be6f2c3c8a068d482
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/fused.o,8020760,0074cf9be1e2051408d0af8e46c5fe37797eed4875359fcd32ddae491908a47f
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/inline.bc,17557264,fcdaa791e069db4f73ac0f885ff03ecfba37dc28b6f273cdb94fb3e4d96393c1
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/inline.o,8022152,58cae42d66fc696d7301f3b5fc133762ba45310225edd65939fee638c302299b
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/clean.bc,17556336,b967eb78e18230c0e0497cf83e10ba2e021f3c467d876ced4f8a49d269d7bf61
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/clean.o,8020864,7e3b4412eab3f2ae2212d97695a1fe5e639c0e4854a3d2f68fde2bb81f6b922a
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/control,5234944,aa81c55226ff0386982981d6df382a6b7f038309dc00a24ead42845ade6be867
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/paired,5239328,8eec28d447de3d78c6b9e8d55013751e90627ee38d857131eda8c796a8bf79f3
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/context,5217224,51972ed5be6cedaa82804f2a882a2066933c1f15b37254d1008167dbdda6ac35
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/builtin.o,18120,bf7c5d6bc00afd93a93e7058a334ca25ec9396f78a1f80c8423f0fcb80662c71
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/measurement-image-01/vmlinux,72182944,45cb7140df6132e2305f095a74c99d0468b1ad368bfd5c149da155aa9e4dda23
+results/proto-sched-cpu-sum-loop-cost-20261015-01/work/measurement-image-01/arch/x86/boot/bzImage,3376128,68955f1119edbd34e524d8bbdf8eb0a579b2dea62323f0d638c475ddd9ac1dda

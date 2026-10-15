@@ -1,0 +1,3 @@
+phase,result,reason,source_calls
+host_selection,1,llvm-extract requested nonexistent entry name; retried four actual roots,0
+host_shape_scan,-6,void pure function has no return value; use dyn_cast_or_null; all later forms rebuilt,0

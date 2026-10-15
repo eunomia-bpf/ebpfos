@@ -1,0 +1,8 @@
+source,execution_source,source_sha256,final_source_matches
+carrier.c,results/proto-sched-cpu-sum-loop-cost-20261015-01/image-build-01/carrier.c.gz,efde3785a5031db1ca2679f9167641442c90a85f935351688aab21b74b106afb,1
+abi.h,results/proto-sched-cpu-sum-loop-cost-20261015-01/image-build-01/abi.h.gz,5657c1ceeef3066391df863e257321cb237d6674e23caea22ddac2bebd4b860b,1
+shape.cpp,results/proto-sched-cpu-sum-loop-cost-20261015-01/attempts/04-variants/shape.cpp.gz,0b50fdb47903c63f5fb6ca4902cf0fce930bc89de6f21afc58f08c59628f122b,1
+inspect.cpp,results/proto-sched-cpu-sum-loop-cost-20261015-01/attempts/04-variants/inspect.cpp.gz,fc219907a1b6f807e30ba0b89a6dd980ca4e74f9dfc5354b132efdfaf62d050a,1
+control.cpp,results/proto-sched-cpu-sum-loop-cost-20261015-01/attempts/04-variants/control.cpp.gz,881cd9743d7ef1284d8fcc7cc2bdebc2cf030bc26210e4df79f787758c1efa89,1
+paired.cpp,results/proto-sched-cpu-sum-loop-cost-20261015-01/attempts/04-variants/paired.cpp.gz,21231bc5ea28734848b0379750dd8f2cc2007d66b8f9d09c0bbb25cfcc88aced,1
+context.cpp,results/proto-sched-cpu-sum-loop-cost-20261015-01/attempts/04-variants/context.cpp.gz,147cc10bbacb5dbfda79a9aebf441617a88d270be6f7f521e5083c263c3bd5f2,1

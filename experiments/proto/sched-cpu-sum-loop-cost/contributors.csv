@@ -1,0 +1,6 @@
+measured_rank,contributor,scope,evidence,whole_106_inventory,limit
+1,duplicate arithmetic plus call and spill,three measured loop roots,sharing removes one bit-index call per iteration and 8-byte spills; four-CPU paired savings10.9-14.7ns,7 spilling roots become4,combined effect; no separate nanoseconds for arithmetic/call/spill
+2,remaining pure arithmetic call,three measured loop roots,inlining removes another call per iteration; four-CPU paired savings2.2-5.0ns,exactly3 root bytecodes change,larger JIT and proof; no further spill removed
+,inserted checks and per-CPU address lookup,four measured roots,NULL/address checks retained; unchanged leaf excess3.1ns; software bit scan remains,27 roots with named NULL checks unchanged,remaining combined cost not isolated or additive
+,native source calls,whole106,none in measured4; all3 native-call roots remain untimed,double_rq_lock;raw_spin_rq_lock_nested;raw_spin_rq_trylock,no set-wide timing rank
+,external saved loop state,whole106 and historical other cohort,no external continuation in these3 loops; original8-byte slots are backend spills,4 root loops; historical CPUpri grouping is different object,no complete weighted set rank

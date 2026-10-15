@@ -1,0 +1,4 @@
+function,mask,source_field,percpu_area_field_offset,bitmap_bits,original_loop_phis,existing_exit,external_saved_bytes,per_cpu_pointer_helper,null_failure_retained
+nr_running,__cpu_online_mask,runqueues.nr_running,155776,8,scan_position;sum;iteration,empty remaining word or (next_position OR next_iteration)>7,0,153,1
+nr_iowait,__cpu_possible_mask,runqueues.nr_iowait.counter,158712,8,scan_position;sum;iteration,empty remaining word or (next_position OR next_iteration)>7,0,153,1
+nr_context_switches,__cpu_possible_mask,runqueues.nr_switches,155840,8,scan_position;sum;iteration,empty remaining word or (next_position OR next_iteration)>7,0,153,1
