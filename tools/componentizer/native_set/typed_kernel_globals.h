@@ -6,10 +6,84 @@
 #include "read_globals.h"
 #include "static_data_identity.h"
 #include "llvm/IR/DebugInfo.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Support/JSON.h"
 
 namespace ebpfos::native_set {
+// Anonymous immutable byte strings have no C variable identity. LLVM's
+// global unnamed-address promise permits their private constant storage.
+// Named variables, mutable data and instruction-capture cells do not qualify.
+inline bool anonymousKernelConstant(llvm::GlobalVariable &global) {
+  using namespace llvm;
+  if(!global.isConstant() || !global.hasGlobalUnnamedAddr() ||
+      !global.hasInitializer())return false;
+  auto *array=dyn_cast<ArrayType>(global.getValueType());
+  if(!array || !array->getElementType()->isIntegerTy(8) ||
+      !isa<ConstantDataArray>(global.getInitializer()))return false;
+  SmallVector<DIGlobalVariableExpression *,2> source;
+  ebpfos::sourceGlobalDebug(global,source);
+  return llvm::all_of(source,[](auto *description) {
+    return description->getVariable()->getName().empty() &&
+        description->getExpression()->getNumElements()==0;
+  });
+}
+
+// Publication cannot turn a Linux allocation into private program state.
+// Follow executable operands and every live initializer, excluding debug
+// witnesses. Unknown source assembly prevents proving that any source object
+// is dead, so that case remains an explicit compiler refusal.
+struct KernelStorageUses {
+  llvm::SmallPtrSet<llvm::Constant *,32> live;
+  bool opaque=false;
+};
+inline KernelStorageUses kernelStorageUses(llvm::Module &module) {
+  using namespace llvm;
+  KernelStorageUses uses;uses.opaque=!module.getModuleInlineAsm().empty();
+  SmallVector<Constant *,32> pending;
+  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
+    if(isa<DbgInfoIntrinsic>(instruction))continue;
+    if(auto *call=dyn_cast<CallBase>(&instruction))
+      if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
+        uses.opaque |= !assembly->getAsmString().empty() && !ebpfos::koperationFunction(instruction);
+    for(Value *operand:instruction.operands())
+      if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
+  }
+  while(!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!uses.live.insert(value).second)continue;
+    if(auto *alias=dyn_cast<GlobalAlias>(value))pending.push_back(alias->getAliasee());
+    else if(auto *global=dyn_cast<GlobalVariable>(value)) {
+      if(global->hasInitializer())pending.push_back(global->getInitializer());
+    } else if(!isa<GlobalValue>(value))
+      for(Value *operand:value->operands())
+        if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
+  }
+  return uses;
+}
+inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
+  using namespace llvm;
+  auto uses=kernelStorageUses(module);
+  json::Array failures;
+  for(GlobalVariable &global:module.globals()) {
+    if(global.getSection()==".ksyms" || global.getSection()==".maps" ||
+        anonymousKernelConstant(global))continue;
+    SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
+    if(!uses.live.contains(&global) && (!uses.opaque || source.empty()))continue;
+    failures.push_back(json::Object{{"symbol",global.getName().str()},
+        {"status","live allocation is not bound to kernel storage"}});
+  }
+  return failures;
+}
+
+inline bool hasKernelStorageViews(const ebpfos::BTF &image) {
+  if(!image.data)return false;
+  for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
+    auto *variable=image.type(id);
+    if(btf_is_var(variable) && globalStorageValue(image.data,variable->type))return true;
+  }
+  return false;
+}
+
 // Binding storage is independent of its consumers. The original allocation,
 // complete physical/source layout and lifetime must match; the ordinary
 // verifier then checks every access, pointer store and native call. No loaded
@@ -93,7 +167,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       if(!view || !descriptions.supported)refusal="unsupported storage description";
     }
     if(!refusal.empty()) {
-      rows.push_back(json::Object{{"symbol",global.getName()},{"status",refusal}});continue;
+      rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});continue;
     }
     GlobalVariable *bound=&global;
     if(view) {
@@ -124,7 +198,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     bound->setSection(".ksyms");bound->setDSOLocal(false);
     bound->setVisibility(GlobalValue::DefaultVisibility);
     bound->setComdat(nullptr);bound->setUnnamedAddr(GlobalValue::UnnamedAddr::None);
-    rows.push_back(json::Object{{"symbol",bound->getName()},{"status","typed kernel symbol"},
+    rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
   }
   debug.finalize();
@@ -141,29 +215,11 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   // left behind by binding one must not become a private Linux object in the
   // BPF ELF. Retain its compiler evidence, while following every executable
   // operand and the initializer graph of every still-live allocation.
-  bool opaque=!module.getModuleInlineAsm().empty();
-  SmallVector<Constant *,32> pending;
-  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
-    if(isa<DbgInfoIntrinsic>(instruction))continue;
-    if(auto *call=dyn_cast<CallBase>(&instruction))
-      if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-        opaque |= !assembly->getAsmString().empty() && !ebpfos::koperationFunction(instruction);
-    for(Value *operand:instruction.operands())
-      if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
-  }
-  if(!opaque) {
-    SmallPtrSet<Constant *,32> live;
-    while(!pending.empty()) {
-      auto *value=pending.pop_back_val();if(!live.insert(value).second)continue;
-      if(auto *global=dyn_cast<GlobalVariable>(value)) {
-        if(global->hasInitializer())pending.push_back(global->getInitializer());
-      } else if(!isa<GlobalValue>(value))
-        for(Value *operand:value->operands())
-          if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
-    }
+  auto uses=kernelStorageUses(module);
+  if(!uses.opaque) {
     for(GlobalVariable &global:module.globals()) {
       SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
-      if(source.empty() || live.contains(&global) || !global.hasInitializer() ||
+      if(source.empty() || uses.live.contains(&global) || !global.hasInitializer() ||
           global.hasAvailableExternallyLinkage() ||
           global.getSection()==".maps" || global.getSection()==".ksyms" ||
           !ebpfos::initializerWitnessEligible(global))continue;
@@ -174,7 +230,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         global.setMetadata("ebpfos.source.global.debug",MDNode::get(module.getContext(),retained));
         global.eraseMetadata(LLVMContext::MD_dbg);
       }
-      rows.push_back(json::Object{{"symbol",global.getName()},{"status","source initializer only"}});
+      rows.push_back(json::Object{{"symbol",global.getName().str()},{"status","source initializer only"}});
     }
   }
   return rows;

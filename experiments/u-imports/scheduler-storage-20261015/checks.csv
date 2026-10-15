@@ -1,0 +1,12 @@
+check,count,result
+source_function_bodies,8,unchanged
+representations,5,passed
+layout_refusals,3,retained
+capture_cases,4,passed
+initializer_cases,5,passed
+strict_cases,13,passed
+plugin_cases,3,passed
+native_function_graphs,21868,unchanged
+reachable_type_pairs,41355,unchanged
+native_registry_entries,5798,registered
+guest_image_btf,1,identical

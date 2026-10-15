@@ -7,12 +7,14 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--tool',type=Path,required=True)
  p.add_argument('--encoder',type=Path,required=True);p.add_argument('--pahole',type=Path,required=True)
  p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--plugin',type=Path)
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);commands=[]
- def run(label,args):
+ def run(label,args,expected=0):
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,text=True)
   (a.out/(label+'.log')).write_text(r.stdout+r.stderr)
   commands.append(dict(argv=args,rc=r.returncode));(a.out/'commands.json').write_text(json.dumps(commands))
-  r.check_returncode();return r.stdout
+  assert (r.returncode!=0 if expected is None else r.returncode==expected),(label,r.returncode,r.stderr[-2000:])
+  return r.stdout
  schema='''typedef unsigned long word;
 struct node { word value; struct node *next; };
 union choice { word bits; struct node *pointer; };
@@ -55,6 +57,17 @@ void publish(struct node *p){head=p;}
      'scalar','pointer','array','overlay','write','constant','identity','publish'])
  assert json.loads(run('repeat',[a.tool.resolve(),a.out/'bound.bc',a.out/'image.btf',a.out/'repeat.bc']))==[]
  run('repeat-identical',['llvm-diff-18',a.out/'bound.bc',a.out/'repeat.bc'])
+ run('strict-native',[a.tool.resolve(),a.out/'source.bc',a.out/'image.btf',a.out/'strict.bc','--require-bound'])
+ run('strict-identical',['llvm-diff-18',a.out/'bound.bc',a.out/'strict.bc'])
+ if a.plugin:
+  run('plugin',['env','EBPFOS_TYPE_BTF='+str((a.out/'image.btf').resolve()),'opt-18',
+      '-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-kernel-globals,verify',
+      a.out/'source.bc','-o',a.out/'plugin.bc'])
+  run('plugin-identical',['llvm-diff-18',a.out/'bound.bc',a.out/'plugin.bc'])
+  run('legacy-image',['env','EBPFOS_TYPE_BTF='+str((a.out/'image.o').resolve()),'opt-18',
+      '-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-kernel-globals,verify',
+      a.out/'source.bc','-o',a.out/'legacy.bc'])
+  run('legacy-identical',['llvm-diff-18',a.out/'source.bc',a.out/'legacy.bc'])
  negative=[('width',lambda s:s.replace('word counter=999','unsigned counter=999'),'counter'),
            ('member',lambda s:s.replace('word value;','word different;').replace('head->value','head->different'),'item'),
            ('array-bound',lambda s:s.replace('table[4]={1,2,3,4}','table[3]={1,2,3}'),'table')]
@@ -83,14 +96,19 @@ word observe(void){return CAP->value;}
   target=symbol if accepted else name
   bound=next(x for x in result if x['symbol']==target)['status']=='typed kernel symbol'
   assert bound==accepted,result
+  run(label+'-strict',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',
+      a.out/(label+'-strict.bc'),'--require-bound'],expected=0 if accepted else 6)
  # Initializer cycles that become unreachable after native binding are source
  # evidence only. Live direct/initializer uses and opaque assembly keep them.
  for label,body,retired in [
      ('dead-cycle','return 3;',True),
      ('live-cycle','return cycle_a.value;',False),
      ('initializer-use','return cycle_root->value;',False),
+     ('alias-use','extern struct cycle cycle_alias __attribute__((alias("cycle_a"))); return cycle_alias.value;',False),
      ('opaque-assembly','__asm__ volatile("opaque");return 3;',False)]:
-  source='typedef unsigned long word;\nstruct cycle { word value; struct cycle *next; };\nextern struct cycle cycle_b;\nstruct cycle cycle_a={3,&cycle_b},cycle_b={5,&cycle_a};\nstruct cycle *cycle_root=&cycle_a;\nword observe(void){BODY}\n'.replace('BODY',body)
+  alias='extern struct cycle cycle_alias __attribute__((alias("cycle_a")));' if label=='alias-use'else ''
+  if alias:body=body.replace(alias,'')
+  source=('typedef unsigned long word;\nstruct cycle { word value; struct cycle *next; };\nextern struct cycle cycle_b;\nstruct cycle cycle_a={3,&cycle_b},cycle_b={5,&cycle_a};\nstruct cycle *cycle_root=&cycle_a;\n'+alias+'\nword observe(void){BODY}\n').replace('BODY',body)
   (a.out/(label+'.c')).write_text(source)
   run(label+'-cc',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',a.out/(label+'.c'),'-o',a.out/(label+'.bc')])
   result=json.loads(run(label+'-bind',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',a.out/(label+'-out.bc')]))
@@ -98,6 +116,23 @@ word observe(void){return CAP->value;}
   for symbol in ['cycle_a','cycle_b']:
    line=next(x for x in text.splitlines() if x.startswith('@'+symbol+' ='))
    assert ('available_externally' in line)==retired,(label,line,result)
+  run(label+'-strict',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',
+      a.out/(label+'-strict.bc'),'--require-bound'],expected=0 if retired else 6)
+ strict_cases=[('anonymous-string','unsigned long observe(unsigned long i){return "value"[i%5];}',True,True),
+     ('named-string','const char named[]="value"; const char *observe(void){return named;}',True,False),
+     ('missing-debug','unsigned long missing=7;unsigned long observe(void){return missing;}',False,False)]
+ for label,source,debug,accepted in strict_cases:
+  (a.out/(label+'.c')).write_text(source)
+  run(label+'-cc',['clang-18','-O0','-g'if debug else '-g0','-target','bpf','-emit-llvm','-c',
+      a.out/(label+'.c'),'-o',a.out/(label+'.bc')])
+  run(label+'-strict',[a.tool.resolve(),a.out/(label+'.bc'),a.out/'image.btf',
+      a.out/(label+'-out.bc'),'--require-bound'],expected=0 if accepted else 6)
+ if a.plugin:
+  run('plugin-refuses-private',['env','EBPFOS_TYPE_BTF='+str((a.out/'image.btf').resolve()),'opt-18',
+      '-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-native-kernel-globals,verify',
+      a.out/'missing-debug.bc','-disable-output'],expected=None)
+  assert 'live Linux allocation lacks real kernel storage' in (a.out/'plugin-refuses-private.log').read_text()
  print(json.dumps(dict(source_functions=8,representations=5,negative_layouts=3,
-     capture_cases=4,initializer_cases=4,source_operations_unchanged=True,repeat_identical=True,trust_tags_added=0)))
+     capture_cases=4,initializer_cases=5,strict_cases=13,plugin_cases=3 if a.plugin else 0,
+     source_operations_unchanged=True,repeat_identical=True,trust_tags_added=0)))
 if __name__=='__main__':main()
