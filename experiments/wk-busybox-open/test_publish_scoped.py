@@ -16,6 +16,26 @@ publisher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publisher)
 
 
+class SchedulerAdmissionKindsTests(unittest.TestCase):
+    def test_scope_and_own_body_evidence_separate_wrappers_from_logic(self):
+        names = ['__bpf_trace_sched', '__initstub__sched', 'scheduler_body',
+                 'scheduler_unchecked', '__bpf_trace_other_module']
+        before = [dict(function=n, own_body_verdict='not_checked', closure_complete=False) for n in names]
+        after = [dict(function=n, own_body_verdict='admitted', closure_complete=False) for n in names]
+        before[2]['own_body_verdict'] = 'admitted'
+        after[2]['own_body_verdict'] = 'rejected'
+        after[3].update(own_body_verdict='not_checked', compiled=True, admitted=True)
+        after[1]['closure_complete'] = True
+        result = {r['kind']: r for r in publisher.scheduler_admission_kinds(
+            before, after, set(names[:-1]))}
+        self.assertEqual(result['trace-forwarding wrappers']['functions'], 1)
+        self.assertEqual(result['trace-forwarding wrappers']['own_body_gains'], 1)
+        self.assertEqual(result['boot initstub wrappers']['closure_gains'], 1)
+        logic = result['scheduler logic and initialization']
+        self.assertEqual((logic['own_body_gains'], logic['own_body_losses']), (0, 1))
+        self.assertTrue(all(r['new_real_entry_credit'] == 0 for r in result.values()))
+
+
 class RootCompileCheckpointTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

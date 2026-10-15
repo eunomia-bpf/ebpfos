@@ -1,0 +1,5 @@
+function,version,native_distinct_inputs,compiled_distinct_inputs,common_inputs,failed_inputs,native_only,compiled_only,common_native_median_ns,common_compiled_median_ns,kind,scope
+__accumulate_pelt_segments,1,6685,7394,113,0,6572,7281,30.0,35.0,scalar_return,observed_same_input_cases
+__accumulate_pelt_segments,2,6685,7315,120,0,6565,7195,30.0,30.0,scalar_return,observed_same_input_cases
+arch_cpu_idle_exit,1,1,1,1,0,0,0,380,120,void_no_memory_effect,observed_same_input_cases
+arch_cpu_idle_exit,2,1,1,1,0,0,0,380,240,void_no_memory_effect,observed_same_input_cases

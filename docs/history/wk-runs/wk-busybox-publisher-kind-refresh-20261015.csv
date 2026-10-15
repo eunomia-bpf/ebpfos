@@ -1,0 +1,12 @@
+metric,value
+raw,results/wk-busybox-open-scope-20261015T181307Z
+old_publisher_pid,3632769
+new_publisher_pid,3652311
+compiler_pid,3632768
+compiler_revision,97ad2cdcb287dec14c055803e37de62044967110
+compiler_unchanged,True
+compiler_restarted,False
+result_pending,True
+root_checkpoint_pending,True
+host_publisher_sha256,eda9ae96b07f6ac36280dc4c8afe517ac98739dc1be6328560dd3cb8e164a5f9
+publisher_controls_passed,28

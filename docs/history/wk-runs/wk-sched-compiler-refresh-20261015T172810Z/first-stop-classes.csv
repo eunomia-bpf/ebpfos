@@ -1,0 +1,3 @@
+previous_phase,previous_cause,functions
+load_or_dependency,component_link: component unit source type mismatch: <symbol>,8
+load_or_dependency,dependency not compiled,4

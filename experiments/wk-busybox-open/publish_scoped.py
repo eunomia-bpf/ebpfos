@@ -233,6 +233,31 @@ def uncompiled_blockers(blockers, by_name):
     return sorted(result, key=lambda row: (-int(row['functions']), row['callee']))
 
 
+def scheduler_admission_kinds(previous, current, members):
+    """Split the actual scheduler intersection, keeping wrappers out of logic."""
+    before = {r['function']: r for r in previous}
+    after = {r['function']: r for r in current}
+    groups = {kind: [] for kind in ('trace-forwarding wrappers',
+              'boot initstub wrappers', 'scheduler logic and initialization')}
+    for name in before.keys() & members:
+        kind = ('trace-forwarding wrappers' if name.startswith('__bpf_trace_') else
+                'boot initstub wrappers' if name.startswith('__initstub__') else
+                'scheduler logic and initialization')
+        groups[kind].append(name)
+    rows = []
+    for kind, names in groups.items():
+        row = dict(kind=kind, functions=len(names))
+        for label in ('own_body', 'closure'):
+            def admitted(record):
+                return (record.get('own_body_verdict') == 'admitted' if label == 'own_body'
+                        else bool(record.get('closure_complete')))
+            row[label+'_gains'] = sum(not admitted(before[n]) and admitted(after[n]) for n in names)
+            row[label+'_losses'] = sum(admitted(before[n]) and not admitted(after[n]) for n in names)
+        row['new_real_entry_credit'] = 0
+        rows.append(row)
+    return rows
+
+
 def root_compile_rows(raw, names):
     """Capture the first fully joined root table; never read partial gzip output."""
     snapshot = raw / 'root-compile-checkpoint.json.gz'
@@ -467,6 +492,7 @@ The lowering/extraction compiler pin is `{identity['git']}`; the metadata-only i
 After this analysis and all CSV extracts are pushed, the result publisher retires generated raw objects/units and, when supplied, the complete scoped build tree. Compiler tools and snapshots are rebuildable from the committed pin; observer logs are compressed under `build-logs/`. Compressed per-function tables, KVM triplets, compiler diagnostics and shared P9 blobs remain. `{raw_name}/intermediate-retirement.json.gz` records completed retirement; a queued publication retains all intermediates until exact pushed evidence is available. It then queues this matching image, preparation list, per-function boundary and real eBPF support for the sole whole-image watcher's completed full-run boundary. `whole-image-refresh-request.json.gz` records that request; the active full run's inputs remain fixed.
 '''
     comparison_text = ''
+    scheduler_split = []
     if previous_scoped is not None:
         previous = read(previous_scoped / 'result.json.gz')
         delta, changed = cohort_comparison(previous['root_rows'], roots, root_data)
@@ -502,6 +528,19 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         comparison_text = ' Scoped cohort delta: ' + movement + '; differing inputs, no isolated attribution.'
         comparison_text += (' ' + status_summary(stop_counts, stop_classes) +
             f" [Classes/positions](../../{output.relative_to(ROOT)}/first-stop-classes.csv).")
+        membership = ROOT/'experiments/wk-module-cut/large-members.csv'
+        if membership.is_file():
+            with membership.open() as stream:
+                members = {r['function'] for r in csv.DictReader(stream) if r['module']=='kernel/sched'}
+            scheduler_split = scheduler_admission_kinds(previous['root_rows'], roots, members)
+            table(output/'scheduler-admission-kinds.csv', list(scheduler_split[0]), scheduler_split)
+            split_text = '; '.join(f"{r['kind']} {r['own_body_gains']} gained/{r['own_body_losses']} lost"
+                                   for r in scheduler_split)
+            analysis += ('\n[Scheduler subset gains/losses](scheduler-admission-kinds.csv): '+split_text+
+                '. Membership comes from the source module manifest; functions outside kernel/sched '
+                'are excluded even if their names resemble wrappers. Closure changes remain separate, '
+                'and admission adds no real-entry credit.\n')
+            comparison_text += ' Scheduler subset: '+split_text+'.'
         import importlib.util
         spec = importlib.util.spec_from_file_location('wk_regression_followup',
             ROOT/'experiments/wk-module-cut/regression_followup.py')
@@ -563,6 +602,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
             'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv',
             'busybox-145.md','busybox-145.csv','busybox-145-counts.csv',
             'regression-typed-inputs.csv','regression-typed-input-counts.csv']]
+    if scheduler_split:
+        selected.append(str((output/'scheduler-admission-kinds.csv').relative_to(ROOT)))
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
                  'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']

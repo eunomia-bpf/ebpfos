@@ -1,0 +1,7 @@
+artifact,path,bytes,sha256
+component,entry-component/component.o,9763856,799d64bbf8a3188325fd2769d0ffa839dff9f6b53be63f4efc4c8ff914c04bf5
+image,switch-image-03/arch/x86/boot/bzImage,3003392,e45dc6e9efbc219b5afebaa2833529ceecb3cbd7ad03b4b257ddfdc0fbc57397
+vmlinux,switch-image-03/vmlinux,68850744,c1695e98d0cbe7d24019032f8d8486bdddfc8737293e99bbe16ccadc8cb50316
+controller,entry-kvm-04-compiled/compiled-guest/fs/controller,6881488,62e2a475b2fefde7c551ec430f335b19ea2cedad53b3c48955661fc69d25335b
+manager,entry-kvm-04-compiled/compiled-guest/fs/manager.o,13944,e1071b9356b82d604fbd780385fa034654338301921d60ad0ae5ebe9a35caeb5
+observer,entry-kvm-04-compiled/compiled-guest/fs/observer.o,26944,37d5e8e9723541efaf72d58e8874b895ce0768256f2bebf910ebd60a24daf025

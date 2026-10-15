@@ -1,0 +1,15 @@
+# Scheduler module-cut completion
+
+**Latest real-entry execution is12/827 observed**, with110 entries active together in RT's separate object/image. Its newer instrumented median gaps are0–120 ns; activation-jump cost is unisolated. This module-cut admission measurement adds zero execution credit.
+
+The complete scheduler cut is **551 compiled /178 own-body admitted /82 closure-complete of827**. Against161029Z: **ten logic/init admission gains, zero losses, zero trace-forwarding or boot-wrapper gains**, and no closure change. [Named gains](named-gains.csv), [kind split](admission-gains-by-kind.csv), [counts/readback](completion.csv). The new bodies include accounting, deadline bandwidth, balancing, task creation and wait initialization; no generated trace wrapper supplies a gain.
+
+First stops are **10 newly admitted /12 advanced phase /0 regressed**. Eight advances pass a compiled-unit source-type mismatch; four pass an uncompiled-dependency stop. The81 other changed causes and112 changed instruction positions have unestablished direction. [Every first stop](first-stop-functions.csv), [classes](first-stop-classes.csv). Compiler, image and boundary changed together, so this comparison does not uniquely attribute a gain to one commit.
+
+All **489 matching-image KVM checks are fresh**. Independent readback hashes every loaded ELF against its physical receipt and SHA-checks **all178 admitted typed inputs**, none missing. The strict cut contains **zero outside original functions compiled or loaded as eBPF**; outside calls remain checked native kfuncs and internal dependencies need real bodies. The complete-triplet audit matches489 JSON/verifier/libbpf receipts. [Objects](object-audit.csv), [cut audit](module-cut-audit.csv), [typed inputs](sched-admitted-sources-01.csv).
+
+Remaining frontiers are outside native bindings166(P/V), uncompiled dependencies147(P/U/V/SC), unresolved indirect targets95(SC), typed-entry transport56(U/V), caller arguments41(P/V), and compiled-unit ABI transport34(P/SC). [Cause-first mechanisms and owners](failure-classes.csv), [overlapping callee ranking](blocking-callees.csv). These are missing compilation/checks or real verifier refusals as labelled; mechanisms are remaining obligations, not promised admission gains. No budget, verifier semantics, source-body substitution or KOperation changes supply a result.
+
+The frozen compiler isec8368481, image0f682802abb4, matching ELF9e943dc01729, four CPUs/4GiB and unchanged configuration/limits. Later U ordinary-input/storage and SC code-value fixes are queued for the already armed coalesced successor, after this result's publication and retirement. The full-image and new BusyBox runs continue independently.
+
+Raw `results/wk-sched-compiler-refresh-20261015T172810Z/sched/` retains the result, KVM triplets, physical/cut audit, admitted-source archive and regression manifest. Independent readback source/receipt are compressed in its `completion-readback/` child and start no compiler or guest. All admitted inputs and diagnostic manifests must be published before generated-unit retirement; the queued successor enforces that ordering.

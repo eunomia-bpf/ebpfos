@@ -1,0 +1,13 @@
+function,in_scheduler,in_canonical_BusyBox_trace,native_timing_available,publication_rendezvous_may_exercise
+__accumulate_pelt_segments,True,True,True,False
+arch_cpu_idle_exit,True,True,True,False
+avg_vruntime,True,True,True,False
+balance_stop,True,False,False,True
+calc_global_load,True,True,True,False
+calc_global_load_tick,True,True,True,False
+cputime_adjust,True,True,True,False
+get_rr_interval_fair,True,False,True,False
+sched_balance_trigger,True,True,True,False
+set_next_task_stop,True,False,False,True
+task_tick_stop,True,False,False,True
+vruntime_eligible,True,True,True,False

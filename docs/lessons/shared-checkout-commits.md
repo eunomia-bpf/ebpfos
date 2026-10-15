@@ -360,6 +360,8 @@ then the batched publisher rejects CRLF at the staged check. Normalize LF
 without changing parsed cells and re-submit the same publication phase.
 Its compressed original CSV and actual rejection remain beside the analysis.
 
+The [October15 RT entry readback and hash CSV](../history/wk-runs/wk-runtime-progress-20261015/entry-final-readback.md) repeats this with byte-exact copies of RT's published CRLF tables. The staged check stops the dependent WK commit. Keep the byte-exact originals compressed, normalize only the derived committed copies to LF, assert parsed-cell equality and record both hashes before resubmitting the same phase. The actual refusal and original reader/receipt remain under `results/wk-20261015T143402Z/rt-entry-final-readback/`; no primary RT data or foreign staging is changed.
+
 The [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
 finds six P paths staged before SC staging; its ownership assertion stops both
 staging and the dependent commit. Their publication clears the index before

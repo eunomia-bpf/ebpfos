@@ -1,0 +1,11 @@
+function,kind,previous_own_admitted,current_own_admitted,current_closure
+account_system_time,scheduler logic and initialization,False,True,False
+cpuset_cpumask_can_shrink,scheduler logic and initialization,False,True,False
+dl_bw_alloc,scheduler logic and initialization,False,True,False
+dl_bw_deactivate,scheduler logic and initialization,False,True,False
+dl_bw_free,scheduler logic and initialization,False,True,False
+need_active_balance,scheduler logic and initialization,False,True,False
+print_dl_stats,scheduler logic and initialization,False,True,False
+set_next_task_idle,scheduler logic and initialization,False,True,False
+task_fork_fair,scheduler logic and initialization,False,True,False
+wait_bit_init,scheduler logic and initialization,False,True,False
