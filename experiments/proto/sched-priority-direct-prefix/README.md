@@ -25,3 +25,7 @@ Raw evidence: `results/proto-sched-priority-direct-prefix-20261015-01/`.
 `run.py --out <path> --stage build|context|native|step|quad|memory|ssa32|ssa128|paired`
 records commands and source snapshots. Recovery requires the preceding derived
 artifacts; raw retention/removal is recorded separately when cleanup occurs.
+
+[Disk cleanup](cleanup.md) records removed predecessor raw archives. Existing
+current-run inputs remain available for active code inspection; fresh replay
+requires regenerating removed predecessor artifacts.

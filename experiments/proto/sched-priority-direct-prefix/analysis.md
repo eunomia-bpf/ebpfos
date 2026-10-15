@@ -108,3 +108,10 @@ U/V should retain the positive four-step composition and reject this prefix
 as a default. P should note the much larger proof work. RT can use the
 already-admitted grouped object; this prototype adds no activation or
 quiescence mechanism and makes no whole-set retirement claim.
+
+## Raw-output retirement
+
+After this measurement was pushed, older own raw outputs were deleted under
+the disk-emergency instruction. [Removal record](cleanup.md), [paths and
+pushed evidence](retirement.csv). The current run remains for active code
+inspection; predecessor recovery archives have been removed.
