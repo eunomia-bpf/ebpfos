@@ -370,6 +370,22 @@ checks, is generic and upstreamable, and changes no verifier budget.
 
 [Required typed native inputs/CSV](../../experiments/u-imports/native-trust-contracts-20261014/analysis.md) carry an unchanged formal’s unconditional native consumer requirement into checked global `arg:trusted` contracts and through global forwarders. [Source NULL contracts/CSV](../../experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md) retain `arg:nullable` when all uses are closed forwarding/NULL comparisons and every required non-null use has the source’s dominating non-null edge. Every caller supplies a matching trusted pointer or NULL; this is a checked precondition, not all-caller trust inference. Native synchronization annotations/calls remain unchanged and grant no context or lifetime. [Checked embedded inputs/CSV](../../experiments/u-imports/embedded-native-arguments-20261014/analysis.md) retain the complete enclosing description when the native consumer receives an ordinary embedded structure at a checked constant nonnegative byte offset. The source formal selects only its ordinary pointer description; RCU/per-CPU qualifiers remain separate. These are caller obligations, not inferred caller trust or stored-field lifetimes. At checked nullable calls, pointer selection uses branches and a private spill so code generation retains each existing capability. Address-only opaque inputs receive the actual native description; fields, qualified/optional native inputs and explicit contracts retain their checks. Kernel215e4ffe8 rejects nonzero scalar typed arguments and retains precision on NULL acceptance, correcting an observed invalid-caller execution; later invalid controls are load-only. The complete29-function group still gains0 with its untyped callers; original dput admits under a valid NULL test caller, and2,048 mixed NULL/current-task records match separate native Linux. Safety annotations+0/total1; actual caller, field/phase and modeled transfer proofs remain open.
 
+The [embedded-lock requirement comparison/CSVs](../../experiments/u-imports/native-forwarding-20261015/analysis.md)
+extends this allocation-requirement analysis through pointer-free union
+storage for scalar-only native consumers. Every union alternative must be
+pointer-free. This derives a stronger checked contract on the complete
+enclosing source object; it establishes no active arm, loaded-pointer fact or
+field permission. Original source layout, constant offset, native prototype
+and caller checks remain required. Typedef pointer spellings that reach the
+same exact unqualified BTF record identify one requirement; distinct enclosing
+record IDs remain ambiguous. Pointer-bearing consumers, pointer overlays,
+qualified members, arrays, padding and unresolved offsets remain excluded.
+The complete17-function ownership group gains0 admissions and loses0;
+add_wait_queue clears the lock argument check and reaches its nullable list
+reload. All17 source operations, complete machine bodies and writer tables
+match. Sixty-five host controls, three invalid caller refusals and512 separate
+native/BPF lock observations pass; source link phases remain open.
+
 [Global scalar maxima/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
 extend this same paired contract with `arg:max:N` on 32/64-bit integers:
 every ordinary caller proves the complete physical register lies in `0..N`,

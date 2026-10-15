@@ -1,0 +1,14 @@
+path,bytes,sha256
+.build/u-native-forwarding-20261015/types-before.so,8022248,46a8acfb6cfd196a62f21832268b0bb3b0e92c5dd06eae958a1f5dc685852aea
+.build/u-native-forwarding-20261015/types-after.so,8053144,430d09b0740b41cffaf0bbc4fa543dfdccbb207d949e0189aa9cc03a6db264be
+.build/u-native-forwarding-20261015/abi.so,1618888,c3a64739b7bcee112736fd0a9dc195fbdc1273028ec22371f295c74db8aa266c
+.build/u-native-forwarding-20261015/driver,3719688,98e518c5b204f43e73cc1c077fd03379da656f9955933c645c5c38aee3fa2179
+.build/u-native-forwarding-20261015/loader,3585704,66c9e08e11b7871beddf0895a3f338b51c3feffab9111a30c1ef9838dae8cf1b
+.build/u-native-forwarding-20261015/fixture-before.o,7176,5b6ed36f5c404324ccc16373f1f16071f6a3317251591ebad67f0671599699bd
+.build/u-native-forwarding-20261015/fixture-after.o,7136,7067027e3687d77d4955185c5250cdf1febb8755c72df9c50b34b9d53ed727e3
+.build/u-native-forwarding-20261015/execute,4825272,2a6299eb1ed013e1c0145194407fa5fb32402e6a37b090cd8d5e955f3c4661ca
+.build/u-native-forwarding-20261015/native-module/oracle.ko,358240,157b0c6b4a5da2126ae4f75303f83ee091c503d08aef14e9c946d7f0b31eeff1
+.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage,3097600,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+.build/p-native-next-layer-bulk-20261014/image/vmlinux,71791624,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,2314494,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage,12444672,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39

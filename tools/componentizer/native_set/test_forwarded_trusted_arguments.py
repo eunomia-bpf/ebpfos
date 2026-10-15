@@ -8,6 +8,14 @@ from test_abi_frame_types import btf_types
 NATIVE=r'''
 struct item { long value; struct item *next; };
 struct scalar { long value; };
+struct scalar_union { long prefix; union { struct scalar record; long bits; } storage; };
+typedef struct scalar_union scalar_union_t;
+struct pointer_union { union { struct item record; long words[2]; } storage; };
+struct scalar_pointer_union { union { struct scalar record; struct item *pointer; } storage; };
+long scalar_union_type(struct scalar_union *p) { return p->prefix; }
+long scalar_union_alias_type(scalar_union_t *p) { return p->prefix; }
+long pointer_union_type(struct pointer_union *p) { return p->storage.words[0]; }
+long scalar_pointer_union_type(struct scalar_pointer_union *p) { return p->storage.record.value; }
 struct enclosing { struct item first; long tail; };
 struct nested { struct enclosing first; long extra; };
 struct displaced { long prefix; struct item item; };
@@ -31,6 +39,10 @@ long displaced_percpu(struct displaced __attribute__((btf_type_tag("percpu"))) *
 SOURCE=r'''
 struct item { long value; struct item *next; };
 struct scalar { long value; };
+struct scalar_union { long prefix; union { struct scalar record; long bits; } storage; };
+typedef struct scalar_union scalar_union_t;
+struct pointer_union { union { struct item record; long words[2]; } storage; };
+struct scalar_pointer_union { union { struct scalar record; struct item *pointer; } storage; };
 struct enclosing { struct item first; long tail; };
 struct nested { struct enclosing first; long extra; };
 struct displaced { long prefix; struct item item; };
@@ -38,6 +50,12 @@ struct shifted { long prefix; struct displaced inner; };
 union ambiguous { struct item item; long words[2]; };
 extern long consume(struct item *p);
 extern long scalar_consume(struct scalar *p);
+long scalar_union_forward(struct scalar_union *p) { return scalar_consume(&p->storage.record); }
+long scalar_union_alias_forward(scalar_union_t *p) { return scalar_consume(&p->storage.record); }
+long scalar_union_conditional(struct scalar_union *p,int flag) { return flag ? scalar_consume(&p->storage.record) : 3; }
+long scalar_union_bad_offset(struct scalar_union *p) { return scalar_consume((struct scalar *)((char *)p+1)); }
+long pointer_union_forward(struct pointer_union *p) { return consume(&p->storage.record); }
+long scalar_pointer_union_forward(struct scalar_pointer_union *p) { return scalar_consume(&p->storage.record); }
 __attribute__((noinline,visibility("hidden"))) long source_closed(struct item *p,int flag) { return flag ? consume(p) : 3; }
 __attribute__((noinline,visibility("hidden"))) long scalar_closed(struct scalar *p,int flag) { return flag ? scalar_consume(p) : 3; }
 long source_guarded_caller(struct item *p,int flag) { return p ? source_closed(p,flag) : 0; }
@@ -133,7 +151,15 @@ def main():
  types=btf_types(a.out/'program.o');names={i:x['name'] for i,x in types.items() if x['kind']==12};tags={(names.get(x['target']),x['name'],struct.unpack('<i',x['payload'])[0]) for x in types.values() if x['kind']==17}
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
+ positive.update({'scalar_union_forward','scalar_union_alias_forward'})
  negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
+ negative.update({'scalar_union_conditional','scalar_union_bad_offset','pointer_union_forward'})
+ negative.add('scalar_pointer_union_forward')
+ native_types=btf_types(a.out/'native.o')
+ record=next(i for i,t in native_types.items()if t['kind']==4 and t['name']=='scalar_union')
+ aliases={i for i,t in native_types.items()if t['kind']==8 and t['target']==record}
+ pointers={i for i,t in native_types.items()if t['kind']==2 and t['target']in({record}|aliases)}
+ assert aliases and len(pointers)>=2,(aliases,pointers)
  for name in positive|negative:assert ((name,'arg:trusted',0) in tags)==(name in positive),(name,tags)
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)

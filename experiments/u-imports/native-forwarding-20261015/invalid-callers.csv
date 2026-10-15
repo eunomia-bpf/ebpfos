@@ -1,0 +1,4 @@
+caller,rc,instruction,message,executed
+map,-13,2,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",0
+null,-22,1,Caller passes invalid args into func#1 ('__wk_btf_6c6f636b5f636f6e74726f6c'),0
+scalar,-22,1,Caller passes invalid args into func#1 ('__wk_btf_6c6f636b5f636f6e74726f6c'),0

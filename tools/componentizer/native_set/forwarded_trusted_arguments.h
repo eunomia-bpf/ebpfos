@@ -15,10 +15,8 @@ namespace ebpfos::native_set {
 // A pointer-bearing record cannot use the native scalar-memory alternative.
 // Retaining a source non-null fact must not force a plain scalar buffer into
 // a trusted-object interface that its native consumer did not require.
-inline bool nativeRecordHasPointer(ImageTypes &types,unsigned pointer) {
-  auto *type=types.image.type(types.image.strip(pointer));
-  if(!type || !btf_is_ptr(type))return false;
-  llvm::SmallVector<unsigned,16> pending{type->type};std::set<unsigned> seen;
+inline bool nativeStorageHasPointer(ImageTypes &types,unsigned object) {
+  llvm::SmallVector<unsigned,16> pending{object};std::set<unsigned> seen;
   while(!pending.empty()) {
     unsigned id=types.image.strip(pending.pop_back_val());
     if(!id || !seen.insert(id).second)continue;
@@ -30,31 +28,44 @@ inline bool nativeRecordHasPointer(ImageTypes &types,unsigned pointer) {
   }
   return false;
 }
-// A constant member address retains its enclosing source allocation. Walk
-// ordinary embedded records only; offsets never authorize a pointer field,
-// array element, union arm, padding byte or a qualified subobject.
+inline bool nativeRecordHasPointer(ImageTypes &types,unsigned pointer) {
+  auto *type=types.image.type(types.image.strip(pointer));
+  return type && btf_is_ptr(type) && nativeStorageHasPointer(types,type->type);
+}
+// A constant member address retains its enclosing source allocation. A
+// scalar-only native consumer can impose that allocation requirement through
+// pointer-free union storage, without choosing an active arm or granting
+// loaded-pointer facts. Every union alternative must be pointer-free;
+// pointer-bearing consumers keep the ordinary struct-only walk.
 inline bool embeddedStructAtOffset(ImageTypes &types,unsigned object,
-                                   unsigned member,uint64_t offset) {
-  std::set<unsigned> seen;
-  while(object && seen.insert(object).second) {
+                                   unsigned member,uint64_t offset,bool scalarStorage=false) {
+  std::set<std::pair<unsigned,uint64_t>> seen;
+  llvm::SmallVector<std::pair<unsigned,uint64_t>,8> pending{{object,offset}};
+  while(!pending.empty()) {
+    auto [object,offset]=pending.pop_back_val();
+    if(!seen.insert({object,offset}).second)continue;
     auto *record=types.image.type(object);
-    if(!record || !btf_is_struct(record) || offset>=record->size)return false;
+    if(!record || (!btf_is_struct(record) && !(scalarStorage && btf_is_union(record))) ||
+        offset>=record->size)continue;
+    if(btf_is_union(record) && nativeStorageHasPointer(types,object))continue;
     if(!offset && object==member)return true;
-    unsigned selected=0;uint64_t start=0;
+    llvm::SmallVector<std::pair<unsigned,uint64_t>,4> children;
+    unsigned covering=0;
     for(unsigned i=0;i<btf_vlen(record);++i) {
       auto field=btf_members(record)[i];
       uint64_t bits=btf_member_bit_offset(record,i);
       if(bits%8 || btf_member_bitfield_size(record,i))continue;
       int64_t size=btf__resolve_size(types.image.data,field.type);
       if(size<=0 || offset<bits/8 || offset-bits/8>=uint64_t(size))continue;
-      if(selected)return false;
+      ++covering;
       unsigned id=field.type;
       while(id && btf_is_typedef(types.image.type(id)))id=types.image.type(id)->type;
-      if(!id || !btf_is_struct(types.image.type(id)))return false;
-      selected=id;start=bits/8;
+      auto *child=types.image.type(id);
+      if(!child || (!btf_is_struct(child) && !(scalarStorage && btf_is_union(child))))continue;
+      children.push_back({id,offset-bits/8});
     }
-    if(!selected)return false;
-    object=selected;offset-=start;
+    if(btf_is_struct(record) && covering!=1)continue;
+    pending.append(children.begin(),children.end());
   }
   return false;
 }
@@ -152,9 +163,10 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         if(!record || record->isForwardDecl() ||
             record->getTag()!=dwarf::DW_TAG_structure_type ||
             !nativePointer || !btf_is_ptr(nativePointer))return 0;
-        unsigned member=types.image.strip(nativePointer->type),result=0;
+        unsigned member=types.image.strip(nativePointer->type),result=0,resultObject=0;
         for(unsigned enclosing:types.image.find(BTF_KIND_STRUCT,record->getName())) {
-          if(!embeddedStructAtOffset(types,enclosing,member,offset))continue;
+          if(!embeddedStructAtOffset(types,enclosing,member,offset,
+                !nativeRecordHasPointer(types,consumer)))continue;
           auto found=types.recordPointers.find(enclosing);
           if(found==types.recordPointers.end())continue;
           for(unsigned candidate:found->second) {
@@ -167,8 +179,13 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             while(pointee && btf_is_typedef(types.image.type(pointee)))
               pointee=types.image.type(pointee)->type;
             if(pointee!=enclosing || !objectParameterLayout(types,candidate,source))continue;
-            if(result && !types.equivalent(result,candidate))return 0;
-            result=candidate;
+            // Distinct pointer IDs can spell T * and typedef_T * for the
+            // same exact enclosing record. Both passed the qualifier and
+            // full source-layout checks above. These are one allocation
+            // requirement; different enclosing record IDs remain ambiguous.
+            if(result && resultObject!=enclosing)return 0;
+            if(!result)result=candidate;
+            resultObject=enclosing;
           }
         }
         return result;

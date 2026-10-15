@@ -36,6 +36,20 @@ raw `results/proto-list-tree-writer-phases-20261010/layout-counterexample.gz`.
 
 ## Root cause
 
+The [October 15 enclosing-lock comparison/CSVs](../../experiments/u-imports/native-forwarding-20261015/analysis.md)
+finds two conservative stops when deriving an incoming allocation
+requirement: the native lock sits in anonymous union storage, and BTF has
+two typedef pointer spellings of the same exact enclosing record. Following
+only pointer-free storage and comparing that actual record preserves source
+identity without deriving active-arm or loaded-field facts. An initial
+scalar-consumer-only condition incorrectly accepted a union pointer overlay;
+the retained negative control now excludes every pointer-bearing alternative.
+All17 complete source/machine bodies and writer tables remain equal. The
+ownership group gains0 admissions: add_wait_queue clears its native lock
+argument, then rejects a nullable list reload. An allocation precondition
+does not establish the list's linked phase or authorize a write through it.
+The rule lives with [checked global contracts](../idioms/memory-model.md).
+
 The [October 13 VMA path/CSV](../../experiments/v-verifier/VMA-REAL-CALLERS-20261013.md)
 finds the reverse attribution loss: the prepared source records an enclosing
 VMA at member offset 136, but the collector uses the native `rb_node` prototype

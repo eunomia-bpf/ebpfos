@@ -1,0 +1,7 @@
+control,cases,result
+forwarding host cases,65,32 checked trusted requirements; source bodies unchanged; pointer overlays/qualifiers/offsets/conditional consumers refuse
+pointer-overlay trial,1,initial candidate fails new overlay exclusion; final guard passes
+original operation comparisons,17,LLVM diff0; complete .text and writer tables identical
+invalid typed callers,3,"map,NULL,nonzero scalar reject before execution"
+lock source differential,512,native module and actual typed-log_wait BPF path agree
+baseline fixture,1,ordinary-memory fixture admits; not executed; no fixture admission gain claimed
