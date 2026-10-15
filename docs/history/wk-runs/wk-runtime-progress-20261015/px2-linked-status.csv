@@ -1,0 +1,3 @@
+arm,epoch,worker_source_calls,result_mismatches,mixed_enclosing_generations,patch_target_mismatches,tsc_khz,clock_before,clock_after
+native,3,60284574,0,0,0,2200000,tsc,tsc
+compiled,3,70266042,0,0,0,2200000,tsc,tsc

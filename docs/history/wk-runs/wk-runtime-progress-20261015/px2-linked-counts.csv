@@ -1,0 +1,16 @@
+metric,value
+frozen_whole_scheduler_selection,135
+whole_linked_functions,153
+whole_linked_admitted,0
+whole_linked_published,0
+scalar_bodies_published_together,63
+scalar_generations_admitted,2
+independent_globals_per_generation,64
+native_worker_source_calls,60284574
+compiled_arm_worker_source_calls,70266042
+worker_result_mismatches,0
+mixed_enclosing_generations,0
+patch_target_mismatches,0
+WK_real_entry_credit,0
+WK_new_compiler_calls,0
+WK_new_KVM_calls,0

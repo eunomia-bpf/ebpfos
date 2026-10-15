@@ -1,0 +1,5 @@
+arm,phase,fd,epoch,parked,boundary_ticks,patch_ticks,boundary_ms,patch_ms,source_bindings,marker_bindings,common_quiescent_boundaries
+native,1,-1,1,4,2864730,15554,1.30215,0.00707,63,1,1
+native,2,-1,2,4,2395228,16104,1.08874,0.00732,63,1,1
+compiled,1,11,1,4,2938650,24665850,1.33575,11.21175,63,1,1
+compiled,2,13,2,4,2346894,23258752,1.06677,10.57216,63,1,1

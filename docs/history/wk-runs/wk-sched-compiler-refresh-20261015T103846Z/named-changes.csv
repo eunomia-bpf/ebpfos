@@ -1,0 +1,41 @@
+function,previous_compiled,compiled,previous_admitted,admitted,previous_closure_complete,closure_complete,previous_first_stop,current_first_stop,current_own_verdict
+__bpf_trace_ipi_send_cpu,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_ipi_send_cpumask,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_pelt_cfs_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_pelt_dl_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_pelt_hw_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_pelt_irq_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_pelt_rt_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_pelt_se_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_cpu_capacity_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_dl_replenish_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_dl_server_start_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_dl_server_stop_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_dl_throttle_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_dl_update_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_entry_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_exit_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_kthread_stop,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_kthread_stop_ret,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_kthread_work_execute_end,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_kthread_work_execute_start,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_kthread_work_queue_work,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_migrate_task,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_overutilized_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_pi_setprio,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_prepare_exec,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_process_exec,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_process_exit,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_process_fork,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_process_template,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_process_wait,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_set_need_resched_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_stat_runtime,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_switch,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_update_nr_running_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_util_est_cfs_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_util_est_se_tp,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_wake_idle_without_ipi,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+__bpf_trace_sched_wakeup_template,True,True,False,True,False,False,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",,admitted
+init_rt_rq,True,True,False,True,False,True,pointer store: field authority missing for func#1 type=59489 off=16 size=8,,admitted
+min_vruntime_cb_rotate,True,True,False,True,False,False,access beyond struct rb_node at off 32 size 8,,admitted
