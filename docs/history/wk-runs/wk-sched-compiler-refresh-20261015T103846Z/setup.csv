@@ -9,3 +9,7 @@ compiled,pending
 own_body,pending
 closure,pending
 canonical_inputs_copied,0
+queued_compiler_revision,55500676d28329803e18c6bbbb0dfae3a4e2aadf
+coalesce_committed_compiler_at_launch,True
+queued_additional_compiler_runs_started,0
+queued_additional_kvm_runs_started,0

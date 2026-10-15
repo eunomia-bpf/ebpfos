@@ -1,0 +1,9 @@
+metric,value
+removed_generated_paths,5
+reviewed_pushed_files,25
+old_waiting_result_publisher_stopped,True
+admitted_typed_archive_retained,True
+failed_typed_archive_retained,True
+canonical_inputs_copied,0
+compiler_calls,0
+kvm_calls,0

@@ -83,7 +83,7 @@ source dependency (overlapping sets),__rb_reserve_next,3976,compiled original fu
 source dependency (overlapping sets),__ebpfos_asm_role___get_user_nocheck_8_u_,3953,compiled original functions,compiler-checkpoint.json.gz
 source dependency (overlapping sets),__ebpfos_bound_tp_func_write_msr,3935,compiled original functions,compiler-checkpoint.json.gz
 source dependency only,dependency not compiled,9238,compiled original functions,compiler-checkpoint.json.gz
-compile cache operation,blob_decode_executed,37351,operations,compiler-checkpoint.json.gz
+compile cache operation,blob_decode_executed,54077,operations,compiler-checkpoint.json.gz
 compile cache operation,build/abi.so_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,build/arg-packets.so_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,build/asm-files.so_executed,1,operations,compiler-checkpoint.json.gz
@@ -119,26 +119,33 @@ compile cache operation,build/types.so_executed,1,operations,compiler-checkpoint
 compile cache operation,build/units_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,build/wide-integers.so_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,extraction_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,function/native-inventory_executed,21293,operations,compiler-checkpoint.json.gz
+compile cache operation,function/native-inventory_executed,26650,operations,compiler-checkpoint.json.gz
 compile cache operation,function_prefix_executed,21560,operations,compiler-checkpoint.json.gz
 compile cache operation,function_prefix_saved_executed,21293,operations,compiler-checkpoint.json.gz
 compile cache operation,function_result_executed,21560,operations,compiler-checkpoint.json.gz
 compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/compiled-calls_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/compiled-calls_reused,1,operations,compiler-checkpoint.json.gz
+compile cache operation,image/compiled-calls_reused,4,operations,compiler-checkpoint.json.gz
 compile cache operation,image/native-set_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/original-inventory_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/prepared-inventory_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/source-names_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly-requirements_executed,19038,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/assembly_executed,21293,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/codegen_executed,18884,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/idioms_executed,21293,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/memory-lowering_executed,21293,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/native-boundary_executed,21560,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/optimize_executed,21293,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/refine_executed,21293,operations,compiler-checkpoint.json.gz
-compile cache operation,lower/types_executed,21293,operations,compiler-checkpoint.json.gz
-compile phase before preparation,cache_elapsed,14215.938105781563,seconds,compiler-checkpoint.json.gz
+compile cache operation,leaf_symbols_executed,2373,operations,compiler-checkpoint.json.gz
+compile cache operation,leaf_symbols_reused,3109,operations,compiler-checkpoint.json.gz
+compile cache operation,link/codegen_executed,11367,operations,compiler-checkpoint.json.gz
+compile cache operation,link/driver_executed,16726,operations,compiler-checkpoint.json.gz
+compile cache operation,link/source_executed,5359,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/assembly-requirements_executed,24395,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/assembly_executed,26650,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/codegen_executed,24241,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/idioms_executed,26650,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/memory-lowering_executed,26650,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/native-boundary_executed,26919,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/optimize_executed,26650,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/refine_executed,26650,operations,compiler-checkpoint.json.gz
+compile cache operation,lower/types_executed,26650,operations,compiler-checkpoint.json.gz
+compile cache operation,preparation_failure_executed,16726,operations,compiler-checkpoint.json.gz
+compile cache operation,preparation_result_executed,16726,operations,compiler-checkpoint.json.gz
+compile phase before preparation,cache_elapsed,83475.64865815919,seconds,compiler-checkpoint.json.gz

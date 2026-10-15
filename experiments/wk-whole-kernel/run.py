@@ -843,6 +843,8 @@ def preparation_resource_failures(run, rows):
     for index, row in rows.items():
         if row['verification'] != 'link_failure': continue
         for path in (run/'link'/str(index)).glob('*.gz'):
+            # Native source graphs are dependency metadata, not command exits.
+            if path.name.endswith('.json.gz'): continue
             with gzip.open(path, 'rt') as stream: command = json.loads(stream.readline())
             if command['rc'] in {-9, 124}:
                 failed[index] = dict(stage=path.stem, rc=command['rc'])

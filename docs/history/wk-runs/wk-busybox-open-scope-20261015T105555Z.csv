@@ -1,0 +1,17 @@
+metric,value
+revision,02e3cac517d86ee1916eb15bd3e49ed28ec3bd90
+kernel_build,/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-bulk/image
+native_set,/workspaces/repository/experiments/p-asm-files/native-abi-bulk-20261015.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261015T085237Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-bulk/image/arch/x86/boot/bzImage,5b663475275d4dbaa8e9b7322486dd06f4734ff7f71f5c8eda86317363a662c5
+/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-bulk/image/vmlinux,b9c6ec28fef19b919937b3869cdb9d86a3138772d27eae7d9205da482795691a
+/workspaces/repository/.build/p-native-binding-bulk-20261014/abi-bulk/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
+/workspaces/repository/experiments/p-asm-files/native-abi-bulk-20261015.def,43f8d0486fcd608f942692893b6ecc0713561aa9287b6d8993b1fe9d93725729
+/workspaces/repository/results/wk-busybox-open-scope-20261015T085237Z/candidate-definition.json.gz,4b40e7ca06bacfa0471d553b259e7a764917c78fbdbe7a5b778bda5605a78715

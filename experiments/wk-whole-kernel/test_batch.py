@@ -286,6 +286,8 @@ class Results(unittest.TestCase):
                 logs=folder/'link'/str(index); logs.mkdir(parents=True)
                 with gzip.open(logs/'source.gz','wt') as stream:
                     stream.write(json.dumps(dict(rc=rc))+'\n'+text)
+                with gzip.open(logs/'native-source-graph.json.gz','wt') as stream:
+                    json.dump(dict(function='real_source',callees='',indirect='0'),stream)
                 rows[index]=dict(id=index,verification='link_failure',verifier_message=text)
             failed=run.preparation_resource_failures(folder,rows)
             self.assertEqual(set(failed),{1,2})
