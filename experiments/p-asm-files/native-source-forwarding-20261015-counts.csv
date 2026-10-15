@@ -1,0 +1,20 @@
+metric,value
+prepared variadic interfaces,75
+single consumer interfaces,30
+unique original consumers,12
+scheduler functions touched,31
+scheduler call instances removed,203
+original ABI first stops cleared,4
+before compiled,0
+after compiled,24
+source compilation losses,0
+source newly admitted,WK pending
+new native registrations,6
+existing consumers,6
+total native IDs,5804
+registration groups,12
+KVM native ABI cases,16384
+ABI differences,0
+target entries executed in place,0
+bzImage sha256,014ae4d3a577190024e32f62657af01a515ad6ccbbb40b127daa1abf4bb531ce
+vmlinux sha256,5e69bbff7953f579aa8d1952031e75aa78bc7c2dd684549c732693f3eb4e37b0

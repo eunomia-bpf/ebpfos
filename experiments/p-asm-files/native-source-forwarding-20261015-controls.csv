@@ -1,0 +1,7 @@
+control,result
+unregistered consumer,zero rewrites; LLVM IR unchanged
+idempotence,second forwarding pass makes no changes
+integrated --prepare,four family calls forwarded
+legacy native varargs,existing host controls pass
+fixed scalar ABI,8 width profiles; 2136 host comparisons; zero differences
+native differential family,16384 KVM cases; zero mismatches

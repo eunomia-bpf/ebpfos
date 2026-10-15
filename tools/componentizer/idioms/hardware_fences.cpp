@@ -2,6 +2,7 @@
 // Full x86 source barriers, then verifier-visible BPF full-order exchanges.
 #include "../plan/asm_lifter.h"
 #include "native_varargs.h"
+#include "../native_set/forward_varargs.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -11,7 +12,13 @@ using namespace llvm;
 namespace {
 struct NativeVarargs : PassInfoMixin<NativeVarargs> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    return ebpfos::lowerNativeVarargs(module) ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    unsigned changed=ebpfos::lowerNativeVarargs(module);
+    if(const char *definition=std::getenv("EBPFOS_NATIVE_SET")) {
+      auto forwarded=ebpfos::native_set::forwardVariadicCalls(module,ebpfos::native_set::read(definition));
+      changed+=forwarded.getInteger("forwarded_calls").value_or(0);
+      errs()<<json::Value(std::move(forwarded))<<'\n';
+    }
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 void synchronizationEffects(Module &module, SmallPtrSetImpl<Function *> &sync) {

@@ -1288,11 +1288,15 @@ def run_once(args):
         (build/'assembly.bc').unlink()
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
         if linker_map is not None: argv += ['--linker-map',linker_map]
+        native_forwarding = NATIVE_SET if (NATIVE_SET and
+            (TOOLS/'native_set/forward_varargs.h').is_file()) else None
+        if native_forwarding: argv += ['--native-set',native_forwarding]
         if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
         if CACHE is not None:
             # --out names a directory, but only the derived linked unit is a result.
             recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),
                           linker_map=CACHE.file(linker_map) if linker_map is not None else None,
+                          native_set=CACHE.file(native_forwarding) if native_forwarding else None,
                           context=CACHE.context)
             rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
         if rc: raise RuntimeError(text)

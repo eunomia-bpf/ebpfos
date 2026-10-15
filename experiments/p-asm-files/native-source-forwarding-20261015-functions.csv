@@ -1,0 +1,32 @@
+function,before_stage,after_stage,newly_compiled,remaining_bindings,remaining_stop,newly_admitted
+trace_raw_output_sched_switch,outside module binding,outside module binding,0,__ebpfos_direct_varargs_trace_event_printf,,WK pending
+setup_resched_latency_warn_ms,outside module binding,compiled,1,,,WK pending
+setup_proxy_exec,outside module binding,compiled,1,,,WK pending
+select_fallback_rq,native-boundary,compiled,1,,,WK pending
+__schedule_bug,outside module binding,assembly-requirements,0,,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __schedule_bug at line 2148205072,WK pending
+sched_show_task,outside module binding,compiled,1,,,WK pending
+force_compatible_cpus_allowed_ptr,native-boundary,compiled,1,,,WK pending
+preempt_model_str,outside module binding,compiled,1,,,WK pending
+init_idle,outside module binding,compiled,1,,,WK pending
+sched_cpu_dying,outside module binding,compiled,1,,,WK pending
+setup_sched_thermal_decay_shift,outside module binding,compiled,1,,,WK pending
+enqueue_task_dl,native-boundary,outside module binding,0,__put_task_struct_rcu_cb,,WK pending
+replenish_dl_entity,native-boundary,compiled,1,,,WK pending
+dequeue_task_idle,outside module binding,compiled,1,,,WK pending
+setup_relax_domain_level,outside module binding,compiled,1,,,WK pending
+housekeeping_setup,outside module binding,outside module binding,0,__memblock_alloc_or_panic,,WK pending
+housekeeping_isolcpus_setup,outside module binding,compiled,1,,,WK pending
+sched_init_debug,outside module binding,assembly-requirements,0,,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sched_init_debug,WK pending
+update_sched_domain_debugfs,outside module binding,compiled,1,,,WK pending
+sugov_init,outside module binding,outside module binding,0,__ebpfos_direct_varargs_kobject_init_and_add;__ebpfos_direct_varargs_kthread_create_on_node;kthread_worker_fn,,WK pending
+rate_limit_us_show,outside module binding,compiled,1,,,WK pending
+sched_clock_init_late,outside module binding,compiled,1,,,WK pending
+__sched_clock_work,outside module binding,compiled,1,,,WK pending
+print_cfs_rq,outside module binding,compiled,1,,,WK pending
+print_rt_rq,outside module binding,compiled,1,,,WK pending
+print_dl_rq,outside module binding,compiled,1,,,WK pending
+sysrq_sched_debug_show,outside module binding,compiled,1,,,WK pending
+proc_sched_show_task,outside module binding,compiled,1,,,WK pending
+resched_latency_warn,outside module binding,compiled,1,,,WK pending
+build_sched_domains,outside module binding,types,0,,LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+cpu_attach_domain,outside module binding,compiled,1,,,WK pending

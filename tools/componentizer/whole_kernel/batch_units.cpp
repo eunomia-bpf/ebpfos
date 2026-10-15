@@ -32,6 +32,7 @@
 #include "../plan/asm_direction_abi.h"
 #include "assembly_declarations.h"
 #include "../native_set/extracted_declarations.h"
+#include "../native_set/forward_varargs.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
@@ -52,6 +53,8 @@
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> LinkerMap("linker-map", cl::init(""));
+static cl::opt<std::string> NativeSet("native-set", cl::init(""),
+    cl::desc("Registered native consumers available to source varargs forwarding"));
 static cl::opt<unsigned> Shard("shard", cl::init(0)), Shards("shards", cl::init(1));
 static cl::opt<unsigned> Limit("limit", cl::init(0));
 static cl::opt<unsigned> Start("start", cl::init(0)), Count("count", cl::init(0));
@@ -271,6 +274,9 @@ int main(int argc, char **argv) {
     // BPF's registers. Legalize it while its real body is still available, so
     // the same full-body argument inlining can remove unsupported direct calls.
     errs() << "NATIVE_VARARGS_ABI functions=" << ebpfos::lowerNativeVarargs(*source) << '\n';
+    if(!NativeSet.empty())
+      errs()<<json::Value(ebpfos::native_set::forwardVariadicCalls(*source,
+          ebpfos::native_set::read(NativeSet.c_str())))<<'\n';
     while (unsigned count = ebpfos::lowerAddressValueArguments(*source, true)) addresses += count;
     if (component_link::inlineRegisterInputs(*source)) {
       // Inlining changes the source-use graphs, not parameter permissions.

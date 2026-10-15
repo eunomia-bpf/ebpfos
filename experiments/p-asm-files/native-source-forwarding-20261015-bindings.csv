@@ -1,0 +1,13 @@
+function,status,reason,prototype_id
+acpi_os_vprintf,existing,,
+bpf_verifier_vlog,selected,,15992
+dev_vprintk_emit,selected,,16830
+devm_kvasprintf,selected,,16923
+kobject_set_name_vargs,selected,,18909
+kvasprintf,selected,,18998
+seq_buf_vprintf,existing,,
+seq_vprintf,existing,,
+vpanic,existing,,
+vprintk_emit,selected,,22094
+vsnprintf,existing,,
+vsscanf,existing,,

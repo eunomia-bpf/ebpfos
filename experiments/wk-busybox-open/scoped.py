@@ -112,10 +112,15 @@ def prepare(runner, build, raw):
     packed(raw/'assembly-report.json.gz',(build/'assembly-report.json').read_bytes())
     bound=runner.prepare_call_bindings(build,raw)
     output=build/'prepared/linked.bc'
+    native_forwarding = runner.NATIVE_SET if (runner.NATIVE_SET and
+        (runner.TOOLS/'native_set/forward_varargs.h').is_file()) else None
     rc,text=runner.cached_command('image/prepare',[
         build/'units','--input',bound,'--out',build/'prepared','--prepare',
-        '--linker-map',runner.CANONICAL/'linker.map'],raw/'prepare.gz',
-        {'unit':bound,'linker_map':runner.CANONICAL/'linker.map'},{'unit':output},timeout=1800)
+        '--linker-map',runner.CANONICAL/'linker.map',
+        *(['--native-set',native_forwarding] if native_forwarding else [])],raw/'prepare.gz',
+        {'unit':bound,'linker_map':runner.CANONICAL/'linker.map',
+         **({'native_set':native_forwarding} if native_forwarding else {})},
+        {'unit':output},timeout=1800)
     if rc:raise RuntimeError('unit preparation: '+text[-2000:])
     return output
 
