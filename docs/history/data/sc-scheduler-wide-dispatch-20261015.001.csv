@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+sc-scheduler-wide-dispatch-20261015/archive.json.gz,0,json,bytes,20726390
+sc-scheduler-wide-dispatch-20261015/archive.json.gz,0,json,sha256,584329929848787b02714b4a5c288c10522ba742285140e262bbabc9b240c750
+sc-scheduler-wide-dispatch-20261015/archive.json.gz,0,json,canonical_inputs_copied,false
+sc-scheduler-wide-dispatch-20261015:artifact-counts,0,json,regular_files,2
+sc-scheduler-wide-dispatch-20261015:artifact-counts,0,json,member_bytes,20726545
+sc-scheduler-wide-dispatch-20261015:artifact-counts,0,json,extensions..gz,2

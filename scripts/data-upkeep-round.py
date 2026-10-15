@@ -40,6 +40,8 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--batch-size", type=int, default=40)
     parser.add_argument("--message", default="docs(data): record round and retire published raw")
+    parser.add_argument("--include", action="append", default=[],
+                        help="extra paths to fold into this round's single commit")
     parser.add_argument("--force", action="store_true",
                         help="commit even if less than 30 minutes since the last round commit")
     args = parser.parse_args()
@@ -67,7 +69,8 @@ def main():
         batches.git(["ls-files", "-o", "-m", "--",
                      "docs/history/data/"]).splitlines()) | {
         "scripts/result-record-batches.py", "docs/history/data/REVIEW.md",
-        "scripts/data-upkeep-round.py"}
+        "scripts/data-upkeep-round.py",
+        *(p for a in args.include for p in a.split(","))}
     batches.git(["add", "--", *sorted(data_paths)])
     changed = batches.git(["diff", "--cached", "--name-only", "--",
                            *sorted(data_paths)]).splitlines()
