@@ -1,0 +1,12 @@
+id,function,symbols,wk_previous_admitted,before_admitted,after_admitted,advanced,admitted,lost
+4346,__cond_resched_rwlock_read,tasklist_lock,0,0,1,1,1,0
+4345,__cond_resched_rwlock_write,tasklist_lock,0,0,1,1,1,0
+4343,__initstub__kmod_core__1269_8858_migration_initearly,__num_online_cpus,1,1,1,0,0,0
+4874,calc_global_load,calc_load_tasks,1,1,1,0,0,0
+4875,calc_global_load_tick,calc_load_tasks,0,1,1,0,0,0
+4461,rq_offline_fair,__num_online_cpus,0,0,0,0,0,0
+4460,rq_online_fair,__num_online_cpus,0,0,0,0,0,0
+4427,sched_cpu_starting,__num_online_cpus,1,1,1,0,0,0
+4438,sched_init_granularity,__num_online_cpus,1,1,1,0,0,0
+4445,sched_update_scaling,__num_online_cpus,1,1,1,0,0,0
+4517,update_max_interval,__num_online_cpus,1,1,1,0,0,0

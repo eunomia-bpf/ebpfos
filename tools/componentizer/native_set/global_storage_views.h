@@ -9,6 +9,24 @@
 #include <cstdint>
 
 namespace ebpfos::native_set {
+// A C typedef changes a name, not the allocated object. A structure VAR must
+// name the same record used by pointer prototypes: the verifier retains the
+// VAR's type ID when it creates the symbol pointer. Do not cross qualifiers,
+// type tags or declaration contracts while resolving aliases.
+inline unsigned globalStorageRecord(const btf *image,unsigned value) {
+  std::set<unsigned> aliases;
+  auto *type=btf__type_by_id(image,value);
+  while(type && btf_is_typedef(type)) {
+    if(!aliases.insert(value).second)return 0;
+    value=type->type;type=btf__type_by_id(image,value);
+  }
+  if(aliases.empty() || !type || !btf_is_struct(type))return 0;
+  for(unsigned id=1;id<btf__type_cnt(image);++id) {
+    auto *tag=btf__type_by_id(image,id);
+    if(tag && btf_is_decl_tag(tag) && aliases.count(tag->type))return 0;
+  }
+  return value;
+}
 // A VAR whose C type is a pointer, scalar, array or union still denotes an
 // allocated object. Describe its storage with one field at offset zero so
 // stock typed-structure accesses retain the actual field type. No bytes,
@@ -32,6 +50,10 @@ inline int describeGlobalStorageViews(btf *image) {
     if(!variable || !btf_is_var(variable) ||
         btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN)continue;
     unsigned value=variable->type,root=value;
+    if(unsigned record=globalStorageRecord(image,value)) {
+      auto *changed=const_cast<btf_type *>(btf__type_by_id(image,id));
+      changed->type=record;++count;continue;
+    }
     const btf_type *type;
     std::set<unsigned> seen;
     while((type=btf__type_by_id(image,root)) &&

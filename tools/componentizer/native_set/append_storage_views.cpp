@@ -15,6 +15,6 @@ int main(int argc,char **argv) {
  if(!out){btf__free(types);return 5;}
  bool ok=bytes&&fwrite(bytes,1,size,out)==size;
  ok=fclose(out)==0&&ok;
- std::printf("appended %d storage views; existing type IDs preserved\n",views);
+ std::printf("prepared %d storage descriptions; existing type IDs preserved\n",views);
  btf__free(types);return ok?0:6;
 }

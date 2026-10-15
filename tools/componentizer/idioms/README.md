@@ -39,6 +39,14 @@ checks. No pointer or field fact comes from this constant representation.
 
 ## Typed field authority
 
+Ordinary kernel structure storage uses the record ID shared by pointer
+prototypes. `native_set/global_storage_views.h` resolves typedef-only VAR
+aliases to that record without changing the allocation or record. Qualifiers,
+type tags, declaration contracts and excluded address spaces remain intact.
+Write declarations are generated against the selected image's actual storage
+ID. The [scheduler alias group](../../../experiments/u-imports/storage-aliases-20261015/analysis.md)
+checks every affected retained load object and preserves native function types.
+
 `field_write_table.cpp` emits named source write sets and conservative
 whole-image pointer-field facts. `field_authority.c` binds those names to the
 final libbpf `func_info` order before `BPF_PROG_LOAD`; callees do not inherit

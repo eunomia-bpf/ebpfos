@@ -1,0 +1,12 @@
+role,path,sha256,bytes
+baseline ELF,.build/u-scheduler-image-storage-20261015/image/vmlinux,b81f9c58e26f90035151af4f75fb0d5385c3e403e49e8a55709923bb0badf767,73811416
+baseline boot,.build/u-scheduler-image-storage-20261015/image/arch/x86/boot/bzImage,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d,3118080
+candidate ELF,.build/u-storage-aliases-20261015/image/vmlinux,d506a4cc388885d7296f977c9d5f6531da8a0fadf8a2f37d6e06c8627a14e0ef,73811408
+candidate boot,.build/u-storage-aliases-20261015/image/arch/x86/boot/bzImage,e10c2363fe9dcbb5fb66afe37779d1dc79a7ad783ec789da8c50658bf885df08,3118080
+unchanged machine object,.build/u-storage-aliases-20261015/image/vmlinux.o,24bec08e02b5a75a7ae42a0b011f3be19f7d0f202c2a54369b7bbe86183943db,124379976
+loader,.build/u-storage-aliases-20261015/toolkit/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,3614512
+field-tool,.build/u-storage-aliases-20261015/toolkit/field-tool,1fc5f706e8bc933741e1e9e1130a22b229fc1ec7d660fcc931403fba7cb78378,2259024
+final encoder,.build/u-storage-aliases-20261015/append-storage-views-final,0ffae52a0b179159f5f2dd69d951051f914845658f65d552d81f64bcae3bee2a,65584
+global storage rule,tools/componentizer/native_set/global_storage_views.h,e91d16d854c3f338910c596a3c84af85f3db6134f62836e9b012e8a5d2415791,4278
+host record tests,tools/componentizer/native_set/test_global_storage_records.cpp,cda0df62f58cd5121830a2a7d2b9649e80090773a7ee37a09db265432409c9c0,3979
+source resolver,.build/u-storage-aliases-20261015/kernel-resolver/main.c,e7c5b0a03cc22eac1c547c8c971f29523a0780604df1d6131b7cf35b93458759,39555
