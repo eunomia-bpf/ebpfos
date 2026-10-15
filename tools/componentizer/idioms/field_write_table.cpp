@@ -1400,10 +1400,11 @@ int main(int argc,char **argv) {
           active.clear();
           auto pointer=scalarLeaf(image,binding.root,binding.offset,bytes,active,true);
           active.clear();
-          // Source scalar stores can span consecutive scalar array elements.
+          // Source stores can span scalar array cells or a scalar window
+          // common to every union alternative.
           // Keep this extension in the load-time destination table only:
           // ordinary writer facts and instruction-width lowering stay exact.
-          bool storage=ebpfos::scalarWriteRegion(image,binding.root,binding.offset,bytes,active,true);
+          bool storage=ebpfos::scalarWriteRegion(image,binding.root,binding.offset,bytes,active,true,true);
           auto *sourceStore=dyn_cast<StoreInst>(&instruction);
           bool preserved=sourceStore && source_writes::maskedBitFields(
               image.data,binding.root,binding.offset,*sourceStore).has_value();

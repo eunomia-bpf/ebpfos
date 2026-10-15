@@ -1,0 +1,10 @@
+id,function,advanced,admitted,lost,metadata_changed,before_instruction,after_instruction,before_stop,after_stop
+11148,lru_add,1,0,0,True,12,33,pointer store: field authority missing for func#1 type=47645 off=0 size=8,R2 bitwise operator &= on pointer prohibited
+11855,try_grab_folio,0,0,0,False,17,17,pointer store: field authority missing for func#1 type=47645 off=52 size=4,pointer store: field authority missing for func#1 type=47645 off=52 size=4
+12105,tlb_finish_mmu,0,0,0,False,18,18,pointer store: field authority missing for func#1 type=53169 off=16 size=8,pointer store: field authority missing for func#1 type=53169 off=16 size=8
+12212,folio_add_new_anon_rmap,0,0,0,True,91,91,pointer store: field authority missing for func#3 type=47645 off=0 size=8,pointer store: field authority missing for func#3 type=47645 off=0 size=8
+12213,folio_add_file_rmap_ptes,0,0,0,False,56,56,pointer store: field authority missing for func#1 type=47645 off=80 size=4,pointer store: field authority missing for func#1 type=47645 off=80 size=4
+12216,folio_remove_rmap_ptes,0,0,0,False,73,73,pointer store: field authority missing for func#3 type=47645 off=80 size=4,pointer store: field authority missing for func#3 type=47645 off=80 size=4
+13467,igrab,0,0,0,False,37,37,pointer store: field authority missing for func#2 type=50055 off=288 size=4,pointer store: field authority missing for func#2 type=50055 off=288 size=4
+13603,mnt_add_to_ns,0,0,0,False,63,63,pointer store: field authority missing for func#1 type=53268 off=64 size=8,pointer store: field authority missing for func#1 type=53268 off=64 size=8
+14980,tracefs_setattr,0,0,0,False,28,28,pointer store: field authority missing for func#1 type=50055 off=520 size=8,pointer store: field authority missing for func#1 type=50055 off=520 size=8

@@ -59,6 +59,12 @@ do not gain this permission. This describes the exact source write only.
 The all-writer facts and instruction-width lowering keep their existing
 single-element checks.
 [Scalar-array writer group and controls](../../../experiments/u-imports/scalar-array-writers-20261015/analysis.md).
+The load table also recognizes a scalar span common to every complete union
+alternative, even when those alternatives contain pointers elsewhere. Every
+alternative must describe the entire span as scalar; overlapping pointers,
+padding, short alternatives and unknown layouts refuse. This selects no
+active union member and changes no all-writer, stored-value or pointer facts.
+[Common-union writer group and controls](../../../experiments/u-imports/union-scalar-writers-20261015/analysis.md).
 [Landed control and messages](../../../experiments/u-imports/typed-store-landing-20261010.md)
 exercise actual global contracts and final function ownership; the eight host
 binding checks are diagnostics, separate from the KVM matrix.

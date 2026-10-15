@@ -1,0 +1,2 @@
+group,functions,metadata_changed_functions,advanced,admitted,lost,added_authority_rows,removed_authority_rows,paired_admitted_controls,fresh_KVM_loads,KVM_boots,host_layout_cases,host_PoC_functions,existing_host_functions,source_argument_controls,new_runtime_instructions,scheduler_ownership_audit,direct_storage_U,loaded_pointers_V
+missing field authority,9,2,1,0,0,5,0,3,17,2,77,10,18,12,0,15,5,10

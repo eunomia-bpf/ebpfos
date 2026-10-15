@@ -41,12 +41,28 @@ int main(int argc,char **argv) {
   btf__add_field(data,"bytes",scalarBytes,0,0);
   int pointerArrayUnion=btf__add_union(data,"pointer_array_union",16);
   btf__add_field(data,"bytes",scalarBytes,0,0);btf__add_field(data,"pointer",pointer,0,0);
+  int scalarHead=btf__add_struct(data,"scalar_head",16);
+  btf__add_field(data,"head",u64,0,0);btf__add_field(data,"pointer",pointer,64,0);
+  int scalarHeadAlias=btf__add_struct(data,"scalar_head_alias",16);
+  btf__add_field(data,"head",u64,0,0);btf__add_field(data,"tail",u64,64,0);
+  int commonHead=btf__add_union(data,"common_head",16);
+  btf__add_field(data,"one",scalarHead,0,0);btf__add_field(data,"two",scalarHeadAlias,0,0);
+  int shortAlternative=btf__add_union(data,"short_alternative",16);
+  btf__add_field(data,"one",scalarHead,0,0);btf__add_field(data,"short",u32,0,0);
+  int paddedAlternative=btf__add_union(data,"padded_alternative",16);
+  btf__add_field(data,"one",scalarHead,0,0);btf__add_field(data,"padded",padded,0,0);
+  int nestedCommon=btf__add_struct(data,"nested_common",24);
+  btf__add_field(data,"prefix",u64,0,0);btf__add_field(data,"nested",commonHead,64,0);
+  int commonTailRecord=btf__add_struct(data,"common_tail_record",16);
+  btf__add_field(data,"pointer",pointer,0,0);btf__add_field(data,"tail",u64,64,0);
+  int commonTail=btf__add_union(data,"common_tail",16);
+  btf__add_field(data,"one",commonTailRecord,0,0);btf__add_field(data,"two",scalarHeadAlias,0,0);
   __u32 size=0;const void *raw=btf__raw_data(data,&size);
   auto *output=std::fopen(argv[1],"wb");if(!output || std::fwrite(raw,1,size,output)!=size)return 1;
   std::fclose(output);btf__free(data);BTF image(argv[1]);if(!image.data)return 1;
   unsigned cases=0;
-  auto check=[&](unsigned type,uint64_t offset,unsigned width,bool expected,bool arraySpans=false) {
-    std::set<unsigned> active;bool actual=scalarWriteRegion(image,type,offset,width,active,arraySpans);
+  auto check=[&](unsigned type,uint64_t offset,unsigned width,bool expected,bool arraySpans=false,bool unionSpans=false) {
+    std::set<unsigned> active;bool actual=scalarWriteRegion(image,type,offset,width,active,arraySpans,unionSpans);
     if(actual!=expected || !active.empty()) {
       std::fprintf(stderr,"region type=%u offset=%llu width=%u actual=%d expected=%d\n",
           type,(unsigned long long)offset,width,actual,expected);std::exit(2);
@@ -79,5 +95,15 @@ int main(int argc,char **argv) {
   check(hole,0,1,false,true);check(scalarArrayUnion,0,8,false,true);
   check(pointerArrayUnion,0,8,false,true);
   check(pointerOverlay,0,8,false,true);check(nestedOverlay,0,8,false,true);
+  check(commonHead,0,8,false,true);check(commonHead,0,8,true,true,true);
+  check(commonHead,1,1,true,true,true);check(commonHead,2,4,true,true,true);
+  check(commonHead,8,8,false,true,true);check(commonHead,4,8,false,true,true);
+  check(commonHead,15,2,false,true,true);check(commonHead,0,9,false,true,true);
+  check(shortAlternative,0,8,false,true,true);check(shortAlternative,0,4,true,true,true);
+  check(paddedAlternative,0,8,false,true,true);check(paddedAlternative,0,1,true,true,true);
+  check(paddedAlternative,1,1,false,true,true);check(empty,0,1,false,true,true);
+  check(pointerArrayUnion,0,8,false,true,true);check(pointerOverlay,0,8,false,true,true);
+  check(nestedCommon,8,8,true,true,true);check(nestedCommon,16,8,false,true,true);
+  check(commonTail,8,8,true,true,true);check(commonTail,0,8,false,true,true);
   std::printf("SCALAR_WRITE_REGION cases=%u pointer_overlays_refused=1 padding_refused=1\n",cases);
 }
