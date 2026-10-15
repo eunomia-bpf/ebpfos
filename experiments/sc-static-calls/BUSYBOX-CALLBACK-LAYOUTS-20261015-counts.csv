@@ -1,0 +1,25 @@
+metric,value,scope
+paired_functions,1006,complete frozen SC original scope
+indirect_call_instances,1421,source LLVM only
+overlapping_field_group,10,six functions; entire group checked
+advanced_calls,7,four proc callback functions
+advanced_type_failures,7,full graphs resolved; no ABI-only selection
+before_checked_calls,1367,complete scoped source reader
+after_checked_calls,1374,all previously emitted IDs/entries retained
+remaining_missing_prototypes,17,direct recount
+remaining_unsupported_abi,30,unchanged; pointers remain typed register arguments
+source_lowering_losses,0,all original bodies LLVM-valid
+reference_uses_retained,159,all unchanged; 158 emitted and one prior refusal
+new_site_controls,477,all seven source sites
+changed_layout_refusals,7,seven required aggregate witnesses
+same_stride_conflicts_refused,7,all seven; no nominal identity from size alone
+same_register_abi_conflicts_refused,5,five; two other complete signature conflicts
+prior_controls,7438,71 previous sites in 59 functions
+scheduler_calls,152,exact preceding matching-provider report
+scheduler_addresses,52,nine native reference conflicts remain
+host_dispatch_controls,231,frozen shared suite includes P catalog controls
+host_native_checked_matches,640,host diagnostic; no source execution
+host_status_refusals,11,invalid targets or buffer lengths
+additional_provider_requests,2,191;628
+new_source_admissions,unmeasured,P/WK pending
+new_kvm_runs,0,none

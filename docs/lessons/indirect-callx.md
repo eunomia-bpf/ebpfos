@@ -580,3 +580,16 @@ the previous SSA raw removes 21 missing types, not only the 18 that lowered;
 three reached a later ABI refusal. Its adjacent extract is corrected without
 crediting those three to the indexed rule.
 Raw: `results/sc-indexed-call-types-20261015/`; no new KVM/admission.
+
+
+The [callback table layout group/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALLBACK-LAYOUTS-20261015.md)
+finds overlapping pointer-to-table declarations behind ten remaining callable
+field sites. A typed aggregate GEP can constrain zero-offset views when a
+retained pointee has its actual stride; source record names and callback ABI
+shape alone cannot choose a nominal prototype. Keep equal-stride alternatives
+and require complete callback graphs to agree. Seven changed-stride witnesses
+and seven equal-stride conflicting source fields refuse; 477 new/7438 prior
+controls pass, with zero source-lowering losses. The initial baseline ELF
+output reused its snapshot directory name and failed linking; distinct
+`baseline-poc` output fixes it, with both receipts retained. Raw:
+`results/sc-callback-projections-20261015/`; no new KVM/admission.

@@ -241,8 +241,26 @@ struct CheckedDebugPointers {
         if(!p || __builtin_sub_overflow(offset,viewAt,&relative) || relative<0 || uint64_t(relative)>UINT64_MAX/8)return;
         fields(p->getBaseType(),uint64_t(relative)*8,result);
       };
-      active(base,load,project);
-      for(auto *type:get(base,load,depth+1,true,true,flow))project(type,0);
+      SmallVector<std::pair<DIType *,int64_t>,8> views;
+      active(base,load,[&](DIType *type,int64_t at){views.push_back({type,at});});
+      for(auto *type:get(base,load,depth+1,true,true,flow))views.push_back({type,0});
+      // Union slots can hold pointers to different operation tables. A
+      // typed aggregate GEP constrains that choice by its actual stride;
+      // the spelling of LLVM's possibly merged record is not an identity.
+      auto *gep=dyn_cast<GEPOperator>(load->getPointerOperand()->stripPointerCastsAndAliases());
+      uint64_t stride=0;
+      if(flow && gep && gep->getPointerOperand()->stripPointerCastsAndAliases()==base &&
+         (gep->getSourceElementType()->isStructTy() || gep->getSourceElementType()->isArrayTy()) &&
+         gep->getSourceElementType()->isSized()) {
+        auto bits=source.m.getDataLayout().getTypeAllocSizeInBits(gep->getSourceElementType());
+        if(!bits.isScalable())stride=bits.getFixedValue();
+      }
+      auto matches=[&](DIType *type) {
+        auto *p=pointer(type);auto *plain=p ? unqualified(p->getBaseType()) : nullptr;
+        return stride && plain && plain->getSizeInBits()==stride;
+      };
+      bool constrained=llvm::any_of(views,[&](auto &view){return !view.second && matches(view.first);});
+      for(auto &[type,at]:views)if(!constrained || at || matches(type))project(type,at);
     }
     return result;
   }

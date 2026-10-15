@@ -977,3 +977,14 @@ native call semantics. Keep the existing L1 guard, typed pointer registers,
 scalar packet and BPF-visible failure path. Per-entry choices are in the
 adjacent entries CSV. These are requests pending P registration, with no new
 native original body or KOperation; two four-pointer calls still refuse.
+
+
+SC callback table layout requests, 2026-10-15:
+[scoped group/CSVs](../experiments/sc-static-calls/BUSYBOX-CALLBACK-LAYOUTS-20261015.md)
+adds `__ebpfos_checked_status_p191(ptr,i64,i32)->i64` and
+`__ebpfos_checked_status_p628(ptr,i64,i64,i64,i64)->i64`. Both reuse the existing
+L1 checked-status mechanism with one typed pointer register and respectively
+32/48 initialized scalar-packet bytes. Stock `bpf_loop` has index/context BPF
+callback semantics; `bpf_tail_call` does not return. Neither supplies this
+returning arbitrary typed native call. Per-entry choices are in the adjacent
+CSV; P registration remains pending. No new original native body or KOperation.

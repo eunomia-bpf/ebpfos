@@ -1,0 +1,7 @@
+group,instances,functions,core_functions,current_busybox_sc_functions,historical_paths_blocked_max,type_advanced,calls_advanced,functions_advanced,lost,admission
+unsupported_dispatch_abi,30,25,4,3,843,0,0,0,0,unmeasured
+overlapping_callable_field_views,10,6,0,0,841,7,7,4,0,unmeasured
+cyclic_container_views,8,8,0,0,841,0,0,0,0,unmeasured
+offset_container_views,3,3,0,1,841,0,0,0,0,unmeasured
+fragmented_global_view,2,2,0,0,841,0,0,0,0,unmeasured
+missing_function_address_signature,1,1,0,1,841,0,0,0,0,unmeasured

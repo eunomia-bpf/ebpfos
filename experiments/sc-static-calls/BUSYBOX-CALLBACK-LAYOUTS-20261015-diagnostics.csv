@@ -1,0 +1,14 @@
+check,returncode,role
+census-build,0,scope diagnostic build
+census,0,all 24 remaining source-type failures
+poc-build,0,initial candidate; final binary is byte-identical
+controls-build,0,final source/control snapshot
+after-class,0,complete 1006-function scope
+layout-controls,0,seven layout witnesses and equal-stride conflicts
+prior-controls,0,all 71 previous recovery sites
+scheduler-check,0,matching-provider report unchanged
+status-differential,0,640 native/checked host matches
+baseline-directory-link-refusal,1,initial linker output collided with snapshot directory; no executable produced
+baseline-poc-build,0,corrected separate baseline executable path
+baseline-class,0,exact preceding source report
+final-poc-build,0,complete final frozen snapshot

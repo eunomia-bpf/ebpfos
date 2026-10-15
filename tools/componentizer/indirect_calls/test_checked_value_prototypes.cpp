@@ -11,7 +11,8 @@ int main(int argc,char **argv) {
   bool requireWhole=argc==6 && StringRef(argv[5])=="require-whole";
   bool requireMerge=argc==6 && StringRef(argv[5])=="require-merge";
   bool requireIndex=argc==6 && StringRef(argv[5])=="require-index";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex)return 2;
+  bool requireLayout=argc==6 && StringRef(argv[5])=="require-layout";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -43,6 +44,7 @@ int main(int argc,char **argv) {
   if(!selected.empty())return 2;
   unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0,unknownEdges=0,mergeGroups=0;json::Array rows;
   unsigned strideRefusals=0,indexGroups=0,globalRefusals=0,globalFragments=0;
+  unsigned layoutRefusals=0,layoutGroups=0,sameStrideConflicts=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -108,12 +110,14 @@ int main(int argc,char **argv) {
     }
     {
       SmallPtrSet<Value *,32> seen;SmallVector<GetElementPtrInst *,4> indexed;
+      SmallVector<GetElementPtrInst *,4> layouts;
       SmallVector<GlobalVariable *,2> globals;
       std::function<void(Value *)> walk=[&](Value *value) {
         value=value->stripPointerCastsAndAliases();if(!seen.insert(value).second)return;
         if(auto *global=dyn_cast<GlobalVariable>(value)){globals.push_back(global);return;}
         if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
           if(!gep->hasAllConstantIndices())indexed.push_back(gep);
+          if(gep->hasAllConstantIndices() && gep->getSourceElementType()->isStructTy())layouts.push_back(gep);
           walk(gep->getPointerOperand());return;
         }
         if(auto *load=dyn_cast<LoadInst>(value)){walk(load->getPointerOperand());return;}
@@ -137,6 +141,18 @@ int main(int argc,char **argv) {
         gep->setSourceElementType(original);
       }
       if(requireIndex){require(!indexed.empty());require(refusals);++indexGroups;}
+      if(requireLayout) {
+        stage="lost aggregate layout witness";unsigned refused=0;
+        for(auto *gep:layouts) {
+          auto *original=cast<StructType>(gep->getSourceElementType());
+          SmallVector<Type *,8> elements(original->elements());elements.push_back(Type::getInt64Ty(c));
+          gep->setSourceElementType(StructType::get(c,elements,original->isPacked()));
+          CheckedPrototypeValues changed(source);auto now=changed.get(call);
+          require(!now || now==proto);if(!now){++layoutRefusals;++refused;}
+          gep->setSourceElementType(original);
+        }
+        require(refused);++layoutGroups;
+      }
       for(auto *global:globals) {
         SmallVector<DIGlobalVariableExpression *,2> descriptions;global->getDebugInfo(descriptions);
         if(descriptions.empty())continue;
@@ -187,7 +203,27 @@ int main(int argc,char **argv) {
         DILocation::get(c,1,0,f->getSubprogram()),call);
       CheckedPrototypeValues conflicting(source);require(!conflicting.get(call));++conflicts;
       sameABIConflicts+=sameABI;
-      injected->eraseFromParent();debug.finalize();
+      injected->eraseFromParent();
+      if(requireLayout) {
+        stage="same-stride conflicting source field";
+        auto *load=dyn_cast<LoadInst>(target->stripPointerCastsAndAliases());
+        auto *gep=load ? dyn_cast<GEPOperator>(load->getPointerOperand()->stripPointerCastsAndAliases()) : nullptr;
+        require(gep && gep->hasAllConstantIndices() && gep->getSourceElementType()->isSized());
+        APInt at(module->getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+        require(gep->accumulateConstantOffset(module->getDataLayout(),at) && !at.isNegative() && at.getActiveBits()<61);
+        auto span=module->getDataLayout().getTypeAllocSizeInBits(gep->getSourceElementType());
+        require(!span.isScalable() && span.getFixedValue()>=at.getZExtValue()*8+64);
+        auto *member=debug.createMemberType(f->getSubprogram(),"other_callback",file,1,64,64,at.getZExtValue()*8,
+          DINode::FlagZero,debug.createPointerType(signature,64));
+        auto *record=debug.createStructType(f->getSubprogram(),"same_stride_source_view",file,1,
+          span.getFixedValue(),0,DINode::FlagZero,nullptr,debug.getOrCreateArray({member}));
+        auto *variable=debug.createAutoVariable(f->getSubprogram(),"other_table",file,1,debug.createPointerType(record,64));
+        auto *description=debug.insertDbgValueIntrinsic(gep->getPointerOperand(),variable,debug.createExpression(),
+          DILocation::get(c,1,0,f->getSubprogram()),load);
+        CheckedPrototypeValues sameStride(source);require(!sameStride.get(call));++sameStrideConflicts;
+        description->eraseFromParent();
+      }
+      debug.finalize();
     }
     // A fragment supplies no whole-pointer fact, including affine container
     // views. Independent native source facts may still prove the signature;
@@ -256,6 +292,8 @@ int main(int argc,char **argv) {
     {"late_declaration_groups_ignored",lateControls},
     {"shifted_declaration_groups_ignored",shiftedControls},
     {"whole_value_constraint_required",wholeConstraints},
+    {"aggregate_stride_refusals",layoutRefusals},{"layout_proof_groups",layoutGroups},
+    {"same_stride_source_conflicts_refused",sameStrideConflicts},
     {"indexed_stride_refusals",strideRefusals},{"index_proof_groups",indexGroups},
     {"missing_global_descriptions_refused",globalRefusals},{"fragment_global_descriptions_refused",globalFragments},
     {"unknown_merge_inputs_refused",unknownEdges},{"merge_proof_groups",mergeGroups},
