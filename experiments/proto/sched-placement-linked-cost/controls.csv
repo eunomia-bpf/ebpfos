@@ -1,0 +1,4 @@
+control,returncode,expected_result
+valid,0,1
+bad-high,-6,1
+bad-low,-6,1

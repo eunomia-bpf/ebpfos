@@ -1,0 +1,3 @@
+phase,result,cause,execution_credit
+first_native_build,compile_refusal,fixture used weight_shift; original field is sum_shift,0
+first_frame_audit,operator_interrupt,repeated whole-text regex scans; replaced with one-pass frame index,0

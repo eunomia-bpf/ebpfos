@@ -1,0 +1,7 @@
+source,executed_archive,bytes,sha256,identical
+carrier.c,results/proto-sched-placement-linked-cost-20261015-01/image-build-02/carrier.c.gz,8529,90a3f1afb6478f9d26dc4ece5314aec2ff0491d9a612eee4ecbcb84f68f3f6dc,1
+control.cpp,results/proto-sched-placement-linked-cost-20261015-01/attempts/01-build/control.cpp.gz,7103,d405febe7e41caf6aede34516f4bf972a9f59fd6d6b114a644b55d7f248ca0f0,1
+shape.cpp,results/proto-sched-placement-linked-cost-20261015-01/attempts/01-build/shape.cpp.gz,1586,d968153aeaeab3cfd291832b97f5b690cbd9b1f17e7eed75e4f4c68f1f6e17f8,1
+inspect.cpp,results/proto-sched-placement-linked-cost-20261015-01/attempts/01-build/inspect.cpp.gz,1935,8f870b3fc0c5c21b3d21c41014eab9dd0fec0448c1188b316d44f1c803299a37,1
+abi.h,results/proto-sched-placement-linked-cost-20261015-01/attempts/01-build/abi.h.gz,364,d132ae010e1e8edccd4382ac57a2df4d8b0b26b906560a7fac511ebf28e0ad4e,1
+context.cpp,results/proto-sched-placement-linked-cost-20261015-01/attempts/04-context/context.cpp.gz,2119,9b5d91449f64fa6040844c9ed404f800f5d652b98e2ff912e9f124f8b125ec4d,1

@@ -1,0 +1,4 @@
+function,call_sites,calls_avg_vruntime
+place_entity,1,1
+avg_vruntime,0,0
+cputime_adjust,1,0

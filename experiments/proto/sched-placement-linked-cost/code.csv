@@ -1,0 +1,9 @@
+form,function,jit_bytes,call_sites,protected_address_guards,branches,frame_operands
+base,place_entity,705,1,4,34,16
+base,cputime_adjust,614,2,3,19,14
+inline,place_entity,1091,0,8,53,6
+inline,cputime_adjust,614,2,3,19,14
+divide,place_entity,705,1,4,34,16
+divide,cputime_adjust,654,2,3,24,14
+combined,place_entity,1091,0,8,53,6
+combined,cputime_adjust,420,3,3,21,8

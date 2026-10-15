@@ -1,0 +1,4 @@
+stage,image_sha256,clock_before,clock_after,real_entries_activated
+native,1f2287b7417060c613d02f843eb137031976b754cd2c8f156d8798d95e2b9462,tsc,tsc,0
+compiled,1f2287b7417060c613d02f843eb137031976b754cd2c8f156d8798d95e2b9462,tsc,tsc,0
+non_sleepable_context,1f2287b7417060c613d02f843eb137031976b754cd2c8f156d8798d95e2b9462,tsc,tsc,0
