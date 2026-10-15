@@ -264,7 +264,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         text=True)) if args.storage_btf else []
     run("global-vars-tool", ["clang++-18", *compiler_flags, *(["-O2"] if args.storage_btf else []), "-std=c++17", "-I" + str(btf_include),
         Path(__file__).resolve().with_name(encoder_source),
-        "-l:libbpf.so.1", "-lelf", "-lz", "-o", global_vars])
+        "-l:libbpf.so.1", "-lelf", "-lz", *(["-ldw"] if args.storage_btf else []), "-o", global_vars])
     pahole = output / "configured-pahole.py"
     pahole.write_text(storage_encoder_wrapper(global_vars, btf_source=args.btf_source,
         pahole=args.pahole, typed_globals=args.typed_globals, storage_btf=args.storage_btf))

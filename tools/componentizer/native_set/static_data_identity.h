@@ -2,8 +2,11 @@
 #pragma once
 #include "llvm/Object/ELFObjectFile.h"
 #include <map>
+#include <optional>
 #include <string>
+#include <vector>
 namespace ebpfos::native_set {
+struct StaticAllocation { std::string name,section; uint64_t offset,bytes; };
 // Resolve file-local allocation identity once per compiler invocation. C
 // visibility changes no lifetime, but duplicate ELF names cannot be bound
 // through a name-based typed ksym. Keep the existing extent/section checks.
@@ -12,6 +15,8 @@ class StaticDataIdentities {
   std::map<std::string,Entry> symbols;
   struct Area { unsigned count=0; uint64_t bytes=0; bool allocated=false; };
   std::map<std::string,Area> areas;
+  struct Interval { std::string name; uint64_t address,bytes; };
+  std::vector<Interval> intervals;
   bool valid=false;
 public:
   explicit StaticDataIdentities(const char *path) {
@@ -50,6 +55,7 @@ public:
       entry.offset=*address-start;
       entry.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR));
       entry.valid=entry.allocated && native.getBinding()==ELF::STB_LOCAL;
+      if(entry.allocated && entry.bytes)intervals.push_back({name->str(),entry.address,entry.bytes});
     }
     valid=true;
   }
@@ -76,6 +82,19 @@ public:
         !found->second.allocated || found->second.bytes!=bytes ||
         found->second.section!=section)return false;
     offset=found->second.offset;return true;
+  }
+  std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {
+    if(!valid || !bytes)return {};
+    std::optional<StaticAllocation> result;
+    for(auto &[name,entry]:symbols)if(entry.valid && entry.count==1 &&
+        entry.address==address && entry.bytes==bytes) {
+      if(result)return {};
+      result=StaticAllocation{name,entry.section,entry.offset,bytes};
+    }
+    if(result)for(auto &other:intervals)
+      if(other.name!=result->name && address<other.address+other.bytes &&
+          other.address<address+bytes)return {};
+    return result;
   }
   bool readonlyAfterInit(llvm::StringRef name,uint64_t bytes)const {
     auto first=symbols.find("__start_ro_after_init"),last=symbols.find("__end_ro_after_init");

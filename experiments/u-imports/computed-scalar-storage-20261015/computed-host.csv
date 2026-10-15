@@ -1,0 +1,12 @@
+case,before_added,after_added,executed
+poc,0,6,False
+inverted,0,0,False
+offset,0,0,False
+wrong-read-size,0,0,False
+wrong-object-size,0,0,False
+second-read,0,0,False
+volatile,0,0,False
+annotation,0,0,False
+alias,0,0,False
+interior-alias,0,0,False
+direct,0,0,False

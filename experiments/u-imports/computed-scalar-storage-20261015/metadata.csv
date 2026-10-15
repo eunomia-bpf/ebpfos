@@ -1,0 +1,2 @@
+old_types,new_types,new_variables,native_allocations_exact,native_values_equal,native_aggregate_equal,old_function_graphs_equal,native_text_equal,clock_inversion_refused
+84329,84449,119,True,True,True,True,False,True

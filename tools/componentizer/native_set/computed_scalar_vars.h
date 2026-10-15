@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../btf_image.h"
+#include "../scalar_storage_expression.h"
+#include "static_data_identity.h"
+#include <elfutils/libdw.h>
+#include <dwarf.h>
+#include <fcntl.h>
+#include <unistd.h>
+namespace ebpfos::native_set {
+struct ComputedScalar { StaticAllocation allocation; unsigned type; };
+inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF &image,
+    const StaticDataIdentities &allocations) {
+  int fd=open(path,O_RDONLY);if(fd<0)return {};
+  Dwarf *debug=dwarf_begin(fd,DWARF_C_READ);
+  if(!debug){close(fd);return {};}
+  std::map<std::string,ComputedScalar> selected;std::set<std::string> ambiguous;
+  auto scalarType=[&](auto &&self,Dwarf_Die die,unsigned depth)->unsigned {
+    if(depth>16 || dwarf_haschildren(&die))return 0;
+    unsigned tag=dwarf_tag(&die),kind=0;
+    if(tag==DW_TAG_base_type)kind=BTF_KIND_INT;
+    else if(tag==DW_TAG_typedef)kind=BTF_KIND_TYPEDEF;
+    else if(tag==DW_TAG_const_type)kind=BTF_KIND_CONST;
+    else return 0;
+    const char *rawName=dwarf_diename(&die);std::string name=rawName?rawName:"";
+    unsigned child=0,bytes=0,encoding=0;Dwarf_Attribute attr;Dwarf_Word value;
+    if(kind==BTF_KIND_INT) {
+      if(!dwarf_attr(&die,DW_AT_byte_size,&attr) || dwarf_formudata(&attr,&value))return 0;
+      if(value!=1 && value!=2 && value!=4 && value!=8)return 0;
+      bytes=value;
+      if(!dwarf_attr(&die,DW_AT_encoding,&attr) || dwarf_formudata(&attr,&value))return 0;
+      if(value==DW_ATE_boolean)encoding=BTF_INT_BOOL;
+      else if(value==DW_ATE_signed)encoding=BTF_INT_SIGNED;
+      else if(value==DW_ATE_unsigned)encoding=0;
+      else if(value==DW_ATE_signed_char)encoding=BTF_INT_SIGNED|BTF_INT_CHAR;
+      else if(value==DW_ATE_unsigned_char)encoding=BTF_INT_CHAR;
+      else return 0;
+      if(bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8)return 0;
+    } else {
+      Dwarf_Die target;
+      if(!dwarf_attr(&die,DW_AT_type,&attr) || !dwarf_formref_die(&attr,&target))return 0;
+      child=self(self,target,depth+1);if(!child)return 0;
+    }
+    for(unsigned id:image.find(kind,name)) {
+      auto *type=image.type(id);
+      if(image.storageDeclTags.count(id))continue;
+      if(kind==BTF_KIND_INT ? (type->size==bytes && btf_int_bits(type)==bytes*8 &&
+          !btf_int_offset(type) && btf_int_encoding(type)==encoding) : type->type==child)return id;
+    }
+    return 0;
+  };
+  auto visit=[&](auto &&self,Dwarf_Die die,unsigned depth)->void {
+    if(depth>128)return;
+    if(dwarf_tag(&die)==DW_TAG_variable && !dwarf_haschildren(&die)) {
+      Dwarf_Attribute location,typeAttr;Dwarf_Die type;Dwarf_Op *ops;size_t count;
+      if(dwarf_attr(&die,DW_AT_location,&location) &&
+          !dwarf_getlocation(&location,&ops,&count) && count>=3 &&
+          dwarf_attr(&die,DW_AT_type,&typeAttr) && dwarf_formref_die(&typeAttr,&type)) {
+        Dwarf_Addr address=0;bool located=false;
+        if(ops[0].atom==DW_OP_addr){address=ops[0].number;located=true;}
+        else if(ops[0].atom==DW_OP_addrx) {
+          Dwarf_Attribute absolute;
+          located=!dwarf_getlocation_attr(&location,ops,&absolute) &&
+              !dwarf_formaddr(&absolute,&address);
+        }
+        unsigned id=scalarType(scalarType,type,0);
+        auto bytes=id?btf__resolve_size(image.data,id):0;
+        std::vector<StorageValueOperation> expression;
+        for(size_t i=1;i<count;++i)expression.push_back({ops[i].atom,ops[i].number});
+        if(located && bytes>0 && identityScalarStorage(expression,bytes))
+          if(auto allocation=allocations.allocationAt(address,bytes)) {
+            auto [entry,inserted]=selected.emplace(allocation->name,ComputedScalar{*allocation,id});
+            if(!inserted && entry->second.type!=id)ambiguous.insert(allocation->name);
+          }
+      }
+    }
+    Dwarf_Die child;
+    if(!dwarf_child(&die,&child))do{self(self,child,depth+1);}while(!dwarf_siblingof(&child,&child));
+  };
+  Dwarf_CU *cu=nullptr,*next;Dwarf_Die die,sub;
+  while(!dwarf_get_units(debug,cu,&next,nullptr,nullptr,&die,&sub)) {visit(visit,die,0);cu=next;}
+  dwarf_end(debug);close(fd);std::vector<ComputedScalar> result;
+  for(auto &[name,value]:selected)if(!ambiguous.count(name))result.push_back(value);
+  return result;
+}
+} // namespace ebpfos::native_set

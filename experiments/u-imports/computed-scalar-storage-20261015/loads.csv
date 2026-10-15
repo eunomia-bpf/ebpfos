@@ -1,0 +1,8 @@
+id,function,arm,control,diagnostic,rc,own_admitted,diagnostic_tail,reached_verifier
+cpu_in_idle,cpu_in_idle,before,True,False,0,True,from 13 to 15: safe | Func#1 ('__wk_btf_6370755f696e5f69646c65') is safe for any args that match its prototype | processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,True
+in_sched_functions,in_sched_functions,before,True,False,0,True,25: safe | Func#1 ('__wk_btf_696e5f73636865645f66756e6374696f6e73') is safe for any args that match its prototype | processed 48 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0,True
+4667,replenish_dl_entity,after,False,False,-2,False,,False
+cpu_in_idle,cpu_in_idle,after,True,False,0,True,from 13 to 15: safe | Func#1 ('__wk_btf_6370755f696e5f69646c65') is safe for any args that match its prototype | processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,True
+in_sched_functions,in_sched_functions,after,True,False,0,True,25: safe | Func#1 ('__wk_btf_696e5f73636865645f66756e6374696f6e73') is safe for any args that match its prototype | processed 48 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0,True
+scalar_inside,scalar_inside,after,True,True,0,True,5: (95) exit | Func#1 ('__wk_btf_7363616c61725f696e73696465') is safe for any args that match its prototype | processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,True
+scalar_outside,scalar_outside,after,True,True,-13,False,4: (71) r0 = *(u8 *)(r1 +1) | access beyond struct __btf_global_storage_47641 at off 1 size 1 | processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,True

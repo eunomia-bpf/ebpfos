@@ -8,6 +8,7 @@
 #include "kernel_percpu_storage.h"
 #include "kernel_symbol_addresses.h"
 #include "../program_storage.h"
+#include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
@@ -166,7 +167,12 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       else for(auto *description:source) {
         auto *type=description->getVariable()->getType();
         auto *native=types.image.type(types.image.strip(value));
-        if(description->getExpression()->getNumElements() ||
+        std::vector<StorageValueOperation> expression;
+        for(auto op:description->getExpression()->expr_ops())
+          expression.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+        bool identity=global.getValueType()->isIntegerTy() &&
+            identityScalarStorage(expression,bytes);
+        if((description->getExpression()->getNumElements() && !identity) ||
             !description->getVariable()->getAnnotations().empty() ||
             !objectParameterLayout(types,value,type,btf_is_ptr(native))) {
           refusal="source layout mismatch";break;

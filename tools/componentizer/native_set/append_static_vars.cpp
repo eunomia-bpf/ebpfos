@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "static_data_identity.h"
 #include "global_storage_views.h"
+#include "computed_scalar_vars.h"
 #include <algorithm>
 #include <cstdio>
 using namespace ebpfos;
@@ -101,6 +102,22 @@ int main(int argc,char **argv) {
       additions[sec].push_back({id,c.offset,c.size});selected.insert(name);
       printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
     }
+  }
+  for(auto scalar:native_set::computedScalarVariables(argv[1],old,locals)) {
+    auto a=scalar.allocation;
+    if(!old.find(BTF_KIND_VAR,a.name).empty() || selected.count(a.name))continue;
+    auto sections=old.find(BTF_KIND_DATASEC,a.section);if(sections.size()!=1)continue;
+    unsigned sec=sections.front();if(!retained.count(sec))continue;
+    auto overlaps=[&](btf_var_secinfo c) {
+      return a.offset<uint64_t(c.offset)+c.size && uint64_t(c.offset)<a.offset+a.bytes;
+    };
+    if(std::any_of(retained[sec].begin(),retained[sec].end(),overlaps) ||
+        std::any_of(additions[sec].begin(),additions[sec].end(),overlaps))continue;
+    unsigned id=total+cells.size();
+    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id});
+    additions[sec].push_back({id,unsigned(a.offset),unsigned(a.bytes)});selected.insert(a.name);
+    printf("%s\t%u\t%s\t%llu\t%llu\t%u\n",a.name.c_str(),id,a.section.c_str(),
+        (unsigned long long)a.offset,(unsigned long long)a.bytes,scalar.type);
   }
   btf *out=btf__new_empty();if(libbpf_get_error(out))return 5;
   for(unsigned id=1;id<total;++id) {
