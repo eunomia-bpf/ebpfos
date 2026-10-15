@@ -10,3 +10,13 @@ establish equality of the enclosing modules or a closed source dependency set.
 Raw: `results/sc-native-initializer-regressions-20261013/`;
 `module-diff-initial-attempt.json.gz`, `callback-body-diff.log.gz` and
 `body-diff-commands.json.gz` retain the failure and bounded successful scope.
+
+
+The [compiler request check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md)
+encounters another comparison cost on a lazy whole-image module: individually
+printing 159 functions repeatedly rebuilds module slot tracking. That diagnostic
+was stopped before producing requests. The retained checker prints selected
+instructions with one `ModuleSlotTracker` per snapshot and compares global
+initializer identities separately. It checks the selected source class, not
+byte equality of the enclosing image; the interrupted attempt and initial
+API compile error remain diagnostics. No performance benchmark is claimed.

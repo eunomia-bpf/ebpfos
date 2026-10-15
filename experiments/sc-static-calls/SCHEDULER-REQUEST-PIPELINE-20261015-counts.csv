@@ -1,0 +1,18 @@
+metric,value,scope
+class_functions,159,host source check
+automatic_dispatch_requests,61,status ABI; exact published handoff
+automatic_reference_requests,32,exact published handoff; not registrations
+source_instructions_changed,0,two request passes; selected class snapshots
+global_initializers_changed,0,identity comparison
+actual_image_calls_retained,152,full report matches preceding source pipeline
+actual_image_addresses_retained,52,same matching native BTF
+actual_image_functions_retained,149,at least one source use advanced
+actual_image_status_changes,0,all call/reference rows identical
+llvm_validity_losses,0,all selected functions verified
+host_controls,208,unchanged class PoC
+host_differential_matches,640,10 x 64
+host_status_refusals,11,7 bad targets; 4 packet lengths
+unknown_shapes_preserved,2,no prototype guessed
+ordinary_noops_preserved,4,no debug/image reads before opt-in
+request_noops_preserved,1,empty requests for unknown shapes
+scheduler_new_admissions_credited,0,not measured; P/WK pending

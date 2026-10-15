@@ -1,26 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Included after Analysis. This pass requires P's matching-image definitions;
 // a prototype never supplies a closed target set or a memory capability.
-#include "checked_prototypes.h"
+#include "checked_requests.h"
 struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
   json::Object lower(Module &module,const char *sourcePath,const char *imagePath,const char *listPath) {
     Analysis source(module,sourcePath,false);
-    CheckedCallPrototypes prototypes(source);
     ebpfos::ImageTypes sourceTypes(sourcePath,module.getDataLayout()),image(imagePath,module.getDataLayout());
     auto list=ebpfos::native_set::read(listPath);
     DIBuilder debug(module,true);auto *file=debug.createFile("checked_dispatch","compiler");
     ebpfos::DebugTypes sourceDebug(sourceTypes,debug,file,true),imageDebug(image,debug,file,true);
-    struct Call {CallInst *instruction;unsigned prototype;};SmallVector<Call,32> calls;
-    struct Reference {Use *use;Function *target;unsigned prototype;};SmallVector<Reference,32> references;
-    for(auto &f:module)for(auto &i:instructions(f)) {
-      if(auto *call=dyn_cast<CallInst>(&i);call && !call->isInlineAsm() && !function(call->getCalledOperand()) &&
-          !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call))
-        calls.push_back({call,prototypes.get(call)});
-      for(auto &operand:i.operands())if(auto *target=function(operand);target && !target->isIntrinsic()) {
-        if(auto *call=dyn_cast<CallBase>(&i);call && &operand==&call->getCalledOperandUse())continue;
-        references.push_back({&operand,target,source.prototype(target)});
-      }
-    }
+    CheckedIndirectSites sites(source);auto &calls=sites.calls;auto &references=sites.references;
     // Registration metadata and native FUNC types are validated before any
     // rewrite. The standard native importer will validate them again when it
     // runs after this pass; it owns kfunc argument and result contracts.
@@ -153,6 +142,7 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
 // prototype or an unregistered request file into a callable declaration.
 struct RegisteredCheckedIndirectLower:PassInfoMixin<RegisteredCheckedIndirectLower> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &analyses) {
+    if(std::getenv("EBPFOS_CHECKED_REQUESTS_OUT"))CheckedIndirectRequests().run(module,analyses);
     const char *path=std::getenv("EBPFOS_NATIVE_SET");
     if(!path || !std::getenv("EBPFOS_STATIC_CALL_BTF") || !std::getenv("EBPFOS_TYPE_BTF"))
       return PreservedAnalyses::all();

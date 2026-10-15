@@ -1,0 +1,5 @@
+artifact,bytes,sha256,scope
+results/sc-compiler-requests-20261015/evidence.tar.gz,7452917,1f2977b652ae14224ca724c4a7bb305f8271a74025922203f56df63493fb7fea,host diagnostics and frozen compiler; no canonical IR/BTF/image payload
+borrowed canonical IR,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,159 selected source functions
+borrowed canonical BTF,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,source prototype cohort
+derived matching BTF from prior sc-dispatch-btf-dedup-20261015/evidence.tar.gz,2563923,63a7c488af88f4d116386644d4d5047b420f40e0e0f83bc8f653b61dbb32ea65,borrowed derived metadata; archive member finalized-native.btf; omitted from this snapshot

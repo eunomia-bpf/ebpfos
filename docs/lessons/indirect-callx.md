@@ -492,3 +492,13 @@ Generated metadata imports do not establish P registration; native type
 conflicts and unpublished eBPF target lifetimes remain refusals. Old trap entry
 names are kept separate from the new status ABI. Raw:
 `results/sc-checked-status-20261015/`, final KVM cohort `kvm-error/`.
+
+
+The [ordinary compiler request check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md)
+closes a preparation gap: WK's common image still lacks the checked provider,
+while the ordinary compiler previously consumed registrations without emitting
+requests. Source planning now runs independently of that registry and preserves
+the source instructions/globals. All 159 scheduler class functions produce the
+same 61 dispatch/32 reference requests as the published PoC handoff. Unknown
+prototypes still emit no request; the actual-image 152 call/52 address statuses
+remain identical. This supplies P's input, not registration or admission.

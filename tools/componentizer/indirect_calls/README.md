@@ -452,3 +452,19 @@ BTF and native definition environment. Images without checked entries skip this
 step without creating debug metadata. Each attempted rewrite still needs its
 matching image prototype and normal kfunc argument/result checks; a request
 file supplies no runtime registration. See the [scheduler pipeline check](../../../experiments/sc-static-calls/SCHEDULER-PIPELINE-20261015.md).
+
+
+The source compiler can emit provider requests before a matching provider exists.
+Run `ebpfos-checked-indirect-requests` with `EBPFOS_STATIC_CALL_BTF` naming the
+source BTF and `EBPFOS_CHECKED_REQUESTS_OUT` naming a per-compilation JSON file.
+The ordinary `ebpfos-indirect-lower` pipeline also emits that file when the
+output variable is set, before looking for registered checked entries. Leave
+it unset to retain the existing path. Run source planning before native ABI
+rewrites when preparing a provider from the original source module.
+
+Requests use the status ABI (`checked_status: true`) and the same source-site,
+prototype and physical-call checks as the consumer. They leave source IR
+unchanged. P consumes the JSON through `checkedExports` in the original native
+unit and publishes the resulting matching image/definition. Requests do not
+register a symbol or bypass normal import, memory or verifier obligations.
+See the [complete scheduler class check](../../../experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md).

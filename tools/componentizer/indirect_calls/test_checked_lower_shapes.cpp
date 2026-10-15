@@ -34,8 +34,21 @@ int main(int argc,char **argv) {
     setenv("EBPFOS_STATIC_CALL_BTF","not-read",1);setenv("EBPFOS_TYPE_BTF","not-read",1);
     if(!automatic.run(module,analyses).areAllPreserved() || bytes()!=before)return 1;
   }
+  // Explicit request output works without an image or any checked entry;
+  // these unknown source shapes must not become guessed provider requests.
+  setenv("EBPFOS_STATIC_CALL_BTF",argv[1],1);
+  std::string requestPath=std::string(argv[3])+".requests.json";
+  setenv("EBPFOS_CHECKED_REQUESTS_OUT",requestPath.c_str(),1);
+  if(!automatic.run(module,analyses).areAllPreserved() || bytes()!=before)return 1;
+  auto requestFile=MemoryBuffer::getFile(requestPath);if(!requestFile)return 1;
+  auto parsed=json::parse((*requestFile)->getBuffer());if(!parsed || !parsed->getAsObject())return 1;
+  auto *requests=parsed->getAsObject();
+  if(!requests->getArray("dispatch") || !requests->getArray("dispatch")->empty() ||
+     !requests->getArray("references") || !requests->getArray("references")->empty() ||
+     requests->getBoolean("checked_status")!=true)return 1;
+  unsetenv("EBPFOS_CHECKED_REQUESTS_OUT");
   CheckedIndirectLower pass;auto report=pass.lower(module,argv[1],argv[2],argv[3]);
   if(report.getInteger("advanced_calls")!=0 || report.getInteger("advanced_addresses")!=0 || verifyModule(module,&errs()))return 1;
   for(auto *call:sites)if(call->getCalledOperand()!=call->getFunction()->getArg(0))return 1;
-  outs()<<"unknown_wide_shapes=2 unchanged=2 automatic_noops=4 byte_identical=1 llvm_valid=1\n";
+  outs()<<"unknown_wide_shapes=2 unchanged=2 automatic_noops=4 request_noops=1 byte_identical=1 llvm_valid=1\n";
 }

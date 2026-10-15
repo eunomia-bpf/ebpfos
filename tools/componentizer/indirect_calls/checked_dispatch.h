@@ -300,6 +300,18 @@ struct CheckedDispatch {
     }
     appendToCompilerUsed(native,{f,witness});entries[prototype]=f;physicalTypes[prototype]=physical;return f;
   }
+  // These are source-call ABI requirements, shared by request production and
+  // rewriting. A request must not claim an unsupported source call is ready.
+  static bool canReplace(const CallInst &old,bool status) {
+    CheckedDispatchABI layout(old.getFunctionType(),status);
+    if(old.getCallingConv()!=CallingConv::C || old.hasOperandBundles() || old.isMustTailCall() ||
+       old.getCalledOperand()->getType()->getPointerAddressSpace() || !layout.valid)return false;
+    for(unsigned i=0;i<old.arg_size();++i)
+      for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
+                    Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
+        if(old.paramHasAttr(i,kind))return false;
+    return true;
+  }
   // Call only after the native image has registered this exact typed entry.
   // No declaration is silently accepted as registration, and source argument
   // values, ABI extensions, evaluation order and volatile loads stay intact.
@@ -311,13 +323,7 @@ struct CheckedDispatch {
        abort->getFunctionType()!=FunctionType::get(
          Type::getVoidTy(old.getContext()),{Type::getInt64Ty(old.getContext())},false)))return nullptr;
     if(!registered.isDeclaration() || registered.getSection()!=".ksyms" ||
-       old.getCallingConv()!=CallingConv::C || old.hasOperandBundles() || old.isMustTailCall() ||
-       old.getCalledOperand()->getType()->getPointerAddressSpace() ||
-       !layout.valid || registered.getFunctionType()!=layout.nativeType())return nullptr;
-    for(unsigned i=0;i<old.arg_size();++i)
-      for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
-                    Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
-        if(old.paramHasAttr(i,kind))return nullptr;
+       !canReplace(old,status) || registered.getFunctionType()!=layout.nativeType())return nullptr;
     IRBuilder<> b(&old);SmallVector<Value *> args;Value *statusPointer=nullptr;
     auto *target=b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference");
     if(layout.packed) {
