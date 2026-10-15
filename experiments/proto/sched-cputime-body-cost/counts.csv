@@ -1,0 +1,15 @@
+item,count
+admitted_scheduler_functions,198
+source_spill_functions,13
+source_spill_slots,26
+source_spill_bytes,196
+source_null_sites,178
+source_null_functions,122
+source_native_calls,67
+source_native_call_functions,51
+source_loop_functions,18
+current_timed_functions,1
+current_admitted_objects,12
+current_complexity_refusals,3
+timing_windows,42660
+timed_source_calls,302130

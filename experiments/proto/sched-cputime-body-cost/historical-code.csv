@@ -1,0 +1,83 @@
+function,fixture,variant,comparison,identical
+__probestub_ipi_send_cpu,historical scalar,base,normalized body bytecode,1
+__probestub_ipi_send_cpumask,historical scalar,base,normalized body bytecode,1
+__probestub_pelt_cfs_tp,historical scalar,base,normalized body bytecode,1
+__probestub_pelt_dl_tp,historical scalar,base,normalized body bytecode,1
+__probestub_pelt_hw_tp,historical scalar,base,normalized body bytecode,1
+__probestub_pelt_irq_tp,historical scalar,base,normalized body bytecode,1
+__probestub_pelt_rt_tp,historical scalar,base,normalized body bytecode,1
+__probestub_pelt_se_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_cpu_capacity_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_dl_replenish_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_dl_server_start_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_dl_server_stop_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_dl_throttle_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_dl_update_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_entry_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_exit_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_kthread_stop,historical scalar,base,normalized body bytecode,1
+__probestub_sched_kthread_stop_ret,historical scalar,base,normalized body bytecode,1
+__probestub_sched_kthread_work_execute_end,historical scalar,base,normalized body bytecode,1
+__probestub_sched_kthread_work_execute_start,historical scalar,base,normalized body bytecode,1
+__probestub_sched_kthread_work_queue_work,historical scalar,base,normalized body bytecode,1
+__probestub_sched_migrate_task,historical scalar,base,normalized body bytecode,1
+__probestub_sched_overutilized_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_pi_setprio,historical scalar,base,normalized body bytecode,1
+__probestub_sched_prepare_exec,historical scalar,base,normalized body bytecode,1
+__probestub_sched_process_exec,historical scalar,base,normalized body bytecode,1
+__probestub_sched_process_exit,historical scalar,base,normalized body bytecode,1
+__probestub_sched_process_fork,historical scalar,base,normalized body bytecode,1
+__probestub_sched_process_free,historical scalar,base,normalized body bytecode,1
+__probestub_sched_process_wait,historical scalar,base,normalized body bytecode,1
+__probestub_sched_set_need_resched_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_set_state_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_stat_runtime,historical scalar,base,normalized body bytecode,1
+__probestub_sched_switch,historical scalar,base,normalized body bytecode,1
+__probestub_sched_update_nr_running_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_util_est_cfs_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_util_est_se_tp,historical scalar,base,normalized body bytecode,1
+__probestub_sched_wait_task,historical scalar,base,normalized body bytecode,1
+__probestub_sched_wake_idle_without_ipi,historical scalar,base,normalized body bytecode,1
+__probestub_sched_wakeup,historical scalar,base,normalized body bytecode,1
+__probestub_sched_wakeup_new,historical scalar,base,normalized body bytecode,1
+__probestub_sched_waking,historical scalar,base,normalized body bytecode,1
+alloc_rt_sched_group,historical scalar,base,normalized body bytecode,1
+arch_cpu_idle_exit,historical scalar,base,normalized body bytecode,1
+arch_cpu_idle_prepare,historical scalar,base,normalized body bytecode,1
+balance_idle,historical scalar,base,normalized body bytecode,1
+calc_load_n,historical scalar,base,normalized body bytecode,1
+cpu_cluster_flags,historical scalar,base,normalized body bytecode,1
+cpu_core_flags,historical scalar,base,normalized body bytecode,1
+cpu_smt_flags,historical scalar,base,normalized body bytecode,1
+free_rt_sched_group,historical scalar,base,normalized body bytecode,1
+proc_sched_set_task,historical scalar,base,normalized body bytecode,1
+rt_task_fits_capacity,historical scalar,base,normalized body bytecode,1
+sched_cancel_fork,historical scalar,base,normalized body bytecode,1
+sched_post_fork,historical scalar,base,normalized body bytecode,1
+sugov_effective_cpu_perf,historical scalar,base,normalized body bytecode,1
+task_fork_dl,historical scalar,base,normalized body bytecode,1
+task_tick_stop,historical scalar,base,normalized body bytecode,1
+to_ratio,historical scalar,base,normalized body bytecode,1
+unregister_rt_sched_group,historical scalar,base,normalized body bytecode,1
+update_curr_stop,historical scalar,base,normalized body bytecode,1
+wakeup_preempt_stop,historical scalar,base,normalized body bytecode,1
+task_prio,historical task,base,whole ELF,1
+task_prio,historical task,trusted-guard,whole ELF,1
+task_prio,historical task,trusted,whole ELF,1
+task_prio,historical task,trusted-null,whole ELF,1
+task_can_attach,historical task,base,whole ELF,1
+task_can_attach,historical task,trusted-guard,whole ELF,1
+task_can_attach,historical task,trusted,whole ELF,1
+task_can_attach,historical task,trusted-null,whole ELF,1
+sched_task_on_rq,historical task,base,whole ELF,1
+sched_task_on_rq,historical task,trusted-guard,whole ELF,1
+sched_task_on_rq,historical task,trusted,whole ELF,1
+sched_task_on_rq,historical task,trusted-null,whole ELF,1
+select_task_rq_idle,historical task,base,whole ELF,1
+select_task_rq_idle,historical task,trusted-guard,whole ELF,1
+select_task_rq_idle,historical task,trusted,whole ELF,1
+select_task_rq_idle,historical task,trusted-null,whole ELF,1
+select_task_rq_stop,historical task,base,whole ELF,1
+select_task_rq_stop,historical task,trusted-guard,whole ELF,1
+select_task_rq_stop,historical task,trusted,whole ELF,1
+select_task_rq_stop,historical task,trusted-null,whole ELF,1

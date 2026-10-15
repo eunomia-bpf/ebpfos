@@ -1,0 +1,16 @@
+arm,mode,copy,index,patch_ticks,tsc_khz,root_refused
+native,native,0,0,947540,2199944,0
+native,native,1,0,1738,2199944,0
+native,native,2,0,2046,2199944,0
+compiled,base,0,1,932030,2199950,1
+compiled,base,1,1,582142,2199950,1
+compiled,base,2,1,511720,2199950,1
+compiled,divfast,0,1,497376,2199950,1
+compiled,divfast,1,1,652828,2199950,1
+compiled,divfast,2,1,638374,2199950,1
+compiled,outline_control,0,1,587554,2199950,1
+compiled,outline_control,1,1,598026,2199950,1
+compiled,outline_control,2,1,508684,2199950,1
+compiled,outlined,0,1,521422,2199950,1
+compiled,outlined,1,1,901582,2199950,1
+compiled,outlined,2,1,623898,2199950,1

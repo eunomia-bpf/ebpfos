@@ -1,0 +1,4 @@
+input,rc,accepted
+valid,0,1
+bad-high,-6,0
+bad-low,-6,0

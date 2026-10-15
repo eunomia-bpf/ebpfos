@@ -1,0 +1,8 @@
+mode,function,spill_slots,spill_bytes,stack_bytes
+base,cputime_adjust,7,56,56
+divfast,cputime_adjust,7,56,56
+productfast,cputime_adjust,7,56,56
+outline_control,cputime_adjust,4,32,32
+outline_control,wide_product_quotient,0,0,0
+outlined,cputime_adjust,4,32,32
+outlined,wide_product_quotient,0,0,0
