@@ -316,3 +316,14 @@ Coordinator: "admitted" so far means accepted by the verifier at load time, not 
 - RT routes every admitted function at its real entry automatically.
 - PX2 measures per-call cost against native and attributes it.
 - WK reports "running at real entry" and "per-call cost" as the headline, ahead of admission.
+
+> 应该要支持. 而且要尽可能不要插入检查, 跨边界调用原生函数和循环保存状态这种都要尽可能少开销, 最好不要开销, 每个函数都能替换上去跑必须一个个做到, 要用内核原来的调用方; 要一个框架支持都做到, 不需要任何额外的处理
+
+Coordinator plan:
+- One live-update framework (RT) makes every admitted function run in place. The compiled version is activated at the function's own entry so that the kernel's existing callers use it, with no per-function setup.
+- Every function is then checked one by one, automatically: a differential run against native Linux and its per-call cost.
+- Overhead targets:
+  - Prefer static proofs over inserted checks, and count every inserted check (V).
+  - Calls into native functions are plain direct calls with no wrapper (P).
+  - Loops use proven bounds and keep state in registers; splitting and budgets are the last resort, and their cost is measured (U).
+  - PX2 measures and attributes the remaining cost.
