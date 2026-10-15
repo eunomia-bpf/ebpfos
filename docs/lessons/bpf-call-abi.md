@@ -4,6 +4,16 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [promoted-field boundary check/CSVs](../../experiments/p-asm-files/native-field-projections-20261015.md)
+finds one record pointer promoted to two differently positioned scalar inputs.
+Equal widths or SSA argument names cannot establish field order: require unique
+whole-value source-local witnesses and the complete entry-load use graph. A
+reordered equal-width control and aliased outputs pass; contracted, late,
+ambiguous, escaping and non-entry observations refuse.27 host controls and one
+16,384-pair KVM family pass. `path_openat` clears the ABI stop but still needs
+SC's indirect target set; no compilation or admission gain is claimed. Raw:
+`results/p-native-field-projections-20261015/`.
+
 The [erased-pointer ABI check/CSVs](../../experiments/p-asm-files/native-erased-pointers-20261015.md)
 distinguishes an erased logical pointer from an actual physical pointer input.
 A complete mapping of every physical input plus an explicit whole entry poison

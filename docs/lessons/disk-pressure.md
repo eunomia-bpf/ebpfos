@@ -328,6 +328,13 @@ continue on its already selected image; no canonical input changed.
 
 ## Live thin-archive members survived only by name, 2026-10-14
 
+The [promoted-field image check/CSVs](../../experiments/p-asm-files/native-field-projections-20261015.md)
+repeats the moved-member trap: updating a relocated thin archive still tries
+its old absolute member path. Recreating the generated archive resolves it;
+`results/p-native-field-projections-20261015/moved-archive-machine-archive.log.gz`
+retains the failure. The preceding wrong output-directory attempt also remains;
+the previous queued image's four retained inputs are unchanged.
+
 The [BusyBox binding-target bulk/CSV](../../experiments/p-asm-files/binding-target-bulk-20261014.md)
 reuses a live image archive after cleanup deleted `v-container-kernel-check`:
 1,039 transitive object references are dangling. A pushed old analysis does

@@ -1,0 +1,27 @@
+metric,value
+group,multi-field scalar projection
+bindings,1
+affected_callers,1
+leading_overlapping_paths,243
+newly_compiled,0
+compilation_losses,0
+newly_admitted,WK pending
+busybox_denominator,1012
+host_controls,27
+generic_kvm_pairs,16384
+aliased_comparisons,8192
+disjoint_comparisons,8192
+original_ir_functions_and_declarations_unchanged,17
+kernel_source,215e4ffe8
+frozen_caller_plugin_sha256,d4c38e17e8a67280badad2331d62e3cb346fc5cb1d2fd80b8ba92bbb529e93b8
+native_ids,5635
+kvm_family_pairs,16384
+kvm_rc,0
+bpf_execution,False
+entry_tests,0
+original_alloc_sections,26122
+original_alloc_sections_unchanged,True
+previous_complete_btf_graphs_unchanged,5634
+bzImage,20bbcdd04882680933238b04750a1be63b62620087bd6b28befd49889ab674ba
+vmlinux,8cdfe2eb12cd72e7b42cf90b6e0264a87a20ab9c6b97618d58dea9b41bbf7d9f
+definition,9d6b85bf27815b8860b6294b73d5313ddf17f41d346f586f9614b3e7451d4f2c

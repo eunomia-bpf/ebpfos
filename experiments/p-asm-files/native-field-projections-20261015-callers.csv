@@ -1,0 +1,2 @@
+group,function,native_callee,overlapping_busybox_paths,compiled_before,compiled_after,newly_compiled,newly_admitted,before_stop,after_stop,remaining_owner
+multi-field scalar projection,path_openat,lookup_open,243,False,False,0,WK pending,LLVM ERROR: native-set lookup_open: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: unresolved indirect call target set before BPF code generation,SC

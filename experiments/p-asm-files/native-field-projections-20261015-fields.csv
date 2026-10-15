@@ -1,0 +1,3 @@
+function,native_symbol,argument,bits,byte_offset,input
+lookup_open,__ebpfos_native_loads_lookup_open,2,32,0,2
+lookup_open,__ebpfos_native_loads_lookup_open,2,16,4,3

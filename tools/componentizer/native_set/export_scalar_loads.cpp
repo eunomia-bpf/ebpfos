@@ -83,6 +83,186 @@ static bool project(Argument &argument, Type *scalar, const DataLayout &layout, 
   }
   return true;
 }
+// A retained record pointer may become several physical integer inputs.
+// Match each promoted value by its whole source-local debug binding, never by
+// SSA spelling, equal widths alone or argument position. The original pointer
+// use graph still has to consist entirely of unconditional entry loads.
+static bool wholeValue(DbgValueInst &d, Value *value) {
+  if(isa<DbgAssignIntrinsic>(d) || d.getNumVariableLocationOps()!=1 || d.getValue()!=value)return false;
+  if(d.getExpression()->getNumElements()==0)return true;
+  const uint64_t boolean[]={dwarf::DW_OP_LLVM_convert,1,dwarf::DW_ATE_unsigned,
+      dwarf::DW_OP_LLVM_convert,8,dwarf::DW_ATE_unsigned,dwarf::DW_OP_stack_value};
+  return value->getType()->isIntegerTy(1) && d.getExpression()->getElements()==ArrayRef<uint64_t>(boolean);
+}
+static bool sameFile(DIFile *a,DIFile *b) {
+  return a && b && a->getChecksum() && b->getChecksum() && a->getChecksum()==b->getChecksum();
+}
+static DIType *baseType(DIType *t) {
+  std::set<DIType *> seen;
+  while(auto *d=dyn_cast_or_null<DIDerivedType>(t)) {
+    if(!seen.insert(t).second || (d->getTag()!=dwarf::DW_TAG_typedef &&
+        d->getTag()!=dwarf::DW_TAG_const_type && d->getTag()!=dwarf::DW_TAG_volatile_type))break;
+    t=d->getBaseType();
+  }
+  return t;
+}
+static bool sameVariable(DILocalVariable *a,DILocalVariable *b) {
+  if(!a || !b || a->getName().empty() || a->getName()!=b->getName() ||
+      a->getLine()!=b->getLine() || a->getArg()!=b->getArg() || !sameFile(a->getFile(),b->getFile()) ||
+      !a->getAnnotations().empty() || !b->getAnnotations().empty() ||
+      annotated(a->getType()) || annotated(b->getType()))return false;
+  auto *x=baseType(a->getType()),*y=baseType(b->getType());
+  if(!x || !y || x->getTag()!=y->getTag() || x->getName()!=y->getName() ||
+      x->getSizeInBits()!=y->getSizeInBits())return false;
+  if(auto *basic=dyn_cast<DIBasicType>(x))
+    return isa<DIBasicType>(y) && basic->getEncoding()==cast<DIBasicType>(y)->getEncoding();
+  return true;
+}
+static SmallVector<DILocalVariable *,4> bindings(Function &f,Value *value) {
+  SmallVector<DILocalVariable *,4> result;
+  for(Instruction &i:f.getEntryBlock()) {
+    // An input's identity must precede its first non-debug use. A later
+    // assignment to a local does not describe the input's initial value.
+    if(!isa<DbgInfoIntrinsic>(i))for(Value *operand:i.operands())if(operand==value)return result;
+    auto *d=dyn_cast<DbgValueInst>(&i);
+    if(d && wholeValue(*d,value) && d->getVariable()->getScope()==f.getSubprogram())
+      result.push_back(d->getVariable());
+  }
+  return result;
+}
+static bool entryFields(Argument &argument,SmallVectorImpl<LoadInst *> &loads) {
+  if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace())return false;
+  const auto &layout=argument.getParent()->getParent()->getDataLayout();
+  SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,8> seen;
+  while(!pending.empty()) {
+    Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(isa<DbgInfoIntrinsic>(user))continue;
+      if(auto *g=dyn_cast<GetElementPtrInst>(user)) {
+        if(g->getPointerOperand()!=value || !g->hasAllConstantIndices())return false;
+        pending.push_back(g);continue;
+      }
+      auto *l=dyn_cast<LoadInst>(user);int64_t offset=0;
+      if(!l || l->getPointerOperand()!=value || !l->getType()->isIntegerTy() ||
+          l->getType()->getIntegerBitWidth()>64 || l->isAtomic() || l->isVolatile() ||
+          l->getParent()!=&argument.getParent()->getEntryBlock() ||
+          GetPointerBaseWithConstantOffset(l->getPointerOperand(),offset,layout)!=&argument || offset<0)return false;
+      for(Instruction &before:argument.getParent()->getEntryBlock()) {
+        if(&before==l)break;
+        if(!isa<DbgInfoIntrinsic>(before) && before.mayHaveSideEffects())return false;
+      }
+      loads.push_back(l);
+    }
+  }
+  return !loads.empty();
+}
+static bool exportPromotedFields(Module &module,Function &body,Function &source,
+    const ebpfos::native_set::List &list,StringRef sourceName,StringRef nativeName,
+    DIBuilder &debug,std::ofstream &fragment,json::Object &row) {
+  auto *scope=body.getSubprogram(),*sourceScope=source.getSubprogram();
+  if(!scope || !sourceScope || !scope->getType() || !sourceScope->getType() ||
+      module.getDataLayoutStr()!=source.getParent()->getDataLayoutStr() ||
+      module.getTargetTriple()!=source.getParent()->getTargetTriple() ||
+      !sameFile(scope->getFile(),sourceScope->getFile()) || scope->getName()!=sourceScope->getName() ||
+      scope->getLine()!=sourceScope->getLine() || body.isVarArg() || source.isVarArg() ||
+      body.getReturnType()!=source.getReturnType() || !primitive(body.getReturnType(),true) ||
+      body.arg_size()>5 || source.arg_size()>5 || body.getAddressSpace() || source.getAddressSpace() ||
+      !ordinary(body.getAttributes()) || !ordinary(source.getAttributes()) ||
+      body.hasFnAttribute(Attribute::AllocSize) || source.hasFnAttribute(Attribute::AllocSize) ||
+      body.hasFnAttribute(Attribute::Naked) || !scope->getAnnotations().empty() || !sourceScope->getAnnotations().empty() ||
+      (body.getCallingConv()!=CallingConv::C && body.getCallingConv()!=CallingConv::Fast) ||
+      (source.getCallingConv()!=CallingConv::C && source.getCallingConv()!=CallingConv::Fast))return false;
+  StringRef flags=list.entries.at(nativeName.str()).arguments.back();
+  if(flags.contains("KF_ACQUIRE") || flags.contains("KF_RELEASE"))return false;
+  for(const auto &c:list.contracts)if(c.arguments[0]==nativeName)return false;
+  for(Argument &a:source.args())if(!primitive(a.getType()) ||
+      (a.getType()->isPointerTy() && a.getType()->getPointerAddressSpace()))return false;
+  SmallVector<Argument *,5> direct(body.arg_size(),nullptr);
+  SmallVector<DILocalVariable *,5> variables(source.arg_size(),nullptr);
+  DenseMap<LoadInst *,Argument *> projected;
+  std::set<unsigned> used;
+  auto signature=scope->getType()->getTypeArray();
+  SmallVector<Metadata *,6> types(source.arg_size()+1,nullptr);
+  SmallVector<AttributeSet,5> attrs(source.arg_size());types[0]=signature.size()?signature[0]:nullptr;
+  json::Array fields;
+  for(Argument &a:body.args()) {
+    auto nativeBindings=bindings(body,&a);DILocalVariable *formal=nullptr;
+    for(auto *v:nativeBindings)if(v->getArg()) {
+      if(formal && formal!=v)return false;formal=v;
+    }
+    if(!formal || formal->getArg()>=signature.size())return false;
+    Argument *match=nullptr;
+    for(Argument &candidate:source.args())if(candidate.getType()==a.getType())
+      for(auto *v:bindings(source,&candidate))if(sameVariable(formal,v)) {
+        if(match && match!=&candidate)return false;match=&candidate;
+      }
+    if(match) {
+      if(!used.insert(match->getArgNo()).second)return false;
+      direct[a.getArgNo()]=match;variables[match->getArgNo()]=formal;
+      types[match->getArgNo()+1]=signature[formal->getArg()];
+      attrs[match->getArgNo()]=body.getAttributes().getParamAttrs(a.getArgNo());
+      continue;
+    }
+    if(annotated(formal->getType()) || !formal->getAnnotations().empty())return false;
+    for(Attribute attr:body.getAttributes().getParamAttrs(a.getArgNo()))
+      if(attr.isStringAttribute() || (attr.getKindAsEnum()!=Attribute::NoUndef &&
+          attr.getKindAsEnum()!=Attribute::NoCapture && attr.getKindAsEnum()!=Attribute::ReadOnly))return false;
+    SmallVector<LoadInst *,4> loads;if(!entryFields(a,loads))return false;
+    for(LoadInst *load:loads) {
+      Argument *input=nullptr;DILocalVariable *identity=nullptr;
+      for(auto *v:bindings(body,load))if(!v->getArg())
+        for(Argument &candidate:source.args())if(candidate.getType()==load->getType())
+          for(auto *s:bindings(source,&candidate))if(!s->getArg() && sameVariable(v,s)) {
+            if(input && input!=&candidate)return false;input=&candidate;identity=v;
+          }
+      if(!input || !identity)return false;
+      auto *basic=dyn_cast_or_null<DIBasicType>(baseType(identity->getType()));
+      if(!basic || basic->getSizeInBits()!=load->getType()->getIntegerBitWidth() ||
+          (basic->getEncoding()!=dwarf::DW_ATE_signed && basic->getEncoding()!=dwarf::DW_ATE_unsigned &&
+           basic->getEncoding()!=dwarf::DW_ATE_signed_char && basic->getEncoding()!=dwarf::DW_ATE_unsigned_char))return false;
+      // Multiple observations may share one source input only for one exact cell.
+      int64_t offset=0;GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,module.getDataLayout());
+      bool repeated=false;
+      for(auto &[other,target]:projected)if(target==input) {
+        repeated=true;
+        int64_t oldOffset=0;auto *base=GetPointerBaseWithConstantOffset(other->getPointerOperand(),oldOffset,module.getDataLayout());
+        if(base!=&a || oldOffset!=offset || other->getType()!=load->getType())return false;
+      }
+      if(used.count(input->getArgNo()) && !repeated)return false;
+      used.insert(input->getArgNo());projected[load]=input;variables[input->getArgNo()]=identity;
+      types[input->getArgNo()+1]=debug.createBasicType("__ebpfos_projected_u"+std::to_string(load->getType()->getIntegerBitWidth()),load->getType()->getIntegerBitWidth(),dwarf::DW_ATE_unsigned);
+      fields.push_back(json::Object{{"argument",a.getArgNo()},{"input",input->getArgNo()},{"byte_offset",offset},{"bits",load->getType()->getIntegerBitWidth()}});
+    }
+  }
+  if(projected.empty() || used.size()!=source.arg_size())return false;
+  std::string symbol="__ebpfos_native_loads_"+nativeName.str();if(module.getNamedValue(symbol))return false;
+  auto *entry=Function::Create(source.getFunctionType(),GlobalValue::ExternalLinkage,symbol,module);
+  ValueToValueMapTy map;for(Argument &a:body.args())
+    map[&a]=direct[a.getArgNo()]?static_cast<Value *>(entry->getArg(direct[a.getArgNo()]->getArgNo())):PoisonValue::get(a.getType());
+  SmallVector<ReturnInst *,4> returns;
+  CloneFunctionInto(entry,&body,map,CloneFunctionChangeType::LocalChangesOnly,returns);stripDebugInfo(*entry);
+  for(auto &[load,input]:projected) {
+    auto *copy=cast<LoadInst>(map[load]);Value *address=copy->getPointerOperand();
+    copy->replaceAllUsesWith(entry->getArg(input->getArgNo()));copy->eraseFromParent();
+    if(auto *i=dyn_cast<Instruction>(address))RecursivelyDeleteTriviallyDeadInstructions(i);
+  }
+  entry->setCallingConv(CallingConv::C);
+  entry->setAttributes(AttributeList::get(module.getContext(),body.getAttributes().getFnAttrs(),body.getAttributes().getRetAttrs(),attrs));
+  entry->removeFnAttr(Attribute::AlwaysInline);entry->addFnAttr(Attribute::NoInline);
+  auto *description=debug.createFunction(scope->getScope(),symbol,symbol,scope->getFile(),scope->getLine(),debug.createSubroutineType(debug.getOrCreateTypeArray(types)),scope->getScopeLine(),scope->getFlags(),DISubprogram::SPFlagDefinition|DISubprogram::SPFlagOptimized);
+  description->replaceUnit(scope->getUnit());entry->setSubprogram(description);
+  auto *location=DILocation::get(module.getContext(),scope->getLine(),0,description);
+  for(Instruction &i:instructions(*entry))i.setDebugLoc(location);
+  for(Argument &a:entry->args()) {
+    auto *v=variables[a.getArgNo()];a.setName(v->getName());
+    auto *parameter=debug.createParameterVariable(description,v->getName(),a.getArgNo()+1,scope->getFile(),scope->getLine(),cast<DIType>(types[a.getArgNo()+1]),true);
+    debug.insertDbgValueIntrinsic(&a,parameter,debug.createExpression(),location,&*entry->getEntryBlock().getFirstInsertionPt());
+  }
+  appendToCompilerUsed(module,{entry});
+  fragment<<"NATIVE_FUNCTION("<<sourceName.str()<<", "<<symbol<<", "<<flags.str()<<")\n";
+  row["status"]="exported";row["native_symbol"]=symbol;row["projections"]=std::move(fields);return true;
+}
+
 int main(int argc,char **argv) {
   if(argc!=7){errs()<<"usage: export-scalar-loads MEMBER SOURCE_IR BASE_DEF NAMES OUTPUT_BC FRAGMENT\n";return 2;}
   LLVMContext context; SMDiagnostic error;
@@ -98,6 +278,7 @@ int main(int argc,char **argv) {
     auto binding=list.sources.find(name); auto *original=source->getFunction(name);
     auto *body=binding==list.sources.end()?nullptr:module->getFunction(binding->second);
     if(!body || body->isDeclaration() || !original){refuse("missing declared native/source body");continue;}
+    if(body->arg_size()!=original->arg_size() && exportPromotedFields(*module,*body,*original,list,name,binding->second,debug,fragment,row)) { rows.push_back(std::move(row));++count;continue; }
     auto *scope=body->getSubprogram();
     if(!scope || !scope->getType() || body->isVarArg() || original->isVarArg() ||
         body->hasFnAttribute(Attribute::Naked) || body->getAddressSpace() || !ordinary(body->getAttributes()) ||
