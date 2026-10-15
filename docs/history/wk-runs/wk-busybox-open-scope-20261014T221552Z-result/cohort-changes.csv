@@ -1,0 +1,3 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+legitimize_links,own_body_admitted,lost,True,False,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,
+terminate_walk,own_body_admitted,lost,True,False,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,
