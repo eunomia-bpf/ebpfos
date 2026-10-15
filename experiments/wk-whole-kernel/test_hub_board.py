@@ -73,3 +73,22 @@ class HubBoard(unittest.TestCase):
                 self.assertIn(active, result)
                 self.assertIn(measured, result)
                 self.assertEqual(hub_board.preserve(result), result)
+
+    def test_execution_headline_refresh_keeps_target_and_never_counts_fixtures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);here=root/'experiments/wk-whole-kernel';here.mkdir(parents=True)
+            extract=root/'docs/history/wk-runs/wk-runtime-progress-20261015/scopes.csv'
+            extract.parent.mkdir(parents=True)
+            extract.write_text('scope,entry_display,per_call_cost_against_native\n'
+                'Target kernel/sched,3/827,not isolated\nBusyBox paths,19/1012,RT instrumented interval\n')
+            target='Target **kernel/sched (827 originals)**: 518/139/92.'
+            (here/'STATUS.md').write_text('# Batch\n'+target+'\n')
+            with patch.object(hub_board,'HERE',here):
+                first=hub_board.preserve('# Batch\nNew admission totals.\n')
+                again=hub_board.preserve(first)
+            self.assertEqual(first,again)
+            self.assertEqual(first.count(hub_board.EXECUTION_START),1)
+            self.assertIn(target,first)
+            self.assertIn('| BusyBox paths | 19/1012 |',first)
+            self.assertIn('zero real-entry credit',first)
+            self.assertLess(first.index('Running at real entry'),first.index('New admission totals'))

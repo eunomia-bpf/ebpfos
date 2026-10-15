@@ -175,7 +175,7 @@ def publish(args,completed):
     if functions:table_parts(out,'functions',functions)
     if groups:table(out/'failure-classes.csv',list(groups[0]),groups)
     table(out/'blocking-callees.csv',list(blockers[0]) if blockers else ['module','callee','functions_blocked','compiled','cause','mechanism','owner'],blockers)
-    table(out/'module-cut-audit.csv',list(cut_audits[0]) if cut_audits else ['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
+    table(out/'module-cut-audit.csv',['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
     table(out/'object-audit.csv',list(objects[0]) if objects else ['module','id','function','object_sha256','protocol_sha256','verdict_cache_key','verdict_cached'],objects)
     if call_stops:table(out/'call-binding-blockers.csv',list(call_stops[0]),call_stops)
     setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')

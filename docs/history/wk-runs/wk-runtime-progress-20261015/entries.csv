@@ -1,0 +1,21 @@
+function,route,component,in_scheduler,in_busybox_trace,source_report
+d_op_flags,native entry replaced,VMA/scheduler,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+bprm_stack_limits,native entry replaced,VMA/scheduler,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+vm_stat_account,native entry replaced,VMA/scheduler,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+avg_vruntime,native entry replaced,VMA/scheduler,True,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+vruntime_eligible,native entry replaced,VMA/scheduler,True,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+__accumulate_pelt_segments,native entry replaced,VMA/scheduler,True,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+can_vma_merge_left,native entry replaced,VMA/scheduler,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+can_vma_merge_right,native entry replaced,VMA/scheduler,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+inode_just_drop,native entry replaced,filesystem,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+pid_delete_dentry,native entry replaced,filesystem,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+shmem_file_open,native entry replaced,filesystem,False,True,experiments/rt-component-runtime/native-entry/multi-analysis.md
+pcpu_block_update,native entry replaced,per-CPU allocator,False,True,experiments/rt-component-runtime/native-entry/allocator-analysis.md
+pid_child_should_wake,native entry replaced,process wait,False,True,experiments/rt-component-runtime/native-entry/wait-analysis.md
+fault_in_kernel_space,native entry replaced,fault classifier,False,True,experiments/rt-component-runtime/native-entry/fault-analysis.md
+sigaction_compat_abi,native entry replaced,signal ABI,False,True,experiments/rt-component-runtime/native-entry/sigabi-analysis.md
+tracefs_d_revalidate,native entry replaced,tracefs,False,True,experiments/rt-component-runtime/native-entry/tracefs-analysis.md
+set_normalized_timespec64,native entry replaced,timestamp,False,True,experiments/rt-component-runtime/native-entry/timestamp-analysis.md
+recalc_sigpending_tsk,native entry replaced,signal pending,False,True,experiments/rt-component-runtime/native-entry/pending-link-analysis.md
+randomize_page,native entry replaced,address randomization,False,True,experiments/rt-component-runtime/native-entry/random-link-analysis.md
+is_mergeable_anon_vma,direct compiled member,VMA/scheduler,False,True,experiments/rt-component-runtime/native-entry/anon-member-analysis.md

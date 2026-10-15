@@ -327,3 +327,5 @@ Coordinator plan:
   - Calls into native functions are plain direct calls with no wrapper (P).
   - Loops use proven bounds and keep state in registers; splitting and budgets are the last resort, and their cost is measured (U).
   - PX2 measures and attributes the remaining cost.
+
+Coordinator (2026-10-15): add two columns to the target-module and BusyBox lines in STATUS, taken from RT's and PX2's results: "running at real entry" (functions actually executing as eBPF in place of the native function) and "per-call cost against native". Admission alone is no longer the headline.

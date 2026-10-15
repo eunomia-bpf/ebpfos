@@ -1,11 +1,13 @@
 """Keep scoped hub measurements beside, and distinct from, full-run totals."""
+import csv
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
 MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
-                      'Active BusyBox ', 'BusyBox worklist')
+                      'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'BusyBox worklist')
+EXECUTION_START, EXECUTION_END = '<!-- WK REAL ENTRY -->', '<!-- END WK REAL ENTRY -->'
 HUBS = {
     '_copy_from_user': 'P',
     'copy_from_kernel_nofault': 'V (U storage)',
@@ -69,10 +71,30 @@ def preserve(text):
     status = HERE/'STATUS.md'
     if status.exists():
         saved = status.read_text().splitlines()
-        for label in ('Active BusyBox ', 'Scoped open boundary BusyBox:'):
+        for label in ('Active BusyBox ', 'Completed BusyBox ', 'Target **', 'Scoped open boundary BusyBox:'):
             if not any(line.startswith(label) for line in text.splitlines()):
                 measured = next((line for line in saved if line.startswith(label)), None)
                 if measured:
                     text = text.rstrip()+'\n\n'+measured+'\n'
     path = HERE/'hubs.json'
-    return merge(text, json.loads(path.read_text())) if path.is_file() else text
+    text = merge(text, json.loads(path.read_text())) if path.is_file() else text
+    return execution_columns(text)
+
+
+def execution_columns(text):
+    """Keep published RT execution and PX2 cost scope ahead of admission."""
+    extract = HERE.parents[1]/'docs/history/wk-runs/wk-runtime-progress-20261015/scopes.csv'
+    if not extract.is_file():return text
+    if EXECUTION_START in text:
+        before,rest=text.split(EXECUTION_START,1)
+        _,after=rest.split(EXECUTION_END,1)
+        text=before.rstrip()+'\n\n'+after.lstrip()
+    with extract.open() as stream:rows=list(csv.DictReader(stream))
+    lines=[EXECUTION_START,'',
+        '| Scope | Running at real entry | Per-call cost against native |',
+        '|---|---|---|']
+    for row in rows:
+        lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
+    lines += ['', 'RT execution is a separate image/cohort from WK admission; 791 more BusyBox entry replacements reach 80%. PX2: 21 private body fixtures, zero real-entry credit; hot `strlen` 884.4 ns BPF /23.8 ns native. [Execution names/cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
+    first,rest=text.split('\n',1)
+    return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()

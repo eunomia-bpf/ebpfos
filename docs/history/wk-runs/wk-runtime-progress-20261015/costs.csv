@@ -1,0 +1,28 @@
+provider,function,scope,implementation,version,samples,median_ns,native_median_ns,native_ratio,source_csv
+RT,randomize_page,real native entry; instrumented source-call interval,native,0,64,340.0,340.0,1.0,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
+RT,randomize_page,real native entry; instrumented source-call interval,compiled,1,64,37495.0,340.0,110.27941176470588,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
+RT,randomize_page,real native entry; instrumented source-call interval,compiled,2,64,37640.0,340.0,110.70588235294117,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
+PX2,hex_to_bin,private fixture full_body; cohort 3; hot 32-call window,bpf,,,5.9375,3.75,1.5833333333333333,experiments/proto/admitted-call-cost/comparison.csv
+PX2,_bin2bcd,private fixture full_body; cohort 3; hot 32-call window,bpf,,,5.3125,3.4375,1.5454545454545454,experiments/proto/admitted-call-cost/comparison.csv
+PX2,_bcd2bin,private fixture full_body; cohort 3; hot 32-call window,bpf,,,4.6875,3.125,1.5,experiments/proto/admitted-call-cost/comparison.csv
+PX2,int_pow,private fixture full_body; cohort 3; hot 32-call window,bpf,,,13.125,6.25,2.1,experiments/proto/admitted-call-cost/comparison.csv
+PX2,prandom_u32_state,private fixture full_body; cohort 3; hot 32-call window,bpf,,,7.8125,5.3125,1.4705882352941178,experiments/proto/admitted-call-cost/comparison.csv
+PX2,kstrtobool,private fixture full_body; cohort 3; hot 32-call window,bpf,,,9.0625,3.75,2.4166666666666665,experiments/proto/admitted-call-cost/comparison.csv
+PX2,lcm,private fixture full_body; cohort 3; hot 32-call window,bpf,,,11.5625,8.4375,1.3703703703703705,experiments/proto/admitted-call-cost/comparison.csv
+PX2,lcm_not_zero,private fixture full_body; cohort 3; hot 32-call window,bpf,,,11.875,7.8125,1.52,experiments/proto/admitted-call-cost/comparison.csv
+PX2,intlog10,private fixture full_body; cohort 3; hot 32-call window,bpf,,,8.75,6.25,1.4,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strlen,private fixture full_body; cohort 3; hot 32-call window,bpf,,,884.375,23.75,37.23684210526316,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strnlen,private fixture full_body; cohort 3; hot 32-call window,bpf,,,900.625,42.1875,21.348148148148148,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strcmp,private fixture full_body; cohort 3; hot 32-call window,bpf,,,1769.0625,42.1875,41.93333333333333,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strncmp,private fixture full_body; cohort 3; hot 32-call window,bpf,,,1747.8125,62.1875,28.105527638190956,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strchr,private fixture full_body; cohort 3; hot 32-call window,bpf,,,920.3125,42.5,21.654411764705884,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strrchr,private fixture full_body; cohort 3; hot 32-call window,bpf,,,920.3125,42.5,21.654411764705884,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strncasecmp,private fixture full_body; cohort 3; hot 32-call window,bpf,,,2101.875,139.6875,15.046979865771812,experiments/proto/admitted-call-cost/comparison.csv
+PX2,skip_spaces,private fixture full_body; cohort 3; hot 32-call window,bpf,,,923.4375,29.0625,31.774193548387096,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strspn,private fixture full_body; cohort 3; hot 32-call window,bpf,,,2417.8125,101.25,23.87962962962963,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strcspn,private fixture full_body; cohort 3; hot 32-call window,bpf,,,2812.1875,108.4375,25.93371757925072,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strnchr,private fixture full_body; cohort 3; hot 32-call window,bpf,,,1279.375,43.4375,29.453237410071942,experiments/proto/admitted-call-cost/comparison.csv
+PX2,strpbrk,private fixture full_body; cohort 3; hot 32-call window,bpf,,,2704.6875,108.4375,24.94236311239193,experiments/proto/admitted-call-cost/comparison.csv
+PX2,vfs_read.read-edge,private fixture call_region; cohort 3; hot 32-call window,bpf,,,1105.3125,15.9375,69.3529411764706,experiments/proto/admitted-call-cost/comparison.csv
+PX2,vfs_llseek.llseek-edge,private fixture call_region; cohort 3; hot 32-call window,bpf,,,739.6875,14.375,51.45652173913044,experiments/proto/admitted-call-cost/comparison.csv
+PX2,vfs_fsync_range.fsync-edge,private fixture call_region; cohort 3; hot 32-call window,bpf,,,860.625,12.8125,67.17073170731707,experiments/proto/admitted-call-cost/comparison.csv
