@@ -1863,6 +1863,61 @@ int main(int argc,char **argv) {
      spans.nonCodeSpan(joinedUnknown,8) || spans.nonCodeSpan(joinedNull,8) ||
      spans.nonCodeSpan(typedUnknown,8) || spans.nonCodeSpan(typedCode,8) ||
      spans.nonCodeSpan(joinedSpace,8))return 1;
+  // A NULL alternative selects no storage after an explicit check of this
+  // exact merged pointer. The surviving data/overlay/unknown domains remain.
+  {
+    struct GuardedSpan {Value *selected;Instruction *anchor,*before,*inside,*outside;};
+    auto make=[&](const char *name,unsigned variant) {
+      auto *f=Function::Create(FunctionType::get(builder.getVoidTy(),
+        {builder.getInt1Ty(),builder.getInt1Ty(),recordArray->getType()},false),
+        GlobalValue::InternalLinkage,name,*module);
+      auto *entry=BasicBlock::Create(context,"entry",f);
+      auto *yes=BasicBlock::Create(context,"nonnull",f),*no=BasicBlock::Create(context,"null",f);
+      IRBuilder<> b(entry);Value *seed=variant==5 ? add : variant==4 || variant==9 ?
+        static_cast<Value *>(f->getArg(2)) : recordArray;
+      Value *selected=b.CreateSelect(f->getArg(0),seed,ConstantPointerNull::get(cast<PointerType>(seed->getType())));
+      if(variant==2 || variant==8)selected=b.CreateSelect(f->getArg(1),selected,
+        ConstantPointerNull::get(cast<PointerType>(seed->getType())));
+      if(variant==9)selected=b.CreateFreeze(selected);
+      auto *before=b.CreateStore(b.getInt64(0),selected);
+      Value *checked=variant==3 ? static_cast<Value *>(f->getArg(2)) : variant==6 ?
+        b.CreateConstGEP1_64(b.getInt8Ty(),selected,8) : selected;
+      Value *left=variant==7 ? ConstantPointerNull::get(cast<PointerType>(seed->getType())) : checked;
+      Value *right=variant==7 ? checked : ConstantPointerNull::get(cast<PointerType>(seed->getType()));
+      auto *condition=variant==1 ? b.CreateICmpEQ(left,right) : b.CreateICmpNE(left,right);
+      b.CreateCondBr(condition,variant==1 ? no : yes,variant==1 ? yes : no);
+      b.SetInsertPoint(yes);auto *view=b.CreateICmpEQ(f->getArg(2),ConstantPointerNull::get(cast<PointerType>(seed->getType())));
+      auto *inside=b.CreateStore(b.getInt64(0),selected);b.CreateRetVoid();
+      b.SetInsertPoint(no);auto *outside=b.CreateStore(b.getInt64(0),selected);b.CreateRetVoid();
+      if(verifyFunction(*f,&errs()))report_fatal_error("invalid guarded span control");
+      return GuardedSpan{selected,cast<Instruction>(view),before,inside,outside};
+    };
+    auto checked=make("checked_null_span",0),inverse=make("inverse_null_span",1);
+    auto nested=make("nested_null_span",2),stale=make("other_pointer_null_check",3);
+    auto unknown=make("unknown_null_span",4),code=make("callback_null_span",5);
+    auto shifted=make("shifted_pointer_null_check",6),swapped=make("swapped_null_span",7);
+    auto overlay=make("overlay_null_span",8),frozen=make("frozen_unknown_null_span",9);
+    recovered.sourceViews[overlay.selected].push_back({overlay.selected,0,expected,{overlay.anchor}});
+    IndirectAnalysis guardedSpans(recovered);unsigned checks=0;
+    auto require=[&](bool value,StringRef label) {++checks;if(!value)report_fatal_error(Twine("NULL span guard: ")+label);};
+    require(guardedSpans.nonCodeSpan(checked.selected,8,0,checked.inside),"checked data");
+    require(!guardedSpans.nonCodeSpan(checked.selected,8),"missing context");
+    require(!guardedSpans.nonCodeSpan(checked.selected,8,0,checked.before),"late check");
+    require(!guardedSpans.nonCodeSpan(checked.selected,8,0,checked.outside),"opposite edge");
+    require(guardedSpans.nonCodeSpan(inverse.selected,8,0,inverse.inside),"inverse comparison");
+    require(guardedSpans.nonCodeSpan(swapped.selected,8,0,swapped.inside),"NULL on left");
+    require(guardedSpans.nonCodeSpan(nested.selected,8,0,nested.inside),"nested selections");
+    require(!guardedSpans.nonCodeSpan(stale.selected,8,0,stale.inside),"different pointer checked");
+    require(!guardedSpans.nonCodeSpan(shifted.selected,8,0,shifted.inside),"nonzero offset checked");
+    require(!guardedSpans.nonCodeSpan(unknown.selected,8,0,unknown.inside),"unknown surviving input");
+    require(!guardedSpans.nonCodeSpan(frozen.selected,8,0,frozen.inside),"frozen unknown input");
+    require(!guardedSpans.nonCodeSpan(code.selected,8,0,code.inside),"callback surviving input");
+    std::set<IndirectAnalysis::Field> affected;
+    require(guardedSpans.writeSpanFields(code.selected,8,0,code.inside,affected) &&
+      affected==std::set<IndirectAnalysis::Field>{{expected,0}},"callback write stays on its field");
+    require(!guardedSpans.nonCodeSpan(overlay.selected,8,0,overlay.inside),"intermediate callback view");
+    outs()<<"Explicit NULL span guards: "<<checks<<" controls pass; stale, shifted, unknown, frozen and callback domains remain unresolved\n";
+  }
   auto *unknownIndex=builder.CreateLoad(builder.getInt64Ty(),recordArray);
   auto *boundedIndex=builder.CreateAnd(unknownIndex,builder.getInt64(3));
   auto *boundedWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,boundedIndex);

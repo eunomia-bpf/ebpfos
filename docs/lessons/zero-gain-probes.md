@@ -494,3 +494,14 @@ outside static-call bindings; parse success alone cannot close storage.
 Both candidate shortcuts are withheld before product edits or KVM. The
 compressed sources and complete ranking are in
 `results/sc-core-call-domains-20261014/evidence.tar.gz`; new admissions remain zero.
+
+The [SC source NULL-guard comparison/CSV](../../experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md)
+also distinguishes a shape screen from the actual consumer. Seven potential
+guarded stores in four functions predict only two of the eight repaired
+unknown writes: six further changes arise through caller-argument spans.
+The complete 464-function pair compares 3,380 stores and keeps every pointer
+identity and callback field set unchanged. Unknown stores decrease 706→698;
+14 new compiler controls and the existing suite pass, with no KVM/admission
+credit. Raw screens and actual paired verdicts are retained together in
+`results/sc-null-span-guards-20261014/evidence.tar.gz`. A final-store shape
+census neither exhausts interprocedural matches nor proves an effect change.

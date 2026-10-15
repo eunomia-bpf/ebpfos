@@ -1115,15 +1115,39 @@ struct IndirectAnalysis {
       valid=acyclicSpanInputs(freeze->getOperand(0),active,done,depth+1);
     active.erase(base);if(valid)done.insert(base);return valid;
   }
+  bool spanNonNullGuard(Value *value,Instruction *use) {
+    auto *definition=dyn_cast<Instruction>(value);
+    if(!definition || !use || definition->getFunction()!=use->getFunction() ||
+       !value->getType()->isPointerTy())return false;
+    auto &context=ranges[use->getFunction()];
+    if(!context)context=std::make_unique<RangeContext>(*use->getFunction());
+    for(auto *node=context->dominators.getNode(use->getParent());node;node=node->getIDom()) {
+      auto *branch=dyn_cast<BranchInst>(node->getBlock()->getTerminator());
+      auto *compare=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+      if(!compare || branch->getSuccessor(0)==branch->getSuccessor(1) ||
+         (compare->getPredicate()!=ICmpInst::ICMP_EQ && compare->getPredicate()!=ICmpInst::ICMP_NE))continue;
+      Value *left=compare->getOperand(0),*right=compare->getOperand(1);
+      if(right==value)std::swap(left,right);
+      if(left!=value || !isa<ConstantPointerNull>(right))continue;
+      unsigned edge=compare->getPredicate()==ICmpInst::ICMP_NE ? 0 : 1;
+      if(context->dominators.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(edge)),use->getParent()))
+        return true;
+    }
+    return false;
+  }
   template<class Visit,class Merged> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,
-      const std::set<Value *> &merges,Visit visit,Merged merged) {
+      const std::set<Value *> &merges,Visit visit,Merged merged,Instruction *use=nullptr) {
     std::set<Value *> active,done;
     if(acyclicSpanInputs(base,active,done)) {
+      // The exact selected pointer was checked on this path. A literal NULL
+      // input cannot select the accessed object here. Keep every other input,
+      // intermediate storage view and the existing refusal for SSA cycles.
+      bool nonnull=spanNonNullGuard(base,use);
       unsigned visits=0;
       std::function<bool(Value *,unsigned)> walk=[&](Value *input,unsigned depth) {
         if(depth>24 || ++visits>512)return false;
         input=input->stripPointerCastsAndAliases();
-        if(!a.mergeValue(input))return visit(input);
+        if(!a.mergeValue(input))return nonnull && isa<ConstantPointerNull>(input) ? true : visit(input);
         bool valid=true;
         if(auto *phi=dyn_cast<PHINode>(input)) {
           if(spanSourceUses.size()>=24)return false;
@@ -1499,7 +1523,7 @@ struct IndirectAnalysis {
              !visit(view.record,delta,bytes))return false;
         }
         return true;
-      });
+      },use);
       spanMerges.erase(base);return valid;
     }
     bool effectPresent;
@@ -2047,7 +2071,7 @@ struct IndirectAnalysis {
              !dataSpan(view.record,delta,bytes))return false;
         }
         return true;
-      });
+      },use);
       if(seeded)a.objectAssumptions.erase(base);
       spanMerges.erase(base);return data;
     }
