@@ -363,3 +363,8 @@ level-two verifier log and both serial attempts remain compressed. The changed
 transport allowance does not alter a verifier budget, hold bound, fixture body,
 acceptance rule or product runner. Completion framing, rather than an elapsed
 wait or an archive-start marker, supplies the successful execution evidence.
+
+
+## Compressed serial bytes need integrity checks, October15
+
+The [erased-input differential/CSVs](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) initially completed guest observations but exported a gzip archive with a bad CRC. Reject that transport; apparent corrupted records cannot establish a source-memory bug or matching results. A subsequent output-disk attempt had no usable guest block driver. Final serial chunks carry sequence/CRC with duplicate transmission, followed by full gzip validation; damaged fragments are ignored only when an intact checked duplicate supplies the exact bytes. Both complete4,096-record streams then match. Failed attempts remain compressed under results/v-erased-object-inputs-20261015/differential/.

@@ -1010,10 +1010,22 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned forwardedAddresses=ebpfos::native_set::describeForwardedUserAddresses(module,addressParameters);
     unsigned forwardedScalars=ebpfos::native_set::describeForwardedScalarBounds(module,std::move(scalarBounds));
     debug.finalize();
+    // Preserve an erased native-consumer interface before a diagnostic caller
+    // or read outlining can replace it with private memory/address bits. Only
+    // closed address-only uses qualify; all actual callers remain checked.
+    DIBuilder inputDebug(module,true);
+    auto *inputFile=inputDebug.createFile("matching-image-object-inputs","/");
+    DebugTypes inputTypes(types,inputDebug,inputFile,true);
+    unsigned erasedInputs=ebpfos::native_set::describeForwardedTrustedArguments(module,types,
+        [&](unsigned id)->DIType * {
+          auto *type=inputTypes.get(id);return inputTypes.supported ? type : nullptr;
+        },true);
+    inputDebug.finalize();
     if(verifyModule(module,&errs()))report_fatal_error("native-set produced invalid LLVM IR");
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
+          <<",\"erased_object_inputs\":"<<erasedInputs
           <<",\"native_addressable_memory_free\":"<<nativeMemoryFree
           <<",\"stock_helper_reads\":"<<stockReads
           <<",\"native_deferred_initializers\":"<<deferredInitializers

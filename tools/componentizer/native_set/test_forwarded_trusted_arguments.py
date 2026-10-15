@@ -123,6 +123,18 @@ long optional_forward(struct item *p) { return optional(p); }
 long integer(unsigned long p) { return consume((struct item *)p); }
 long interior(struct item *p) { return consume(p+1); }
 long wrong_type(long *p) { return consume((struct item *)p); }
+long erased_direct(void *p) { return consume(p); }
+long erased_guarded(void *p) { return p ? consume(p) : 7; }
+long erased_nonnull(void *p __attribute__((btf_decl_tag("arg:nonnull")))) { return consume(p); }
+long erased_inner(void *p);
+long erased_outer(void *p) { return erased_inner(p); }
+__attribute__((noinline)) long erased_inner(void *p) { return consume(p); }
+long erased_read(void *p) { return *(volatile long *)p + consume(p); }
+long erased_shift(void *p) { return consume((char *)p+1); }
+long erased_conditional(void *p,int flag) { return flag ? consume(p) : 7; }
+long erased_spill(void *p) { void *volatile saved=p; return consume(saved); }
+long erased_user(void __attribute__((btf_type_tag("user"))) *p) { return consume(p); }
+long erased_scalar(void *p) { return scalar_consume(p); }
 '''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
@@ -156,9 +168,11 @@ def main():
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  positive.update({'scalar_union_forward','scalar_union_alias_forward'})
+ positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer'})
  negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
  negative.update({'scalar_union_conditional','scalar_union_bad_offset','pointer_union_forward'})
  negative.add('scalar_pointer_union_forward')
+ negative.update({'erased_read','erased_shift','erased_conditional','erased_spill','erased_user','erased_scalar'})
  native_types=btf_types(a.out/'native.o')
  record=next(i for i,t in native_types.items()if t['kind']==4 and t['name']=='scalar_union')
  aliases={i for i,t in native_types.items()if t['kind']==8 and t['target']==record}
@@ -168,6 +182,7 @@ def main():
  for name in {'nonnull_scalar','nonnull_untrusted','nonnull_reload'}:
   assert (name,'arg:nonnull',0) in tags,(name,tags)
  nullable={'source_guarded_caller','conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
+ nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  assert 'context_release:source_lock' in before and 'context_release:source_lock' in after

@@ -219,6 +219,7 @@ int main(int argc, char **argv) {
   std::set<std::string> selectedStorageNames;
   SmallPtrSet<Argument *,4> storageObjectArguments;
   SmallPtrSet<Argument *,4> nominalStorageOutputs;
+  SmallPtrSet<Argument *,4> nullableObjectInputs;
   bool needsVma=false;
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
@@ -231,7 +232,7 @@ int main(int argc, char **argv) {
       if(!scope || !scope->getUnit() || !scope->getType() || scope->getType()->getTypeArray().size()!=root->arg_size()+1)
         return std::nullopt;
       auto *source=dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[argument.getArgNo()+1]);
-      bool observed=false,valid=true,trusted=false,untrusted=false;
+      bool observed=false,valid=true,trusted=false,untrusted=false,nullable=false;
       auto inspect=[&](DILocalVariable *variable) {
         if(!variable || variable->getScope()!=scope || variable->getArg()!=argument.getArgNo()+1)return;
         if(variable->getType()!=source){valid=false;return;}
@@ -245,6 +246,7 @@ int main(int argc, char **argv) {
           StringRef tag=value->getString();
           typed |= tag=="arg:trusted" || tag=="arg:untrusted";
           trusted |= tag=="arg:trusted";untrusted |= tag=="arg:untrusted";
+          nullable |= tag=="arg:nullable";
           if(tag!="arg:trusted" && tag!="arg:untrusted" && tag!="arg:nullable")valid=false;
         }
         observed |= typed;
@@ -302,6 +304,7 @@ int main(int argc, char **argv) {
         // a private output map cannot satisfy that checked caller contract.
         // Scalar-only output records keep their ordinary buffer inputs.
         if(hasPointers)nominalStorageOutputs.insert(&argument);
+        if(nullable)nullableObjectInputs.insert(&argument);
       }
       return ebpfos::ContainerArgument{pointer,record,0};
     };
@@ -516,6 +519,12 @@ int main(int argc, char **argv) {
       Value *object=found->second.record->getName()=="vm_area_struct" ? nativeVma : nativeTask;
       args.push_back(builder.CreateGEP(builder.getInt8Ty(),object,
           builder.getInt64(found->second.offset),"native.member"));
+    } else if (nullableObjectInputs.contains(&arg)) {
+      // A NULL actual satisfies this emitted optional-object contract. The
+      // global body is independently checked with its full nullable BTF type;
+      // no private buffer or invented live kernel allocation supplies it.
+      args.push_back(ConstantPointerNull::get(cast<PointerType>(type)));
+      outs()<<"nullable_object_input\t"<<arg.getArgNo()<<'\n';
     } else if (type->isPointerTy() && addressInputs.contains(&arg)) {
       auto *word=builder.getInt64Ty();
       auto *slot=new GlobalVariable(*m,word,false,GlobalValue::InternalLinkage,

@@ -1,0 +1,5 @@
+control,phase,result,executed
+host interface controls,host,76,0
+untyped baseline,verifier,-22,0
+private map,verifier,-13,0
+different nominal symbol,libbpf symbol resolution,-22,0

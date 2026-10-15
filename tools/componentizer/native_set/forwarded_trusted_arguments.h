@@ -12,6 +12,21 @@
 #include <set>
 
 namespace ebpfos::native_set {
+// Only an ordinary erased C pointer can acquire a checked consumer's nominal
+// interface without retargeting source field offsets. Qualifiers and source
+// pointer tags keep their separate contracts.
+inline bool erasedObjectPointer(llvm::DIType *source) {
+  using namespace llvm;
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(source)) {
+    if(alias->getTag()!=dwarf::DW_TAG_typedef)break;
+    if(!alias->getAnnotations().empty())return false;
+    source=alias->getBaseType();
+  }
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+  return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+      pointer->getSizeInBits()==64 && !pointer->getBaseType() &&
+      !pointer->getDWARFAddressSpace() && pointer->getAnnotations().empty();
+}
 // A pointer-bearing record cannot use the native scalar-memory alternative.
 // Retaining a source non-null fact must not force a plain scalar buffer into
 // a trusted-object interface that its native consumer did not require.
@@ -79,7 +94,7 @@ inline bool embeddedStructAtOffset(ImageTypes &types,unsigned object,
 // Field reloads, integer addresses and scoped lifetimes do not become trusted.
 template<class CompletePointer>
 inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
-                                                  ImageTypes &types, CompletePointer completePointer) {
+    ImageTypes &types, CompletePointer completePointer,bool erasedOnly=false) {
   using namespace llvm;
   std::map<Function *,std::map<unsigned,unsigned>> required;
   std::map<Function *,std::set<unsigned>> nullable;
@@ -134,7 +149,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
     for(Function &function:module) {
       auto *scope=function.getSubprogram();
       if(function.isDeclaration() || function.hasLocalLinkage() || function.isVarArg() ||
-          !scope || !scope->getType() || function.arg_size()>5)continue;
+          !scope || !scope->getType() || (!erasedOnly && function.arg_size()>5))continue;
       auto signature=scope->getType()->getTypeArray();
       if(signature.size()!=function.arg_size()+1)continue;
       std::map<unsigned,unsigned> selected;
@@ -187,10 +202,17 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         // parameter description or conflict with a matching whole-object
         // consumer. The verifier still checks that member at the native call.
         if(!source)return;
-        if(offset || !(objectParameterLayout(types,type,source) || types.describesParameter(type,source))) {
+        bool erased=erasedObjectPointer(source) && nativeRecordHasPointer(types,type);
+        if(erasedOnly && !erased)return;
+        if(offset || (!erased && !(objectParameterLayout(types,type,source) || types.describesParameter(type,source)))) {
           type=enclosingParameter(type,source,offset);
           if(!type)return;
         }
+        // Refining void* imposes a type/lifetime requirement at every caller;
+        // it does not prove this value non-NULL. The normal NULL-use pass
+        // checks any unproved native use instead of guessing a live object.
+        if(erased && !ebpfos::checkedNonnullArgument(*function.getArg(index)) &&
+            !function.getAttributes().hasParamAttr(index,ebpfos::ClosedImageNonnullAttribute))mayNull=true;
         auto [old,inserted]=selected.emplace(index,type);
         if(!inserted && !types.equivalent(old->second,type))old->second=0;
         if(inserted && mayNull)selectedNullable.insert(index);
@@ -379,7 +401,8 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
         });
         if(!object || !btf_is_struct(object) || !object->size || !source ||
             !(objectParameterLayout(types,id,source) ||
-              (addressOnly && types.describesParameter(id,source))))continue;
+              (addressOnly && (types.describesParameter(id,source) ||
+               (erasedObjectPointer(source) && nativeRecordHasPointer(types,id))))))continue;
         SmallVector<DILocalVariable *,4> variables;
         bool valid=true;
         for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
