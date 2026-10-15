@@ -662,3 +662,19 @@ allocated ELF sections/relocations agree,14 joined-body LLVM comparisons pass,
 and15 KVM loads retain raw failures. Rebuild extraction for WK: retained old
 terminal units cannot recover the fact without the original source. Raw:
 results/p-binding-regressions-20261015/.
+
+
+## Compiled products include emitted helpers, 2026-10-15
+
+The [complete-product repair/CSVs](../../experiments/p-asm-files/compiled-unit-helpers-20261015.md)
+finds five later unresolved bindings after the original-provider repair: the
+unit assembler deleted every non-root definition, including generated reads
+and bounded-loop helpers, then a second clone omitted them again. An explicit
+compiled-product mode retains reachable definitions through both operations.
+LLVM keeps private function/data namespaces separate; public mutable-state
+collisions still refuse. Do not promote private helper identities or include
+unrelated source-event descendants. In one seven-root KVM comparison five
+advance to verifier checks, two remain at their earlier checks, none admits.
+All28 original/needed-helper LLVM comparisons and2,049 host oracle pairs agree;
+unknown physical ABI still refuses. Raw family and frozen replay:
+results/p-binding-regressions-20261015/reachable-helper-products/.

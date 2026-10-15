@@ -26,6 +26,7 @@
 #include "scopes.h"
 #include "subprograms.h"
 #include "unit_types.h"
+#include "code_dependencies.h"
 #include "../linker_data_aliases.h"
 #include "../../ownership/btf_model.h"
 #include <bpf/libbpf.h>
@@ -44,6 +45,8 @@ static cl::opt<std::string> Input("input"), Units("units"), Members("members"),
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::list<std::string> UnitPlugins("unit-pass-plugin", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
+static cl::opt<bool> CompiledUnits("compiled-units", cl::init(false),
+    cl::desc("Units are complete per-root compiler products, including emitted helpers"));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
     cl::desc("Deserialize only selected input bitcode function bodies"));
 static constexpr Attribute::AttrKind ABIAttributes[] = {
@@ -633,12 +636,14 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       errs() << "missing unit root definition: " << symbol << '\n'; return nullptr;
     }
     for (Function &function : *unit) {
-      if (&function != root && !function.isDeclaration()) {
+      if (!CompiledUnits && &function != root && !function.isDeclaration()) {
         auto *debug = function.getSubprogram();
         function.deleteBody();
         importDebug(function, debug);
       }
-      if (!function.isIntrinsic()) function.setLinkage(GlobalValue::ExternalLinkage);
+      if (!function.isIntrinsic() &&
+          (!CompiledUnits || function.isDeclaration() || &function == root))
+        function.setLinkage(GlobalValue::ExternalLinkage);
     }
     // Retention tables are source metadata, not component membership.
     for (StringRef used : {"llvm.used", "llvm.compiler.used"})
@@ -654,6 +659,10 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     for (Function &function : *unit)
       if (result)
         if (auto *previous = result->getFunction(function.getName())) {
+          // Private implementation symbols occupy separate unit namespaces;
+          // LLVM's linker renames them together with their references.
+          if (CompiledUnits && (function.hasLocalLinkage() || previous->hasLocalLinkage()))
+            continue;
           if (!sameABI(function.getFunctionType(), function.getCallingConv(),
                        function.getAttributes(), *previous, true)) {
             errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
@@ -669,6 +678,8 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     if (result)
       for (GlobalValue &value : unit->global_values())
         if (auto *previous = result->getNamedValue(value.getName())) {
+          if (CompiledUnits && (value.hasLocalLinkage() || previous->hasLocalLinkage()))
+            continue;
           if (value.getAddressSpace() != previous->getAddressSpace() ||
               !constantTypes.match(value.getValueType(), previous->getValueType())) {
             errs() << "component unit data type mismatch: " << value.getName() << '\n'; return nullptr;
@@ -677,6 +688,8 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         }
     for (GlobalVariable &global : unit->globals()) {
       auto *previous = result ? result->getGlobalVariable(global.getName(), true) : nullptr;
+      if (CompiledUnits && (global.hasLocalLinkage() ||
+                           (previous && previous->hasLocalLinkage()))) previous = nullptr;
       if (previous && global.isConstant() != previous->isConstant()) {
         errs() << "component unit data type mismatch: " << global.getName() << '\n'; return nullptr;
       }
@@ -689,10 +702,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       // binding, not independently renamed copies from each source unit.
       // A license is load metadata, with no instruction users. Linkonce would
       // let GlobalDCE discard the compiler-emitted GPL marker after coalescing.
-      global.setLinkage(global.hasInitializer() && global.isConstant()
-        ? (global.getSection() == "license" ? GlobalValue::WeakODRLinkage
-                                            : GlobalValue::LinkOnceODRLinkage)
-        : GlobalValue::ExternalLinkage);
+      if (!CompiledUnits || !global.hasLocalLinkage())
+        global.setLinkage(global.hasInitializer() && global.isConstant()
+          ? (global.getSection() == "license" ? GlobalValue::WeakODRLinkage
+                                              : GlobalValue::LinkOnceODRLinkage)
+          : GlobalValue::ExternalLinkage);
     }
     if (verifyModule(*unit, &errs())) return nullptr;
     if (!result) result = std::move(unit);
@@ -704,6 +718,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   if (!Input.empty() && !Units.empty()) { errs() << "units replaces input\n"; return 1; }
+  if (CompiledUnits && Units.empty()) { errs() << "compiled-units requires units\n"; return 1; }
   ComponentPlan plan;
   if (!Manifest.empty()) {
     if (!plan.read()) return 1;
@@ -727,6 +742,22 @@ int main(int argc, char **argv) {
                    : parseIRFile(Input, diagnostic, context))
       : readUnits(context, names);
   if (!source) { if (Units.empty()) diagnostic.print(argv[0], errs()); return 1; }
+  // Lowering introduces real read/loop helpers after source membership was
+  // selected. Their definitions belong to the supplied compiler product,
+  // rather than another source unit. Keep them through this second clone too.
+  if (CompiledUnits) {
+    component_link::CodeDependencies dependencies;
+    SmallVector<std::string, 16> pending(names.begin(), names.end());
+    while (!pending.empty()) {
+      auto name = pending.pop_back_val();
+      auto *function = source->getFunction(name);
+      if (!function || function->isDeclaration()) continue;
+      if (function->hasLocalLinkage()) statics.insert(name);
+      for (auto *callee : dependencies.forFunction(*function))
+        if (!callee->isDeclaration() && names.insert(callee->getName().str()).second)
+          pending.push_back(callee->getName().str());
+    }
+  }
   // Alias/storage discovery and cloning must see every selected real body.
   // Metadata remains eagerly loaded: declarations outside this selection
   // still carry the same source prototypes and debug contracts.

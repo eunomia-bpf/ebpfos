@@ -1,0 +1,8 @@
+function,before_stage,before_rc,after_stage,after_rc,after_load_instructions,advanced,admitted,lost
+apic_ack_edge,open,-2,load,-13,54,True,False,False
+free_pages,open,-2,load,-22,133,True,False,False
+handle_irq_event,load,-13,load,-13,52,False,False,False
+lookup_mnt,open,-2,load,-22,189,True,False,False
+proc_invalidate_siblings_dcache,load,-22,load,-22,188,False,False,False
+shmem_getattr,open,-2,load,-22,257,True,False,False
+vma_prepare,open,-2,load,-13,180,True,False,False

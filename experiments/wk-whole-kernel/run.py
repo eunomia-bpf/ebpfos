@@ -794,7 +794,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                     inputs['units'] = table
                     linked = folder/'compiled-source.bc'
                     rc, text = cached_command('link/compiled-dependencies',[
-                        build/'linker','--units',table,'--members',memberfile,
+                        build/'linker','--compiled-units','--units',table,'--members',memberfile,
                         '--entry',row['function'],'--out',linked,'--graph',folder/'graph.tsv'],
                         logs/'compiled-dependencies.gz',inputs,
                         {'unit':linked,'graph':folder/'graph.tsv'})

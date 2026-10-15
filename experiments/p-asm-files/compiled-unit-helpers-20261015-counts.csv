@@ -1,0 +1,10 @@
+measure,value
+scoped root pairs,7
+advanced to verifier,5
+newly admitted,0
+lost in scoped controls,0
+all original/helper body comparisons,28
+host native/linked result pairs,2049
+KVM loader controls,14
+existing host pointee comparisons,24
+physical unused-pointer ABI root still refused,1
