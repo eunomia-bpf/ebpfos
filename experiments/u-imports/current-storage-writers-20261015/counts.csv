@@ -1,0 +1,3 @@
+group,functions,authority_rejections_before,authority_rejections_after,advanced,admitted,lost,existing_admissions_before,existing_admissions_after,final_KVM_loads,admitted_before,admitted_after,identical_BPF_objects,identical_authority_tables
+complete observed scheduler write-authority group,3,2,1,1,0,0,1,1,12,,,,
+admission controls,3,,,,,0,,,,3,3,True,True

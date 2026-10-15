@@ -1,0 +1,6 @@
+role,path,bytes,sha256
+before field tool,.build/u-storage-writers-20261015/field-before,2259216,1891c7fa02ebe13fd8d12ac273d5b4cf337a45d8a5c544221bc6bd6a13fbbbb8
+current WK field tool,.build/u-storage-writers-20261015/field-after,2263384,967bf667e88ff16ccea5f60788c6e1c8672b47c522515a2bd0b36a31ef072f96
+loader,.build/u-storage-writers-20261015/loader,3614512,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+unchanged image,results/u-retained-static-20261015/image/vmlinux,72065728,8c28c727f929a2a5ab1aa8f7d1eb568071e25b6751a2fc7af27e5e13c7044791
+unchanged boot,results/u-retained-static-20261015/image/arch/x86/boot/bzImage,3355648,c6ee4431a5dffadfde63afa6fb4209e91e62c3a558afb2eb977f806ae96f6302
