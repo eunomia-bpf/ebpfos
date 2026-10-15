@@ -1,0 +1,4 @@
+attempt,strict_changed_prior_graphs,lost_known_descriptions,handed_to_WK
+rebuilt request order,48,48,0
+retained native IR,48,48,0
+retained IR and recursive backedges,3,0,1

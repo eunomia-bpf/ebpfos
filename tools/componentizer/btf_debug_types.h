@@ -15,6 +15,18 @@ class DebugTypes {
   std::set<unsigned> invalid;
   bool declaration=false;
   unsigned recordDepth=0;
+  bool activeRecord(unsigned id) const {
+    std::set<unsigned> seen;
+    while(id && seen.insert(id).second) {
+      auto *type=types.image.type(id);
+      if(!type)return false;
+      if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type) ||
+         btf_is_restrict(type) || btf_is_type_tag(type)) {id=type->type;continue;}
+      return (btf_is_struct(type) || btf_is_union(type)) &&
+        visiting.count(id) && imported.count(id);
+    }
+    return false;
+  }
   void fail() {supported=false;invalid.insert(visiting.begin(),visiting.end());}
   bool invalidGraph(unsigned id,std::set<unsigned> &seen) const {
     if (!id || !seen.insert(id).second)return false;
@@ -53,6 +65,10 @@ class DebugTypes {
       if (btf_is_typedef(type))
         return debug.createTypedef(pointee(type->type,tags),types.image.name(id),file,0,file);
       if (btf_is_struct(type) || btf_is_union(type)) {
+        // A backedge is to this exact in-progress image record, not an
+        // unrelated opaque pointee. Preserve the recursive identity even
+        // when another declaration encountered its pointer first.
+        if (activeRecord(id)) return get(id);
         // BTF forbids an unnamed FWD. Import an anonymous record's fields
         // with their exact layout so its enclosing typedef stays valid.
         if (types.image.name(id).empty()) return get(id);
@@ -70,6 +86,12 @@ public:
     if (!id) return nullptr;
     auto *type=types.image.type(id);
     bool nested=declaration && recordDepth && btf_is_ptr(type);
+    if(nested && activeRecord(type->type)) {
+      if(types.declarationTags.count(id))fail();
+      SmallVector<Metadata *,4> tags;
+      return debug.createPointerType(pointee(type->type,tags),types.layout.getPointerSizeInBits(0),
+          0,std::nullopt,"",debug.getOrCreateArray(tags));
+    }
     auto &cache=nested ? nestedPointers : imported;
     auto found=cache.find(id);
     if (found!=cache.end()) {

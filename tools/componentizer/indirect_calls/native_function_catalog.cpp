@@ -12,6 +12,11 @@
 #include "llvm/Support/SourceMgr.h"
 using namespace llvm;
 int main(int argc,char **argv) {
+  // Extend the already generated native module without reconstructing its
+  // published debug signatures or callable permissions. New requests still
+  // pass the same complete source/physical ABI checks; collisions refuse.
+  bool extend=argc==7 && StringRef(argv[1])=="--extend";
+  if(extend){--argc;++argv;}
   if(argc==4 && StringRef(argv[1])=="--prototype-only") {
     LLVMContext context;SMDiagnostic diagnostic;
     auto module=parseIRFile(argv[2],diagnostic,context);
@@ -61,6 +66,7 @@ int main(int argc,char **argv) {
     errs()<<"usage: native-function-catalog NATIVE_IR SOURCE_BTF OUTPUT_BC [REQUESTS_JSON OUTPUT_DEF [BOUNDARY_DEF]]\n";
     errs()<<"       native-function-catalog --retain-boundary PREOPT_IR BOUNDARY_DEF OUTPUT_BC\n";
     errs()<<"       native-function-catalog --prototype-only SOURCE_UNIT_IR OUTPUT_BC\n";
+    errs()<<"       native-function-catalog --extend NATIVE_IR SOURCE_BTF OUTPUT_BC NEW_REQUESTS_JSON OUTPUT_DEF\n";
     return 2;
   }
   LLVMContext c;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,c);
@@ -79,8 +85,21 @@ int main(int argc,char **argv) {
       for(auto flag:flags)if(flag.trim()!="0" && flag.trim()!="KF_RET_NULL")restricted.insert(name);
     }
   }
-  auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,source,restricted);
-  json::Object report{{"callable",accepted},{"refused",refused}};
+  json::Object report;
+  if(extend) {
+    // A missing catalog must not turn an extension into permission to call
+    // arbitrary native addresses. Its original checked storage stays intact.
+    for(auto name:{"ebpfos_checked_native_functions","ebpfos_checked_native_function_count"}) {
+      auto *catalog=module->getNamedGlobal(name);
+      if(!catalog || !catalog->hasInitializer() || catalog->isWeakForLinker()) {
+        errs()<<"extension requires the original defined callable catalog\n";return 1;
+      }
+    }
+    report["extended"]=true;
+  } else {
+    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(*module,source,restricted);
+    report["callable"]=accepted;report["refused"]=refused;
+  }
   if(argc==7)report["retained_native_entries"]=retained;
   if(argc==7)report["private_symbols"]=std::move(privateSymbols);
   if(argc>=6) {

@@ -1,0 +1,5 @@
+copy,mode,trials,median_ns_per_call,scope
+0,checked_status,11,126.25,includes native body and call-site work
+0,direct_native,11,40.0,includes native body and call-site work
+1,checked_status,11,127.5,includes native body and call-site work
+1,direct_native,11,38.875,includes native body and call-site work

@@ -154,3 +154,7 @@ alternatives and all known inputs for effects, without recovering pointer identi
 or the missing callable ABI. The464-function check removes18 unknown stores in
 two bodies; admission and execution remain pending. Failed metadata and corrected
 checks remain in `results/sc-formal-span-domains-20261015/evidence.tar.gz`.
+
+## Recursive declaration backedges, 2026-10-15
+
+The [bulk boundary step/CSVs](../../experiments/p-asm-files/native-checked-extension-20261015.md) finds48 prior prototype graphs losing full recursive records after adding class requests. Retaining the original native IR alone preserves22684 functions/33200 globals but does not repair fresh BTF emission. A shallow nested-pointer cache can retain a forward declaration even while the exact same source record is being constructed. The new self-record control fails before the fix, including without a prior envelope. `DebugTypes` now resolves an active same-ID record before that cache, retaining pointer qualifiers/tags and leaving unrelated pointees shallow. All358 controls pass. Final readback preserves5895 exact prior graphs and completes3 old forwards; an analysis-only comparison finds no lost old description, and all4 affected real callers advance. This is description evidence, not ABI equivalence, pointer authority or admission. Raw: `results/p-checked-class-20261015/recursive-before.log.gz`, `prior-btf{,-02,-03}.log.gz`, `description-refinement.log.gz`; the report links the key CSVs.

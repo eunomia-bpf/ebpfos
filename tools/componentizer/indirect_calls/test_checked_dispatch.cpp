@@ -63,6 +63,12 @@ int main(int argc,char **argv) {
   int flagged=btf__add_func(b,"flagged_case",BTF_FUNC_GLOBAL,prototypes[5]);assert(flagged>0);
   assert(btf__add_decl_tag(b,"bpf_kfunc",flagged,-1)>0);
   unsigned terminalId=btf__add_func(b,"bpf_ebpfos_kop_ud2_terminal",BTF_FUNC_GLOBAL,proto(0,{}));
+  int recursive=btf__add_struct(b,"recursive_node",16);
+  assert(!btf__add_field(b,"next",recursive+1,0,0));
+  assert(!btf__add_field(b,"value",word,64,0));
+  int recursivePointer=btf__add_ptr(b,recursive);assert(recursivePointer==recursive+1);
+  int envelope=btf__add_struct(b,"envelope",8);
+  assert(!btf__add_field(b,"node",recursivePointer,0,0));
   __u32 size=0;const void *data=btf__raw_data(b,&size);assert(data && size);
   {std::ofstream out(argv[1],std::ios::binary);out.write((const char *)data,size);assert(out);}
   ebpfos_checked_types checks{b,getType,getName};unsigned count=0;
@@ -83,6 +89,17 @@ int main(int argc,char **argv) {
   auto *binding=MDNode::get(c,{MDString::get(c,"ud2_terminal"),ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(c),terminalId))});
   bindings->addOperand(binding);
   ebpfos::ImageTypes source(argv[1],native.getDataLayout());
+  for(bool preload:{false,true}) {
+    Module records("recursive-declaration",c);DIBuilder debug(records);
+    auto *file=debug.createFile("recursive.c","test");
+    ebpfos::DebugTypes types(source,debug,file,true);
+    if(preload)require(types.get(envelope));
+    auto *record=cast<DICompositeType>(types.get(recursive));
+    auto *member=cast<DIDerivedType>(record->getElements()[0]);
+    auto *pointer=cast<DIDerivedType>(member->getBaseType());
+    require(types.supported && pointer->getBaseType()==record);
+    debug.finalize();
+  }
   {
     Module enums("enum-description",c);DIBuilder debug(enums);auto *file=debug.createFile("enum.c","test");
     ebpfos::DebugTypes types(source,debug,file,true);

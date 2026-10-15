@@ -138,6 +138,28 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
         out / 'exported-originals.bc', out / 'dispatch.bc.requests.json', out / 'exported.def']))
     assert exports['callable'] == cases and exports['refused'] == catalog_refused
     assert exports['exports']['dispatch_entries'] == cases and exports['exports']['reference_entries'] == 1, exports
+    # Adding a prototype must retain the original callable catalog and the
+    # already published entries. Rebuilding all descriptions in a different
+    # visitation order can change recursive full-record/FWD edges.
+    whole_requests = json.loads((out / 'dispatch.bc.requests.json').read_text())
+    first = dict(whole_requests, dispatch=whole_requests['dispatch'][:1], references=[])
+    remaining = dict(whole_requests, dispatch=whole_requests['dispatch'][1:])
+    (out / 'first-requests.json').write_text(json.dumps(first))
+    (out / 'remaining-requests.json').write_text(json.dumps(remaining))
+    initial = json.loads(run('initial-exports', [out / 'catalog', out / 'originals.bc', out / 'source.btf',
+        out / 'initial.bc', out / 'first-requests.json', out / 'initial.def']))
+    extended = json.loads(run('extend-exports', [out / 'catalog', '--extend', out / 'initial.bc',
+        out / 'source.btf', out / 'extended.bc', out / 'remaining-requests.json', out / 'extended.def']))
+    assert extended['extended'] and extended['exports']['dispatch_entries'] == cases - 1
+    assert extended['exports']['reference_entries'] == 1
+    first_entry = initial['exports']['entries'][0]['entry']
+    run('extend-retained-body', ['llvm-diff', out / 'initial.bc', out / 'extended.bc', first_entry])
+    run('extend-missing-catalog', [out / 'catalog', '--extend', out / 'originals.bc',
+        out / 'source.btf', out / 'absent-catalog.bc', out / 'remaining-requests.json',
+        out / 'absent-catalog.def'], expected=1)
+    run('extend-collision', [out / 'catalog', '--extend', out / 'initial.bc',
+        out / 'source.btf', out / 'collision.bc', out / 'first-requests.json',
+        out / 'collision.def'], expected=-6)
     # Same physical pointer ABI, different nominal source record; an absent
     # original also cannot become a fabricated external declaration.
     requests = json.loads((out / 'dispatch.bc.requests.json').read_text())
@@ -171,6 +193,7 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
     summary['bpf_callers'] = bpf
     summary['reference_phi_differential_pairs'] = 1542
     summary['original_module_exports'] = exports
+    summary['incremental_exports'] = extended
     if any([args.source_ir, args.source_btf, args.scope]):
         assert all([args.source_ir, args.source_btf, args.scope])
         run('build-poc', ['clang++', '-O0', here / 'checked_dispatch_poc.cpp', '-o', out / 'poc',

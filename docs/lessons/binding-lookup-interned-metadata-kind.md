@@ -115,3 +115,7 @@ before reading the area marker or its mapping. Evidence: the failed
 `passing-indirect-controls.log`, `pre-metadata-repair-indirect_calls.h` and
 corrected suites in `results/sc-core-atomic-effects-20261011.tar.gz`. No new
 metadata, runtime check or pointer type is introduced.
+
+## Analysis-map lookup recurrence, 2026-10-15
+
+The [boundary readback/CSVs](../../experiments/p-asm-files/native-checked-extension-20261015.md) first reports3001 false description losses because its analysis-only `storageDeclTags[id]` lookup inserts empty tag sets. Later comparisons distinguish absent and present-empty entries. Non-inserting `find`/`at` lookups give0 lost old descriptions,5895 exact graphs and3 completed forwards; loaded BTF and product compatibility rules never change. Both audit attempts remain in `results/p-checked-class-20261015/description-refinement{,-initial}.log.gz`. The separate legacy native-text audit's allocation aggregate also excludes two identical metadata arrays on only one side; its actual function/global change list is empty. Keep diagnostic counters distinct from observed source changes.

@@ -1,0 +1,17 @@
+check,count,result
+production dispatch requests,1084,emitted
+existing scalar differential dispatch,1,retained
+reference requests,255,131 emitted /124 explicitly refused
+new registered native entries,1131,7029 total; registration=0 replacement=0
+prior exact prototype graphs,5895,same
+prior graphs with completed forwards,3,no old descriptions lost; not exact identity
+prior function tags,5898,same
+old function/global textual differences,0,22684 functions /33200 globals; obsolete allocation aggregate excludes two metadata arrays asymmetrically
+native/BPF return comparisons,256,zero differences
+invalid targets,8,error 91; output word unchanged
+guard controls,7,expected verdicts
+legacy native record comparisons,32768,zero complete return/store differences
+host dispatch/type controls,358,pass; extension/missing-catalog/collision also pass
+host PHI differential pairs,1542,zero differences
+native direct-call timed results,930,all correct across three fresh loads
+new kernel-body admissions,unmeasured,WK only; no full/module run here

@@ -1,0 +1,9 @@
+function,actual_owner,old_phase,current_stop,current_scope,verdict_key,P_change
+splice_balance_callbacks,V,admitted,At subprogram exit the register R0 is not a scalar value (untrusted_ptr_),rejected,3404e5271d12fb8bd798d4af8799483e64e64b79bf84abb8d3a79580e86e9238,none; source/global contract remains open
+task_fork_fair,V,admitted,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",rejected,72fcf6ecc1a435e19396b38bfbfb2e987e485e58ed5603f44065685a80981ea7,none; source/global contract remains open
+task_rq_unlock.4934,U,admitted,R1 must be referenced or trusted,rejected,84ea779352e08a3851eea2825d60bad8a062ca6e29c684de9caa024d6ab92108,none; source/global contract remains open
+dl_server_init,V,admitted,arg#1 fixed memory cannot erase typed write authority,not_checked,198dde234dc09248cbeecb0ccdc18bcf8a8d9ea12d67c895cf5348eab9df70ff,none; source/global contract remains open
+sugov_irq_work,V,own_body,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f6972715f776f726b'),not_checked,f5d1647fc3954102faacc33a762f492bb651d52e20224cb735ec8abcb97fbe3c,none; source/global contract remains open
+sugov_tunables_free,V,own_body,Caller passes invalid args into func#1 ('__wk_btf_7375676f765f74756e61626c65735f66726565'),not_checked,aad86c6db6d2c1b8d56042d2577d9e4ff91fcc1a9ca2fd04fa47755944203543,none; source/global contract remains open
+sd_degenerate,V,admitted,Caller passes invalid args into func#1 ('__wk_btf_73645f646567656e6572617465'),not_checked,225cd801009252466a6ebee440d4b6a366f9074d8fbc08494f96537d135509ce,none; source/global contract remains open
+free_asym_cap_entry,V,own_body,Caller passes invalid args into func#1 ('__wk_btf_667265655f6173796d5f6361705f656e747279'),not_checked,fb2681711f217c29de04a3423bb01cfb664035600d8a700052c50952204b9f24,none; source/global contract remains open

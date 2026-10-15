@@ -1,0 +1,12 @@
+role,path,bytes,sha256
+native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/checked-class/image-03/arch/x86/boot/bzImage,3351552,761333bc7163b39b43a91391ad13ddc7de0db80e9c328f59480415ae77099249
+native ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/checked-class/image-03/vmlinux,71487208,f25ba6cb64f4517e27056aca69f009169364488b7c3b22eb633c86c6f09730d2
+native inline IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/checked-class/image-03/kernel/ebpfos/native_inline.o,232828,e0480acf3ddb68933722d2bafab654d542885dda0f3fd3e8b71bdc4765fa0c57
+retained native IR,/tmp/p-native-coherent-20261015/abi-frontier/pointer-class-direct.bc,133481604,a2fc0e366a1abf3b00ee9c3d4b86f53821ef8ea0d359381e3b94730643b7dbab
+extended native IR,/tmp/p-checked-class-20261015/recursive-extended.bc,134896476,2e5c7a4a5044f4214eaf4ddbba96ca224216a33ed7658f4c94a32a5fa3a5878c
+catalog source,/workspaces/repository/tools/componentizer/indirect_calls/native_function_catalog.cpp,6505,9c8a57e11bbbf8a4477d733b47a725b006baeec6febf98e32336f71d8115952f
+debug types source,/workspaces/repository/tools/componentizer/btf_debug_types.h,11299,e029272165089140d4dbcac558bdbea8a4a8e8df37e5df1b8060d89c7f630c2d
+C++ controls,/workspaces/repository/tools/componentizer/indirect_calls/test_checked_dispatch.cpp,32106,b282d38ebb774bd00d47fcc7818d0f6a9fff828e13472170aa2e03e210dc9ec3
+Python controls,/workspaces/repository/tools/componentizer/indirect_calls/test_checked_dispatch.py,13958,0fcf6b220e1a19929e831ecf7a48a99b58aec1848d936cac8b8a7e5cd6e1b8ba
+source checker,/tmp/p-checked-class-20261015/poc-recursive,1751256,cd1fe0054422aa35ce1e7fe7d4516cfd31c5132bb264389659b6a6010b796c61
+native catalog generator,/tmp/p-checked-class-20261015/catalog-recursive,325400,934065b5da79d787c86fc138fe2b2de98925fecf6cf63b1028122d7d594dc123

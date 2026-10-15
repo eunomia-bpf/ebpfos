@@ -1,0 +1,4 @@
+copy,jit_bytes,native_call_bytes,target,direct_native_calls,adapter_calls,indirect_calls
+0,162,e8081800e1,nop_func,1,0,0
+1,162,e8fc1700e1,nop_func,1,0,0
+2,162,e8fc1700e1,nop_func,1,0,0
