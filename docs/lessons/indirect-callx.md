@@ -609,3 +609,15 @@ failed before testing; restoring that link gives 640 host matches. A diagnostic
 also requested its executable before the asynchronous build completed; waiting
 for that build fixes the harness without rerunning it. Both failed attempts
 remain in `results/sc-loop-call-types-20261015/`; no new KVM/admission.
+
+
+The [fixed checked-dispatch packet group/CSVs](../../experiments/sc-static-calls/BUSYBOX-FIXED-DISPATCH-20261015.md)
+finds 25 four-pointer calls blocked only by the adjacent packet-size register.
+A complete scalar-only record supplies the ordinary kfunc fixed-memory span,
+leaving all four object pointers typed. `check_mem_reg` permits NULL, so the
+native entry must reject it before any load. Five wider calls still refuse.
+All 25 advance in 20 functions with zero prior losses; 230 isolated controls and
+704 host comparisons pass. Standalone BTF and primitive-type mutations must be
+deduplicated before matching, or unrelated imports also refuse. The initial
+nonfinal BTF and failed isolated test replay remain diagnostic in
+`results/sc-dispatch-abi-20261015/`; no new KVM/admission.

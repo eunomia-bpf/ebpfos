@@ -1,0 +1,8 @@
+group,instances,functions,core_functions,current_busybox_sc_functions,historical_paths_blocked_max,advanced,remaining,lost,admitted
+typed_pointers_4,25,20,4,2,841,25,0,0,unmeasured
+typed_pointers_5,4,4,0,1,843,0,4,0,unmeasured
+offset_container_views,3,3,0,1,841,0,3,0,unmeasured
+overlapping_callable_field_views,3,2,0,0,841,0,3,0,unmeasured
+fragmented_global_view,2,2,0,0,841,0,2,0,unmeasured
+missing_function_address_signature,1,1,0,1,841,0,1,0,unmeasured
+typed_pointers_6,1,1,0,0,841,0,1,0,unmeasured

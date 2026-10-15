@@ -1,0 +1,26 @@
+metric,value,scope
+paired_functions,1006,complete frozen SC original scope; source reader only
+indirect_call_instances,1421,source LLVM only
+complete_abi_group_sites,30,all 25 functions queried together
+four_pointer_sites,25,20 functions; complete subgroup
+advanced_calls,25,four CORE functions and two current BusyBox SC roots
+advanced_functions,20,source lowering only
+before_checked_calls,1382,all IDs and previous entries retained
+after_checked_calls,1407,exact isolated commit-candidate report
+source_lowering_losses,0,all original bodies LLVM-valid
+remaining_missing_prototypes,9,direct reason recount
+remaining_unsupported_abis,5,four five-pointer and one six-pointer call remain refused
+reference_uses_retained,159,158 emitted plus one unchanged refusal
+additional_provider_requests,19,all four object pointers remain typed arguments
+committed_status_controls,230,isolated owned source snapshot
+shared_status_controls,253,includes P uncommitted catalog controls; not committed here
+native_checked_host_matches,704,11 prototypes x64 inputs; no kernel/source execution
+host_status_refusals,13,includes NULL fixed packet and wrong target
+legacy_host_matches,640,unchanged ten-prototype path
+generated_metadata_imports,31,25 new plus six prior calls; no actual registration
+malformed_packet_import_refusals,125,five metadata mutations x25 calls; six prior calls retained
+ordinary_request_source_preservation,25,function bodies/globals unchanged and repeatable
+scheduler_calls,152,exact preceding matching legacy-provider metadata report
+scheduler_addresses,52,actual source provider conflicts unchanged
+new_kvm_runs,0,none
+admitted,unmeasured,P registration/WK pending

@@ -32,12 +32,15 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
           if((a.contains("__") || b.contains("__")) && a!=b)return nullptr;
         }
         if(layout->packed) {
-          StringRef buffer=btf__name_by_offset(image.image.data,btf_params(actual)[count].name_off),
-            size=btf__name_by_offset(image.image.data,btf_params(actual)[count+1].name_off);
-          // Require the real memory/size contract, not our generator's
-          // spelling. An ignored buffer or an ordinary scalar size would
-          // bypass the usual stack-span/initialization checks.
-          if(buffer.contains("__") || (!size.ends_with("__sz") && !size.ends_with("__szk")))return nullptr;
+          StringRef buffer=btf__name_by_offset(image.image.data,btf_params(actual)[count].name_off);
+          // The complete record graph above supplies a fixed span. Other
+          // packets need a real memory/size contract: an ignored buffer or
+          // an ordinary scalar size would bypass stack initialization checks.
+          if(buffer.contains("__"))return nullptr;
+          if(!layout->fixed) {
+            StringRef size=btf__name_by_offset(image.image.data,btf_params(actual)[count+1].name_off);
+            if(!size.ends_with("__sz") && !size.ends_with("__szk"))return nullptr;
+          }
         }
       }
       auto *prior=module.getFunction(name);

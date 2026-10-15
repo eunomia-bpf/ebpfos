@@ -34,3 +34,12 @@ __attribute__((noinline)) long unlisted_read(struct file *f,char *data,long coun
 {
 	return read_case(f,data,count,pos);
 }
+
+/* Four typed object registers plus one complete scalar-only status record. */
+__attribute__((noinline)) long four_pointer_case(struct file *first,struct file *second,
+	long *input,long *output,int count)
+{
+	*output+=first->value+count;
+	second->value^=*input;
+	return *output-*input;
+}

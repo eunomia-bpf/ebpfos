@@ -39,6 +39,8 @@ def main():
     parser.add_argument('--status', action='store_true', help='exercise BPF-visible rejection status and stock exceptions')
     args = parser.parse_args()
     mode = ['status'] if args.status else []
+    cases = 11 if args.status else 10
+    catalog_refused = 1 if args.status else 2
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
@@ -65,15 +67,15 @@ def main():
     controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv', *mode])
     run('bpf-callers', ['clang', '-target', 'bpf', '-mcpu=v3', '-O2', '-c',
         out / 'dispatch.bc.callers.bc', '-o', out / 'callers.bpf.o'])
-    bpf = bpf_metrics(out / 'callers.bpf.o', 20 if args.status else 10)
+    bpf = bpf_metrics(out / 'callers.bpf.o', cases * (2 if args.status else 1))
     run('native-source', ['clang', '-O0', '-g', '-gdwarf-4', '-emit-llvm', '-c',
         here / 'checked_dispatch_cases.c', '-o', out / 'originals.bc'])
     catalog = json.loads(run('catalog', [out / 'catalog', out / 'originals.bc', out / 'source.btf', out / 'catalog.bc']))
-    assert catalog == {'callable': 10, 'refused': 1}, catalog
+    assert catalog == {'callable': cases, 'refused': catalog_refused}, catalog
     exports = json.loads(run('export-originals', [out / 'catalog', out / 'originals.bc', out / 'source.btf',
         out / 'exported-originals.bc', out / 'dispatch.bc.requests.json', out / 'exported.def']))
-    assert exports['callable'] == 10 and exports['refused'] == 1
-    assert exports['exports']['dispatch_entries'] == 10 and exports['exports']['reference_entries'] == 1, exports
+    assert exports['callable'] == cases and exports['refused'] == catalog_refused
+    assert exports['exports']['dispatch_entries'] == cases and exports['exports']['reference_entries'] == 1, exports
     # Same physical pointer ABI, different nominal source record; an absent
     # original also cannot become a fabricated external declaration.
     requests = json.loads((out / 'dispatch.bc.requests.json').read_text())
@@ -99,10 +101,10 @@ def main():
     checked = run('checked', [out / 'differential', out / 'entries.csv', 'checked', *mode])
     assert native == checked and len(native.splitlines()) == 65
     negative = run('negative', [out / 'differential', out / 'entries.csv', 'negative', *mode])
-    assert len(negative.splitlines()) == 11
-    summary = {'host_controls': controls.strip(), 'cases': 10, 'inputs': 64,
+    assert len(negative.splitlines()) == (13 if args.status else 11)
+    summary = {'host_controls': controls.strip(), 'cases': cases, 'inputs': 64,
                'negative_targets_trapped': 0 if args.status else 7, 'invalid_buffer_lengths_trapped': 0 if args.status else 4,
-               'status_refusals': 11 if args.status else 0, 'function_reference_matches': True,
+               'status_refusals': 13 if args.status else 0, 'function_reference_matches': True,
                'native_catalog': catalog, 'kvm': False, 'admitted': 0}
     summary['bpf_callers'] = bpf
     summary['original_module_exports'] = exports

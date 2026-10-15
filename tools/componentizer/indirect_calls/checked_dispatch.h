@@ -250,9 +250,13 @@ struct CheckedDispatch {
     auto guard=native.getOrInsertFunction("ebpfos_checked_function",Type::getInt1Ty(c),word,word);
     Value *target=nullptr,*statusWord=nullptr;SmallVector<Value *> actuals(physical->getNumParams(),nullptr);
     if(abi.packed) {
-      auto *packet=f->getArg(abi.pointers.size());auto *size=f->getArg(abi.pointers.size()+1);
+      auto *packet=f->getArg(abi.pointers.size());
       auto *read=BasicBlock::Create(c,"packet",f);
-      b.CreateCondBr(b.CreateICmpEQ(size,b.getInt32(abi.bytes())),read,invalid);
+      // Fixed-memory kfunc arguments can be NULL. Refuse that value before
+      // reading the record; the ordinary checker proves its non-NULL span.
+      Value *readable=abi.fixed ? b.CreateIsNotNull(packet) :
+        b.CreateICmpEQ(f->getArg(abi.pointers.size()+1),b.getInt32(abi.bytes()));
+      b.CreateCondBr(readable,read,invalid);
       b.SetInsertPoint(read);
       for(unsigned i=0;i<abi.pointers.size();++i)actuals[abi.pointers[i]]=f->getArg(i);
       for(unsigned i=0;i<abi.scalars.size();++i) {
@@ -339,7 +343,7 @@ struct CheckedDispatch {
         b.CreateStore(b.getInt64(1),statusPointer);
       }
       for(unsigned i:layout.pointers)args.push_back(old.getArgOperand(i));
-      args.push_back(packet);args.push_back(b.getInt32(layout.bytes()));
+      args.push_back(packet);if(!layout.fixed)args.push_back(b.getInt32(layout.bytes()));
     } else {args.append(old.arg_begin(),old.arg_end());args.push_back(target);}
     auto *call=b.CreateCall(&registered,args);call->setDebugLoc(old.getDebugLoc());
     auto abi=[&](AttributeSet source) {

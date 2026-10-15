@@ -1007,3 +1007,36 @@ and WK admission remain pending.
 | `__ebpfos_checked_status_p6485` | `ptr, i64, ptr, ptr → i32` | 3 / 24 | Existing checked-status L1 dispatch; no stock semantic equivalent |
 | `__ebpfos_checked_status_p12351` | `ptr, ptr → i32` | 2 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
 | `__ebpfos_checked_status_p12353` | `ptr, ptr → void` | 2 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
+
+
+SC fixed scalar packets, 2026-10-15: [class group/CSVs](../experiments/sc-static-calls/BUSYBOX-FIXED-DISPATCH-20261015.md)
+adds 19 requests to the existing checked-status L1 mechanism. Stock `bpf_loop`
+uses index/context BPF callbacks and `bpf_tail_call` does not return; neither
+matches these original arbitrary kernel-call arguments, returns and failure
+semantics. Four object pointers stay in typed registers. Complete scalar-only
+packet BTF supplies the fixed span; native NULL checks precede its reads, and
+BPF still handles failure with checked status/stock exception. No verifier
+change, native original body or KOperation. These remain P registration
+requests; WK admission and safe eBPF publication remain pending.
+
+| Entry | Original parameters → return | Typed pointers / packet bytes | Choice |
+|---|---|---:|---|
+| `__ebpfos_checked_status_p1355` | `ptr, ptr, ptr, ptr → i32` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p1495` | `ptr, ptr, ptr, ptr → i32` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p1548` | `ptr, ptr, i64, i32, ptr, ptr → i32` | 4 / 32 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p1553` | `ptr, ptr, i64, i32, i32, ptr, ptr → i32` | 4 / 40 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p1581` | `ptr, ptr, ptr, ptr, i64, i64 → i64` | 4 / 32 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p1585` | `ptr, ptr, ptr, ptr → i32` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p2530` | `ptr, ptr, ptr, i64, ptr, i64 → i64` | 4 / 32 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p5994` | `ptr, ptr, ptr, i64, ptr → i64` | 4 / 24 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p5996` | `ptr, ptr, ptr, ptr, i64, i32 → i64` | 4 / 32 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p6227` | `ptr, ptr, ptr, ptr → i32` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p6252` | `ptr, ptr, ptr, ptr → void` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p6254` | `ptr, ptr, ptr, ptr → i1` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p8190` | `ptr, ptr, ptr, ptr → ptr` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p8777` | `ptr, ptr, ptr, ptr → void` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p12676` | `ptr, ptr, ptr, i32, ptr → i32` | 4 / 24 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p13403` | `ptr, ptr, ptr, ptr, i32, i32 → void` | 4 / 32 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p13438` | `ptr, ptr, ptr, ptr → void` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p13465` | `ptr, ptr, ptr, i64, ptr → void` | 4 / 24 | Existing checked-status L1; no stock semantic equivalent |
+| `__ebpfos_checked_status_p13486` | `ptr, ptr, ptr, i64, i64, i64, i64, i32, ptr → void` | 4 / 56 | Existing checked-status L1; no stock semantic equivalent |

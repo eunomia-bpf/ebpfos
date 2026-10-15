@@ -37,6 +37,7 @@ int main(int argc,char **argv) {
     proto(word,{word}),proto(0,{}),proto(filePointer,{filePointer}),
     proto(0,{opaque,filePointer,integer,unsignedWord,unsignedWord}),
     proto(0,{opaque,boolean,filePointer,filePointer,unsignedInteger})};
+  if(status)prototypes.push_back(proto(word,{filePointer,filePointer,wordPointer,wordPointer,integer}));
   unsigned pointerWrong=proto(word,{otherPointer,bytes,word,wordPointer}),returnWrong=proto(integer,{word}),
     variadic=proto(word,{word,0});
   unsigned pointerOnly=proto(0,{opaque,opaque,opaque,opaque,opaque});
@@ -50,8 +51,8 @@ int main(int argc,char **argv) {
   int named=btf__add_func_proto(b,word);assert(!btf__add_func_param(b,"count__sz",word));
   assert(btf__add_func(b,"source",BTF_FUNC_GLOBAL,prototypes[0])>0);
   const char *names[]={"read_case","write_case","register_case","trace_case","notifier_case","scalar_case","void_case","pointer_case",
-    "wide_energy_case","wide_switch_case"};
-  for(unsigned i=0;i<10;++i)assert(btf__add_func(b,names[i],BTF_FUNC_GLOBAL,prototypes[i])>0);
+    "wide_energy_case","wide_switch_case","four_pointer_case"};
+  for(unsigned i=0;i<prototypes.size();++i)assert(btf__add_func(b,names[i],BTF_FUNC_GLOBAL,prototypes[i])>0);
   assert(btf__add_func(b,"fast_case",BTF_FUNC_STATIC,prototypes[5])>0);
   assert(btf__add_func(b,"removed_formal",BTF_FUNC_STATIC,prototypes[5])>0);
   assert(btf__add_func(b,"weak_case",BTF_FUNC_GLOBAL,prototypes[5])>0);
@@ -90,6 +91,7 @@ int main(int argc,char **argv) {
     FunctionType::get(i64,{i64},false),FunctionType::get(Type::getVoidTy(c),false),FunctionType::get(ptr,{ptr},false),
     FunctionType::get(Type::getVoidTy(c),{ptr,ptr,i32,i64,i64},false),
     FunctionType::get(Type::getVoidTy(c),{ptr,Type::getInt1Ty(c),ptr,ptr,i32},false)};
+  if(status)physical.push_back(FunctionType::get(i64,{ptr,ptr,ptr,ptr,i32},false));
   std::ofstream map(argv[3]);map<<"case,prototype,entry\n";
   {
     ebpfos::CheckedDispatch dispatch(native,source,status);
@@ -125,7 +127,22 @@ int main(int argc,char **argv) {
       require(rewritten->getFunctionType()==layout.nativeType());
       if(layout.packed) {
         for(unsigned p=0;p<layout.pointers.size();++p)require(rewritten->getArgOperand(p)==args[layout.pointers[p]]);
-        require(cast<ConstantInt>(rewritten->getArgOperand(rewritten->arg_size()-1))->getZExtValue()==layout.bytes());
+        if(!layout.fixed)require(cast<ConstantInt>(rewritten->getArgOperand(rewritten->arg_size()-1))->getZExtValue()==layout.bytes());
+        else {
+          require(layout.pointers.size()==4 && rewritten->arg_size()==5);
+          auto *packet=entry->getSubprogram()->getType()->getTypeArray()[5];
+          auto *pointer=dyn_cast<DIDerivedType>(packet);
+          auto *record=pointer ? dyn_cast_or_null<DICompositeType>(pointer->getBaseType()) : nullptr;
+          require(record && record->getTag()==dwarf::DW_TAG_structure_type && record->getSizeInBits()==uint64_t(layout.bytes())*8);
+          require(record->getElements().size()==layout.bytes()/8);
+          for(unsigned j=0;j<record->getElements().size();++j) {
+            auto *member=dyn_cast<DIDerivedType>(record->getElements()[j]);
+            require(member && member->getOffsetInBits()==uint64_t(j)*64 && member->getSizeInBits()==64 && isa<DIBasicType>(member->getBaseType()));
+          }
+          auto *branch=dyn_cast<BranchInst>(entry->getEntryBlock().getTerminator());
+          auto *condition=branch && branch->isConditional() ? dyn_cast<ICmpInst>(branch->getCondition()) : nullptr;
+          require(condition && condition->getPredicate()==CmpInst::ICMP_NE && condition->getOperand(0)==entry->getArg(4) && isa<ConstantPointerNull>(condition->getOperand(1)));
+        }
         unsigned stores=0;for(auto &instruction:instructions(f))stores+=isa<StoreInst>(instruction);
         require(stores==layout.scalars.size()+1+unsigned(status) && isa<AllocaInst>(f->getEntryBlock().front()));
       } else for(unsigned p=0;p<args.size();++p)require(rewritten->getArgOperand(p)==args[p]);
@@ -158,7 +175,7 @@ int main(int argc,char **argv) {
       if(type->getReturnType()->isVoidTy())b.CreateRetVoid();else b.CreateRet(Constant::getNullValue(type->getReturnType()));
       return f;
     };
-    for(unsigned i=0;i<10;++i) {
+    for(unsigned i=0;i<prototypes.size();++i) {
       auto *f=body(names[i],physical[i]);auto *p=source.image.type(prototypes[i]);
       for(auto &arg:f->args()) {
         auto kind=ebpfos::CheckedDispatch::extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
@@ -170,7 +187,7 @@ int main(int argc,char **argv) {
     body("weak_case",physical[5])->setLinkage(GlobalValue::WeakAnyLinkage);
     body("flagged_case",physical[5]);
     auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source);
-    require(accepted==10 && refused==4);require(!verifyModule(catalog,&errs()));
+    require(accepted==prototypes.size() && refused==4);require(!verifyModule(catalog,&errs()));
   }
   {
     Module actual("private-native-original",c);actual.setDataLayout(native.getDataLayout());
@@ -282,5 +299,5 @@ int main(int argc,char **argv) {
   std::error_code error;raw_fd_ostream output(argv[2],error);assert(!error);WriteBitcodeToFile(native,output);
   raw_fd_ostream sourceOutput(std::string(argv[2])+".callers.bc",error);assert(!error);
   WriteBitcodeToFile(caller,sourceOutput);
-  outs()<<"checked_dispatch_controls="<<count<<" cases=10 host_only=1\n";btf__free(b);
+  outs()<<"checked_dispatch_controls="<<count<<" cases="<<prototypes.size()<<" host_only=1\n";btf__free(b);
 }

@@ -31,6 +31,7 @@ extern "C" {
   file *pointer_case(file *);
   void wide_energy_case(void *,file *,int,unsigned long,unsigned long);
   void wide_switch_case(void *,bool,file *,file *,unsigned);
+  long four_pointer_case(file *,file *,long *,long *,int);
   long unlisted_read(file *,char *,long,long *);
   extern const unsigned long * const ebpfos_checked_native_functions;
   extern const unsigned int ebpfos_checked_native_function_count;
@@ -68,7 +69,10 @@ template<class R,class... Args> static R invoke(void *entry,unsigned long target
   (scalar(args),...);words[n++]=target;words[n]=1;
   auto pointer=[](auto value){if constexpr(std::is_pointer_v<decltype(value)>)return std::make_tuple(value);else return std::tuple<>();};
   auto actuals=std::tuple_cat(pointer(args)...);
-  auto call=[&](auto... ptrs)->R{return ((R(*)(decltype(ptrs)...,unsigned long *,unsigned))entry)(ptrs...,words.data(),sizeof(words));};
+  auto call=[&](auto... ptrs)->R{
+    if constexpr(pointers==4)return ((R(*)(decltype(ptrs)...,unsigned long *))entry)(ptrs...,words.data());
+    else return ((R(*)(decltype(ptrs)...,unsigned long *,unsigned))entry)(ptrs...,words.data(),sizeof(words));
+  };
   if constexpr(std::is_void_v<R>){std::apply(call,actuals);lastStatus=words[n];statusFailures+=bool(lastStatus);return;}
   else {R value=std::apply(call,actuals);lastStatus=words[n];statusFailures+=bool(lastStatus);return value;}
 }
@@ -78,7 +82,7 @@ int main(int argc,char **argv) {
   image=btf__parse(argv[0],nullptr);assert(image && !libbpf_get_error(image));
   std::ifstream input(argv[1]);std::string line;std::getline(input,line);std::vector<void *> entries;
   while(std::getline(input,line)) {auto symbol=line.substr(line.rfind(',')+1);auto *entry=dlsym(RTLD_DEFAULT,symbol.c_str());assert(entry);entries.push_back(entry);}
-  assert(entries.size()==10);bool checked=!strcmp(argv[2],"checked");
+  assert(entries.size()==(statusMode?11:10));bool checked=!strcmp(argv[2],"checked");
   auto reference=(unsigned long(*)())dlsym(RTLD_DEFAULT,"__ebpfos_function_ref_scalar_case");
   assert(reference && reference()==(unsigned long)&scalar_case);
   if(!strcmp(argv[2],"negative")) {
@@ -108,6 +112,13 @@ int main(int argc,char **argv) {
         bool pass=energy[4]==1 && switching[3]==1 && !data && prev.value==5 && next.value==7 && effects==before;
         printf("negative,%u,%d\n",i+7,pass);assert(pass);
       }
+      file first{5},second{7};long in=11,out=13;auto before=effects;
+      auto wrong=invoke<long>(entries[10],(unsigned long)&scalar_case,&first,&second,&in,&out,-5);
+      bool refused=lastStatus==1 && wrong==0 && first.value==5 && second.value==7 && in==11 && out==13 && effects==before;
+      printf("negative,11,%d\n",refused);assert(refused);
+      auto nullPacket=((long(*)(file *,file *,long *,long *,void *))entries[10])(&first,&second,&in,&out,nullptr);
+      refused=nullPacket==0 && first.value==5 && second.value==7 && in==11 && out==13 && effects==before;
+      printf("negative,12,%d\n",refused);assert(refused);
       return 0;
     }
 
@@ -142,7 +153,7 @@ int main(int argc,char **argv) {
     }
     return 0;
   }
-  puts("input,read_result,read_sum,read_position,write_result,write_position,registration,trace,notifier,scalar,effects,pointer_same,energy_data,energy_value,switch_data,switch_prev,switch_next");
+  puts("input,read_result,read_sum,read_position,write_result,write_position,registration,trace,notifier,scalar,effects,pointer_same,energy_data,energy_value,switch_data,switch_prev,switch_next,four_result,four_output,four_second");
   for(long value=0;value<64;++value) {
     file f{value};char data[8]{};long pos=value,other=3;
     long read=checked?invoke<long>(entries[0],(unsigned long)&read_case,&f,data,8L,&pos):read_case(&f,data,8,&pos);
@@ -167,7 +178,10 @@ int main(int argc,char **argv) {
     if(checked && statusMode)invoke<void>(entries[9],(unsigned long)&wide_switch_case,(void *)&wideData,preempt,&f,&next,state);
     else if(checked)((void(*)(void *,file *,file *,const unsigned long *,unsigned))entries[9])(&wideData,&f,&next,(const unsigned long *)(switchStorage+1),sizeof(switchPacket));
     else wide_switch_case(&wideData,preempt,&f,&next,state);
-    printf("%ld,%ld,%ld,%ld,%ld,%ld,%d,%ld,%d,%ld,%ld,%d,%lu,%ld,%lu,%ld,%ld\n",value,read,sum,readPosition,written,pos,registered,other,notified,scalar,effects,pointer==&f,energyData,energyValue,wideData,f.value,next.value);
+    long fourInput=value*13,fourOutput=value*17,fourResult=0;file fourFirst{value},fourSecond{value*3};
+    if(statusMode)fourResult=checked?invoke<long>(entries[10],(unsigned long)&four_pointer_case,&fourFirst,&fourSecond,&fourInput,&fourOutput,-int(value)):
+      four_pointer_case(&fourFirst,&fourSecond,&fourInput,&fourOutput,-int(value));
+    printf("%ld,%ld,%ld,%ld,%ld,%ld,%d,%ld,%d,%ld,%ld,%d,%lu,%ld,%lu,%ld,%ld,%ld,%ld,%ld\n",value,read,sum,readPosition,written,pos,registered,other,notified,scalar,effects,pointer==&f,energyData,energyValue,wideData,f.value,next.value,fourResult,fourOutput,fourSecond.value);
   }
   assert(!statusFailures);btf__free(image);
 }

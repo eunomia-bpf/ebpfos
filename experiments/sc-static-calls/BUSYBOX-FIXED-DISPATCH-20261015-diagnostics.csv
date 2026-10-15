@@ -1,0 +1,5 @@
+diagnostic,evidence,interpretation
+standalone BTF before dedup,results/sc-dispatch-abi-20261015/applied-group-before-dedup.json.gz,0 calls imported; nonfinal duplicate native types; no admission
+signed-word mutation before dedup,results/sc-dispatch-abi-20261015/fixed-signed-before-dedup.json.gz,extra primitive duplicate also refused prior imports; fixed fixture finalization
+owned snapshot preparation,results/sc-dispatch-abi-20261015/committed-status-preparation-refusal.json.gz,test replay duplicated a negative block; fixed snapshot equals owned sources
+ownership guard,results/sc-dispatch-abi-20261015/isolation-diagnostic.json.gz,guard assumptions corrected; no index/publication change
