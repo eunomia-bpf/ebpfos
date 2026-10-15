@@ -865,3 +865,14 @@ and typed SSA/field flow, without changing receiver permissions. The combined
 P handoff is 59 dispatch types and 32 references; only two types are new and
 all per-entry choices are in its CSV. These remain unregistered requests.
 Two wide calls, actual module admission and entry execution remain pending.
+
+
+The [wide scheduler dispatch ABI/CSVs](../experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
+adds two source prototypes with typed pointer registers and a checked scalar
+buffer, completing source lowering for all 152 scheduler indirect calls. Its
+combined handoff contains 61 dispatch types and 32 references; each new entry's
+stock/native choice is in the CSV. These are unregistered requests. Ordinary
+buffer-size checking, exact native length checks and original pointer types
+remain; no allocated frame or pointer-to-scalar argument packing. WK admission,
+configured-image safe abort, published eBPF ABI lifetimes and execution remain
+unproven; host SIGILL is not a KVM component-abort result.

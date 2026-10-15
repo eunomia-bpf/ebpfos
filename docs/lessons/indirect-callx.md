@@ -419,3 +419,16 @@ All four sites pass 50 controls with unchanged receiver type facts. The first
 negative test wrongly assumed a second nominal prototype existed for every
 physical ABI; one has no such BTF pointer type, so its control uses an available
 incompatible declaration instead. Both failures and the final test are retained.
+
+The [wide scheduler dispatch check/CSVs](../../experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
+keeps pointer arguments in typed registers and packs only integer bits and the
+target address. A fixed-span scalar buffer plus adjacent `__sz` fits the two
+five-argument callbacks without hiding pointer capabilities. Native loads wait
+for the exact-length check and assume only byte alignment; scalar contracts
+that packing would erase remain refused. The importer checks the real size
+contract, not the generator's ordinary variable spelling: missing-size and
+ignored-buffer variants refuse, while ordinary renaming works. Unknown wide
+source signatures must be checked before indexing FUNC_PROTO parameters; a
+VOID BTF record is not a prototype. Two such shapes remain unchanged. Native
+host traps and BPF code generation do not establish KVM admission or a safe
+component-abort interface in the configured image.

@@ -26,6 +26,8 @@ extern "C" {
   long scalar_case(long);
   void void_case();
   file *pointer_case(file *);
+  void wide_energy_case(void *,file *,int,unsigned long,unsigned long);
+  void wide_switch_case(void *,bool,file *,file *,unsigned);
   long unlisted_read(file *,char *,long,long *);
   extern const unsigned long * const ebpfos_checked_native_functions;
   extern const unsigned int ebpfos_checked_native_function_count;
@@ -58,7 +60,7 @@ int main(int argc,char **argv) {
   image=btf__parse(argv[0],nullptr);assert(image && !libbpf_get_error(image));
   std::ifstream input(argv[1]);std::string line;std::getline(input,line);std::vector<void *> entries;
   while(std::getline(input,line)) {auto symbol=line.substr(line.rfind(',')+1);auto *entry=dlsym(RTLD_DEFAULT,symbol.c_str());assert(entry);entries.push_back(entry);}
-  assert(entries.size()==8);bool checked=!strcmp(argv[2],"checked");
+  assert(entries.size()==10);bool checked=!strcmp(argv[2],"checked");
   auto reference=(unsigned long(*)())dlsym(RTLD_DEFAULT,"__ebpfos_function_ref_scalar_case");
   assert(reference && reference()==(unsigned long)&scalar_case);
   if(!strcmp(argv[2],"negative")) {
@@ -75,9 +77,25 @@ int main(int argc,char **argv) {
       int status=0;assert(waitpid(pid,&status,0)==pid);bool pass=WIFSIGNALED(status) && WTERMSIG(status)==SIGILL;
       printf("negative,%u,%d\n",i,pass);assert(pass);
     }
+    for(unsigned i=0;i<6;++i) {
+      auto pid=fork();assert(pid>=0);
+      if(!pid) {
+        file prev{5},next{7};unsigned long data=0;
+        unsigned long energy[]={~0UL,3,5,(unsigned long)&scalar_case};
+        unsigned long switching[]={1,0xffffffff,(unsigned long)&scalar_case};
+        if(i<3)((void(*)(void *,file *,const unsigned long *,unsigned))entries[8])(
+          &data,&prev,i==2?energy:nullptr,i==0?0:i==1?40:32);
+        else ((void(*)(void *,file *,file *,const unsigned long *,unsigned))entries[9])(
+          &data,&prev,&next,i==5?switching:nullptr,i==3?0:i==4?32:24);
+        _exit(9);
+      }
+      int status=0;assert(waitpid(pid,&status,0)==pid);
+      bool pass=WIFSIGNALED(status) && WTERMSIG(status)==SIGILL;
+      printf("negative,%u,%d\n",i+5,pass);assert(pass);
+    }
     return 0;
   }
-  puts("input,read_result,read_sum,read_position,write_result,write_position,registration,trace,notifier,scalar,effects,pointer_same");
+  puts("input,read_result,read_sum,read_position,write_result,write_position,registration,trace,notifier,scalar,effects,pointer_same,energy_data,energy_value,switch_data,switch_prev,switch_next");
   for(long value=0;value<64;++value) {
     file f{value};char data[8]{};long pos=value,other=3;
     long read=checked?((long(*)(file *,char *,long,long *,unsigned long))entries[0])(&f,data,8,&pos,(unsigned long)&read_case):read_case(&f,data,8,&pos);
@@ -89,7 +107,18 @@ int main(int argc,char **argv) {
     long scalar=checked?((long(*)(long,unsigned long))entries[5])(value,(unsigned long)&scalar_case):scalar_case(value);
     if(checked)((void(*)(unsigned long))entries[6])((unsigned long)&void_case);else void_case();
     auto *pointer=checked?((file *(*)(file *,unsigned long))entries[7])(&f,(unsigned long)&pointer_case):pointer_case(&f);
-    printf("%ld,%ld,%ld,%ld,%ld,%ld,%d,%ld,%d,%ld,%ld,%d\n",value,read,sum,readPosition,written,pos,registered,other,notified,scalar,effects,pointer==&f);
+    unsigned long wideData=(unsigned long)other,energy=~((unsigned long)value<<32),maximum=(1UL<<63)|value;
+    unsigned long energyPacket[]={(unsigned long)(unsigned int)-int(value),energy,maximum,(unsigned long)&wide_energy_case};
+    alignas(8) unsigned char energyStorage[sizeof(energyPacket)+1];memcpy(energyStorage+1,energyPacket,sizeof(energyPacket));
+    if(checked)((void(*)(void *,file *,const unsigned long *,unsigned))entries[8])(&wideData,&f,(const unsigned long *)(energyStorage+1),sizeof(energyPacket));
+    else wide_energy_case(&wideData,&f,-int(value),energy,maximum);
+    auto energyData=wideData;long energyValue=f.value;file next{value*7};
+    unsigned state=0x80000000U|unsigned(value);bool preempt=value&1;
+    unsigned long switchPacket[]={unsigned(preempt),state,(unsigned long)&wide_switch_case};
+    alignas(8) unsigned char switchStorage[sizeof(switchPacket)+1];memcpy(switchStorage+1,switchPacket,sizeof(switchPacket));
+    if(checked)((void(*)(void *,file *,file *,const unsigned long *,unsigned))entries[9])(&wideData,&f,&next,(const unsigned long *)(switchStorage+1),sizeof(switchPacket));
+    else wide_switch_case(&wideData,preempt,&f,&next,state);
+    printf("%ld,%ld,%ld,%ld,%ld,%ld,%d,%ld,%d,%ld,%ld,%d,%lu,%ld,%lu,%ld,%ld\n",value,read,sum,readPosition,written,pos,registered,other,notified,scalar,effects,pointer==&f,energyData,energyValue,wideData,f.value,next.value);
   }
   btf__free(image);
 }

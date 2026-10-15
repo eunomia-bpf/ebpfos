@@ -1,0 +1,3 @@
+entry,prototype,original_parameters,native_register_arguments,scalar_buffer_bytes,choice,stock_semantics,registered
+__ebpfos_checked_p13526,13526,ptr;ptr;i32;i64;i64;i64,4,40,generated typed native kfunc export,no matching returning typed kernel call,0
+__ebpfos_checked_p13546,13546,ptr;i1;ptr;ptr;i32,5,24,generated typed native kfunc export,no matching returning typed kernel call,0

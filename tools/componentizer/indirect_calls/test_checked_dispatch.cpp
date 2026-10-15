@@ -4,6 +4,7 @@
 #include "checked_exports.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/Support/FileSystem.h"
 #include <bpf/btf.h>
 #include <cassert>
@@ -18,6 +19,8 @@ int main(int argc,char **argv) {
   auto *b=btf__new_empty();assert(b);assert(!btf__set_pointer_size(b,8));
   int integer=btf__add_int(b,"int",4,BTF_INT_SIGNED),word=btf__add_int(b,"long",8,BTF_INT_SIGNED);
   int byte=btf__add_int(b,"char",1,BTF_INT_SIGNED),bytes=btf__add_ptr(b,byte),opaque=btf__add_ptr(b,0);
+  int boolean=btf__add_int(b,"_Bool",1,BTF_INT_BOOL),unsignedWord=btf__add_int(b,"unsigned long",8,0),
+    unsignedInteger=btf__add_int(b,"unsigned int",4,0);
   int file=btf__add_struct(b,"file",8);assert(!btf__add_field(b,"value",word,0,0));
   int other=btf__add_struct(b,"other",8);assert(!btf__add_field(b,"value",word,0,0));
   int filePointer=btf__add_ptr(b,file),otherPointer=btf__add_ptr(b,other),wordPointer=btf__add_ptr(b,word);
@@ -30,16 +33,24 @@ int main(int argc,char **argv) {
   std::vector<unsigned> prototypes={proto(word,{filePointer,bytes,word,wordPointer}),
     proto(word,{filePointer,bytes,word,wordPointer}),proto(integer,{opaque}),
     proto(0,{opaque,integer}),proto(integer,{opaque,word,opaque}),
-    proto(word,{word}),proto(0,{}),proto(filePointer,{filePointer})};
+    proto(word,{word}),proto(0,{}),proto(filePointer,{filePointer}),
+    proto(0,{opaque,filePointer,integer,unsignedWord,unsignedWord}),
+    proto(0,{opaque,boolean,filePointer,filePointer,unsignedInteger})};
   unsigned pointerWrong=proto(word,{otherPointer,bytes,word,wordPointer}),returnWrong=proto(integer,{word}),
     variadic=proto(word,{word,0});
+  unsigned pointerOnly=proto(0,{opaque,opaque,opaque,opaque,opaque});
+  unsigned sizeContract=btf__add_func_proto(b,0);
+  unsigned contractedTypes[]={unsigned(opaque),unsigned(filePointer),unsigned(integer),unsigned(unsignedWord),unsigned(unsignedWord)};
+  for(unsigned i=0;i<5;++i)
+    assert(!btf__add_func_param(b,i==2?"bytes__sz":"argument",contractedTypes[i]));
   int alias=btf__add_typedef(b,"alias",word);unsigned aliased=proto(alias,{alias});
   int tagged=btf__add_type_tag(b,"user",byte),taggedPointer=btf__add_ptr(b,tagged);
   unsigned tagProto=proto(word,{taggedPointer});
   int named=btf__add_func_proto(b,word);assert(!btf__add_func_param(b,"count__sz",word));
   assert(btf__add_func(b,"source",BTF_FUNC_GLOBAL,prototypes[0])>0);
-  const char *names[]={"read_case","write_case","register_case","trace_case","notifier_case","scalar_case","void_case","pointer_case"};
-  for(unsigned i=0;i<8;++i)assert(btf__add_func(b,names[i],BTF_FUNC_GLOBAL,prototypes[i])>0);
+  const char *names[]={"read_case","write_case","register_case","trace_case","notifier_case","scalar_case","void_case","pointer_case",
+    "wide_energy_case","wide_switch_case"};
+  for(unsigned i=0;i<10;++i)assert(btf__add_func(b,names[i],BTF_FUNC_GLOBAL,prototypes[i])>0);
   assert(btf__add_func(b,"fast_case",BTF_FUNC_STATIC,prototypes[5])>0);
   assert(btf__add_func(b,"removed_formal",BTF_FUNC_STATIC,prototypes[5])>0);
   assert(btf__add_func(b,"weak_case",BTF_FUNC_GLOBAL,prototypes[5])>0);
@@ -75,7 +86,9 @@ int main(int argc,char **argv) {
   std::vector<FunctionType *> physical={FunctionType::get(i64,{ptr,ptr,i64,ptr},false),
     FunctionType::get(i64,{ptr,ptr,i64,ptr},false),FunctionType::get(i32,{ptr},false),
     FunctionType::get(Type::getVoidTy(c),{ptr,i32},false),FunctionType::get(i32,{ptr,i64,ptr},false),
-    FunctionType::get(i64,{i64},false),FunctionType::get(Type::getVoidTy(c),false),FunctionType::get(ptr,{ptr},false)};
+    FunctionType::get(i64,{i64},false),FunctionType::get(Type::getVoidTy(c),false),FunctionType::get(ptr,{ptr},false),
+    FunctionType::get(Type::getVoidTy(c),{ptr,ptr,i32,i64,i64},false),
+    FunctionType::get(Type::getVoidTy(c),{ptr,Type::getInt1Ty(c),ptr,ptr,i32},false)};
   std::ofstream map(argv[3]);map<<"case,prototype,entry\n";
   {
     ebpfos::CheckedDispatch dispatch(native,source);
@@ -93,12 +106,20 @@ int main(int argc,char **argv) {
       auto *rewritten=ebpfos::CheckedDispatch::replace(*old,*import);require(rewritten);
       require(!rewritten->hasFnAttr(Attribute::NoUnwind) && !rewritten->hasFnAttr(Attribute::WillReturn) && !rewritten->doesNotAccessMemory());
       require(!import->hasFnAttribute(Attribute::NoUnwind) && !import->doesNotAccessMemory());
-      require(rewritten->arg_size()==args.size()+1);
-      for(unsigned p=0;p<args.size();++p)require(rewritten->getArgOperand(p)==args[p]);
+      ebpfos::CheckedDispatchABI layout(physical[i]);
+      require(rewritten->getFunctionType()==layout.nativeType());
+      if(layout.packed) {
+        for(unsigned p=0;p<layout.pointers.size();++p)require(rewritten->getArgOperand(p)==args[layout.pointers[p]]);
+        require(cast<ConstantInt>(rewritten->getArgOperand(rewritten->arg_size()-1))->getZExtValue()==layout.bytes());
+        unsigned stores=0;for(auto &instruction:instructions(f))stores+=isa<StoreInst>(instruction);
+        require(stores==layout.scalars.size()+1 && isa<AllocaInst>(f->getEntryBlock().front()));
+      } else for(unsigned p=0;p<args.size();++p)require(rewritten->getArgOperand(p)==args[p]);
     }
     require(!dispatch.entry(FunctionType::get(i64,{ptr},false),prototypes[5]));
     require(!dispatch.entry(FunctionType::get(i64,{i64},true),prototypes[5]));
     require(!dispatch.entry(FunctionType::get(Type::getDoubleTy(c),{i64},false),prototypes[5]));
+    require(!dispatch.entry(FunctionType::get(Type::getVoidTy(c),{ptr,ptr,ptr,ptr,ptr},false),pointerOnly));
+    require(!dispatch.entry(physical[8],sizeContract));
     auto *symbol=Function::Create(physical[5],GlobalValue::ExternalLinkage,"scalar_case",caller);
     auto *reference=dispatch.reference(*symbol,prototypes[5]);require(reference);
     require(reference==dispatch.reference(*symbol,prototypes[5]));
@@ -117,13 +138,19 @@ int main(int argc,char **argv) {
       if(type->getReturnType()->isVoidTy())b.CreateRetVoid();else b.CreateRet(Constant::getNullValue(type->getReturnType()));
       return f;
     };
-    for(unsigned i=0;i<8;++i)body(names[i],physical[i]);
+    for(unsigned i=0;i<10;++i) {
+      auto *f=body(names[i],physical[i]);auto *p=source.image.type(prototypes[i]);
+      for(auto &arg:f->args()) {
+        auto kind=ebpfos::CheckedDispatch::extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
+        if(kind!=Attribute::None)f->addParamAttr(arg.getArgNo(),kind);
+      }
+    }
     body("fast_case",physical[5])->setCallingConv(CallingConv::Fast);
     body("removed_formal",FunctionType::get(i64,false));
     body("weak_case",physical[5])->setLinkage(GlobalValue::WeakAnyLinkage);
     body("flagged_case",physical[5]);
     auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source);
-    require(accepted==8 && refused==4);require(!verifyModule(catalog,&errs()));
+    require(accepted==10 && refused==4);require(!verifyModule(catalog,&errs()));
   }
   {
     Module actual("private-native-original",c);actual.setDataLayout(native.getDataLayout());
@@ -175,5 +202,7 @@ int main(int argc,char **argv) {
   }
   require(!verifyModule(native,&errs()));require(!verifyModule(caller,&errs()));
   std::error_code error;raw_fd_ostream output(argv[2],error);assert(!error);WriteBitcodeToFile(native,output);
-  outs()<<"checked_dispatch_controls="<<count<<" cases=8 host_only=1\n";btf__free(b);
+  raw_fd_ostream sourceOutput(std::string(argv[2])+".callers.bc",error);assert(!error);
+  WriteBitcodeToFile(caller,sourceOutput);
+  outs()<<"checked_dispatch_controls="<<count<<" cases=10 host_only=1\n";btf__free(b);
 }

@@ -24,7 +24,8 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     // Registration metadata and native FUNC types are validated before any
     // rewrite. The standard native importer will validate them again when it
     // runs after this pass; it owns kfunc argument and result contracts.
-    auto import=[&](StringRef name,FunctionType *physical,DISubroutineType *expected,unsigned sourcePrototype=0)->Function * {
+    auto import=[&](StringRef name,FunctionType *physical,DISubroutineType *expected,unsigned sourcePrototype=0,
+                    const ebpfos::CheckedDispatchABI *layout=nullptr)->Function * {
       auto declared=list.sources.find(name.str());
       if(declared==list.sources.end() || declared->second!=name || !list.entries.count(name.str()))return nullptr;
       auto ids=image.image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)return nullptr;
@@ -33,11 +34,21 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       if(!expected || !image.describes(native->type,expected,matched,true,true))return nullptr;
       if(sourcePrototype) {
         auto *original=source.btf.type(sourcePrototype),*actual=image.image.type(native->type);
-        if(!original || !actual || btf_vlen(actual)!=btf_vlen(original)+1)return nullptr;
-        for(unsigned i=0;i<btf_vlen(original);++i) {
-          StringRef a=btf__name_by_offset(source.btf.data,btf_params(original)[i].name_off),
+        if(!original || !actual || !layout || btf_vlen(actual)!=layout->nativeType()->getNumParams())return nullptr;
+        unsigned count=layout->packed ? layout->pointers.size() : btf_vlen(original);
+        for(unsigned i=0;i<count;++i) {
+          unsigned index=layout->packed ? layout->pointers[i] : i;
+          StringRef a=btf__name_by_offset(source.btf.data,btf_params(original)[index].name_off),
             b=btf__name_by_offset(image.image.data,btf_params(actual)[i].name_off);
           if((a.contains("__") || b.contains("__")) && a!=b)return nullptr;
+        }
+        if(layout->packed) {
+          StringRef buffer=btf__name_by_offset(image.image.data,btf_params(actual)[count].name_off),
+            size=btf__name_by_offset(image.image.data,btf_params(actual)[count+1].name_off);
+          // Require the real memory/size contract, not our generator's
+          // spelling. An ignored buffer or an ordinary scalar size would
+          // bypass the usual stack-span/initialization checks.
+          if(buffer.contains("__") || (!size.ends_with("__sz") && !size.ends_with("__szk")))return nullptr;
         }
       }
       auto *prior=module.getFunction(name);
@@ -71,14 +82,19 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     for(auto &[old,prototype]:calls) {
       auto row=source.site(old);row["prototype"]=prototype;
       Function *entry=nullptr;
-      if(prototype && old->arg_size()<=4 && !old->getFunctionType()->isVarArg()) {
+      ebpfos::CheckedDispatchABI layout(old->getFunctionType());
+      bool scalarContracts=false;
+      auto *sourcePrototype=source.btf.type(prototype);
+      bool complete=prototype && sourcePrototype && btf_is_func_proto(sourcePrototype) &&
+        btf_vlen(sourcePrototype)==old->arg_size();
+      if(complete && layout.packed)for(unsigned i:layout.scalars)
+        scalarContracts |= StringRef(btf__name_by_offset(source.btf.data,btf_params(sourcePrototype)[i].name_off)).contains("__");
+      if(complete && layout.valid && !scalarContracts) {
         sourceDebug.supported=true;
         auto *signature=dyn_cast_or_null<DISubroutineType>(sourceDebug.get(prototype));
         if(signature && sourceDebug.supported) {
-          SmallVector<Metadata *> types(signature->getTypeArray().begin(),signature->getTypeArray().end());types.push_back(integer);
-          SmallVector<Type *> physical(old->getFunctionType()->params());physical.push_back(Type::getInt64Ty(module.getContext()));
           auto name="__ebpfos_checked_p"+std::to_string(prototype);
-          entry=import(name,FunctionType::get(old->getType(),physical,false),debug.createSubroutineType(debug.getOrCreateTypeArray(types)),prototype);
+          entry=import(name,layout.nativeType(),layout.signature(signature,debug),prototype,&layout);
         }
       }
       if(entry && ebpfos::CheckedDispatch::replace(*old,*entry)) {

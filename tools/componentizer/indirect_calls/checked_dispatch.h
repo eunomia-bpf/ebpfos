@@ -6,6 +6,7 @@
 #include "llvm/IR/Intrinsics.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "checked_dispatch_abi.h"
 
 namespace ebpfos {
 // One native entry per source prototype, not per possible target. The entry
@@ -18,6 +19,7 @@ struct CheckedDispatch {
   DIFile *file;
   DebugTypes types;
   std::map<unsigned,Function *> entries;
+  std::map<unsigned,FunctionType *> physicalTypes;
   std::map<std::string,Function *> references;
   std::map<std::string,unsigned> referencePrototypes;
   explicit CheckedDispatch(Module &native,ImageTypes &source):native(native),source(source),
@@ -58,8 +60,7 @@ struct CheckedDispatch {
     };
     json::Array calls,symbols;
     for(auto &[prototype,entry]:entries) {
-      auto parameters=entry->getFunctionType()->params().drop_back();
-      auto row=shape(FunctionType::get(entry->getReturnType(),parameters,false));
+      auto row=shape(physicalTypes.at(prototype));
       row["prototype"]=prototype;calls.push_back(std::move(row));
     }
     for(auto &[name,entry]:references) {
@@ -112,10 +113,13 @@ struct CheckedDispatch {
   bool supported(FunctionType *physical,unsigned prototype,bool dispatch=true) {
     auto *p=source.image.type(prototype);
     if(!p || !btf_is_func_proto(p) || physical->isVarArg() ||
-       physical->getNumParams()!=btf_vlen(p) || (dispatch && physical->getNumParams()>4) ||
+       physical->getNumParams()!=btf_vlen(p) || (dispatch && !CheckedDispatchABI(physical).valid) ||
        (!physical->getReturnType()->isVoidTy() && !registerType(physical->getReturnType())))return false;
     for(auto *type:physical->params())if(!registerType(type))return false;
     for(unsigned i=0;i<btf_vlen(p);++i)if(!btf_params(p)[i].type)return false;
+    if(dispatch && CheckedDispatchABI(physical).packed)for(unsigned i=0;i<btf_vlen(p);++i)
+      if(physical->getParamType(i)->isIntegerTy() &&
+         StringRef(btf__name_by_offset(source.image.data,btf_params(p)[i].name_off)).contains("__"))return false;
     auto abi=[&](Type *type,unsigned id) {
       if(type->isVoidTy())return !id;
       auto *t=source.image.type(source.image.strip(id));if(!t)return false;
@@ -193,11 +197,10 @@ struct CheckedDispatch {
   Function *entry(FunctionType *physical,unsigned prototype) {
     if(!supported(physical,prototype))return nullptr;
     if(auto found=entries.find(prototype);found!=entries.end()) {
-      auto params=found->second->getFunctionType()->params();
-      if(found->second->getReturnType()!=physical->getReturnType() ||
-         params.drop_back()!=physical->params())return nullptr;
+      if(physicalTypes.at(prototype)!=physical)return nullptr;
       return found->second;
     }
+    CheckedDispatchABI abi(physical);
     types.supported=true;
     auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
     if(!types.supported || !signature)return nullptr;
@@ -219,30 +222,42 @@ struct CheckedDispatch {
     witnessBody.SetCurrentDebugLocation(DILocation::get(c,1,0,witnessScope));
     if(physical->getReturnType()->isVoidTy())witnessBody.CreateRetVoid();
     else witnessBody.CreateRet(Constant::getNullValue(physical->getReturnType()));
-    SmallVector<Type *> parameters(physical->params());parameters.push_back(word);
-    auto *f=Function::Create(FunctionType::get(physical->getReturnType(),parameters,false),
+    auto *f=Function::Create(abi.nativeType(),
       GlobalValue::ExternalLinkage,stem,native);
     auto *sourcePrototype=source.image.type(prototype);
     for(auto *defined:{witness,f}) {
       auto kind=extension(source,physical->getReturnType(),sourcePrototype->type);
       if(kind!=Attribute::None)defined->addRetAttr(kind);
-      for(unsigned i=0;i<physical->getNumParams();++i) {
+      for(unsigned i=0;i<physical->getNumParams() && (defined==witness || !abi.packed);++i) {
         auto attr=extension(source,physical->getParamType(i),btf_params(sourcePrototype)[i].type);
         if(attr!=Attribute::None)defined->addParamAttr(i,attr);
       }
     }
-    SmallVector<Metadata *> sourceTypes(signature->getTypeArray().begin(),signature->getTypeArray().end());
-    sourceTypes.push_back(debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned));
-    auto *scope=describe(f,debug.createSubroutineType(debug.getOrCreateTypeArray(sourceTypes)));
+    auto *nativeSignature=abi.signature(signature,debug);
+    auto *scope=describe(f,nativeSignature);
     auto *start=BasicBlock::Create(c,"entry",f),*valid=BasicBlock::Create(c,"valid",f),
       *invalid=BasicBlock::Create(c,"invalid",f);
     IRBuilder<> b(start);b.SetCurrentDebugLocation(DILocation::get(c,1,0,scope));
     auto guard=native.getOrInsertFunction("ebpfos_checked_function",Type::getInt1Ty(c),word,word);
-    auto *target=f->getArg(f->arg_size()-1);target->setName("target");
+    Value *target=nullptr;SmallVector<Value *> actuals(physical->getNumParams(),nullptr);
+    if(abi.packed) {
+      auto *packet=f->getArg(abi.pointers.size());auto *size=f->getArg(abi.pointers.size()+1);
+      auto *read=BasicBlock::Create(c,"packet",f);
+      b.CreateCondBr(b.CreateICmpEQ(size,b.getInt32(abi.bytes())),read,invalid);
+      b.SetInsertPoint(read);
+      for(unsigned i=0;i<abi.pointers.size();++i)actuals[abi.pointers[i]]=f->getArg(i);
+      for(unsigned i=0;i<abi.scalars.size();++i) {
+        auto *bits=b.CreateAlignedLoad(word,b.CreateConstGEP1_64(word,packet,i),Align(1));
+        actuals[abi.scalars[i]]=b.CreateTruncOrBitCast(bits,physical->getParamType(abi.scalars[i]));
+      }
+      target=b.CreateAlignedLoad(word,b.CreateConstGEP1_64(word,packet,abi.scalars.size()),Align(1));
+    } else {
+      target=f->getArg(f->arg_size()-1);target->setName("target");
+      for(unsigned i=0;i<physical->getNumParams();++i)actuals[i]=f->getArg(i);
+    }
     auto *checked=b.CreateCall(guard,{target,b.CreatePtrToInt(witness,word)});
     b.CreateCondBr(checked,valid,invalid);
-    b.SetInsertPoint(valid);SmallVector<Value *> actuals;
-    for(unsigned i=0;i<physical->getNumParams();++i)actuals.push_back(f->getArg(i));
+    b.SetInsertPoint(valid);
     auto *call=b.CreateCall(physical,b.CreateIntToPtr(target,PointerType::getUnqual(c)),actuals);
     SmallVector<AttributeSet> callAttributes;
     for(unsigned i=0;i<physical->getNumParams();++i)callAttributes.push_back(witness->getAttributes().getParamAttrs(i));
@@ -253,33 +268,47 @@ struct CheckedDispatch {
     // retains __sz/__nullable and other existing kfunc argument annotations.
     auto *p=source.image.type(prototype);
     for(auto *described:{witness,f})for(unsigned i=0;i<described->arg_size();++i) {
-      StringRef name=i<btf_vlen(p) ? btf__name_by_offset(source.image.data,btf_params(p)[i].name_off) : "target";
+      unsigned original=i;bool sourceArgument=i<btf_vlen(p);
+      if(described==f && abi.packed) {
+        sourceArgument=i<abi.pointers.size();if(sourceArgument)original=abi.pointers[i];
+      }
+      StringRef name=sourceArgument ? btf__name_by_offset(source.image.data,btf_params(p)[original].name_off) :
+        abi.packed && described==f ? (i==abi.pointers.size() ? "packet" : "packet__sz") : "target";
       if(name.empty())name="argument";
       auto *sp=described->getSubprogram();
-      auto *type=cast<DIType>(described==witness ? signature->getTypeArray()[i+1] : sourceTypes[i+1]);
+      auto *type=cast<DIType>((described==witness ? signature : nativeSignature)->getTypeArray()[i+1]);
       auto *variable=debug.createParameterVariable(sp,name,i+1,file,1,type,true);
       debug.insertDbgValueIntrinsic(described->getArg(i),variable,debug.createExpression(),
         DILocation::get(c,1,0,sp),&*described->getEntryBlock().getFirstInsertionPt());
     }
-    appendToCompilerUsed(native,{f,witness});entries[prototype]=f;return f;
+    appendToCompilerUsed(native,{f,witness});entries[prototype]=f;physicalTypes[prototype]=physical;return f;
   }
   // Call only after the native image has registered this exact typed entry.
   // No declaration is silently accepted as registration, and source argument
   // values, ABI extensions, evaluation order and volatile loads stay intact.
   static CallInst *replace(CallInst &old,Function &registered) {
-    auto *physical=old.getFunctionType();auto params=registered.getFunctionType()->params();
+    auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical);
     if(!registered.isDeclaration() || registered.getSection()!=".ksyms" ||
        old.getCallingConv()!=CallingConv::C || old.hasOperandBundles() || old.isMustTailCall() ||
        old.getCalledOperand()->getType()->getPointerAddressSpace() ||
-       physical->isVarArg() || params.size()!=old.arg_size()+1 ||
-       registered.getReturnType()!=old.getType() || !params.back()->isIntegerTy(64) ||
-       params.drop_back()!=physical->params())return nullptr;
+       !layout.valid || registered.getFunctionType()!=layout.nativeType())return nullptr;
     for(unsigned i=0;i<old.arg_size();++i)
       for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
                     Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
         if(old.paramHasAttr(i,kind))return nullptr;
-    IRBuilder<> b(&old);SmallVector<Value *> args(old.args());
-    args.push_back(b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference"));
+    IRBuilder<> b(&old);SmallVector<Value *> args;
+    auto *target=b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference");
+    if(layout.packed) {
+      IRBuilder<> entry(&*old.getFunction()->getEntryBlock().getFirstInsertionPt());
+      auto *array=ArrayType::get(b.getInt64Ty(),layout.scalars.size()+1);
+      auto *packet=entry.CreateAlloca(array,nullptr,"dispatch.scalars");packet->setAlignment(Align(8));
+      for(unsigned i=0;i<layout.scalars.size();++i)
+        b.CreateStore(b.CreateZExtOrTrunc(old.getArgOperand(layout.scalars[i]),b.getInt64Ty()),
+          b.CreateConstGEP2_64(array,packet,0,i));
+      b.CreateStore(target,b.CreateConstGEP2_64(array,packet,0,layout.scalars.size()));
+      for(unsigned i:layout.pointers)args.push_back(old.getArgOperand(i));
+      args.push_back(packet);args.push_back(b.getInt32(layout.bytes()));
+    } else {args.append(old.arg_begin(),old.arg_end());args.push_back(target);}
     auto *call=b.CreateCall(&registered,args);call->setDebugLoc(old.getDebugLoc());
     auto abi=[&](AttributeSet source) {
       AttrBuilder attributes(old.getContext());
@@ -287,8 +316,11 @@ struct CheckedDispatch {
       return AttributeSet::get(old.getContext(),attributes);
     };
     SmallVector<AttributeSet> attributes;
-    for(unsigned i=0;i<old.arg_size();++i)attributes.push_back(abi(old.getAttributes().getParamAttrs(i)));
-    attributes.push_back(AttributeSet());
+    if(layout.packed)attributes.resize(args.size());
+    else {
+      for(unsigned i=0;i<old.arg_size();++i)attributes.push_back(abi(old.getAttributes().getParamAttrs(i)));
+      attributes.push_back(AttributeSet());
+    }
     // Callee memory/control effects must include the guard and trap. Source
     // readnone/readonly/nounwind/willreturn promises cannot be copied to it.
     call->setAttributes(AttributeList::get(old.getContext(),AttributeSet(),abi(old.getAttributes().getRetAttrs()),attributes));

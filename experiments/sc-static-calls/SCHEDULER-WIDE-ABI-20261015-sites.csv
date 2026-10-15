@@ -1,0 +1,3 @@
+function,instruction,prototype,advanced,llvm_valid,admitted,kvm
+__traceiter_sched_switch,21,13546,1,1,unmeasured,0
+__traceiter_sched_compute_energy_tp,22,13526,1,1,unmeasured,0

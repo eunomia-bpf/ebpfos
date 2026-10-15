@@ -104,3 +104,9 @@ entries can discard their descriptions. Original module/input objects, BTF
 rejection and final commands remain under
 `results/proto-admitted-call-cost-20261015-01/`; the failed setup supplies no
 function verdict or performance result. No verifier check or budget changes.
+
+The [wide-dispatch ABI check/CSVs](../../experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
+also retains an LLVM 18 build failure from treating a `DITypeRefArray` iterator
+as random access (`begin()+1`). Indexed traversal compiles and preserves the
+original logical witness alongside the changed native argument layout. The
+failed compiler stream and complete passing source snapshot are archived.
