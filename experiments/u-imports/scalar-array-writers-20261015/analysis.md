@@ -19,3 +19,5 @@ The earlier scheduler `resched_latency_warn` stop remains `___ratelimit`'s trust
 Raw commands, frozen source snapshots, host failures and passes, exact objects/tables, both images and complete KVM output are under `results/u-array-writers-20261015/` (untracked). The build phase is below2GB. Archive verification and retirement are recorded below after publication.
 
 The complete phase and the borrowed BusyBox image/boot are compressed in `results/u-array-writers-20261015/build.tar.gz`, SHA256 `f23ae695426e67b0721367d5827999875ad3556303fd3b0b1b78e8ad3f94e5ef`. All3577 members were reopened and checked against their content/symlink manifest. The owned phase contains143884676 regular bytes. [Archive receipt](archive.csv).
+
+After result `998bd19d7` was pushed, all3577 archive members and3575 live build members were verified again. The complete phase directory is deleted (143884676 regular bytes); both retained images pass their unchanged hash checks before and after deletion. Raw evidence and borrowed files remain untouched. [Retirement receipt](retirement.csv).
