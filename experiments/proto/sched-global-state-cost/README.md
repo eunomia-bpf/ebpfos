@@ -50,3 +50,6 @@ publication/BusyBox/rollback evidence remains [separate](../../rt-live/entry-typ
 
 Raw: `results/proto-sched-global-state-cost-20261015-01/`, including
 `long-window/` and `current-119/`. [Reproduction and retired-input limits](reproduce.md).
+
+Completed raw output was deleted after the analysis and CSVs were pushed,
+under the shared-disk instruction. [Removal record](cleanup.md).

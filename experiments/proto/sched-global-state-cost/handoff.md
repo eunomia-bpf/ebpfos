@@ -36,3 +36,5 @@ Current119 historical coverage is98;21 lack controlled body timings, including t
 always-trapping entries. The complete inventory, frames and missing cases
 are committed. [Analysis](analysis.md), [current costs](current-119-summary.csv),
 [coverage](current-119-coverage.csv), [whole119 census](current-119-ir.csv).
+
+RT subsequently [published118 active entries from121 originals](../../rt-live/timed-group-analysis.md), retaining the116-entry group. This report does not remeasure that later object/image.

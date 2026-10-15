@@ -117,3 +117,6 @@ init stub, and a controller that opened the32-call device before requesting256
 calls. That guest loads15 full objects, records zero timing windows, and has
 64 timed warmup calls plus64 untimed native comparison calls. The corrected
 guest succeeds. None is a verifier refusal. [Diagnostics](diagnostics.csv).
+
+Completed raw output was deleted after the analysis and CSVs were pushed,
+under the shared-disk instruction. [Removal record](cleanup.md).
