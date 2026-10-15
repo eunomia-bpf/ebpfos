@@ -1,0 +1,15 @@
+metric,value
+source_commit,dd98e024f
+source_tables,9
+selected_logic_functions,7
+object_originals,106
+untimed_in_this_experiment,99
+full_object_admissions,21
+matching_windows,288204
+timed_calls,3234630
+failed_controller_start,1
+new_real_entry_credit,0
+WK_compiler_calls,0
+WK_KVM_calls,0
+raw_extractor_replayed,False
+initial_renderer_call_refused,1

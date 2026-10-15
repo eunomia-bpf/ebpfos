@@ -1,0 +1,12 @@
+metric,value
+revision,0dc11ac3a1ee64537151e52ed9786ba19658f722
+predecessor,wk-sched-compiler-refresh-20261015T205136Z
+wait_for_reporting_and_retirement_pid,3922760
+queue_pid,3929582
+image_sha256,fd393fbf0154c01d2fba5e8945fc1ae13d10e62cbd9a71c13856d7a1a93af8b3
+reason,SC94b41df9d checked callback field alternatives by actual call ABI
+new_compiler_or_guest_started,False
+canonical_inputs_copied,0
+bootstrap_caption,reuse predecessor measured bootstrap; current provider WK coherent handoff
+removed_pushed_build,.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T194939Z
+removed_allocated_bytes,12288

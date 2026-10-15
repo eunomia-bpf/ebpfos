@@ -1,0 +1,8 @@
+function,kind,native_input_median_ns,compiled_input_median_ns,inline_input_median_ns,paired_clean_minus_inline_min_copy_ns,paired_clean_minus_inline_max_copy_ns,current_WK_own_admitted,current_WK_closure,new_real_entry_credit
+cpus_share_cache,scheduler logic and initialization,3.906342331727841,9.375221596146819,10.625251142299726,,,True,False,0
+cpus_share_resources,scheduler logic and initialization,3.906342331727841,10.000236369223273,11.875280688452635,,,True,False,0
+get_avenrun,scheduler logic and initialization,3.750088638458727,7.500177276917454,7.500177276917454,,,True,True,0
+min_vruntime_cb_rotate,scheduler logic and initialization,8.437699436532137,31.563246040360955,26.875635242287544,4.062594178319589,6.562652134208566,True,False,0
+nr_context_switches_cpu,scheduler logic and initialization,3.1250738653822725,6.250147730764545,8.437699436532137,,,True,False,0
+sd_degenerate,scheduler logic and initialization,3.750088638458727,9.218967902877704,9.531475289415933,-0.3125072444861221,3.437579689347345,True,False,0
+splice_balance_callbacks,scheduler logic and initialization,3.750088638458727,7.8126846634556815,4.687610798073409,2.8125652003751,3.125072444861222,True,False,0
