@@ -480,6 +480,14 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         from first_stop import write as write_first_stops, status_summary
         stop_counts, stop_classes = write_first_stops(raw, previous_scoped, output,
             names, body_cause, table)
+        from regression_sources import capture as capture_regression_sources, FIELDS as regression_fields
+        with (output/'first-stop-functions.csv').open() as stream:
+            regressed = {r['function'] for r in csv.DictReader(stream) if r['movement']=='regressed'}
+        regression_records, regression_inputs = capture_regression_sources(
+            raw, previous_scoped, rows, previous['root_rows'], regressed)
+        table(output/'regression-typed-inputs.csv', regression_fields, regression_records)
+        table(output/'regression-typed-input-counts.csv', ['metric','value'],
+              [dict(metric=k,value=v) for k,v in regression_inputs.items()])
         advanced = ', '.join(f"{r['previous_cause']}={r['functions']}" for r in stop_classes)
         analysis += ('\n[Every first stop](first-stop-functions.csv), [phase-advance classes](first-stop-classes.csv) '
             'and [transition totals](first-stop-counts.csv) compare all named roots, including instruction '
@@ -499,6 +507,12 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         regressions = followup.publish_busybox(output, raw.relative_to(ROOT))
         analysis += ('\n[All original145 regression names, commit evidence and current stops]'
                      '(busybox-145.md) remain separate from the full-cohort net delta.\n')
+        analysis += (f"\n[Regression typed-input manifest](regression-typed-inputs.csv) retains "
+            f"{regression_inputs['retained']}/{regression_inputs['selected']} actual current inputs, "
+            f"with {regression_inputs['missing']} explicitly missing, before generated-unit retirement. "
+            "The compressed `regression-typed-inputs.zip` is diagnostic/non-admitted; its typed-input "
+            "stage follows the frozen producer, and no pre-lowering hash or previous source substitutes "
+            "for missing current bytes. [Counts](regression-typed-input-counts.csv).\n")
     analysis += ('\nFinal admitted typed source inputs are retained in `admitted-sources.zip`; '
         '[availability counts](runtime-source-inputs.csv) and `admitted-sources-01.csv` parts '
         'retain missing units explicitly. These derived runtime inputs survive generated-unit '
@@ -545,7 +559,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     if previous_scoped is not None:
         selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv',
             'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv',
-            'busybox-145.md','busybox-145.csv','busybox-145-counts.csv']]
+            'busybox-145.md','busybox-145.csv','busybox-145-counts.csv',
+            'regression-typed-inputs.csv','regression-typed-input-counts.csv']]
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
                  'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']

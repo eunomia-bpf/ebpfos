@@ -50,4 +50,4 @@ Cause-only ranking, completed full run; idioms remain breakdowns in the linked d
 
 Compiled functions blocked by uncompiled callees (overlapping): `fwnode_get_next_parent`8,072; `fwnode_count_parents`, `fwnode_full_name_string`, `fwnode_get_nth_parent`, `fwnode_string`8,055 each(SC). Scoped BusyBox: `do_no_restart_syscall`896 compiled-but-unchecked; uncompiled trace iterators872 each. Real internal bodies and all named checks are required; unavailable dependencies receive no placeholders.
 
-Cache bound: **191.26GB/200GB** by independent whole-cache du at15:32Z; collector continues. [Bytes/controls](../../docs/history/wk-runs/wk-cache-bound-20261015.md). Canonical IR/BTF/images stay in place. Generated units/load objects retire only after pushed analysis/CSVs; retain at most two completed full raw runs.
+Cache bound: **190.90GB/200GB** by independent whole-cache du at15:43Z; collector continues. [Bytes/controls](../../docs/history/wk-runs/wk-cache-bound-20261015.md). Canonical IR/BTF/images stay in place. Generated units/load objects retire only after pushed analysis/CSVs; retain at most two completed full raw runs.

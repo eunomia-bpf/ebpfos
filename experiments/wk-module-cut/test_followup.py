@@ -14,6 +14,27 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class FollowupPublication(unittest.TestCase):
+    def test_regression_inputs_are_required_before_successor_retirement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);raw=root/'results/current';previous=root/'results/previous';output=root/'docs/current'
+            (raw/'sched/units').mkdir(parents=True);(previous/'sched').mkdir(parents=True);output.mkdir(parents=True)
+            (raw/'sched/audit.json.gz').write_bytes(b'host audit fixture')
+            (raw/'sched/per-function.jsonl.gz').write_bytes(gzip.compress(
+                b'{"function":"lost","id":7,"compiled":true,"admitted":false}\n'))
+            (raw/'sched/units/7.bc.gz').write_bytes(gzip.compress(b'actual fixture bytes'))
+            (previous/'sched/result.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                root_rows=[dict(function='lost',admitted=True)])).encode()))
+            (output/'analysis.md').write_text('Completed host fixture.')
+            (output/'first-stop-functions.csv').write_text('function,movement\nlost,regressed\n')
+            state=dict(raw=str(raw),output=str(output),previous_raw=str(previous))
+            with patch.object(module,'ROOT',root),patch.object(module,'published',side_effect=[False,True]), \
+                 patch.object(module,'submit') as submit,patch.object(module.time,'sleep'):
+                evidence=module.wait_for_publication(state)
+            self.assertIn('docs/current/regression-typed-inputs.csv',evidence)
+            self.assertIn('docs/current/regression-typed-inputs.md',evidence)
+            self.assertTrue((raw/'sched/regression-typed-inputs.zip').is_file())
+            submit.assert_called_once()
+
     def test_slim_image_retains_the_predecessors_native_frame_source(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);previous=root/'previous';work=root/'work';raw=root/'raw'

@@ -1,0 +1,16 @@
+metric,value
+selected,7
+lost_own_admissions,3
+earlier_first_stops,7
+retained,3
+missing,4
+archive_bytes,360475
+compiler_calls,0
+kvm_calls,0
+admission_credit,0
+standalone_controls_passed,4
+publisher_controls_passed,27
+live_kernel_ir_compilations,0
+new_kvm_runs,0
+host_bpf_fixture_compilations,1
+scheduler_followup_controls_passed,9

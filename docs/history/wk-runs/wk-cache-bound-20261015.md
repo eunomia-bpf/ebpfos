@@ -39,3 +39,5 @@ At15:02Z, `du -sL -B1 results/wk-cache` reads **191,838,707,712 bytes (191.84GB)
 At15:12Z the independent complete-cache readback is **191,194,460,160 bytes (191.19GB)**,8,805,539,840 bytes below200GB. The periodic collector remains active. Compressed du output and its latest collector receipt are in `results/wk-20261015T143402Z/cache-readback-1512Z/`; this host allocation check adds no compilation, KVM run or controller restart.
 
 At15:32Z the complete-cache du reads **191,257,710,592 bytes (191.26GB)**,8,742,289,408 bytes below200GB. The persistent collector remains active; output and its latest receipt are compressed at `results/wk-20261015T143402Z/cache-readback-1532Z/`. No compiler, guest or controller restart is needed for this capacity check.
+
+At15:43Z the independent complete-cache du reads **190,897,692,672 bytes (190.90GB)**,9,102,307,328 bytes below200GB. Compressed output and the continuing collector receipt remain in `results/wk-20261015T143402Z/cache-readback-1543Z/`. All compiler/guest controllers remain active; this allocation readback adds no compilation or KVM call.

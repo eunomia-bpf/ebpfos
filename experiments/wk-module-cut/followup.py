@@ -32,8 +32,14 @@ def coalesced_revision(requested):
 
 def wait_for_publication(state):
     raw=Path(state['raw']);output=Path(state['output'])
+    regression_inputs_published=False
     while True:
         if (raw/'sched/audit.json.gz').is_file() and (output/'analysis.md').is_file():
+            if state.get('previous_raw') and not regression_inputs_published:
+                from regression_sources import publish as publish_regression_inputs
+                retained=publish_regression_inputs(raw/'sched',Path(state['previous_raw'])/'sched',output)
+                submit(ROOT,[str(p.relative_to(ROOT)) for p in retained])
+                regression_inputs_published=True
             paths=[p for p in output.iterdir() if p.is_file()]
             evidence={str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in paths}
             if published(ROOT,evidence):return evidence
