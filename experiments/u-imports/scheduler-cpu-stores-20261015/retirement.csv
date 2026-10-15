@@ -1,0 +1,7 @@
+metric,value
+archived_members,1641
+all_hashes_match,True
+removed_bytes,147146378
+retired_build,.build/u-scheduler-stores-20261015
+retired_after_commit,6023c64ea
+remaining_lane_build_trees,0
