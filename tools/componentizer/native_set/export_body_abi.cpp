@@ -314,19 +314,31 @@ static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t 
 
 int main(int argc, char **argv) {
   if (argc != 6 && argc != 7) {
-    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
+    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS_OR_--all OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
   auto native = parseIRFile(argv[1], error, context);
   if (!native) { error.print("export-body-abi", errs()); return 1; }
   auto list = ebpfos::native_set::read(argv[2]);
-  std::ifstream names(argv[3]); std::ofstream definition(argv[5]);
-  if (!names || !definition) return 1;
+  SmallVector<std::string, 32> requests;
+  if (StringRef(argv[3]) == "--all") {
+    // One physical boundary per registered native symbol. Source aliases
+    // share its export; matching ordinary C ABIs retain their direct entry.
+    for (auto &[symbol, registration] : list.entries)
+      if (auto *body = native->getFunction(symbol); body && !body->isDeclaration())
+        requests.push_back(registration.arguments[0]);
+  } else {
+    std::ifstream names(argv[3]);
+    if (!names) return 1;
+    std::string name;
+    while (std::getline(names, name)) if (!name.empty()) requests.push_back(name);
+  }
+  std::ofstream definition(argv[5]);
+  if (!definition) return 1;
   DIBuilder debug(*native, true);
-  std::string name; unsigned exported = 0; json::Array rows;
-  while (std::getline(names, name)) {
-    if (name.empty()) continue;
+  unsigned exported = 0; json::Array rows;
+  for (auto &name : requests) {
     auto binding = list.sources.find(name);
     if (binding == list.sources.end()) {
       rows.push_back(json::Object{{"function", name}, {"status", "refused"}, {"reason", "no declared native binding"}}); continue;

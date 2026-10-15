@@ -1,0 +1,16 @@
+check,count,scope
+declared native bodies examined once,6653,bulk selector; unchanged entries include matching and unproved ABIs
+additional register exports,42,existing mapping/effect proof
+additional packet exports,11,ten former refusals plus one re-normalized former export
+overflow class refusals before,52,previous declared overflow class
+overflow class refusals after,42,same previous class; ten removed
+native registrations,7218,0 registration/replacement errors
+prior prototype graphs and tags unchanged,7165,all prior registered entries
+prior original/generated native bodies unchanged,178,llvm-diff:42 original functions plus136 old packet exports
+affected caller roots,5,"four BusyBox + two CORE, one overlaps"
+advanced native-import roots,2,five paired imports;3/5 to5/5
+native-import losses,0,five paired imports only
+new original body admissions,0,not measured; WK pending
+direct scheduler sites,0,827 original function census
+native KVM differential pairs,16384,one generic ABI family with three representation arms
+BPF timed/results checks,1860,six actual boundary loads; not original kernel replacement execution

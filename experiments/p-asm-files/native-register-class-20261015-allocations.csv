@@ -1,0 +1,7 @@
+arm,variable,id,type,nominal_bytes,allocation_bytes
+old,init_mm,-2,0,0,0
+old,__sched_clock_stable_early,-2,0,0,0
+fresh default diagnostic,init_mm,-2,0,0,0
+fresh default diagnostic,__sched_clock_stable_early,-2,0,0,0
+merged final,init_mm,73047,59346,1216,1224
+merged final,__sched_clock_stable_early,-2,0,0,0

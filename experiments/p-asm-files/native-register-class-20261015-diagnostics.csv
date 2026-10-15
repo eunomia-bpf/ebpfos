@@ -1,0 +1,9 @@
+attempt,result
+register normalization after packet generation,discarded; preserves 42 proofs but obscures a composed packet marker; normalize original registers first
+cross-unit graft,refuses assembly and insufficient storage identity; regenerate in original unit instead
+incomplete tool snapshot,missing assembly header capture C file; corrected complete snapshot
+mixed metadata snapshot,fresh preparer paired with older header; corrected explicit fd1f78c98 pair
+old machine-object resumer,requires retained BTF; use committed fresh-BTF machine-object mode
+fresh default metadata,init_mm remains absent: fresh DATASEC supplies nominal1216; append U proven allocation descriptions
+first KVM cohort,all family and load/result checks pass; first direct copy spans tsc-early/tsc; excluded from final cost
+metadata reader with definition writer running,Clang crash; repeat with private immutable definition and temporary directory; no stopped comparison credit

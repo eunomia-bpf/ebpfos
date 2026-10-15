@@ -1,0 +1,6 @@
+function,old_import_rc,new_import_rc,advanced,admitted,lost_import,scope
+__sysvec_apic_timer_interrupt,0,0,0,WK pending,0,same importer on actual WK prepared source; not full compilation
+__sysvec_call_function_single,0,0,0,WK pending,0,same importer on actual WK prepared source; not full compilation
+__zap_vma_range,-6,0,1,WK pending,0,same importer on actual WK prepared source; not full compilation
+do_writepages,-6,0,1,WK pending,0,same importer on actual WK prepared source; not full compilation
+handle_mm_fault,0,0,0,WK pending,0,same importer on actual WK prepared source; not full compilation

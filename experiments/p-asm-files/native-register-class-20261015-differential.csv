@@ -1,0 +1,4 @@
+arm,complete_return_store_pairs,differences,scope
+record,8192,0,native C original and generated ABI family in KVM; not replacement execution
+aggregate,4096,0,native C original and generated ABI family in KVM; not replacement execution
+erased,4096,0,native C original and generated ABI family in KVM; not replacement execution

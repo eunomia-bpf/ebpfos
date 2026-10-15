@@ -1,0 +1,7 @@
+arm,copy,before,after,load_rc,result_readback
+direct,0,tsc,tsc,0,0
+direct,1,tsc,tsc,0,0
+direct,2,tsc,tsc,0,0
+packet,0,tsc,tsc,0,0
+packet,1,tsc,tsc,0,0
+packet,2,tsc,tsc,0,0

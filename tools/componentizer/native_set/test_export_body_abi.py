@@ -53,6 +53,35 @@ unsigned long original(struct box *b) { return helper(42, b); }
                                check=True, capture_output=True)
             checks.append(label)
         check('C export of actual optimized one-argument body', exported=True)
+        # Bulk selection covers each physical entry once; aliases follow the
+        # same replacement through merge_exports instead of duplicating it.
+        def bulk(body, definition):
+            (work/'bulk.ll').write_text(body)
+            (work/'bulk.def').write_text(definition)
+            result=subprocess.run([tool,work/'bulk.ll',work/'bulk.def','--all',
+                                   work/'bulk.bc',work/'bulk-fragment.def'],
+                                  capture_output=True,text=True)
+            assert result.returncode==0,result.stderr
+            subprocess.run(['opt-18','-passes=verify','-disable-output',work/'bulk.bc'],
+                           check=True,capture_output=True)
+            return json.loads(result.stdout)
+        bulk_definition=base+'NATIVE_ALIAS("helper.alias", helper)\nNATIVE_FUNCTION(original, original, 0)\n'
+        report=bulk(text,bulk_definition)
+        assert report['exported']==1 and len(report['entries'])==2,report
+        assert (work/'bulk-fragment.def').read_text().count('NATIVE_FUNCTION(')==1
+        checks.append('bulk aliases select one physical export')
+        matching=next(x for x in report['entries'] if x['function']=='original')
+        assert matching['status']=='refused',matching
+        subprocess.run(['llvm-diff-18',work/'input.ll',work/'bulk.bc','original','helper'],
+                       check=True,capture_output=True)
+        checks.append('bulk matching ABI and original body remain unchanged')
+        replaced=(work/'bulk-fragment.def').read_text()+'NATIVE_FUNCTION(original, original, 0)\n'
+        report=bulk(subprocess.check_output(['llvm-dis-18',work/'bulk.bc','-o','-']).decode(),replaced)
+        assert report['exported']==0,report
+        checks.append('bulk declared exports are idempotent')
+        report=bulk(text,bulk_definition+'NATIVE_ARG(helper, 0, "__scalar")\n')
+        assert report['exported']==0,report
+        checks.append('bulk removed-argument contracts still refuse')
         output = subprocess.check_output(['llvm-dis-18', work / 'output.bc', '-o', '-']).decode()
         def original_body(ir):
             start = ir.index('define internal fastcc')

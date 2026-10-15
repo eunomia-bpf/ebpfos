@@ -254,3 +254,5 @@ The same object/image/workload and separate windows keep attribution bounded;
 large timing tails remain. Also identify the measurement boundary: JIT-entry
 observation occurs after the binding jump and cannot price that jump or the
 complete caller-to-caller call. No stateful function differential follows.
+
+The [October15 complete register-class image/CSVs](../../experiments/p-asm-files/native-register-class-20261015.md) repeats the clock transition: the first diagnostic direct-call copy spans `tsc-early`→`tsc`, despite requesting reliable TSC at boot. Its results remain diagnostic; the final guest waits for the actual TSC clocksource and records it before/after all six copies. Matching direct calls remain one E8, with0.908/2.119/2.119ns paired4096-call medians across three copies. Those costs include loop/register/placement effects; packet costs include the actual native body and validation. No isolated adapter latency or original-kernel activation follows.

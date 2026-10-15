@@ -1,0 +1,10 @@
+scope,function,callee,arguments,scanned,direct_sites
+scheduler,,,,827,0
+core,do_writepages,__wb_update_bandwidth,2,167,1
+core,handle_mm_fault,map_anon_folio_pte_pf,4,167,1
+busybox,__sysvec_apic_timer_interrupt,__do_trace_local_timer_exit,0,1012,1
+busybox,__sysvec_call_function_single,__do_trace_call_function_single_exit,0,1012,1
+busybox,__zap_vma_range,folio_pte_batch,4,1012,1
+busybox,__zap_vma_range,__tlb_remove_folio_pages_size,4,1012,1
+busybox,__zap_vma_range,__tlb_remove_folio_pages_size,4,1012,1
+busybox,handle_mm_fault,map_anon_folio_pte_pf,4,1012,1

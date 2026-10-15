@@ -1,0 +1,3 @@
+code,reason
+0,exported after existing proof
+1,no complete live-formal mapping with supported erased inputs

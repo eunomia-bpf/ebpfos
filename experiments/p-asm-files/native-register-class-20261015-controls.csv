@@ -1,0 +1,58 @@
+suite,control,result
+register ABI + bulk,C export of actual optimized one-argument body,pass
+register ABI + bulk,bulk aliases select one physical export,pass
+register ABI + bulk,bulk matching ABI and original body remain unchanged,pass
+register ABI + bulk,bulk declared exports are idempotent,pass
+register ABI + bulk,bulk removed-argument contracts still refuse,pass
+register ABI + bulk,original native body instructions unchanged,pass
+register ABI + bulk,4096 generic host result-and-store comparisons,pass
+register ABI + bulk,existing provider name with the same source-formal proof,pass
+register ABI + bulk,existing provider name collision refuses,pass
+register ABI + bulk,killed erased debug value is not an argument value,pass
+register ABI + bulk,killed live debug value cannot establish a formal map,pass
+register ABI + bulk,live source argument contract remapped,pass
+register ABI + bulk,erased contracted formal refuses,pass
+register ABI + bulk,undeclared request refuses,pass
+register ABI + bulk,missing member body refuses,pass
+register ABI + bulk,missing debug formal refuses,pass
+register ABI + bulk,ambiguous formal refuses,pass
+register ABI + bulk,C body without optimized signature refuses,pass
+register ABI + bulk,retained integer width must match physical return,pass
+register ABI + bulk,symbol collision refuses,pass
+register ABI + bulk,explicit erased uncontracted pointer exports,pass
+register ABI + bulk,unknown erased pointer refuses,pass
+register ABI + bulk,missing erased pointer witness refuses,pass
+register ABI + bulk,late erased pointer witness refuses,pass
+register ABI + bulk,erased pointer contract refuses,pass
+register ABI + bulk,erased pointer acquire interface refuses,pass
+register ABI + bulk,erased pointer release interface refuses,pass
+register ABI + bulk,live context expression survives source-formal projection,pass
+register ABI + bulk,context expression referring to erased formal refuses,pass
+register ABI + bulk,unknown function contract refuses,pass
+register ABI + bulk,escaped context identifier refuses,pass
+register ABI + bulk,exact Boolean debug value maps beside erased source pointer,pass
+register ABI + bulk,different Boolean conversion width refuses,pass
+register ABI + bulk,signed Boolean conversion refuses,pass
+register ABI + bulk,erased pointer variable annotation refuses,pass
+register ABI + bulk,erased pointer type annotation refuses,pass
+register ABI + bulk,erased pointer pointee qualifier annotation refuses,pass
+register ABI + bulk,complete ordinary C scalar record register ABI,pass
+register ABI + bulk,scalar-only record argument and result C registers,pass
+register ABI + bulk,"4096 scalar-record argument, result and store host comparisons",pass
+register ABI + bulk,scalar record parameter contract refuses,pass
+register ABI + bulk,scalar record physical width mismatch refuses,pass
+register ABI + bulk,incomplete physical register fragments refuse,pass
+register ABI + bulk,shifted physical register fragment refuses,pass
+register ABI + bulk,pointer-bearing value record preserves its pointer,pass
+register ABI + bulk,complete registration directives survive,pass
+register ABI + bulk,lost buffer or lifetime contract refuses,pass
+register ABI + bulk,changed parameter contract refuses,pass
+register ABI + bulk,changed native flags refuse,pass
+register ABI + bulk,undeclared replacement refuses,pass
+register ABI + bulk,repeated replacement refuses,pass
+record/packet composition,wide,pass
+record/packet composition,record bits packed; pointer stays direct,pass
+record/packet composition,8192 generic host result/store/tail pairs,pass
+record/packet composition,cap-16,pass
+record/packet composition,cap-17,pass
+record/packet composition,pointer-record,pass

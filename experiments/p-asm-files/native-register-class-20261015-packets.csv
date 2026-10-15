@@ -1,0 +1,54 @@
+function,status,reason,native_body,native_symbol,tail_words,argument_order
+__bpf_trace_devres,refused,more than four direct pointer arguments,,,,
+__bpf_trace_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+__do_trace_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+__kernfs_new_node,exported,,__ebpfos_native_abi___kernfs_new_node,__ebpfos_native_packet___ebpfos_native_abi___kernfs_new_node,3,0;1;2;3;4;5;6
+change_page_attr_set_clr,exported,,__ebpfos_native_abi_change_page_attr_set_clr,__ebpfos_native_packet___ebpfos_native_abi_change_page_attr_set_clr,3,0;6;1;2;3;4;5
+gup_fast_pud_leaf,exported,,__ebpfos_native_abi_gup_fast_pud_leaf,__ebpfos_native_packet___ebpfos_native_abi_gup_fast_pud_leaf,3,1;5;6;0;2;3;4
+kernfs_create_dir_ns,exported,,__ebpfos_native_abi_kernfs_create_dir_ns,__ebpfos_native_packet___ebpfos_native_abi_kernfs_create_dir_ns,3,0;1;5;6;2;3;4
+kernfs_new_node,exported,,__ebpfos_native_abi_kernfs_new_node,__ebpfos_native_packet___ebpfos_native_abi_kernfs_new_node,2,0;1;2;3;4;5
+populate_pmd,exported,,__ebpfos_native_abi_populate_pmd,__ebpfos_native_packet___ebpfos_native_abi_populate_pmd,2,0;4;1;2;3;5
+populate_pte,exported,,__ebpfos_native_abi_populate_pte,__ebpfos_native_packet___ebpfos_native_abi_populate_pte,2,0;4;1;2;3;5
+radix_tree_node_alloc,exported,,__ebpfos_native_abi_radix_tree_node_alloc,__ebpfos_native_packet___ebpfos_native_abi_radix_tree_node_alloc,2,0;1;2;3;4;5
+static_protections,exported,,__ebpfos_native_abi_static_protections,__ebpfos_native_packet___ebpfos_native_abi_static_protections,2,0;1;2;3;4;5
+sysfs_add_bin_file_mode_ns,exported,,__ebpfos_native_abi_sysfs_add_bin_file_mode_ns,__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_bin_file_mode_ns,3,0;1;6;2;3;4;5
+sysfs_add_file_mode_ns,exported,,__ebpfos_native_abi_sysfs_add_file_mode_ns,__ebpfos_native_packet___ebpfos_native_abi_sysfs_add_file_mode_ns,2,0;1;5;2;3;4
+__ebpfos_native_unit_54e0450de0ff___list_lru_walk_one,refused,more than four direct pointer arguments,,,,
+__filename_parentat,refused,more than four direct pointer arguments,,,,
+__ftrace_set_clr_event,refused,more than four direct pointer arguments,,,,
+__ftrace_set_clr_event_nolock,refused,more than four direct pointer arguments,,,,
+__import_iovec,refused,annotated source types cannot be reordered,,,,
+__next_mem_range,refused,more than four direct pointer arguments,,,,
+__perf_tp_event_target_task,refused,more than four direct pointer arguments,,,,
+__traceiter_balance_dirty_pages,refused,missing exact source parameter mapping,,,,
+__traceiter_cap_capable,refused,missing exact source parameter mapping,,,,
+__traceiter_cpuhp_multi_enter,refused,missing exact source parameter mapping,,,,
+__traceiter_devres_log,refused,more than four direct pointer arguments,,,,
+__traceiter_kmalloc,refused,missing exact source parameter mapping,,,,
+__traceiter_kmem_cache_alloc,refused,missing exact source parameter mapping,,,,
+__traceiter_mm_page_alloc_extfrag,refused,missing exact source parameter mapping,,,,
+__traceiter_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+__traceiter_signal_generate,refused,missing exact source parameter mapping,,,,
+__traceiter_task_prctl_unknown,refused,missing exact source parameter mapping,,,,
+acpi_ds_init_aml_walk,refused,more than four direct pointer arguments,,,,
+acpi_get_ref_args,refused,more than four direct pointer arguments,,,,
+arch_get_unmapped_area,refused,missing exact source parameter mapping,,,,
+do_proc_dointvec,refused,more than four direct pointer arguments,,,,
+do_proc_douintvec,refused,more than four direct pointer arguments,,,,
+do_vmi_align_munmap,refused,missing exact source parameter mapping,,,,
+init_header,refused,more than four direct pointer arguments,,,,
+kobj_map,refused,more than four direct pointer arguments,,,,
+perf_trace_cpuhp_multi_enter,refused,missing exact source parameter mapping,,,,
+perf_trace_devres,refused,more than four direct pointer arguments,,,,
+perf_trace_mm_shrink_slab_end,refused,missing exact source parameter mapping,,,,
+perf_trace_mm_shrink_slab_start,refused,missing exact source parameter mapping,,,,
+perf_trace_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+perf_trace_run_bpf_submit,refused,more than four direct pointer arguments,,,,
+shmem_rename2,refused,more than four direct pointer arguments,,,,
+sysfs_bin_attr_simple_read,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_cpuhp_multi_enter,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_devres,refused,more than four direct pointer arguments,,,,
+trace_event_raw_event_mm_shrink_slab_end,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_mm_shrink_slab_start,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+vfs_mknod,refused,missing exact source parameter mapping,,,,

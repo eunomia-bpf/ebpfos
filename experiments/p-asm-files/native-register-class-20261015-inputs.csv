@@ -1,0 +1,15 @@
+role,path,bytes,sha256
+final image,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/arch/x86/boot/bzImage,3351552,761ef67f61c9064eac2ab701dd62ca3c4a2ee6fe504ac412cc5826d1aa557ac1
+final ELF/BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux,71578000,7e8b1c36b54005bf70ae32abb0fec8da9dc9558c9fe7a76dbb90065b404019db
+final BTF,/tmp/p-native-register-class-20261015/final.btf,2992808,103064752030d113e11f1c95cbd74d8022f0cfa63ed35d648c23f65445e53f10
+native IR,/tmp/p-native-register-class-20261015/native-final.bc,135082964,eb6217751cb1c59c3760b27b31751a46b8cc90c3ff18ac8ed1641e46a91fff7f
+original native IR,/tmp/p-native-packet-class-20261015/native.bc,135002416,5c4f57bed1a7a9c42e1052c3cbe5d33ecd8b7a6a831ec0dfa3b3b348939c238a
+native importer,/tmp/p-native-coherent-20261015/abi-frontier/types.so,2060936,ecebd0d77be188326fe94549199bff8fb62b6bc119498ee7c3ac9ee74c9e3757
+borrowed U allocation metadata,/workspaces/repository/results/u-storage-class-refresh-20261015/image/vmlinux,70882344,c1f14f1a238bcfa5fd75c525f3fd89e9cb61d9472dc434f0ffadb77da44f4398
+compiler definition,/tmp/p-native-register-class-20261015/compiler.def,600175,efa429bb573a66eda40d6a320d31908a59ffa5ab3816726f123a79b74ce29fb0
+bulk selector source,/workspaces/repository/tools/componentizer/native_set/export_body_abi.cpp,30280,fec15269d75eb123ff66fdeb9247bdddd013c79e7123cb711037ad5774a19214
+controls source,/workspaces/repository/tools/componentizer/native_set/test_export_body_abi.py,20841,5c0d20e511302b22eb89f74e653a20b50ed65adc56718458c03a9b60eed5cf1b
+fresh preparer,/tmp/p-native-register-class-20261015/source/tools/componentizer/native_set/prepare_global_vars.cpp,6697,d9b21eb1243e59309a14b4e9d4b0d81804ec1f2cbd2d33265038642da6558bc1
+allocation projector,/tmp/p-native-register-class-20261015/source/tools/componentizer/native_set/append_static_vars.cpp,8899,cee0910de2383521640f44d9bec1391b07341a8455faf14c807259a5ed6458b9
+allocation header,/tmp/p-native-register-class-20261015/source/tools/componentizer/native_set/flexible_storage_extent.h,2059,8626f8bc1178dd418ac0b2bbddaf2d7824186d9ff5f379c8c0e829ffbabc483e
+link driver,/tmp/p-native-register-class-20261015/source/tools/componentizer/native_set/relink_registered_image.py,21515,7792b5fe1f4a0b2fed8890a0b0078272b4412d0f700ec7b6c88de6646ff60fac
