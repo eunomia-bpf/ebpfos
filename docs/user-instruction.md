@@ -303,3 +303,7 @@ Coordinator plan from these statements:
 > 如果一段时间(3-6h)没有明确进展, 就得看看是不是路线不对, 是不是卡住了
 
 Coordinator rule: the hourly check keeps a history of the main metric (the chosen module's admission, the BusyBox open-boundary count and the whole-image counts). When it has not clearly risen for 3-6 hours, the check stops redirecting lanes and does a route review: why it is stuck, whether the approach itself is wrong, and what to change. The result goes to the operator.
+
+> 不要那么小的, 要很大的, 比如说整个什么什么
+
+Coordinator: the readiness ranking had offered 8250 (129 functions), tracefs (52) and pidfs (33). The target becomes a whole subsystem: kernel/sched, the entire scheduler (about 830 functions in the image; 17% own-body admitted historically, with real eBPF callees). The alternate is the VFS core (fs/*.c, about 1,680 functions).
