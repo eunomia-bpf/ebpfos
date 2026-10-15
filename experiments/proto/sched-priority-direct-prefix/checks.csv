@@ -1,0 +1,9 @@
+stage,matching_windows,timed_source_calls
+native,27072,303840
+step,27072,303840
+quad,27072,303840
+memory,27072,303840
+ssa32,27072,303840
+ssa128,27072,303840
+paired,45120,506400
+context,0,0
