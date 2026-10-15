@@ -28,7 +28,7 @@ int main(int argc,char **argv) {
     outs()<<"extraction-and-storage,pass\n";return 0;
   }
   if(argc!=2)return 2;
-  SmallVector<StringRef,24> labels={"tag","global","boolean","normalized","nocall","nocall_cpp","poison","missing","conflicting","expression","wrong_width","wrong_type","address","bundle","musttail","byval","wrong_cc","register_metadata","bad_kind","duplicate_live","global_extern","pointer_bits","callback"};
+  SmallVector<StringRef,24> labels={"tag","global","boolean","normalized","nocall","nocall_cpp","poison","empty_location","empty_live_location","empty_after_constant","missing","conflicting","expression","wrong_width","wrong_type","address","bundle","musttail","byval","wrong_cc","register_metadata","bad_kind","duplicate_live","global_extern","pointer_bits","callback"};
   for(StringRef label:labels) {
     LLVMContext c;Module m(label,c);m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");m.setTargetTriple("x86_64-unknown-linux-gnu");m.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     auto *word=Type::getInt64Ty(c);auto *integer=Type::getInt32Ty(c);auto *ptr=PointerType::getUnqual(c);
@@ -58,7 +58,15 @@ int main(int argc,char **argv) {
     DILocalVariable *constant=nullptr;
     if(label!="missing")constant=describe(1,fixed,fixedType,expression);
     if(label=="conflicting")d.insertDbgValueIntrinsic(ConstantInt::get(integer,19),constant,d.createExpression(),location,block);
+    if(label=="empty_after_constant")
+      cast<DbgValueInst>(d.insertDbgValueIntrinsic(fixed,constant,d.createExpression(),location,block))
+          ->setRawLocation(MDNode::get(c,{}));
     describe(2,source->getArg(0),pointer,d.createExpression());describe(3,source->getArg(1),u64,d.createExpression());scope->replaceRetainedNodes(d.getOrCreateArray(variables));
+    if(label=="empty_location" || label=="empty_live_location")
+      for(Instruction &instruction:*block)
+        if(auto *value=dyn_cast<DbgValueInst>(&instruction);
+            value && value->getVariable()->getArg()==(label=="empty_location"?1:2))
+          value->setRawLocation(MDNode::get(c,{}));
     b.CreateRet(source->getArg(1));
     auto *ownerType=label=="musttail"?physical:FunctionType::get(word,{ptr,word},false);auto *owner=Function::Create(ownerType,GlobalValue::ExternalLinkage,"lowered_"+label.str(),m);IRBuilder<> callBuilder(BasicBlock::Create(c,"entry",owner));
     SmallVector<Value *,2> args{owner->getArg(0),owner->getArg(1)};SmallVector<OperandBundleDef,1> bundles;if(label=="bundle")bundles.emplace_back("deopt",ArrayRef<Value *>({owner->getArg(1)}));auto *call=callBuilder.CreateCall(source,args,bundles);call->setCallingConv(source->getCallingConv());call->setAttributes(source->getAttributes());if(label=="musttail")call->setTailCallKind(CallInst::TCK_MustTail);callBuilder.CreateRet(call);

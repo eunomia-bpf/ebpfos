@@ -1,0 +1,48 @@
+kind,name,before,after,detail
+metric,initial_revision,,8ab67c2ba3b16bfe773dc5c7806eb4a8347868c9,saved-input host diagnostic
+metric,initial_prepare_rc,,-11,saved-input host diagnostic
+metric,trace_prepare_rc,,-11,saved-input host diagnostic
+metric,faulting_function,,tk_setup_internals,saved-input host diagnostic
+metric,baseline_regression_rc,,-11,saved-input host diagnostic
+metric,fixed_prepare_rc,,0,saved-input host diagnostic
+metric,fixed_inventory_rc,,0,saved-input host diagnostic
+metric,inventory_rows,,21625,saved-input host diagnostic
+metric,fixed_actual_function_extraction_rc,,0,saved-input host diagnostic
+metric,controls,,26,saved-input host diagnostic
+metric,input_bindings_sha256,,211248f25ee66c4e25e4e4fd712398e5e1485f3b82d7cf263d02e62683815ed5,saved-input host diagnostic
+metric,prepared_output_sha256,,8592d80025548a082159916adc9a6982ecb69d9368010ca033d621807824fe40,saved-input host diagnostic
+metric,fixed_reader_sha256,,accd52ab3b7bcd18db163ebce3f335c21393ca88a98df1766077a5ff2aed85f1,saved-input host diagnostic
+metric,compiler_root_results,,0,saved-input host diagnostic
+metric,new_kvm_loads,,0,saved-input host diagnostic
+metric,new_admissions,,0,saved-input host diagnostic
+control,tag,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,global,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,boolean,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,normalized,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,nocall,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,nocall_cpp,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,poison,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,empty_location,SIGSEGV at empty_location,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,empty_live_location,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,empty_after_constant,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,missing,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,conflicting,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,expression,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,wrong_width,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,wrong_type,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,address,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,bundle,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,musttail,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,byval,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,wrong_cc,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,register_metadata,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,bad_kind,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,duplicate_live,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,global_extern,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,pointer_bits,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+control,callback,,pass,"missing, killed and conflicting formals refuse; valid mappings retained"
+bitcode,extraction-input.bc,baseline,byte-identical,True
+bitcode,tag.bc,baseline,byte-identical,True
+bitcode,global.bc,baseline,byte-identical,True
+bitcode,boolean.bc,baseline,byte-identical,True
+bitcode,nocall.bc,baseline,byte-identical,True

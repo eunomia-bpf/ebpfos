@@ -4,6 +4,16 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [October 15 WK preparation recovery/CSV](../history/wk-runs/wk-killed-formal-preparation-20261015.md)
+repeats the killed-location trap in `sourceNativeConstantFormals`:
+`tk_setup_internals` has one debug location operand but no LLVM value, and
+the frozen full preparation exits −11 at `value->getType()`. Mark the slot
+unresolved before type inspection; even an earlier constant cannot survive
+that kill as source evidence. The old analysis crashes in the regression
+control;26 final controls, five unchanged positive bitcodes, full saved-input
+preparation/inventory and actual-function extraction pass. No KVM or admission
+comes from these host diagnostics; compressed original failures remain.
+
 The [promoted-field boundary check/CSVs](../../experiments/p-asm-files/native-field-projections-20261015.md)
 finds one record pointer promoted to two differently positioned scalar inputs.
 Equal widths or SSA argument names cannot establish field order: require unique

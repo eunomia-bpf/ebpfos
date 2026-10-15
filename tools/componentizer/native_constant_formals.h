@@ -68,7 +68,11 @@ inline llvm::MDNode *sourceNativeConstantFormals(llvm::Function &function) {
       auto *v=d->getVariable();if(v->getScope()!=scope || !v->getArg() || v->getArg()>=signature.size())continue;
       unsigned index=v->getArg()-1;
       if(!entry || d->getNumVariableLocationOps()!=1)continue;
-      Value *value=d->getValue();auto *type=dyn_cast_or_null<DIType>(signature[index+1]);
+      Value *value=d->getValue();
+      // An empty metadata location is a valid debug kill, not a value or
+      // evidence for a missing source formal. Keep that slot unresolved.
+      if(!value){invalid[index]=true;continue;}
+      auto *type=dyn_cast_or_null<DIType>(signature[index+1]);
       const uint64_t boolean[]={dwarf::DW_OP_LLVM_convert,1,dwarf::DW_ATE_unsigned,dwarf::DW_OP_LLVM_convert,8,dwarf::DW_ATE_unsigned,dwarf::DW_OP_stack_value};
       auto expr=d->getExpression()->getElements();
       bool expression=expr.empty() || (value->getType()->isIntegerTy(1) && expr==ArrayRef<uint64_t>(boolean));
