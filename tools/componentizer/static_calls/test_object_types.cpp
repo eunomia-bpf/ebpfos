@@ -1918,6 +1918,61 @@ int main(int argc,char **argv) {
     require(!guardedSpans.nonCodeSpan(overlay.selected,8,0,overlay.inside),"intermediate callback view");
     outs()<<"Explicit NULL span guards: "<<checks<<" controls pass; stale, shifted, unknown, frozen and callback domains remain unresolved\n";
   }
+  // An exact guard constrains this dynamic SSA value even in a cyclic
+  // merge graph. It supplies no bound for an advancing address or another
+  // value checked in a previous iteration.
+  {
+    struct GuardedCycle {Value *selected,*next;Instruction *before,*inside,*outside;};
+    auto make=[&](const char *name,unsigned variant) {
+      auto *f=Function::Create(FunctionType::get(builder.getVoidTy(),
+        {builder.getInt1Ty(),recordArray->getType()},false),GlobalValue::InternalLinkage,name,*module);
+      auto *entry=BasicBlock::Create(context,"entry",f),*loop=BasicBlock::Create(context,"loop",f);
+      auto *yes=BasicBlock::Create(context,"nonnull",f),*no=BasicBlock::Create(context,"null",f);
+      auto *latch=BasicBlock::Create(context,"latch",f);IRBuilder<> b(entry);b.CreateBr(loop);
+      b.SetInsertPoint(loop);auto *p=b.CreatePHI(recordArray->getType(),2);
+      p->addIncoming(variant==1 ? add : variant==2 ? static_cast<Value *>(f->getArg(1)) : recordArray,entry);
+      auto *before=b.CreateStore(b.getInt64(0),p);
+      Value *checked=variant==6 ? static_cast<Value *>(f->getArg(1)) : variant==7 ? b.CreateConstGEP1_64(b.getInt8Ty(),p,8) : p;
+      auto *condition=variant==5 ? b.CreateICmpEQ(ConstantPointerNull::get(b.getPtrTy()),checked) :
+        b.CreateICmpNE(checked,ConstantPointerNull::get(b.getPtrTy()));
+      b.CreateCondBr(condition,variant==5 ? no : yes,variant==5 ? yes : no);
+      b.SetInsertPoint(yes);auto *inside=b.CreateStore(b.getInt64(0),p);b.CreateBr(latch);
+      b.SetInsertPoint(no);auto *outside=b.CreateStore(b.getInt64(0),p);b.CreateRetVoid();
+      b.SetInsertPoint(latch);Value *value=variant==3 ? b.CreateConstGEP1_64(b.getInt8Ty(),p,8) : p;
+      auto *next=b.CreateSelect(f->getArg(0),value,ConstantPointerNull::get(b.getPtrTy()));
+      p->addIncoming(next,latch);b.CreateBr(loop);
+      if(verifyFunction(*f,&errs()))report_fatal_error("invalid cyclic NULL span control");
+      return GuardedCycle{p,next,before,inside,outside};
+    };
+    auto data=make("checked_cyclic_data",0),code=make("checked_cyclic_callback",1);
+    auto unknown=make("checked_cyclic_unknown",2),advancing=make("checked_cyclic_advancing",3);
+    auto overlay=make("checked_cyclic_overlay",4),inverse=make("checked_cyclic_inverse",5);
+    auto effectOverlay=make("checked_cyclic_effect_overlay",4);
+    auto stale=make("checked_cyclic_other_guard",6),shifted=make("checked_cyclic_shifted_guard",7);
+    recovered.sourceViews[overlay.next].push_back({overlay.next,0,expected,{cast<Instruction>(overlay.next)}});
+    recovered.effectSourceViews[effectOverlay.next].push_back({effectOverlay.next,0,expected,{cast<Instruction>(effectOverlay.next)}});
+    IndirectAnalysis cyclic(recovered);unsigned checks=0;
+    auto require=[&](bool valid,StringRef label){++checks;if(!valid)report_fatal_error(Twine("Cyclic NULL span guard: ")+label);};
+    require(cyclic.nonCodeSpan(data.selected,8,0,data.inside),"checked data");
+    require(cyclic.nonCodeSpan(inverse.selected,8,0,inverse.inside),"inverse NULL on left");
+    require(!cyclic.nonCodeSpan(data.selected,8),"missing guard context");
+    require(!cyclic.nonCodeSpan(data.selected,8,0,data.before),"before guard");
+    require(!cyclic.nonCodeSpan(data.selected,8,0,data.outside),"opposite edge");
+    require(!cyclic.nonCodeSpan(code.selected,8,0,code.inside),"callback domain");
+    require(!cyclic.nonCodeSpan(unknown.selected,8,0,unknown.inside),"unknown domain");
+    require(!cyclic.nonCodeSpan(advancing.selected,8,0,advancing.inside),"advancing cycle");
+    require(!cyclic.nonCodeSpan(overlay.selected,8,0,overlay.inside),"intermediate overlay");
+    require(!cyclic.nonCodeSpan(stale.selected,8,0,stale.inside),"other pointer checked");
+    require(!cyclic.nonCodeSpan(shifted.selected,8,0,shifted.inside),"shifted pointer checked");
+    require(!cyclic.nonCodeSpan(data.selected,169,0,data.inside),"overrun");
+    require(!cyclic.nonCodeSpan(data.selected,41,0,data.inside),"crossing code field");
+    require(!cyclic.nonCodeSpan(effectOverlay.selected,8,0,effectOverlay.inside),"intermediate effect overlay");
+    require(!cyclic.nonCodeSpan(data.selected,8,-1,data.inside),"negative span");
+    std::set<IndirectAnalysis::Field> affected;
+    require(cyclic.writeSpanFields(code.selected,8,0,code.inside,affected) &&
+      affected==std::set<IndirectAnalysis::Field>{{expected,0}},"callback field retained");
+    outs()<<"Cyclic explicit NULL span guards: "<<checks<<" controls pass; other inputs, views, addresses and contexts retain their checks\n";
+  }
   auto *unknownIndex=builder.CreateLoad(builder.getInt64Ty(),recordArray);
   auto *boundedIndex=builder.CreateAnd(unknownIndex,builder.getInt64(3));
   auto *boundedWords=builder.CreateGEP(builder.getInt64Ty(),recordArray,boundedIndex);

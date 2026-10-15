@@ -27,3 +27,19 @@ Inspect a PHI's known entry anchor and unresolved backedge together. Test unknow
 ## Related lessons
 
 [Debug type recovery](debug-type-recovery.md), [value flow versus control dependence](value-flow-versus-control-dependence.md), [loaded pointer provenance](loaded-pointer-is-scalar.md), [typed-memory model](typed-memory-model.md).
+
+## Cyclic memory-effect views, 2026-10-15
+
+The [SC cyclic NULL-span comparison/CSV](../../experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md)
+finds another cyclic source obligation: an exact selected-pointer guard can
+exclude NULL, but a backedge's callback declaration need not dominate the
+current iteration's use. The initial candidate accepts that overlay and fails
+the new compiler control. Before excluding NULL, the corrected rule retains
+all ordinary/effect views on cyclic leaves and merges as additional span
+restrictions; it infers no previous-iteration branch fact. All 16 controls and
+the existing suite pass. An initial 33-byte "overrun" expectation was inside
+the actual 40-byte data member; corrected 169-byte overrun and 41-byte callback
+crossing controls refuse. The full 464-function source comparison reduces
+unknown stores 698→692 with unchanged identities and operands, not admission
+or execution. Failed controls, the interrupted broader diagnostic and paired
+outputs remain in `results/sc-cyclic-null-spans-20261015/evidence.tar.gz`.

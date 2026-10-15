@@ -1135,13 +1135,13 @@ struct IndirectAnalysis {
     }
     return false;
   }
-  template<class Visit,class Merged> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,
-      const std::set<Value *> &merges,Visit visit,Merged merged,Instruction *use=nullptr) {
+  template<class Visit,class Merged,class CyclicViews> bool visitSpanInputs(Value *base,const std::set<Value *> &leaves,
+      const std::set<Value *> &merges,Visit visit,Merged merged,CyclicViews cyclicViews,Instruction *use=nullptr) {
     std::set<Value *> active,done;
     if(acyclicSpanInputs(base,active,done)) {
       // The exact selected pointer was checked on this path. A literal NULL
       // input cannot select the accessed object here. Keep every other input,
-      // intermediate storage view and the existing refusal for SSA cycles.
+      // intermediate storage view. Cycles use the complete-view proof below.
       bool nonnull=spanNonNullGuard(base,use);
       unsigned visits=0;
       std::function<bool(Value *,unsigned)> walk=[&](Value *input,unsigned depth) {
@@ -1166,11 +1166,21 @@ struct IndirectAnalysis {
       };
       return walk(base,0);
     }
-    // Cycles retain the existing seed/leaf proof. No incoming-edge fact is
-    // inferred for a recursive merge, and changed addresses keep their own
-    // span/extent checks in the caller.
-    for(auto *leaf:leaves)if(!visit(leaf))return false;
-    for(auto *merge:merges)if(!merged(merge))return false;
+    // The checked SSA value cannot select NULL even when its merge graph
+    // is cyclic. Keep the existing finite leaves and every merge view;
+    // changed addresses still require their own byte/extent proof. This
+    // uses no incoming-edge or previous-iteration condition.
+    bool nonnull=spanNonNullGuard(base,use);
+    bool filtered=nonnull && llvm::any_of(leaves,[](auto *leaf){return isa<ConstantPointerNull>(leaf);});
+    for(auto *leaf:leaves) {
+      if(nonnull && isa<ConstantPointerNull>(leaf))continue;
+      if(!visit(leaf) || (filtered && !cyclicViews(leaf)))return false;
+    }
+    // A declaration on a backedge need not dominate this iteration's use.
+    // Check all retained views as additional restrictions before excluding
+    // NULL; do not use a previous iteration's edge to exclude other inputs.
+    for(auto *merge:merges)
+      if(!merged(merge) || (filtered && !cyclicViews(merge)))return false;
     return true;
   }
   bool spanInputs(Value *base,std::set<Value *> &leaves,std::set<Value *> &merges) {
@@ -1197,6 +1207,17 @@ struct IndirectAnalysis {
     return !leaves.empty();
   }
   using SpanVisitor=std::function<bool(unsigned,int64_t,uint64_t)>;
+  bool allCyclicSpanViews(Value *base,uint64_t bytes,int64_t offset,const SpanVisitor &visit) {
+    for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+      auto found=views->find(base);if(found==views->end())continue;
+      for(auto &view:found->second) {
+        int64_t delta;
+        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+           !visit(view.record,delta,bytes))return false;
+      }
+    }
+    return true;
+  }
   std::optional<bool> allocatedFlexibleSpan(Value *base,int64_t offset,uint64_t bytes,
                                             Instruction *use,const SpanVisitor &visit) {
     auto *allocation=dyn_cast<CallBase>(base);
@@ -1523,7 +1544,7 @@ struct IndirectAnalysis {
              !visit(view.record,delta,bytes))return false;
         }
         return true;
-      },use);
+      },[&](auto *input){return allCyclicSpanViews(input,bytes,offset,visit);},use);
       spanMerges.erase(base);return valid;
     }
     bool effectPresent;
@@ -2071,6 +2092,10 @@ struct IndirectAnalysis {
              !dataSpan(view.record,delta,bytes))return false;
         }
         return true;
+      },[&](auto *input) {
+        return allCyclicSpanViews(input,bytes,offset,[&](unsigned type,int64_t at,uint64_t width) {
+          return at>=0 && dataSpan(type,at,width);
+        });
       },use);
       if(seeded)a.objectAssumptions.erase(base);
       spanMerges.erase(base);return data;
