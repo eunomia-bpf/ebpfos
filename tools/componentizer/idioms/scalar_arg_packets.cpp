@@ -178,6 +178,14 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     for (Function &f : module)
       if (!f.isIntrinsic() && !(f.isDeclaration() && f.getSection() == ".ksyms") && eligible(f.getFunctionType()))
         parameters += component_link::normalizePrivateParameters(f, &pointers, true);
+    // An ordinary provider may keep every value in registers while an import
+    // erases some pointer slots. Retain their common pre-erasure transport
+    // even when only the other unit will need a packet.
+    unsigned transports=0;
+    for(Function &f:module)
+      if(!f.isIntrinsic() && !(f.isDeclaration() && f.getSection()==".ksyms") &&
+         f.getMetadata("ebpfos.source.value-abi"))
+        transports+=component_link::retainArgumentTransport(f);
     unsigned addressValues = 0;
     while (unsigned count = ebpfos::lowerAddressValueArguments(module)) addressValues += count;
     SmallVector<Function *, 32> functions;
@@ -269,12 +277,14 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
             calls.push_back(call);
         }
     for (Function *old : functions) {
+      component_link::retainArgumentTransport(*old);
       auto *original = old->getFunctionType();
       auto plan = shape(original, old->getAttributes());
       unsigned count = plan.tail.size();
       auto *next = Function::Create(packedType(old->getFunctionType(), old->getAttributes()), old->getLinkage(),
           old->getAddressSpace(), "", &module);
       next->copyAttributesFrom(old);
+      next->setMetadata("ebpfos.source.transport-abi",old->getMetadata("ebpfos.source.transport-abi"));
       if (auto *source = old->getMetadata("ebpfos.source.value-abi"))
         next->setMetadata("ebpfos.source.value-abi", source);
       else if (auto *scope = old->getSubprogram(); scope && scope->getType())
@@ -377,7 +387,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     errs() << "SCALAR_ARG_PACKETS functions=" << functions.size() << " calls=" << calls.size()
            << " parameter_projections=" << parameters << " address_values=" << addressValues << '\n';
     if(indexArguments)errs() << "SCALAR_INDEX_ARGUMENTS arguments=" << indexArguments << '\n';
-    return functions.empty() && calls.empty() && !parameters && !addressValues && !indexArguments && !requiredObjects ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    return functions.empty() && calls.empty() && !parameters && !addressValues && !indexArguments && !requiredObjects && !transports ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 }

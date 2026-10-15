@@ -705,3 +705,16 @@ a first array member. Keep exact object sizes, dominating whole declarations,
 zero displacement and every array extent. Eight functions advance;354 controls,
 including27 refusals, pass. All prior selected call/address results survive,
 and actual-image bindings stay276/79. Raw: `results/sc-signature-groups-20261015/`.
+
+
+The [promoted transport join/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROMOTED-TRANSPORT-20261015.md)
+finds that native argument promotion gives `entity_lag` four physical argument
+slots while its complete retained C prototype has three parameters. Independently
+lowered imports erase different pointer slots; indexing their packets with the
+C parameter count rejects all12 current scheduler ABI roots. Retain a separate
+complete physical transport graph before erasure, require both full graphs at
+the join, and move only existing SSA pointers from proved private packets.
+The complete12-root replay joins, all54 original unit bodies remain LLVM-identical,
+and96 controls/8,738 host result pairs pass. This is no pointer authority or
+admission proof; WK owns the next module verdict. Raw:
+`results/sc-promoted-joins-20261015/evidence.tar.gz`.

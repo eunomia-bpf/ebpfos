@@ -56,12 +56,12 @@ def sources(count,old_registers,new_registers,width,pure=False):
  return caller,provider,chosen
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--linker',type=Path,required=True);p.add_argument('--previous-linker',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);checks=[];pairs=0
+ p=argparse.ArgumentParser();p.add_argument('--linker',type=Path,required=True);p.add_argument('--previous-linker',type=Path,required=True);p.add_argument('--previous-supports-layouts',action='store_true');p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);checks=[];pairs=0
  with tempfile.TemporaryDirectory(prefix='packet-layout-imports-') as temporary:
   w=Path(temporary)
   def run(argv):
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert not r.returncode,(argv,r.stdout,r.stderr);return r
-  def link(name,caller,provider,accept,tool=None,compiled=True):
+  def link(name,caller,provider,accept,tool=None,compiled=True,lifetimes=True):
    d=w/name;d.mkdir()
    for label,text in [('caller',caller),('provider',provider)]:
     (d/(label+'.ll')).write_text(text);run(['llvm-as-18',d/(label+'.ll'),'-o',d/(label+'.bc')])
@@ -73,7 +73,8 @@ def main():
     run(['opt-18','-passes=verify',d/'linked.bc','-disable-output']);run(['llvm-diff-18',d/'provider.bc',d/'linked.bc',symbol])
     text=run(['llvm-dis-18',d/'linked.bc','-o','-']).stdout
     root=text.split('define i64 @root(',1)[1].split('\n}',1)[0]
-    assert 'inttoptr' not in root and '@llvm.lifetime.start' in root and '@llvm.lifetime.end' in root
+    assert 'inttoptr' not in root
+    if lifetimes:assert '@llvm.lifetime.start' in root and '@llvm.lifetime.end' in root
     artifacts=a.out/name;artifacts.mkdir(exist_ok=True)
     for artifact in ['caller.ll','provider.ll']:(artifacts/artifact).write_bytes((d/artifact).read_bytes())
    return d
@@ -82,7 +83,7 @@ def main():
    for width in [32,64]:
     for index,(old,new) in enumerate(cases):
      caller,provider,chosen=sources(count,old,new,width);name=f'{count}-{width}-{index}'
-     link(name+'-previous',caller,provider,False,a.previous_linker);d=link(name,caller,provider,True)
+     link(name+'-previous',caller,provider,a.previous_supports_layouts,a.previous_linker);d=link(name,caller,provider,True)
      ctype='unsigned int' if width==32 else 'unsigned long';params=', '.join(['unsigned long *','unsigned long *']+[ctype]*(count-2));args=', '.join(['&first','&second']+['('+ctype+')(raw+'+str(i)+')' for i in range(2,count)])
      total=' + '.join(['old'+str(chosen),'(unsigned long)&first','(unsigned long)&second']+['('+ctype+')(raw+'+str(i)+')' for i in range(2,count)])
      harness='''extern unsigned long root(PARAMS); static unsigned calls; unsigned long produce(unsigned long value) { ++calls; return value; }
@@ -90,6 +91,47 @@ int main(void) { for(unsigned long i=0;i<257;++i) { unsigned long raw=i*18446744
 '''.replace('PARAMS',params).replace('ARGS',args).replace('TOTAL',total).replace('FIRST',str(int(chosen==0))).replace('SECOND',str(int(chosen==1)))
      (d/'oracle.c').write_text(harness);(a.out/name/'oracle.c').write_text(harness)
      run(['clang-18','-O2','-Wno-override-module',d/'linked.bc',d/'oracle.c','-o',d/'native']);run([d/'native']);pairs+=257
+  # A source record parameter can promote into several physical slots. Its
+  # original C prototype remains mandatory, but does not index those slots.
+  caller,provider,chosen=sources(4,[0,2],[1,2,3],64)
+  def promoted(text,transport=True):
+   text=text.replace('!13 = !{!11}','!13 = !{!1100}')
+   text+='\n!1100 = !DISubroutineType(types: !1101)\n!1101 = !{!5, !10, !5, !5}\n!1102 = !{!11}\n'
+   if transport:text=text.replace('!ebpfos.source.value-abi !13','!ebpfos.source.value-abi !13 !ebpfos.source.transport-abi !1102')
+   return text
+  pc,pp=promoted(caller),promoted(provider)
+  link('promoted-slot-count-previous',pc,pp,False,a.previous_linker)
+  d=link('promoted-slot-count',pc,pp,True)
+  harness='''extern unsigned long root(unsigned long *,unsigned long *,unsigned long,unsigned long);
+static unsigned calls;unsigned long produce(unsigned long x){++calls;return x;}
+int main(void){for(unsigned long i=0;i<257;++i){unsigned long first=i*37,second=i*59,raw=i*18446744073709551557UL;
+unsigned long old=second;calls=0;unsigned long result=root(&first,&second,raw+2,raw+3);
+if(result!=old+(unsigned long)&first+(unsigned long)&second+(raw+2)+(raw+3)||second!=old+1||first!=i*37||calls!=1)return 1;}return 0;}
+'''
+  (d/'oracle.c').write_text(harness);(a.out/'promoted-slot-count'/'oracle.c').write_text(harness)
+  run(['clang-18','-O2','-Wno-override-module',d/'linked.bc',d/'oracle.c','-o',d/'native']);run([d/'native']);pairs+=257
+  link('promoted-no-transport',promoted(caller,False),promoted(provider,False),False)
+  link('promoted-one-sided-transport',promoted(caller,False),pp,False)
+  link('promoted-wrong-slot-count',pc,pp.replace('!1102 = !{!11}','!1102 = !{!1100}'),False)
+  link('promoted-logical-type-conflict',pc,pp.replace('!13 = !{!1100}','!13 = !{!11}'),False)
+  qualified=pp.replace('!1102 = !{!11}','!1102 = !{!1110}')+'\n!1110 = !DISubroutineType(types: !1111)\n!1111 = !{!5, !1113, !10, !5, !5}\n!1112 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !7)\n!1113 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !1112, size: 64)\n'
+  link('promoted-same-width-pointee-conflict',pc,qualified,False)
+  link('promoted-arbitrary-pointer-bits',pc.replace('store i64 %word1','store i64 %produced'),pp,False)
+  # The same transport witness also joins a packet import to an ordinary
+  # provider whose physical fields outnumber the original C parameters.
+  oc,op=map(promoted,base.sources(4,[1,3],64))
+  link('promoted-ordinary-previous',oc,op,False,a.previous_linker,lifetimes=False)
+  d=link('promoted-ordinary',oc,op,True,lifetimes=False)
+  harness='''extern unsigned long root(unsigned long *,unsigned long,unsigned long,unsigned long);
+int main(void){for(unsigned long i=0;i<257;++i){unsigned long seed=i*18446744073709551557UL,old=i*37,value=old;
+unsigned long result=root(&value,seed+1,seed+2,seed+3);
+if(result!=old+(seed+1)+(seed+2)+(seed+3)||value!=old+1)return 1;}return 0;}
+'''
+  (d/'oracle.c').write_text(harness);(a.out/'promoted-ordinary'/'oracle.c').write_text(harness)
+  run(['clang-18','-O2','-Wno-override-module',d/'linked.bc',d/'oracle.c','-o',d/'native']);run([d/'native']);pairs+=257
+  link('promoted-ordinary-missing-transport',oc.replace(' !ebpfos.source.transport-abi !1102',''),op,False)
+  link('promoted-ordinary-arbitrary-pointer-bits',oc.replace('store i64 %word0','store i64 %a1'),op,False)
+  link('promoted-ordinary-conflicting-source',oc,op.replace('!13 = !{!1100}','!13 = !{!11}'),False)
   for pure in [True,False]:
    caller,provider,chosen=sources(3,None,[0,2],64,pure=pure)
    if not pure:

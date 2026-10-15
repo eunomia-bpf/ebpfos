@@ -5,11 +5,32 @@
 // into a pointer. Ordinary typed provider contracts and verification remain.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
+#include "transport_abi.h"
 namespace component_link::compiled_import {
 struct PacketImport {
  SmallVector<unsigned,5> registers,indices,widths;
  SmallVector<std::string,5> flags;
 };
+// Index packets with the complete argument transport, not a C record's
+// pre-promotion parameter count. Neither source signature may disappear.
+// Legacy units retain the existing proof when no paired transport exists.
+static DISubroutineType *packetInputSignature(const Function &old,const Function &provider) {
+ DISubroutineType *logical[2];unsigned index=0;
+ for(auto *function:{&old,&provider}) {
+  auto *record=function->getMetadata("ebpfos.source.value-abi");
+  auto *signature=record && record->getNumOperands()==1 ?
+    dyn_cast_or_null<DISubroutineType>(record->getOperand(0)):nullptr;
+  if(!signature || !signature->getTypeArray().size())return nullptr;
+  logical[index++]=signature;
+ }
+ auto *a=component_link::argumentTransport(old),*b=component_link::argumentTransport(provider);
+ if(a && b) {
+  std::set<std::pair<DIType *,DIType *>> compared;
+  if(!a->getTypeArray().size() || !component_link::sameSourceType(a,b,compared))return nullptr;
+  return b;
+ }
+ return logical[0]->getTypeArray().size()==logical[1]->getTypeArray().size() ? logical[1]:nullptr;
+}
 static bool packetLayout(const Function &old,unsigned count,PacketImport &plan) {
  auto attr=old.getFnAttribute("ebpfos.scalar-tail");
  if(old.isVarArg())return false;
@@ -132,12 +153,8 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
   if(old.getAttributes().getRetAttrs().getAttribute(kind)!=provider.getAttributes().getRetAttrs().getAttribute(kind))return nullptr;
  // Both complete original signatures must be retained. Comparing only opaque
  // physical pointers, or changing the packet attribute, is never sufficient.
- for(const Function *function:{static_cast<const Function *>(&old),&provider}){
-  auto *original=function->getMetadata("ebpfos.source.value-abi");
-  if(!original || original->getNumOperands()!=1)return nullptr;
-  auto *signature=dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
-  if(!signature || signature->getTypeArray().size()!=provider.arg_size()+1)return nullptr;
- }
+ auto *signature=packetInputSignature(old,provider);
+ if(!signature || signature->getTypeArray().size()!=provider.arg_size()+1)return nullptr;
  for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.symbol.results","ebpfos.varargs"})
   if(old.getFnAttribute(key)!=provider.getFnAttribute(key))return nullptr;
  std::set<std::pair<DIType *,DIType *>> types;
@@ -170,6 +187,7 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
    DISubprogram::SPFlagZero,nullptr,scope->getTemplateParams(),scope->getDeclaration(),nullptr,
    scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName()));
  entry->setMetadata("ebpfos.source.value-abi",provider.getMetadata("ebpfos.source.value-abi"));
+ entry->setMetadata("ebpfos.source.transport-abi",provider.getMetadata("ebpfos.source.transport-abi"));
  for(auto &proof:proofs){
   auto *call=proof.call;IRBuilder<> builder(call);SmallVector<Value *,5> args(provider.arg_size(),nullptr);
   SmallVector<AttributeSet,5> attrs(provider.arg_size());
@@ -253,15 +271,8 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
     old.getReturnType()!=provider.getReturnType() || provider.arg_size()>5 ||
     old.getParent()->getDataLayout().getPointerSizeInBits()!=64 ||
     old.getSection()==".ksyms" || old.hasFnAttribute(Attribute::AllocSize))return nullptr;
- unsigned count=0;
- for(const Function *function:{static_cast<const Function *>(&old),&provider}){
-  auto *original=function->getMetadata("ebpfos.source.value-abi");
-  if(!original || original->getNumOperands()!=1)return nullptr;
-  auto *signature=dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
-  if(!signature || signature->getTypeArray().size()==0)return nullptr;
-  unsigned arguments=signature->getTypeArray().size()-1;
-  if(function==&old)count=arguments;else if(count!=arguments)return nullptr;
- }
+ auto *signature=packetInputSignature(old,provider);if(!signature)return nullptr;
+ unsigned count=signature->getTypeArray().size()-1;
  for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.symbol.results","ebpfos.varargs"})
   if(old.getFnAttribute(key)!=provider.getFnAttribute(key))return nullptr;
  for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
@@ -271,7 +282,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
  PacketImport from,to;
  if(!packetLayout(old,count,from) || !packetLayout(provider,count,to) || to.indices.empty())return nullptr;
  SmallVector<bool,8> pointers(count,false);
- auto sourceTypes=logicalSignature(provider)->getTypeArray();
+ auto sourceTypes=signature->getTypeArray();
  for(unsigned i=0;i<count;++i){
   DIType *type=dyn_cast_or_null<DIType>(sourceTypes[i+1]);
   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)){
@@ -328,6 +339,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
    DISubprogram::SPFlagZero,nullptr,scope->getTemplateParams(),scope->getDeclaration(),nullptr,
    scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName()));
  entry->setMetadata("ebpfos.source.value-abi",provider.getMetadata("ebpfos.source.value-abi"));
+ entry->setMetadata("ebpfos.source.transport-abi",provider.getMetadata("ebpfos.source.transport-abi"));
  for(auto &proof:proofs){
   auto *call=proof.call;IRBuilder<> builder(call);
   auto scalar=[&](unsigned index,Type *type)->Value *{

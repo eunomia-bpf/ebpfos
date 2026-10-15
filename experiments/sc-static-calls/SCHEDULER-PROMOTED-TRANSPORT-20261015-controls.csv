@@ -1,0 +1,97 @@
+case,accepted,diagnostic
+3-32-0-previous,1,repacked_packet_import provider calls=1
+3-32-0,1,repacked_packet_import provider calls=1
+3-32-1-previous,1,repacked_packet_import provider calls=1
+3-32-1,1,repacked_packet_import provider calls=1
+3-32-2-previous,1,repacked_packet_import provider calls=1
+3-32-2,1,repacked_packet_import provider calls=1
+3-32-3-previous,1,repacked_packet_import provider calls=1
+3-32-3,1,repacked_packet_import provider calls=1
+3-32-4-previous,1,repacked_packet_import provider calls=1
+3-32-4,1,repacked_packet_import provider calls=1
+3-64-0-previous,1,repacked_packet_import provider calls=1
+3-64-0,1,repacked_packet_import provider calls=1
+3-64-1-previous,1,repacked_packet_import provider calls=1
+3-64-1,1,repacked_packet_import provider calls=1
+3-64-2-previous,1,repacked_packet_import provider calls=1
+3-64-2,1,repacked_packet_import provider calls=1
+3-64-3-previous,1,repacked_packet_import provider calls=1
+3-64-3,1,repacked_packet_import provider calls=1
+3-64-4-previous,1,repacked_packet_import provider calls=1
+3-64-4,1,repacked_packet_import provider calls=1
+4-32-0-previous,1,repacked_packet_import provider calls=1
+4-32-0,1,repacked_packet_import provider calls=1
+4-32-1-previous,1,repacked_packet_import provider calls=1
+4-32-1,1,repacked_packet_import provider calls=1
+4-32-2-previous,1,repacked_packet_import provider calls=1
+4-32-2,1,repacked_packet_import provider calls=1
+4-32-3-previous,1,repacked_packet_import provider calls=1
+4-32-3,1,repacked_packet_import provider calls=1
+4-32-4-previous,1,repacked_packet_import provider calls=1
+4-32-4,1,repacked_packet_import provider calls=1
+4-64-0-previous,1,repacked_packet_import provider calls=1
+4-64-0,1,repacked_packet_import provider calls=1
+4-64-1-previous,1,repacked_packet_import provider calls=1
+4-64-1,1,repacked_packet_import provider calls=1
+4-64-2-previous,1,repacked_packet_import provider calls=1
+4-64-2,1,repacked_packet_import provider calls=1
+4-64-3-previous,1,repacked_packet_import provider calls=1
+4-64-3,1,repacked_packet_import provider calls=1
+4-64-4-previous,1,repacked_packet_import provider calls=1
+4-64-4,1,repacked_packet_import provider calls=1
+5-32-0-previous,1,repacked_packet_import provider calls=1
+5-32-0,1,repacked_packet_import provider calls=1
+5-32-1-previous,1,repacked_packet_import provider calls=1
+5-32-1,1,repacked_packet_import provider calls=1
+5-32-2-previous,1,repacked_packet_import provider calls=1
+5-32-2,1,repacked_packet_import provider calls=1
+5-32-3-previous,1,repacked_packet_import provider calls=1
+5-32-3,1,repacked_packet_import provider calls=1
+5-32-4-previous,1,repacked_packet_import provider calls=1
+5-32-4,1,repacked_packet_import provider calls=1
+5-64-0-previous,1,repacked_packet_import provider calls=1
+5-64-0,1,repacked_packet_import provider calls=1
+5-64-1-previous,1,repacked_packet_import provider calls=1
+5-64-1,1,repacked_packet_import provider calls=1
+5-64-2-previous,1,repacked_packet_import provider calls=1
+5-64-2,1,repacked_packet_import provider calls=1
+5-64-3-previous,1,repacked_packet_import provider calls=1
+5-64-3,1,repacked_packet_import provider calls=1
+5-64-4-previous,1,repacked_packet_import provider calls=1
+5-64-4,1,repacked_packet_import provider calls=1
+promoted-slot-count-previous,0,component unit ABI mismatch: provider
+promoted-slot-count,1,repacked_packet_import provider calls=1
+promoted-no-transport,0,component unit ABI mismatch: provider
+promoted-one-sided-transport,0,component unit ABI mismatch: provider
+promoted-wrong-slot-count,0,component unit ABI mismatch: provider
+promoted-logical-type-conflict,0,component unit ABI mismatch: provider
+promoted-same-width-pointee-conflict,0,component unit ABI mismatch: provider
+promoted-arbitrary-pointer-bits,0,component unit ABI mismatch: provider
+promoted-ordinary-previous,0,component unit ABI mismatch: provider
+promoted-ordinary,1,restored_packet_import provider calls=1
+promoted-ordinary-missing-transport,0,component unit ABI mismatch: provider
+promoted-ordinary-arbitrary-pointer-bits,0,component unit ABI mismatch: provider
+promoted-ordinary-conflicting-source,0,component unit ABI mismatch: provider
+pure-packet-memory-effects,1,repacked_packet_import provider calls=1
+two-call-packet-lifetimes,1,repacked_packet_import provider calls=2
+indexed-allocation-contract,0,component unit ABI mismatch: provider
+reverse-unit-order,1,repacked_packet_import zz_provider calls=1
+arbitrary-pointer-bits,0,component unit ABI mismatch: provider
+pointer-arithmetic,0,component unit ABI mismatch: provider
+packet-capture,0,component unit ABI mismatch: provider
+volatile-store,0,component unit ABI mismatch: provider
+duplicate-store,0,component unit ABI mismatch: provider
+missing-store,0,component unit ABI mismatch: provider
+address-escape,0,component unit ABI mismatch: provider
+operand-bundle,0,component unit ABI mismatch: provider
+missing-source,0,component unit ABI mismatch: provider
+bad-slot,0,component unit ABI mismatch: provider
+changed-width,0,component unit ABI mismatch: provider
+changed-flags,0,component unit ABI mismatch: provider
+changed-source-layout,0,component unit ABI mismatch: provider
+address-word-in-scalar-register,0,component unit ABI mismatch: provider
+ordinary-mode,0,component unit ABI mismatch: provider
+pointer-word-mistaken-for-field,0,component unit ABI mismatch: provider
+missing-pointer-word-type,0,component unit ABI mismatch: provider
+old-call-descriptor-conflict,0,component unit ABI mismatch: provider
+unproved-promoted-slot,0,component unit ABI mismatch: provider

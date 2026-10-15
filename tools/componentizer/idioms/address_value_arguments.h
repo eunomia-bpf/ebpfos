@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../component_link/parameter_debug.h"
+#include "../component_link/transport_abi.h"
 #include "../debug_linkage.h"
 #include "readonly_source_types.h"
 #include "numeric_address_uses.h"
@@ -766,6 +767,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     };
     for (Argument &argument : old->args())
       types.push_back(is_contained(selected, argument.getArgNo()) ? Type::getInt64Ty(module.getContext()) : argument.getType());
+    component_link::retainArgumentTransport(*old);
     auto *next = Function::Create(FunctionType::get(result, types, false), old->getLinkage(),
         old->getAddressSpace(), "", &module);
     next->copyAttributesFrom(old); next->setAttributes(reducedAttributes(old->getAttributes()));
@@ -775,6 +777,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     if (!readers.empty()) next->setMemoryEffects(MemoryEffects::unknown());
     next->setMetadata("ebpfos.source.value-abi", old->getMetadata("ebpfos.source.value-abi") ?
         old->getMetadata("ebpfos.source.value-abi") : MDNode::get(module.getContext(), {scope->getType()}));
+    next->setMetadata("ebpfos.source.transport-abi",old->getMetadata("ebpfos.source.transport-abi"));
     next->takeName(old); next->splice(next->begin(), old);
     for (Argument &argument : old->args()) {
       auto *replacement = next->getArg(argument.getArgNo()); replacement->takeName(&argument);

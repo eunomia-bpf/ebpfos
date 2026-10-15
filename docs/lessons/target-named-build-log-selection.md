@@ -27,3 +27,13 @@ the JSON command/return-code header is followed by text diagnostics. Reading
 that first line and preserving the remaining text recovers the actual importer
 counts. The failed host read and corrected record are retained compressed;
 neither launches a compiler or guest or changes a verdict.
+
+
+The [scheduler transport replay/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROMOTED-TRANSPORT-20261015.md)
+repeats the same artifact-role trap: decoded WK `build/loop-counts.so.gz` is
+a 1,149-byte command log, not ELF. The saved readback records its first JSON
+line and hash; the exact plugin is recovered from the recipe's output CAS
+hash instead. All16 recovered plugins have their recorded binary hashes.
+The failed selection and final scoped replay remain in
+`results/sc-promoted-joins-20261015/evidence.tar.gz`; no guest execution follows
+from these preparation records.

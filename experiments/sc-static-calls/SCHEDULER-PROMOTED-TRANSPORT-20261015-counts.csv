@@ -1,0 +1,10 @@
+metric,before,after,scope
+component_join_failures,12,0,complete latest normalized P/SC scheduler ABI group; actual WK205136 inputs
+joined_llvm_roots,0,12,LLVM verify; not BPF code generation or admission
+unchanged_original_unit_bodies,54,54,llvm-diff entire units
+lost_original_unit_bodies,0,0,54 selected actual WK units
+adapter_controls,0,96,generic host/LLVM suite
+host_result_pairs,0,8738,generic host differential oracle; not KVM
+new_kfunc_bindings,0,0,compiled-private join only
+new_admissions,unmeasured,unmeasured,WK next run
+new_closures,unmeasured,unmeasured,WK next run

@@ -1,0 +1,13 @@
+root,symbol,calls,scope
+dequeue_entities,entity_lag,2,call-site instances in this root dependency join; roots overlap
+dequeue_task_fair,entity_lag,2,call-site instances in this root dependency join; roots overlap
+enqueue_task_fair,entity_lag,1,call-site instances in this root dependency join; roots overlap
+fair_server_init,entity_lag,2,call-site instances in this root dependency join; roots overlap
+fair_server_pick_task,entity_lag,2,call-site instances in this root dependency join; roots overlap
+pick_next_entity,entity_lag,2,call-site instances in this root dependency join; roots overlap
+pick_next_task_fair,entity_lag,2,call-site instances in this root dependency join; roots overlap
+pick_task_fair,entity_lag,2,call-site instances in this root dependency join; roots overlap
+requeue_delayed_entity,entity_lag,1,call-site instances in this root dependency join; roots overlap
+reweight_task_fair,entity_lag,1,call-site instances in this root dependency join; roots overlap
+task_dead_fair,entity_lag,2,call-site instances in this root dependency join; roots overlap
+wakeup_preempt_fair,entity_lag,2,call-site instances in this root dependency join; roots overlap
