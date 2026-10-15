@@ -303,7 +303,7 @@ static unsigned originalGlobalType(GlobalVariable &global,const ebpfos::BTF &ima
       global.isExternallyInitialized() || global.getAddressSpace())return 0;
   auto ids=image.find(BTF_KIND_VAR,global.getName());
   if (ids.size()==1)
-    return storageLayout(global.getValueType(),image.type(ids.front())->type,image,layout) ?
+    return StorageTypes && x86_effects::matchesStorage(*StorageTypes,global.getValueType(),image.type(ids.front())->type) ?
         image.strip(image.type(ids.front())->type):0;
   // An ambiguous existing VAR is not a missing VAR.
   if (!ids.empty())return 0;

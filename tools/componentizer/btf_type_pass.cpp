@@ -53,6 +53,7 @@
 #include "native_set/read_globals.h"
 #include "native_set/global_declarations.h"
 #include "native_set/object_arguments.h"
+#include "native_set/global_object_uses.h"
 #include "native_set/global_identities.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -158,6 +159,7 @@ struct NativeGlobalReads : PassInfoMixin<NativeGlobalReads> {
     unsigned count=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned arguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
+    arguments+=ebpfos::native_set::importGlobalNativeObjects(module,types,path);
     outs()<<json::Value(json::Object{{"native_global_scalar_reads",count},
         {"native_global_object_arguments",arguments}})<<'\n';
     return count || arguments ? PreservedAnalyses::none() : PreservedAnalyses::all();
@@ -1843,6 +1845,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     globalReads+=ebpfos::native_set::importGlobalScalarReads(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
     unsigned globalArguments=ebpfos::native_set::importGlobalObjectArguments(module,types);
+    globalArguments+=ebpfos::native_set::importGlobalNativeObjects(module,types,path);
     changed |= globalReads!=0 || globalArguments!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);

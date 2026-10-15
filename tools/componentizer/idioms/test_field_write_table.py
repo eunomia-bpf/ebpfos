@@ -97,10 +97,13 @@ def main():
     wanted={'scalar':('0','8','value'),'partial':('0','2','value'),
             'array_constant':('12','4','cells[1]'),'nested':('16','4','inner.count'),
             'volatile_write':('0','8','value'),'atomic_write':('0','8','value'),
-            'compare_write':('0','8','value'),'loaded_write':('0','8','value'),'two_hops':('0','8','value'),'signed_shape':None}
+            'compare_write':('0','8','value'),'loaded_write':('0','8','value'),'two_hops':('0','8','value'),
+            'signed_shape':('0','8','value'),'missing':('0','8','value')}
     wanted.update({name:('0','8','value') for name in ('asm_xadd64','asm_cmpxchg64','asm_local_xadd64')})
     wanted.update({name:('16','4','inner.count') for name in ('asm_xadd32','asm_cmpxchg32')})
-    assert {row['function'] for row in table}==set(wanted)-{'signed_shape'},table
+    # Source record writes remain valid with a narrower scalar formal or
+    # no native FUNC. Native entry ABI compatibility is checked separately.
+    assert {row['function'] for row in table}==set(wanted),table
     for name,expected in wanted.items():
         if expected is None:continue
         fields=[r for r in byname[name] if r['status']=='field']
@@ -116,8 +119,7 @@ def main():
                        'padding_write':'padding_or_crosses_member','outside_write':'outside_type',
                        'negative_write':'negative_offset','dynamic_write':'dynamic_offset',
                        'wide_write':'crosses_element','pointer_bits':'pointer_field','erased_write':'unproved_instruction_pointer',
-                       'global_external':'missing_or_external_global',
-                       'signed_shape':'missing_or_changed_prototype','missing':'missing_or_changed_prototype'}.items():
+                       'global_external':'missing_or_external_global'}.items():
         assert byname[name][0]['status']=='unresolved' and byname[name][0]['field_or_reason']==reason,(name,byname[name])
     for name in ('global_write','global_atomic'):
         assert byname[name][0]['status']=='global' and byname[name][0]['field_or_reason']=='value',byname[name]
