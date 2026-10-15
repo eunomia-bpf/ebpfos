@@ -26,4 +26,4 @@ Raw `results/u-native-members-20261015/` retains full frozen compiler/source clo
 
 The complete phase and the borrowed measured image/boot are compressed in `results/u-native-members-20261015/build.tar.gz`, SHA256 `074d7dbb37bba32cfa597c49b5c33cc22985ba577460287d2f79f0a3d17cd96f`. All3789 members were reopened and checked against their content/symlink manifest. The owned phase contains130272085 regular bytes. [Archive receipt](archive.csv).
 
-After result `a91e8a6e8` was pushed, all 3789 archive members and 3787 live build members were verified again. The complete phase directory is deleted (130272085 regular bytes); both retained images pass their unchanged hash checks before and after deletion. Raw evidence and borrowed files remain untouched. [Retirement receipt](retirement.csv).
+After result `a91e8a6e8` was pushed, all 3789 archive members and 3787 live build members were verified again. The complete phase directory is deleted (130272085 regular bytes); the sole retained image passes its unchanged hash check before and after deletion. Raw evidence and borrowed files remain untouched. [Retirement receipt](retirement.csv).
