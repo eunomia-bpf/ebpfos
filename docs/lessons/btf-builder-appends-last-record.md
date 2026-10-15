@@ -35,3 +35,13 @@ Raw BTF carries no pointer-size header; libbpf's
 [size inference](../../kernel/tools/lib/bpf/btf.c:805) uses a native long
 integer. Retaining `unsigned long` makes both paired 16-control runs pass.
 The two failed logs and incomplete BTF files remain in the compressed evidence.
+
+
+The [October15 CPU-input controls/CSV](../../experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md)
+append a FUNC to an already indexed test BTF and initially miss that formal's
+prototype. Adding its actual FUNC ID to the test name index restores the same
+lookup a fresh parse would create. An unrelated eight-byte union also cannot
+serve as the forty-byte input's enclosing overlay; the corrected union contains
+that actual input. Both failed controls and the final28 passing checks remain
+in `results/sc-immutable-domains-20261015/evidence.tar.gz`; neither failure is
+a verifier result or a reason to relax the product's source-contract checks.

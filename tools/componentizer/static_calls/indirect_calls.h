@@ -465,6 +465,12 @@ struct IndirectAnalysis {
       if(root && offset>=0 && !dataSpan(root,offset,1))return;
       erasedCodeObjects.insert(cpu->object);return;
     }
+    if(auto *input=a.currentCpuInput(base)) {
+      // A source code value carried through integer/void storage protects
+      // both this selection and its original dynamic input. No nominal
+      // scalar member may hide that transport on a later CPU selection.
+      erasedCodeObjects.insert(input);erasedCodeObjects.insert(base);return;
+    }
     unsigned root=a.objectType(base);
     if(root && offset>=0 && !dataSpan(root,offset,1))return;
     if(isa<GlobalVariable>(base) || isa<AllocaInst>(base))erasedCodeObjects.insert(base);
@@ -1625,6 +1631,19 @@ struct IndirectAnalysis {
       return !__builtin_add_overflow(offset,projected->second,&shifted) &&
         visitSpanDomains(projected->first,bytes,shifted,use,visit);
     }
+    if(auto *input=a.currentCpuInput(base)) {
+      unsigned parent=a.objectType(input);
+      for(auto &view:a.sourceViews[base])if(spanViewApplies(view,use)) {
+        // A declaration of an actual embedded child describes that child,
+        // not a smaller allocation for accesses to its known parent. The
+        // original input's complete domains are still checked below.
+        if(a.embeddedRecord(parent,view.record,view.offset))continue;
+        int64_t delta;
+        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+           !visit(view.record,delta,bytes))return false;
+      }
+      return visitSpanDomains(input,bytes,offset,use,visit);
+    }
     if(auto cpu=a.currentCpuSource(base)) {
       if(__builtin_add_overflow(offset,cpu->offset,&offset))return false;
       base=cpu->object;
@@ -2073,6 +2092,16 @@ struct IndirectAnalysis {
             delta>=0 && dataSpan(view.record,delta,bytes);
         }
       if(effectView && !*effectView)return false;
+    }
+    if(auto *input=a.currentCpuInput(base)) {
+      unsigned parent=a.objectType(input);
+      for(auto &view:ordinaryViews)if(spanViewApplies(view,use)) {
+        if(a.embeddedRecord(parent,view.record,view.offset))continue;
+        int64_t delta;
+        if(__builtin_sub_overflow(offset,view.offset,&delta) || delta<0 ||
+           !dataSpan(view.record,delta,bytes))return false;
+      }
+      return nonCodeSpan(input,bytes,offset,use);
     }
     if(auto cpu=a.currentCpuSource(base)) {
       if(erasedCodeObjects.count(cpu->object) || __builtin_add_overflow(offset,cpu->offset,&offset))return false;

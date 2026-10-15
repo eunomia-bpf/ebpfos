@@ -364,3 +364,17 @@ index source BTF. Twenty-two controls preserve callback overlays, erased
 initializers, missing bindings and extents. Across463 bodies, one writer loses
 its last unresolved ordinary store; target sets and admission remain open.
 Raw: `results/sc-integer-origins-20261015/evidence.tar.gz`.
+
+
+### Dynamic current-CPU input domains, 2026-10-15
+
+The [SC complete writer/reader comparison/CSV](../../experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md)
+retains BTF-qualified per-CPU inputs under the existing exact GS selector,
+rechecking their original spans and selected-address declarations. A draft
+turns one allocator store unknown because a real four-byte spinlock child is
+mistaken for the complete per-CPU allocation. Checking its actual embedding
+keeps the parent domain without dropping callback overlays or erased code.
+Twenty-eight controls and all463 source bodies pass; eight stores improve,
+with no classification losses and no admission/execution credit. The complete
+123-root immutable-receiver check has zero closed candidates; that rule is
+withheld. Raw: `results/sc-immutable-domains-20261015/evidence.tar.gz`.

@@ -2326,6 +2326,75 @@ int main(int argc,char **argv) {
      !cpuWrite(plainData).writes || !cpuWrite(rcuData).writes || !cpuWrite(cpuMixed).writes ||
      !cpuWrite(cpuMissing).writes || !cpuWrite(cpuNullable).writes || !cpuWrite(cpuChanged).writes ||
      !cpuWrite(foreignCast).writes || recovered.perCpuAddress(foreignCast))return 1;
+  {
+    // The exact current-CPU selector preserves a qualified input's storage
+    // obligations. Recheck the actual input and every declaration on the
+    // selected address; the selector supplies no new bounds or permission.
+    auto *selected=rebase(cpuData,currentOffset);
+    auto *selectedCode=rebase(cpuCallbacks,currentOffset);
+    unsigned checks=0;
+    auto require=[&](bool ok) {++checks;if(!ok)report_fatal_error(Twine("current CPU input domains check ")+Twine(checks));};
+    require(recovered.objectType(selected)!=0);
+    require(recovered.objectType(selected)==recovered.objectType(cpuData));
+    require(spans.nonCodeSpan(selected,40));
+    require(!spans.nonCodeSpan(selected,41));
+    require(!spans.nonCodeSpan(selected,1,-1));
+    require(spans.nonCodeSpan(selectedCode,40));
+    require(!spans.nonCodeSpan(selectedCode,1,40));
+    require(!spans.nonCodeSpan(selectedCode,8,36));
+    require(!recovered.objectType(rebase(plainData,currentOffset)));
+    require(!recovered.objectType(rebase(rcuData,currentOffset)));
+    require(!recovered.objectType(rebase(cpuData,
+      cpuOffsetRead("movq %fs:$1, $0",cpuOffset))));
+    require(!recovered.objectType(rebase(cpuData,machineReads.CreateZExt(condition,builder.getInt64Ty()))));
+    require(!recovered.objectType(rebase(cpuChanged,currentOffset)));
+    require(!recovered.objectType(rebase(machineReads.CreateFreeze(cpuData),currentOffset)));
+    recovered.sourceViews[selected].push_back({selected,0,unsigned(overlap),{cast<Instruction>(selected)}});
+    require(!spans.nonCodeSpan(selected,1,0,exit->getTerminator()));
+    require(!spans.visitSpanDomains(selected,1,0,exit->getTerminator(),
+      [&](unsigned type,int64_t at,uint64_t width){return at>=0 && spans.dataSpan(type,at,width);}));
+    recovered.sourceViews[selected].clear();
+    recovered.effectSourceViews[selected].push_back({selected,0,unsigned(overlap),{cast<Instruction>(selected)}});
+    require(!spans.nonCodeSpan(selected,1,0,exit->getTerminator()));recovered.effectSourceViews[selected].clear();
+    recovered.sourceViews[selectedCode].push_back({selectedCode,0,unsigned(data),{cast<Instruction>(selectedCode)}});
+    require(spans.nonCodeSpan(selectedCode,8,48,exit->getTerminator()));
+    require(spans.visitSpanDomains(selectedCode,8,48,exit->getTerminator(),
+      [&](unsigned type,int64_t at,uint64_t width){return at>=0 && spans.dataSpan(type,at,width);}));
+    require(!spans.nonCodeSpan(selectedCode,1,40,exit->getTerminator()));
+    recovered.sourceViews[selectedCode].clear();
+    auto *literal=builder.CreatePtrToInt(firstCallback,builder.getInt64Ty());
+    auto *transport=machineReads.CreateStore(literal,selected);
+    IndirectAnalysis erased(recovered);
+    require(!erased.nonCodeSpan(selected,8));
+    require(!erased.nonCodeSpan(cpuData,8));
+    require(!erased.nonCodeSpan(rebase(cpuData,currentOffset),8));
+    transport->eraseFromParent();
+    int inputProto=btf__add_func_proto(types.data,0);
+    if(inputProto<0 || btf__add_func_param(types.data,"state",cpuPointer)<0)return 2;
+    int inputFunc=btf__add_func(types.data,"qualified_cpu_input_controls",BTF_FUNC_STATIC,inputProto);
+    if(inputFunc<0)return 2;
+    // This control extends an already parsed test graph. Keep its name
+    // index consistent with the added FUNC, as parsing the graph would.
+    types.index[{BTF_KIND_FUNC,"qualified_cpu_input_controls"}].push_back(inputFunc);
+    auto *inputOwner=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false),
+      GlobalValue::InternalLinkage,"qualified_cpu_input_controls",*module);
+    IRBuilder<> inputBody(BasicBlock::Create(context,"entry",inputOwner));
+    auto *inputOffset=cast<CallInst>(currentOffset->clone());inputBody.Insert(inputOffset);
+    auto *inputBits=inputBody.CreatePtrToInt(inputOwner->getArg(0),builder.getInt64Ty());
+    auto *inputSelected=inputBody.CreateIntToPtr(inputBody.CreateAdd(inputOffset,inputBits),builder.getPtrTy());
+    auto *inputUse=inputBody.CreateRetVoid();
+    require(recovered.objectType(inputSelected)==unsigned(data));
+    require(spans.nonCodeSpan(inputSelected,40,0,inputUse));
+    require(!spans.nonCodeSpan(inputSelected,41,0,inputUse));
+    int inputOverlay=btf__add_union(types.data,"qualified_cpu_input_overlay",40);
+    if(inputOverlay<0 || btf__add_field(types.data,"data",data,0,0)<0 ||
+       btf__add_field(types.data,"run",code,0,0)<0)return 2;
+    recovered.sourceViews[inputOwner->getArg(0)].push_back({inputOwner->getArg(0),0,unsigned(inputOverlay),{inputOffset}});
+    require(!spans.nonCodeSpan(inputSelected,1,0,inputUse));
+    recovered.sourceViews[inputOwner->getArg(0)].clear();
+    require(!verifyFunction(*inputOwner,&errs()));
+    outs()<<"Current-CPU input storage/type/bounds/overlay/erased-code controls: "<<checks<<" pass\n";
+  }
   auto *clearRecords=cast<MemSetInst>(builder.CreateMemSet(recordArray,builder.getInt8(0),168,MaybeAlign()));
   auto *clearSlot=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),8,MaybeAlign()));
   auto *clearPartial=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),4,MaybeAlign()));

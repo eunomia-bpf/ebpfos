@@ -824,6 +824,27 @@ struct Analysis {
     }
     return std::nullopt;
   }
+  Value *currentCpuInput(Value *value) {
+    // The original input remains the source storage domain. An exact GS
+    // selector changes its CPU instance, not its type or access extent.
+    if(m.getDataLayout().getPointerSizeInBits(0)!=64)return nullptr;
+    auto *cast=dyn_cast<IntToPtrInst>(value);
+    if(!cast || cast->getType()->getPointerAddressSpace() ||
+       !cast->getOperand(0)->getType()->isIntegerTy(64))return nullptr;
+    auto *sum=dyn_cast<Operator>(cast->getOperand(0));
+    if(!sum || sum->getOpcode()!=Instruction::Add)return nullptr;
+    for(unsigned index=0;index<2;++index) {
+      if(!x86_effects::currentCpuOffset(sum->getOperand(index),m,cpuOffsetInstructions))continue;
+      auto *bits=dyn_cast<Operator>(sum->getOperand(1-index));
+      if(!bits || bits->getOpcode()!=Instruction::PtrToInt || !bits->getType()->isIntegerTy(64))continue;
+      auto *input=bits->getOperand(0);
+      // Definitions retain the stronger template/layout rule above. Dynamic
+      // inputs require the source BTF per-CPU pointer qualifier; unknown
+      // integer offsets, unqualified pointers and casts provide no domain.
+      if((isa<Argument>(input) || isa<LoadInst>(input)) && perCpuAddress(input))return input;
+    }
+    return nullptr;
+  }
   // A finite address selection may name several native pointer fields with
   // one pointee type. Preserve that type without choosing a field or its
   // callback producers. Check every literal offset; unknown indices, scalar
@@ -877,6 +898,7 @@ struct Analysis {
     v=v->stripPointerCasts();
     if(auto cpu=currentCpuSource(v,depth);cpu && !cpu->offset)
       return objectType(cpu->object,depth+1);
+    if(auto *input=currentCpuInput(v))return objectType(input,depth+1);
     if(auto *cast=dyn_cast<IntToPtrInst>(v))
       if(!cast->getType()->getPointerAddressSpace() && cast->getOperand(0)->getType()->isIntegerTy(
            m.getDataLayout().getPointerSizeInBits(0)))
