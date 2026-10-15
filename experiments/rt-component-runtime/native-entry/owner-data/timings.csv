@@ -1,0 +1,5 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+candidate_load,compiled,5,1213740,40493490,52740670
+candidate_inverse,compiled,3,23940,25010,26630
+six_original_native_owner_cases,native,8,39430,40865.0,316450
+six_original_native_owner_cases,compiled,8,40540,45005.0,116070

@@ -115,3 +115,10 @@ The [seventh group](tracefs-README.md) replaces original tracefs_d_revalidate th
 The [eventfs lifetime follow-up](tracefs-lifecycle-README.md) and [analysis/CSVs](tracefs-lifecycle-analysis.md) exercise actual freed-bit rejections after retaining real event directories and files across eight switches, then deleting and recreating their names. Both versions match native Linux; coverage remains sixteen original entries in seven groups.
 
 The [timestamp component](timestamp-README.md) and [analysis/CSVs](timestamp-analysis.md) add the original two-field normalizer through real ramfs updates, guest timekeeping calls and BusyBox. Its source-derived write authority is installed before verification; eight held-call switches retain seven preceding groups.
+
+[Containing-object refusal and prepared-program reversal](owner-README.md)
+checks the next original tracefs state writer at its actual entry. Both
+candidates refuse the unproven enclosing-type read; compiled C reverses an
+accepted program prefix, protects a later preparation from stale cleanup and
+leaves all eight active component journals unchanged. Existing seventeen
+entries still switch under BusyBox; no new original or layout change is counted.

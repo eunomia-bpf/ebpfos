@@ -1,0 +1,3 @@
+run,trial,index,expected_uid,expected_gid,actual_uid,actual_gid,retained_identity
+results/rt-busybox-owner-20261015-04,0,0,1000,1001,1000,1001,1
+results/rt-busybox-owner-20261015-04,0,1,1008,1001,1000,1001,1

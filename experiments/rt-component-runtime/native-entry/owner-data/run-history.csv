@@ -1,0 +1,7 @@
+run,stage,native_completed,compiled_completed,outcome
+results/rt-busybox-owner-20261015-01,host source ABI/header,0,0,unneeded ambiguous dentry fixture header; no KVM
+results/rt-busybox-owner-20261015-02,host source ABI/header,0,0,same ambiguous request without unneeded early assembly stage; requesting actual inode parameter resolves preparation
+results/rt-busybox-owner-20261015-03,native and compiled KVM,1,0,48 native ownership cases pass; actual writer rejects beyond inode at 520/8 after 151 instructions; not published
+results/rt-busybox-owner-20261015-04,native KVM,0,0,instance-directory UID expectation 1008 differs from actual file UID1000; no compiled guest or writer publication
+results/rt-busybox-owner-20261015-05,native and compiled KVM,1,1,two actual containing-object refusals; accepted prefix inverses; all eight existing groups switch and match native
+results/rt-owner-timestamp-regression-20261015-01,fresh preceding eight-group KVM pair,1,1,"95 timestamp,75 lifetime and424 inherited checks pass; source/authority comparison exact"

@@ -1,0 +1,2 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner,wk_run,native_btf_id,native_proto,parameter_type,parameter_bytes,source,reason
+set_tracefs_inode_owner,True,True,True,admitted,admitted,,,,,20261014T221552Z,57836,18893,inode,504,/var/tmp/sc-native-inline-cr4-20261012/image/fs/tracefs/inode.o,real tracefs caller; UID/GID state writer; no native dependency or registration; actual enclosing-object proof still required

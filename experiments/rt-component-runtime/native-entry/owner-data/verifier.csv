@@ -1,0 +1,9 @@
+implementation,program,verdict,processed,limit
+native,owner-native-verifier,admitted,23,1000000
+compiled,manager-verifier,admitted,3986,1000000
+compiled,owner-native-verifier,admitted,23,1000000
+compiled,owner-entry-v1-refused-verifier,refused,97,1000000
+compiled,owner-entry-v2-refused-verifier,refused,97,1000000
+compiled,owner-prefix-v1-verifier,admitted,5683,1000000
+compiled,owner-prefix-v2-verifier,admitted,5681,1000000
+compiled,owner-later-prefix-verifier,admitted,5683,1000000

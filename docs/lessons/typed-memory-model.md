@@ -599,3 +599,7 @@ preserved neighbors, and every scalar union alternative must exclude pointers.
 A zero-fill's destination authority does not waive pointer-value/nullability
 checks. Rcu_qs then exposes its maybe-NULL RCU-node argument; the store repair
 provides no lifetime or field-read promotion.
+
+## Actual tracefs entry needs its containing allocation, October15
+
+The [RT preparation differential/CSVs](../../experiments/rt-component-runtime/native-entry/owner-analysis.md) selects WK-admitted original set_tracefs_inode_owner. Its exact source authority covers inode UID/GID at offsets8/12, four bytes each, but the actual native BTF parameter describes only a504-byte inode. The original also reads tracefs_inode flags at520/8. The actual entry rejects that read after151 processed instructions with the initial hold diagnostic and97 in each final version without it. Keeping the original two writes and authority does not establish the enclosing allocation, its aliases or lifetime. No oversized parameter, pointer erasure, invented source guard or verifier relaxation is added. Compiled C instead reverses two accepted unpublished timestamp descriptors on that real refusal, rejects stale inverses and preserves eight active journals; seventeen existing originals still switch and match separate-native BusyBox results. The writer receives zero publication/execution credit. Raw attempts results/rt-busybox-owner-20261015-01/ through -05/ retain preparation and actual-entry failures; complete caller/containing-object proof remains open.

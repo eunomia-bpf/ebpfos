@@ -1,0 +1,9 @@
+stage,result,epoch,count,recovering,failure,cleanup_error,other_journals_unchanged
+empty-refusal,-13,1,0,0,-13,0,1
+prefix-v1,296,2,1,0,0,0,1
+prefix-v2,304,3,2,0,0,0,1
+stale-prefix-release,-116,3,2,0,0,0,1
+prefix-refusal,-13,4,0,0,-13,0,1
+later-prefix,312,5,1,0,0,0,1
+stale-later-release,-116,5,1,0,0,0,1
+later-release,0,6,0,0,0,0,1

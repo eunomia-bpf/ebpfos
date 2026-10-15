@@ -1,0 +1,3 @@
+prefix,descriptors,failure,batch_epoch,remaining,closed_by,observation
+two accepted originals,296;304,-13,4,0,compiled C,fcntl F_GETFD EBADF for both; control rc0
+later accepted original,312,0,6,0,compiled C,stale epoch3 refused; matching epoch5 closes; control rc0

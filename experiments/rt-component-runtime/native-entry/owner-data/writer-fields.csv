@@ -1,0 +1,5 @@
+function,btf_id,offset,size,object
+set_tracefs_inode_owner,47850,8,4,component17.o
+set_tracefs_inode_owner,47850,12,4,component17.o
+set_tracefs_inode_owner,47850,8,4,component18.o
+set_tracefs_inode_owner,47850,12,4,component18.o

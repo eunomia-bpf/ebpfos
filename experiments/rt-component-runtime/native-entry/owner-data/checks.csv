@@ -1,0 +1,84 @@
+check,passed
+native controller completed,1
+native 48 original-native ownership cases,1
+native actual native inheritance and override fields 0,1
+native actual native inheritance and override fields 1,1
+native actual native inheritance and override fields 2,1
+native actual native inheritance and override fields 3,1
+native actual native inheritance and override fields 4,1
+native actual native inheritance and override fields 5,1
+native actual native inheritance and override fields 6,1
+native actual native inheritance and override fields 7,1
+native original native execution labeled honestly,1
+compiled controller completed,1
+compiled 48 original-native ownership cases,1
+compiled actual native inheritance and override fields 0,1
+compiled actual native inheritance and override fields 1,1
+compiled actual native inheritance and override fields 2,1
+compiled actual native inheritance and override fields 3,1
+compiled actual native inheritance and override fields 4,1
+compiled actual native inheritance and override fields 5,1
+compiled actual native inheritance and override fields 6,1
+compiled actual native inheritance and override fields 7,1
+compiled original native execution labeled honestly,1
+unmodified native ownership preserved across candidate refusal,1
+BusyBox output with candidate absent 0,1
+BusyBox output with candidate absent 1,1
+BusyBox output with candidate absent 2,1
+BusyBox output with candidate absent 3,1
+BusyBox output with candidate absent 4,1
+BusyBox output with candidate absent 5,1
+BusyBox output with candidate absent 6,1
+BusyBox output with candidate absent 7,1
+eight actual preparation transitions,1
+compiled transition empty-refusal,1
+compiled transition prefix-v1,1
+compiled transition prefix-v2,1
+compiled transition stale-prefix-release,1
+compiled transition prefix-refusal,1
+compiled transition later-prefix,1
+compiled transition stale-later-release,1
+compiled transition later-release,1
+three valid preparations and stale-release readbacks,1
+three distinct program incarnations,1
+two actual rejected writer loads,1
+three accepted unpublished loads,1
+two delayed inverses reject,1
+one final successful inverse,1
+candidate policy never publishes or invokes a source entry,1
+source.bc unchanged from eight groups,1
+secondary-source.bc unchanged from eight groups,1
+allocator-source.bc unchanged from eight groups,1
+wait-source.bc unchanged from eight groups,1
+fault-source.bc unchanged from eight groups,1
+sigabi-source.bc unchanged from eight groups,1
+tracefs-source.bc unchanged from eight groups,1
+timestamp-source.bc unchanged from eight groups,1
+fields1.tsv unchanged from eight groups,1
+fields2.tsv unchanged from eight groups,1
+fields3.tsv unchanged from eight groups,1
+fields4.tsv unchanged from eight groups,1
+fields5.tsv unchanged from eight groups,1
+fields6.tsv unchanged from eight groups,1
+fields7.tsv unchanged from eight groups,1
+fields8.tsv unchanged from eight groups,1
+fields9.tsv unchanged from eight groups,1
+fields10.tsv unchanged from eight groups,1
+fields11.tsv unchanged from eight groups,1
+fields12.tsv unchanged from eight groups,1
+fields13.tsv unchanged from eight groups,1
+fields14.tsv unchanged from eight groups,1
+fields15.tsv unchanged from eight groups,1
+fields16.tsv unchanged from eight groups,1
+exact original write authority 17,1
+exact original write authority 18,1
+native owner-native-verifier checked unchanged budget,1
+compiled manager-verifier checked unchanged budget,1
+compiled owner-native-verifier checked unchanged budget,1
+compiled owner-entry-v1-refused-verifier checked unchanged budget,1
+owner-entry-v1-refused-verifier retains containing-type rejection,1
+compiled owner-entry-v2-refused-verifier checked unchanged budget,1
+owner-entry-v2-refused-verifier retains containing-type rejection,1
+compiled owner-prefix-v1-verifier checked unchanged budget,1
+compiled owner-prefix-v2-verifier checked unchanged budget,1
+compiled owner-later-prefix-verifier checked unchanged budget,1

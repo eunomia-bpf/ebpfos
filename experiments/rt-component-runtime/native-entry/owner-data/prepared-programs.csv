@@ -1,0 +1,7 @@
+version,entry,fd,id,type,btf_target,slots,functions,jit_bytes
+1,set_normalized_timespec64-unpublished,296,60,26,57783,337,4,1846
+2,set_normalized_timespec64-unpublished,304,62,26,57783,335,4,1842
+1,set_normalized_timespec64-unpublished,296,60,26,57783,337,4,1846
+2,set_normalized_timespec64-unpublished,304,62,26,57783,335,4,1842
+3,set_normalized_timespec64-unpublished,312,65,26,57783,337,4,1846
+3,set_normalized_timespec64-unpublished,312,65,26,57783,337,4,1846

@@ -1,0 +1,2 @@
+function,native_btf_id,native_proto,parameter_type,parameter_bytes,read_containing_type,refused_flags_offset,refused_flags_bytes,kernel_write_offsets,kernel_write_bytes,external_callees,source_registrations,compiled_execution
+set_tracefs_inode_owner,57836,18893,inode,504,tracefs_inode,520,8,8;12,4;4,0,0,0
