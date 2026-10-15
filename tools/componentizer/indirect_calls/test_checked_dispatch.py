@@ -83,6 +83,10 @@ def main():
     assert refused['exports']['reference_entries'] == 1
     assert sum(row['status'] == 'missing_or_incompatible_original_definition'
                for row in refused['exports']['entries']) == 2
+    reasons = {row.get('symbol'): row.get('reason') for row in refused['exports']['entries']
+               if row['status'] != 'emitted'}
+    assert reasons == {'read_case': 'original native source prototype differs from requested BTF',
+                       'absent_original': 'no original native symbol'}, reasons
     run('build-differential', ['clang++', '-O0', '-rdynamic', here / 'test_checked_dispatch_native.cpp',
         out / 'exported-originals.bc', '-o', out / 'differential',
         '-I' + str(root / 'kernel/tools/lib'), '-l:libbpf.so.1', '-ldl'])

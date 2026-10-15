@@ -887,3 +887,5 @@ native effect restrictions and live core/init-text lifetime checks. The existing
 ramfs class driver passes 192 native/BPF matches and 576 refusals; no new source
 admission or registration is claimed. P must import the guard, type header and
 new `checked_dispatch_index.h` together when producing the matching image.
+
+P’s [native checked-provider class](../experiments/p-asm-files/native-checked-class-20261015.md) applies all93 scheduler requests before native optimization:61 dispatch and23 reference exports register,9 reference prototypes refuse. The272-ID diagnostic image exercises ordinary registration beyond256; it is not a replacement for WK’s5,807-entry image. The coherent159-function source replay advances149 functions, all152 calls and52 addresses, with no LLVM verification failures. Actual loaded JIT matching-ABI calls go directly to the original native symbol. The pinned linear guard cost is measured separately from SC’s newer indexed guard; common-image integration, scheduler admission and in-place execution remain pending.

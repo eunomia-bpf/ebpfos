@@ -21,6 +21,8 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--archive", type=Path,
                         help="Retained image archive; otherwise use the base archive")
+    parser.add_argument("--initcall-archive", type=Path,
+                        help="Original pre-aggregation archive for source initcall order")
     parser.add_argument("--replacement", action="append", default=[],
                         help="Retained-archive member suffix=rebuilt object; repeat for generic kernel changes")
     parser.add_argument("--extra-object", type=Path, action="append", default=[],
@@ -111,20 +113,34 @@ def main():
         run(name + "-object", command)
 
     archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
-    members = subprocess.check_output(["llvm-ar-18", "t", archive], text=True).splitlines()
-    for name in ("native_set", "native_inline"):
-        suffix = "/kernel/ebpfos/" + name + ".o"
-        members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
-    for replacement in args.replacement:
-        suffix, path = replacement.split("=", 1)
-        suffix = "/" + suffix.lstrip("/")
-        path = Path(path).resolve()
-        if not path.is_file() or sum(member.endswith(suffix) for member in members) != 1:
-            raise RuntimeError("replacement must identify one retained archive object: " + suffix)
-        members = [str(path) if member.endswith(suffix) else member for member in members]
+    def retained_members(path):
+        members = subprocess.check_output(["llvm-ar-18", "t", path], text=True).splitlines()
+        for name in ("native_set", "native_inline"):
+            suffix = "/kernel/ebpfos/" + name + ".o"
+            members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
+        for replacement in args.replacement:
+            suffix, path = replacement.split("=", 1)
+            suffix = "/" + suffix.lstrip("/")
+            path = Path(path).resolve()
+            if not path.is_file() or sum(member.endswith(suffix) for member in members) != 1:
+                raise RuntimeError("replacement must identify one retained archive object: " + suffix)
+            members = [str(path) if member.endswith(suffix) else member for member in members]
+        return members
+
+    members = retained_members(archive)
     members.extend(str(path.resolve()) for path in args.extra_object)
     run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
-    initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", "vmlinux.a"],
+    order_archive = "vmlinux.a"
+    if args.initcall_archive:
+        # Linux's ordering script indexes counters within each original object.
+        # Aggregating IR first merges equal counters from different C units;
+        # its hash then silently drops unrelated initcalls, including rootfs.
+        ordered = retained_members(args.initcall_archive.resolve())
+        ordered.extend(str(path.resolve()) for path in args.extra_object)
+        order_archive = "initcall-order.a"
+        run("initcall-order-archive", ["llvm-ar-18", "cDPrST", order_archive,
+                                      *dict.fromkeys(ordered)])
+    initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", order_archive],
                     env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})
     (output / ".tmp_initcalls.lds").write_bytes(initcalls)
     run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",

@@ -1,0 +1,13 @@
+check,passed
+host_class_controls,117
+host_native_checked_pairs,640
+host_invalid_targets_trapped,7
+host_invalid_lengths_trapped,4
+initcall_archive_collision_reproduced_and_retained,1
+refusal_reason_assertions,2
+KVM_guard_predicates,7
+KVM_differential_pairs,256
+diagnostic_BPF_loads_executed,2
+original_scheduler_BPF_admissions,0
+registered_production_pipeline_scope,159
+absent_registration_unchanged_scope,159

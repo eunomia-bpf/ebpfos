@@ -50,15 +50,30 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
       report_fatal_error("malformed checked reference register ABI");
     auto *target=native.getFunction(*name);auto *scope=target ? target->getSubprogram() : nullptr;
     std::set<std::pair<unsigned,DIType *>> matched;
-    bool original=target && !target->isDeclaration() && !target->isWeakForLinker() &&
-      !target->hasAvailableExternallyLinkage() && !target->hasFnAttribute(Attribute::Naked) &&
-      target->getFunctionType()==physical && scope && scope->getType() &&
-      source.describes(unsigned(*id),scope->getType(),matched,true,true);
-    auto *entry=original ? dispatch.reference(*target,unsigned(*id)) : nullptr;
+    StringRef refusal;
+    if(!target)refusal="no original native symbol";
+    else if(target->isDeclaration())refusal="original native symbol has no body";
+    else if(target->isWeakForLinker() || target->hasAvailableExternallyLinkage())
+      refusal="original native definition is replaceable or not emitted";
+    else if(target->hasFnAttribute(Attribute::Naked))refusal="naked native body has no ordinary call ABI";
+    else if(target->getCallingConv()!=CallingConv::C)refusal="original native calling convention is not C";
+    else if(target->getFunctionType()!=physical)refusal="original native physical parameters or result differ";
+    else if(!scope || !scope->getType())refusal="original native source prototype is unavailable";
+    else if(!source.describes(unsigned(*id),scope->getType(),matched,true,true))
+      refusal="original native source prototype differs from requested BTF";
+    auto *entry=refusal.empty() ? dispatch.reference(*target,unsigned(*id)) : nullptr;
     json::Object result{{"prototype",*id},{"kind","reference"},{"symbol",name->str()}};
     if(entry) {
       result["entry"]=entry->getName();result["status"]="emitted";++references;
-    } else result["status"]="missing_or_incompatible_original_definition";
+    } else {
+      result["status"]="missing_or_incompatible_original_definition";
+      result["reason"]=refusal.empty() ? "source prototype has no supported checked reference ABI" : refusal;
+      if(target) {
+        result["native_calling_convention"]=unsigned(target->getCallingConv());
+        result["native_arguments"]=target->arg_size();
+        result["requested_arguments"]=physical->getNumParams();
+      }
+    }
     rows.push_back(std::move(result));
   }
   for(auto &[id,entry]:dispatch.entries)
