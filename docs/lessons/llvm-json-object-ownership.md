@@ -45,3 +45,12 @@ the corrected report parses, three swapped-origin requests refuse, and a later
 correct request succeeds. Raw results/p-native-provider-bulk-20261015/batch-ownership-failure/
 retains the malformed output. The41 complete native objects remain identical
 between single and batch forms; this is host evidence, not execution.
+
+The [95-input dispatch replay/CSVs](../../experiments/sc-static-calls/SCHEDULER-CUT-DISPATCH-20261015.md)
+repeats this in a diagnostic that aggregates several LLVM contexts: borrowed
+manifest `StringRef` values outlived the loop's line storage, corrupting the
+combined UTF-8 report. Per-unit reports and transforms had completed, but the
+combined report is excluded. Own IDs/names with `.str()` before accumulating
+rows; rerunning both complete arms yields95 parseable matched input rows.
+The malformed report and producer binary remain in the cited raw; this is
+host reporting evidence, not a compiler/verifier rejection or execution.

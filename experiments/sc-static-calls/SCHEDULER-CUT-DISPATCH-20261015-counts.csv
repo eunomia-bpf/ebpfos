@@ -15,3 +15,14 @@ module_originals_made_native,0,scoped compiler/type diagnostics; no KVM
 orchestration_controls,15,scoped compiler/type diagnostics; no KVM
 reference_graphs_match_each_image,23,scoped compiler/type diagnostics; no KVM
 reference_graphs_refuse_each_image,9,scoped compiler/type diagnostics; no KVM
+replay_inputs,95,95 exact WK183356 failed inputs; compiler class check only
+replay_input_hash_matches,95,95 exact WK183356 failed inputs; compiler class check only
+replay_indirect_before,119,95 exact WK183356 failed inputs; compiler class check only
+replay_indirect_after,0,95 exact WK183356 failed inputs; compiler class check only
+replay_registered_calls,119,95 exact WK183356 failed inputs; compiler class check only
+replay_distinct_entries,52,95 exact WK183356 failed inputs; compiler class check only
+replay_call_ready_units,95,95 exact WK183356 failed inputs; compiler class check only
+replay_original_definitions_retained,95,95 exact WK183356 failed inputs; compiler class check only
+replay_llvm_valid_units,95,95 exact WK183356 failed inputs; compiler class check only
+replay_lowering_losses,0,95 exact WK183356 failed inputs; compiler class check only
+replay_kvm_runs,0,95 exact WK183356 failed inputs; compiler class check only

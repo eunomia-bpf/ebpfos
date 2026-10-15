@@ -1,7 +1,7 @@
 | Rule / group | Advanced / admitted / lost | Differential test |
 |---|---|---|
 | Retain registered checked-call/reference L1 entries in the historical native cut; 159 scheduler source functions | **149 source owners / unmeasured / 0 lowering losses** | 0→152 checked calls, 0→52 typed references; all bodies LLVM-valid; 15 orchestration controls |
-| WK183356 indirect-call failure group: 95 originals | **95 source owners (119 sites) / unmeasured / 0 lowering losses** | Every owner is covered by the same class check; no whole/module compilation or KVM batch |
+| WK183356 indirect-call failure group: 95 exact retained inputs | **95 advanced (119 sites) / unmeasured / 0 lowering losses** | 119→0 indirect calls; all input hashes match; original definitions retained;95 LLVM-valid/call-ready units |
 
 The preparation subset dropped every checked entry because its ordinary native
 boundary predates dispatch. Keep actual self-bound L1 registrations from the
@@ -25,3 +25,15 @@ Raw: `results/sc-coherent-dispatch-20261015/evidence.tar.gz`.
 Canonical inputs and both images were borrowed in place. Initial diagnostic
 selection incorrectly included dependency rows and then encountered a null
 cause; corrected module membership and null handling pass, with receipts kept.
+
+The [95-input replay](SCHEDULER-CUT-DISPATCH-20261015-replay.csv) runs the
+automatic checked-lowering entry on exact WK183356 extracted inputs recovered
+by SHA256 from the existing cache. Both arms bind the same image descriptors;
+only the preparation subset differs. [All119 sites](SCHEDULER-CUT-DISPATCH-20261015-replay-sites.csv)
+use52 existing registered entries and verifier-visible terminal failure paths.
+The ordinary unresolved-call precondition passes in every transformed unit;
+this is not end-to-end code generation or verifier admission. No KVM ran.
+Raw: `results/sc-extracted-dispatch-20261015/evidence.tar.gz`. An initial
+combined report retained borrowed strings beyond their context and was invalid
+UTF-8; it is excluded, retained, and corrected by owning names before rerunning
+both complete arms. Earlier raw was [retired after publication](PUSHED-RAW-RETIREMENT-20261015.md).
