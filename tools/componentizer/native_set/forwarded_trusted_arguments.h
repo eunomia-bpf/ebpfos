@@ -101,17 +101,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
     for(unsigned i=0;i<btf_vlen(proto);++i)
       sized |= StringRef(btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off)).ends_with("__sz");
     if(sized)continue;
-    bool signatureTag=false;
-    for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]]) {
-      StringRef tag(name);
-      // Linux's function-level source synchronization annotations remain on
-      // the unchanged native declaration/call. They neither alter a pointer
-      // parameter type nor provide a pointer lifetime at the compiled entry.
-      bool sourceContext=index==-1 && !flag &&
-          (tag.starts_with("context_acquire:") || tag.starts_with("context_release:") ||
-           tag.starts_with("context_try_acquire:"));
-      signatureTag |= !(index==-1 && !flag && tag=="bpf_kfunc") && !sourceContext;
-    }
+    bool signatureTag=types.hasFunctionArgumentContracts(ids[0]);
     for(unsigned i=0;i<btf_vlen(proto);++i) {
       StringRef argumentName=btf__name_by_offset(types.image.data,btf_params(proto)[i].name_off);
       if(argumentName.ends_with("__nullable") || argumentName.ends_with("__opt"))continue;

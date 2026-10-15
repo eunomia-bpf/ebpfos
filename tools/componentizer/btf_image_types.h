@@ -56,6 +56,22 @@ public:
     for (unsigned id:pointers)
       recordPointers[image.strip(image.type(id)->type)].push_back(id);
   }
+  // Synchronization annotations describe the unchanged source context, not
+  // an argument's pointer role. Preserve them while independently deriving
+  // checked memory preconditions. Unknown/value/parameter tags still refuse.
+  bool hasFunctionArgumentContracts(unsigned id) const {
+    if (!functionSignatureTags.count(id))return false;
+    auto found=image.storageDeclTags.find(id);
+    if (found==image.storageDeclTags.end())return true;
+    for (auto [flag,index,name]:found->second) {
+      StringRef tag(name);
+      bool context=index==-1 && !flag &&
+          (tag.starts_with("context_acquire:") || tag.starts_with("context_release:") ||
+           tag.starts_with("context_try_acquire:"));
+      if (!(index==-1 && !flag && tag=="bpf_kfunc") && !context)return true;
+    }
+    return false;
+  }
   unsigned one(unsigned kind, StringRef name, uint64_t bits=0) {
     unsigned result=0;
     for (unsigned id:image.find(kind,name)) {

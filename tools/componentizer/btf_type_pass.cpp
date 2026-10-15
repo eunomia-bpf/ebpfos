@@ -2002,7 +2002,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       // The annotation below grants neither trust nor ownership; stock call
       // checking must still establish the caller's pointer type and lifetime.
       auto ids=types.image.find(BTF_KIND_FUNC,name);
-      if (ids.size()==1 && types.functionSignatureTags.count(ids.front()))continue;
+      if (ids.size()==1 && types.hasFunctionArgumentContracts(ids.front()))continue;
       auto *proto=ids.size()==1 ?
           types.image.type(types.image.type(ids.front())->type) : nullptr;
       if (proto && (!btf_is_func_proto(proto) || !matches(types,function,proto)))

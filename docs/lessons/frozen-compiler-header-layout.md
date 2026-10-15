@@ -723,3 +723,5 @@ its snapshot header is committed. The initial build fails at
 `hasFunctionArgumentContracts`; the final pair starts from one complete committed
 archive and applies only its own include and import hunk. Both builds and relative
 source trees remain in `results/p-native-nullable-results-20261015/compiler-and-checks.tar.gz`.
+
+V's [context-contract scope/CSV](../../experiments/v-verifier/CONTEXT-ARGUMENT-CONTRACTS-20261015.md) repeats two snapshot boundaries: omitting WK's captured native-inline module aborts preparation, and applying a live shared-file diff to a committed snapshot can import a foreign include whose header is uncommitted. The completed138-load scope uses the hash-matched native-inline input and a clean25490598d plus owned patch. Its separate current-source build restores the committed C++ file before applying only the owned argument-check hunk;25 object/65 forwarding controls pass. Exact cached program prefixes survive retirement of WK's scratch tree. Failed diagnostics stay compressed beside the completed evidence.

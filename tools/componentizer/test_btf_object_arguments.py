@@ -14,6 +14,16 @@ struct node { struct node *next; word value; };
 struct leaf { word value; };
 struct branch { struct leaf *child; };
 word leaf_read(const struct leaf *p) { return p->value; }
+__attribute__((btf_decl_tag("context_acquire:lock")))
+void context_acquire_write(struct node *p,word value) { p->value=value; }
+__attribute__((btf_decl_tag("context_release:lock")))
+void context_release_write(struct node *p,word value) { p->value=value; }
+__attribute__((btf_decl_tag("context_try_acquire:1:lock")))
+void context_try_write(struct node *p,word value) { p->value=value; }
+__attribute__((btf_decl_tag("context_release:lock"),btf_decl_tag("unknown_contract")))
+void context_unknown_write(struct node *p,word value) { p->value=value; }
+__attribute__((btf_decl_tag("context_release:lock")))
+void context_parameter_write(struct node *p __attribute__((btf_decl_tag("arg:untrusted"))),word value) { p->value=value; }
 word unused(const struct node *p, word n) { return n + 7; }
 word nested(const struct branch *p) { return p->child->value; }
 word read_output(const struct branch *p,word *output) {
@@ -70,6 +80,15 @@ def main():
     (a.out/'native.c').write_text(positive)
     run('native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'native.c','-o',a.out/'native.o'])
     result,found,before,after=lower('positive',positive,a.out/'native.o')
+    for name,annotation in [('context_acquire_write','context_acquire:lock'),
+                            ('context_release_write','context_release:lock'),
+                            ('context_try_write','context_try_acquire:1:lock')]:
+        assert (name,'arg:nonnull',0) in found,name
+        assert (name,annotation,-1) in found,name
+    for name in ('context_unknown_write','context_parameter_write'):
+        assert (name,'arg:nonnull',0) not in found,name
+    assert ('context_unknown_write','unknown_contract',-1) in found
+    assert ('context_parameter_write','arg:untrusted',0) in found
     for n in ('chain','checked','caller','nested','leaf_read','read_output'):
         assert (n,'arg:untrusted',0) in found,n
         assert 'ebpfos.typed.object' in next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line),n
@@ -81,6 +100,9 @@ def main():
     def body(text,name):
         start=text.index('@'+name+'(');start=text.index('{',start);end=text.index('\n}',start)
         return [' '.join(line.split(', !dbg')[0].split()) for line in text[start:end].splitlines()[1:] if 'llvm.dbg.' not in line]
+    for n in ('context_acquire_write','context_release_write','context_try_write',
+              'context_unknown_write','context_parameter_write'):
+        assert body(before,n)==body(after,n),n
     for n in ('chain','checked','write','required','caller','nested','leaf_read','read_output'):assert body(before,n)==body(after,n),n
     assert 'call i64 @__ebpfos_read_' not in '\n'.join(body(after,'chain'))
     second=json.loads(run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify',a.out/'positive.typed.bc','-o',a.out/'repeat.bc'],{**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}))
@@ -118,7 +140,7 @@ def main():
         definition=next(line for line in packed.splitlines() if line.startswith('define ') and '@unused_wide(' in line)
         assert definition.count('ptr ')==1 and definition.count(',')==4,definition
         assert 'ebpfos.source.value-abi' in definition,definition
-    print(json.dumps(dict(controls=20,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=8,
+    print(json.dumps(dict(controls=25,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()
