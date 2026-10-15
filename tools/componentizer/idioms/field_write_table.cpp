@@ -508,6 +508,32 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
   return result;
 }
 
+// Match an explicit source array against its native extent at this address.
+// A scalar pointer plus a stride is not evidence of an array allocation.
+static bool nativeArrayAt(const ebpfos::BTF &image,unsigned id,uint64_t offset,
+                          ArrayType *source,std::set<unsigned> &active) {
+  id=image.strip(id);auto *type=image.type(id);
+  if(!type || !StorageTypes || !active.insert(id).second)return false;
+  bool result=false;
+  if(!offset && btf_is_array(type) &&
+      x86_effects::matchesStorage(*StorageTypes,source,id))result=true;
+  else if(btf_is_struct(type)) {
+    for(unsigned n=0;n<btf_vlen(type) && !result;++n) {
+      uint64_t bits=btf_member_bit_offset(type,n);
+      if(bits%8 || btf_member_bitfield_size(type,n))continue;
+      auto member=btf_members(type)[n];int64_t width=btf__resolve_size(image.data,member.type);
+      uint64_t start=bits/8;
+      if(width>0 && offset>=start && offset-start<uint64_t(width))
+        result=nativeArrayAt(image,member.type,offset-start,source,active);
+    }
+  } else if(btf_is_array(type)) {
+    auto *array=btf_array(type);int64_t width=btf__resolve_size(image.data,array->type);
+    if(width>0 && offset/width<array->nelems)
+      result=nativeArrayAt(image,array->type,offset%width,source,active);
+  }
+  active.erase(id);return result;
+}
+
 // A source index into a fixed array may write any of that array's fields.
 // Enumerate destinations only; keep the original index and instructions.
 // L1 still proves the runtime bounds and checks each actual store. Unknown
@@ -532,6 +558,28 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
     if (first) {
       first=false;
       if (constant && constant->isZero())continue;
+      // LLVM can split array indexing into an array-address GEP followed by
+      // element-sized pointer stepping. Recover only that explicit array,
+      // agreeing with native storage; keep the original executable index.
+      auto *address=dyn_cast<GEPOperator>(gep->getPointerOperand());
+      auto *array=address ? dyn_cast<ArrayType>(address->getResultElementType()):nullptr;
+      std::set<unsigned> arrayPath;
+      if(!bounded && !constant && array && array->getElementType()==type && array->getNumElements() &&
+          nativeArrayAt(image,base.root,base.offset,array,arrayPath)) {
+        // Destination enumeration is not an index proof for all-writer
+        // pointer facts. That analysis retains its existing refusal here.
+        uint64_t begin=0,end=array->getNumElements();
+        auto size=layout.getTypeAllocSize(type);
+        if(size.isScalable() || !size.getFixedValue())return {};
+        std::vector<uint64_t> next;
+        for(auto start:offsets)for(uint64_t i=begin;i<end;++i) {
+          uint64_t delta,total;
+          if(__builtin_mul_overflow(i,size.getFixedValue(),&delta) ||
+              __builtin_add_overflow(start,delta,&total) || total>INT64_MAX)return {};
+          next.push_back(total);
+        }
+        offsets=std::move(next);continue;
+      }
       SmallVector<Value *,4> choices;
       if (constant)choices.push_back(constant);
       else if (auto *phi=dyn_cast<PHINode>(index))

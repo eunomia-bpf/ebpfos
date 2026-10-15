@@ -33,6 +33,14 @@ Unproved fields remain nullable. No safety-proof annotation or non-null read
 promotion is currently enabled; [the memory model](../../../docs/idioms/memory-model.md)
 owns the remaining construction/publication obligation.
 
+Split array-address and element-address GEPs use the same source write set
+as a combined array GEP. The source array must match an actual native BTF
+array at the bound object offset, including its element layout and count.
+The load table enumerates its valid fields; executable index bounds remain
+the verifier's obligation. This adds no all-writer pointer or nullability
+fact. Unknown scalar stepping, oversized arrays and partial pointer cells
+retain their refusals. [Scheduler regression and controls](../../../experiments/u-imports/scheduler-array-writes-20261015/analysis.md).
+
 For a literal-zero, fixed-size source `memset`, `zero_fill_write_region.h`
 describes the bytes explicitly cleared, including adjacent scalar members and
 record padding. The load table retains its previous entries and adds the

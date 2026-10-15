@@ -1,0 +1,16 @@
+measure,count
+scheduler_source_members,827
+source_group,1
+additional_controls,5
+source_pointer_slots_added,200
+compiled_pairs,6
+kvm_loads,12
+before_admitted,2
+after_admitted,2
+advanced,1
+admitted,0
+lost,0
+new_host_source_cases,8
+direct_array_equivalence_cases,4
+legacy_host_controls,44
+zero_fill_host_cases,12

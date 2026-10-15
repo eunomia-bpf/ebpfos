@@ -1,5 +1,14 @@
 # Field-write authority was available only after verification
 
+The [scheduler array-write comparison](../../experiments/u-imports/scheduler-array-writes-20261015/analysis.md)
+reconstructs the exact lost `init_rt_rq` object from WK's retained input.
+Splitting a fixed-array GEP into its address and element steps had hidden all
+200 list-pointer writes from source authority. Matching that source array
+against native BTF restores exactly those slots, without proving an index or
+pointer fact. The original missing-authority stop moves from instruction20
+to36, exposing the separate bitmap-instruction footprint. Recovering array
+destinations alone therefore advances this regression without readmission.
+
 The [scheduler zero-fill comparison](../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
 reproduces another source-span omission: LLVM emits an eight-byte store over
 the last four-byte `sched_avg` member and its source-zeroed tail padding.
