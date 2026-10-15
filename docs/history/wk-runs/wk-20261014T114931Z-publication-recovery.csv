@@ -17,3 +17,10 @@ old_renderer_failure_reproduced,True
 full_auxiliary_rows,660
 compiled_auxiliary,528
 admitted_auxiliary,48
+retained_original_and_auxiliary_inputs,3745
+missing_retained_inputs,0
+saved_report_replay_new_KVM_calls,0
+sole_restarted_observer_pid,3324154
+next_matching_image_run,wk-20261015T143402Z
+next_image,5b663475275d
+next_compiler_source_key,2896cca7973c

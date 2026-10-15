@@ -1,0 +1,2 @@
+function,errno,load_instructions,independently_checked_globals,source_write_rows,repair_owner,inferred_mechanism
+wait_bit_init,7,21,0,768,RT / U,complete metadata-table transport; RT05b removes older256-record cap; matching U image confirmation pending

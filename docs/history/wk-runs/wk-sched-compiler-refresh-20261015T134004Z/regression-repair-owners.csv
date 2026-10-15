@@ -1,2 +1,2 @@
 function,movement,previous_phase,previous_cause,previous_instruction,previous_function,current_phase,current_cause,current_instruction,current_function,repair_owner,mechanism
-wait_bit_init,regressed,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,wait_bit_init,load_or_dependency,other: type_id=# offset=# size=#,,wait_bit_init,WK,needs diagnostic triage
+wait_bit_init,regressed,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,8,wait_bit_init,load_or_dependency,other: type_id=# offset=# size=#,,wait_bit_init,RT / U,BPF_PROG_LOAD E2BIG before body;768 write rows; infer older256-record metadata cap; test RT05b transport on matching U image

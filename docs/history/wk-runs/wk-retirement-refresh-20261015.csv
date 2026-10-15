@@ -10,3 +10,7 @@ kvm_calls,0
 project_git_mutations_for_control,0
 publisher_unit_controls_passed,26
 publisher_suite_BPF_fixture_compiler_calls,1
+actual_completed_observer_replaced,3234112
+actual_generated_paths_retired,5
+actual_refreshed_boundary,wk-busybox-open-scope-20261015T124019Z
+empty_child_selection_ps_exit_code,1
