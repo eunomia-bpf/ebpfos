@@ -135,3 +135,5 @@ The urgent disk cleanup was completed and pushed before this resumed run:
 were retained; the [removal manifest](frontier-data/cleanup.csv) remains committed.
 This step creates no compressed build archive. Its inactive outputs are
 removed after this analysis and CSVs are pushed.
+
+Cleanup (2026-10-15): removed 2 cited, pushed raw run directories and 36 inactive build outputs/intermediates (722771968 allocated bytes); retained one active RT input tree and the native-replay receipts; [exact paths](context-data/cleanup.csv).
