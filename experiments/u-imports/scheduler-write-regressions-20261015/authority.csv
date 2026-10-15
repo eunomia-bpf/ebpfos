@@ -1,0 +1,17 @@
+function,source,old_rows,new_rows,scalar_pointer_nullability_unchanged
+double_rq_lock,lowered,1,2,True
+double_rq_lock,original,0,1,True
+nr_running,lowered,0,0,True
+nr_running,original,0,0,True
+init_rt_rq,lowered,206,206,True
+init_rt_rq,original,208,208,True
+init_sched_rt_class,lowered,1,1,True
+init_sched_rt_class,original,1,1,True
+init_sched_dl_class,lowered,1,1,True
+init_sched_dl_class,original,1,1,True
+dl_clear_root_domain,lowered,2,2,True
+dl_clear_root_domain,original,2,2,True
+calc_global_load_tick,lowered,3,3,True
+calc_global_load_tick,original,2,2,True
+wait_bit_init,lowered,768,768,True
+wait_bit_init,original,768,768,True

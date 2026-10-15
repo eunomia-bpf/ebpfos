@@ -36,6 +36,7 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/KnownBits.h"
+#include "llvm/ADT/ScopeExit.h"
 #include <map>
 #include <set>
 #include <tuple>
@@ -659,8 +660,41 @@ static Binding sourceStorageBinding(Value *destination,const ebpfos::BTF &image,
   if(result.root)result.reason="";
   active.erase(destination);return result;
 }
-static std::vector<Binding> loadingBindings(Value *destination, Function &function,
-    const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
+static std::vector<Binding> loadingBindingsImpl(Value *destination, Function &function,
+    const btf_type *signature, const ebpfos::BTF &image, bool bounded,
+    SmallPtrSetImpl<Value *> &joins) {
+  if(!joins.insert(destination).second)return {};
+  auto leave=make_scope_exit([&]{joins.erase(destination);});
+  // A source store may select between several independently described
+  // destinations. Retain every alternative for load-time authority; require
+  // complete resolution, and never consume this union as an all-writer,
+  // non-null or pointer-lifetime fact. Cyclic or unknown alternatives refuse.
+  if(!bounded) {
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(destination,offset,
+        function.getParent()->getDataLayout());
+    SmallVector<Value *,4> alternatives;
+    if(auto *select=dyn_cast<SelectInst>(base))
+      alternatives={select->getTrueValue(),select->getFalseValue()};
+    else if(auto *phi=dyn_cast<PHINode>(base))
+      alternatives.append(phi->incoming_values().begin(),phi->incoming_values().end());
+    if(!alternatives.empty()) {
+      std::vector<Binding> result;
+      for(auto *alternative:alternatives) {
+        auto bindings=loadingBindingsImpl(alternative,function,signature,image,false,joins);
+        if(bindings.empty())return {};
+        for(auto binding:bindings) {
+          if(__builtin_add_overflow(binding.offset,offset,&binding.offset) ||
+              binding.offset<0)return {};
+          auto bytes=btf__resolve_size(image.data,binding.root);
+          if(bytes<=0 || uint64_t(binding.offset)>=uint64_t(bytes))return {};
+          binding.unresolvedStorage=true;
+          result.push_back(std::move(binding));
+        }
+      }
+      return result;
+    }
+  }
   SmallPtrSet<Value *,32> active;
   auto exact=pointerBinding(destination,function,signature,image,active);
   if(!exact.root && !bounded) {
@@ -777,6 +811,11 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
     result.push_back(binding);
   }
   return result;
+}
+static std::vector<Binding> loadingBindings(Value *destination, Function &function,
+    const btf_type *signature, const ebpfos::BTF &image, bool bounded=false) {
+  SmallPtrSet<Value *,16> joins;
+  return loadingBindingsImpl(destination,function,signature,image,bounded,joins);
 }
 
 // Whole-image candidates, never read-side assumptions. A nonzero integer
