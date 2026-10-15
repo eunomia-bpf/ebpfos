@@ -25,3 +25,5 @@ Remaining U work includes source GS arithmetic write declarations in `sched_dl_g
 Raw: `results/u-scheduler-final-ir-20261015/`, including `sources/`, `source-refusals/`, exact compile commands, `initial-lowered-authority-poc/`, corrected `poc/`, final `group/`, source/authority receipts and host logs. Actual objects and consumed tools are archived before retiring the single additional U build, which stays below0.2GiB; the75MiB typed image remains independently available. No whole-image batch is run.
 
 The complete build archive and every member hash were checked before publication. [Archive receipt](archive.csv) names the raw compressed archive; it remains available with the KVM output after build retirement.
+
+After result commit `460741fd2` was verified on `origin/main`, all247 live archive members and the compressed archive were hash-checked again and `.build/u-scheduler-final-ir-20261015/` was deleted (135,131,546 regular bytes). [Retirement receipt](retirement.csv) records the retained raw archive and untouched75MiB typed-image tree. No raw output or borrowed path was deleted.
