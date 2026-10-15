@@ -1,0 +1,2 @@
+build,members_checked,bytes_deleted,archive,archive_sha256,archive_bytes,retained_image,retained_image_sha256,raw_deleted,borrowed_paths_deleted,pushed_result_commit
+.build/u-source-write-regressions-20261015,1544,39730144,results/u-source-write-regressions-20261015/build.tar.gz,81a613b9d6213ff9c431b02525e5a62627e8f2540b0fa6ad965ba203db965017,17382808,.build/u-scheduler-image-storage-20261015/image,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d,False,False,594df6208fec99842d63a183bfc34e4ee86dcf56

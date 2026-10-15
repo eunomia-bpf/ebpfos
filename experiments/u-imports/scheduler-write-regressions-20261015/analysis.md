@@ -23,3 +23,5 @@ Remaining U work includes the fifteen actual global/boundary first stops identif
 Raw: `results/u-source-write-regressions-20261015/`, including the full16 KVM verdicts/logs, complete before/after source tables, conservative fact comparisons, exact objects and frozen tools/source closure. This run uses one additional U build below0.1GiB. Its archive is checked before deletion after the code, analysis and extracts are pushed; the existing75MiB typed image remains. No whole-image batch was run.
 
 The complete build archive and every member hash are checked before publication. [Archive receipt](archive.csv) identifies its retained raw compressed bytes. Deletion follows only after this code, analysis and extracts reach `origin/main`.
+
+After `594df6208` reached `origin/main`, the archive and all1544 live members were checked again before deleting the owned build (39,730,144 regular bytes). [Retirement receipt](retirement.csv). The raw archive/output and unchanged75MiB typed image remain. No borrowed path or raw output was deleted.
