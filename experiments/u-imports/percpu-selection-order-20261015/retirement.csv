@@ -1,0 +1,2 @@
+result_commit,archive,archive_sha256,all_archive_members_verified,live_members_verified,deleted_regular_build_bytes,retained_U_build_trees,borrowed_files_deleted,raw_evidence_deleted,external_symlink_references,process_references
+35bda0664,results/u-percpu-selection-20261015/build.tar.gz,abc3e3bdebaa3309ff8958bb40613d948ffd02e1b8028cd4314acb00b28679fb,2721,2721,385313219,0,0,0,0,0
