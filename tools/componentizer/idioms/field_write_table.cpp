@@ -165,6 +165,11 @@ static const btf_type *prototype(Function &function,const ebpfos::BTF &image) {
 }
 struct Binding {
   unsigned root=0;
+  // A native VAR pointer can retain its declared typedef ID. Layout analysis
+  // strips aliases, but pre-load write authority must name that exact pointer
+  // type; equal layout alone cannot authorize another allocation/type.
+  unsigned storageRoot=0;
+  unsigned loadRoot() const { return storageRoot ? storageRoot : root; }
   int argument=-1;
   int64_t offset=0;
   bool unresolvedStorage=false;
@@ -550,7 +555,8 @@ static bool nativeArrayAt(const ebpfos::BTF &image,unsigned id,uint64_t offset,
 static const ebpfos::native_set::StaticDataIdentities &sourceStorageSymbols() {
   static ebpfos::native_set::StaticDataIdentities symbols(Image.c_str());return symbols;
 }
-static unsigned sourceGlobalStorage(GlobalVariable &global,const ebpfos::BTF &image) {
+static unsigned sourceGlobalStorage(GlobalVariable &global,const ebpfos::BTF &image,
+                                    unsigned *nominal=nullptr) {
   if(!StorageTypes || (!global.hasDefinitiveInitializer() &&
       !(global.isDeclaration() && global.hasExternalLinkage())) || global.isConstant() ||
       global.isThreadLocal() || global.isExternallyInitialized() || global.getAddressSpace())return 0;
@@ -578,6 +584,7 @@ static unsigned sourceGlobalStorage(GlobalVariable &global,const ebpfos::BTF &im
         !source->getVariable()->getAnnotations().empty() ||
         !ebpfos::objectParameterLayout(*StorageTypes,sourceType,
             source->getVariable()->getType()))return 0;
+  if(nominal)*nominal=storage;
   return image.strip(storage);
 }
 static bool immutableCpuOffsets(GlobalVariable &global,const ebpfos::BTF &image) {
@@ -605,7 +612,7 @@ static Binding sourceStorageBinding(Value *destination,const ebpfos::BTF &image,
   Value *base=GetPointerBaseWithConstantOffset(destination,result.offset,layout);
   if(result.offset<0) {active.erase(destination);return result;}
   if(auto *global=dyn_cast<GlobalVariable>(base)) {
-    result.root=sourceGlobalStorage(*global,image);result.origin="source_global_storage";
+    result.root=sourceGlobalStorage(*global,image,&result.storageRoot);result.origin="source_global_storage";
   } else if(auto *address=dyn_cast<IntToPtrInst>(base)) {
     auto *offsets=address->getModule()->getGlobalVariable("__per_cpu_offset",true);
     auto source=ebpfos::cpuInstanceExpression(*address,offsets);
@@ -1224,7 +1231,7 @@ int main(int argc,char **argv) {
                 if(__builtin_mul_overflow(word,uint64_t(bytes),&delta) ||
                     __builtin_add_overflow(uint64_t(binding.offset),delta,&offset))continue;
                 path.clear();auto leaf=scalarLeaf(image,binding.root,offset,bytes,path);
-                if(leaf.reason.empty())loadDeclarations.emplace(binding.root,offset,bytes);
+                if(leaf.reason.empty())loadDeclarations.emplace(binding.loadRoot(),offset,bytes);
               }
             }
           }
@@ -1284,7 +1291,7 @@ int main(int argc,char **argv) {
                   accepted=width;break;
                 }
               }
-              if(accepted)loadDeclarations.emplace(binding.root,binding.offset+offset,accepted);
+              if(accepted)loadDeclarations.emplace(binding.loadRoot(),binding.offset+offset,accepted);
               offset+=accepted ? accepted : 1;
             }
             // LLVM may lower this same complete zeroed byte span with wider
@@ -1295,7 +1302,7 @@ int main(int argc,char **argv) {
               for(uint64_t at=0;at+width<=count;at+=width) {
                 std::set<unsigned> active;
                 if(ebpfos::zeroFillWriteRegion(image,binding.root,binding.offset+at,width,active))
-                  loadDeclarations.emplace(binding.root,binding.offset+at,width);
+                  loadDeclarations.emplace(binding.loadRoot(),binding.offset+at,width);
               }
           }
       }
@@ -1337,7 +1344,7 @@ int main(int argc,char **argv) {
           bool preserved=sourceStore && source_writes::maskedBitFields(
               image.data,binding.root,binding.offset,*sourceStore).has_value();
           if (scalar.reason.empty() || storage || preserved || (pointer.reason.empty() && bytes==module->getDataLayout().getPointerSize(0)))
-            loadDeclarations.emplace(binding.root,binding.offset,bytes);
+            loadDeclarations.emplace(binding.loadRoot(),binding.offset,bytes);
           }
         }
       }

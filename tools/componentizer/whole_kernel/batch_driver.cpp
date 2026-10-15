@@ -24,67 +24,43 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include <limits>
+#include <fstream>
+#include <set>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry"), Btf("btf");
+static cl::opt<std::string> EntryList("entry-list");
 static cl::opt<bool> Inspect("inspect", cl::init(false));
 static cl::opt<bool> Names("source-names", cl::init(false));
-int main(int argc, char **argv) {
-  cl::ParseCommandLineOptions(argc, argv);
-  LLVMContext c; SMDiagnostic diagnostic;
-  auto m = parseIRFile(Input, diagnostic, c);
-  if (!m) { diagnostic.print(argv[0], errs()); return 1; }
-  if (Names) {
-    for (Function &f : *m) if (!f.isDeclaration() && !f.isIntrinsic())
-      outs() << f.getName() << '\t' << (f.getSubprogram() ? f.getSubprogram()->getName() : f.getName()) << '\n';
-    return 0;
-  }
-  if (!Inspect && (Entry.empty() || Btf.empty())) { errs() << "entry and btf required\n"; return 1; }
-  // A closure excludes other source functions using the same mutable state.
-  // Those users must remain possible while optimizing a measurement program.
-  // Driver storage is created later and retains its genuinely private scope.
-  // Available-external initializers are source evidence without emitted
-  // storage. Changing their linkage would create an allocation and revive
-  // their otherwise unused declaration dependencies in the load object.
-  for (GlobalVariable &global : m->globals())
-    if (!global.isConstant() && !global.isDeclaration() &&
-        !global.hasAvailableExternallyLinkage() && !global.hasAppendingLinkage()) {
-      global.setLinkage(GlobalValue::ExternalLinkage);
-      global.setComdat(nullptr);
-    }
-  // The component linker clones the image's compile-unit debug inventories.
-  // Retain the loaded members' reachable types, variables and source locations
-  // without making every following pass parse unrelated image debug metadata.
-  if (auto *units = m->getNamedMetadata("llvm.dbg.cu"))
-    for (MDNode *node : units->operands()) if (auto *cu = dyn_cast<DICompileUnit>(node)) {
-      cu->replaceEnumTypes(nullptr); cu->replaceRetainedTypes(nullptr);
-      cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
-      cu->replaceMacros(nullptr);
-    }
-  if (Inspect) {
-    for (Function &f : *m) if (!f.isIntrinsic())
-      outs() << (f.isDeclaration() ? "U" : "T") << '\t' << f.getName() << '\n';
-    for (GlobalVariable &g : m->globals()) if (g.isDeclaration()) outs() << "D\t" << g.getName() << '\n';
-    return 0;
-  }
+// A linked library and earlier diagnostic entries can already reference this
+// same kernel allocation. Reuse only its complete, matching native declaration;
+// an initialized map, incompatible source type or incomplete description is not
+// a producer. Do not replace live debug/type metadata when reusing it.
+static bool reusableStorage(Module &module,ebpfos::ImageTypes &image,
+                            const ebpfos::NativeStorageInput &storage) {
+  auto *global=module.getNamedGlobal(storage.name);
+  if(!global || !global->isDeclaration() || global->getSection()!=".ksyms" ||
+      global->getAddressSpace() || global->isThreadLocal() || global->isConstant() ||
+      !global->getValueType()->isSized())return false;
+  auto size=module.getDataLayout().getTypeAllocSize(global->getValueType());
+  if(size.isScalable() || size.getFixedValue()!=storage.bytes)return false;
+  SmallVector<DIGlobalVariableExpression *,2> descriptions;
+  ebpfos::sourceGlobalDebug(*global,descriptions);
+  if(descriptions.empty())return false;
+  for(auto *description:descriptions)
+    if(description->getExpression()->getNumElements() ||
+        !ebpfos::objectParameterLayout(image,storage.type,description->getVariable()->getType()))return false;
+  return true;
+}
+// Load-only reachability callers. They are never activation adapters and are
+// not executed. One linked library may expose all its independently checked
+// globals in one ELF object, using the same source-contract logic for each.
+static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
+                          StringRef Entry, const std::string &Btf, StringRef suffix, Function **generated=nullptr) {
   auto *root = m->getFunction(Entry);
   if (!root || root->isDeclaration()) { errs() << "missing compiled root\n"; return 1; }
-  // Native placement labels such as .init.text/.init.data are not BPF
-  // program or map sections. Keep the actual bodies and initializers, but
-  // place subprograms in .text and let the BPF backend place ordinary state in
-  // .data/.rodata/.bss so libbpf can resolve their relocations.
-  for (Function &function : *m)
-    // Explicit .text also prevents cold exports from being emitted into an
-    // unrecognized .text.unlikely section. Their cold attribute remains.
-    if (!function.isDeclaration()) function.setSection(".text");
-  for (GlobalVariable &global : m->globals())
-    if (!global.isDeclaration() && !global.hasAppendingLinkage() && global.hasSection() &&
-        global.getSection() != "license" && global.getSection() != ".maps" &&
-        global.getSection() != "maps" &&
-        // GS lowering needs the original template's section and BTF binding.
-        // Clearing it here makes a native CPU object look like BPF map state.
-        !global.getSection().starts_with(".data..percpu")) global.setSection("");
   // Stock checks globals in instruction order and stops at the first failure.
   // Put this root before its real callees so its independent body verdict is
   // observable even when a later callee rejects the complete load. This only
@@ -371,9 +347,10 @@ int main(int argc, char **argv) {
                   // existing definitions and source uses stay untouched.
                   auto *existing=m->getNamedValue(storage.name);
                   auto *declaration=dyn_cast_or_null<GlobalVariable>(existing);
-                  if((existing && (!declaration || !declaration->isDeclaration() ||
-                      !declaration->use_empty() || declaration->getAddressSpace() ||
-                      declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
+                  if((existing && !reusableStorage(*m,image,storage) &&
+                      (!declaration || !declaration->isDeclaration() ||
+                       !declaration->use_empty() || declaration->getAddressSpace() ||
+                       declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
                   selectedStorageNames.insert(storage.name);
                   storageInputs.insert({&argument,{std::move(storage),input->record,0}});break;
                 }
@@ -404,9 +381,10 @@ int main(int argc, char **argv) {
                   }
                   auto *existing=m->getNamedValue(storage.name);
                   auto *declaration=dyn_cast_or_null<GlobalVariable>(existing);
-                  if((existing && (!declaration || !declaration->isDeclaration() ||
-                      !declaration->use_empty() || declaration->getAddressSpace() ||
-                      declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
+                  if((existing && !reusableStorage(*m,image,storage) &&
+                      (!declaration || !declaration->isDeclaration() ||
+                       !declaration->use_empty() || declaration->getAddressSpace() ||
+                       declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
                   // Import the allocation's actual description, rather than
                   // declaring a child type at its parent's native symbol.
                   DIBuilder debug(*m,true);
@@ -460,7 +438,7 @@ int main(int argc, char **argv) {
       }
   }
   auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(c), {PointerType::get(c, 0)}, false),
-      GlobalValue::ExternalLinkage, "__wk_load_test", *m);
+      GlobalValue::ExternalLinkage, "__wk_load_test"+suffix, *m);
   entry->setSection("syscall");
   // Keep the measurement call reachable even when the original export is
   // pure/void and the test caller does not observe its result. Only this test
@@ -489,17 +467,20 @@ int main(int argc, char **argv) {
     if(auto found=storageInputs.find(&arg);found!=storageInputs.end()) {
       auto &storage=found->second.storage;
       auto *global=m->getNamedGlobal(storage.name);
+      bool retained=global && !global->use_empty();
       if(!global)global=new GlobalVariable(*m,ArrayType::get(builder.getInt8Ty(),storage.bytes),
           false,GlobalValue::ExternalLinkage,nullptr,storage.name);
       global->setSection(".ksyms");global->setDSOLocal(false);
       global->setVisibility(GlobalValue::DefaultVisibility);
-      global->setMetadata(LLVMContext::MD_dbg,nullptr);
-      DIBuilder description(*m,true);
-      auto *scope=root->getSubprogram();
-      global->addDebugInfo(description.createGlobalVariableExpression(scope->getUnit(),
-          storage.name,storage.name,scope->getFile(),scope->getLine(),
-          found->second.description,false,false));
-      description.finalize();
+      if(!retained) {
+        global->setMetadata(LLVMContext::MD_dbg,nullptr);
+        DIBuilder description(*m,true);
+        auto *scope=root->getSubprogram();
+        global->addDebugInfo(description.createGlobalVariableExpression(scope->getUnit(),
+            storage.name,storage.name,scope->getFile(),scope->getLine(),
+            found->second.description,false,false));
+        description.finalize();
+      }
       Value *address=global;
       if(storage.perCpu) {
         auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(154),builder.getPtrTy());
@@ -664,9 +645,11 @@ int main(int argc, char **argv) {
     builder.CreateRet(builder.getInt32(0));
   }
   auto *licenseType = ArrayType::get(builder.getInt8Ty(), 4);
-  auto *license = new GlobalVariable(*m, licenseType, true, GlobalValue::ExternalLinkage,
-      ConstantDataArray::getString(c, "GPL"), "__wk_license");
-  license->setSection("license");
+  if (!m->getNamedGlobal("__wk_license")) {
+    auto *license = new GlobalVariable(*m, licenseType, true, GlobalValue::ExternalLinkage,
+        ConstantDataArray::getString(c, "GPL"), "__wk_license");
+    license->setSection("license");
+  }
   DIBuilder debug(*m, true);
   auto *file = debug.createFile("whole-image-load-test", ".");
   auto *unit = debug.createCompileUnit(dwarf::DW_LANG_C, file, "WK measurement", true, "", 0);
@@ -694,6 +677,105 @@ int main(int argc, char **argv) {
       instruction.setDebugLoc(DILocation::get(c,1,0,callbackScope));
   }
   debug.finalize();
+  if (generated) *generated=entry;
+  return 0;
+}
+
+int main(int argc, char **argv) {
+  cl::ParseCommandLineOptions(argc, argv);
+  LLVMContext c; SMDiagnostic diagnostic;
+  auto m = parseIRFile(Input, diagnostic, c);
+  if (!m) { diagnostic.print(argv[0], errs()); return 1; }
+  if (Names) {
+    for (Function &f : *m) if (!f.isDeclaration() && !f.isIntrinsic())
+      outs() << f.getName() << '\t' << (f.getSubprogram() ? f.getSubprogram()->getName() : f.getName()) << '\n';
+    return 0;
+  }
+  if (!Inspect && ((Entry.empty() && EntryList.empty()) || Btf.empty())) { errs() << "entry and btf required\n"; return 1; }
+  // A closure excludes other source functions using the same mutable state.
+  // Those users must remain possible while optimizing a measurement program.
+  // Driver storage is created later and retains its genuinely private scope.
+  // Available-external initializers are source evidence without emitted
+  // storage. Changing their linkage would create an allocation and revive
+  // their otherwise unused declaration dependencies in the load object.
+  for (GlobalVariable &global : m->globals())
+    if (!global.isConstant() && !global.isDeclaration() &&
+        !global.hasAvailableExternallyLinkage() && !global.hasAppendingLinkage()) {
+      global.setLinkage(GlobalValue::ExternalLinkage);
+      global.setComdat(nullptr);
+    }
+  // The component linker clones the image's compile-unit debug inventories.
+  // Retain the loaded members' reachable types, variables and source locations
+  // without making every following pass parse unrelated image debug metadata.
+  if (auto *units = m->getNamedMetadata("llvm.dbg.cu"))
+    for (MDNode *node : units->operands()) if (auto *cu = dyn_cast<DICompileUnit>(node)) {
+      cu->replaceEnumTypes(nullptr); cu->replaceRetainedTypes(nullptr);
+      cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
+      cu->replaceMacros(nullptr);
+    }
+  if (Inspect) {
+    for (Function &f : *m) if (!f.isIntrinsic())
+      outs() << (f.isDeclaration() ? "U" : "T") << '\t' << f.getName() << '\n';
+    for (GlobalVariable &g : m->globals()) if (g.isDeclaration()) outs() << "D\t" << g.getName() << '\n';
+    return 0;
+  }
+  // Native placement labels such as .init.text/.init.data are not BPF
+  // program or map sections. Keep the actual bodies and initializers, but
+  // place subprograms in .text and let the BPF backend place ordinary state in
+  // .data/.rodata/.bss so libbpf can resolve their relocations.
+  for (Function &function : *m)
+    // Explicit .text also prevents cold exports from being emitted into an
+    // unrecognized .text.unlikely section. Their cold attribute remains.
+    if (!function.isDeclaration()) function.setSection(".text");
+  for (GlobalVariable &global : m->globals())
+    if (!global.isDeclaration() && !global.hasAppendingLinkage() && global.hasSection() &&
+        global.getSection() != "license" && global.getSection() != ".maps" &&
+        global.getSection() != "maps" &&
+        // GS lowering needs the original template's section and BTF binding.
+        // Clearing it here makes a native CPU object look like BPF map state.
+        !global.getSection().starts_with(".data..percpu")) global.setSection("");
+  if (!EntryList.empty()) {
+    if (!Entry.empty()) { errs()<<"entry and entry-list are exclusive\n";return 1; }
+    std::ifstream input(EntryList);std::string name;std::set<std::string> names;
+    if (!input) { errs()<<"cannot read component entries\n";return 1; }
+    unsigned ordinal=0;SmallVector<Function *,16> callers;
+    while (std::getline(input,name)) {
+      StringRef selected=StringRef(name).trim();
+      if (selected.empty() || !names.insert(selected.str()).second) {
+        errs()<<"empty or duplicate component entry\n";return 1;
+      }
+      Function *caller=nullptr;
+      if (appendLoadEntry(m,c,selected,Btf,"_"+std::to_string(ordinal++),&caller))return 1;
+      caller->setSection(".text");caller->setLinkage(GlobalValue::InternalLinkage);
+      callers.push_back(caller);
+    }
+    if (names.empty()) { errs()<<"empty component entries\n";return 1; }
+    // One component owns the diagnostic maps once. Independent program roots
+    // sharing them correctly fail exclusive ownership at the third load.
+    // Inline only the generated callers, preserving every Linux body and its
+    // independent global contract. This root is load-only, never a call path.
+    auto *root=Function::Create(FunctionType::get(Type::getInt32Ty(c),{PointerType::get(c,0)},false),
+        GlobalValue::ExternalLinkage,"__wk_load_component",*m);
+    root->setSection("syscall");root->addFnAttr(Attribute::NoInline);root->addFnAttr(Attribute::OptimizeNone);
+    IRBuilder<> builder(BasicBlock::Create(c,"entry",root));SmallVector<CallInst *,16> calls;
+    for(auto *caller:callers)calls.push_back(builder.CreateCall(caller,{root->getArg(0)}));
+    builder.CreateRet(builder.getInt32(0));
+    DIBuilder debug(*m,true);auto *file=debug.createFile("component-load-test",".");
+    auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,file,"component measurement",true,"",0);
+    auto *i32=debug.createBasicType("int",32,dwarf::DW_ATE_signed);auto *ptr=debug.createPointerType(nullptr,64);
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({i32,ptr}));
+    auto *scope=debug.createFunction(file,root->getName(),root->getName(),file,1,signature,1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);scope->replaceUnit(unit);root->setSubprogram(scope);
+    debug.createParameterVariable(scope,"ctx",1,file,1,ptr,true);
+    for(auto &instruction:instructions(root))instruction.setDebugLoc(DILocation::get(c,1,0,scope));
+    debug.finalize();
+    for(auto *call:calls) {
+      InlineFunctionInfo information;
+      if(!InlineFunction(*call,information).isSuccess()) {
+        errs()<<"cannot inline diagnostic caller\n";return 1;
+      }
+    }
+  } else if (appendLoadEntry(m,c,Entry,Btf,""))return 1;
   ModuleAnalysisManager analyses;
   GlobalDCEPass().run(*m, analyses);
   StripDeadDebugInfoPass().run(*m, analyses);

@@ -1,0 +1,9 @@
+attempt,load_rc,source_bodies_checked_in_prefix,support_bodies_checked_in_prefix,last_body,processed_instructions,diagnostic,clock_before,clock_after,functions_active_together,differentials_run
+kvm-01,-22,0,0,,0,kernel btf_id 33266 is not a function,tsc-early,tsc-early,0,0
+kvm-04,-16,0,0,,0,map is exclusively owned by another BPF program,tsc,tsc,0,0
+kvm-05,-13,0,0,,372,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",tsc,tsc,0,0
+kvm-06,-13,2,0,__init_swait_queue_head,1082,pointer store: field authority missing for func#3 type=61644 off=0 size=4,tsc,tsc,0,0
+kvm-07,-13,50,3,__sched_clock_gtod_offset,1523,pointer store: field authority missing for func#54 type=67429 off=0 size=8,tsc,tsc,0,0
+kvm-08,-13,67,3,calc_global_load_tick,2002,pointer store: field authority missing for func#71 type=32404 off=0 size=8,tsc,tsc,0,0
+kvm-09,-13,113,14,set_sched_topology,13243,pointer store: stored value is untrusted or expired,tsc,tsc,0,0
+kvm-10,-13,113,14,set_sched_topology,13243,pointer store: stored value is untrusted or expired,tsc,tsc,0,0

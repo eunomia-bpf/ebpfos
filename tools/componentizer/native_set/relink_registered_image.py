@@ -37,7 +37,15 @@ def main():
                         help="Original header for prototype retention; repeat in include order")
     parser.add_argument("--typed-globals", action=argparse.BooleanOptionalAction, default=True,
                         help="Describe non-struct VAR storage as a typed field at offset zero (default; --no-typed-globals reproduces legacy images)")
+    parser.add_argument("--machine-object", type=Path,
+                        help="Relink an unchanged aggregate machine object instead of rebuilding registrations")
+    parser.add_argument("--btf-source", type=Path,
+                        help="Its linked image BTF; append storage views without renumbering existing IDs")
     args = parser.parse_args()
+    if bool(args.machine_object) != bool(args.btf_source):
+        parser.error("machine-object and btf-source are required together")
+    if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):
+        parser.error("unchanged machine-object mode cannot replace native objects")
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -110,79 +118,82 @@ def main():
     run("native-resolver-link", ["clang-18", resolver / "resolve_btfids-in.o", "-o", resolver / "resolve_btfids",
         base / "tools/bpf/resolve_btfids/libbpf/libbpf.a",
         base / "tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a", "-lelf", "-lz"])
-    for name in ("native_set", "native_inline"):
-        command = dependencies(saved("kernel/ebpfos/." + name + ".o.cmd"))
-        command.insert(1, "-I" + str(output / "native-list"))
-        command[command.index("-o") + 1] = str(output / ("kernel/ebpfos/" + name + ".o"))
-        command[-1] = str(source / ("kernel/ebpfos/" + name + ".c"))
-        if name == "native_inline":
-            command[-1:-1] = [item for header in args.inline_header for item in ("-include", header)]
-        run(name + "-object", command)
+    if args.machine_object:
+        (output / "vmlinux.o").symlink_to(args.machine_object.resolve())
+    else:
+        for name in ("native_set", "native_inline"):
+            command = dependencies(saved("kernel/ebpfos/." + name + ".o.cmd"))
+            command.insert(1, "-I" + str(output / "native-list"))
+            command[command.index("-o") + 1] = str(output / ("kernel/ebpfos/" + name + ".o"))
+            command[-1] = str(source / ("kernel/ebpfos/" + name + ".c"))
+            if name == "native_inline":
+                command[-1:-1] = [item for header in args.inline_header for item in ("-include", header)]
+            run(name + "-object", command)
 
-    extra_objects = [path.resolve() for path in args.extra_object]
-    if args.prototype_set:
-        declarations = output / "prototype-list/linux"
-        declarations.mkdir(parents=True)
-        (declarations / "ebpfos_native_set.def").write_bytes(args.prototype_set.read_bytes())
-        command = dependencies(saved("kernel/ebpfos/.native_inline.o.cmd"))
-        command.insert(1, "-I" + str(declarations.parent))
-        prototype = output / "kernel/ebpfos/header_prototypes.o"
-        command[command.index("-o") + 1] = str(prototype)
-        command[-1] = str(Path(__file__).resolve().with_name("header_prototype_capture.c"))
-        command[-1:-1] = [item for header in args.prototype_header for item in ("-include", header)]
-        run("header-prototypes-object", command)
-        extra_objects.append(prototype)
-    if args.checked_dispatch:
-        # Use the configured kernel compiler and the complete source-local
-        # guard/header set. The provider's callable catalog remains an input
-        # to native optimization; this adds no scalar-call kfunc interface.
-        command = dependencies(saved("kernel/ebpfos/.native_set.o.cmd"))
-        guard = output / "kernel/ebpfos/checked_dispatch.o"
-        command[command.index("-o") + 1] = str(guard)
-        command[-1] = str(source / "kernel/ebpfos/checked_dispatch.c")
-        run("checked-dispatch-object", command)
-        extra_objects.append(guard)
-
-    archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
-    def retained_members(path):
-        members = subprocess.check_output(["llvm-ar-18", "t", path], text=True).splitlines()
-        rebuilt = ["native_set", "native_inline"]
+        extra_objects = [path.resolve() for path in args.extra_object]
+        if args.prototype_set:
+            declarations = output / "prototype-list/linux"
+            declarations.mkdir(parents=True)
+            (declarations / "ebpfos_native_set.def").write_bytes(args.prototype_set.read_bytes())
+            command = dependencies(saved("kernel/ebpfos/.native_inline.o.cmd"))
+            command.insert(1, "-I" + str(declarations.parent))
+            prototype = output / "kernel/ebpfos/header_prototypes.o"
+            command[command.index("-o") + 1] = str(prototype)
+            command[-1] = str(Path(__file__).resolve().with_name("header_prototype_capture.c"))
+            command[-1:-1] = [item for header in args.prototype_header for item in ("-include", header)]
+            run("header-prototypes-object", command)
+            extra_objects.append(prototype)
         if args.checked_dispatch:
-            rebuilt.append("checked_dispatch")
-        for name in rebuilt:
-            suffix = "/kernel/ebpfos/" + name + ".o"
-            members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
-        for replacement in args.replacement:
-            suffix, path = replacement.split("=", 1)
-            suffix = "/" + suffix.lstrip("/")
-            path = Path(path).resolve()
-            if not path.is_file() or sum(member.endswith(suffix) for member in members) != 1:
-                raise RuntimeError("replacement must identify one retained archive object: " + suffix)
-            members = [str(path) if member.endswith(suffix) else member for member in members]
-        return members
+            # Use the configured kernel compiler and the complete source-local
+            # guard/header set. The provider's callable catalog remains an input
+            # to native optimization; this adds no scalar-call kfunc interface.
+            command = dependencies(saved("kernel/ebpfos/.native_set.o.cmd"))
+            guard = output / "kernel/ebpfos/checked_dispatch.o"
+            command[command.index("-o") + 1] = str(guard)
+            command[-1] = str(source / "kernel/ebpfos/checked_dispatch.c")
+            run("checked-dispatch-object", command)
+            extra_objects.append(guard)
 
-    members = retained_members(archive)
-    members.extend(str(path) for path in extra_objects if str(path) not in members)
-    run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
-    order_archive = "vmlinux.a"
-    if args.initcall_archive:
-        # Linux's ordering script indexes counters within each original object.
-        # Aggregating IR first merges equal counters from different C units;
-        # its hash then silently drops unrelated initcalls, including rootfs.
-        ordered = retained_members(args.initcall_archive.resolve())
-        ordered.extend(map(str, extra_objects))
-        order_archive = "initcall-order.a"
-        run("initcall-order-archive", ["llvm-ar-18", "cDPrST", order_archive,
-                                      *dict.fromkeys(ordered)])
-    initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", order_archive],
-                    env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})
-    (output / ".tmp_initcalls.lds").write_bytes(initcalls)
-    run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
-                     "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",
-                     "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
-                     "--start-group", "--end-group"])
-    run("objtool", [base / "tools/objtool/objtool", "--hacks=jump_label", "--hacks=noinstr",
-                    "--ibt", "--mcount", "--mnop", "--static-call", "--uaccess", "--link", "vmlinux.o"])
+        archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
+        def retained_members(path):
+            members = subprocess.check_output(["llvm-ar-18", "t", path], text=True).splitlines()
+            rebuilt = ["native_set", "native_inline"]
+            if args.checked_dispatch:
+                rebuilt.append("checked_dispatch")
+            for name in rebuilt:
+                suffix = "/kernel/ebpfos/" + name + ".o"
+                members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
+            for replacement in args.replacement:
+                suffix, path = replacement.split("=", 1)
+                suffix = "/" + suffix.lstrip("/")
+                path = Path(path).resolve()
+                if not path.is_file() or sum(member.endswith(suffix) for member in members) != 1:
+                    raise RuntimeError("replacement must identify one retained archive object: " + suffix)
+                members = [str(path) if member.endswith(suffix) else member for member in members]
+            return members
+
+        members = retained_members(archive)
+        members.extend(str(path) for path in extra_objects if str(path) not in members)
+        run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
+        order_archive = "vmlinux.a"
+        if args.initcall_archive:
+            # Linux's ordering script indexes counters within each original object.
+            # Aggregating IR first merges equal counters from different C units;
+            # its hash then silently drops unrelated initcalls, including rootfs.
+            ordered = retained_members(args.initcall_archive.resolve())
+            ordered.extend(map(str, extra_objects))
+            order_archive = "initcall-order.a"
+            run("initcall-order-archive", ["llvm-ar-18", "cDPrST", order_archive,
+                                          *dict.fromkeys(ordered)])
+        initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", order_archive],
+                        env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})
+        (output / ".tmp_initcalls.lds").write_bytes(initcalls)
+        run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
+                         "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",
+                         "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
+                         "--start-group", "--end-group"])
+        run("objtool", [base / "tools/objtool/objtool", "--hacks=jump_label", "--hacks=noinstr",
+                        "--ibt", "--mcount", "--mnop", "--static-call", "--uaccess", "--link", "vmlinux.o"])
     flags = {}
     for mode, path in (("c", "kernel/ebpfos/.native_set.o.cmd"), ("asm", "arch/x86/kernel/.head_64.o.cmd")):
         command = dependencies(saved(path))
@@ -209,7 +220,7 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     (btf_include / "bpf").symlink_to(source / "tools/lib/bpf", target_is_directory=True)
     global_vars = output / "native-resolver/prepare-global-vars"
     run("global-vars-tool", ["clang++-18", "-std=c++17", "-I" + str(btf_include),
-        Path(__file__).resolve().with_name("prepare_global_vars.cpp"),
+        Path(__file__).resolve().with_name("append_storage_views.cpp" if args.btf_source else "prepare_global_vars.cpp"),
         "-l:libbpf.so.1", "-lelf", "-lz", "-o", global_vars])
     pahole = output / "configured-pahole.py"
     pahole.write_text("#!/usr/bin/env python3\nimport subprocess, sys\n" +
@@ -218,13 +229,26 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         "if result.returncode: raise SystemExit(result.returncode)\n" +
         "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n" +
         "if target: raise SystemExit(subprocess.call(" + repr([str(global_vars)]) +
-        " + [args[-1], target] + " + repr(["--typed-storage"] if args.typed_globals else []) + "))\n")
+        (" + " + repr([str(args.btf_source.resolve())]) + " + [target]))\n" if args.btf_source else
+         " + [args[-1], target] + " + repr(["--typed-storage"] if args.typed_globals else []) + "))\n"))
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",
                    "OBJCOPY": "llvm-objcopy-18", "PAHOLE": str(pahole),
                    "PAHOLE_FLAGS": "-j1 --btf_features=encode_force,var,global_var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --btf_features=attributes --btf_features=layout --lang_exclude=rust",
                    "RESOLVE_BTFIDS": str(resolver / "resolve_btfids"), "KBUILD_LDS": "vmlinux.lds"}
+    if args.btf_source:
+        # This input already contains native contracts and the checked per-CPU
+        # layout. Keep those records rather than applying the transformations
+        # a second time; the standard resolver still resolves/patches IDs.
+        retained_resolver = resolver / "resolve-retained.py"
+        retained_resolver.write_text("#!/usr/bin/env python3\nimport subprocess, sys\n" +
+            "args = [a for a in sys.argv[1:] if a != '--native-set']\n" +
+            "if '--patch_btfids' not in args: args.insert(0, '--preserve-ids')\n" +
+            "raise SystemExit(subprocess.call(" + repr([str(resolver / "resolve_btfids")]) + " + args))\n")
+        retained_resolver.chmod(0o755)
+        environment["RESOLVE_BTFIDS"] = str(retained_resolver)
+        environment["VMLINUX_PERCPU_LAYOUT"] = "0"
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
