@@ -1,0 +1,12 @@
+metric,count
+selected_functions,46
+selected_calls,47
+erased_trace_prototypes_recovered,43
+advanced_calls_and_functions,41
+argument_register_limit_remains,2
+other_source_prototypes_missing,4
+restored_controls,258
+llvm_validity_losses,0
+requested_dispatch_entries_total,57
+requested_reference_entries_total,32
+kvm_runs,0

@@ -398,3 +398,12 @@ adds no source-visible effect. The repaired complete scope and a critical-edge
 control verify. Native export generation also runs in the original module:
 private definitions retain their linkage/body, while missing or incompatible
 definitions refuse. Source lowering is not L1 registration or KVM admission.
+
+The [trace-probe continuation/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md)
+recovers 43 erased call signatures from the same tracepoint initializer's
+`iterator` and typed `probestub`, not a symbol prefix or the physical pointer
+shape. The call must load its function and data from one probe entry, follow
+that tracepoint's actual `funcs` array through typed increments/PHIs, and
+forward the remaining iterator arguments with matching source BTF types.
+All 43 sites pass 258 restored positive/negative controls; 41 lower, while two
+still need a wider argument ABI. No target-set closure or KVM result follows.

@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Included after Analysis. This pass requires P's matching-image definitions;
 // a prototype never supplies a closed target set or a memory capability.
+#include "checked_prototypes.h"
 struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
   json::Object lower(Module &module,const char *sourcePath,const char *imagePath,const char *listPath) {
     Analysis source(module,sourcePath,false);
+    CheckedCallPrototypes prototypes(source);
     ebpfos::ImageTypes sourceTypes(sourcePath,module.getDataLayout()),image(imagePath,module.getDataLayout());
     auto list=ebpfos::native_set::read(listPath);
     DIBuilder debug(module,true);auto *file=debug.createFile("checked_dispatch","compiler");
@@ -13,7 +15,7 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     for(auto &f:module)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallInst>(&i);call && !call->isInlineAsm() && !function(call->getCalledOperand()) &&
           !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call))
-        calls.push_back({call,source.sourceCallPrototype(call,0)});
+        calls.push_back({call,prototypes.get(call)});
       for(auto &operand:i.operands())if(auto *target=function(operand);target && !target->isIntrinsic()) {
         if(auto *call=dyn_cast<CallBase>(&i);call && &operand==&call->getCalledOperandUse())continue;
         references.push_back({&operand,target,source.prototype(target)});

@@ -34,6 +34,7 @@ int main(int argc,char **argv) {
   std::ofstream definitions(std::string(argv[4])+".def");if(!definitions)return 2;
   {
     Analysis source(*module,argv[2],false);ebpfos::CheckedDispatch dispatch(native,types);
+    CheckedCallPrototypes callPrototypes(source);
     for(auto &name:group) {
       auto *f=module->getFunction(name);SmallVector<CallInst *,8> sites;
       for(auto &instruction:instructions(f))for(auto &operand:instruction.operands()) {
@@ -57,7 +58,7 @@ int main(int argc,char **argv) {
         if(!call->isInlineAsm() && !function(call->getCalledOperand()) &&
            !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call))sites.push_back(call);
       // Resolve every source signature before changing operands/instructions.
-      SmallVector<unsigned,8> prototypes;for(auto *call:sites)prototypes.push_back(source.sourceCallPrototype(call,0));
+      SmallVector<unsigned,8> prototypes;for(auto *call:sites)prototypes.push_back(callPrototypes.get(call));
       for(unsigned i=0;i<sites.size();++i) {
         auto *old=sites[i];auto row=source.site(old);unsigned proto=prototypes[i];row["prototype"]=proto;
         Function *entry=proto ? dispatch.entry(old->getFunctionType(),proto) : nullptr;

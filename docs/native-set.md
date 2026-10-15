@@ -830,3 +830,11 @@ private definitions and refusing missing/incompatible originals. These 62
 requests are not registrations. P must supply the matching linked image before
 WK enables the lowering; scheduler admission and published eBPF target leases
 remain pending.
+
+
+The [scheduler trace-probe continuation/CSVs](../experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md)
+recovers 43 declared probe prototypes from the typed source initializers and
+advances 41 calls through the same dispatch. P's combined request set is now
+57 dispatch entries plus the same 32 references; each new entry's stock/native
+choice is in that report's entry CSV. These remain requests, not registrations;
+two wide calls, four missing source types and actual module admission remain.
