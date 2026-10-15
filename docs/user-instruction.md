@@ -239,3 +239,63 @@ Coordinator: 23 of your KVM guests (kernel .build/p-l1-image-852c2c8c4) were lef
 ## 2026-10-12 WK cache-only raw retirement
 
 > Coordinator: the disk went from 84% to 93% in one hour; your raw run directories are about 6.6 GB each (results/wk-20261012T082200Z) and image build trees about 2 GB each. Once a run's analysis and CSV are pushed (as you already do), keep only what your content-addressed cache actually reads, compressed, and delete the rest of that run's raw directory; keep at most the two newest image build trees plus one in use. Target: the disk stays below 85%. Commit what you have first.
+
+## 2026-10-12: native set for low-level code, BusyBox target
+
+> 你现在的 meta 路径是什么? 手动处理特殊需要处理的函数? 组件这种东西怎么办? 有些特殊函数能不能先保留原样, 之后再来换成 ebpf, 通过 kfunc 调用? 先把核心的大多数 90% 以上的代码变成 ebpf, 并且能实现安全的动态切换是不是价值更高?
+
+> 按我说的做 — 先不要上限 — 也不需要报两套数字, 最好这个 声明过的原生集合 不超过 200 个函数 — 不要改原文 — 补充说明这是目前的阶段性方案, 后面在思考如何进一步做
+
+> 有些底层的函数可以用 kfunc 代替, 比如说刚刚那几个 — 就是和硬件打交道的汇编的那些
+
+> kprog / koperation 的要不先不急着做, 这些涉及底层汇编的先用 kfunc 替代? 顶部的系统逻辑用 ebpf
+
+> 能不能先把 busybox 这个互换跑起来? 至少 80% 的代码可以实现随时扩展替换?
+
+> 不需要回答我, 自己去干活好了, 持续推进
+
+Recorded as the declared native set in docs/native-set.md.
+
+---
+
+## 2026-10-14: open native boundary for BusyBox
+
+> 进展? 解释一下?
+
+> 为啥还差这么多?? 是不是路径不对?
+
+Shown: the 1,012 BusyBox path closures share one closure of about 8,600 functions, and 80% of paths would need about 7,200 repairs. Operator chose: “放开，先测再推”. Recorded in docs/native-set.md, “Open boundary for BusyBox”.
+
+---
+
+## 2026-10-15: route, whole module, class-wide PoCs
+
+> 我们是不是 fundamentally 路线就不对? 都编译成 ebpf 真的是合适的目标吗, 能解决什么? 是 非 ebpf 不可得吗
+
+> 你思考一下我们的路径能不能优化
+
+On the proposal to define component interfaces at chosen points, as sched_ext and struct_ops do:
+
+> 这样我觉得就等于没有 novelty 了啊? 而且还是需要手动定义扩展接口, 同时新的组件代码也很难变得很大?
+
+> 先去查资料分析一下? 原本的实现为啥现在还是不能通过验证?
+
+> 我觉得还是需要一个大模块换成 eBPF 之类的, 比如说只保留少量原生代码, 把 driver 或者别的一整个模块换成 ebpf 能做到了吗
+
+> 让 assistant 或者 contributor 作为 subagent 去做
+
+> 我觉得这些应该统一修, 用 poc 修, 而不是一个个函数停下来啥的吧?
+
+> 我说的一些话要记录一下
+
+Coordinator plan from these statements:
+- Target: one whole large module (a driver, a filesystem or another complete module) runs as verified eBPF in place of the native one, keeping only a small native set. WK ranks modules by readiness first.
+- Each failure class is fixed as a whole: one mechanism per class, built as a PoC on representative cases and then applied to the whole class. It is judged by how many instances of the class disappear, not by first-stop admissions function by function.
+- The classes and their owners:
+  - Kernel data representation, meaning globals as real typed kernel objects and pointer loads that keep their types (U, V).
+  - Checked indirect dispatch and function addresses (SC, P).
+  - Native call ABI adapters and bindings (P).
+  - Explicit NULL checks where non-NULL cannot be proven (V).
+  - Iteration budgets for loops the verifier cannot bound (U).
+  - PX2 de-risks the dispatch and budget mechanisms first.
+- Safety is never weakened: an unproven fact becomes an explicit check whose failure path traps or returns an error.
