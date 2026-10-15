@@ -2,6 +2,8 @@
 // Export the actual optimized Linux body through an ordinary C entry. No
 // missing argument values or function bodies are reconstructed.
 #include "declarations.h"
+#include "debug_scalar_arguments.h"
+#include "source_formal_annotations.h"
 
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
@@ -269,7 +271,8 @@ int main(int argc, char **argv) {
             value->getNumVariableLocationOps() != 1 || !value->getValue()) continue;
         auto *argument = dyn_cast<Argument>(value->getValue()); uint64_t mask = ~uint64_t(0);
         if (!value->getExpression()->getElements().empty()) {
-          if (!native->getDataLayout().isLittleEndian() || !registerFragment(*value, argument, mask)) continue;
+          if (!(argument && ebpfos::native_set::booleanDescription(*value, *argument)) &&
+              (!native->getDataLayout().isLittleEndian() || !registerFragment(*value, argument, mask))) continue;
         }
         if (!argument || argument->getParent() != body) continue;
         auto *&previous = variables[argument->getArgNo()];
@@ -330,9 +333,11 @@ int main(int argc, char **argv) {
     if (body->getCallingConv() == CallingConv::C)
       abi &= adapted && signature.size() == body->arg_size() + 1;
     bool contracts = true;
-    if (droppedPointer && (!scope->getAnnotations().empty() ||
-        StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_ACQUIRE") ||
+    if (droppedPointer && (StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_ACQUIRE") ||
         StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_RELEASE"))) contracts = false;
+    std::map<unsigned,unsigned> retained;
+    if(mapping)for(unsigned i=0;i<variables.size();++i)retained[variables[i]->getArg()-1]=i;
+    contracts &= ebpfos::native_set::stableFunctionAnnotations(*body,retained,adaptedArguments);
     for (const auto &contract : list.contracts) if (contract.arguments[0] == binding->second) {
       unsigned index;
       if (StringRef(contract.arguments[1]).getAsInteger(10, index) || !live.count(index) ||
@@ -354,7 +359,8 @@ int main(int argc, char **argv) {
       auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
       auto *entryScope = debug.createFunction(scope->getScope(), exportedName, exportedName,
           scope->getFile(), scope->getLine(), prototype, scope->getScopeLine(), scope->getFlags(),
-          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
+          DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized,
+          nullptr, nullptr, nullptr, scope->getAnnotations());
       entryScope->replaceUnit(scope->getUnit()); entry->setSubprogram(entryScope);
       IRBuilder<> builder(BasicBlock::Create(context, "entry", entry));
       auto *location = DILocation::get(context, scope->getLine(), 0, entryScope);

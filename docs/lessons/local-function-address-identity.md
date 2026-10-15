@@ -103,3 +103,17 @@ reuse the existing source-formal proof under their declared provider names;
 name selection changes no proof. Two missing contract/formal witnesses still
 refuse. All162 common provider graphs match; no combined image or admission
 is claimed. Raw: results/p-native-owner-generation-20261015/.
+
+The [live-formal contract replay/CSVs](../../experiments/p-asm-files/native-live-formal-map-20261015.md)
+closes the last2 of164 common providers using shared rules across all13
+live-formal entries. __free_slab needs the existing exact unsigned Boolean
+debug conversion in the body exporter; rht_unlock needs preservation of its
+context_release expression, not an inverse numeric contract map. Both ABI
+exporters now preserve supported context annotations only while their referenced
+source formals retain names/types. Erased or changed references and unknown
+annotations refuse. All164 parameter/result graphs match; the restored
+function-level context tag is recorded separately. Original code/storage stay
+unchanged, and one final native/native KVM family completes8192 result/store
+pairs with no differences. Complete common IR is ready; SC image integration,
+registration and WK source admission remain pending. Raw:
+results/p-native-live-formal-map-20261015/.

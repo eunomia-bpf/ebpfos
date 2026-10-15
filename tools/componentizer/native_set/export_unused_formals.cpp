@@ -3,6 +3,7 @@
 // original body stays intact; the C entry copies its executable instructions.
 #include "declarations.h"
 #include "debug_scalar_arguments.h"
+#include "source_formal_annotations.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
@@ -119,6 +120,7 @@ int main(int argc, char **argv) {
       unsigned index;
       if (StringRef(contract.arguments[1]).getAsInteger(10, index) || !sourceToEntry.count(index)) valid = false;
     }
+    valid &= ebpfos::native_set::stableFunctionAnnotations(*body, sourceToEntry);
     if (!valid) { refuse("live source mapping, register type or removed-argument contract is unsupported"); continue; }
     std::string symbol = "__ebpfos_native_live_" + binding->second;
     if (module->getNamedValue(symbol)) { errs() << "export symbol collision\n"; return 1; }
@@ -136,7 +138,8 @@ int main(int argc, char **argv) {
     entry->removeFnAttr(Attribute::AlwaysInline); entry->addFnAttr(Attribute::NoInline);
     auto *entryScope = debug.createFunction(scope->getScope(), symbol, symbol, scope->getFile(),
         scope->getLine(), debug.createSubroutineType(debug.getOrCreateTypeArray(sourceTypes)),
-        scope->getScopeLine(), scope->getFlags(), DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
+        scope->getScopeLine(), scope->getFlags(), DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized,
+        nullptr, nullptr, nullptr, scope->getAnnotations());
     entryScope->replaceUnit(scope->getUnit()); entry->setSubprogram(entryScope);
     auto *location = DILocation::get(context, scope->getLine(), 0, entryScope);
     for (Instruction &instruction : instructions(*entry)) instruction.setDebugLoc(location);

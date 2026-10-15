@@ -1,0 +1,19 @@
+metric,value,scope
+live-formal class entries,13,all13 regenerate in11 original units
+new common providers,2,remaining Boolean description and function-context annotation stops cleared
+common provider definitions,164,all164 selected generated entries;defined exactly once
+final native owning units,67,one final artifact per source C unit
+source-native original IR losses,0,two actual owning units;original code/attributes/assembly/allocations unchanged
+BTF parameter/result graphs checked,164,host;existing image full type context
+changed BTF parameter/result graphs,0,function-level annotations compared separately
+function context tags restored,1,rht_unlock retains original context_release expression;not discarded
+changed-device layout graphs refused,88,164 checked;host negative control
+host controls,62,41 body-ABI plus21 physical-unused controls
+final replay complete units byte-identical,11,final identifier checks retain all accepted class outputs
+KVM family cases,8192,final native/native userspace Boolean result/store family;not scheduler/BPF
+KVM differences,0,both Boolean values and erased pointer;no NULL contract granted
+family executable SHA256,d8bff303a5faefb8176c3a022c8eb764a6f6c3cbd591cd1360c86d3cd0f92d38,matches archived exact executable and initramfs copy
+actual KVM guests,2,same family before/after identifier-lexer restriction;headline final guest only
+new source admissions,WK pending,no separate admission batch
+common provider IR input set ready,1,full164;SC common-image integration/registration still pending
+new combined image,0,existing5808 image unchanged

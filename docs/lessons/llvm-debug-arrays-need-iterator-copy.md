@@ -68,3 +68,14 @@ The distinct [large-element inline-capacity failure](smallvector-large-record-ne
 
 
 The [October 5 parameter-debug build](../history/data/lk-parameter-debug-20261005.tar.gz.md) retained another typed-tuple API mismatch: LLVM 18.1.3 `DITypeRefArray` has no `empty()` member. The historical correction uses its supported `size()` query; the failed-attempt extract preserves the literal compiler diagnostic. That small host repair is separate from the later actual BTF/parameter consistency, guest admission and fixture execution observations.
+
+The [live-formal contract replay/CSVs](../../experiments/p-asm-files/native-live-formal-map-20261015.md)
+finds a different typed-wrapper limit: iterating DISubprogram::getAnnotations()
+casts each entry to DINode, but Clang’s BTF annotation entries are MDTuple
+pairs of strings. The first positive context control asserts before any guest.
+Inspect getRawAnnotations() through MDNode operands and validate those pairs;
+passing the unchanged annotation tuple to DIBuilder preserves it without a
+DINode element cast. Both exporters then pass62 host checks and the full13-entry
+class replay. Initial assertion and corrected sources remain compressed under
+results/p-native-live-formal-map-20261015/. This repairs metadata handling,
+not verifier semantics.

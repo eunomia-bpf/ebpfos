@@ -115,6 +115,25 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
               definition=base.replace('KF_DESTRUCTIVE', 'KF_ACQUIRE'))
         check('erased pointer release interface refuses', body=pointer,
               definition=base.replace('KF_DESTRUCTIVE', 'KF_RELEASE'))
+        def function_annotation(body, annotation):
+            scope=next(line for line in body.splitlines() if 'distinct !DISubprogram(name: "helper",' in line)
+            return body.replace(scope,scope[:-1]+', annotations: !99991)')+'\n!99990 = !{!"btf_decl_tag", !"'+annotation+'"}\n!99991 = !{!99990}\n'
+        check('live context expression survives source-formal projection',
+              body=function_annotation(pointer,'context_release:(struct box *)(0 + (b))'),exported=True)
+        tagged=subprocess.check_output(['llvm-dis-18',work/'output.bc','-o','-']).decode()
+        assert 'annotations:' in next(line for line in tagged.splitlines() if 'distinct !DISubprogram(name: "__ebpfos_native_abi_helper",' in line)
+        check('context expression referring to erased formal refuses',
+              body=function_annotation(pointer,'context_release:unused'))
+        check('unknown function contract refuses',body=function_annotation(pointer,'unknown_contract'))
+        check('escaped context identifier refuses',body=function_annotation(pointer,'context_release:unuse\\5Cu0064'))
+        boolean_source=source.replace('unsigned long unused, struct box *b','struct box *unused, struct box *b, _Bool flag').replace('13 + 17','13 + (flag ? 17 : 29)').replace('original(struct box *b) { return helper(42, b)','original(struct box *b, _Bool flag) { return helper(0, b, flag)')
+        compile_body(boolean_source)
+        boolean=subprocess.check_output(['llvm-dis-18',work/'body.bc','-o','-']).decode()
+        check('exact Boolean debug value maps beside erased source pointer',body=boolean,exported=True)
+        (work/'boolean-exported.bc').write_bytes((work/'output.bc').read_bytes())
+        (work/'boolean-source.c').write_text(boolean_source)
+        check('different Boolean conversion width refuses',body=boolean.replace('DW_OP_LLVM_convert, 8, DW_ATE_unsigned','DW_OP_LLVM_convert, 16, DW_ATE_unsigned'))
+        check('signed Boolean conversion refuses',body=boolean.replace('DW_OP_LLVM_convert, 1, DW_ATE_unsigned','DW_OP_LLVM_convert, 1, DW_ATE_signed'))
         annotation='\n!99990 = !{!"btf_decl_tag", !"__nonnull"}\n!99991 = !{!99990}\n'
         variable=next(line for line in pointer.splitlines() if 'DILocalVariable(name: "unused",' in line)
         check('erased pointer variable annotation refuses',

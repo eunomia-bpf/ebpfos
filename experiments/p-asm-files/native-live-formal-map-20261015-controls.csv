@@ -1,0 +1,63 @@
+family,control
+body ABI,C export of actual optimized one-argument body
+body ABI,original native body instructions unchanged
+body ABI,4096 generic host result-and-store comparisons
+body ABI,existing provider name with the same source-formal proof
+body ABI,existing provider name collision refuses
+body ABI,killed erased debug value is not an argument value
+body ABI,killed live debug value cannot establish a formal map
+body ABI,live source argument contract remapped
+body ABI,erased contracted formal refuses
+body ABI,undeclared request refuses
+body ABI,missing member body refuses
+body ABI,missing debug formal refuses
+body ABI,ambiguous formal refuses
+body ABI,C body without optimized signature refuses
+body ABI,retained integer width must match physical return
+body ABI,symbol collision refuses
+body ABI,explicit erased uncontracted pointer exports
+body ABI,unknown erased pointer refuses
+body ABI,missing erased pointer witness refuses
+body ABI,late erased pointer witness refuses
+body ABI,erased pointer contract refuses
+body ABI,erased pointer acquire interface refuses
+body ABI,erased pointer release interface refuses
+body ABI,live context expression survives source-formal projection
+body ABI,context expression referring to erased formal refuses
+body ABI,unknown function contract refuses
+body ABI,escaped context identifier refuses
+body ABI,exact Boolean debug value maps beside erased source pointer
+body ABI,different Boolean conversion width refuses
+body ABI,signed Boolean conversion refuses
+body ABI,erased pointer variable annotation refuses
+body ABI,erased pointer type annotation refuses
+body ABI,erased pointer pointee qualifier annotation refuses
+body ABI,complete ordinary C scalar record register ABI
+body ABI,scalar-only record argument and result C registers
+body ABI,"4096 scalar-record argument, result and store host comparisons"
+body ABI,scalar record parameter contract refuses
+body ABI,scalar record physical width mismatch refuses
+body ABI,incomplete physical register fragments refuse
+body ABI,shifted physical register fragment refuses
+body ABI,pointer-bearing value record refuses
+physical unused formals,unused pointer and scalar removed without filling call arguments
+physical unused formals,original instructions intact; entry has no missing-value call
+physical unused formals,4096 generic host result-and-store comparisons
+physical unused formals,live source contract remapped
+physical unused formals,unused readonly effect is preserved by having no executable uses
+physical unused formals,removed explicit pointer contract refused
+physical unused formals,removed explicit scalar contract refused
+physical unused formals,live context contract preserved after projection
+physical unused formals,erased context argument refuses
+physical unused formals,unknown function contract refuses
+physical unused formals,removed LLVM nonnull contract refused
+physical unused formals,removed LLVM byval contract refused
+physical unused formals,removed LLVM string contract refused
+physical unused formals,missing live debug mapping refused
+physical unused formals,unsupported record register type refused
+physical unused formals,undeclared function refused
+physical unused formals,symbol collision refused
+physical unused formals,exact C Boolean debug conversion retains the live bit
+physical unused formals,8192 generic host Boolean result-and-store comparisons
+physical unused formals,different conversion width refuses
+physical unused formals,signed Boolean conversion refuses

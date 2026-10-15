@@ -1,0 +1,14 @@
+function,native_symbol,source_unit,mechanism,status,function_annotations
+alloc_isa_irq_from_domain,__ebpfos_native_live___ebpfos_native_unit_ed56c4b8b1ff_alloc_isa_irq_from_domain,arch/x86/kernel/apic/io_apic.c,physical-unused,replayed,[]
+remove_nodes,__ebpfos_native_live___ebpfos_native_unit_6d5f5aff07e7_remove_nodes,drivers/base/devres.c,physical-unused,replayed,[]
+file_tty_write,__ebpfos_native_live_file_tty_write,drivers/tty/tty_io.c,source-erased,replayed,[]
+rht_unlock.15334,__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock,fs/pidfs.c,source-erased,replayed,"[[""btf_decl_tag"",""context_release:(struct __context_bitlock *)(0 + (bkt))""]]"
+inherit_task_group,__ebpfos_native_live_inherit_task_group,kernel/events/core.c,source-erased,replayed,[]
+perf_event_exit_event,__ebpfos_native_live_perf_event_exit_event,kernel/events/core.c,source-erased,replayed,[]
+__sched_fork,__ebpfos_native_live___sched_fork,kernel/sched/core.c,source-erased,replayed,[]
+flush_sigqueue_mask,__ebpfos_native_live_flush_sigqueue_mask,kernel/signal.c,source-erased,replayed,[]
+alloc_cpu_data,__ebpfos_native_live___ebpfos_native_unit_446a57a3a878_alloc_cpu_data,kernel/trace/ring_buffer.c,physical-unused,replayed,[]
+pmd_lock,__ebpfos_native_live___ebpfos_native_unit_b7746cf0f2ab_pmd_lock,mm/gup.c,source-erased,replayed,[]
+shmem_get_folio_gfp,__ebpfos_native_live_shmem_get_folio_gfp,mm/shmem.c,source-erased,replayed,[]
+__free_slab,__ebpfos_native_live___free_slab,mm/slub.c,source-erased,replayed,[]
+slab_alloc_node,__ebpfos_native_live_slab_alloc_node,mm/slub.c,physical-unused,replayed,[]

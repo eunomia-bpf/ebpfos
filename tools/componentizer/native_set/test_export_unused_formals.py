@@ -65,6 +65,15 @@ int main(void) { for(unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         check('unused readonly effect is preserved by having no executable uses',body=ir.replace('ptr nocapture readnone %0','ptr nocapture readonly %0'),exported=True)
         check('removed explicit pointer contract refused',definition=base+'NATIVE_ARG(helper, 0, "__nonnull")\n')
         check('removed explicit scalar contract refused',definition=base+'NATIVE_ARG(helper, 2, "__scalar")\n')
+        def function_annotation(body, annotation):
+            scope=next(line for line in body.splitlines() if 'distinct !DISubprogram(name: "helper",' in line)
+            return body.replace(scope,scope[:-1]+', annotations: !99991)')+'\n!99990 = !{!"btf_decl_tag", !"'+annotation+'"}\n!99991 = !{!99990}\n'
+        check('live context contract preserved after projection',
+              body=function_annotation(ir,'context_release:(struct box *)(0 + (live))'),exported=True)
+        tagged=subprocess.check_output(['llvm-dis-18',w/'output.bc','-o','-'],text=True)
+        assert 'annotations:' in next(line for line in tagged.splitlines() if 'distinct !DISubprogram(name: "__ebpfos_native_live_helper",' in line)
+        check('erased context argument refuses',body=function_annotation(ir,'context_release:unused'))
+        check('unknown function contract refuses',body=function_annotation(ir,'unknown_contract'))
         check('removed LLVM nonnull contract refused',body=ir.replace('ptr nocapture readnone %0','ptr nocapture nonnull readnone %0'))
         check('removed LLVM byval contract refused',body=ir.replace('ptr nocapture readnone %0','ptr nocapture byval(i64) readnone %0'))
         check('removed LLVM string contract refused',body=ir.replace('ptr nocapture readnone %0','ptr nocapture readnone \"ebpfos.contract\"=\"nonnull\" %0'))
