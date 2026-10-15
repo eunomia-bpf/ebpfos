@@ -43,3 +43,5 @@ and outer size. Separate BTF-generated adapter source units retain their
 original graphs and pass the same comparison before linking into one
 component object. Eight-entry KVM execution and mapping differentials pass;
 no type comparison or field authority is relaxed.
+
+The [scheduler priority-loop timing prototype](../../experiments/proto/sched-priority-loop-cost/analysis.md) exposes a false aggregate gate on October15. Inlining the generated source step into its callback removes the unused generated function, so841 entries apply from the unchanged842-row authority table. All135 original functions still check normally, including their source writes; the fixture aborts only after successful verification because it insists on842 live rows. Remove that literal count condition while retaining authority preparation before load and the verifier's per-function checks. The early admitted object has zero source calls; the repaired fixture supplies the measured comparisons. Table totals describe the emitted function population and do not grant or prove authority.

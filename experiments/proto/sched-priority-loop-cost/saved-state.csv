@@ -1,0 +1,10 @@
+word,byte_offset,description,layout_bytes,source_cut,resume
+0,0,phase: 0 fresh; 1 resume; 2 complete,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+1,8,returned result,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+2,16,cpupri pointer,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+3,24,output mask is NULL,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+4,32,converted task priority,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+5,40,next bucket index,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+6,48,task pointer,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+7,56,output mask pointer,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index
+8,64,saved-argument record pointer,72,priority bucket back edge,dispatch phase 1 to next bucket with stored index

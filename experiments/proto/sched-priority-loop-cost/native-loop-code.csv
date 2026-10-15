@@ -1,0 +1,2 @@
+function,native_bytes,entry_wrapper_bytes,native_loop_calls,entry_route
+cpupri_find_fitness,315,16,1,cpupri_find zeroes fitness argument and tail-jumps here

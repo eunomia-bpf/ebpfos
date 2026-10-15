@@ -1,0 +1,4 @@
+function,cases,inputs,limit,independent_objects_in_32_call_window
+balance_stop,16,NULL/non-NULL stop task and queued/unqueued state,never installed on an actual runqueue,32
+sched_get_rd,16,sixteen positive reference counts; one increment per independent object,no ownership transfer or release,32
+cpupri_find,16,priority -1/0..99/100; no-hit and early/late-hit vector masks; NULL/non-NULL output mask,real nr_cpu_ids and active CPU mask; valid affinity/vector objects,32

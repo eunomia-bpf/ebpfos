@@ -1,0 +1,4 @@
+function,native_parameters,physical_signature,argument_packet,source_native_calls,retained_root_IR_loops,compiler_null_checks
+balance_stop,3,i32 (ptr; i64; i64),0,0,0,1
+sched_get_rd,1,void (ptr),0,0,0,0
+cpupri_find,3,i32 (ptr; ptr; ptr),1,0,0,0

@@ -1,0 +1,4 @@
+function,admitted,register_abi,entry_status,active_together,first_observed,second_observed
+balance_stop,True,compatible,active,True,True,True
+cpupri_find,True,needs_register_abi_lowering,needs_register_abi_lowering,False,False,False
+sched_get_rd,True,compatible,active,True,False,False

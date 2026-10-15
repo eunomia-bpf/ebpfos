@@ -1,0 +1,6 @@
+function,retained_IR_present,native_FUNC_BTF_ID
+balance_stop,1,32098
+sched_get_rd,1,52740
+cpupri_find,1,37079
+entity_lag,1,-2
+update_protect_slice,1,-2

@@ -1,0 +1,2 @@
+context,verifier_result,processed,live_writer_rows,source_calls,reason
+early_step_fixture_gate,0,17056,841,0,fixture required 842 live rows after unused generated step disappeared

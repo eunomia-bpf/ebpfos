@@ -1,0 +1,17 @@
+input,task_prio,expected_native_bucket_visits,expected_source_steps,output_mask_is_null,basis
+0,99,0,1,1,fixture construction and original loop; no added timing instrumentation
+1,98,1,1,0,fixture construction and original loop; no added timing instrumentation
+2,90,9,9,0,fixture construction and original loop; no added timing instrumentation
+3,75,24,24,1,fixture construction and original loop; no added timing instrumentation
+4,50,49,49,0,fixture construction and original loop; no added timing instrumentation
+5,25,1,1,0,fixture construction and original loop; no added timing instrumentation
+6,1,21,21,1,fixture construction and original loop; no added timing instrumentation
+7,0,99,99,0,fixture construction and original loop; no added timing instrumentation
+8,100,100,100,0,fixture construction and original loop; no added timing instrumentation
+9,-1,0,1,1,fixture construction and original loop; no added timing instrumentation
+10,98,1,1,0,fixture construction and original loop; no added timing instrumentation
+11,50,49,49,0,fixture construction and original loop; no added timing instrumentation
+12,0,99,99,1,fixture construction and original loop; no added timing instrumentation
+13,100,1,1,0,fixture construction and original loop; no added timing instrumentation
+14,1,21,21,0,fixture construction and original loop; no added timing instrumentation
+15,99,0,1,1,fixture construction and original loop; no added timing instrumentation

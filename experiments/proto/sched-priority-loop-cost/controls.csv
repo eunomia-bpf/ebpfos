@@ -1,0 +1,15 @@
+control,matched
+original,3
+zero_count,2
+too_large_count,2
+nonzero_flags,2
+used_count_result,2
+used_callback_index,2
+restored,3
+volatile_read_original,2
+nonvolatile_reader,1
+atomic_reader,1
+volatile_read_restored,2
+step_original,1
+different_step_context,0
+step_restored,1
