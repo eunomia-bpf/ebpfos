@@ -134,3 +134,6 @@ caller, for the real set switch.
 [Diagnostics](diagnostics.csv) retain an initial LLVM18 attribute-API compile
 error and the failed dynamically linked controller guest. The static rebuild
 supplied the successful paired run; no failed guest receives timing credit.
+
+The completed raw run was deleted after publication under the shared-disk
+cleanup instruction. [Removal record](cleanup.md), [pushed citations](retirement.csv).

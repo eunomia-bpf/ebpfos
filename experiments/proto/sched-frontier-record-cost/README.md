@@ -34,3 +34,6 @@ Reproduce with retained RT inputs: `run.py --out <path> --stage build`,
 requires the frozen inputs identified in artifacts.csv, rather than silently
 substituting a newer linked cohort. C++ performs all IR/BTF transformations;
 Python orchestrates and extracts data.
+
+The completed raw run was deleted after publication under the shared-disk
+cleanup instruction. [Removal record](cleanup.md), [pushed citations](retirement.csv).
