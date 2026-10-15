@@ -42,6 +42,8 @@ contract. The governing model remains [memory-model.md](../idioms/memory-model.m
 
 ## What happened
 
+The [native producer source readback/CSV](../../experiments/v-verifier/NATIVE-ARGUMENT-REGISTERS-20261014.md) confirms that importing a pointer-valued native global via `.ksyms` still gives read-only raw memory under `__check_pseudo_btf_id`; only a struct-valued variable takes its typed-object path. The cell's loaded bits need a real pointee/lifetime producer. A typed local allocation also cannot replace the published caller stack frame used by the two walk regressions; the existing nominal-input control in [synthetic entry contracts](synthetic-entry-memory.md) already rejects that substitution. Inspect the variable kind and original allocation before proposing either repeat. This is source readback, with no new KVM or admission claim.
+
 The [October 13 read-address ordering check/CSV](../../experiments/v-verifier/READ-ABI-BEFORE-LOOPS-20261013.md)
 finds three formerly admitted bodies whose closed source read graphs become
 unprovable after their arguments enter loop callback storage. Outlining reads
