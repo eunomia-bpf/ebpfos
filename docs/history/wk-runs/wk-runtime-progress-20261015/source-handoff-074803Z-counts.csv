@@ -1,0 +1,10 @@
+metric,value
+current_own_admitted,135
+typed_inputs_retained,135
+internal_closure_complete,91
+previously_missing_rt_inputs,126
+not_previously_selected,1
+prior_rt_executed_intersection,3
+new_execution_credit,0
+compiler_calls,0
+kvm_calls,0

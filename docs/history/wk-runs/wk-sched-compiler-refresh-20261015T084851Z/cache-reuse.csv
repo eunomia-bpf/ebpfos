@@ -1,0 +1,6 @@
+metric,value
+matched_objects,527
+reused_exact_verdicts,458
+fresh_KVM_verdicts,69
+unchanged_input_hashes,13
+changed_input_hashes,0

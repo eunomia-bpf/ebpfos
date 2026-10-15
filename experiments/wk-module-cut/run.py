@@ -268,7 +268,7 @@ def publish(args,completed):
         leading='; '.join(f"{g['cause']}: **{g['functions']}**" for g in groups if g['module']=='fs/*.c')
         lines += ['', 'VFS cause-first frontier (full mechanisms in the class CSV): '+leading+'.']
     if movement is not None:
-        lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler and registered image changed; this is a combined-input delta, not isolated rule attribution. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
+        lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler/image/boundary identities are recorded in each run; this pair alone does not isolate one compiler rule. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
     if regression_summary is not None:
         lines += ['', '[Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.']
     if source_inputs:

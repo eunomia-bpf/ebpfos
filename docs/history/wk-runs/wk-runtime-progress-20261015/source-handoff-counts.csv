@@ -1,9 +1,9 @@
 metric,value
-current_own_admitted,135
-typed_inputs_retained,135
-internal_closure_complete,91
-previously_missing_rt_inputs,126
-not_previously_selected,1
+current_own_admitted,133
+typed_inputs_retained,133
+internal_closure_complete,90
+previously_missing_rt_inputs,122
+not_previously_selected,3
 prior_rt_executed_intersection,3
 new_execution_credit,0
 compiler_calls,0
