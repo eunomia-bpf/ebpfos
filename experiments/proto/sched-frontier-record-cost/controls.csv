@@ -1,0 +1,10 @@
+control,passed
+five_bounded_reads,1
+unbounded_writer_argument_refused,1
+missing_typed_record_contract_refused,1
+negative_offset_refused,1
+beyond_extent_refused,1
+variable_offset_refused,1
+volatile_reader_refused,1
+atomic_reader_refused,1
+original_restored,1

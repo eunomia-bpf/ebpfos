@@ -1,0 +1,3 @@
+phase,result,reason,source_calls
+host_compile,1,LLVM18 string attributes use AttributeList API,0
+guest_controller_start,127,dynamic loader absent; rebuilt static controller,0

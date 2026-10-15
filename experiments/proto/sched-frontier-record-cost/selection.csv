@@ -1,0 +1,8 @@
+slot,diagnostic_id,function,native_parameters,native_arg_names,compiled_parameters,result_bits,packet
+0,0,sd_degenerate,1,sd;,1,32,0
+1,1,splice_balance_callbacks,1,rq;,1,64,0
+2,2,min_vruntime_cb_rotate,2,rb_old;rb_new;,2,0,0
+3,3,get_avenrun,3,loads;offset;shift;,3,0,0
+4,4,cpus_share_cache,2,this_cpu;that_cpu;,2,1,0
+5,5,cpus_share_resources,2,this_cpu;that_cpu;,2,1,0
+6,6,nr_context_switches_cpu,1,cpu;,1,64,0

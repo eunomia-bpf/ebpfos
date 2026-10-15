@@ -1,0 +1,5 @@
+contributor,roots_with_named_null_checks,roots_with_spills,roots_with_loops,roots_with_native_calls,measured_rank,evidence,limit
+checked reads and inserted checks,27,7,4,3,largest removable cost in seven newly timed bodies,5 read calls inlined; rotation saves4.1-6.6ns; splice2.8-3.1ns,static null names omit checks inside reader helpers
+code generation,27,7,4,3,remaining combined code/check cost unresolved,unchanged controls and source arithmetic remain,no additive nanosecond attribution
+register spills,27,7,4,3,not removed in this change,rotation keeps one8-byte spill,six other spilling roots not timed here
+loop state and native calls,27,7,4,3,not ranked in this cohort,four loop roots and all three native-call roots untimed here,historical CPUpri grouping win is a different object

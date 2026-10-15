@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#define main compiler_main
+#include "shape.cpp"
+#undef main
+int main(int argc,char **argv){
+ if(argc!=3)return 2;LLVMContext c;SMDiagnostic e;auto m=parseIRFile(argv[1],e,c);auto *b=btf__parse(argv[2],nullptr);if(!m||libbpf_get_error(b))return 3;unsigned n=0;auto need=[&](bool yes,const char *s){outs()<<s<<','<<yes<<'\n';if(!yes)exit(4);n++;};auto original=candidates(*m,b);need(original.size()==5,"five_bounded_reads");auto *call=original.front();auto *owner=call->getFunction();auto attrs=owner->getAttributes();owner->removeParamAttr(0,"ebpfos.record.writer.extent");need(candidates(*m,b).size()==4,"unbounded_writer_argument_refused");owner->setAttributes(attrs);
+ auto *sd=m->getFunction("sd_degenerate");auto sdattrs=sd->getAttributes();sd->removeParamAttr(0,"ebpfos.typed.object");need(candidates(*m,b).size()==3,"missing_typed_record_contract_refused");sd->setAttributes(sdattrs);
+ auto *address=call->getArgOperand(0);IRBuilder<> ir(call);auto *negative=cast<Instruction>(ir.CreateGEP(ir.getInt8Ty(),owner->getArg(0),ir.getInt64(-1)));call->setArgOperand(0,negative);need(candidates(*m,b).size()==4,"negative_offset_refused");call->setArgOperand(0,address);negative->eraseFromParent();auto *far=cast<Instruction>(ir.CreateGEP(ir.getInt8Ty(),owner->getArg(0),ir.getInt64(1000000)));call->setArgOperand(0,far);need(candidates(*m,b).size()==4,"beyond_extent_refused");call->setArgOperand(0,address);far->eraseFromParent();
+ auto *ordinal=cast<Instruction>(ir.CreatePtrToInt(owner->getArg(0),ir.getInt64Ty()));auto *dynamic=cast<Instruction>(ir.CreateGEP(ir.getInt8Ty(),owner->getArg(0),ordinal));call->setArgOperand(0,dynamic);need(candidates(*m,b).size()==4,"variable_offset_refused");call->setArgOperand(0,address);dynamic->eraseFromParent();ordinal->eraseFromParent();
+ auto *reader=call->getCalledFunction();LoadInst *load=nullptr;for(auto &i:instructions(reader))if(auto *l=dyn_cast<LoadInst>(&i))load=l;if(!load)return 5;load->setVolatile(true);need(candidates(*m,b).size()<5,"volatile_reader_refused");load->setVolatile(false);load->setOrdering(AtomicOrdering::Monotonic);need(candidates(*m,b).size()<5,"atomic_reader_refused");load->setOrdering(AtomicOrdering::NotAtomic);need(candidates(*m,b).size()==5,"original_restored");if(verifyModule(*m,&errs()))return 6;outs()<<"total,"<<n<<'\n';btf__free(b);return 0;
+}

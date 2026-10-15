@@ -1,0 +1,8 @@
+stage,matching_windows,timed_calls
+native,63168,708960
+compiled,63168,708960
+clean,63168,708960
+inline,63168,708960
+paired,35532,398790
+paired_dynamic_loader_failure,0,0
+non_sleepable_entry_context,0,0

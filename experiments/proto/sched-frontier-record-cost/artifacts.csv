@@ -1,0 +1,7 @@
+role,path,bytes,sha256
+component-final.bc,results/proto-sched-frontier-record-cost-20261015-01/work/component-final.bc,17556464,5ad8679ca7116acb6a23e7974080113c030c20a6f390a3d4fd62c81c989ffd78
+component.o,results/proto-sched-frontier-record-cost-20261015-01/work/component.o,8020864,7e3b4412eab3f2ae2212d97695a1fe5e639c0e4854a3d2f68fde2bb81f6b922a
+fields.tsv,results/proto-sched-frontier-record-cost-20261015-01/work/fields.tsv,1723,2c84125561942c5d91a25f383b80029566f00bca68028d526f389fc87b500dcc
+native-abi.json,results/proto-sched-frontier-record-cost-20261015-01/work/native-abi.json,20601,7a39477c9c5f961142f77b8eab73ca52799bba041596e438e8f3e0ddd3a299c4
+matching_libbpf,.build/rt-scheduler-frontier-20261015-07/libbpf/libbpf.a,3746182,4362853a27e9c9650fcbab373c25b26836f7d68d151d2fc7daf86ba50c81ebea
+measurement_image,/workspaces/repository/results/proto-sched-frontier-record-cost-20261015-01/work/measurement-image-02/arch/x86/boot/bzImage,3376128,9cb25bdd341b38fb7b8d453b6dff20ccb972bfc81217f3348f76c02ecb2d1bd0
