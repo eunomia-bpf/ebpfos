@@ -351,6 +351,12 @@ def publish(raw, output, publish_git=False, build=None, wait_for_push=False, pre
     if coverage['closure_complete'] != result['closure_complete']:
         raise ValueError('retained root closure flags differ from the joined result')
     output.mkdir(parents=True, exist_ok=True)
+    from admitted_sources import capture as capture_admitted_sources
+    from module_readiness import table_parts
+    runtime_records,runtime_summary=capture_admitted_sources(raw,rows)
+    table_parts(output,'admitted-sources',runtime_records)
+    table(output/'runtime-source-inputs.csv',['metric','value'],
+          [dict(metric=k,value=v) for k,v in runtime_summary.items()])
     table(output / 'object-audit.csv',
           ['id', 'function', 'object_sha256', 'protocol_sha256', 'verdict_cache_key', 'verdict_cached'],
           physical)
@@ -463,6 +469,10 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         comparison_text = ' Scoped cohort delta: ' + movement + '; differing inputs, no isolated attribution.'
         comparison_text += (' ' + status_summary(stop_counts, stop_classes) +
             f" [Classes/positions](../../{output.relative_to(ROOT)}/first-stop-classes.csv).")
+    analysis += ('\nFinal admitted typed source inputs are retained in `admitted-sources.zip`; '
+        '[availability counts](runtime-source-inputs.csv) and `admitted-sources-01.csv` parts '
+        'retain missing units explicitly. These derived runtime inputs survive generated-unit '
+        'retirement and add no admission or execution.\n')
     (output / 'analysis.md').write_text(analysis)
     relative = output.relative_to(ROOT)
     line = (f"Scoped open boundary BusyBox: **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) with closure**; "
@@ -483,13 +493,16 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
              if not text.startswith(('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
                                      'Path blockers (overlapping):'))]
     # Fit the one-page status by sharing an existing prose paragraph separator.
-    position = next(i for i, text in enumerate(lines) if text.startswith('BusyBox worklist'))
+    position = next((i for i,text in enumerate(lines) if text.startswith('BusyBox worklist')),
+                    next((i for i,text in enumerate(lines) if text.startswith('Last completed full-run causes')),len(lines)))
     lines.insert(position, line)
     from hub_board import preserve
     status.write_text(preserve('\n'.join(lines) + '\n'))
     selected = [str((output / name).relative_to(ROOT)) for name in
         ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv',
          'uncompiled-callees.csv', 'counts.csv', 'object-audit.csv']]
+    selected += [str((output/'runtime-source-inputs.csv').relative_to(ROOT))]
+    selected += [str(p.relative_to(ROOT)) for p in output.glob('admitted-sources-*.csv')]
     if previous_scoped is not None:
         selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv',
             'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv']]

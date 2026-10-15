@@ -32,15 +32,21 @@ def metadata(results, source):
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
              'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz',
              'completed-clock.json.gz', 'report-recovery.json.gz', 'abandoned.json.gz',
-             'whole-run-audit.json.gz']
+             'whole-run-audit.json.gz', 'admitted-sources-summary.json.gz']
     if source.is_dir():
         import retention
         # A running batch can have imported retention before the clock helper
         # landed. Refresh this stateless dependency at the publication boundary.
-        if not hasattr(retention, 'preserve_completed_clock'):
+        if not hasattr(retention, 'preserve_completed_clock') or 'admitted-sources.zip' not in retention.METADATA:
             import importlib
             importlib.reload(retention)
         retention.preserve_completed_clock(source)
+        if ((source/'whole-run-audit.json.gz').is_file()
+                and (source/'per-function.jsonl.gz').is_file()
+                and (source/'units').is_dir()):
+            from admitted_sources import capture
+            with gzip.open(source/'per-function.jsonl.gz','rt') as stream:
+                capture(source,[json.loads(line) for line in stream])
         return {name:json.loads(gzip.decompress((source/name).read_bytes()))
                 for name in names if (source/name).exists()}
     # Retention has already preserved compact metadata from external archives.
@@ -250,6 +256,11 @@ def render(name, data):
         for metric,value in timing.get('phase_seconds',{}).items():row('single-plugin phase',metric,value,'seconds','single-pass-timing.json.gz')
     output = io.StringIO()
     writer = csv.writer(output,lineterminator='\n')
+    runtime_sources=data.get('admitted-sources-summary.json.gz')
+    if runtime_sources:
+        for metric,value in runtime_sources.items():
+            row('runtime typed source retention',metric,value,'bytes' if metric=='archive_bytes' else 'count',
+                'admitted-sources-summary.json.gz')
     writer.writerow(['scope','metric','value','unit','raw_source']);writer.writerows(rows)
     raw = f'results/{name}/'
     admitted = summary.get('own_body_admitted',summary.get('admitted'))
@@ -270,8 +281,19 @@ def render(name, data):
     if busybox:
         from busybox_coverage import line as busybox_line
         text += busybox_line(busybox)+'\n\n'
+    if runtime_sources:
+        text += ('Final admitted typed source inputs are retained as `admitted-sources.zip` before generated unit/object directories retire. '
+                 'The adjacent `*-admitted-sources-01.csv` parts record available and missing inputs. '
+                 'These derived runtime inputs add no new admission or execution; canonical IR/images are not copied.\n\n')
     if losses and losses['functions']:
         from admission_losses import csv_parts
+        if source.is_dir() and (source/'admitted-sources.zip').is_file():
+            from zipfile import ZipFile
+            from module_readiness import table_parts
+            with ZipFile(source/'admitted-sources.zip') as archive:
+                records=json.loads(archive.read('manifest.json'))
+            table_parts(directory,name+'-admitted-sources',records)
+            paths.extend(str(p.relative_to(ROOT)) for p in directory.glob(name+'-admitted-sources-*.csv'))
         links = ', '.join(f'[part {index}]({path})' for index, path in
                           enumerate(csv_parts(losses, name), 1))
         text += (f'Named losses versus `{losses["previous"]}`: {links}. '

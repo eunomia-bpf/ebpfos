@@ -20,7 +20,8 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
             'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz',
             'prepared-image.json.gz', 'prepared-snapshot.json.gz', 'completed-clock.json.gz',
-            'report-recovery.json.gz', 'abandoned.json.gz')
+            'report-recovery.json.gz', 'abandoned.json.gz', 'admitted-sources-summary.json.gz',
+            'admitted-sources.zip')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 
@@ -83,7 +84,11 @@ def preserve_metadata(directory, history):
     """Save current tables before an external cleanup can archive the raw run."""
     preserve_completed_clock(directory)
     target = history / (directory.name + '.tar.gz')
-    paths = [directory / name for name in METADATA if (directory / name).exists()]
+    # Runtime source bundles stay with the two newest raw runs, not every
+    # compact historical comparison. METADATA also protects the active
+    # completion boundary in an already-running older prune() frame.
+    paths = [directory / name for name in METADATA
+             if name != 'admitted-sources.zip' and (directory / name).exists()]
     payload = {path.name:retained_data(path.name, path.read_bytes()) for path in paths}
     if target.exists():
         with tarfile.open(target, 'r:gz') as archive:
@@ -295,6 +300,8 @@ def _prune_locked(results, publisher):
         if boundary and (directory/'auxiliary-functions.jsonl.gz').is_file():
             table = directory/'auxiliary-functions.jsonl.gz'
             table.write_bytes(comparison_table(table.read_bytes()))
-        keep = boundary_inputs if boundary else ()
+        keep = set(boundary_inputs) if boundary else set()
+        if directory in completed[-2:]:
+            keep.update({'admitted-sources.zip', 'admitted-sources-summary.json.gz'})
         removed.extend(retire_published_payload(directory, keep))
     return removed

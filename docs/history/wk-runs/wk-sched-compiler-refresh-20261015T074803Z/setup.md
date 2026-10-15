@@ -7,3 +7,5 @@ This follow-up starts only after that result's analysis/CSV push and generated-u
 Raw: `results/wk-sched-compiler-refresh-20261015T074803Z/`. Native registry metadata references P's already measured bootstrap; no fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.
 
 The report controller now retains the scheduler intersection of the original145 BusyBox regressions, with original commit/lane evidence and same-module first-stop positions. `regression-reporter-reload.json.gz`, `module-reporter.py.gz` and `regression-followup.py.gz` retain this reporting-only continuation; the existing scoped child, compiler inputs, limits and measurement are unchanged.
+
+[Runtime source retention and host controls](source-retention.md) preserve the admitted typed artifacts needed by link-style activation before intermediate directories retire. Actual new admission counts and source availability remain pending.

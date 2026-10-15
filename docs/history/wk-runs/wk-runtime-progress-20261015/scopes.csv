@@ -1,3 +1,3 @@
 scope,denominator,running_at_real_entry,direct_members_observed,entry_display,per_call_cost_against_native,source_report
-Target kernel/sched,827,4,0,**4/827 (0.48%)** (RT generic framework),"RT four entries: **+89 to +1,479 ns** per-function median whole-call delta",experiments/rt-live/analysis.md
-BusyBox paths,1012,14,0,"**14/1,012 (1.38%)** (RT generic framework)","RT 14 entries: median **+229.5 ns**, range **−51 to +1,479 ns**; traced separate-run comparison",experiments/rt-live/analysis.md
+Target kernel/sched,827,4,0,**4/827 (0.48%)** (RT inlined adapter),"RT four entries: **+155 to +1,105.5 ns** median whole-call delta",experiments/rt-live/inline-analysis.md
+BusyBox paths,1012,17,0,"**17/1,012 (1.68%)** (RT; +3)","RT 16 timed entries: median **+250 ns**, range **+70 to +3,331 ns** (maximum: one sample/arm); one cost unavailable",experiments/rt-live/inline-analysis.md

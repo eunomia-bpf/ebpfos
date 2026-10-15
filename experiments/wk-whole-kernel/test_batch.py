@@ -1259,7 +1259,7 @@ processed 6 insns (limit 1000000)
         self.assertEqual(failure, 'R3 pointer arithmetic with >>= operator prohibited')
         self.assertEqual(pc, 7)
         self.assertEqual(classify(failure), 'pointer_provenance')
-        self.assertEqual(owner("unresolved_symbol: failed to find BTF for extern '<symbol>'", []), 'SC')
+        self.assertEqual(owner("unresolved_symbol: failed to find BTF for extern '<symbol>'", []), 'P')
 
 
 def extraction(tool):

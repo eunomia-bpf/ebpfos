@@ -21,6 +21,7 @@ sys.path.insert(0,str(ROOT/'experiments/wk-module-cut'))
 from publication import submit
 from module_readiness import table_parts
 from regression_followup import publish as regression_followup
+from admitted_sources import capture as capture_admitted_sources
 
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
@@ -114,7 +115,7 @@ def publish_delta(previous,rows,out):
 def publish(args,completed):
     raw=args.raw;out=args.output;out.mkdir(parents=True,exist_ok=True)
     with args.members.open() as f:members=list(csv.DictReader(f))
-    counts=[];functions=[];groups=[];objects=[];blockers=[];cut_audits=[];call_stops=[]
+    counts=[];functions=[];groups=[];objects=[];blockers=[];cut_audits=[];call_stops=[];source_inputs=[]
     spec=importlib.util.spec_from_file_location('cut_audit',ROOT/'experiments/wk-busybox-open/publish_scoped.py')
     audit_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit_module)
     for label,module in MODULES:
@@ -152,6 +153,9 @@ def publish(args,completed):
         assert sum(row['compiled'] for row in rows)==result['compiled']
         assert sum(row['admitted'] for row in rows)==result['admitted']
         assert {x['function'] for x in rows}==selected and len(rows)==len(selected)
+        source_records,source_summary=capture_admitted_sources(arm,all_rows)
+        table_parts(out,label+'-admitted-sources',source_records)
+        source_inputs.append(dict(module=module,**source_summary))
         externs={}
         for row in rows:
             if row.get('verifier_class')!='unresolved_symbol':continue
@@ -213,6 +217,7 @@ def publish(args,completed):
             verdicts=Counter(row.get('own_body_verdict','not_checked') for row in rows if ('admitted' if row['admitted'] else row['normalized_cause'])==cause)
             groups.append(dict(module=module,cause=cause,functions=count,verdict_scope=json.dumps(dict(verdicts),sort_keys=True),mechanism=fix,owner=owner,remaining_obligation=obligation))
     table(out/'counts.csv',list(counts[0]),counts)
+    if source_inputs:table(out/'runtime-source-inputs.csv',list(source_inputs[0]),source_inputs)
     if functions:table_parts(out,'functions',functions)
     if groups:table(out/'failure-classes.csv',list(groups[0]),groups)
     if blockers:
@@ -250,6 +255,8 @@ def publish(args,completed):
         lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler and registered image changed; this is a combined-input delta, not isolated rule attribution. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
     if regression_summary is not None:
         lines += ['', '[Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.']
+    if source_inputs:
+        lines += ['', '[Runtime source availability](runtime-source-inputs.csv) and the labelled `*-admitted-sources-01.csv` parts record every own-admitted typed input, including explicit missing sources. Each raw arm retains available final runtime inputs in `admitted-sources.zip`; generated unit/load-object directories can retire after this analysis and CSV push. Extract with `python3 experiments/wk-whole-kernel/admitted_sources.py RAW_ARM --extract RT_INPUTS`; the resulting artifact manifest works with RT’s existing `--units`/`--unit-manifest`. These are derived typed source artifacts, not copied canonical IR or new admission/execution.']
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')
     selected=[str(p.relative_to(ROOT)) for p in out.glob('*') if p.is_file()]
     scheduler=next((row for row in counts if row['module']=='kernel/sched'),None)

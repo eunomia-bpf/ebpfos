@@ -1,0 +1,7 @@
+scope,suite,tests_passed,compiler_calls,kvm_calls
+host diagnostic only,experiments/wk-whole-kernel/test_admitted_sources.py,2,0,0
+host diagnostic only,experiments/wk-whole-kernel/test_evidence.py,13,0,0
+host diagnostic only,experiments/wk-whole-kernel/test_batch.py,68,0,0
+host diagnostic only,experiments/wk-busybox-open/test_publish_scoped.py,23,0,0
+host diagnostic only,experiments/wk-module-cut/test_*.py,7,0,0
+host diagnostic only,experiments/wk-whole-kernel/test_hub_board.py,6,0,0
