@@ -1,0 +1,190 @@
+suite,case,accepted,diagnostic
+packet_layout,3-32-0-previous,0,component unit ABI mismatch: provider
+packet_layout,3-32-0,1,repacked_packet_import provider calls=1
+packet_layout,3-32-1-previous,0,component unit ABI mismatch: provider
+packet_layout,3-32-1,1,repacked_packet_import provider calls=1
+packet_layout,3-32-2-previous,0,component unit ABI mismatch: provider
+packet_layout,3-32-2,1,repacked_packet_import provider calls=1
+packet_layout,3-32-3-previous,0,component unit ABI mismatch: provider
+packet_layout,3-32-3,1,repacked_packet_import provider calls=1
+packet_layout,3-32-4-previous,0,component unit ABI mismatch: provider
+packet_layout,3-32-4,1,repacked_packet_import provider calls=1
+packet_layout,3-64-0-previous,0,component unit ABI mismatch: provider
+packet_layout,3-64-0,1,repacked_packet_import provider calls=1
+packet_layout,3-64-1-previous,0,component unit ABI mismatch: provider
+packet_layout,3-64-1,1,repacked_packet_import provider calls=1
+packet_layout,3-64-2-previous,0,component unit ABI mismatch: provider
+packet_layout,3-64-2,1,repacked_packet_import provider calls=1
+packet_layout,3-64-3-previous,0,component unit ABI mismatch: provider
+packet_layout,3-64-3,1,repacked_packet_import provider calls=1
+packet_layout,3-64-4-previous,0,component unit ABI mismatch: provider
+packet_layout,3-64-4,1,repacked_packet_import provider calls=1
+packet_layout,4-32-0-previous,0,component unit ABI mismatch: provider
+packet_layout,4-32-0,1,repacked_packet_import provider calls=1
+packet_layout,4-32-1-previous,0,component unit ABI mismatch: provider
+packet_layout,4-32-1,1,repacked_packet_import provider calls=1
+packet_layout,4-32-2-previous,0,component unit ABI mismatch: provider
+packet_layout,4-32-2,1,repacked_packet_import provider calls=1
+packet_layout,4-32-3-previous,0,component unit ABI mismatch: provider
+packet_layout,4-32-3,1,repacked_packet_import provider calls=1
+packet_layout,4-32-4-previous,0,component unit ABI mismatch: provider
+packet_layout,4-32-4,1,repacked_packet_import provider calls=1
+packet_layout,4-64-0-previous,0,component unit ABI mismatch: provider
+packet_layout,4-64-0,1,repacked_packet_import provider calls=1
+packet_layout,4-64-1-previous,0,component unit ABI mismatch: provider
+packet_layout,4-64-1,1,repacked_packet_import provider calls=1
+packet_layout,4-64-2-previous,0,component unit ABI mismatch: provider
+packet_layout,4-64-2,1,repacked_packet_import provider calls=1
+packet_layout,4-64-3-previous,0,component unit ABI mismatch: provider
+packet_layout,4-64-3,1,repacked_packet_import provider calls=1
+packet_layout,4-64-4-previous,0,component unit ABI mismatch: provider
+packet_layout,4-64-4,1,repacked_packet_import provider calls=1
+packet_layout,5-32-0-previous,0,component unit ABI mismatch: provider
+packet_layout,5-32-0,1,repacked_packet_import provider calls=1
+packet_layout,5-32-1-previous,0,component unit ABI mismatch: provider
+packet_layout,5-32-1,1,repacked_packet_import provider calls=1
+packet_layout,5-32-2-previous,0,component unit ABI mismatch: provider
+packet_layout,5-32-2,1,repacked_packet_import provider calls=1
+packet_layout,5-32-3-previous,0,component unit ABI mismatch: provider
+packet_layout,5-32-3,1,repacked_packet_import provider calls=1
+packet_layout,5-32-4-previous,0,component unit ABI mismatch: provider
+packet_layout,5-32-4,1,repacked_packet_import provider calls=1
+packet_layout,5-64-0-previous,0,component unit ABI mismatch: provider
+packet_layout,5-64-0,1,repacked_packet_import provider calls=1
+packet_layout,5-64-1-previous,0,component unit ABI mismatch: provider
+packet_layout,5-64-1,1,repacked_packet_import provider calls=1
+packet_layout,5-64-2-previous,0,component unit ABI mismatch: provider
+packet_layout,5-64-2,1,repacked_packet_import provider calls=1
+packet_layout,5-64-3-previous,0,component unit ABI mismatch: provider
+packet_layout,5-64-3,1,repacked_packet_import provider calls=1
+packet_layout,5-64-4-previous,0,component unit ABI mismatch: provider
+packet_layout,5-64-4,1,repacked_packet_import provider calls=1
+packet_layout,pure-packet-memory-effects,1,repacked_packet_import provider calls=1
+packet_layout,two-call-packet-lifetimes,1,repacked_packet_import provider calls=2
+packet_layout,indexed-allocation-contract,0,component unit ABI mismatch: provider
+packet_layout,reverse-unit-order,1,repacked_packet_import zz_provider calls=1
+packet_layout,arbitrary-pointer-bits,0,component unit ABI mismatch: provider
+packet_layout,pointer-arithmetic,0,component unit ABI mismatch: provider
+packet_layout,packet-capture,0,component unit ABI mismatch: provider
+packet_layout,volatile-store,0,component unit ABI mismatch: provider
+packet_layout,duplicate-store,0,component unit ABI mismatch: provider
+packet_layout,missing-store,0,component unit ABI mismatch: provider
+packet_layout,address-escape,0,component unit ABI mismatch: provider
+packet_layout,operand-bundle,0,component unit ABI mismatch: provider
+packet_layout,missing-source,0,component unit ABI mismatch: provider
+packet_layout,bad-slot,0,component unit ABI mismatch: provider
+packet_layout,changed-width,0,component unit ABI mismatch: provider
+packet_layout,changed-flags,0,component unit ABI mismatch: provider
+packet_layout,changed-source-layout,0,component unit ABI mismatch: provider
+packet_layout,address-word-in-scalar-register,0,component unit ABI mismatch: provider
+packet_layout,ordinary-mode,0,component unit ABI mismatch: provider
+packet_layout,pointer-word-mistaken-for-field,0,component unit ABI mismatch: provider
+packet_layout,missing-pointer-word-type,0,component unit ABI mismatch: provider
+packet_layout,old-call-descriptor-conflict,0,component unit ABI mismatch: provider
+packet_layout,unproved-promoted-slot,0,component unit ABI mismatch: provider
+prior_packet,2-32-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,2-32-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,2-32-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,2-32-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,2-32-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,2-32-all-packet,1,restored_packet_import provider calls=1
+prior_packet,2-64-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,2-64-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,2-64-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,2-64-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,2-64-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,2-64-all-packet,1,restored_packet_import provider calls=1
+prior_packet,3-32-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,3-32-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,3-32-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,3-32-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,3-32-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,3-32-all-packet,1,restored_packet_import provider calls=1
+prior_packet,3-64-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,3-64-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,3-64-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,3-64-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,3-64-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,3-64-all-packet,1,restored_packet_import provider calls=1
+prior_packet,4-32-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,4-32-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,4-32-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,4-32-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,4-32-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,4-32-all-packet,1,restored_packet_import provider calls=1
+prior_packet,4-64-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,4-64-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,4-64-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,4-64-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,4-64-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,4-64-all-packet,1,restored_packet_import provider calls=1
+prior_packet,5-32-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,5-32-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,5-32-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,5-32-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,5-32-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,5-32-all-packet,1,restored_packet_import provider calls=1
+prior_packet,5-64-pointer-register-before,0,component unit ABI mismatch: provider
+prior_packet,5-64-pointer-register,1,restored_packet_import provider calls=1
+prior_packet,5-64-pointer-packet-before,0,component unit ABI mismatch: provider
+prior_packet,5-64-pointer-packet,1,restored_packet_import provider calls=1
+prior_packet,5-64-all-packet-before,0,component unit ABI mismatch: provider
+prior_packet,5-64-all-packet,1,restored_packet_import provider calls=1
+prior_packet,runtime-address,0,component unit ABI mismatch: provider
+prior_packet,captured-packet,0,component unit ABI mismatch: provider
+prior_packet,repeated-store,0,component unit ABI mismatch: provider
+prior_packet,volatile-store,0,component unit ABI mismatch: provider
+prior_packet,missing-store,0,component unit ABI mismatch: provider
+prior_packet,arithmetic-address,0,component unit ABI mismatch: provider
+prior_packet,arbitrary-address,0,component unit ABI mismatch: provider
+prior_packet,packet-read,0,component unit ABI mismatch: provider
+prior_packet,null-packet,0,component unit ABI mismatch: provider
+prior_packet,missing-source,0,component unit ABI mismatch: provider
+prior_packet,malformed-descriptor,0,component unit ABI mismatch: provider
+prior_packet,unbounded-descriptor,0,component unit ABI mismatch: provider
+prior_packet,wrong-width,0,component unit ABI mismatch: provider
+prior_packet,wrong-extension,0,component unit ABI mismatch: provider
+prior_packet,extra-call,0,component unit ABI mismatch: provider
+prior_packet,operand-bundle,0,component unit ABI mismatch: provider
+prior_packet,call-convention,0,component unit ABI mismatch: provider
+prior_packet,observed-packet-offset,0,component unit ABI mismatch: provider
+prior_packet,changed-source-layout,0,component unit ABI mismatch: provider
+prior_packet,ordinary-source-mode,0,component unit ABI mismatch: provider
+prior_packet,reverse-unit-order,1,restored_packet_import zz_provider calls=1
+prior_extension,1-zeroext-previous,0,component unit ABI mismatch: provider
+prior_extension,1-zeroext,1,compiled_argument_extensions provider attributes=1
+prior_extension,1-signext-previous,0,component unit ABI mismatch: provider
+prior_extension,1-signext,1,compiled_argument_extensions provider attributes=1
+prior_extension,8-zeroext-previous,0,component unit ABI mismatch: provider
+prior_extension,8-zeroext,1,compiled_argument_extensions provider attributes=1
+prior_extension,8-signext-previous,0,component unit ABI mismatch: provider
+prior_extension,8-signext,1,compiled_argument_extensions provider attributes=1
+prior_extension,16-zeroext-previous,0,component unit ABI mismatch: provider
+prior_extension,16-zeroext,1,compiled_argument_extensions provider attributes=1
+prior_extension,16-signext-previous,0,component unit ABI mismatch: provider
+prior_extension,16-signext,1,compiled_argument_extensions provider attributes=1
+prior_extension,32-zeroext-previous,0,component unit ABI mismatch: provider
+prior_extension,32-zeroext,1,compiled_argument_extensions provider attributes=1
+prior_extension,32-signext-previous,0,component unit ABI mismatch: provider
+prior_extension,32-signext,1,compiled_argument_extensions provider attributes=1
+prior_extension,63-zeroext-previous,0,component unit ABI mismatch: provider
+prior_extension,63-zeroext,1,compiled_argument_extensions provider attributes=1
+prior_extension,63-signext-previous,0,component unit ABI mismatch: provider
+prior_extension,63-signext,1,compiled_argument_extensions provider attributes=1
+prior_extension,reverse-unit-order,1,compiled_argument_extensions zz_provider attributes=1
+prior_extension,typed-code-address-retained,1,compiled_argument_extensions provider attributes=1
+prior_extension,ordinary-source-mode,0,component unit ABI mismatch: provider
+prior_extension,native-target,0,component unit ABI mismatch: provider
+prior_extension,opposite-extension,0,component unit ABI mismatch: provider
+prior_extension,provider-adds-precondition,0,component unit ABI mismatch: provider
+prior_extension,result-precondition,0,component unit ABI mismatch: provider
+prior_extension,register-inreg,0,component unit ABI mismatch: provider
+prior_extension,pointer-contract,0,component unit ABI mismatch: provider
+prior_extension,native-ksym-import,0,component unit ABI mismatch: provider
+prior_extension,changed-source-layout,0,component unit ABI mismatch: provider
+prior_extension,changed-source-width,0,component unit ABI mismatch: provider
+prior_extension,changed-calling-convention,0,component unit ABI mismatch: provider
+prior_extension,packet-descriptor,0,component unit ABI mismatch: provider
+prior_extension,full-width-word,0,component unit ABI mismatch: provider
+pointees,24 host comparisons,1,changed source layouts refuse
+helpers,2049 native host pairs,1,private helper identity and ownership checks retained

@@ -1,0 +1,35 @@
+function,callee,before_rc,after_rc,advanced,lost,provider_body_llvm_diff_rc,object_sha256,diagnostic
+sched_set_stop_task,_sched_setscheduler,0,0,0,0,,,compiled_argument_extensions _sched_setscheduler attributes=1
+sched_cpu_activate,balance_push_set,0,0,0,0,,,compiled_argument_extensions balance_push_set attributes=1
+sched_cpu_deactivate,balance_push_set,0,0,0,0,,,compiled_argument_extensions balance_push_set attributes=1
+entity_eligible,vruntime_eligible,0,0,0,0,,,restored_packet_import vruntime_eligible calls=1
+yield_task_fair,vruntime_eligible,0,0,0,0,,,restored_packet_import vruntime_eligible calls=1
+yield_to_task_fair,vruntime_eligible,0,0,0,0,,,
+wakeup_preempt_fair,vruntime_eligible,0,0,0,0,,,
+pick_task_fair,pick_next_entity,0,0,0,0,,,compiled_argument_extensions pick_next_entity attributes=1
+reweight_task_fair,entity_lag,1,1,0,0,,,component unit ABI mismatch: entity_lag
+can_migrate_task,vruntime_eligible,0,0,0,0,,,restored_packet_import vruntime_eligible calls=1
+active_load_balance_cpu_stop,vruntime_eligible,0,0,0,0,,,
+pick_next_entity,vruntime_eligible,0,0,0,0,,,restored_packet_import vruntime_eligible calls=5
+fair_server_init,fair_server_pick_task,1,1,0,0,,,component unit ABI mismatch: fair_server_pick_task
+fair_server_pick_task,pick_next_entity,0,0,0,0,,,
+task_cputime_adjusted,cputime_adjust,0,0,0,0,,,restored_packet_import cputime_adjust calls=1
+sched_set_fifo_low,_sched_setscheduler,0,0,0,0,,,compiled_argument_extensions _sched_setscheduler attributes=1
+sched_set_fifo,_sched_setscheduler,0,0,0,0,,,compiled_argument_extensions _sched_setscheduler attributes=1
+find_lowest_rq,rt_task_fits_capacity,1,1,0,0,,,component unit ABI mismatch: rt_task_fits_capacity
+find_lock_lowest_rq,rt_task_fits_capacity,0,0,0,0,,,
+select_task_rq_rt,rt_task_fits_capacity,0,0,0,0,,,
+print_rt_stats,print_rt_rq,0,0,0,0,,,restored_packet_import print_rt_rq calls=1
+balance_dl,pick_earliest_pushable_dl_task,0,0,0,0,,,
+select_task_rq_dl,cpudl_find,0,0,0,0,,,
+rq_online_dl,cpudl_clear,0,0,0,0,,,compiled_argument_extensions cpudl_clear attributes=1
+rq_offline_dl,cpudl_clear,0,0,0,0,,,compiled_argument_extensions cpudl_clear attributes=1
+find_lock_later_rq,cpudl_find,0,0,0,0,,,
+prio_changed_dl,pick_earliest_pushable_dl_task,0,0,0,0,,,
+pull_dl_task,pick_earliest_pushable_dl_task,1,0,1,0,0,90bb41e663ba4ee6d47339b5566163d99b6176e22bc8549e55f9f1771923cf26,repacked_packet_import pick_earliest_pushable_dl_task calls=1
+find_later_rq,cpudl_find,1,0,1,0,0,40e107aa07bfe5b3aece6243bd34e87dbd3ddbf61ff1b87791d40b61eafe7e8b,repacked_packet_import cpudl_find calls=1
+thread_group_cputime_adjusted,cputime_adjust,0,0,0,0,,,restored_packet_import cputime_adjust calls=1
+sched_init_dl_servers,dl_server_apply_params,0,0,0,0,,,compiled_argument_extensions dl_server_apply_params attributes=1
+sched_setscheduler,_sched_setscheduler,0,0,0,0,,,compiled_argument_extensions _sched_setscheduler attributes=1
+sched_setscheduler_nocheck,_sched_setscheduler,0,0,0,0,,,compiled_argument_extensions _sched_setscheduler attributes=1
+sched_set_fifo_secondary,_sched_setscheduler,0,0,0,0,,,compiled_argument_extensions _sched_setscheduler attributes=1

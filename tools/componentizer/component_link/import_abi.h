@@ -205,6 +205,9 @@ inline Function *adapt(Function &declaration,const Function &provider) {
     !completeArgumentRecords(declaration) || !completeArgumentRecords(provider))return nullptr;
  if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
   return restorePacketArguments(declaration,provider);
+ if(provider.hasFnAttribute("ebpfos.scalar-tail") &&
+    declaration.getFnAttribute("ebpfos.scalar-tail")!=provider.getFnAttribute("ebpfos.scalar-tail"))
+  return repackPacketArguments(declaration,provider);
  if(normalizeArgumentExtensions(declaration,provider))return &declaration;
  if(declaration.getFunctionType()==provider.getFunctionType() ||
     !component_link::sameUnitSourceTypes(declaration,provider))return nullptr;

@@ -1,0 +1,4 @@
+scope,group_size,advanced,admitted,lost,detail
+scheduler_packet_layout_group,3,2,unmeasured,0,2 unchanged real provider bodies;1 promoted-field mapping still refused
+complete_reported_scheduler_ABI_pair_worklist,34,2,unmeasured,0,29 previous joins byte-identical;3 remaining refusals
+generic_layout_controls,83,,unmeasured,0,8224 native host pairs;includes source evaluation/lifetimes/memory effects;no KVM

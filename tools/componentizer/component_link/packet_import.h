@@ -10,14 +10,18 @@ struct PacketImport {
  SmallVector<unsigned,5> registers,indices,widths;
  SmallVector<std::string,5> flags;
 };
-static bool packetDescription(const Function &old,const Function &provider,PacketImport &plan) {
+static bool packetLayout(const Function &old,unsigned count,PacketImport &plan) {
  auto attr=old.getFnAttribute("ebpfos.scalar-tail");
- if(!attr.isStringAttribute() || provider.hasFnAttribute("ebpfos.scalar-tail") ||
-    provider.isVarArg() || old.isVarArg() || provider.arg_size()>5)return false;
+ if(old.isVarArg())return false;
+ if(!attr.isStringAttribute()){
+  if(old.arg_size()!=count)return false;
+  for(unsigned i=0;i<count;++i)plan.registers.push_back(i);
+  return true;
+ }
  StringRef text=attr.getValueAsString();if(!text.consume_front("r") || !text.contains(';'))return false;
  auto first=text.split(';');text=first.second;
  SmallVector<StringRef,5> registers;first.first.split(registers,',',-1,false);
- SmallVector<bool,5> seen(provider.arg_size(),false);
+ SmallVector<bool,5> seen(count,false);
  for(auto item:registers){
   unsigned index;if(item.getAsInteger(10,index) || index>=seen.size() || seen[index])return false;
   seen[index]=true;plan.registers.push_back(index);
@@ -36,6 +40,11 @@ static bool packetDescription(const Function &old,const Function &provider,Packe
  }
  if(plan.indices.empty() || old.arg_size()!=plan.registers.size()+1 ||
     llvm::any_of(seen,[](bool value){return !value;}))return false;
+ return true;
+}
+static bool packetDescription(const Function &old,const Function &provider,PacketImport &plan) {
+ if(!old.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
+    provider.isVarArg() || provider.arg_size()>5 || !packetLayout(old,provider.arg_size(),plan))return false;
  auto special=[](AttributeSet attrs){
   for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,Attribute::InAlloca,
       Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
@@ -184,5 +193,179 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
  }
  old.replaceAllUsesWith(entry);old.eraseFromParent();
  outs()<<"restored_packet_import "<<entry->getName()<<" calls="<<proofs.size()<<'\n';return entry;
+}
+// Reconcile two independently selected physical layouts of the same source
+// inputs. Slots retain their original source positions, and any pointer needed
+// in a register must still exist as an SSA pointer, never reconstructed bits.
+struct PacketSlot {unsigned width=0;Type *type=nullptr;std::string flags;};
+static bool packetSlots(const Function &function,const PacketImport &plan,SmallVectorImpl<PacketSlot> &slots) {
+ for(unsigned i=0;i<plan.registers.size();++i){
+  Type *type=function.getFunctionType()->getParamType(i);unsigned width=0;
+  if(type->isPointerTy() && !type->getPointerAddressSpace())width=64;
+  else if(type->isIntegerTy())width=type->getIntegerBitWidth();
+  if(!width || width>64)return false;
+  auto &slot=slots[plan.registers[i]];slot.width=width;slot.type=type;
+  for(auto pair:{std::make_pair('s',Attribute::SExt),std::make_pair('z',Attribute::ZExt),std::make_pair('r',Attribute::InReg)})
+   if(function.getAttributes().hasParamAttr(i,pair.second))slot.flags+=pair.first;
+ }
+ for(unsigned i=0;i<plan.indices.size();++i){
+  auto &slot=slots[plan.indices[i]];slot.width=plan.widths[i];slot.flags=plan.flags[i];
+  slot.type=IntegerType::get(function.getContext(),slot.width);
+ }
+ for(unsigned i=0;i<function.arg_size();++i)
+  for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,Attribute::InAlloca,
+      Attribute::Preallocated,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
+   if(function.getAttributes().hasParamAttr(i,kind))return false;
+ if(!plan.indices.empty()){
+  unsigned packet=plan.registers.size();
+  if(!function.getFunctionType()->getParamType(packet)->isPointerTy() ||
+     !function.getAttributes().hasParamAttr(packet,Attribute::ReadOnly) ||
+     !function.getAttributes().hasParamAttr(packet,Attribute::NoCapture))return false;
+ }
+ return true;
+}
+// Address words and promoted scalar fields can have the same width. The
+// compiler's retained packet member types distinguish their representations;
+// a logical pointer must not silently become a numeric field/register.
+static bool packetAddressSlots(const Function &provider,const PacketImport &layout,ArrayRef<bool> pointers) {
+ DICompositeType *packet=nullptr;
+ for(auto *node:provider.getSubprogram()->getRetainedNodes()){
+  auto *variable=dyn_cast<DILocalVariable>(node);if(!variable || variable->getScope()!=provider.getSubprogram())continue;
+  auto *type=dyn_cast_or_null<DIDerivedType>(variable->getType());
+  auto *record=type && type->getTag()==dwarf::DW_TAG_pointer_type?dyn_cast_or_null<DICompositeType>(type->getBaseType()):nullptr;
+  if(!record || !record->getName().starts_with("__ebpfos_scalar_tail_"))continue;
+  if(packet && packet!=record)return false;packet=record;
+ }
+ for(unsigned i=0;i<layout.indices.size();++i){
+  if(!pointers[layout.indices[i]])continue;
+  if(!packet || packet->getSizeInBits()!=layout.indices.size()*64 || packet->getElements().size()!=layout.indices.size())return false;
+  auto *member=dyn_cast<DIDerivedType>(packet->getElements()[i]);
+  auto *bits=member?dyn_cast_or_null<DIBasicType>(member->getBaseType()):nullptr;
+  if(!member || member->getTag()!=dwarf::DW_TAG_member || member->getOffsetInBits()!=i*64 ||
+     member->getSizeInBits()!=64 || !bits || bits->getName()!="__ebpfos_address_bits" ||
+     bits->getSizeInBits()!=64 || bits->getEncoding()!=dwarf::DW_ATE_unsigned)return false;
+ }
+ return true;
+}
+static Function *repackPacketArguments(Function &old,const Function &provider) {
+ if(!provider.hasFnAttribute("ebpfos.scalar-tail") ||
+    old.getFnAttribute("ebpfos.scalar-tail")==provider.getFnAttribute("ebpfos.scalar-tail") ||
+    old.getReturnType()!=provider.getReturnType() || provider.arg_size()>5 ||
+    old.getParent()->getDataLayout().getPointerSizeInBits()!=64 ||
+    old.getSection()==".ksyms" || old.hasFnAttribute(Attribute::AllocSize))return nullptr;
+ unsigned count=0;
+ for(const Function *function:{static_cast<const Function *>(&old),&provider}){
+  auto *original=function->getMetadata("ebpfos.source.value-abi");
+  if(!original || original->getNumOperands()!=1)return nullptr;
+  auto *signature=dyn_cast_or_null<DISubroutineType>(original->getOperand(0));
+  if(!signature || signature->getTypeArray().size()==0)return nullptr;
+  unsigned arguments=signature->getTypeArray().size()-1;
+  if(function==&old)count=arguments;else if(count!=arguments)return nullptr;
+ }
+ for(StringRef key:{"ebpfos.cursor.result","ebpfos.integer.result","ebpfos.symbol.results","ebpfos.varargs"})
+  if(old.getFnAttribute(key)!=provider.getFnAttribute(key))return nullptr;
+ for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
+  if(old.getAttributes().getRetAttrs().getAttribute(kind)!=provider.getAttributes().getRetAttrs().getAttribute(kind))return nullptr;
+ std::set<std::pair<DIType *,DIType *>> seenTypes;
+ if(!component_link::sameSourceType(logicalSignature(old),logicalSignature(provider),seenTypes))return nullptr;
+ PacketImport from,to;
+ if(!packetLayout(old,count,from) || !packetLayout(provider,count,to) || to.indices.empty())return nullptr;
+ SmallVector<bool,8> pointers(count,false);
+ auto sourceTypes=logicalSignature(provider)->getTypeArray();
+ for(unsigned i=0;i<count;++i){
+  DIType *type=dyn_cast_or_null<DIType>(sourceTypes[i+1]);
+  while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)){
+   auto tag=derived->getTag();
+   if(tag==dwarf::DW_TAG_pointer_type){pointers[i]=true;break;}
+   if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type && tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+   type=derived->getBaseType();
+  }
+ }
+ if(!packetAddressSlots(provider,to,pointers))return nullptr;
+ for(unsigned i=0;i<to.registers.size();++i)
+  if(provider.getFunctionType()->getParamType(i)->isPointerTy()!=pointers[to.registers[i]])return nullptr;
+ SmallVector<PacketSlot,8> before(count),after(count);
+ if(!packetSlots(old,from,before) || !packetSlots(provider,to,after))return nullptr;
+ for(unsigned i=0;i<count;++i)
+  if(before[i].width!=after[i].width || before[i].flags!=after[i].flags)return nullptr;
+ SmallVector<PacketCall,8> proofs;SmallPtrSet<const User *,16> metadata;
+ for(auto &use:old.uses()){
+  auto *call=dyn_cast<CallInst>(use.getUser());
+  if(!call){if(!metadataOnlyConstant(use.getUser(),metadata))return nullptr;continue;}
+  if(!call->isCallee(&use) || call->getFunctionType()!=old.getFunctionType() ||
+     call->getCallingConv()!=old.getCallingConv() || call->isMustTailCall() ||
+     call->hasOperandBundles() || call->hasFnAttr(Attribute::AllocSize) ||
+     call->getFnAttr("ebpfos.scalar-tail")!=old.getFnAttribute("ebpfos.scalar-tail"))return nullptr;
+  for(unsigned index=0;index<=old.arg_size();++index)
+   for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg,Attribute::ByVal,Attribute::ByRef,
+       Attribute::StructRet,Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,
+       Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
+    if(call->getAttributes().getAttributeAtIndex(index,kind)!=old.getAttributes().getAttributeAtIndex(index,kind))return nullptr;
+  PacketCall proof;proof.call=call;proof.words.resize(count,nullptr);
+  for(unsigned i=0;i<from.registers.size();++i)proof.words[from.registers[i]]=call->getArgOperand(i);
+  if(!from.indices.empty()){
+   PacketCall packet;if(!packetValues(*call,old,from,packet))return nullptr;
+   for(unsigned i=0;i<from.indices.size();++i)proof.words[from.indices[i]]=packet.words[i];
+  }
+  for(unsigned i=0;i<count;++i){
+   auto *value=proof.words[i];if(!value)return nullptr;
+   if(pointers[i] && !value->getType()->isPointerTy()){
+    auto *bits=dyn_cast<PtrToIntInst>(value);
+    if(!bits || bits->getPointerOperand()->getType()->getPointerAddressSpace())return nullptr;
+    proof.words[i]=bits->getPointerOperand();
+   }
+  }
+  proofs.push_back(std::move(proof));
+ }
+ if(proofs.empty())return nullptr;
+ auto *entry=Function::Create(provider.getFunctionType(),old.getLinkage(),old.getAddressSpace(),"",old.getParent());
+ entry->takeName(&old);entry->setCallingConv(old.getCallingConv());entry->setVisibility(old.getVisibility());
+ entry->setDSOLocal(old.isDSOLocal());entry->setAttributes(provider.getAttributes());
+ auto *scope=provider.getSubprogram();
+ entry->setSubprogram(DISubprogram::get(old.getContext(),scope->getScope(),scope->getName(),
+   scope->getLinkageName(),scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),
+   scope->getContainingType(),scope->getVirtualIndex(),scope->getThisAdjustment(),scope->getFlags() & ~DINode::FlagAllCallsDescribed,
+   DISubprogram::SPFlagZero,nullptr,scope->getTemplateParams(),scope->getDeclaration(),nullptr,
+   scope->getThrownTypes(),scope->getAnnotations(),scope->getTargetFuncName()));
+ entry->setMetadata("ebpfos.source.value-abi",provider.getMetadata("ebpfos.source.value-abi"));
+ for(auto &proof:proofs){
+  auto *call=proof.call;IRBuilder<> builder(call);
+  auto scalar=[&](unsigned index,Type *type)->Value *{
+   Value *value=proof.words[index];
+   if(value->getType()->isPointerTy())value=builder.CreatePtrToInt(value,builder.getInt64Ty());
+   // First recover the old source slot's low bits, then initialize the whole
+   // new word. This preserves narrow source widths and packet padding.
+   value=builder.CreateTruncOrBitCast(value,IntegerType::get(old.getContext(),before[index].width));
+   return builder.CreateZExtOrTrunc(value,type);
+  };
+  SmallVector<Value *,5> args;SmallVector<AttributeSet,5> attrs;
+  for(unsigned i=0;i<to.registers.size();++i){
+   unsigned index=to.registers[i];Type *type=provider.getFunctionType()->getParamType(i);
+   args.push_back(type->isPointerTy()?proof.words[index]:scalar(index,type));
+   AttrBuilder abi(old.getContext());
+   for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
+    if(provider.getAttributes().hasParamAttr(i,kind))abi.addAttribute(kind);
+   attrs.push_back(AttributeSet::get(old.getContext(),abi));
+  }
+  auto *storage=ArrayType::get(builder.getInt64Ty(),to.indices.size());
+  IRBuilder<> allocation(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  auto *packet=allocation.CreateAlloca(storage,nullptr,"import.scalar.tail");packet->setAlignment(Align(8));
+  auto *bytes=builder.getInt64(to.indices.size()*8);builder.CreateLifetimeStart(packet,bytes);
+  for(unsigned i=0;i<to.indices.size();++i)
+   builder.CreateAlignedStore(scalar(to.indices[i],builder.getInt64Ty()),
+      builder.CreateConstInBoundsGEP2_32(storage,packet,0,i),Align(8));
+  args.push_back(packet);AttrBuilder packetAttrs(old.getContext());
+  packetAttrs.addAttribute(Attribute::ReadOnly);packetAttrs.addAttribute(Attribute::NoCapture);
+  attrs.push_back(AttributeSet::get(old.getContext(),packetAttrs));
+  auto *next=builder.CreateCall(entry,args);next->setCallingConv(call->getCallingConv());
+  next->setAttributes(AttributeList::get(old.getContext(),call->getAttributes().getFnAttrs(),call->getAttributes().getRetAttrs(),attrs));
+  next->removeFnAttr("ebpfos.scalar-tail");next->addFnAttr(provider.getFnAttribute("ebpfos.scalar-tail"));
+  next->removeFnAttr(Attribute::Speculatable);next->removeFnAttr(Attribute::NoReturn);
+  next->setMemoryEffects(call->getMemoryEffects() | MemoryEffects::argMemOnly(ModRefInfo::Ref));
+  next->copyMetadata(*call);next->setDebugLoc(call->getDebugLoc());next->takeName(call);
+  builder.CreateLifetimeEnd(packet,bytes);call->replaceAllUsesWith(next);call->eraseFromParent();
+ }
+ old.replaceAllUsesWith(entry);old.eraseFromParent();
+ outs()<<"repacked_packet_import "<<entry->getName()<<" calls="<<proofs.size()<<'\n';return entry;
 }
 } // namespace component_link::compiled_import
