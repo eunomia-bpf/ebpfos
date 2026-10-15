@@ -41,6 +41,15 @@ the verifier's obligation. This adds no all-writer pointer or nullability
 fact. Unknown scalar stepping, oversized arrays and partial pointer cells
 retain their refusals. [Scheduler regression and controls](../../../experiments/u-imports/scheduler-array-writes-20261015/analysis.md).
 
+Unlocked source bit updates use the existing MC decoder to identify their
+actual scalar word writes before instruction lowering. Register indices
+select signed bit-string words; immediate indices wrap within the current
+word. Only valid scalar words of the bound native object are declared,
+using its fixed integer-array extent where present. Pointer cells, unions,
+extra instructions and incompatible operand types gain no authority.
+Pointer facts, runtime bounds and instruction lowering stay unchanged.
+[Complete scheduler source group](../../../experiments/u-imports/scheduler-bit-writes-20261015/analysis.md).
+
 For a literal-zero, fixed-size source `memset`, `zero_fill_write_region.h`
 describes the bytes explicitly cleared, including adjacent scalar members and
 record padding. The load table retains its previous entries and adds the

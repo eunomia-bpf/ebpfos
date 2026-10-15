@@ -9,6 +9,15 @@ pointer fact. The original missing-authority stop moves from instruction20
 to36, exposing the separate bitmap-instruction footprint. Recovering array
 destinations alone therefore advances this regression without readmission.
 
+The [next source-bit comparison](../../experiments/u-imports/scheduler-bit-writes-20261015/analysis.md)
+checks all ten scheduler functions with unlocked source bit updates. The
+existing MC decoder recovers four scalar word declarations across three
+functions, distinguishing register bit-string indices from wrapping
+immediates. Adding both `init_rt_rq` bitmap words then restores admission
+of the exact original WK object; both earlier control admissions remain.
+Pointer/nullability facts, source instructions and verifier budgets do not
+change. The complete scope records earlier binding/assembly stops separately.
+
 The [scheduler zero-fill comparison](../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
 reproduces another source-span omission: LLVM emits an eight-byte store over
 the last four-byte `sched_avg` member and its source-zeroed tail padding.

@@ -19,6 +19,7 @@
 #include "native_returned_storage.h"
 #include "../plan/asm_lifter.h"
 #include "../plan/mc_locked_bit_update.h"
+#include "../plan/mc_bit_update.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Dominators.h"
@@ -510,13 +511,13 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
 
 // Match an explicit source array against its native extent at this address.
 // A scalar pointer plus a stride is not evidence of an array allocation.
+template<class Match>
 static bool nativeArrayAt(const ebpfos::BTF &image,unsigned id,uint64_t offset,
-                          ArrayType *source,std::set<unsigned> &active) {
+                          Match &matches,std::set<unsigned> &active) {
   id=image.strip(id);auto *type=image.type(id);
   if(!type || !StorageTypes || !active.insert(id).second)return false;
   bool result=false;
-  if(!offset && btf_is_array(type) &&
-      x86_effects::matchesStorage(*StorageTypes,source,id))result=true;
+  if(!offset && btf_is_array(type) && matches(id))result=true;
   else if(btf_is_struct(type)) {
     for(unsigned n=0;n<btf_vlen(type) && !result;++n) {
       uint64_t bits=btf_member_bit_offset(type,n);
@@ -524,12 +525,12 @@ static bool nativeArrayAt(const ebpfos::BTF &image,unsigned id,uint64_t offset,
       auto member=btf_members(type)[n];int64_t width=btf__resolve_size(image.data,member.type);
       uint64_t start=bits/8;
       if(width>0 && offset>=start && offset-start<uint64_t(width))
-        result=nativeArrayAt(image,member.type,offset-start,source,active);
+        result=nativeArrayAt(image,member.type,offset-start,matches,active);
     }
   } else if(btf_is_array(type)) {
     auto *array=btf_array(type);int64_t width=btf__resolve_size(image.data,array->type);
     if(width>0 && offset/width<array->nelems)
-      result=nativeArrayAt(image,array->type,offset%width,source,active);
+      result=nativeArrayAt(image,array->type,offset%width,matches,active);
   }
   active.erase(id);return result;
 }
@@ -563,9 +564,10 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
       // agreeing with native storage; keep the original executable index.
       auto *address=dyn_cast<GEPOperator>(gep->getPointerOperand());
       auto *array=address ? dyn_cast<ArrayType>(address->getResultElementType()):nullptr;
+      auto matchesArray=[&](unsigned id) {return x86_effects::matchesStorage(*StorageTypes,array,id);};
       std::set<unsigned> arrayPath;
       if(!bounded && !constant && array && array->getElementType()==type && array->getNumElements() &&
-          nativeArrayAt(image,base.root,base.offset,array,arrayPath)) {
+          nativeArrayAt(image,base.root,base.offset,matchesArray,arrayPath)) {
         // Destination enumeration is not an index proof for all-writer
         // pointer facts. That analysis retains its existing refusal here.
         uint64_t begin=0,end=array->getNumElements();
@@ -1087,6 +1089,45 @@ int main(int argc,char **argv) {
     std::set<std::tuple<unsigned,uint64_t,unsigned>> declarations;
     std::set<std::tuple<unsigned,uint64_t,unsigned>> loadDeclarations;
     for (Instruction &instruction:instructions(function)) {
+      // The existing MC decoder describes a source BTS/BTR/BTC without
+      // lowering it. Register indices address signed bit strings; immediate
+      // indices wrap inside one word. Name only scalar native word slots,
+      // leaving actual indices and effects to the unchanged verifier.
+      if(loadTable)if(auto *call=dyn_cast<CallInst>(&instruction))
+        if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
+          if(auto bit=asm_lifter::decodeBitUpdate(call,assembly,false)) {
+            bool scalarOperand=false;
+            for(unsigned n=0;n<call->arg_size();++n)
+              if(call->getArgOperand(n)==bit->memory) {
+                auto *element=call->getParamElementType(n);
+                scalarOperand|=element && element->isIntegerTy(bit->bits);
+              }
+            if(scalarOperand)for(auto binding:loadingBindings(bit->memory,function,signature,image)) {
+              if(!binding.root || binding.offset<0 || !btf_is_struct(image.type(binding.root)))continue;
+              unsigned bytes=bit->bits/8;uint64_t words=0;
+              auto matchesWords=[&](unsigned id) {
+                auto *array=btf_array(image.type(id));auto *element=image.type(image.strip(array->type));
+                if(!element || !btf_is_int(element) || element->size!=bytes ||
+                    btf_int_offset(element) || btf_int_bits(element)!=bit->bits || !array->nelems)return false;
+                words=array->nelems;return true;
+              };
+              std::set<unsigned> path;
+              nativeArrayAt(image,binding.root,binding.offset,matchesWords,path);
+              uint64_t begin=0,end=words ? words:1;
+              if(auto *index=dyn_cast_or_null<ConstantInt>(bit->index)) {
+                auto word=index->getValue().ashr(bit->bits==64?6:5);
+                if(word.isNegative() || word.getZExtValue()>=end)continue;
+                begin=word.getZExtValue();end=begin+1;
+              } else if(!bit->index)end=1;
+              for(uint64_t word=begin;word<end;++word) {
+                uint64_t delta,offset;
+                if(__builtin_mul_overflow(word,uint64_t(bytes),&delta) ||
+                    __builtin_add_overflow(uint64_t(binding.offset),delta,&offset))continue;
+                path.clear();auto leaf=scalarLeaf(image,binding.root,offset,bytes,path);
+                if(leaf.reason.empty())loadDeclarations.emplace(binding.root,offset,bytes);
+              }
+            }
+          }
       Value *destination=nullptr,*value=nullptr;
       std::shared_ptr<GetElementPtrInst> cpuAddress;
       bool atomic=false,isVolatile=false;unsigned sourceBytes=0;
