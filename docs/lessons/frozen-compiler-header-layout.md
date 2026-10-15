@@ -743,3 +743,12 @@ The [native checked-provider class/CSVs](../../experiments/p-asm-files/native-ch
 ## Native metadata headers differed from the execution image, 2026-10-15
 
 The [typed scalar call prototype](../../experiments/proto/link-call-directions/analysis.md) initially loads its verified functions but refuses publication: current headers read three functions and zero function-info records from the historical image. Its BTF places the count at byte1152. The C++ libbpf layout tool reads that existing image in place and emits five metadata offsets used only at publication; it copies neither canonical BTF nor code. Both failed guests and the diagnostic are retained, and no failed target executes. Matching the compiler snapshot does not by itself match native metadata layouts in a different execution image.
+
+The [scheduler matching-image check/CSVs](../../experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
+recurs in P's frozen checked-call pass: its copy still dereferences an empty
+`dbg.value`, before the committed fix in8b70e36a6. The current complete source
+snapshot lowers all152 calls and52 addresses across the159-function scope
+against the real provider image without an LLVM failure. Fourteen address
+uses retain separate type refusals; rebuilding the compiler does not repair
+them. The failed provider trace and current commands remain compressed in
+`results/sc-matching-scheduler-20261015/`; no new KVM verdict is claimed.

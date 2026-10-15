@@ -445,3 +445,11 @@ allocation failure also refuses. The existing KVM class driver matches 192
 native results and 576 refusals with 45,724 indexed starts, three callable fixture
 targets and unchanged 86-instruction admission. This does not establish current
 WK source admission, safe component abort or published BPF-entry lifetimes.
+
+The [scheduler provider compatibility census/CSVs](../../experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
+finds all61 dispatch exports present while the actual L1 C type comparator
+refuses9 of13 source-compatible reference/call pairs in P's ready image.
+Three refused pairs already have getters. Preserve those refusals: an exported
+entry and successful LLVM rewriting do not establish native prototype identity,
+callable membership or source admission. The census reuses the kernel comparator
+and actual BTF; it is a host diagnostic, not an execution or target-set proof.

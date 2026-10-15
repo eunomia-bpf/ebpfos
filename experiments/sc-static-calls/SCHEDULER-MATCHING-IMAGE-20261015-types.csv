@@ -1,0 +1,14 @@
+call_prototype,symbol,reference_prototype,image_target_prototype,image_witness_prototype,getter_present,status
+1271,"autoremove_wake_function",16072,14877,12575,1,types_refuse
+278,"fair_server_pick_task",18292,17035,12635,0,types_refuse
+4965,"pull_dl_task",16953,15765,12645,0,types_refuse
+4965,"pull_rt_task",16953,15765,12645,0,types_refuse
+4965,"push_dl_tasks",13804,12481,12645,0,types_refuse
+4965,"push_rt_tasks",13804,12481,12645,0,types_refuse
+5299,"rt_task_fits_capacity",21514,20216,12685,0,types_refuse
+823,"sched_balance_softirq",823,823,823,1,types_match
+5186,"sugov_update_shared",22125,20808,12681,1,types_match
+5186,"sugov_update_single_freq",22125,20808,12681,1,types_match
+5186,"sugov_update_single_perf",22125,20808,12681,1,types_match
+1271,"var_wake_function",22851,21518,12575,1,types_refuse
+1271,"wake_bit_function",22851,21518,12575,1,types_refuse
