@@ -1,0 +1,5 @@
+arm,section,bytes,sha256
+before,.text,72,57c4c1d42d1eeada7b63a8aa4fd54de5739de6e110d3bfbae58a150fce3e1a61
+before,syscall,160,ff908fed74fc899c12ffafb50b02136feeec98a92e7c04099a36ebe3b4269a8a
+after,.text,72,57c4c1d42d1eeada7b63a8aa4fd54de5739de6e110d3bfbae58a150fce3e1a61
+after,syscall,160,ff908fed74fc899c12ffafb50b02136feeec98a92e7c04099a36ebe3b4269a8a

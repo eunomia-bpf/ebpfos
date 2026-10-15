@@ -1,0 +1,18 @@
+function,new_publication,before_trusted,after_trusted,body_equal,executed
+direct,True,False,True,True,False
+guarded,True,False,True,True,False
+nested,True,False,True,True,False
+repeat,True,False,True,True,False
+observed,True,False,True,True,False
+self,False,False,False,True,False
+annotated,False,False,False,True,False
+wrong_type,False,False,False,True,False
+interior,False,False,False,True,False
+indexed,False,False,False,True,False
+atomic_slot,False,False,False,True,False
+scalar_slot,False,False,False,True,False
+reader,False,False,False,True,False
+explicit link-time contract,False,False,False,True,False
+explicit global source contract,False,True,False,True,False
+inferred link-time read profile,False,True,True,True,False
+mismatching destination,False,False,False,True,False

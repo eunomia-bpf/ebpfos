@@ -1194,16 +1194,42 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
               types.layout.getPointerSizeInBits(0)!=64 ||
               store->getPointerOperand()->getType()->getPointerAddressSpace())return false;
           int64_t offset=0;
-          auto *global=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(
-              store->getPointerOperand(),offset,types.layout));
-          if(!global || global->isConstant() || global->isThreadLocal() ||
-              global->getAddressSpace() || global->isExternallyInitialized() || offset<0)return false;
-          auto ids=types.image.find(BTF_KIND_VAR,global->getName());
-          if(ids.size()!=1 || types.declarationTags.count(ids[0]))return false;
-          auto *variable=types.image.type(ids[0]);
-          if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN ||
-              !ebpfos::native_set::persistentGlobalVariables(types).contains(variable))return false;
-          unsigned storage=variable->type;
+          Value *destination=GetPointerBaseWithConstantOffset(
+              store->getPointerOperand(),offset,types.layout);
+          if(offset<0)return false;
+          unsigned storage=0;
+          if(auto *global=dyn_cast<GlobalVariable>(destination)) {
+            if(global->isConstant() || global->isThreadLocal() ||
+                global->getAddressSpace() || global->isExternallyInitialized())return false;
+            auto ids=types.image.find(BTF_KIND_VAR,global->getName());
+            if(ids.size()!=1 || types.declarationTags.count(ids[0]))return false;
+            auto *variable=types.image.type(ids[0]);
+            if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN ||
+                !ebpfos::native_set::persistentGlobalVariables(types).contains(variable))return false;
+            storage=variable->type;
+          } else if(auto *formal=dyn_cast<Argument>(destination)) {
+            // Storing an incoming pointer into another checked record formal
+            // requires the same nominal value contract as a global slot.
+            // This describes the value input only: the destination, write
+            // authority, field contract and value lifetime are still checked.
+            auto &function=*argument.getParent();
+            auto *proto=prototype(types,function);
+            auto *scope=function.getSubprogram();
+            auto *signature=scope ? scope->getType():nullptr;
+            if(formal->getParent()!=&function || !formal->getType()->isPointerTy() ||
+                !proto || !matches(types,function,proto) ||
+                !signature || signature->getTypeArray().size()!=function.arg_size()+1 ||
+                formal->getType()->getPointerAddressSpace() || formal->hasByValAttr() ||
+                formal->hasStructRetAttr() || formal->hasInAllocaAttr() ||
+                formal->hasPreallocatedAttr())return false;
+            unsigned id=types.image.strip(btf_params(proto)[formal->getArgNo()].type,false);
+            auto *native=types.image.type(id);
+            auto *description=dyn_cast_or_null<DIType>(signature->getTypeArray()[formal->getArgNo()+1]);
+            if(!native || !btf_is_ptr(native) || !objectParameterLayout(types,id,description))return false;
+            storage=types.image.strip(native->type,false);
+            auto *record=types.image.type(storage);
+            if(!record || !btf_is_struct(record) || !record->size)return false;
+          } else return false;
           auto field=types.field(storage,offset,8);
           auto *target=field ? types.image.type(types.image.strip(*field,false)):nullptr;
           if(!target || !btf_is_ptr(target) ||
@@ -1314,7 +1340,9 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool pub
       // qualified, size, context and other contracts remain untouched. This
       // adds checks at every BPF caller; it cannot promote that caller's value
       // or establish a native caller's compatibility with the stronger entry.
-      bool readProfile=publicationOnly && variable->getAnnotations().size()==1;
+      bool readProfile=publicationOnly &&
+          function.getAttributes().hasParamAttr(argument->getArgNo(),"ebpfos.inferred.read.object") &&
+          variable->getAnnotations().size()==1;
       if(readProfile) {
         auto *tuple=dyn_cast<MDTuple>(variable->getAnnotations()->getOperand(0));
         auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)):nullptr;

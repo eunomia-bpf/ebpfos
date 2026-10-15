@@ -1,0 +1,4 @@
+group,functions,compiled,advanced,admitted,lost,retained_admissions
+complete fixed-memory class,10,6,1,0,0,0
+all earlier-stop regressions,8,8,1,0,0,1
+union with retained controls,19,15,1,0,0,3
