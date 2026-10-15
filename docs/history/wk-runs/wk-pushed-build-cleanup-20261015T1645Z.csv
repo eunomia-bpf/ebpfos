@@ -1,0 +1,69 @@
+path,kind,state,files,allocated_bytes,unique_allocated_bytes,active_references,analysis
+.build/wk-whole-kernel/native-inputs/p-formatted-bindings-20261014,obsolete WK-owned native image view,removed,7,74297344,74297344,0,experiments/p-asm-files/formatted-bindings-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-adapter-compose-20261014,obsolete WK-owned native image view,removed,7,75018240,75018240,0,experiments/p-asm-files/native-adapter-compose-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-live-retain-20261014,obsolete WK-owned native image view,removed,7,75022336,75022336,0,experiments/p-asm-files/native-live-retain-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-next-layer-bulk-20261014,obsolete WK-owned native image view,removed,7,75141120,75141120,0,experiments/p-asm-files/native-next-layer-bulk-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-retain-frontier-20261014,obsolete WK-owned native image view,removed,7,75014144,75014144,0,experiments/p-asm-files/native-retain-frontier-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-retained-aliases-20261014,obsolete WK-owned native image view,removed,7,75141120,75141120,0,experiments/p-asm-files/native-retained-aliases-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-source-alias-bulk-20261014,obsolete WK-owned native image view,removed,7,75141120,75141120,0,experiments/p-asm-files/native-source-alias-bulk-20261014.md
+.build/wk-whole-kernel/native-inputs/p-native-unused-bulk-20261014,obsolete WK-owned native image view,removed,7,74301440,74301440,0,experiments/p-asm-files/native-unused-bulk-20261014.md
+.build/wk-whole-kernel/native-inputs/p-remaining-bindings-bulk-20261014,obsolete WK-owned native image view,removed,7,74833920,74833920,0,experiments/p-asm-files/remaining-bindings-bulk-20261014.md
+.build/wk-whole-kernel/native-inputs/p-trace-bindings-bulk-20261014,obsolete WK-owned native image view,removed,7,74465280,74465280,0,experiments/p-asm-files/trace-bindings-bulk-20261014.md
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/image,completed original scheduler image build,removed,54,428920832,428920832,0,docs/history/wk-runs/wk-scheduler-cut-20261015T052501Z/functions-01.csv
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/machine-base.o,completed original scheduler image build,removed,1,123023360,123023360,0,docs/history/wk-runs/wk-scheduler-cut-20261015T052501Z/functions-01.csv
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/machine-base.a,completed original scheduler image build,removed,1,4096,4096,0,docs/history/wk-runs/wk-scheduler-cut-20261015T052501Z/functions-01.csv
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/registration.o,completed original scheduler image build,removed,1,270336,270336,0,docs/history/wk-runs/wk-scheduler-cut-20261015T052501Z/functions-01.csv
+.build/wk-whole-kernel/next-abi-bulk-scope,completed queue/parser scratch,removed,4,16384,16384,0,docs/history/wk-runs/wk-busybox-open-scope-20261015T035022Z-result/uncompiled-callees.csv
+.build/wk-whole-kernel/next-deeper-boundary-scope,completed queue/parser scratch,removed,4,1081344,1081344,0,docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/blocking-callees.csv
+.build/wk-whole-kernel/next-erased-cyclic-scope,completed queue/parser scratch,removed,3,12288,12288,0,docs/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-result/first-stop-counts.csv
+.build/wk-whole-kernel/next-formatted-scope,completed queue/parser scratch,removed,3,12288,12288,0,docs/history/wk-runs/wk-busybox-open-scope-20261014T125904Z-result/owners.csv
+.build/wk-whole-kernel/next-remaining-bindings-scope,completed queue/parser scratch,removed,4,401408,401408,0,docs/history/wk-runs/wk-busybox-open-scope-20261014T181433Z-result/blocking-callees.csv
+.build/wk-whole-kernel/next-source-alias-scope,completed queue/parser scratch,removed,4,1081344,1081344,0,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/analysis.md
+.build/wk-whole-kernel/next-trace-bindings-scope,completed queue/parser scratch,removed,4,401408,401408,0,docs/history/wk-runs/wk-busybox-open-scope-20261014T163005Z-result/blocking-callees.csv
+.build/wk-whole-kernel/next-unused-bulk-scope,completed queue/parser scratch,removed,2,8192,8192,0,docs/history/wk-runs/wk-busybox-open-scope-20261014T144219Z-result/object-audit.csv
+.build/wk-whole-kernel/next-adapter-compose-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision d6db47e1ef8613e1bf23deafd1cbf1abc85e3409
+.build/wk-whole-kernel/next-binding-bulk-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 43797a2b26119b2c058808754256165edf461818
+.build/wk-whole-kernel/next-callsite-storage-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 7b3b98f70a175b8174f4404dd4b35679a33c4f98
+.build/wk-whole-kernel/next-consolidated-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 1c7d11707a73f50b757b9b66a79449431f84c9d1
+.build/wk-whole-kernel/next-constant-formals-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision c8c3aeb2c67c6b13e950a0b2d406f46feae8731b
+.build/wk-whole-kernel/next-cpu-storage-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision a72d0fe95434131fb37b0324fd1b2618bdebeb1b
+.build/wk-whole-kernel/next-duplicate-read-domains-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 2976592d864ccc22109e17ca94cf0c0cdcf81483
+.build/wk-whole-kernel/next-embedded-inputs-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 8a9d48686530310078aa7f91c3a3a1a4197e1163
+.build/wk-whole-kernel/next-erased-pointers-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision f0f138914125cc6d0d1dd3554978dbd3b0db3df3
+.build/wk-whole-kernel/next-exposed-cpu-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision d17c5d3f2d9d921b1ae6fcf09b42e069dc17834c
+.build/wk-whole-kernel/next-field-projection-fixed-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 25490598d10fd972d9a9837232ebbd0da1e76bca
+.build/wk-whole-kernel/next-field-projection-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 8668e5a4075694a416dbfc35dcc1b476c13bfcd3
+.build/wk-whole-kernel/next-final-initializer-result-abi-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 2a719ddbeecfd0c96a965fd748cceb96ef1e287f
+.build/wk-whole-kernel/next-formals-unions-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision c6d50543c64ea4deac2238cd45d5ec998d2478ec
+.build/wk-whole-kernel/next-ignored-pointer-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision eb3ba4d6cd22aae44c8173d25f63b799e73e81a6
+.build/wk-whole-kernel/next-latest-01151b535-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 01151b5356784de9b5115ae6817fd952f7622141
+.build/wk-whole-kernel/next-linked-contracts-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 3340f092c81bfd1e1cc98444dcb6cd9e72a3cbb1
+.build/wk-whole-kernel/next-live-argument-identities-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 4df4445250daa1433ed338ca6c1549e17075b324
+.build/wk-whole-kernel/next-live-inputs-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 6d2a2339ef03ae1a68ed4b4ddad4bb796a476716
+.build/wk-whole-kernel/next-live-retain-scope,inactive stale queue/compiler-parser scratch,removed,5,1085440,1085440,0,committed compiler revision 4df4445250daa1433ed338ca6c1549e17075b324
+.build/wk-whole-kernel/next-member-storage-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision e0ecc301e78b098ab7dab953247980ec6836e0eb
+.build/wk-whole-kernel/next-native-data-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision cee2e99c9be3f471e11f108ebb4cd87d795b50e9
+.build/wk-whole-kernel/next-native-descriptor-reads-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 3b10f4307dc3e653308227a62eea6ae402386312
+.build/wk-whole-kernel/next-native-forwarding-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 5dc6a6c50013ef194c01342a83a216fe63d211a5
+.build/wk-whole-kernel/next-native-global-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 4b5072945e4f6056083780dfd335aa1c075eecf9
+.build/wk-whole-kernel/next-native-import-inventory-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision a472e48b117788ecda276f98ae083dbe2916ca45
+.build/wk-whole-kernel/next-native-nonnull-contracts-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 86c1a3c039cd39e61b127aba593ad96e2cdd4ea6
+.build/wk-whole-kernel/next-native-source-effects-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 18f07c073db2d532b79cbd4a6fd802b1f3bcca8a
+.build/wk-whole-kernel/next-packet-markers-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 72cdb5acc652f36695052561411f74097228678f
+.build/wk-whole-kernel/next-phi-read-contexts-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 79027b0d93b347eb152775bd5258630b2c6d71da
+.build/wk-whole-kernel/next-pointer-publication-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 6da2a1346ee65e21af150cf52fb6985e53bc4497
+.build/wk-whole-kernel/next-pointer-storage-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision dc828bd92215cb8b68447a6a2d9c38573b4ceb16
+.build/wk-whole-kernel/next-private-scalar-storage-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision d6db47e1ef8613e1bf23deafd1cbf1abc85e3409
+.build/wk-whole-kernel/next-read-slices-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 8a194c0497d46711854a7ff03155c01e27f1611d
+.build/wk-whole-kernel/next-record-abi-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision cfb6159c3e3fc7098d343a8b728540ff45d824f8
+.build/wk-whole-kernel/next-record-alias-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 8a6410f272d49d7c41486768a733a1b1b06b2989
+.build/wk-whole-kernel/next-record-packets-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision 65d37d5a6391bb96602c5ad1e418e42456ca969f
+.build/wk-whole-kernel/next-retain-frontier-scope,inactive stale queue/compiler-parser scratch,removed,5,1085440,1085440,0,committed compiler revision 8a9d48686530310078aa7f91c3a3a1a4197e1163
+.build/wk-whole-kernel/next-retained-aliases-scope,inactive stale queue/compiler-parser scratch,removed,5,1081344,1081344,0,committed compiler revision 302405e7af0684219ade300d160dcee6552a7ff2
+.build/wk-whole-kernel/next-source-atomic-authority-scope,inactive stale queue/compiler-parser scratch,removed,3,8192,8192,0,committed compiler revision fcb07f5041c4dc6b07a985b8b0a8d546d9a4c14e
+.build/wk-whole-kernel/next-source-write-spans-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 590769a2e76f2646a5e3da1b6a037dee1ef6ca73
+.build/wk-whole-kernel/next-tagged-record-reads-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision a472e48b117788ecda276f98ae083dbe2916ca45
+.build/wk-whole-kernel/next-trusted-storage-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 2e672a164a94a8012496beac3ae27c446a1593b5
+.build/wk-whole-kernel/next-typed-field-inputs-scope,inactive stale queue/compiler-parser scratch,removed,4,12288,12288,0,committed compiler revision 497a71b63bdd676123228febe88c416c7bdee699
+.build/wk-whole-kernel/pinned-inputs/wk-typed-store-20261014T092314Z,retired typed-store guest image view,removed,3,72040448,72040448,0,docs/history/wk-runs/wk-native-checker-20261014T092314Z.md
+.build/wk-typed-store-20261014T092314Z,retired owned image alias,removed,1,0,0,0,docs/history/wk-runs/wk-native-checker-20261014T092314Z.md
