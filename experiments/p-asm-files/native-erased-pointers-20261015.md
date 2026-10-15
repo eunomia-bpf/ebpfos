@@ -11,3 +11,5 @@ A missing logical pointer is eligible only with an explicit whole entry poison b
 KVM registers5,634 IDs. All5,630 previous prototypes, native originals and26,120 machine payloads remain unchanged. No per-entry test, BPF execution, verifier/KOperation change or separate whole-image run.
 
 WK image `.build/p-native-binding-bulk-20261014/erased-pointers/image`; `native-erased-pointers-20261015.def`. V keeps caller/pointee typing; SC keeps indirect targets. Compressed raw: `results/p-native-erased-pointers-20261015/`. Adjacent [callers](native-erased-pointers-20261015-callers.csv), [interfaces](native-erased-pointers-20261015-interfaces.csv), [counts](native-erased-pointers-20261015-counts.csv), [registrations](native-erased-pointers-20261015-registrations.csv).
+
+After push, retired 343 MiB of build intermediates; image inputs and complete machine object remain unchanged. Raw retained.
