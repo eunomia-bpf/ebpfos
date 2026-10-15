@@ -1,0 +1,11 @@
+path,bytes
+results/u-inert-storage-20261015,3191296
+.build/u-inert-storage-20261015/source-before,11017277
+.build/u-inert-storage-20261015/source-after,11017399
+.build/u-inert-storage-20261015/baseline,5071644
+.build/u-inert-storage-20261015/group,29113488
+.build/u-inert-storage-20261015/before-globals.so,385120
+.build/u-inert-storage-20261015/generator,42384
+.build/u-inert-storage-20261015/fresh.btf,2734243
+.build/u-inert-storage-20261015/core-bind-final.bc,818400
+.build/u-inert-storage-20261015/core-bind.bc,818400
