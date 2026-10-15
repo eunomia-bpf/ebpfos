@@ -1,0 +1,8 @@
+case,expected_rc,actual_rc,executed_original
+direct-encoder,0,0,False
+retained-without-dwarf-tool,0,0,False
+retained-repeat,0,0,False
+missing-retained-input,3,3,False
+fresh-dwarf-failure,19,19,False
+fresh-typed-0,0,0,False
+fresh-typed-1,0,0,False

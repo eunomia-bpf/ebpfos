@@ -1,0 +1,2 @@
+group,functions,normalized_VAR_instances,eligible_VAR_alias_instances_remaining,advanced,admitted,lost,before_group_admitted,after_group_admitted,paired_admitted_controls,KVM_loads,KVM_boots,registry_entries,registry_groups,new_host_cases,existing_host_cases,unchanged_native_FUNC_records,unchanged_type_records,preserved_type_ID_count,bytecode_changes,kernel_changes,verifier_changes,budget_changes,executed_originals
+scheduler load objects using normalized native structure VARs,11,156,0,2,2,0,9,11,2,26,3,5895,1,7,29,22171,83522,83678,0,0,0,0,0

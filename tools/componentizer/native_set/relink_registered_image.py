@@ -15,10 +15,29 @@ import struct
 import subprocess
 
 
+def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True):
+    """Reuse linked BTF directly; only fresh DWARF encoding needs pahole."""
+    prefix = "#!/usr/bin/env python3\nimport subprocess, sys\nargs = sys.argv[1:]\n"
+    if btf_source is None:
+        if pahole is None:
+            raise ValueError("fresh DWARF encoding requires pahole")
+        prefix += ("result = subprocess.run(" + repr([str(pahole.resolve())]) + " + args)\n"
+                   "if result.returncode: raise SystemExit(result.returncode)\n")
+    prefix += "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n"
+    if btf_source is not None:
+        command = repr([str(encoder), str(btf_source.resolve())]) + " + [target]"
+    else:
+        command = (repr([str(encoder)]) + " + [args[-1], target] + " +
+                   repr(["--typed-storage"] if typed_globals else []))
+    return prefix + "if target: raise SystemExit(subprocess.call(" + command + "))\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("base", "source", "native-set", "output", "raw", "pahole"):
+    for name in ("base", "source", "native-set", "output", "raw"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--pahole", type=Path,
+                        help="DWARF encoder, required unless reusing linked BTF")
     parser.add_argument("--archive", type=Path,
                         help="Retained image archive; otherwise use the base archive")
     parser.add_argument("--initcall-archive", type=Path,
@@ -44,6 +63,8 @@ def main():
     args = parser.parse_args()
     if bool(args.machine_object) != bool(args.btf_source):
         parser.error("machine-object and btf-source are required together")
+    if args.btf_source is None and args.pahole is None:
+        parser.error("pahole is required without btf-source")
     if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):
         parser.error("unchanged machine-object mode cannot replace native objects")
     base, source = args.base.resolve(), args.source.resolve()
@@ -223,14 +244,8 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         Path(__file__).resolve().with_name("append_storage_views.cpp" if args.btf_source else "prepare_global_vars.cpp"),
         "-l:libbpf.so.1", "-lelf", "-lz", "-o", global_vars])
     pahole = output / "configured-pahole.py"
-    pahole.write_text("#!/usr/bin/env python3\nimport subprocess, sys\n" +
-        "args = sys.argv[1:]\n" +
-        "result = subprocess.run(" + repr([str(args.pahole.resolve())]) + " + args)\n" +
-        "if result.returncode: raise SystemExit(result.returncode)\n" +
-        "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n" +
-        "if target: raise SystemExit(subprocess.call(" + repr([str(global_vars)]) +
-        (" + " + repr([str(args.btf_source.resolve())]) + " + [target]))\n" if args.btf_source else
-         " + [args[-1], target] + " + repr(["--typed-storage"] if args.typed_globals else []) + "))\n"))
+    pahole.write_text(storage_encoder_wrapper(global_vars, btf_source=args.btf_source,
+        pahole=args.pahole, typed_globals=args.typed_globals))
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",

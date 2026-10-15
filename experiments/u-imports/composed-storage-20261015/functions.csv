@@ -1,0 +1,12 @@
+id,function,source_kind,before_admitted,after_admitted,advanced,admitted,lost,before_stop,after_stop
+4343,__initstub__kmod_core__1269_8858_migration_initearly,WK exact load,1,1,0,0,0,admitted,admitted
+4874,calc_global_load,WK exact load,1,1,0,0,0,admitted,admitted
+4875,calc_global_load_tick,WK exact load,1,1,0,0,0,admitted,admitted
+4461,rq_offline_fair,WK exact load,1,1,0,0,0,admitted,admitted
+4460,rq_online_fair,WK exact load,1,1,0,0,0,admitted,admitted
+4427,sched_cpu_starting,WK exact load,1,1,0,0,0,admitted,admitted
+4438,sched_init_granularity,WK exact load,1,1,0,0,0,admitted,admitted
+4445,sched_update_scaling,WK exact load,1,1,0,0,0,admitted,admitted
+4517,update_max_interval,WK exact load,1,1,0,0,0,admitted,admitted
+4345,__cond_resched_rwlock_write,corrected typed-input load,0,1,1,1,0,R1 is of type rwlock_t but rwlock is expected,admitted
+4346,__cond_resched_rwlock_read,corrected typed-input load,0,1,1,1,0,R1 is of type rwlock_t but rwlock is expected,admitted

@@ -1,0 +1,4 @@
+phase,entries,groups,registration,image_btf_equal,loads,raw
+before-all,5895,1,0,True,13,results/u-composed-storage-20261015/before-all/receipt.json.gz
+after-poc,5895,1,0,True,10,results/u-composed-storage-20261015/after-poc/receipt.json.gz
+after-remainder,5895,1,0,True,3,results/u-composed-storage-20261015/after-remainder/receipt.json.gz

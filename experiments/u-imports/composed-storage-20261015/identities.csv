@@ -1,0 +1,10 @@
+role,path,sha256,bytes
+baseline ELF,.build/p-native-binding-bulk-20261014/common-context/image/vmlinux,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941,72065664
+baseline boot,.build/p-native-binding-bulk-20261014/common-context/image/arch/x86/boot/bzImage,0f682802abb43148f2c4985c558b5670ad5d4bef002b8860f415f1b31ee833a2,3367936
+candidate ELF,results/u-composed-storage-20261015/image/vmlinux,c6615455e4b96232d6fd7a4b651290d8ee418712f7e2eb5674a3fc37d1708705,72065728
+candidate boot,results/u-composed-storage-20261015/image/arch/x86/boot/bzImage,709ea6a277326e32e7c6ff5241a15d4a5be22c337878e2d756cfbbf7d6fcd93a,3367936
+native aggregate,.build/u-composed-storage-20261015/image/vmlinux.o,71af766e698b19a01cbd286e55c93e11ca4771246e3a372b5c9536c839d0deee,122124400
+storage encoder,.build/u-composed-storage-20261015/append-storage,0ffae52a0b179159f5f2dd69d951051f914845658f65d552d81f64bcae3bee2a,65584
+field tool,.build/u-composed-storage-20261015/field-tool,1891c7fa02ebe13fd8d12ac273d5b4cf337a45d8a5c544221bc6bd6a13fbbbb8,2259216
+load driver fixture loader,.build/u-composed-storage-20261015/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,3614512
+final image relinker,.build/u-composed-storage-20261015/product/tools/componentizer/native_set/relink_registered_image.py,1f640bfbee198c93e41cbaf36c2992c9f2ff33fb154e939cbc135394ba645d21,19856
