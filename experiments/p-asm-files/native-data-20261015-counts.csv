@@ -1,0 +1,32 @@
+metric,value
+group_symbols,2
+affected_roots,13
+leading_overlapping_busybox_paths,244
+new_readonly_data_imports,7
+compiled_before,11
+compiled_after,11
+newly_compiled,0
+compilation_losses,0
+newly_admitted,WK pending
+host_controls,19
+kvm_family_result_full_store_pairs,8192
+kvm_family_differences,0
+kvm_loader_only_programs_admitted,1
+kvm_loader_only_data_vars_resolved,2
+bpf_family_executed,False
+native_entry_tests,0
+native_ids,5635
+previous_complete_btf_graphs_unchanged,5635
+original_allocated_payloads_unchanged,26122
+new_allocated_payloads,0
+kernel_source,215e4ffe8
+compiler_base,c8 concrete-formals frozen snapshot
+caller_plugin_sha256,fc34915aad4cbe97647226b26ca7796860c5986a7d1361605bd562fcafedb51f
+bzImage_sha256,7141de957149affb54a1071848ef1160e231fe0b7cd0c900c186593b18fa3e28
+vmlinux_sha256,44a4855d3fbfbbe8bbdc37cb7198099ef2114dc8c02255b18bb7a38f5a145254
+metadata_object_unchanged_after_unused_marker_removal,True
+canonical_source,.build/wk-busybox-open-scope-20261015T003254Z/assembly.bc
+ranking_source,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/blocking-callees.csv
+raw,results/p-native-data-20261015/
+published_main_plugin_build,0
+published_main_plugin_sha256,38f1d5cf2148cc33f8e96a92a09c6c8762f6c8d4bacdcf8f32c9c4c1c502cbab

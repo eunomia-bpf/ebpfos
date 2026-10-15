@@ -4,6 +4,17 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native data descriptions/CSVs](native-data-20261015.md):2 symbols/13 roots;
+leading blockers244 overlapping BusyBox paths. Seven new checked `.ksyms`
+imports; compilation11→11/no losses, admission WK pending. KVM5,635 IDs,
+all prior FUNC graphs/26,122 machine payloads unchanged; generic8,192-pair C
+family/19 host controls pass. Loader-only program resolves both readonly VARs;
+no original body or BPF execution claim. WK image
+`.build/p-native-binding-bulk-20261014/native-data/image`, SHA7141de957149;
+existing `native-field-projections-20261015.def`; new caller pass reads image
+BTF automatically. SC keeps code-value/indirect bindings; V/U keep array and
+caller/storage contracts. No new KOperations or entry tests.
+
 [Promoted integer fields/CSVs](native-field-projections-20261015.md):1 binding/1
 caller; `path_openat` blocks243 overlapping BusyBox paths. Its native ABI stop
 clears, then SC's indirect-target stop remains:0 newly compiled, admission WK

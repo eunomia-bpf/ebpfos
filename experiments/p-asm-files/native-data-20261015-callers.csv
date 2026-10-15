@@ -1,0 +1,14 @@
+function,paths_blocked,compiled_before,compiled_after,new_data_imports,remaining
+vdso_fault,3,True,True,phys_base,admission WK pending
+pte_alloc_one,2,True,True,,array address use remains outside readonly scalar import
+pgd_alloc,1,True,True,phys_base,array address use remains outside readonly scalar import
+pgd_free,1,True,True,phys_base,admission WK pending
+__x64_sys_newuname,1,True,True,,array address use remains outside readonly scalar import
+kvfree_call_rcu,244,True,True,,admission WK pending
+pmd_install,1,True,True,phys_base,admission WK pending
+__pud_alloc,243,True,True,phys_base,array address use remains outside readonly scalar import
+__pmd_alloc,243,True,True,phys_base,array address use remains outside readonly scalar import
+__vmap_pages_range_noflush,243,True,True,,array address use remains outside readonly scalar import
+free_pages,244,True,True,phys_base,admission WK pending
+kfree,243,False,False,,LLVM ERROR: native function __traceiter_kfree: unmaterialized native function address in global initializer __tracepoint_kfree
+kmem_cache_free,243,False,False,,LLVM ERROR: native function __traceiter_kmem_cache_free: unmaterialized native function address in global initializer __tracepoint_kmem_cache_free

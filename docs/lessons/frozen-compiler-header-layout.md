@@ -1,5 +1,12 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [native-data caller check/CSVs](../../experiments/p-asm-files/native-data-20261015.md)
+recurs because the old compiler keeps DebugTypes inline while current main has
+extracted its header. Parameterize the new helper on the existing producer;
+do not mix current producer headers into the frozen comparison. The missing
+header attempt remains in `results/p-native-data-20261015/retained-types-build-image-missing-header.log.gz`.
+All13 final caller native inputs replay byte-identically.
+
 The [retained-provider unused-formal check/CSVs](../../experiments/p-asm-files/native-live-retain-20261014.md)
 imports the live pipeline after the scoped controller changes `sys.path`.
 The frozen-path assertion stops before any comparison; reinserting the frozen

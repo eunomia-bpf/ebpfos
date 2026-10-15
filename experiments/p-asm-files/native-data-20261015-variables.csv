@@ -1,0 +1,3 @@
+symbol,source_declaration,bytes,section,completed_array,btf_var_id
+phys_base,unsigned long,8,.data,False,56147
+init_top_pgt,pgd_t[],4096,.data,True,49991

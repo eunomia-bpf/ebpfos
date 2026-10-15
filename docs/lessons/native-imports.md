@@ -4,6 +4,20 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [native-data description check/CSVs](../../experiments/p-asm-files/native-data-20261015.md)
+finds assembly-defined allocations without BTF VARs and line-zero LLVM-layout
+fallbacks that name merged storage rather than C types. Configured `typeof`
+witnesses plus strong ELF extents supply COMMON DWARF without new storage;
+all26,122 machine payloads agree. Resolve typedef sizes through base types,
+and attach DIBuilder to the retained compile unit. Preserve genuine source
+annotations and ordinary complete-use import checks: seven imports are not
+seven admissions.19 host controls, one8,192-pair C linkage family and one
+loader-only two-VAR check pass. The first probe skipped existing x86 retargeting
+and failed FENTRY emission; the corrected existing pass succeeds. Its harness
+then expected `execution.rc` while launch wrote `data-read.rc`; retain that
+host failure alongside the successful guest loader/verifier outputs. Raw:
+`results/p-native-data-20261015/`.
+
 The [remaining original binding bulk/CSVs](../../experiments/p-asm-files/native-binding-bulk-20261014.md)
 register27 original functions with unchanged complete BTF graphs, but marking
 all sources creates21 compilation losses through native function addresses in

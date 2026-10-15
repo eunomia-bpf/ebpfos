@@ -45,6 +45,7 @@
 #include "native_set/forwarded_trusted_arguments.h"
 #include "native_set/scalar_packet_calls.h"
 #include "native_set/scalar_result_calls.h"
+#include "native_set/data_descriptions.h"
 #include "native_set/constant_formal_calls.h"
 #include "native_set/initializer_references.h"
 #include "native_set/memory_effects.h"
@@ -672,6 +673,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     const char *imagePath=std::getenv("EBPFOS_TYPE_BTF");
     if (!imagePath)report_fatal_error("ebpfos-native-set requires EBPFOS_TYPE_BTF");
     ImageTypes types(imagePath,module.getDataLayout());
+    unsigned nativeDataDescriptions=ebpfos::native_set::materializeImageDataDescriptions<DebugTypes>(module,types,
+        [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
+    if(nativeDataDescriptions)outs()<<"{\"native_data_descriptions\":"<<nativeDataDescriptions<<"}\n";
     unsigned nativeConstantFormals=ebpfos::native_set::bindConstantFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeConstantFormals)outs()<<"{\"native_constant_formals\":"<<nativeConstantFormals<<"}\n";
@@ -865,7 +869,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         return PreservedAnalyses::none();
       }
       if(inlineRefusals)outs()<<"{\"native_inline_frames\":0,\"native_inline_refusals\":"<<inlineRefusals<<"}\n";
-      return discardedAddressability ? PreservedAnalyses::none() : PreservedAnalyses::all();
+      return discardedAddressability || nativeDataDescriptions ? PreservedAnalyses::none() : PreservedAnalyses::all();
     }
     ebpfos::native_set::NativeMemoryEffects nativeEffects(imagePath);
     if(!module.getNamedMetadata("llvm.dbg.cu"))
