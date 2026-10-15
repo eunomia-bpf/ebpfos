@@ -1,0 +1,7 @@
+check,passed
+previous_complete_FUNC_PROTO_graphs_unchanged,5807
+native_registration_groups_return_zero,14
+original_header_record_supplies_exact_FUNC_PROTO,1
+new_header_capture_callable_bodies,0
+source_caller_before_after_LLVM_verifies,2
+source_native_import_count_increases_by_one,1

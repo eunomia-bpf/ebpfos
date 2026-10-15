@@ -1,0 +1,15 @@
+metric,value
+native_registry_ids,5808
+registration_groups,14
+failed_groups,0
+unchanged_previous_prototypes,5807
+changed_previous_prototypes,0
+compiler_source_bindings,5748
+header_declared_assembly_entries_added,1
+header_callable_bodies_emitted,0
+checked_source_calls_advanced,1
+source_callers_advanced,1
+LLVM_validity_losses,0
+new_BPF_admissions,0
+new_BPF_execution_tests,0
+source_reaching_roots,36

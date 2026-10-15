@@ -31,6 +31,10 @@ def main():
                         help="Additional diagnostic objects, linked with Linux's initcall ordering")
     parser.add_argument("--inline-header", action="append", default=[],
                         help="Original header included for retained inline bodies; repeat in include order")
+    parser.add_argument("--prototype-set", type=Path,
+                        help="Additional original header declarations retained without inline bodies")
+    parser.add_argument("--prototype-header", action="append", default=[],
+                        help="Original header for prototype retention; repeat in include order")
     parser.add_argument("--typed-globals", action="store_true",
                         help="Describe non-struct VAR storage as a typed field at offset zero")
     args = parser.parse_args()
@@ -115,6 +119,18 @@ def main():
         run(name + "-object", command)
 
     extra_objects = [path.resolve() for path in args.extra_object]
+    if args.prototype_set:
+        declarations = output / "prototype-list/linux"
+        declarations.mkdir(parents=True)
+        (declarations / "ebpfos_native_set.def").write_bytes(args.prototype_set.read_bytes())
+        command = dependencies(saved("kernel/ebpfos/.native_inline.o.cmd"))
+        command.insert(1, "-I" + str(declarations.parent))
+        prototype = output / "kernel/ebpfos/header_prototypes.o"
+        command[command.index("-o") + 1] = str(prototype)
+        command[-1] = str(Path(__file__).resolve().with_name("header_prototype_capture.c"))
+        command[-1:-1] = [item for header in args.prototype_header for item in ("-include", header)]
+        run("header-prototypes-object", command)
+        extra_objects.append(prototype)
     if args.checked_dispatch:
         # Use the configured kernel compiler and the complete source-local
         # guard/header set. The provider's callable catalog remains an input

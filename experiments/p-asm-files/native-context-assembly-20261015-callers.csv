@@ -1,0 +1,2 @@
+function,target,previous_native_calls,current_native_calls,new_checked_native_calls,previous_LLVM_valid,current_LLVM_valid,source_roots_reaching,admitted,first_stop_admission_unmeasured
+__schedule,__switch_to_asm,10,11,1,True,True,36,0,True

@@ -1,0 +1,2 @@
+native,prototype_from_header_record,arguments,argument_and_result_pointee,function_id,prototype_id,flags,wrapper_bodies
+__switch_to_asm,True,2,task_struct,27261,12230,KF_DESTRUCTIVE | KF_RET_NULL,0

@@ -900,3 +900,5 @@ incompatible pairs still refuse. P must rebuild the matching image/IDs and
 retain `finalize_btf.h` with the preparer; WK owns source admission. The separate
 nine source-export refusals, indexed-guard integration and safe failure/entry
 lifetimes remain open. No entry, helper substitution or verifier policy changes.
+
+P’s [original context-switch assembly class](../experiments/p-asm-files/native-context-assembly-20261015.md) extends WK’s current5,807-ID native image to5,808, retaining __switch_to_asm directly from asm/switch_to.h in a type-only object. All14 sets register in KVM and all5,807 previous prototype graphs match. The real __schedule caller gains one checked native call and both source arms verify as LLVM. The36 source-reaching scheduler roots are not admission credit. WK handoff: .build/p-native-binding-bulk-20261014/context-assembly/final (SHAc431e6a202d5), with the linked compiler/capture definitions in the report. No wrapper or KOperation; BPF context-switch execution and module admission remain unmeasured. Checked-dispatch provider composition remains separate.
