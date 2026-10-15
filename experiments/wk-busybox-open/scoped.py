@@ -102,6 +102,17 @@ def definition_line(row):
 def definition(data, path, excluded=(), allowed=None):
     """Keep original entries/contracts; exempt definitions tested as eBPF."""
     excluded=set(excluded)
+    if allowed is not None:
+        # Checked call/reference entries are L1 substrate, not original
+        # bodies exempted from the eBPF cut. Keep the actual registrations
+        # when the historical ordinary-native boundary predates dispatch.
+        allowed=set(allowed)
+        for row in data['entries']:
+            source,native=row['arguments'][:2]
+            if source==native and source.startswith((
+                    '__ebpfos_checked_p', '__ebpfos_checked_status_p',
+                    '__ebpfos_function_ref_')):
+                allowed.add(native)
     entries=[r for r in data['entries'] if not excluded.intersection(r['arguments'][:2])
              and (allowed is None or r['arguments'][1] in allowed)]
     selected={r['arguments'][1] for r in entries}

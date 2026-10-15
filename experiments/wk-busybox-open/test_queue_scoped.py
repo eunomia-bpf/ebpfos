@@ -13,6 +13,33 @@ import scoped
 
 
 class SerializedRerun(unittest.TestCase):
+    def test_historical_boundary_retains_registered_checked_substrate(self):
+        support=['__ebpfos_checked_p7', '__ebpfos_checked_status_p8',
+                 '__ebpfos_function_ref_callback']
+        excluded={'compiled_root', support[0]}
+        names=['ordinary', 'new_original', 'compiled_root', *support]
+        data={'entries':[dict(macro='NATIVE_FUNCTION',arguments=[n,n,'0']) for n in names],
+              'sources':[dict(source='compiled_root',native=support[1]),
+                         dict(source='callback_alias',native=support[1])],
+              'contracts':[dict(macro='NATIVE_ARG',arguments=[support[1],'0','arg:nullable']),
+                           dict(macro='NATIVE_ARG',arguments=['new_original','0','arg:trusted'])]}
+        # A registered adapter name does not exempt its different source
+        # body. Only the exact checked-entry self binding is substrate.
+        data['entries'].append(dict(macro='NATIVE_FUNCTION',
+            arguments=['new_original','__ebpfos_checked_status_p9','0']))
+        allowed={'ordinary'}
+        with tempfile.TemporaryDirectory() as directory:
+            target=Path(directory)/'native.def'
+            selected=scoped.definition(data,target,excluded=excluded,allowed=allowed)
+            text=target.read_text()
+        self.assertEqual(selected,{'ordinary',*support[1:]})
+        self.assertEqual(allowed,{'ordinary'})
+        self.assertNotIn('new_original',text)
+        self.assertNotIn('compiled_root',text)
+        self.assertNotIn(support[0],text)
+        self.assertIn('NATIVE_ALIAS(callback_alias, '+support[1]+')',text)
+        self.assertIn('NATIVE_ARG('+support[1]+', 0, "arg:nullable")',text)
+
     def test_preparation_resume_retains_real_rows_edges_and_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             raw=Path(directory)

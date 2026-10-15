@@ -658,3 +658,13 @@ final checks remain in `results/sc-symbol-call-types-20261015/`; no KVM/admissio
 
 
 The [scheduler dispatch exit check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-EXITS-20261015.md) finds a retained complete callback C signature with a BTF FUNC_PROTO but no pointer-to-prototype record. Consult complete signature graphs only after the existing pointer-cell proof fails: eagerly broadening every proof introduced alias ambiguity in `bpf_timer_cb` and `bpf_wq_work`. The final fallback preserves every old prototype ID across the 1,006-function source class. Equivalent numeric prototype IDs can reuse a registered status provider only after full source graph, qualifier/tag and contract-name equality, followed by actual-image import checks; register shape is insufficient. Four trace wrappers advance without new registration, and all 152 scheduler call lowerings remain. The diagnostic reader also had two anonymous `Bind` definitions collide when including plugin sources; a local include-time rename fixes the reader without changing product namespaces. Raw: `results/sc-dispatch-exits-20261015/`, including the rejected broad-expansion header and failed build receipts.
+
+
+The [scheduler-cut dispatch handoff/CSVs](../../experiments/sc-static-calls/SCHEDULER-CUT-DISPATCH-20261015.md)
+finds that the historical ordinary-native subset silently drops all85 registered
+checked-call/reference L1 entries. The complete159-function source check then
+changes0→152 calls and0→52 references when those exact self bindings survive,
+covering119 sites in all95 WK indirect failures. Preserve explicit original-body
+exclusions and contracts; source-class lowering is not admission. Both actual
+images retain nine incompatible reference graphs. No full/module batch or KVM
+ran; WK must rebuild preparation.

@@ -1,0 +1,17 @@
+metric,value,scope
+functions,159,scoped compiler/type diagnostics; no KVM
+advanced_source_owners,149,scoped compiler/type diagnostics; no KVM
+wk_failure_group,95,scoped compiler/type diagnostics; no KVM
+wk_group_checked_sites,119,scoped compiler/type diagnostics; no KVM
+admitted_measured,0,scoped compiler/type diagnostics; no KVM
+lowering_losses,0,scoped compiler/type diagnostics; no KVM
+calls_before,0,scoped compiler/type diagnostics; no KVM
+calls_after,152,scoped compiler/type diagnostics; no KVM
+references_before,0,scoped compiler/type diagnostics; no KVM
+references_after,52,scoped compiler/type diagnostics; no KVM
+checked_support_retained,85,scoped compiler/type diagnostics; no KVM
+old_native_rows_removed,0,scoped compiler/type diagnostics; no KVM
+module_originals_made_native,0,scoped compiler/type diagnostics; no KVM
+orchestration_controls,15,scoped compiler/type diagnostics; no KVM
+reference_graphs_match_each_image,23,scoped compiler/type diagnostics; no KVM
+reference_graphs_refuse_each_image,9,scoped compiler/type diagnostics; no KVM
