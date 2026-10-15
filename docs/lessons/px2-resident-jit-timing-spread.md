@@ -821,3 +821,5 @@ checks matched, as did all 5,952 timed final snapshots after their actual
 Raw `results/proto-bpf-private-continuation-heavy-batches-20261010/` is covered
 by the linked analysis and 28 adjacent CSVs totaling 742,393 bytes. One real KVM
 run; no whole-image batch, product/kernel change or canonical artifact copy.
+
+The 2026-10-15 [task-reader comparison](../../experiments/proto/sched-task-body-cost/analysis.md) retains three resident copies of each checked form. Proof-only and explicitly NULL-simplified forms have byte-identical JIT bodies, yet one condition differs by about 0.29 ns; identical native control code sometimes rises from 2.14 to 3.34 ns. Its same-guest controls retain the resulting negative differences, alongside separate native KVM timing. The measured 0.56–1.51 ns baseline reduction accompanies 46 fewer JIT bytes, but smaller differences between identical forms cannot be assigned to a compiler optimization. Ordered TSC, real-task input checks and 75,840 windows do not isolate address placement or shared-host scheduling. Raw: `results/proto-sched-task-body-cost-20261015-01/`.

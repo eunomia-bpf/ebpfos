@@ -1,0 +1,15 @@
+section_group,sections,original_bytes,new_bytes,unchanged_original_prefixes
+.altinstr_aux,1,10848,10848,1
+.altinstr_replacement,1,8223,8311,1
+.cpuidle.text,1,1530,1530,1
+.entry.text,1,6261,6261,1
+.exit.text,1,1136,1136,1
+.init.text,1,281297,281333,1
+.noinstr.text,1,9785,9785,1
+.ref.text,1,5036,5036,1
+.sched.text,1,24547,24547,1
+.softirqentry.text,1,16,16,1
+.spinlock.text,1,3232,3232,1
+.static_call.text,1,2992,3040,1
+.text,1,23744,25775,1
+.text.*,19912,3805262,3805262,19912
