@@ -1,0 +1,3 @@
+change,function,btf_id,offset,size
+removed,calc_global_load_tick,228,0,8
+added,calc_global_load_tick,33715,0,8

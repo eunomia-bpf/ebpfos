@@ -1,0 +1,3 @@
+caller,callee,argument,producer,base,base_kind
+__wk_load_component,calc_global_load_tick,0,"  %native.cpu.storage.i5 = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues), !dbg !9889","  %native.cpu.storage.i5 = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues), !dbg !9889",call
+__wk_load_component,update_rq_avg_idle,0,"  %native.cpu.storage.i33 = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues), !dbg !10141","  %native.cpu.storage.i33 = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues), !dbg !10141",call

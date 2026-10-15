@@ -1,0 +1,4 @@
+attempt,rc,slots,processed,limit,writer_rows,completed_global_checks,completed_selected_global_checks,first_failure,function_index,error,full_object_admitted,active_members,object_sha256
+04-load,-13,3476,1082,1000000,66,2,2,__init_swait_queue_head,3,pointer store: field authority missing for func#3 type=62955 off=0 size=4,0,0,65d21d04faabc8f8c94efb96bcfbb7917b7b25d777d9f56b0b7856e3edf16307
+06-load,-13,3476,2002,1000000,74,70,67,calc_global_load_tick,71,pointer store: field authority missing for func#71 type=33715 off=0 size=8,0,0,65d21d04faabc8f8c94efb96bcfbb7917b7b25d777d9f56b0b7856e3edf16307
+10-load,-13,3476,13243,1000000,74,127,113,set_sched_topology,131,pointer store: stored value is untrusted or expired,0,0,65d21d04faabc8f8c94efb96bcfbb7917b7b25d777d9f56b0b7856e3edf16307

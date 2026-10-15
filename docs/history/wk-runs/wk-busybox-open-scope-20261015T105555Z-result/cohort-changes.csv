@@ -1,0 +1,18 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+atime_needs_update,own_body_admitted,gained,False,True,,,callee closure not complete
+bprm_stack_limits,own_body_admitted,gained,False,True,,,callee closure not complete
+d_lru_add,own_body_admitted,gained,False,True,,,callee closure not complete
+d_lru_del,own_body_admitted,gained,False,True,,,callee closure not complete
+exact_lock,own_body_admitted,gained,False,True,,,callee closure not complete
+fpstate_reset,own_body_admitted,gained,False,True,,,callee closure not complete
+inode_update_time,own_body_admitted,gained,False,True,,,callee closure not complete
+set_next_task_idle,own_body_admitted,gained,False,True,,,callee closure not complete
+set_tracefs_inode_owner,own_body_admitted,gained,False,True,,,callee closure not complete
+up_write,own_body_admitted,gained,False,True,,,callee closure not complete
+down_write,own_body_admitted,lost,True,False,unresolved_symbol: unresolved extern or call binding,P,
+down_write_killable,own_body_admitted,lost,True,False,unresolved_symbol: unresolved extern or call binding,P,
+futex_cleanup_begin,own_body_admitted,lost,True,False,unresolved_symbol: unresolved extern or call binding,P,
+i8042_aux_write,own_body_admitted,lost,True,False,unresolved_symbol: unresolved extern or call binding,P,
+avg_vruntime,closure_complete,lost,True,False,,,callee closure not complete
+calc_global_load_tick,closure_complete,lost,True,False,,,callee closure not complete
+vm_stat_account,closure_complete,lost,True,False,,,callee closure not complete

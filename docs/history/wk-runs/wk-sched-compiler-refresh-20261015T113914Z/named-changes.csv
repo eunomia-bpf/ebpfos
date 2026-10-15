@@ -1,0 +1,65 @@
+function,previous_compiled,compiled,previous_admitted,admitted,previous_closure_complete,closure_complete,previous_first_stop,current_first_stop,current_own_verdict
+__accumulate_pelt_segments,True,True,True,False,True,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,not_checked
+__init_swait_queue_head,True,True,True,True,True,False,,,admitted
+__init_waitqueue_head,True,True,True,True,True,False,,,admitted
+__initstub__kmod_core__1269_8858_migration_initearly,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+_raw_spin_rq_lock_irqsave,True,True,False,True,False,False,dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed,,admitted
+account_user_time,True,True,True,True,True,False,,,admitted
+avg_vruntime,True,True,True,True,True,False,,,admitted
+calc_global_load_tick,True,True,True,False,True,False,,pointer store: field authority missing for func#1 type=33715 off=0 size=8,rejected
+calc_load_fold_active,True,True,True,True,True,False,,,admitted
+choose_idle_cpu,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+clear_sched_clock_stable,True,False,False,False,False,False,libbpf: failed to find BTF for extern '__sched_clock_work': -2,,not_compiled
+completion_done,True,True,True,True,True,False,,,admitted
+cpu_attach_domain,True,False,False,False,False,False,libbpf: failed to find BTF for extern 'sd_degenerate' [84] section: -2,,not_compiled
+cpu_idle_poll_ctrl,True,True,True,False,True,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,not_checked
+cpu_in_idle,True,False,False,False,False,False,libbpf: failed to find BTF for extern '__cpuidle_text_end' [14] section: -2,,not_compiled
+cpufreq_remove_update_util_hook,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+cpus_share_cache,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+cpus_share_resources,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+dequeue_task_idle,True,False,False,False,False,False,dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed,,not_compiled
+dl_bw_visited,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+dl_scaled_delta_exec,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+dl_task_check_affinity,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+dl_task_needs_bw_move,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+effective_cpu_util,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+get_avenrun,True,True,True,False,True,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,not_checked
+housekeeping_enabled,True,True,True,False,True,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,not_checked
+idle_cpu,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+in_sched_functions,True,False,False,False,False,False,libbpf: failed to find BTF for extern '__sched_text_end' [12] section: -2,,not_compiled
+init_cfs_rq,True,True,True,True,True,False,,,admitted
+init_dl_bw,True,True,True,False,True,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,not_checked
+init_dl_rq_bw_ratio,True,True,True,True,True,False,,,admitted
+init_idle,True,False,False,False,False,False,libbpf: failed to find BTF for extern 'set_cpus_allowed_common' [634] section: -2,,not_compiled
+init_rt_rq,True,True,True,True,True,False,,,admitted
+init_sched_dl_class,True,True,False,True,False,False,math between map_value pointer and register with unbounded min value is not allowed,,admitted
+init_sched_rt_class,True,True,False,True,False,False,math between map_value pointer and register with unbounded min value is not allowed,,admitted
+nr_context_switches,True,True,False,True,False,False,math between map_value pointer and register with unbounded min value is not allowed,,admitted
+nr_context_switches_cpu,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+nr_iowait,True,True,False,True,False,False,math between map_value pointer and register with unbounded min value is not allowed,,admitted
+nr_iowait_cpu,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+nr_running,True,True,False,True,False,False,math between map_value pointer and register with unbounded min value is not allowed,,admitted
+post_init_entity_util_avg,True,True,False,True,False,False,libbpf: failed to find BTF for extern 'enqueue_task_fair': -2,,admitted
+preempt_model_str,True,False,False,False,False,False,"arg#0 pointer type STRUCT seq_buf must point to scalar, or struct with scalar",,not_compiled
+raw_spin_rq_lock_nested,True,True,False,True,False,False,dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed,,admitted
+raw_spin_rq_trylock,True,True,False,True,False,False,dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed,,admitted
+replenish_dl_entity,True,False,False,False,False,False,libbpf: failed to find BTF for extern '__do_trace_sched_dl_replenish_tp' [623] section: -2,,not_compiled
+resched_latency_warn,True,False,False,False,False,False,"arg#0 pointer type STRUCT ratelimit_state must point to scalar, or struct with scalar",,not_compiled
+rq_offline_fair,True,True,True,False,True,False,,dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed,not_checked
+rq_online_fair,True,True,True,False,True,False,,dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed,not_checked
+sched_balance_trigger,True,True,True,False,False,False,,"R4 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",rejected
+sched_clock_init_late,True,False,False,False,False,False,Possibly NULL pointer passed to trusted arg2,,not_compiled
+sched_cpu_starting,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+sched_debug_setup,True,True,True,False,True,False,,LLVM ERROR: live Linux allocation lacks real kernel storage,not_checked
+sched_show_task,True,False,False,False,False,False,infinite loop detected at insn 16,,not_compiled
+sched_use_asym_prio,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+select_idle_core,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+set_sched_topology,True,True,True,False,False,False,,pointer store: stored value is untrusted or expired,rejected
+sugov_iowait_apply,True,True,True,True,True,False,,,admitted
+sugov_iowait_boost,True,True,True,True,True,False,,,admitted
+sugov_is_governor,True,True,False,True,False,False,libbpf: failed to find BTF for extern 'sugov_init': -2,,admitted
+task_curr,True,True,False,True,False,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,admitted
+trace_raw_output_sched_switch,True,False,False,False,False,False,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,not_compiled
+try_wait_for_completion,True,True,True,True,True,False,,,admitted
+update_rq_avg_idle,True,True,True,True,True,False,,,admitted
+wait_bit_init,True,True,True,False,False,False,,pointer store: field authority missing for func#1 type=25457 off=0 size=4,rejected

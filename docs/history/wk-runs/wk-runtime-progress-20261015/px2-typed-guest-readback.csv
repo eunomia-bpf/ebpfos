@@ -1,0 +1,4 @@
+attempt,receipt_rc,slots,processed,independent_checks,full_object_admitted,executed_at_real_entry,bytecode_sha256
+04-load,-13,3476,1082,2,0,0,65d21d04faabc8f8c94efb96bcfbb7917b7b25d777d9f56b0b7856e3edf16307
+06-load,-13,3476,2002,70,0,0,65d21d04faabc8f8c94efb96bcfbb7917b7b25d777d9f56b0b7856e3edf16307
+10-load,-13,3476,13243,127,0,0,65d21d04faabc8f8c94efb96bcfbb7917b7b25d777d9f56b0b7856e3edf16307

@@ -1,0 +1,4 @@
+previous_phase,previous_cause,functions
+load_or_dependency,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",45
+load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),1
+load_or_dependency,native-boundary: source ABI differs from matching-image FUNC_PROTO,1

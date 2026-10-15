@@ -1,19 +1,19 @@
-# Current scheduler typed inputs for real-entry work
+# Scheduler typed inputs for real-entry work
 
-The [completed103846Z scheduler cut](../wk-sched-compiler-refresh-20261015T103846Z/completion.md) retains **175/175 own-admitted original typed inputs**, including **92 internal closures**;83 still have closure obligations. The22,266,815-byte source ZIP has zero missing inputs, and every final typed unit was independently hash-read. [Every input/current RT preparation](source-handoff.csv), [counts](source-handoff-counts.csv), [prior135-input handoff](source-handoff-093420Z.md). Source availability supplies no entry-ready or execution credit.
+The [completed113914Z scheduler cut](../wk-sched-compiler-refresh-20261015T113914Z/completion.md) retains **190/190 own-admitted original typed inputs**, including **70 internal closures**;120 retain closure obligations. The24,564,349-byte source ZIP has zero missing inputs; all final typed units were independently SHA-read. [Every input/current RT preparation](source-handoff.csv), [counts](source-handoff-counts.csv), [previous175-input handoff](source-handoff-103846Z.md). Source availability supplies no new entry or execution credit.
 
-The40 admission gains comprise38 real raw-trace forwarding wrappers and two state-update functions (`init_rt_rq`, `min_vruntime_cb_rotate`). The wrappers retain their original `bpf_trace_runN` checked native calls; they are not empty-body stand-ins. Only `init_rt_rq` newly closes. [All38 retained root bodies/native callees](../wk-sched-compiler-refresh-20261015T103846Z/trace-forwarding-gains.csv). These gains are not40 newly executing scheduling-policy functions.
+This compiler/image pair gains27 non-trace bodies and loses12 own admissions: net+15. Trace-forwarding wrappers gain/loss0/0. Non-trace gains include one boot initstub and26 scheduler logic/initialization functions; this is not27 new runtime policy replacements. Closures gain0/lose22. [Names and exact losses](../wk-sched-compiler-refresh-20261015T113914Z/named-changes.csv), [gain/loss split](../wk-sched-compiler-refresh-20261015T113914Z/admission-gains-by-kind.csv). The preceding pair's38 trace-wrapper/two logic gains remain historical.
 
-RT’s current matching-image source join has85 emitted adapters,45 native-instruction binding stops, three source-prototype layout stops, one physical-pointer layout stop and41 names outside the older selection. Only `arch_cpu_idle_exit` and `__accumulate_pelt_segments` currently execute at real scheduler entries. The matching execution count remains2, and the earlier missing-input comparison stays historical. [Actual execution/cost scopes](analysis.md).
+RT's older matching-image selection joins75 emitted adapters,44 native-instruction stops,3 source-prototype stops,0 physical-pointer stops and68 names outside that selection. Only1 of RT's two executing scheduler functions remains own-admitted in this new cut: `arch_cpu_idle_exit`. `__accumulate_pelt_segments` now stops during linked real-storage preparation; its failed final typed input is retained. This admission loss on image2ce9c4a2248f does not revoke the separately measured RT execution on image4da1eb99f715. Actual replacement count stays2 scheduler/13 BusyBox until a new RT measurement. [Actual execution/cost scopes](analysis.md).
 
-Extract derived source inputs with the existing interface:
+Extract through the existing interface:
 
 ```sh
 python3 experiments/wk-whole-kernel/admitted_sources.py \
-  results/wk-sched-compiler-refresh-20261015T103846Z/sched \
-  --extract .build/wk-whole-kernel/runtime-inputs/scheduler-103846Z
+  results/wk-sched-compiler-refresh-20261015T113914Z/sched \
+  --extract .build/wk-whole-kernel/runtime-inputs/scheduler-113914Z
 ```
 
-Numeric units and `artifact-manifest.json.gz` retain real source names, IDs and hashes for RT’s `--units`/`--unit-manifest`. Canonical IR/BTF/images are not copied. This cut uses compiler71713b575/imagec431e6a202d5; RT’s execution image remains4da1eb99f715. Source availability and admission do not transfer verification, ABI/storage/import contracts or execution across images. Internal closure obligations remain real compiled bodies, with no placeholder or native-body admission credit. The next U typed-storage image is a pending separate measurement.
+The units and artifact manifest preserve source names, IDs and hashes for RT's existing loader. Canonical IR/BTF/images remain borrowed. Compiler3737fb8a1 and typed-storage image2ce9c4a2248f both differ from the previous cut; the unchanged limits/configuration do not isolate a causal rule. Real caller ABI, imported native contracts and actual Linux storage obligations still require checking at RT's entry. [All32 regressed first stops and repair lanes](../wk-sched-compiler-refresh-20261015T113914Z/regression-repair-owners.csv) retain cause/instruction comparisons without invented commit causality.
 
-Generated build units/load objects retire after pushed result/audit CSVs; the source ZIP remains. Raw `results/wk-sched-compiler-refresh-20261015T103846Z/sched/completion-readback/` retains the executed host enrichment and38 exact root IR extracts. This readback adds no compiler or KVM run, source-equivalence proof, extra real-entry execution or jointly replaced module.
+Raw `results/wk-sched-compiler-refresh-20261015T113914Z/sched/` retains compressed KVM triplets, final-source ZIPs and host audit/enrichment receipts. Generated units/load objects retire after the result analysis/CSV push. This host readback adds no compiler or KVM run.
