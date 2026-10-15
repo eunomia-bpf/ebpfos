@@ -49,3 +49,12 @@ Compare full actual unit bytes and complete LLVM text, then inspect bitcode cont
 [Evidence-cache validity](offline-cache-validity.md), [eager image reading](eager-image-reading-for-selected-functions.md), [bitcode roundtrip](noop-bitcode-roundtrip.md), [fixture metadata subject](unit-context-control-expected-uncopied-metadata.md), [new stock loads versus changed objects](new-stock-loads-versus-changed-objects.md).
 
 The [unit-context fix and adjacent CSV](../history/wk-runs/wk-20261010T110731Z-unit-context.md) implement that round-trip only for extracted units. A fixture reproduces the old miss, retains identical bytes after unrelated metadata registration changes, and changes bytes for a used source contract. Eight prior extraction controls pass; 64 actual source functions retain identical complete printed IR and graph manifests. Scoped shared/isolated extraction clocks are 15.887/18.325 seconds, an added host cost rather than a demonstrated full-rerun speedup. The old/new actual `to_ratio` inputs normalize to identical 4,456-byte bitcode, preserve the complete printed input, and reuse a 4,384-byte object after six real frozen pipeline stages. That object also matches the active full run's object exactly. Independent readback checks 132 compressed/workspace files, six restored stage logs and the sample object, with no compilation/KVM calls. Raw: `results/wk-20261010T110731Z/unit-context/`. Old input representations still require a one-time migration; no old cache record is silently assigned a new key. The live watcher remains frozen until its next normal snapshot, and changed-rule end-to-end timing remains pending.
+
+The [bulk native-provider replay/CSVs](../../experiments/p-asm-files/native-provider-bulk-20261015.md)
+repeats the context-table distinction on41 complete native units. Reading the
+canonical source in a separate shared context removes an unused PGOFuncName
+kind: all41 bitcode hashes change, while complete printed modules (apart from
+llvm-dis's loaded-file comment) and all41 native objects after debug stripping
+are byte-identical. Retained analyzer kind blocks identify that registration;
+actual hashes are not relabelled. Raw: results/p-native-provider-bulk-20261015/.
+No admission, execution or whole-image speedup follows from this host check.

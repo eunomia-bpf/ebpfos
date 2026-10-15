@@ -1,0 +1,6 @@
+control,checked,refused,passed,scope
+swapped original C units,3,3,0,host batch metadata
+real origin after swapped maps,1,0,1,host batch metadata
+BTF graphs in existing image context,92,0,92,host type comparison; no new image
+device size deliberately changed,92,38,54,host negative control
+isolated partial-unit BTF,92,38,54,FWD differences; not ABI verdicts

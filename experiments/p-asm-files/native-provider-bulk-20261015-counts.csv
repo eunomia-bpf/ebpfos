@@ -1,0 +1,12 @@
+metric,value,scope
+private providers replayed,60,41 actual original C units
+formatted providers replayed,32,"existing generator, 2 units"
+combined owning units,42,groups overlap in drivers/base/core.c
+providers still absent from this unit set,72,164 total; includes 7 proved separately in the preceding step
+identical complete textual LLVM modules,41,single mode versus batch mode
+identical complete native objects without debug,41,single mode versus batch mode; host only
+changed bitcode serializations,41,metadata-kind tables; actual hashes remain distinct
+changed BTF graphs in existing image context,0,92 recovered providers
+new KVM runs,0,native entries need no per-entry differential
+original scheduler admissions measured,not measured,WK only
+full combined checked-dispatch image ready,0,existing 5808-entry image unchanged

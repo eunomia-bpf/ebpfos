@@ -36,3 +36,12 @@ as explicit failures and continues independent members. The original failing
 generator and the later reproducer have different hashes; the report predates
 the later binary, so the latter is not attributed as its producer. Raw
 `results/rt-live-matching-image-20261015-01/` retains both and the ordering.
+
+The [bulk native-provider replay/CSVs](../../experiments/p-asm-files/native-provider-bulk-20261015.md)
+repeats borrowed JSON storage with batch-local command arguments. LLVM18 JSON
+kept char-pointer paths after their local strings were destroyed, producing
+invalid UTF-8 after all41 units finished. Own strings in accumulated rows;
+the corrected report parses, three swapped-origin requests refuse, and a later
+correct request succeeds. Raw results/p-native-provider-bulk-20261015/batch-ownership-failure/
+retains the malformed output. The41 complete native objects remain identical
+between single and batch forms; this is host evidence, not execution.

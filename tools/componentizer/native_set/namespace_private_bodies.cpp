@@ -15,14 +15,16 @@
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <fstream>
 using namespace llvm;
-int main(int argc,char **argv) {
-  if(argc!=4 && argc!=6){errs()<<"usage: namespace-private-bodies MEMBER NAME_MAP_TSV OUTPUT_BC [SOURCE_IR ORIGINS_JSON]\n";return 2;}
-  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
+static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource=nullptr,
+                  json::Array *batch=nullptr) {
+  SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 1;}
-  std::unique_ptr<Module> source;
+  std::unique_ptr<Module> ownedSource;Module *source=sharedSource;
   std::map<std::string,std::vector<std::pair<std::string,std::string>>> origins;
   if(argc==6) {
-    source=getLazyIRFileModule(argv[4],error,context);
+    if(!source) {
+      ownedSource=getLazyIRFileModule(argv[4],error,context);source=ownedSource.get();
+    }
     if(!source){error.print(argv[0],errs());return 1;}
     auto file=MemoryBuffer::getFile(argv[5]);if(!file)return 1;
     auto parsed=json::parse((*file)->getBuffer());
@@ -102,5 +104,42 @@ int main(int argc,char **argv) {
     rows.push_back(std::move(row));
   }
   if(verifyModule(*module,&errs()))return 1;std::error_code ec;raw_fd_ostream out(argv[3],ec);if(ec)return 1;
-  WriteBitcodeToFile(*module,out);outs()<<formatv("{0:2}\n",json::Value(std::move(rows)));
+  WriteBitcodeToFile(*module,out);
+  if(batch)batch->push_back(json::Object{{"member",std::string(argv[1])},
+    {"output",std::string(argv[3])},{"entries",std::move(rows)}});
+  else outs()<<formatv("{0:2}\n",json::Value(std::move(rows)));
+  return 0;
+}
+int main(int argc,char **argv) {
+  LLVMContext context;
+  if(argc==4 && StringRef(argv[1])=="--batch") {
+    SMDiagnostic error;auto source=getLazyIRFileModule(argv[3],error,context);
+    if(!source){error.print(argv[0],errs());return 1;}
+    auto file=MemoryBuffer::getFile(argv[2]);if(!file)return 1;
+    auto parsed=json::parse((*file)->getBuffer());
+    if(!parsed){errs()<<toString(parsed.takeError());return 1;}
+    auto *jobs=parsed->getAsArray();if(!jobs || jobs->empty())return 2;
+    // Each unit retains its own origin map. Equal private C spellings in
+    // different units must never share a first-match origin or allocation.
+    json::Array batch;
+    for(auto &job:*jobs) {
+      auto *row=job.getAsObject();if(!row)return 2;
+      auto member=row->getString("member"),names=row->getString("names"),
+           output=row->getString("output"),origins=row->getString("origins");
+      if(!member || !names || !output || !origins)return 2;
+      std::string values[]{member->str(),names->str(),output->str(),origins->str()};
+      char *args[]{argv[0],values[0].data(),values[1].data(),values[2].data(),argv[3],values[3].data()};
+      // Source metadata is read only. Native units get separate contexts so
+      // their identified type names and allocations remain unit-local too.
+      LLVMContext unitContext;
+      if(int result=replay(6,args,unitContext,source.get(),&batch))return result;
+    }
+    outs()<<formatv("{0:2}\n",json::Value(std::move(batch)));return 0;
+  }
+  if(argc!=4 && argc!=6) {
+    errs()<<"usage: namespace-private-bodies MEMBER NAME_MAP_TSV OUTPUT_BC [SOURCE_IR ORIGINS_JSON]\n"
+             "       namespace-private-bodies --batch JOBS_JSON SOURCE_IR\n";
+    return 2;
+  }
+  return replay(argc,argv,context);
 }

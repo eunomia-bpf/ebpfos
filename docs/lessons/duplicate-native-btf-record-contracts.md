@@ -66,3 +66,13 @@ The corrected contract emits, but the map caller lacks its required enclosing
 object at offset 136. Both real callbacks still stop earlier on nullable memory
 and scalar child-pointer loads. Two focused KVM checks admit zero originals;
 feature discovery is not caller provenance or admission.
+
+The [bulk native-provider replay/CSVs](../../experiments/p-asm-files/native-provider-bulk-20261015.md)
+find38 strict graph differences when92 actual exports lack the rest of the
+image's definitions. First differences are full records versus FWDs
+(rwsem_waiter, mnt_idmap, module_param_attrs), not established ABI changes.
+Ordinary libbpf dedup in the existing full type context gives92 unchanged
+graphs; deliberately enlarging device still rejects38. Keep this host
+diagnostic separate from final linked-image registration and preserve the
+nominal graph comparison. Raw results/p-native-provider-bulk-20261015/
+retains isolated checks, first differing paths and the mutation control.
