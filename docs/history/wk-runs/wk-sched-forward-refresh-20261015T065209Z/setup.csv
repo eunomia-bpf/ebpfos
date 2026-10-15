@@ -18,3 +18,5 @@ canonical_inputs_copied,0
 controller_pid,2882454
 provider_config_exists,False
 provider_libbpf_exists,False
+queued_compiler,02b249cd5
+queued_trigger,predecessor audited and analysis/CSVs pushed

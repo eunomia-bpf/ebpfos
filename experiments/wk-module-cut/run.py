@@ -150,8 +150,11 @@ def publish(args,completed):
             callee=match.group(1) if match else '<diagnostic without named extern>'
             externs.setdefault(callee,[]).append(row['function'])
         for callee,callers in sorted(externs.items(),key=lambda item:(-len(item[1]),item[0])):
+            target=by_name.get(callee)
             call_stops.append(dict(module=module,callee=callee,functions_stopped=len(callers),
                 cut_side='internal BPF linkage' if callee in selected else 'outside checked native binding',
+                callee_compiled=bool(target and target['compiled']),
+                callee_cause=('admitted' if target and target['admitted'] else audit_module.body_cause(target) if target else 'unavailable checked binding'),
                 example_roots=';'.join(sorted(callers)[:5])))
         assert audit['complete_triplets']==result['ready'] and audit['own_body_evidence_matches']
         outside=set(read(arm/'module-source-ownership.json.gz')['outside_or_unattributed'])
@@ -223,8 +226,9 @@ def publish(args,completed):
         sched_causes=Counter({g['cause']:g['functions'] for g in groups if g['module']=='kernel/sched'})
         leading='; '.join(f"{cause}: **{count}**" for cause,count in sched_causes.most_common(5))
         internal=sum(r['functions_stopped'] for r in call_stops if r['module']=='kernel/sched' and r['cut_side']=='internal BPF linkage')
+        uncompiled_symbols=sum(r['functions_stopped'] for r in call_stops if r['module']=='kernel/sched' and r['cut_side']=='internal BPF linkage' and not r['callee_compiled'])
         lines += ['', 'Scheduler cause-first frontier: '+leading+'. '+
-            f"**{internal}** relocation stops name internal BPF callees: [named binding worklist](call-binding-blockers.csv). Repair real internal global-subprogram linkage; these are not extra native-set candidates or checked body failures. Typed globals/transport must preserve per-CPU arithmetic, write authority, object bounds and pointee contracts. Iteration proofs preserve source progress and unchanged budgets; ABI/frame work must preserve actual native prototypes and nullable returns. See the complete class/mechanism CSV before predicting admission gains.", '',
+            f"**{internal}** relocation stops name internal symbols: **{uncompiled_symbols}** name uncompiled functions, **{internal-uncompiled_symbols}** name compiled functions. [Named binding worklist](call-binding-blockers.csv) includes each named function's own compiler cause. Both remain loader stops before the root's body check, not verifier rejections; compiled symbols still need valid linkage/BTF/ABI binding. These are not extra native-set candidates. Typed globals/transport must preserve per-CPU arithmetic, write authority, object bounds and pointee contracts. Iteration proofs preserve source progress and unchanged budgets; ABI/frame work must preserve actual native prototypes and nullable returns. See the complete class/mechanism CSV before predicting admission gains.", '',
             'The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/unavailable-native-source-reach.csv) separately record `__switch_to_asm`: one direct caller, 36 scheduler roots reaching it. Supply the smallest real context-switch assembly primitive with its source ABI and context/lifetime contract (P/SC); keep scheduling policy eBPF. Source reach is not a measured failure-removal count. [Previous BusyBox regressions on this target](../wk-scheduler-cut-20261015T052501Z/busybox-regressions-on-scheduler.csv): 14 functions, three lost admissions. [All145 commit/lane attributions](../wk-module-cut-20261015T044116Z/regressions.md) distinguish demonstrated parent/commit controls from unresolved unique attribution.']
     if movement is not None:
         lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler and registered image changed; this is a combined-input delta, not isolated rule attribution. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
