@@ -1,0 +1,4 @@
+path,removed_regular_bytes,removed_files,retained_active_files,analysis,csv,result_commit
+results/u-scalar-storage-20261015,9400029,232,3,experiments/u-imports/computed-scalar-storage-20261015/analysis.md,experiments/u-imports/computed-scalar-storage-20261015/counts.csv,edffbec2d
+results/u-static-types-20261015,75429568,3,0,experiments/u-imports/native-section-coordinates-20261015/analysis.md,experiments/u-imports/native-section-coordinates-20261015/counts.csv,edffbec2d
+.build/u-scalar-storage-20261015,410685131,3378,0,experiments/u-imports/computed-scalar-storage-20261015/analysis.md,experiments/u-imports/computed-scalar-storage-20261015/objects.csv,edffbec2d
