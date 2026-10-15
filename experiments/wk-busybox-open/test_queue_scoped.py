@@ -137,6 +137,15 @@ class SerializedRerun(unittest.TestCase):
                 self.assertTrue((root / record['raw'] / 'launch-processes.json.gz').exists())
                 self.assertEqual(gzip.decompress((root / record['raw'] / 'controller.py.gz').read_bytes()),
                                  Path(scoped.__file__).read_bytes())
+            # A copied controller must resolve the intended repository
+            # before parsing arguments, even with nested compiler builds.
+            helpers=root/'experiments/wk-whole-kernel'
+            helpers.mkdir(parents=True,exist_ok=True)
+            (helpers/'hub_sources.py').write_text('snapshot = build_all = None\n')
+            (helpers/'publication.py').write_text('submit = None\n')
+            help_result=subprocess.run(compiler_argv+['--help'],capture_output=True,text=True)
+            self.assertEqual(help_result.returncode,0,help_result.stderr)
+            self.assertIn('--module-members',help_result.stdout)
 
     def test_following_queue_uses_actual_predecessor_for_support_and_delta(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -27,6 +27,28 @@ def baseline_rows():
 
 
 class ModuleDelta(unittest.TestCase):
+    def test_complete_busybox_followup_preserves_original_145_and_refuses_omission(self):
+        from regression_followup import publish_busybox
+        source=BASE.parent/'wk-busybox-open-scope-20261015T035022Z-result'
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)
+            for name in ['functions.csv','first-stop-functions.csv']:
+                shutil.copyfile(source/name,output/name)
+            summary=publish_busybox(output,Path('results/wk-busybox-open-scope-20261015T035022Z'))
+            self.assertEqual(summary['measured'],145)
+            self.assertEqual(summary['movement'],{'unchanged first stop':133,
+                'advanced phase':9,'changed stop; direction unestablished':3})
+            with (output/'busybox-145.csv').open() as stream:rows=list(csv.DictReader(stream))
+            self.assertTrue(all(row['original_commits'] and row['original_owner'] for row in rows))
+            with (output/'functions.csv').open() as stream:
+                reader=csv.DictReader(stream);fields=reader.fieldnames
+                remaining=[r for r in reader if r['function']!=rows[0]['function']]
+            with (output/'functions.csv').open('w') as stream:
+                writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n')
+                writer.writeheader();writer.writerows(remaining)
+            with self.assertRaisesRegex(ValueError,'absent from comparison'):
+                publish_busybox(output,Path('results/diagnostic'))
+
     def test_original_busybox_regressions_remain_a_separate_module_intersection(self):
         source=BASE.parent/'wk-sched-forward-refresh-20261015T065209Z'
         with tempfile.TemporaryDirectory() as directory:

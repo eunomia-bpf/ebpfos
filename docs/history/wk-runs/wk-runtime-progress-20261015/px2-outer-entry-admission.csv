@@ -1,0 +1,7 @@
+guest,phase,program,id,slots,jit_bytes,verified
+08-compiled,full0-body,rt_random_link,4,351,1756,5761
+08-compiled,bare0-body,bare,6,30,174,40
+08-compiled,bare1-body,bare,8,30,174,40
+08-compiled,full1-body,rt_random_link,10,351,1756,5761
+08-compiled,full2-body,rt_random_link,12,351,1756,5761
+08-compiled,bare2-body,bare,14,30,174,40

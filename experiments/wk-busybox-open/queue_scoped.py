@@ -75,12 +75,15 @@ def launch(plan, repository=ROOT):
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     name = 'wk-busybox-open-scope-' + stamp
     raw = repository / 'results' / name
-    build = repository / '.build' / name
-    raw.mkdir(); build.mkdir()
+    build = Path(plan.get('build_parent', repository / '.build')) / name
+    raw.mkdir(); build.mkdir(parents=True)
     definition = raw / 'candidate-definition.json.gz'
     definition.write_bytes(Path(plan['definition_json']).read_bytes())
     controller_source = Path(__file__).with_name('scoped.py').read_bytes()
-    controller_path = build / 'controller.py'
+    # Frozen controllers infer the repository from this established depth;
+    # generated compiler tools may live deeper inside the lane build root.
+    controller_path = repository / '.build/wk-whole-kernel' / (name+'-controller.py')
+    controller_path.parent.mkdir(parents=True, exist_ok=True)
     controller_path.write_bytes(controller_source)
     (raw / 'controller.py.gz').write_bytes(gzip.compress(controller_source, mtime=0))
     argv = [sys.executable, '-P', str(controller_path),

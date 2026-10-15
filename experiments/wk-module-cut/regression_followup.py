@@ -16,6 +16,51 @@ def write_table(path, records):
         raise ValueError('regression extract exceeds 1 MB')
 
 
+def publish_busybox(output, raw):
+    """Join the original regression names to a completed full trace cohort."""
+    with ORIGINAL.open() as stream:
+        original = {row['function']: row for row in csv.DictReader(stream)}
+    with (output/'functions.csv').open() as stream:
+        current = {row['function']: row for row in csv.DictReader(stream)}
+    with (output/'first-stop-functions.csv').open() as stream:
+        pairs = {row['function']: row for row in csv.DictReader(stream)}
+    missing = original.keys() - (current.keys() & pairs.keys())
+    if missing:
+        raise ValueError('original BusyBox regressions absent from comparison: '+str(sorted(missing)))
+    records = []
+    for name, origin in sorted(original.items()):
+        row, pair = current[name], pairs[name]
+        records.append(dict(function=name, original_lost_admission=origin['lost_admission'],
+            original_owner=origin['owner'], original_commits=origin['commits'],
+            original_attribution=origin['attribution'], compiled=row['compiled'],
+            own_body_admitted=row['own_body_admitted'], closure_complete=row['closure_complete'],
+            current_owner=row['owner'], **{key: pair[key] for key in
+                ['movement','previous_phase','previous_cause','previous_instruction',
+                 'previous_function','current_phase','current_cause','current_instruction','current_function']}))
+    write_table(output/'busybox-145.csv', records)
+    movement = Counter(row['movement'] for row in records)
+    own = sum(row['own_body_admitted']=='True' for row in records)
+    counts = [dict(metric='original regressions measured', functions=len(records)),
+              dict(metric='own-body admitted', functions=own)]
+    counts += [dict(metric=key, functions=value) for key,value in sorted(movement.items())]
+    write_table(output/'busybox-145-counts.csv', counts)
+    (output/'busybox-145.md').write_text(
+        '# Original BusyBox regression follow-up\n\n'
+        f'All **{len(records)} original regression names** are measured in the completed '
+        f'1,012-function trace cohort; **{own}** currently have own-body admission. '
+        f'Same-cohort first-stop movement: {dict(movement)}. '
+        '[Every original commit/lane attribution and current stop](busybox-145.csv); '
+        '[counts](busybox-145-counts.csv). The '
+        '[original controls](../wk-module-cut-20261015T044116Z/regressions.md) distinguish '
+        'demonstrated parent/commit effects from unresolved unique attribution. '
+        'Current routing owners are cause-based triage, not causal commit attribution. '
+        'A changed instruction or same-phase cause alone proves no recovery.\n\n'
+        f'This joins the [completed cohort](analysis.md), raw `{raw}/`, '
+        'and its full previous/current first-stop table. No additional compilation or KVM calls; '
+        'no execution or in-place replacement credit.\n')
+    return dict(measured=len(records), own_body=own, movement=dict(movement))
+
+
 def publish(output):
     with ORIGINAL.open() as stream:
         original = {row['function']: row for row in csv.DictReader(stream)}

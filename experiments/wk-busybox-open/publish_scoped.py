@@ -148,6 +148,7 @@ def retire_intermediates(raw, evidence, build=None, wait=False, refresh_guest=Fa
                 gzip.compress(log.read_bytes(), mtime=0))
     if build is not None:
         candidates.append(build)
+        candidates.append(ROOT/'.build/wk-whole-kernel'/(raw.name+'-controller.py'))
     removed = []
     for path in candidates:
         if path.is_symlink():
@@ -469,6 +470,13 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         comparison_text = ' Scoped cohort delta: ' + movement + '; differing inputs, no isolated attribution.'
         comparison_text += (' ' + status_summary(stop_counts, stop_classes) +
             f" [Classes/positions](../../{output.relative_to(ROOT)}/first-stop-classes.csv).")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('wk_regression_followup',
+            ROOT/'experiments/wk-module-cut/regression_followup.py')
+        followup = importlib.util.module_from_spec(spec); spec.loader.exec_module(followup)
+        regressions = followup.publish_busybox(output, raw.relative_to(ROOT))
+        analysis += ('\n[All original145 regression names, commit evidence and current stops]'
+                     '(busybox-145.md) remain separate from the full-cohort net delta.\n')
     analysis += ('\nFinal admitted typed source inputs are retained in `admitted-sources.zip`; '
         '[availability counts](runtime-source-inputs.csv) and `admitted-sources-01.csv` parts '
         'retain missing units explicitly. These derived runtime inputs survive generated-unit '
@@ -492,6 +500,16 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     lines = [text for text in status.read_text().splitlines()
              if not text.startswith(('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
                                      'Path blockers (overlapping):'))]
+    if previous_scoped is not None:
+        movement = regressions['movement']
+        summary = (f"Completed BusyBox `{raw.name.split('-')[-1]}`: of the original145 regressions, "
+            f"**{movement.get('newly admitted',0)} newly admitted /"
+            f"{movement.get('advanced phase',0)} advanced phase /"
+            f"{movement.get('regressed',0)} regressed**; {movement}. "
+            f"[Commit/lane follow-up](../../{output.relative_to(ROOT)}/busybox-145.md).")
+        prior = next((i for i,text in enumerate(lines) if text.startswith('Completed BusyBox ')),None)
+        if prior is None: lines.append(summary)
+        else: lines[prior] = summary
     # Fit the one-page status by sharing an existing prose paragraph separator.
     position = next((i for i,text in enumerate(lines) if text.startswith('BusyBox worklist')),
                     next((i for i,text in enumerate(lines) if text.startswith('Last completed full-run causes')),len(lines)))
@@ -505,7 +523,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     selected += [str(p.relative_to(ROOT)) for p in output.glob('admitted-sources-*.csv')]
     if previous_scoped is not None:
         selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv',
-            'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv']]
+            'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv',
+            'busybox-145.md','busybox-145.csv','busybox-145-counts.csv']]
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
                  'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']
