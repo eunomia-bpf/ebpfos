@@ -25,3 +25,10 @@ Raw `results/p-binding-regressions-20261015/reachable-helper-products/` and
 attempts remain under the same run. Same Linux7.1.8#6 image, loader, authority and
 limits as the preceding step; canonical inputs stay borrowed.
 [Identities](compiled-unit-helpers-20261015-inputs.csv).
+
+The remaining tracepoint stub is referenced by a constant source witness used
+only as metadata, with no direct runtime call in this terminal unit. RT's existing
+binder refuses despite equal complete logical source types; its direct-call
+proof does not cover this code value. SC's source-value ABI mapping remains
+needed. [Refusal and use counts](compiled-unit-helpers-20261015-remaining-abi.csv);
+host-only evidence: `results/p-binding-regressions-20261015/abi-poc/`.

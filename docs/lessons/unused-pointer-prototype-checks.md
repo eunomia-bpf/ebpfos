@@ -75,3 +75,17 @@ Separate native/compiled KVM matches129 installed entries, including65 BusyBox
 startup calls; the original subprogram independently admits at12 processed
 instructions for the complete entry. This is a stateless, nonzero-result entry
 attachment, not general live file-object replacement or a new WK admission.
+
+
+## Metadata-only code-value users, 2026-10-15
+
+The [remaining regression ABI audit/CSV](../../experiments/p-asm-files/compiled-unit-helpers-20261015.md)
+finds __probestub_hrtimer_cancel in one ConstantStruct whose only consumer is
+metadata, with zero direct runtime calls in the retained terminal unit. The
+existing compiled importer correctly refuses its direct-call-only rewrite:
+physical pointer/zero-word interfaces differ although complete logical source
+records and register contracts agree. A constant User is not necessarily a
+runtime escape, and a source witness is not permission to invent a callable
+mapping. Preserve that witness and refusal until the source-value ABI mapping
+is checked; do not add a zero-word call where none exists. Raw host-only use
+walk and actual importer refusal: results/p-binding-regressions-20261015/abi-poc/.
