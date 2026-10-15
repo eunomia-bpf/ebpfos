@@ -19,3 +19,5 @@ The last separate source-storage group still has13 refusing scheduler functions;
 Raw `results/u-storage-aliases-20261015/` retains all command logs, boot BTF/dmesg, KVM command/serial/output archives, verifier/load triplets, source and object receipts and the checked build archive. The build stays below2GB; after this result is pushed it is reduced to the cited candidate image and lists. No whole-image batch is run.
 
 The complete build archive is SHA `a9465711af69f844ce645a5220534ef67205e6876c53b2a555bd938b81a2155b`: all1,629 members are checked against their live hashes or symlink targets, including the actual baseline image/boot and unchanged native machine object. [Archive receipt](archive.csv). Raw KVM evidence remains outside the archive as well.
+
+After result `15e5daed3` was pushed, all1629 archive members and1626 live build members were checked again. Retirement deletes398470024 regular build bytes and retains77449637 bytes in the cited candidate image and lists; borrowed files and raw evidence are untouched. [Retirement receipt](retirement.csv). The older active WK image remains intact; U retains exactly two small image trees.

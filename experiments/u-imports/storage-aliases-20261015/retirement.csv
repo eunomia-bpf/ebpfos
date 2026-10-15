@@ -1,0 +1,2 @@
+result_commit,archive,archive_sha256,all_members_verified,live_build_members_verified,retained_regular_bytes,deleted_regular_bytes,retained_paths,borrowed_deleted,raw_evidence_deleted
+15e5daed3,results/u-storage-aliases-20261015/build.tar.gz,a9465711af69f844ce645a5220534ef67205e6876c53b2a555bd938b81a2155b,1629,1626,77449637,398470024,image/.config;image/arch/x86/boot/bzImage;image/include;image/native-preparation.def;image/native-registration.def;image/scripts;image/tools;image/vmlinux;image/vmlinux.o,0,0
