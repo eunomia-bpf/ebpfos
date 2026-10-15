@@ -63,6 +63,23 @@ inline bool scalarAddressObservationStore(llvm::User &user,llvm::Value &value,
   return extent && !bytes.isScalable() && uint64_t(offset)<extent &&
       bytes.getFixedValue()<=extent-uint64_t(offset);
 }
+// A registered native scalar parameter consumes the original address bits at
+// the checked native boundary. It supplies no BPF pointer capability. Ordinary
+// extern declarations still need a closed numeric graph, and scalar results
+// must pass the same use walk below before they can escape this observation.
+inline bool nativeScalarAddressObservation(llvm::CallInst &call) {
+  using namespace llvm;
+  auto *callee=call.getCalledFunction();
+  if(!callee || !callee->isDeclaration() || callee->isVarArg() ||
+      callee->getSection()!=".ksyms" ||
+      call.getCallingConv()!=callee->getCallingConv())return false;
+  SmallVector<StringRef,16> kinds;call.getContext().getMDKindNames(kinds);
+  for(unsigned kind=0;kind<kinds.size();++kind)if(kinds[kind]=="ebpfos.native.entry") {
+    auto *entry=callee->getMetadata(kind);
+    return entry && call.getMetadata(kind)==entry;
+  }
+  return false;
+}
 // A loaded pointer may be a boxed integer, as in irq_domain.host_data.
 // Follow every use of the explicit integer conversion. The representation
 // can be read as integer bits when those bits never acquire pointer authority
@@ -111,7 +128,8 @@ inline bool numericAddressUses(llvm::Value &root,Terminal terminal) {
             (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy()))return false;
         if (callee->isDeclaration()) {
           auto profile=callee->getAttributes().getParamAttr(index,"ebpfos.numeric.graph");
-          if (!profile.isStringAttribute() || profile.getValueAsString()!="numeric")return false;
+          if ((!profile.isStringAttribute() || profile.getValueAsString()!="numeric") &&
+              !nativeScalarAddressObservation(*call))return false;
         } else pending.push_back(callee->getArg(index));
         // A scalar-return wrapper can reconstruct an address at its caller.
         // Close result uses too; integer formals never authorize a pointer use.
