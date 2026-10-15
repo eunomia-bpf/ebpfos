@@ -1,0 +1,6 @@
+native,arguments,return_kind,return_bytes,registered
+__ebpfos_native_abi_ptep_clear_flush,3,1,8,True
+__ebpfos_native_abi_fdget_pos,1,1,8,True
+__ebpfos_native_abi_shmem_get_inode,6,2,0,False
+__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,5,2,0,True
+__ebpfos_native_packet_try_to_claim_block,5,2,0,True

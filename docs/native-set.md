@@ -212,6 +212,14 @@ boundaries remain the candidates for registration; no new KOperation is added.
 
 ## Entries
 
+[Native value ABI bulk/CSVs](../experiments/p-asm-files/native-abi-bulk-20261015.md)
+adds four checked physical entries, giving 5,639 registered IDs. All 5,635 prior
+FUNC graphs and original machine payloads stay intact. Five BusyBox callers
+compile 0→3; admission remains WK pending. Fixed integer-array values use the
+existing record/packet path; no new KOperation or per-entry differential. WK:
+`.build/p-native-binding-bulk-20261014/abi-bulk/image`, compiler definition
+`experiments/p-asm-files/native-abi-bulk-20261015.def`.
+
 [BusyBox binding-target bulk/CSV](../experiments/p-asm-files/binding-target-bulk-20261014.md):
 **245 declared / 186 registered / 59 unavailable**, image `b7928a4c3dfb`.
 Four original PMU/fgraph trampolines borrow exact original FUNC prototypes

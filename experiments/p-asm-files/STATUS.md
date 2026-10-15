@@ -4,6 +4,15 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native value ABI bulk/CSVs](native-abi-bulk-20261015.md): 4 interfaces/5 BusyBox
+callers, leading 244 overlapping paths. Fixed integer-array records join the existing
+record/packet exports; compilation 0→3/no losses, admission WK pending. KVM 5,639
+IDs/register 0; all5,635 old FUNC graphs/26,122 old payloads preserved. One generic
+8,192-pair family/44 host controls pass; no native-entry tests or new KOperations.
+WK image `.build/p-native-binding-bulk-20261014/abi-bulk/image`, SHA 5b663475275d;
+`native-abi-bulk-20261015.def`. SC keeps the two exposed native function-address
+stops; V keeps pointer contracts. `do_brk_flags` still lacks a source-register map.
+
 [Registered packet markers/CSVs](native-packet-markers-20261015.md):7 registered
 interfaces/10 BusyBox callers; leading243 overlapping paths. Reuse the existing
 registration-marker classification; compilation0→7/no losses, admission WK pending.

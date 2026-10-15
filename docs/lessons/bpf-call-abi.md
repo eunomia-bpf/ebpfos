@@ -680,3 +680,18 @@ pairs pass. No original load or execution is claimed; WK admission is pending.
 Raw: `results/p-native-ignored-pointer-20261015/`.
 
 The [WK ignored-result reader refresh/CSV](../history/wk-runs/wk-ignored-pointer-handoff-20261015.md) confirms the extraction side on the borrowed prepared module: all 21,625 inventory rows stay identical, while `schedule_tail` gains the original pointer-result metadata for physical-void `finish_task_switch`. Its initial diagnostic treats `ebpfos.source.value-abi` as a direct `DISubroutineType` and stops before pinning or queue mutation. The attachment is an ordinary one-operand metadata wrapper; following that operand finds the 64-bit pointer result. The failed/corrected readbacks are compressed under `results/wk-busybox-open-scope-20261015T003254Z/next-ignored-pointer/`. This is extractor/metadata evidence, not an original load, pointer-value fact or admission.
+
+## Scalar arrays inside native register records, 2026-10-15
+
+The [native ABI bulk/CSVs](../../experiments/p-asm-files/native-abi-bulk-20261015.md)
+finds `shmem_get_inode`'s value flags represented by a one-word array inside a
+64-bit record. The exporter handled scalar fields but refused fixed arrays.
+Resolve typedef element sizes through their base types; require a complete,
+constant, zero-based contiguous scalar extent and retain annotation refusals.
+Twelve focused controls plus 32 existing export controls pass; one 8,192-pair generic
+KVM ABI family matches results/stores. The four-entry bulk gains 3 compilations;
+original admission stays with WK. `do_brk_flags` remains refused because its
+incoming register has no whole debug binding; a later modified stack variable
+cannot replace that evidence. Native forwarding also preserves the measured
+seventh stack argument; BTF alone does not encode a calling convention. Raw:
+`results/p-native-abi-bulk-20261015/`.

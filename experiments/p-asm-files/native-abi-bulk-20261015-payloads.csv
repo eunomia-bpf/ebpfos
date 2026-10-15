@@ -1,0 +1,8 @@
+section,before_bytes,after_bytes,preserved_prefix
+.initcall7.init,324,328,True
+.text,23632,23744,True
+.init.text,280817,280897,True
+.BTF_ids,51892,51932,True
+.discard.addressable,40928,40936,True
+.text.btf_id_cmp_func,105,121,True
+.eh_frame,96,208,True

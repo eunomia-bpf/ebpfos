@@ -123,7 +123,39 @@ static bool scalarRecord(DIType *source, std::set<DIType *> &seen) {
   }
   auto *record = dyn_cast<DICompositeType>(source);
   if (!record || record->isForwardDecl() || !record->getSizeInBits() ||
-      record->getSizeInBits() > 64 || record->getTag() != dwarf::DW_TAG_structure_type) return false;
+      record->getSizeInBits() > 64) return false;
+  if (record->getTag() == dwarf::DW_TAG_array_type) {
+    if (record->getFlags() & DINode::FlagVector) return false;
+    auto *element = record->getBaseType();
+    auto *storage = element;
+    std::set<DIType *> qualifiers;
+    while (auto *derived = dyn_cast_or_null<DIDerivedType>(storage)) {
+      unsigned tag = derived->getTag();
+      if (!qualifiers.insert(storage).second || !derived->getAnnotations().empty() || (tag != dwarf::DW_TAG_typedef &&
+          tag != dwarf::DW_TAG_const_type && tag != dwarf::DW_TAG_volatile_type)) return false;
+      storage = derived->getBaseType();
+    }
+    // Ordinary integer elements preserve every bit pattern. Boolean and
+    // vector representations need a separate checked value ABI.
+    auto *integer = dyn_cast_or_null<DIBasicType>(storage);
+    if (!integer || (integer->getEncoding() != dwarf::DW_ATE_signed &&
+        integer->getEncoding() != dwarf::DW_ATE_unsigned &&
+        integer->getEncoding() != dwarf::DW_ATE_signed_char &&
+        integer->getEncoding() != dwarf::DW_ATE_unsigned_char)) return false;
+    auto *range = record->getElements().size() == 1 ?
+        dyn_cast_or_null<DISubrange>(record->getElements()[0]) : nullptr;
+    auto *count = range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+    auto *lower = range ? range->getLowerBound().dyn_cast<ConstantInt *>() : nullptr;
+    return storage && storage->getSizeInBits() && count && count->getValue().isStrictlyPositive() &&
+        count->getValue().ule(64) && (!range->getRawLowerBound() || (lower && lower->isZero())) &&
+        !range->getRawUpperBound() && !range->getRawStride() &&
+        !record->getRawDataLocation() && !record->getRawAssociated() &&
+        !record->getRawAllocated() && !record->getRawRank() &&
+        storage->getSizeInBits() <= 64 / count->getZExtValue() &&
+        storage->getSizeInBits() * count->getZExtValue() == record->getSizeInBits() &&
+        scalarRecord(element, seen);
+  }
+  if (record->getTag() != dwarf::DW_TAG_structure_type) return false;
   bool memberSeen = false;
   for (DINode *node : record->getElements()) {
     auto *member = dyn_cast<DIDerivedType>(node);

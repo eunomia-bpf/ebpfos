@@ -1,0 +1,5 @@
+function,overlapping_busybox_paths,registered_entry,new_registration
+ptep_clear_flush,244,__ebpfos_native_abi_ptep_clear_flush,True
+fdget_pos,3,__ebpfos_native_abi_fdget_pos,True
+shmem_get_inode,3,__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,True
+try_to_claim_block,243,__ebpfos_native_packet_try_to_claim_block,True

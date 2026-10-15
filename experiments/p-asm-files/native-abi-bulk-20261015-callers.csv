@@ -1,0 +1,6 @@
+function,compiled_before,compiled_after,after_stage,diagnostic,instructions
+get_page_from_freelist,False,True,compiled,,1331
+handle_mm_fault,False,False,types,LLVM ERROR: native function __traceiter_sched_set_state_tp: unmaterialized native function address in global initializer __SCK__tp_func_sched_set_state_tp,
+ksys_read,False,True,compiled,,57
+ksys_write,False,True,compiled,,57
+shmem_symlink,False,False,types,LLVM ERROR: native function shmem_setattr: unmaterialized native function address in global initializer shmem_short_symlink_operations,

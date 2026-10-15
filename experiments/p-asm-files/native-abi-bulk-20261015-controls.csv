@@ -1,0 +1,45 @@
+family,control,verdict,exports
+scalar-array,fixed-arrays,PASS,2
+scalar-array,missing-count,PASS,0
+scalar-array,wrong-count,PASS,0
+scalar-array,unknown-count,PASS,0
+scalar-array,nonzero-lower,PASS,0
+scalar-array,explicit-stride,PASS,0
+scalar-array,contracted-array-argument,PASS,1
+scalar-array,annotated-array,PASS,0
+scalar-array,annotated-element,PASS,1
+scalar-array,vector-array,PASS,0
+scalar-array,boolean-array,PASS,1
+scalar-array,pointer-array,PASS,1
+existing-export,C export of actual optimized one-argument body,PASS,
+existing-export,original native body instructions unchanged,PASS,
+existing-export,4096 generic host result-and-store comparisons,PASS,
+existing-export,killed erased debug value is not an argument value,PASS,
+existing-export,killed live debug value cannot establish a formal map,PASS,
+existing-export,live source argument contract remapped,PASS,
+existing-export,erased contracted formal refuses,PASS,
+existing-export,undeclared request refuses,PASS,
+existing-export,missing member body refuses,PASS,
+existing-export,missing debug formal refuses,PASS,
+existing-export,ambiguous formal refuses,PASS,
+existing-export,C body without optimized signature refuses,PASS,
+existing-export,retained integer width must match physical return,PASS,
+existing-export,symbol collision refuses,PASS,
+existing-export,explicit erased uncontracted pointer exports,PASS,
+existing-export,unknown erased pointer refuses,PASS,
+existing-export,missing erased pointer witness refuses,PASS,
+existing-export,late erased pointer witness refuses,PASS,
+existing-export,erased pointer contract refuses,PASS,
+existing-export,erased pointer acquire interface refuses,PASS,
+existing-export,erased pointer release interface refuses,PASS,
+existing-export,erased pointer variable annotation refuses,PASS,
+existing-export,erased pointer type annotation refuses,PASS,
+existing-export,erased pointer pointee qualifier annotation refuses,PASS,
+existing-export,complete ordinary C scalar record register ABI,PASS,
+existing-export,scalar-only record argument and result C registers,PASS,
+existing-export,"4096 scalar-record argument, result and store host comparisons",PASS,
+existing-export,scalar record parameter contract refuses,PASS,
+existing-export,scalar record physical width mismatch refuses,PASS,
+existing-export,incomplete physical register fragments refuse,PASS,
+existing-export,shifted physical register fragment refuses,PASS,
+existing-export,pointer-bearing value record refuses,PASS,
