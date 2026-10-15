@@ -421,3 +421,15 @@ published compiler definition resolves those ordinary bindings separately.
 Raw: `results/sc-common-scheduler-20261015/`. P's actual common-image KVM
 `bpf_throw` unwinder refusal remains a separate execution blocker; this host
 repair does not resolve it or establish scheduler admission.
+
+## Native image ambiguity precedes the body, October15
+
+The [complete38-wrapper readback/CSVs](../../experiments/p-asm-files/trace-wrapper-regressions-20261015.md)
+replays76 KVM loads after the existing nominal-input repair. The checked NULL
+caller still reaches two matching-image bpf_raw_tp_link candidates; no global
+body is checked. Their recursive graphs differ at expected_attach_type's
+enum shape, while RT's coherent image has one candidate. Do not erase pointer
+contracts or merge incompatible BTF graphs to choose a candidate. Reuse the
+saved-header rebuild closure and regenerate retained exports in their owning
+units;43 such owners occur in the existing320-object scope. Raw:
+results/p-trace-wrapper-regressions-20261015/.

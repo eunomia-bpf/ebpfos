@@ -1,0 +1,4 @@
+role,path,sha256,record,candidate_ids,candidates
+common,/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early-ready/vmlinux,3dd723a0fc83bb5561ceb1c4a461208c296ef89c0e4875da2f19198752d0a426,bpf_raw_tp_link,55638;55639,2
+common-context,/workspaces/repository/.build/p-native-binding-bulk-20261014/common-context/image/vmlinux,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941,bpf_raw_tp_link,55638;55639,2
+RT coherent,/workspaces/repository/.build/p-entry-callbacks-20261015/image-controlled/vmlinux,2555c1cb1808f9b171900ea7a3c5cb70d7a4d0b466e3a135a2cacaf2b337c562,bpf_raw_tp_link,34183,1
