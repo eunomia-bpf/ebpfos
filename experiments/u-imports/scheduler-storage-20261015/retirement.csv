@@ -1,0 +1,7 @@
+metric,value
+archived_members,1410
+all_hashes_match,True
+retired_build,.build/u-scheduler-storage-20261015
+removed_bytes,503623672
+retained_inputs,.build/u-scheduler-stores-20261015
+archive,results/u-scheduler-storage-20261015/final-build.tar.gz
