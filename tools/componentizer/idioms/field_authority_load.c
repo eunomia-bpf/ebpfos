@@ -133,6 +133,12 @@ int ebpfos_field_authority_prepare(const struct btf *types,
 
 	if (!authority || !opts)
 		return -EINVAL;
+	/* A handler can receive options allocated by an older linked libbpf.
+	 * Never write beyond that object or silently omit component authority.
+	 */
+	if (opts->sz < offsetof(struct bpf_prog_load_opts, ebpfos_field_access_cnt) +
+		       sizeof(opts->ebpfos_field_access_cnt))
+		return -EOPNOTSUPP;
 	rc = ebpfos_bind_field_authority(types,
 		opts->func_info, opts->func_info_cnt, opts->func_info_rec_size,
 		authority->writes, authority->count, authority->bound,

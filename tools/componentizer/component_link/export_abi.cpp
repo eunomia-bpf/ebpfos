@@ -1,30 +1,42 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Export selected, internally optimized functions through the source C ABI.
-// The implementation and its existing calls retain their calling convention.
+// The default keeps the implementation's convention; --inline-entry emits
+// one C body and updates its existing direct callers at compile time.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+#include <fstream>
+#include <set>
 #include <vector>
 using namespace llvm;
 int main(int argc,char **argv)
 {
- if(argc!=3){errs()<<"usage: export-abi INPUT.bc OUTPUT.bc\n";return 2;}
+ bool direct=argc==5 && StringRef(argv[3])=="--inline-entry";
+ if(argc!=3 && !direct){errs()<<"usage: export-abi INPUT.bc OUTPUT.bc [--inline-entry MEMBERS]\n";return 2;}
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
+ std::set<std::string> selected;
+ if(direct){std::ifstream input(argv[4]);std::string name;while(std::getline(input,name))if(!name.empty())selected.insert(name);if(!input.eof()||selected.empty())return 1;}
  std::vector<Function *> exports;
- for(auto &function:*module)if(!function.isDeclaration() && !function.hasLocalLinkage() &&
-                               function.getCallingConv()!=CallingConv::C)exports.push_back(&function);
+ for(auto &function:*module)if(!function.isDeclaration() &&
+    (direct ? selected.count(function.getName().str()) &&
+      (function.getCallingConv()!=CallingConv::C || function.hasLocalLinkage() || function.hasHiddenVisibility() ||
+       (function.getSubprogram() && (function.getSubprogram()->isLocalToUnit() ||
+        function.getSubprogram()->getType()->getCC()==dwarf::DW_CC_nocall))) :
+      !function.hasLocalLinkage() && function.getCallingConv()!=CallingConv::C))exports.push_back(&function);
  // No approximation of a target-specific convention. The Fast convention
  // comes from LLVM's optimization of a fixed C source signature.
  for(auto *function:exports)
-  if(function->getCallingConv()!=CallingConv::Fast || function->isVarArg() || !function->getSubprogram()){
+  if((function->getCallingConv()!=CallingConv::Fast && !(direct&&function->getCallingConv()==CallingConv::C)) || function->isVarArg() || !function->getSubprogram()){
    errs()<<"unsupported public calling convention: "<<function->getName()<<'\n';return 1;
   }
  DIBuilder debug(*module,true);
@@ -32,8 +44,8 @@ int main(int argc,char **argv)
   std::string name=body->getName().str();auto linkage=body->getLinkage();auto visibility=body->getVisibility();
   body->setName(name+".implementation");body->setLinkage(GlobalValue::InternalLinkage);
   body->setVisibility(GlobalValue::DefaultVisibility);
-  auto *entry=Function::Create(body->getFunctionType(),linkage,body->getAddressSpace(),name,module.get());
-  entry->setVisibility(visibility);entry->setCallingConv(CallingConv::C);
+  auto *entry=Function::Create(body->getFunctionType(),direct?GlobalValue::ExternalLinkage:linkage,body->getAddressSpace(),name,module.get());
+  entry->setVisibility(direct?GlobalValue::DefaultVisibility:visibility);entry->setCallingConv(CallingConv::C);
   entry->setAttributes(body->getAttributes());entry->setSection(body->getSection());
   auto *source=body->getSubprogram();
   // LLVM marks an internally specialized C body DW_CC_nocall. This public
@@ -76,6 +88,20 @@ int main(int argc,char **argv)
   auto *call=builder.CreateCall(body,arguments);call->setCallingConv(body->getCallingConv());
   call->setAttributes(body->getAttributes());
   if(body->getReturnType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(call);
+  if(direct){
+   // All source formals, attributes and computations stay unchanged. Existing
+   // calls use this C export; inline its original implementation only here,
+   // leaving one real body and no runtime adapter or duplicate private copy.
+   body->replaceAllUsesWith(entry);call->setCalledFunction(body);
+   for(auto &function:*module)for(auto &instruction:instructions(function))
+    if(auto *site=dyn_cast<CallBase>(&instruction);site &&
+       site->getCalledOperand()->stripPointerCasts()==entry)site->setCallingConv(CallingConv::C);
+   InlineFunctionInfo info;
+   if(!InlineFunction(*call,info).isSuccess() || !body->use_empty()){
+    errs()<<"cannot inline C export: "<<name<<'\n';return 1;
+   }
+   body->eraseFromParent();
+  }
  }
  debug.finalize();
  if(verifyModule(*module,&errs()))return 1;

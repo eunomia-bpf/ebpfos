@@ -1,0 +1,16 @@
+pair,arm,controller_rc,first_load,second_load,functions_active_together,clock_before,clock_after,kernel_fault
+paired-04,native,0,,,0,tsc,tsc,False
+paired-04,compiled,5,-13,-13,0,tsc,tsc,False
+paired-04,failure,5,-13,-13,0,tsc,tsc,False
+paired-05,native,0,,,0,tsc,tsc,False
+paired-05,compiled,5,-22,-22,0,tsc,tsc,False
+paired-05,failure,5,-22,-22,0,tsc,tsc,False
+paired-06,native,0,,,0,tsc,tsc,False
+paired-06,compiled,5,-13,-13,0,tsc,tsc,False
+paired-06,failure,5,-13,-13,0,tsc,tsc,False
+diagnostic-07,compiled,5,-13,-13,0,tsc,tsc,False
+paired-07,native,0,,,0,tsc,tsc,False
+paired-07,compiled,7,0,0,0,tsc,tsc,False
+paired-07,failure,7,0,0,0,tsc,tsc,False
+old-sdk,compiled,5,-95,-95,0,tsc,tsc,False
+diagnostic-08,compiled,8,0,0,0,tsc,tsc,False

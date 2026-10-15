@@ -1,0 +1,11 @@
+function,mode,native_inputs,expected_native_inputs,source_body_equal,executed
+plain,prediction,1,1,True,False
+plain,published,0,0,True,False
+untrusted,prediction,1,1,True,False
+untrusted,published,1,1,True,False
+trusted,prediction,1,1,True,False
+trusted,published,1,1,True,False
+optional,prediction,1,1,True,False
+optional,published,1,1,True,False
+bytes,prediction,0,0,True,False
+bytes,published,0,0,True,False

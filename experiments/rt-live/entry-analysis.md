@@ -37,7 +37,11 @@ python3 experiments/rt-live/entry_extract.py \
 The existing LLVM static link retains all 135 originals and 17 support bodies.
 All 135 originals and 14 global support bodies independently check in each
 complete KVM load, at 15,517 processed instructions under the unchanged
-1,000,000 limit. All 842 source-write declarations reach the verifier. U's
+1,000,000 limit. The compiler input contains 842 source-write declarations.
+The [compiler-frontier follow-up](frontier-analysis.md) identifies an older
+linked libbpf that does not forward that extension; the earlier assertion that
+all 842 reach the verifier is withdrawn. Admission/execution observations
+remain separate from authority-table transport. U's
 lowering binds real Linux globals and per-CPU objects; mutable Linux state is
 not copied into private maps. Source bodies and guards remain unchanged.
 

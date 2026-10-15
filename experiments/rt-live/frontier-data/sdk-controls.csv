@@ -1,0 +1,4 @@
+case,load_rc,source_load,passed
+old_sdk_options_refuse,-95,False,True
+matching_sdk_first_copy,0,True,True
+matching_sdk_second_copy,0,True,True

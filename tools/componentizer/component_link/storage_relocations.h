@@ -60,6 +60,38 @@ struct Relocations {
   return a == old.storageDeclTags.end() ? b == next.storageDeclTags.end()
       : b != next.storageDeclTags.end() && a->second == b->second;
  }
+ // When duplicate record views are not allocations, their existing native
+ // interfaces can identify the view. Require consistent endpoints through
+ // unchanged prototypes; never choose by record order or layout alone.
+ unsigned interfaceRoot(unsigned id) {
+  unsigned result = 0;
+  for (unsigned i = 1; i <= delta; ++i) {
+   auto *function = old.type(i);
+   if (!function || !btf_is_func(function)) continue;
+   auto *before = old.type(function->type);
+   if (!before || !btf_is_func_proto(before)) continue;
+   auto functions = next.find(BTF_KIND_FUNC, old.name(i));
+   if (functions.size() != 1 || !sameTags(i, functions[0])) continue;
+   auto *after = next.type(next.type(functions[0])->type);
+   if (!after || !btf_is_func_proto(after) ||
+       !equal(function->type, next.type(functions[0])->type)) continue;
+   for (unsigned argument = 0; argument <= btf_vlen(before); ++argument) {
+    unsigned a = argument ? btf_params(before)[argument - 1].type : before->type;
+    unsigned b = argument ? btf_params(after)[argument - 1].type : after->type;
+    for (unsigned depth = 0; a && b && depth < 64; ++depth) {
+     if (a == id) {
+      if (!equal(id, b) || (result && result != b)) return 0;
+      result = b; break;
+     }
+     auto *x = old.type(a), *y = next.type(b);
+     if (!x || !y || btf_kind(x) != btf_kind(y) ||
+         !(btf_is_ptr(x) || btf_is_mod(x) || btf_is_typedef(x))) break;
+     a = x->type; b = y->type;
+    }
+   }
+  }
+  return result;
+ }
  unsigned type(unsigned id) {
   if (auto known = resolved.find(id); known != resolved.end()) return known->second;
   auto *source = old.type(id);
@@ -73,11 +105,18 @@ struct Relocations {
   // real VAR name and complete C storage layout supply identity across images.
   // Ignore no source field, qualifier or declaration tag at that boundary.
   unsigned value = ebpfos::native_set::globalStorageValue(old.data, id);
-  if (value) {
+  // Native VAR views can retain an ordinary record name (for example a
+  // task allocation), not just the generated scalar/array wrapper spelling.
+  // Several equal layouts do not identify which allocation owns the fields.
+  // Resolve these roots through the existing named VAR before comparing the
+  // full storage layout and contracts. Referenced symbols bind separately.
+  bool allocationRoot = false;
+  if (value || btf_is_struct(source) || btf_is_union(source)) {
    bool allocated = false;
    for (unsigned variable = 1; variable <= delta; ++variable) {
     auto *record = old.type(variable);
     if (!record || !btf_is_var(record) || record->type != id) continue;
+    allocationRoot = true;
     auto name = old.name(variable);
     if (name.empty() || btf_var(record)->linkage == BTF_VAR_GLOBAL_EXTERN ||
         old.find(BTF_KIND_VAR, name).size() != 1) return 0;
@@ -90,15 +129,22 @@ struct Relocations {
     auto *target = next.type(variables[0]);
     if (btf_var(record)->linkage != btf_var(target)->linkage ||
         !sameTags(variable, variables[0]) || !sameTags(id, target->type)) return 0;
-    unsigned targetValue = ebpfos::native_set::globalStorageValue(next.data, target->type);
-    if (!targetValue || !equal(value, targetValue) ||
+    unsigned targetValue = value ? ebpfos::native_set::globalStorageValue(next.data, target->type) : target->type;
+    if (!targetValue || !equal(value ? value : id, targetValue) ||
         source->size != next.type(target->type)->size || !accept(target->type)) return 0;
     allocated = true;
    }
-   if (!allocated) return 0;
-  } else {
+   if ((value || allocationRoot) && !allocated) return 0;
+  }
+  if (!value && !allocationRoot) {
+   std::vector<unsigned> candidates;
    for (unsigned candidate : next.find(btf_kind(source), old.name(id))) {
-    if (equal(id, candidate) && !accept(candidate)) return 0;
+    if (equal(id, candidate)) candidates.push_back(candidate);
+   }
+   if (candidates.size() == 1) result = candidates[0];
+   else if (candidates.size() > 1) {
+    unsigned endpoint = interfaceRoot(id);
+    if (std::find(candidates.begin(), candidates.end(), endpoint) != candidates.end()) result = endpoint;
    }
   }
   if (result) resolved[id] = result;

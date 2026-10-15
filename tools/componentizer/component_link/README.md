@@ -14,6 +14,14 @@ source formal types and annotations in the new export's argument descriptions,
 so the existing memory-contract pass can check its complete forwarding graph.
 It introduces no nonnull/trusted annotation or optimizer assumption. The
 compiled-import check still requires matching LLVM ABI and logical source types.
+For a linked component, `export-abi INPUT.bc OUTPUT.bc --inline-entry MEMBERS`
+uses a generated member list, emits one C body per selected entry and updates
+its existing direct callers at compile time. Selected exports also lose hidden
+visibility so libbpf retains independent global verification. LLVM inlines the original body
+into that export and removes the private copy; this adds no runtime adapter.
+Unsupported conventions still refuse. `component.py --c-export TOOL` runs this
+before publication contracts, retaining the compiler's checked loop gates.
+
 [Allocator KVM evidence](../../../experiments/rt-component-runtime/pcpu-analysis.md)
 includes the missing-argument-description rejection and its repair.
 

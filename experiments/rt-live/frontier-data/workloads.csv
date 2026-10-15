@@ -1,0 +1,10 @@
+pair,arm,controller_rc,completed_busybox_blocks,clock_before,clock_after,kernel_fault,source_active,completed_source_summary,errors,expected_injected_failure
+paired,native,0,54,tsc,tsc,False,0,True,0,False
+paired,compiled,5,0,tsc,tsc,False,0,False,,False
+paired,failure,5,0,tsc,tsc,False,0,False,,False
+paired-02,native,0,51,tsc,tsc,False,0,True,0,False
+paired-02,compiled,5,0,tsc,tsc,False,0,False,,False
+paired-02,failure,5,0,tsc,tsc,False,0,False,,False
+paired-03,native,0,53,tsc,tsc,False,0,True,0,False
+paired-03,compiled,5,0,tsc,tsc,False,0,False,,False
+paired-03,failure,5,0,tsc,tsc,False,0,False,,False

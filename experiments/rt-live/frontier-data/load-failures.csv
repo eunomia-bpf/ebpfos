@@ -1,0 +1,13 @@
+pair,arm,version,load_errno,processed_instructions,instruction_limit,reason,active_together
+paired,compiled,first,-2,,,missing scheduler body: set_task_max_allowed_capacity,0
+paired,compiled,second,-2,,,missing scheduler body: set_task_max_allowed_capacity,0
+paired,failure,first,-2,,,missing scheduler body: set_task_max_allowed_capacity,0
+paired,failure,second,-2,,,missing scheduler body: set_task_max_allowed_capacity,0
+paired-02,compiled,first,-13,332,1000000,pointer store: field authority missing for func#58 type=41519 off=149416 size=8,0
+paired-02,compiled,second,-13,332,1000000,pointer store: field authority missing for func#58 type=41519 off=149416 size=8,0
+paired-02,failure,first,-13,332,1000000,pointer store: field authority missing for func#58 type=41519 off=149416 size=8,0
+paired-02,failure,second,-13,332,1000000,pointer store: field authority missing for func#58 type=41519 off=149416 size=8,0
+paired-03,compiled,first,-22,308,1000000,arg#0 fixed memory cannot erase typed write authority,0
+paired-03,compiled,second,-22,308,1000000,arg#0 fixed memory cannot erase typed write authority,0
+paired-03,failure,first,-22,308,1000000,arg#0 fixed memory cannot erase typed write authority,0
+paired-03,failure,second,-22,308,1000000,arg#0 fixed memory cannot erase typed write authority,0

@@ -1,0 +1,8 @@
+role,path,bytes,sha256
+native_image,.build/rt-scheduler-frontier-20261015-07/image-03/vmlinux,72176976,55e9ef4881485ab7c979c25e95579045aeaea7da3798d97b500f9b0c8fe68d86
+boot_image,.build/rt-scheduler-frontier-20261015-07/image-03/arch/x86/boot/bzImage,3372032,3f0f2bf272c2f874e10adae5583ce08a3684ba88e0283554b94c5d2fc7112472
+component,.build/rt-scheduler-frontier-20261015-07/component-07/component.o,12691672,8df2523cf15e1f8b54eeaf62fa0661690063fb29129a98d5ce1cb34b5f5ce8f5
+authority_table,.build/rt-scheduler-frontier-20261015-07/component-07/fields.tsv,23394,45b854b49577e520f1a83ce3b607346217ccfdbe40fe93f17408c01fd07dd807
+controller,.build/rt-scheduler-frontier-20261015-07/paired-03/compiled/compiled-guest/fs/controller,6880472,475a9265f3245583743d442e421ccf3edd051cd5af80258b7493623329833dcb
+manager,.build/rt-scheduler-frontier-20261015-07/paired-03/compiled/compiled-guest/fs/manager.o,14144,777ffe9270288f5f765853906c8c5e67109f8a55bdd972e06100384461cd9d28
+observer,.build/rt-scheduler-frontier-20261015-07/paired-03/compiled/compiled-guest/fs/observer.o,27144,baa30ea5443403ee524dc237edb5096d0b2d9ef7e233f697a98d3e6e76fe60de

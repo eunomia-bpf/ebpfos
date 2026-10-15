@@ -21,7 +21,14 @@
 #include "function_entries_observe.h"
 #include "../../tools/componentizer/idioms/field_authority.h"
 struct Fields{const btf *types;ebpfos_field_authority *authority;};
-static int fields(bpf_program*,bpf_prog_load_opts *options,long cookie){auto &f=*reinterpret_cast<Fields*>(cookie);options->prog_flags&=~BPF_F_SLEEPABLE;return ebpfos_field_authority_prepare(f.types,options,f.authority);}
+static int fields(bpf_program*,bpf_prog_load_opts *options,long cookie){
+ auto &f=*reinterpret_cast<Fields*>(cookie);options->prog_flags&=~BPF_F_SLEEPABLE;
+ int rc=ebpfos_field_authority_prepare(f.types,options,f.authority);
+ fprintf(stderr,"field-authority rc=%d functions=%u records=%u\n",rc,options->func_info_cnt,rc?0:options->ebpfos_field_access_cnt);
+ std::ofstream out("/output/field-authority.csv",std::ios::app);
+ for(unsigned i=0;!rc&&i<options->ebpfos_field_access_cnt;++i){auto &row=options->ebpfos_field_accesses[i];out<<row.func_info_idx<<','<<row.btf_id<<','<<row.offset<<','<<row.size<<'\n';}
+ return rc;
+}
 struct Loaded{bpf_object *object=nullptr;int fd=-1;};
 static std::vector<char> verifier(16<<20);
 static Loaded open(const char *path,const char *target,Fields *f,const std::string &label){
@@ -43,9 +50,12 @@ static void exports(Loaded &loaded,const char *label,std::ofstream &out){
  std::vector<bpf_func_info> functions(counts.nr_func_info);
  std::vector<__u64> addresses(counts.nr_jited_ksyms);
  std::vector<unsigned> lengths(counts.nr_jited_func_lens);
+ std::vector<char> instructions(counts.xlated_prog_len);
  bpf_prog_info info{};info.nr_func_info=functions.size();info.func_info=(__u64)functions.data();info.func_info_rec_size=sizeof(bpf_func_info);
  info.nr_jited_ksyms=addresses.size();info.jited_ksyms=(__u64)addresses.data();info.nr_jited_func_lens=lengths.size();info.jited_func_lens=(__u64)lengths.data();size=sizeof(info);
+ info.xlated_prog_len=instructions.size();info.xlated_prog_insns=(__u64)instructions.data();
  if(bpf_obj_get_info_by_fd(loaded.fd,&info,&size))return;
+ std::ofstream("/output/"+std::string(label)+".xlated",std::ios::binary).write(instructions.data(),std::min(size_t(info.xlated_prog_len),instructions.size()));
  for(unsigned i=0;i<functions.size()&&i<addresses.size()&&i<lengths.size();++i){
   auto *type=btf__type_by_id(bpf_object__btf(loaded.object),functions[i].type_id);
   if(type)resolved[{unsigned(atoi(label)),btf__name_by_offset(bpf_object__btf(loaded.object),type->name_off)}]=addresses[i];
@@ -121,7 +131,7 @@ int main(int argc,char **argv){
   for(unsigned i=0;i<cells->size();++i){auto *row=(*cells)[i].getAsObject();r.entries[i].native_function=*row->getInteger("native_btf_id");r.entries[i].compiled_function=btf__find_by_name_kind(bpf_object__btf(first.object),names[i].c_str(),BTF_KIND_FUNC);}
   // Failed preparation must leave the entire original set untouched.
   auto last=r.count-1;auto saved=r.entries[last].compiled_function;r.entries[last].compiled_function=0;
-  int bad=request(manager,r,journal,"invalid-function");if(bad!=-91)return 7;r.entries[last].compiled_function=saved;
+  int bad=request(manager,r,journal,"invalid-function");if(bad>=0||r.state!=-1||r.descriptor>=0)return 7;r.entries[last].compiled_function=saved;
   if(request(manager,r,journal,"open")){
    auto original=r;std::vector<ebpfos_function_entry> accepted;std::vector<std::string> acceptedNames;
    for(unsigned i=0;i<cells->size();++i){r=original;r.count=1;r.entries[0]=original.entries[i];r.operation=0;

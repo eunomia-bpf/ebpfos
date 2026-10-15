@@ -1,0 +1,7 @@
+pair,arm,version,originals_checked,support_checked,processed,limit,load_rc
+paired-07,compiled,first,108,17,5902,1000000,0
+paired-07,compiled,second,108,17,5902,1000000,0
+paired-07,failure,first,108,17,5902,1000000,0
+paired-07,failure,second,108,17,5902,1000000,0
+diagnostic-08,compiled,first,108,17,5902,1000000,0
+diagnostic-08,compiled,second,108,17,5902,1000000,0

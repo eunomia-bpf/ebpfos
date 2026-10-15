@@ -6,6 +6,9 @@
 #define main field_relocate_main
 #include "field_relocate.cpp"
 #undef main
+#define main library_audit_main
+#include "library_audit.cpp"
+#undef main
 #include <llvm/AsmParser/Parser.h>
 #include <filesystem>
 #include <fstream>
@@ -45,6 +48,11 @@ std::unique_ptr<Module> source(LLVMContext &context,Fixture f,const std::string 
  if(mode=="escape")text+=" %integer = ptrtoint ptr %base to i64\n";
  text+=" ret i64 %value\n}\n!0 = !{i32 "+std::to_string(f.variable)+", i32 "+std::to_string(f.root)+"}\n!1 = !{i32 64}\n!2 = !{i64 "+std::to_string(f.root)+", i64 0}\n!3 = !{i64 "+std::to_string(f.root)+", i64 "+(mode=="wrong_gep"?"24":"16")+"}\n!4 = !{!\"native_tick\", !\"native_tick\", i32 "+std::to_string(f.native)+", i32 "+std::to_string(f.nativePrototype)+"}\n!5 = !{i64 "+std::to_string(f.root)+", i64 16, i64 "+std::to_string(f.word)+"}\n";
  SMDiagnostic error;auto m=parseAssemblyString(text,error,context);
+ if(mode=="unknown_pointee" || mode=="invalid_pointee")
+  for(auto &instruction:instructions(*m->getFunction("body")))if(isa<LoadInst>(instruction)){
+   instruction.setMetadata("ebpfos.btf.pointee",MDNode::get(context,
+       {constant(context,64,mode=="unknown_pointee"?0:999999),constant(context,64,0)}));break;
+  }
  if(!m){error.print("control",errs());throw std::runtime_error("invalid fixture");}
  auto *body=m->getFunction("body");Instruction *where=body->getEntryBlock().getTerminator();
  auto payload=(uint64_t(f.operation)<<24)|16;
@@ -83,6 +91,10 @@ int main(int argc,char **argv) {
    for(auto &fn:*m)for(auto &i:instructions(fn))after.push_back(i.getOpcode());
    structure=opcodes==after;success=structure;
    for(auto &i:instructions(*m->getFunction("body"))) {
+    if(mode=="unknown_pointee" && isa<LoadInst>(i)){
+     auto *marker=i.getMetadata("ebpfos.btf.pointee");
+     success &= marker && marker->getNumOperands()==2 && number(marker->getOperand(0))==0 && number(marker->getOperand(1))==0;
+    }
     if(auto *gep=dyn_cast<GetElementPtrInst>(&i))success &= cast<ConstantInt>(gep->getOperand(1))->equalsInt(shape.displacement);
     if(auto *call=dyn_cast<CallInst>(&i);call && call->isInlineAsm()) {
      success &= call->getFnAttr("ebpfos.koperation.func").getValueAsString()==std::to_string(target.operation);
@@ -93,6 +105,8 @@ int main(int argc,char **argv) {
   bool pass=success==expected;failures+=!pass;csv<<label<<','<<expected<<','<<success<<','<<structure<<','<<pass<<'\n';
  };
  check("same_image",{},"",true);
+ check("unknown_pointee_stays_unknown",{},"unknown_pointee",true);
+ check("invalid_nonzero_pointee",{},"invalid_pointee",false);
  check("moved_allocation_and_ids",{32,80,3},"",true);
  check("missing_gep_coordinate",{32,80,3},"no_coordinate",true);
  check("different_allocation",{32,80,3,true},"",false);
@@ -104,6 +118,62 @@ int main(int argc,char **argv) {
  check("inexact_source_gep",{32,80,3},"wrong_gep",false);
  check("descriptor_bytes_disagree",{32,80,3},"wrong_descriptor",false);
  check("root_extent_disagrees",{32,80,3},"wrong_root",false);
+ // Several native allocation views can have the same ordinary C record
+ // name and layout. Only the corresponding VAR supplies the field owner.
+ for (std::string mode : {"same_allocation", "changed_layout", "changed_contract",
+                          "missing_allocation", "duplicate_variable", "conflicting_owners"}) {
+  auto make=[&](const std::string &path,bool next){
+   btf *types=btf__new_empty();unsigned word=btf__add_int(types,"u64",8,0);
+   unsigned first=btf__add_struct(types,"native_record",16);btf__add_field(types,"value",word,0,0);
+   unsigned chosen=first;
+   if(next){
+    chosen=btf__add_struct(types,"native_record",mode=="changed_layout"?24:16);
+    btf__add_field(types,"value",word,0,0);
+    if(mode=="changed_contract")btf__add_decl_tag(types,"preserve-owner-contract",chosen,0);
+   }
+   btf__add_var(types,next&&mode=="missing_allocation"?"unrelated":"allocation",BTF_VAR_GLOBAL_ALLOCATED,chosen);
+   if(next&&mode=="duplicate_variable")btf__add_var(types,"allocation",BTF_VAR_GLOBAL_ALLOCATED,first);
+   if(mode=="conflicting_owners")btf__add_var(types,"other",BTF_VAR_GLOBAL_ALLOCATED,first);
+   __u32 size;auto *data=btf__raw_data(types,&size);std::ofstream out(path,std::ios::binary);out.write((const char*)data,size);out.close();btf__free(types);
+   return std::pair<unsigned,unsigned>{first,chosen};
+  };
+  auto before=make(a,false),after=make(b,true);ebpfos::BTF old(a.c_str()),next(b.c_str());
+  unsigned shift=btf__add_btf(old.data,next.data)-1;
+  for(auto &[id,tags]:next.storageDeclTags)old.storageDeclTags[id+shift]=tags;
+  Relocations types(old,next,shift);unsigned result=types.type(before.first);
+  bool expected=mode=="same_allocation",success=result==after.second;
+  bool pass=expected?success:result==0;failures+=!pass;
+  csv<<"record_var_"<<mode<<','<<expected<<','<<success<<",1,"<<pass<<'\n';
+ }
+ for (std::string mode : {"same_interface", "pointer_interface", "changed_arity", "changed_qualifier", "changed_interface_contract",
+                          "missing_interface", "conflicting_interfaces"}) {
+  auto make=[&](const std::string &path,bool next){
+   btf *types=btf__new_empty();unsigned word=btf__add_int(types,"u64",8,0);
+   unsigned first=btf__add_struct(types,"interface_record",16);btf__add_field(types,"value",word,0,0);
+   unsigned chosen=first;
+   if(next){chosen=btf__add_struct(types,"interface_record",16);btf__add_field(types,"value",word,0,0);}
+   auto function=[&](const char *name,unsigned record){
+    if(next&&mode=="changed_qualifier")record=btf__add_const(types,record);
+    unsigned pointer=btf__add_ptr(types,record),proto=btf__add_func_proto(types,word);
+    btf__add_func_param(types,"object",pointer);
+    if(next&&mode=="changed_arity")btf__add_func_param(types,"extra",word);
+    unsigned fn=btf__add_func(types,name,BTF_FUNC_GLOBAL,proto);
+    if(next&&mode=="changed_interface_contract")btf__add_decl_tag(types,"source-context-contract",fn,0);
+    return pointer;
+   };
+   unsigned pointer=function(next&&mode=="missing_interface"?"unrelated":"native_api",chosen);
+   if(next&&mode=="pointer_interface")btf__add_ptr(types,first);
+   if(mode=="conflicting_interfaces")function("other_api",first);
+   __u32 size;auto *data=btf__raw_data(types,&size);std::ofstream out(path,std::ios::binary);out.write((const char*)data,size);out.close();btf__free(types);
+   return mode=="pointer_interface"?std::pair<unsigned,unsigned>{pointer,pointer}:std::pair<unsigned,unsigned>{first,chosen};
+  };
+  auto before=make(a,false),after=make(b,true);ebpfos::BTF old(a.c_str()),next(b.c_str());
+  unsigned shift=btf__add_btf(old.data,next.data)-1;
+  Relocations types(old,next,shift);unsigned result=types.type(before.first);
+  bool expected=mode=="same_interface"||mode=="pointer_interface",success=result==after.second;
+  bool pass=expected?success:result==0;failures+=!pass;
+  csv<<"record_interface_"<<mode<<','<<expected<<','<<success<<",1,"<<pass<<'\n';
+ }
  // A refused suffix must not leave a newly created IR or authority prefix.
  {
   auto f=fixture(a,{});fixture(b,{32,80,3});LLVMContext context;auto m=source(context,f,"escape");
@@ -118,6 +188,28 @@ int main(int argc,char **argv) {
   args={"field-relocate",a,b,fields,table,mapping,"--percpu-symbols"};argv.clear();for(auto &arg:args)argv.push_back(arg.data());
   pass=field_relocate_main(argv.size(),argv.data())==6 && !std::filesystem::exists(table) && !std::filesystem::exists(mapping);
   failures+=!pass;csv<<"refused_table_suffix_has_no_outputs,0,0,0,"<<pass<<'\n';
+ }
+ // An ordinary BPF asm statement has no native ID. A marked malformed
+ // descriptor must still fail the same native binding audit.
+ for(unsigned mode:{0u,1u,2u,3u}){
+  fixture(a,{});LLVMContext context;SMDiagnostic error;
+  auto module=parseAssemblyString("define void @candidate() { entry: br label %latch\n latch: br label %done\n done: ret void }",error,context);
+  auto *fn=module->getFunction("candidate");auto *entry=&fn->getEntryBlock(),*latch=entry->getSingleSuccessor();
+  auto *done=latch->getSingleSuccessor();entry->getTerminator()->eraseFromParent();IRBuilder<> builder(entry);
+  CallBase *call;
+  if(mode==3){
+   auto *missing=Function::Create(FunctionType::get(builder.getVoidTy(),false),GlobalValue::ExternalLinkage,"missing",*module);
+   call=builder.CreateCall(missing);
+  }
+  else if(mode==2)call=builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"r0 = r0","~{memory}",true));
+  else call=builder.CreateCallBr(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),ebpfos::CheckedLoopBackedges::assembly,"!i",true),latch,{done},{});
+  if(mode>=2)builder.CreateBr(latch);
+  if(mode==1)call->setMetadata("ebpfos.koperation.func",MDNode::get(context,constant(context,32,0)));
+  std::string input=std::string(directory)+"/audit.bc";std::error_code ec;
+  {raw_fd_ostream stream(input,ec);WriteBitcodeToFile(*module,stream);}
+  std::vector<std::string> args{"library-audit",input,a};std::vector<char*> argv;for(auto &arg:args)argv.push_back(arg.data());
+  int rc=library_audit_main(argv.size(),argv.data());bool pass=rc==(mode?5:0);failures+=!pass;
+  csv<<(mode==3?"missing_compiled_body_refuses":mode==2?"unknown_assembly_refuses":mode==1?"marked_invalid_descriptor_refuses":"stock_loop_branch_has_no_native_binding")<<','<<(mode==0)<<','<<(rc==0)<<",1,"<<pass<<'\n';
  }
  csv.close();std::filesystem::remove_all(directory);return failures?1:0;
 }

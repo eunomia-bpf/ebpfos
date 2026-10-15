@@ -46,5 +46,17 @@ no type comparison or field authority is relaxed.
 
 The [scheduler priority-loop timing prototype](../../experiments/proto/sched-priority-loop-cost/analysis.md) exposes a false aggregate gate on October15. Inlining the generated source step into its callback removes the unused generated function, so841 entries apply from the unchanged842-row authority table. All135 original functions still check normally, including their source writes; the fixture aborts only after successful verification because it insists on842 live rows. Remove that literal count condition while retaining authority preparation before load and the verifier's per-function checks. The early admitted object has zero source calls; the repaired fixture supplies the measured comparisons. Table totals describe the emitted function population and do not grant or prove authority.
 
+The October15 [RT compiler-frontier scheduler run](../../experiments/rt-live/frontier-analysis.md)
+finds seven own-admitted roots reaching missing scheduler bodies. Its generated
+closed selection retains the refusals instead of adding native fallback.
+A complete write table still cannot make a static BTF function independently
+global, or permit a writable byte-memory parameter to erase a typed runqueue's
+field authority. The final bound rows expose an older linked libbpf that
+silently omits authority transport; preserve source/compiler refusals and
+transport failures separately. Actual KVM refusals stay visible; grouping and register
+ABI compatibility grant neither contract. Duplicate equal record views need
+an existing allocation or consistent native interface endpoint in addition to
+complete storage-layout equality.
+
 
 The [scheduler argument readback/CSVs](../../experiments/sc-static-calls/SCHED-ARGUMENT-READBACK-20261015.md) compares all four WK183356 fixed-memory own-loss pairs: original code bytes and normalized ELF relocations agree, while their generated callers differ. A changed whole-object hash alone did not locate a changed original computation. The typed kernel input cannot be downgraded to byte memory to erase its field authority. Existing inference also sees two2944-byte52-field `rq` records whose complete native graphs differ; three nominal pointer candidates do not match the complete source graph. Sizes, record names and module grouping cannot choose that interface. This additional missing proof is not isolated as the sole reason for inference0. Five terminal probes introduce no repair, admission or verifier change. WK retired its live unit files during initial preparation; recover SHA-checked terminal inputs from its retained ZIP rather than treating missing live files or diagnostic crashes as compiler failures.

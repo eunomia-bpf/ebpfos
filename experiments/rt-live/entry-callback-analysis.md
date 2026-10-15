@@ -39,8 +39,11 @@ The previous source object, authority table, compiled manager, controller and
 observer binaries are restored unchanged from the verified RT archive.
 No source adapter, function-specific configuration or invocation instruction
 is added. Both full objects check all 135 originals and 14 support globals at
-15,517 processed instructions, with all 842 write declarations and the
-unchanged 1,000,000 limit. Real Linux globals and per-CPU storage remain bound.
+15,517 processed instructions under the unchanged 1,000,000 limit. The
+compiler table contains 842 write declarations; the [compiler-frontier
+follow-up](frontier-analysis.md) finds the restored controller's older libbpf
+does not forward that extension. A claim that these rows reached the verifier
+is withdrawn; the observed load/activation/workload counts remain actual. Real Linux globals and per-CPU storage remain bound.
 
 Of 111 live entry candidates, only `get_avenrun` still refuses cold preparation:
 its scalar-pointer interface does not establish the compiled three-element

@@ -1,0 +1,6 @@
+control,host_state_return_rows,passed,kvm_execution
+default-wrapper,33,True,False
+direct-export,33,True,False
+existing-caller,33,True,False
+hidden_C_export_visible,0,True,False
+unsupported_convention_refuses,0,True,False

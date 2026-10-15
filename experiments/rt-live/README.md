@@ -147,3 +147,18 @@ Every original retains a verdict; `sampling.csv` includes omissions and
 unmatched events from both arms. Differential mismatches are written to the
 extracts before the command exits 3. These observations retain the protocol's
 documented drain, retirement and stateful-oracle limits.
+
+The [scheduler compiler-frontier run](frontier-analysis.md) uses generated WK
+source selections with `component.py --largest-closed`. Missing compiled
+callees and their dependent roots are reported before the remaining set is
+relinked; no inside-scheduler native fallback is created. `--c-export TOOL`
+emits one C body per entry before publication contracts, without a runtime
+adapter. `--live-entries-only` additionally closes the selection over native
+register-ABI and text-site refusals. These are preparation filters; actual
+whole-object verifier admission and joint activation remain separate results.
+
+With C exports, the load driver uses `--published-contracts`: it chooses
+argument producers from the final emitted contract instead of predicting a
+future typed contract from a native prototype. Private byte-memory load
+fixtures remain load-only; native entry preparation still checks the actual
+kernel caller contract before publication.

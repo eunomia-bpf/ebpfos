@@ -1,0 +1,17 @@
+metric,value
+last_verified_active_together,110
+new_requested_roots,178
+missing_dependency_roots,7
+closed_roots,171
+abi_or_site_refused_with_dependents,63
+live_entry_roots_loaded_together,108
+support_globals_checked,17
+processed_instructions,5902
+source_write_declarations,59
+new_active_together,0
+cold_context_refusals,108
+new_differential_functions_checked,0
+new_differential_functions_failed,unchecked
+new_compiled_timing_samples,0
+host_relocation_controls,33
+host_input_producer_controls,10

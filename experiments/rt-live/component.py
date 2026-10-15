@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Link a complete WK-admitted cohort; LLVM owns all IR transformations.
 
-This prepares one component, never an independently activated subset. Inputs
+This prepares one component. The optional largest closed selection reports
+every omitted root; its remaining entries still activate as one set. Inputs
 are retained typed source units from WK; there is no symbol-specific setup.
 """
 import argparse,csv,gzip,hashlib,io,json,os,subprocess
@@ -15,8 +16,11 @@ def main():
     for name in ['driver','elf_plugin','field_tool']:
         p.add_argument('--'+name.replace('_','-'),type=Path)
     p.add_argument('--publication-pass',type=Path)
+    p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
+    p.add_argument('--largest-closed',action='store_true',help='report and omit roots reaching missing compiled dependencies')
+    p.add_argument('--live-entries-only',action='store_true',help='also omit roots reaching a refused native entry ABI or text site')
     for name in ['image-link','source-btf','field-relocator']:
         p.add_argument('--'+name,type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
@@ -24,6 +28,8 @@ def main():
         p.error('image-link, source-btf and field-relocator are required together')
     if bool(a.entry_abi)!=bool(a.entry_sites) or (a.entry_abi and not a.driver):
         p.error('entry-abi and entry-sites require each other and the ELF driver')
+    if a.live_entries_only and not (a.largest_closed and a.entry_abi):
+        p.error('live-entries-only requires largest-closed and entry-abi')
     w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
     rows=json.loads(gzip.decompress(a.manifest.read_bytes()))
     if not rows or any(r['status']!='retained' for r in rows):
@@ -55,19 +61,63 @@ def main():
         # it refuses unbound state rather than creating independent copies.
         command('storage-'+str(row['id']),['opt-18','-load-pass-plugin='+str(a.storage_pass.resolve()),'-passes=ebpfos-native-kernel-globals,globaldce,verify',source,'-o',target])
         units.append(target)
-    command('link',['llvm-link-18',*units,'-o',w/'component.bc'])
-    library=w/'component.bc'
-    if a.publication_pass:
-        library=w/'component-contracts.bc'
-        command('publication-contracts',['opt-18','-load-pass-plugin='+str(a.publication_pass.resolve()),
-            '-passes=ebpfos-btf-publication-arguments,verify',w/'component.bc','-o',library])
-    command('bindings',[a.audit_tool.resolve(),library,a.btf.resolve()])
+    requested=list(rows);by_name={row['function']:unit for row,unit in zip(rows,units)};refused={};attempt=0
+    while True:
+        suffix='-'+str(attempt) if a.largest_closed else ''
+        linked=w/('component'+suffix+'.bc')
+        command('link'+suffix,['llvm-link-18',*[by_name[row['function']]for row in rows],'-o',linked])
+        library=linked
+        if a.c_export:
+            members=w/('members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
+            exported=w/('c-exports'+suffix+'.bc');library=w/('c-library'+suffix+'.bc')
+            command('c-exports'+suffix,[a.c_export.resolve(),linked,exported,'--inline-entry',members])
+            # Keep the compiler's checked loop gates intact. simplifycfg can
+            # merge their continuation blocks, defeating the structural audit.
+            command('c-library'+suffix,['opt-18','-passes=globaldce,verify',exported,'-o',library])
+        if a.publication_pass:
+            source=library
+            library=w/('component-contracts'+suffix+'.bc')
+            command('publication-contracts'+suffix,['opt-18','-load-pass-plugin='+str(a.publication_pass.resolve()),
+                '-passes=ebpfos-btf-publication-arguments,verify',source,'-o',library])
+        audit=command('bindings'+suffix,[a.audit_tool.resolve(),library,a.btf.resolve()],accepted=(0,5)if a.largest_closed else(0,))
+        if not a.largest_closed:break
+        verdict=json.loads(audit);failures=verdict.get('dependency_failures',[])
+        if verdict['binding_failures']:raise RuntimeError('instruction bindings refuse; no subset is emitted')
+        if not failures and a.live_entries_only:
+            members=w/('abi-members'+suffix);members.write_text(''.join(row['function']+'\n'for row in rows))
+            checked=w/('abi-selection'+suffix+'.json')
+            command('abi-selection'+suffix,[a.entry_abi.resolve(),library,a.btf.resolve(),members,checked],accepted=(0,6))
+            failures=[dict(function=row['function'],callee='',reason='native_entry_abi',status=row['status'])
+                for row in json.loads(checked.read_bytes())['functions']if row['status']!='compatible']
+            sites=json.loads(command('site-selection'+suffix,[a.entry_sites.resolve(),a.btf.resolve(),checked]))
+            failures.extend(dict(function=row['function'],callee='',reason='native_entry_site',status=row['status'])for row in sites['refused'])
+        if not failures:break
+        missing={row['function']for row in failures};graph={row['function']:set(row.get('internal_callees',[]))for row in verdict['functions']}
+        bad=set(missing)
+        while True:
+            extra={name for name,targets in graph.items()if targets&bad}-bad
+            if not extra:break
+            bad.update(extra)
+        omitted={row['function']for row in rows}&bad
+        if not omitted:raise RuntimeError('unresolved support has no removable root; no subset is emitted')
+        for name in sorted(omitted):
+            reached=set();todo=[name]
+            while todo:
+                current=todo.pop()
+                if current in reached:continue
+                reached.add(current);todo.extend(graph.get(current,set())-reached)
+            causes=[x for x in failures if x['function']in reached]
+            refused[name]=dict(function=name,status='native_entry_dependency'if any(x['reason'].startswith('native_entry_')for x in causes)else'missing_compiled_dependency',dependencies=causes)
+        rows=[row for row in rows if row['function']not in omitted]
+        (o/'closure-selection.json.gz').write_bytes(gzip.compress(json.dumps(dict(requested=len(requested),linked=len(rows),refused=list(refused.values()))).encode()))
+        if not rows:raise RuntimeError('no closed roots remain')
+        attempt+=1
     command('verify',['opt-18','-passes=verify',library,'-disable-output'])
     if any([a.driver,a.elf_plugin,a.field_tool]):
         if not all([a.driver,a.elf_plugin,a.field_tool]):
             p.error('driver, elf-plugin and field-tool are required together')
         entries=w/'entries';entries.write_text(''.join(r['function']+'\n' for r in rows))
-        command('driver',[a.driver.resolve(),'--input',library,'--entry-list',entries,'--btf',a.btf.resolve(),'--out',w/'load-component.bc'])
+        command('driver',[a.driver.resolve(),'--input',library,'--entry-list',entries,'--btf',a.btf.resolve(),'--out',w/'load-component.bc',*(['--published-contracts']if a.c_export else[])])
         command('elf-prepare',['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.elf_plugin.resolve()),'-passes=ebpfos-component-elf,verify',w/'load-component.bc','-o',w/'component-final.bc'])
         command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',w/'component-final.bc','-o',w/'component.o'])
         command('fields',[a.field_tool.resolve(),'--input',w/'component-final.bc','--btf',a.btf.resolve(),'--table',w/'scalar.tsv','--report',w/'writes.tsv','--load-table',w/'fields.tsv'])
@@ -104,6 +154,6 @@ def main():
         (o/'entry-sites.json.gz').write_bytes(gzip.compress(data))
 
     (o/'selection.json.gz').write_bytes(gzip.compress(json.dumps(rows).encode()))
-    print(json.dumps(dict(selected=len(rows),linked=len(rows),active_together=0,admitted=False)),flush=True)
+    print(json.dumps(dict(selected=len(requested),linked=len(rows),active_together=0,admitted=False)),flush=True)
 
 if __name__=='__main__':main()

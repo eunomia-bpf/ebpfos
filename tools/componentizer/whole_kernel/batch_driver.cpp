@@ -33,6 +33,7 @@ using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry"), Btf("btf");
 static cl::opt<std::string> EntryList("entry-list");
+static cl::opt<bool> PublishedContracts("published-contracts", cl::init(false));
 static cl::opt<bool> Inspect("inspect", cl::init(false));
 static cl::opt<bool> Names("source-names", cl::init(false));
 // A linked library and earlier diagnostic entries can already reference this
@@ -281,6 +282,10 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
       // Recheck the actual image's formal and full layout; optimization-only
       // attributes, nonzero addresses and byte-map shapes supply no object.
       if(!observed) {
+        // After publication lowering, only an explicit typed contract accepts
+        // a kernel object. An untagged global pointer is fixed byte memory;
+        // predicting a future nominal contract here erases field authority.
+        if(PublishedContracts)return std::nullopt;
         // A checked enclosing-memory window uses caller memory, not the
         // embedded member's smaller nominal allocation. The callee checks
         // the complete extent; explicit object contracts still take priority.

@@ -61,6 +61,9 @@ struct Link {
   }
  }
  unsigned targetType(unsigned id) {
+  // Zero is the existing unknown/void pointee marker, not an allocated
+  // storage type. Preserve that absence of provenance across image changes.
+  if (!id) return 0;
   if (cpu && id == before.type) return after.type;
   unsigned target = types.type(id);
   if (!target) throw std::runtime_error("unmatched source storage type " + std::to_string(id) + " " + old.name(id));
