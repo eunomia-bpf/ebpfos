@@ -1,7 +1,10 @@
 """A queued compiler rerun must preserve unpublished predecessor evidence."""
 import importlib.util
+import json
 from pathlib import Path
+import shutil
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -44,6 +47,49 @@ class FollowupPublication(unittest.TestCase):
                 module.wait_for_publication(dict(raw=str(raw),output=str(output)))
             sleep.assert_called_once_with(30)
             self.assertEqual(pushed.call_count,1)
+
+    def test_new_guest_image_survives_predecessor_build_retirement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            provider=root/'provider/image'
+            provider.mkdir(parents=True)
+            (provider/'bzImage').write_bytes(b'host path fixture; not a boot image')
+            old_build=root/'.build/wk-whole-kernel/previous'
+            old_build.mkdir(parents=True)
+            (old_build/'image').symlink_to(provider,target_is_directory=True)
+            raw=root/'results/previous'
+            raw.mkdir(parents=True)
+            for name in ['candidate-definition.json.gz','registry.json.gz',
+                         'registry.serial.log.gz','native-boundary.json.gz']:
+                (raw/name).write_bytes(b'host metadata fixture')
+            output=root/'docs/previous'
+            output.mkdir(parents=True)
+            (output/'counts.csv').write_text('module,compiled,own_body_admitted,closure_complete\n'
+                                           'kernel/sched,548,190,70\n')
+            recipes=root/'experiments/wk-module-cut'
+            recipes.mkdir(parents=True)
+            (recipes/'run.py').write_text('# host controller fixture; never executed\n')
+            publisher=root/'experiments/wk-busybox-open'
+            publisher.mkdir(parents=True)
+            (publisher/'publish_scoped.py').write_text(
+                'def retire_intermediates(*args, **kwargs):\n    return True\n')
+            status=root/'experiments/wk-whole-kernel/STATUS.md'
+            status.parent.mkdir(parents=True)
+            status.write_text('# Batch\nTarget **kernel/sched**: completed predecessor.\n')
+            state=dict(raw=str(raw),build=str(old_build),output=str(output),
+                       image=str(old_build/'image'),definition='native.def',
+                       image_sha256='host path fixture',source_reader='reader',
+                       provider_image=str(provider))
+            with patch.object(module,'ROOT',root), \
+                 patch.object(module.subprocess,'check_output',return_value=b'# frozen fixture\n'), \
+                 patch.object(module.subprocess,'Popen',return_value=SimpleNamespace(pid=12345)), \
+                 patch.object(module,'submit'):
+                module.launch(state,'committed fixture',{})
+            current=json.loads((root/'.build/wk-whole-kernel/scheduler-refresh-current.json').read_text())
+            shutil.rmtree(old_build)
+            self.assertEqual((Path(current['image'])/'bzImage').read_bytes(),
+                             b'host path fixture; not a boot image')
+            self.assertEqual(Path(current['image']).resolve(),provider)
 
 
 if __name__=='__main__':unittest.main()

@@ -53,7 +53,8 @@ def launch(state,revision,evidence):
     inputs=state.get('next_inputs',{})
     for filename in ['candidate-definition.json.gz','registry.json.gz','registry.serial.log.gz','native-boundary.json.gz']:
         (raw/filename).symlink_to(Path(inputs.get(filename,previous/filename)).resolve())
-    image=Path(inputs.get('image',state['image']));image_view=build/'image';image_view.symlink_to(image)
+    image=Path(inputs.get('image',state['image'])).resolve(strict=True)
+    image_view=build/'image';image_view.symlink_to(image)
     definition=inputs.get('definition',state['definition'])
     image_sha=inputs.get('image_sha256',state['image_sha256'])
     parent=ROOT/'.build/wk-whole-kernel'/(name+'-run.py')

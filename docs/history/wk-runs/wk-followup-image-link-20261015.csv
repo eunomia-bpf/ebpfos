@@ -1,0 +1,11 @@
+metric,value
+active_image_alias,/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T123955Z/image
+provider_image,/workspaces/repository/.build/u-scheduler-image-storage-20261015/image
+image_sha256,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d
+negative_control,old alias fails after predecessor removal
+positive_controls_passed,5
+canonical_inputs_copied,0
+compiler_calls,0
+kvm_calls,0
+old_waiting_watcher_pid,3238440
+watcher_reload,after code and evidence push; active compilers/guests unchanged
