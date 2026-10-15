@@ -114,3 +114,10 @@ For loops, try proven bounds and register-resident state first. Splitting or
 iteration budgets are only for cases without a provable bound; measure their
 per-call cost. PX2's may_goto observation is a prototype handoff, not evidence
 that an arbitrary scheduler loop or error path is equivalent or inexpensive.
+
+After `745ec0136` was pushed, all893 archived selected inputs, ELF objects,
+authority tables and key tools/image members matched their live hashes. The
+owned build was deleted; checked compiler intermediates were reduced while
+keeping inputs, final products and every command/KVM receipt.
+[Retirement](retirement.csv) records the removed bytes. Only shared tools and
+the exact new scheduler image inputs were carried into the next owned build.

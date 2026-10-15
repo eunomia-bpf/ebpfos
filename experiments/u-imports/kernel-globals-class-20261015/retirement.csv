@@ -1,0 +1,2 @@
+tree,build_bytes_removed,archive_members_verified,pushed_result,raw_intermediates_removed,raw_intermediate_bytes,retained
+.build/u-kernel-globals-class-20261015,449627400,893,745ec0136,3793,755820648,inputs; final products; objects/tables; commands; KVM receipts; matching tools/image
