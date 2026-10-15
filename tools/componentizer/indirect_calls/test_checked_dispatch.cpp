@@ -2,6 +2,8 @@
 // A single class PoC: ops tables, callback registration, tracepoint probes,
 // scalar/void/pointer results. Host controls, not stock admission evidence.
 #include "checked_exports.h"
+#include "../native_set/native_boundary_addresses.h"
+#include "../native_set/native_private_symbols.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IR/InstIterator.h"
@@ -169,6 +171,10 @@ int main(int argc,char **argv) {
   }
   {
     Module catalog("native-originals",c);catalog.setDataLayout(native.getDataLayout());
+    DIBuilder catalogDebug(catalog);auto *catalogFile=catalogDebug.createFile("original.c","test");
+    catalogDebug.createCompileUnit(dwarf::DW_LANG_C,catalogFile,"test",false,"",0);
+    catalog.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    ebpfos::DebugTypes catalogTypes(source,catalogDebug,catalogFile,true);
     auto body=[&](StringRef name,FunctionType *type) {
       auto *f=Function::Create(type,GlobalValue::ExternalLinkage,name,catalog);
       IRBuilder<> b(BasicBlock::Create(c,"entry",f));
@@ -177,6 +183,8 @@ int main(int argc,char **argv) {
     };
     for(unsigned i=0;i<prototypes.size();++i) {
       auto *f=body(names[i],physical[i]);auto *p=source.image.type(prototypes[i]);
+      f->setSubprogram(catalogDebug.createFunction(catalogFile,names[i],names[i],catalogFile,1,
+        cast<DISubroutineType>(catalogTypes.get(prototypes[i])),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition));
       for(auto &arg:f->args()) {
         auto kind=ebpfos::CheckedDispatch::extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
         if(kind!=Attribute::None)f->addParamAttr(arg.getArgNo(),kind);
@@ -186,8 +194,68 @@ int main(int argc,char **argv) {
     body("removed_formal",FunctionType::get(i64,false));
     body("weak_case",physical[5])->setLinkage(GlobalValue::WeakAnyLinkage);
     body("flagged_case",physical[5]);
+    catalogDebug.finalize();
     auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source);
     require(accepted==prototypes.size() && refused==4);require(!verifyModule(catalog,&errs()));
+  }
+  // Equal registers alone cannot establish a source prototype or discharge
+  // a function's context/argument contract through an ordinary callback.
+  for(unsigned control=0;control<5;++control) {
+    Module catalog("native-catalog-contract",c);catalog.setDataLayout(native.getDataLayout());
+    auto *f=Function::Create(physical[0],GlobalValue::ExternalLinkage,"read_case",catalog);
+    IRBuilder<> body(BasicBlock::Create(c,"entry",f));body.CreateRet(Constant::getNullValue(f->getReturnType()));
+    DIBuilder debug(catalog);auto *file=debug.createFile("original.c","test");
+    debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+    catalog.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    ebpfos::DebugTypes types(source,debug,file,true);
+    if(control!=1) {
+      DINodeArray annotations;
+      if(control==3)annotations=DINodeArray(MDNode::get(c,{MDNode::get(c,{
+        MDString::get(c,"btf_decl_tag"),MDString::get(c,"context_acquire:resource")})}));
+      f->setSubprogram(debug.createFunction(file,"read_case","read_case",file,1,
+        cast<DISubroutineType>(types.get(control==2?pointerWrong:prototypes[0])),1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition,nullptr,nullptr,nullptr,annotations));
+    }
+    debug.finalize();
+    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source,
+      control==4 ? std::set<std::string>{"read_case"} : std::set<std::string>{});
+    require(accepted==(control==0?1u:0u) && refused==(control==0?0u:1u));
+    require(!verifyModule(catalog,&errs()));
+    // A refused callback target can still have an ordinary registered kfunc
+    // interface. Retaining that address must never grant callback permission.
+    if(control==4) {
+      ebpfos::native_set::List list;list.entries["read_case"]={"NATIVE_FUNCTION",{"read_case","read_case","0"}};
+      auto *scope=f->getSubprogram();auto *ret=f->getEntryBlock().getTerminator();
+      auto *copy=Function::Create(physical[0],GlobalValue::InternalLinkage,"read_case.unit_copy",catalog);
+      IRBuilder<> second(BasicBlock::Create(c,"entry",copy));second.CreateRet(Constant::getNullValue(copy->getReturnType()));
+      copy->setSubprogram(MDNode::replaceWithDistinct(scope->clone()));
+      require(ebpfos::native_set::nativeBoundaryAddresses(catalog,list)==2 && f->hasAddressTaken() && copy->hasAddressTaken());
+      require(f->getSubprogram()==scope && f->getEntryBlock().getTerminator()==ret && !verifyModule(catalog,&errs()));
+      auto *copyScope=copy->getSubprogram();auto *copyRet=copy->getEntryBlock().getTerminator();
+      auto renamed=ebpfos::native_set::nativePrivateSymbols(catalog,list);
+      require(renamed.size()==1 && renamed[0].getAsObject()->getString("status")=="renamed");
+      require(copy->getName().starts_with("__ebpfos_native_private_") &&
+        copy->getSubprogram()->getType()==copyScope->getType() &&
+        copy->getSubprogram()->getFile()==copyScope->getFile() &&
+        copy->getEntryBlock().getTerminator()==copyRet && f->getSubprogram()==scope);
+      require(ebpfos::native_set::nativePrivateSymbols(catalog,list).empty() && !verifyModule(catalog,&errs()));
+    }
+  }
+  for(auto text:{".quad read_case.copy\n","call read_case.copy\n",
+                 ".set alias, read_case.copy + 4\n",".globl read_case.copy\n"}) {
+    Module module("assembly-private-binding",c);module.setDataLayout(native.getDataLayout());
+    auto *f=Function::Create(physical[0],GlobalValue::InternalLinkage,"read_case.copy",module);
+    IRBuilder<> body(BasicBlock::Create(c,"entry",f));body.CreateRet(Constant::getNullValue(f->getReturnType()));
+    DIBuilder debug(module);auto *file=debug.createFile("original.c","test");
+    debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+    module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    ebpfos::DebugTypes types(source,debug,file,true);
+    f->setSubprogram(debug.createFunction(file,"read_case","read_case",file,1,
+      cast<DISubroutineType>(types.get(prototypes[0])),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition));
+    debug.finalize();module.setModuleInlineAsm(text);
+    auto rows=ebpfos::native_set::nativePrivateSymbols(module,{});
+    require(rows.size()==1 && rows[0].getAsObject()->getString("status")=="refused assembly binding");
+    require(f->getName()=="read_case.copy" && !verifyModule(module,&errs()));
   }
   {
     Module actual("private-native-original",c);actual.setDataLayout(native.getDataLayout());

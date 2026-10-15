@@ -1,0 +1,5 @@
+copy,mode,retained_trials,calls_per_region,median_adjusted_ns_per_call,scope
+0,checked_status,11,8,127.5,includes native body and call-site work; boundary-only cost not isolated
+0,direct_native,11,8,38.75,includes native body and call-site work; boundary-only cost not isolated
+1,checked_status,11,8,126.25,includes native body and call-site work; boundary-only cost not isolated
+1,direct_native,11,8,40.0,includes native body and call-site work; boundary-only cost not isolated

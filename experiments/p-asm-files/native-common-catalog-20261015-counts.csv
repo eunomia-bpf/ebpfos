@@ -1,0 +1,26 @@
+measure,count,scope
+registered_native_ids,5895,KVM registration=0; replacement=0
+prior_native_ids_present,5808,unique matching-image FUNC records
+composed_generated_providers,164,each defined once in original owning unit
+source_interfaces_restored,5,three unchanged C units; old fastcc specialized signatures restored to C
+private_symbols_renamed,151,same LLVM Function values; assembly-bound symbols refuse
+compiler_callable_candidates,6588,complete source graph; C ABI; no extra contracts
+runtime_callable_starts,6561,native guard filtering; 22136 indexed starts
+runtime_index_bytes,354704,native index; no code cache
+SC_status_exports,61,scheduler-status-20261015 requests; before c95a0869 fixed packet
+SC_reference_exports,23,original function identity
+SC_reference_refusals,9,source prototype mismatch; unchanged rejection
+family_dispatch_exports,1,int_sqrt status representative
+family_direct_exports,1,int_sqrt original direct call
+new_scalar_packet_exports,1,va_alloc; seven source parameters
+native_BPF_pairs,256,two loaded JIT copies; original native oracle
+invalid_targets,8,explicit checked error-return diagnostic; output unchanged
+native_guard_controls,7,one family; repeated boot observations not added
+native_record_pairs,8192,native/native executed in KVM; two executables
+frozen_host_controls,231,image packet layout; ten prototypes
+publication_host_controls,253,SC c95a0869 layout; eleven prototypes; host only
+scalar_packet_host_controls,11,8192 host pairs; unchanged native body
+strict_prior_graph_differences,3268,5809 compared; matching new image BTF required
+function_tag_differences,3,separate from parameter/result graph
+original_functions_audited,22545,before three C units rebuilt; semantic IR audit
+original_allocations_audited,32622,before three C units rebuilt; none changed

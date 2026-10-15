@@ -117,3 +117,18 @@ unchanged, and one final native/native KVM family completes8192 result/store
 pairs with no differences. Complete common IR is ready; SC image integration,
 registration and WK source admission remain pending. Raw:
 results/p-native-live-formal-map-20261015/.
+
+The [common catalog replay/CSVs](../../experiments/p-asm-files/native-common-catalog-20261015.md)
+finds a later encoding trap: pahole 1.31 groups dotted LLVM-private copies by
+base spelling and drops descriptions at distinct addresses. On the same
+Function values, 151 private copies receive unique C symbol/debug names only
+after LLVM MC excludes assembly references/bindings; no numeric suffix identifies
+a source function. Address retention is independent of checked-call permission.
+Retaining addresses after optimization cannot undo fastcc/dead-formal specialization:
+five interfaces in three original C units are restored by retaining them before
+standard LLVM prelink optimization, generating ABI exports first. Inline providers
+stay in native_inline.c; retaining header copies created ambiguous public BTF.
+A declaration embedded in an owning C unit can supply assembly prototype metadata
+only after stripping unrelated code/data/asm and refusing an actual C definition.
+All 5895 IDs register in KVM, but strict prior graph differences and the unsupported
+stock exception load remain explicit. Raw: results/p-native-common-catalog-20261015/.

@@ -47,7 +47,7 @@ def main():
     root = here.parents[2]
     commands = []
 
-    def run(label, command, env=None):
+    def run(label, command, env=None, expected=0):
         command = list(map(str, command))
         result = subprocess.run(command, capture_output=True, text=True, env=env)
         commands.append({'label': label, 'command': command, 'rc': result.returncode,
@@ -55,7 +55,7 @@ def main():
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         (out / (label + '.stdout')).write_text(result.stdout)
         (out / (label + '.stderr')).write_text(result.stderr)
-        if result.returncode:
+        if result.returncode != expected:
             raise RuntimeError(f'{label}: {result.returncode}: {result.stderr[-2000:]}')
         return result.stdout
 
@@ -72,6 +72,40 @@ def main():
         here / 'checked_dispatch_cases.c', '-o', out / 'originals.bc'])
     catalog = json.loads(run('catalog', [out / 'catalog', out / 'originals.bc', out / 'source.btf', out / 'catalog.bc']))
     assert catalog == {'callable': cases, 'refused': catalog_refused}, catalog
+    # Image capture retains multiple native entries for one source spelling.
+    # The ordinary callback must not erase either flags or argument contracts.
+    (out / 'capture.def').write_text(
+        'NATIVE_FUNCTION(source_alias, read_case, 0)\n'
+        'NATIVE_FUNCTION(source_alias, scalar_case, KF_DESTRUCTIVE)\n'
+        'NATIVE_FUNCTION(pointer_case, pointer_case, KF_RET_NULL)\n'
+        'NATIVE_ARG(read_case, 0, "arg:nonnull")\n')
+    restricted = json.loads(run('capture-contracts', [out / 'catalog', out / 'originals.bc',
+        out / 'source.btf', out / 'capture.bc', out / 'dispatch.bc.requests.json',
+        out / 'capture-exports.def', out / 'capture.def']))
+    assert restricted['callable'] == cases - 2 and restricted['refused'] == catalog_refused + 2, restricted
+    assert restricted['exports']['dispatch_entries'] == cases
+    retained = json.loads(run('retain-native-inputs', [out / 'catalog', '--retain-boundary',
+        out / 'originals.bc', out / 'capture.def', out / 'retained.bc']))
+    assert retained['retained_native_entries'] == 3, retained
+    prototype_source = '''
+void original_assembly(void);
+int unrelated_state = 7;
+void unrelated_body(void) { ++unrelated_state; }
+struct ebpfos_native_proto_original_assembly { __typeof__(&original_assembly) fn; };
+static const struct ebpfos_native_proto_original_assembly
+ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &original_assembly };
+'''
+    for variant, source in [('declaration', prototype_source),
+                            ('definition', prototype_source.replace('void original_assembly(void);',
+                             'void original_assembly(void) {}'))]:
+        (out / (variant + '.c')).write_text(source)
+        run('prototype-' + variant + '-source', ['clang', '-O0', '-g', '-emit-llvm', '-c',
+            out / (variant + '.c'), '-o', out / (variant + '.bc')])
+        run('prototype-' + variant, [out / 'catalog', '--prototype-only',
+            out / (variant + '.bc'), out / (variant + '-types.bc')], expected=0 if variant == 'declaration' else 1)
+    run('prototype-object', ['llc', '-filetype=obj', out / 'declaration-types.bc', '-o', out / 'prototype.o'])
+    symbols = run('prototype-symbols', ['llvm-nm', '--defined-only', out / 'prototype.o']).splitlines()
+    assert len(symbols) == 1 and symbols[0].split()[-1] == 'ebpfos_native_proto_capture_original_assembly', symbols
     exports = json.loads(run('export-originals', [out / 'catalog', out / 'originals.bc', out / 'source.btf',
         out / 'exported-originals.bc', out / 'dispatch.bc.requests.json', out / 'exported.def']))
     assert exports['callable'] == cases and exports['refused'] == catalog_refused

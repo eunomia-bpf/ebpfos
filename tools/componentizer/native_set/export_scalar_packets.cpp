@@ -65,7 +65,7 @@ int main(int argc,char **argv) {
     if(reason.empty()) {
       for(Instruction &instruction:instructions(body))if(auto *value=dyn_cast<DbgValueInst>(&instruction)) {
         auto *v=value->getVariable();auto *arg=value->getNumVariableLocationOps()==1?
-            dyn_cast<Argument>(value->getValue()):nullptr;
+            dyn_cast_or_null<Argument>(value->getValue()):nullptr;
         if(!arg || arg->getParent()!=body || v->getScope()!=scope ||
             v->getArg()!=arg->getArgNo()+1 ||
             (value->getExpression()->getNumElements() &&

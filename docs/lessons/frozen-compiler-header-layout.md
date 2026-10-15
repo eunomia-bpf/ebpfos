@@ -809,3 +809,13 @@ The 2026-10-15 [scheduler arithmetic fixture](../../experiments/proto/sched-cput
 The October15 [trace scalar class/CSVs](../../experiments/v-verifier/ESCAPING-RECORD-SCALARS-20261015.md) initially mistook WK's compressed build-command records for ELF tools and its native-set record for a definition. Those paths retain diagnostics, not the products. Final preparation freezes actual ELF tools from WK134004's completed build, records each SHA, and borrows the real checked native definition and image. Invalid-ELF/definition attempts remain compressed with the successful source/receipt reproduction in results/v-trace-record-views-20261015/; none supplies KVM credit.
 
 The [structure-storage alias comparison/CSVs](../../experiments/u-imports/storage-aliases-20261015/analysis.md) again finds a sparse retained source tree unsuitable as a replacement for every configured header owner. The first relink lacks linux/btf_ids.h; the next old resolver lacks --preserve-ids; boot-header preparation then lacks the original complete include tree. Keep those attempts and use the current tracked ID resolver with complete retained header owners and the unchanged native machine object. Exact BTF, native function graphs, allocated bytes/addresses and fresh KVM controls establish the corrected comparison; preparation failures supply no load verdict.
+
+The [common native boundary publication/CSVs](../../experiments/p-asm-files/native-common-catalog-20261015.md)
+records a shared-checkout recurrence: SC committed a fixed packet ABI while a
+publication check copied only the caller/header files into the older image
+snapshot. The host compiler refused the absent fixed-layout member before any
+image or execution used that mixture. Restoring the frozen dependency set passes
+231 controls; a separate complete c95a0869 snapshot passes253 controls. The
+executed image and later host layout keep separate identities.
+Raw: results/p-native-common-catalog-20261015/controls-publish.log.gz and
+host-snapshot-scope.json.gz.

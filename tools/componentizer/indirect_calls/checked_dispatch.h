@@ -166,22 +166,29 @@ struct CheckedDispatch {
   // FUNC alone cannot prove the machine calling convention or live formals.
   // Taking only these checked C addresses also keeps their ABI live through
   // subsequent native optimization. This catalog is shared by all call sites.
-  static std::pair<unsigned,unsigned> nativeCatalog(Module &module,ImageTypes &source) {
+  static std::pair<unsigned,unsigned> nativeCatalog(Module &module,ImageTypes &source,
+      const std::set<std::string> &restricted={}) {
     auto &c=module.getContext();auto *word=Type::getInt64Ty(c);
     SmallVector<Constant *> addresses;unsigned refused=0;
     for(auto &f:module) {
       if(f.isDeclaration() || f.isIntrinsic())continue;
       auto ids=source.image.find(BTF_KIND_FUNC,f.getName());
       auto *p=ids.size()==1 ? source.image.type(source.image.type(ids[0])->type) : nullptr;
-      bool okay=f.getCallingConv()==CallingConv::C && !f.isVarArg() && !f.getAddressSpace() &&
+      auto *scope=f.getSubprogram();
+      std::set<std::pair<unsigned,DIType *>> matched;
+      bool okay=!restricted.count(f.getName().str()) && scope && scope->getType() &&
+        scope->getAnnotations().empty() &&
+        f.getCallingConv()==CallingConv::C && !f.isVarArg() && !f.getAddressSpace() &&
         !f.hasFnAttribute(Attribute::Naked) && !f.hasAvailableExternallyLinkage() && !f.isWeakForLinker() &&
-        p && nativeABI(f,source,source.image.type(ids[0])->type);
+        p && nativeABI(f,source,source.image.type(ids[0])->type) &&
+        source.describes(source.image.type(ids[0])->type,scope->getType(),matched,true,true);
       if(okay) {
         auto tags=source.image.storageDeclTags.find(ids[0]);
         // A prototype cannot stand in for acquire/release or special kfunc
         // effects. Those entries need their original checked interface.
-        if(tags!=source.image.storageDeclTags.end())
-          for(auto &tag:tags->second)if(std::get<2>(tag)=="bpf_kfunc")okay=false;
+        // Function/argument declaration tags are not part of FUNC_PROTO.
+        // A plain callback interface cannot discharge those extra contracts.
+        if(tags!=source.image.storageDeclTags.end() && !tags->second.empty())okay=false;
       }
       if(okay)addresses.push_back(ConstantExpr::getPtrToInt(&f,word));else ++refused;
     }

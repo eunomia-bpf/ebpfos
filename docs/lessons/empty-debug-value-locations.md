@@ -14,3 +14,12 @@ lowers 152 calls and 66 addresses and remains LLVM-valid. 322 host controls
 include 136 empty-location mutations, retaining erased/conflicting-signature
 refusals. This repairs compiler robustness, not kernel admission or execution.
 Implementation: `tools/componentizer/indirect_calls/checked_value_prototypes.h`.
+
+The [common native boundary replay/CSVs](../../experiments/p-asm-files/native-common-catalog-20261015.md)
+repeats this assertion in export_scalar_packets.cpp on unchanged mm/vmalloc.c.
+An operand count of one still permits a null killed value; dyn_cast_or_null
+preserves the refusal when no live source formal exists. Eleven host controls
+include a killed-only location and an irrelevant killed location; 8192 host
+pairs match, and the separate KVM native/native family also matches8192 pairs.
+No type or source-formal fact is inferred from the killed location.
+Raw: results/p-native-common-catalog-20261015/.

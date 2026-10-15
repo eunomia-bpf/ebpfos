@@ -29,3 +29,12 @@ The October15 [generated caller-codec diagnostic](../../experiments/p-asm-files/
 ## Image-aware stock NULL failure exit, October15
 
 The [NULL exception comparison/CSVs](../../experiments/v-verifier/NULL-EXCEPTION-EXIT-20261015.md) retains an ungated8-function/16-load PoC that loses four admissions on image5b663475275d: a real bpf_throw BTF declaration and registration still do not supply x86 JIT unwind support. Native nonempty ORC tables now select the stock error exit; otherwise the previous terminal encoding remains byte-identical for45 complete objects and preserves four admissions. On borrowed ORC imageaf0d0727a7a3,4,096 typed-container observations match native fork PIDs, NULL returns -EFAULT before later writes, and a live acquired task rejects with bpf_throw would lead to reference leak. LLVM must retain a structural BPF exit after an always-throwing last function and clear incompatible optimization-only effects through its callers. Stock __bpf_kfunc has no BTF declaration tag; actual registration is the verifier’s responsibility. A compatible source declaration is imported conservatively, while a local body/wrong cookie prototype is never overwritten. Failed serial recovery lacks a complete CRC-checked chunk set and gets no execution credit; the final negative uses the actual native acquire prototype, rather than the initially incompatible forward declaration. Stock exceptions also cannot cross helper callback frames; conservative address-use roots and their compiled callees retain the terminal exit, while direct/transitive callback controls refuse without that exit.
+
+The [common native boundary KVM family/CSVs](../../experiments/p-asm-files/native-common-catalog-20261015.md)
+registers5895 IDs but still rejects the actual bpf_throw caller with -524 on
+the guess-unwinder base. A separate leaf frontend explicitly returns error91
+before later effects; it supplies256 BPF/native matches and8 rejected-target
+observations without changing SC's exception path. Registration and a successful
+status-return diagnostic do not prove production exception support or scheduler
+admission. Raw: results/p-native-common-catalog-20261015/checked-family/ and
+checked-return-family/.

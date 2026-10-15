@@ -47,6 +47,10 @@ def main():
         return result
 
     check('valid', exported=True)
+    first = next(line for line in text.splitlines() if 'call void @llvm.dbg.value(metadata i64 %0,' in line)
+    killed = first.replace('metadata i64 %0,', 'metadata !{},', 1)
+    check('killed-source-location', ir=text.replace(first, killed, 1))
+    check('additional-killed-location', ir=text.replace(first, first + '\n' + killed, 1), exported=True)
     check('prefix-contract', definition=base + 'NATIVE_ARG(packet_original, 1, "__nonnull")\n', exported=True)
     assert 'NATIVE_ARG(__ebpfos_native_packet_packet_original, 1, "__nonnull")' in (a.out / 'prefix-contract.def').read_text()
     check('tail-contract', definition=base + 'NATIVE_ARG(packet_original, 4, "arg:max:65535")\n')
@@ -85,7 +89,7 @@ int main(void){for(unsigned i=0;i<4096;i++){
     (a.out/'permuted-driver.c').write_text((a.out/'driver.c').read_text().replace('short,word,_Bool);','short*,word,_Bool);').replace('word,struct box*,unsigned,int,struct tail*);','struct box*,short*,word,unsigned,struct tail*);').replace('struct tail t={{(unsigned short)narrow,wide,flip}};','struct tail t={{(unsigned)direction,wide,flip}};').replace('direction,narrow,wide,flip);','direction,&narrow,wide,flip);').replace('packet_original(seed,&b,salt,direction,&t);','packet_original(&b,&narrow,seed,salt,&t);'))
     run('host-permuted-build',['clang-18','-O2',a.out/'pointer-tail.bc',a.out/'permuted-driver.c','-o',a.out/'host-permuted'])
     run('host-permuted',[a.out/'host-permuted'])
-    summary = dict(controls=9, host_pairs=8192, original_body_unchanged=True, kvm_claim=False)
+    summary = dict(controls=11, host_pairs=8192, original_body_unchanged=True, kvm_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2)); print(json.dumps(summary))
 
 

@@ -14,6 +14,7 @@ struct ModuleSymbols {
   std::map<std::string,std::string> aliases;
   std::set<std::string> labels,weak;
   std::set<std::string> bindings;
+  std::set<std::string> references;
   bool parseFailed=false;
   unsigned diagnostics=0;
 };
@@ -21,6 +22,9 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
   struct Streamer final : MCStreamer {
     ModuleSymbols result;
     explicit Streamer(MCContext &context):MCStreamer(context) {}
+    void visitUsedSymbol(const MCSymbol &symbol) override {
+      result.references.insert(symbol.getName().str());
+    }
     bool emitSymbolAttribute(MCSymbol *symbol,MCSymbolAttr attr) override {
       result.bindings.insert(symbol->getName().str());
       if (attr==MCSA_Weak || attr==MCSA_WeakReference)
@@ -41,14 +45,17 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
       result.parseFailed=true;
     }
     void emitBytes(StringRef) override {}
-    void emitValueImpl(const MCExpr *,unsigned,SMLoc=SMLoc()) override {}
-    void emitInstruction(const MCInst &,const MCSubtargetInfo &) override {}
+    void emitValueImpl(const MCExpr *value,unsigned,SMLoc=SMLoc()) override {visitUsedExpr(*value);}
+    void emitInstruction(const MCInst &instruction,const MCSubtargetInfo &) override {
+      for(const auto &operand:instruction)if(operand.isExpr())visitUsedExpr(*operand.getExpr());
+    }
     void emitLabel(MCSymbol *symbol,SMLoc loc=SMLoc()) override {
       if (!symbol->getName().empty()) result.labels.insert(symbol->getName().str());
       result.bindings.insert(symbol->getName().str());
       MCStreamer::emitLabel(symbol,loc);
     }
     void emitAssignment(MCSymbol *symbol,const MCExpr *value) override {
+      visitUsedExpr(*value);
       result.bindings.insert(symbol->getName().str());
       result.aliases.erase(symbol->getName().str());
       if (auto *target=dyn_cast<MCSymbolRefExpr>(value))

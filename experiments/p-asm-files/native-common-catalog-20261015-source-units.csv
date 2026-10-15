@@ -1,0 +1,4 @@
+source_unit,artifact,recipe
+kernel/time/timekeeping.c,/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early/kernel/time/timekeeping.bc,unchanged C; SROA/mem2reg; generate ABI exports; retain addresses; standard lto-pre-link<Os>
+kernel/sched/fair.c,/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early/kernel/sched/fair.bc,unchanged C; SROA/mem2reg; generate ABI exports; retain addresses; standard lto-pre-link<Os>
+mm/vmalloc.c,/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early/mm/vmalloc.bc,unchanged C; SROA/mem2reg; generate ABI exports; retain addresses; standard lto-pre-link<Os>

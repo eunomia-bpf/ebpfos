@@ -17,7 +17,7 @@ struct List {
   // retained prototype, but emitting a new image must not discard it.
   std::vector<Row> directives;
 };
-inline List read(const char *path) {
+inline List read(const char *path,bool bindSources=true) {
   auto input=llvm::MemoryBuffer::getFile(path);
   if (!input)llvm::report_fatal_error(llvm::Twine("cannot read native set: ")+path);
   llvm::StringRef text=(*input)->getBuffer();size_t at=0;
@@ -81,8 +81,12 @@ inline List read(const char *path) {
             row.macro=="NATIVE_COUNT_MAX") {
       if(count!=(row.macro=="NATIVE_ENUM_MAX" ? 4u : 3u))fail();list.contracts.push_back(row);continue;
     } else fail();
-    auto inserted=list.sources.emplace(row.arguments[0],row.arguments[1]);
-    if(!inserted.second && inserted.first->second!=row.arguments[1])fail();
+    // Registration may retain both an original entry and its ABI export.
+    // Only compiler source lookup requires one binding per source spelling.
+    if(bindSources) {
+      auto inserted=list.sources.emplace(row.arguments[0],row.arguments[1]);
+      if(!inserted.second && inserted.first->second!=row.arguments[1])fail();
+    }
   }
   for(auto &source:list.sources)if(!list.entries.count(source.second))fail();
   for(auto &contract:list.contracts)if(!list.entries.count(contract.arguments[0]))fail();

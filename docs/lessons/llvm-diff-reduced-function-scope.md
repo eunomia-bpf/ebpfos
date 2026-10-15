@@ -20,3 +20,14 @@ instructions with one `ModuleSlotTracker` per snapshot and compares global
 initializer identities separately. It checks the selected source class, not
 byte equality of the enclosing image; the interrupted attempt and initial
 API compile error remain diagnostics. No performance benchmark is claimed.
+
+The [common native boundary audit/CSVs](../../experiments/p-asm-files/native-common-catalog-20261015.md)
+finds a diagnostic recurrence: printed metadata slot numbers and attribute group
+IDs differ after adding catalog/debug records even when original instructions
+and metadata graphs do not. The retained analysis compares semantic attributes,
+metadata graphs and metadata-valued operands in analysis copies, undoing only
+recorded private symbol renames there. All22545 original functions and32622
+allocations match before three later source-unit rebuilds. No loaded code is
+rewritten for comparison, and the later image gets no byte-equality claim.
+Initial false differences and corrected audit remain under
+results/p-native-common-catalog-20261015/.
