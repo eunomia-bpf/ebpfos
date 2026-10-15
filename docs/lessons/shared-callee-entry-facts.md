@@ -2,6 +2,21 @@
 
 The old request compiler's pointer analysis required at most one retained incoming call per function. Real shared callees need an entry fact that holds for every entry path; rejecting the second caller loses supported source structure, while assuming the first caller's facts can authorize the wrong value on another path. The September repair changed the analysis to intersect caller facts and include independent entry paths. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/c3f749b1630e53cd435de9a9c56a6ba112ca0828).
 
+## Compiled native forwarders, 2026-10-15
+
+The [CPU-call attribute counterexample/CSVs](../../experiments/u-imports/cpu-call-attributes-20261015/analysis.md)
+finds a current recurrence: one forwarder per native target copied the first
+call site's LLVM attributes into a body also used by a caller with different
+attributes. A valid two-call alignment control fails the old compiler's
+exact attribute comparison. Sharing by target and complete attribute list
+preserves each caller's facts, at the cost of another compiled body when
+attributes differ. All22 host cases pass. A complete17-original paired KVM
+scope retains1 admission, new0/lost0, with every ELF and writer table equal;
+four modified sharing programs admit load-only. No corrupting execution,
+new original admission, pointer lifetime or runtime speedup is claimed.
+The canonical contract remains in [memory-model.md](../idioms/memory-model.md);
+this record does not turn call-site optimization facts into BTF authority.
+
 ## What happened
 
 On 2026-09-08 [c3f749b1](https://github.com/eunomia-bpf/ebpfos/commit/c3f749b1630e53cd435de9a9c56a6ba112ca0828) replaced the forest walk for must-pointer and must-stack-pointer arguments with a topological walk over retained acyclic calls. The prior implementation explicitly refused multiple incoming edges; this is not evidence that it silently granted the first caller's authority. The replacement waits for all incoming edges, intersects their argument masks and seeds an independently entered registration root with no established arguments. Pointer-binding records are filtered by both the call-site fact and the resulting common callee fact. That historical bytecode analysis is not a stock verifier extension or current product implementation. [Complete source patch](https://github.com/eunomia-bpf/ebpfos/commit/c3f749b1630e53cd435de9a9c56a6ba112ca0828).

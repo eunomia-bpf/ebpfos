@@ -1,0 +1,12 @@
+path,bytes,sha256
+.build/u-cpu-call-attributes-20261015/before.so,2324096,13dba19ffa72311d0560b780f72534d82219bd29d791806728a01b56c35875f6
+.build/u-cpu-call-attributes-20261015/after.so,2342664,db5a900c8418d523d27b72c6b8fe1d9f391565403cc12b081f7df36f685a0e74
+.build/u-cpu-call-attributes-20261015/controls-before,2238112,a571855414160b7a47cde6bf6c3426dd6cec7a20c9cce0cf2a9af8ffb253bd3f
+.build/u-cpu-call-attributes-20261015/controls-after,2252256,2c94e7d36bd82d9ebae77eacb5dbbdeddc38ca7a28551e1601bed96612e7bba9
+.build/u-cpu-call-attributes-20261015/driver,3719688,98e518c5b204f43e73cc1c077fd03379da656f9955933c645c5c38aee3fa2179
+.build/u-cpu-call-attributes-20261015/loader,3585704,66c9e08e11b7871beddf0895a3f338b51c3feffab9111a30c1ef9838dae8cf1b
+.build/u-cpu-call-attributes-20261015/sharing,71360,00049c87335452791e699eb23e9d93ba36829e0cbf82ec790e3a51669d1c6484
+.build/u-cpu-call-attributes-20261015/libbpf/libbpf.so.1.8.0,1938768,939e7e90f97755361173dbaea3b710149063c9a27bb23e15a698446be6ce59d7
+.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage,3097600,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+.build/p-native-next-layer-bulk-20261014/image/vmlinux,71791624,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,2314494,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8

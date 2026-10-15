@@ -1,0 +1,5 @@
+control,arm,source_calls,compiled_forwarders,executed,rc,processed,original_body_credit
+same,before,2,1,0,0,58,0
+same,after,2,1,0,0,58,0
+different,before,2,1,0,0,58,0
+different,after,2,2,0,0,60,0

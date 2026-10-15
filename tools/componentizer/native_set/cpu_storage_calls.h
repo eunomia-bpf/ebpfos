@@ -55,7 +55,8 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
   if(calls.empty())return 0;
   ImageTypes types(imagePath,module.getDataLayout());auto list=read(listPath);
   std::unique_ptr<DIBuilder> descriptionsBuilder;DIFile *file=nullptr;DICompileUnit *unit=nullptr;
-  DenseMap<Function *,Function *> forwarders;unsigned changed=0;
+  DenseMap<Function *,SmallVector<std::pair<AttributeList,Function *>,2>> forwarders;
+  unsigned changed=0;
   for(CallInst *call:calls) {
     auto *native=call->getCalledFunction();auto *record=native->getMetadata("ebpfos.native.entry");
     auto *actual=call->getMetadata("ebpfos.native.entry");
@@ -101,9 +102,15 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
       }
     }
     if(!valid)continue;
-    Function *forward=forwarders.lookup(native);
+    auto &variants=forwarders[native];Function *forward=nullptr;
+    // Call-site attributes can express different facts even for one native
+    // target. Never apply one caller's alignment, memory or value promises
+    // to another caller through a shared compiled body.
+    for(auto &[attributes,function]:variants)
+      if(attributes==call->getAttributes()){forward=function;break;}
     if(!forward) {
       std::string name="__ebpfos_cpu_native_"+native->getName().str();
+      if(!variants.empty())name+="_call_"+std::to_string(variants.size());
       if(module.getNamedValue(name))continue;
       if(!descriptionsBuilder) {
         descriptionsBuilder=std::make_unique<DIBuilder>(module,true);
@@ -131,7 +138,7 @@ inline unsigned outlineCpuStorageCalls(llvm::Module &module) {
       auto *next=builder.CreateCall(native,arguments);next->setCallingConv(native->getCallingConv());
       next->setAttributes(call->getAttributes());next->setMetadata("ebpfos.native.entry",record);
       if(call->getType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(next);
-      forwarders[native]=forward;
+      variants.push_back({call->getAttributes(),forward});
     }
     call->setCalledFunction(forward);call->setMetadata("ebpfos.native.entry",nullptr);++changed;
   }

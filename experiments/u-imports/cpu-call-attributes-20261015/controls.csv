@@ -1,0 +1,5 @@
+control,cases,result
+baseline counterexample,1,valid distinct-attribute IR fails exact attribute preservation; old generated body uses first call attributes
+candidate compiler cases,22,"all pass; equal attributes share, distinct attributes separate; repeat/no-op identity and previous exclusions retained"
+original cohort,17,all complete ELF and writer hashes match each other and previous measured originals
+modified sharing programs,4,all KVM loads admit; both original calls retained; no execution or original admission credit
