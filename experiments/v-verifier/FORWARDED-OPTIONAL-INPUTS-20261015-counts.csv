@@ -1,0 +1,17 @@
+metric,value
+class_size,32
+frontier_controls,2
+compiled_pairs,34
+final_kvm_loads,68
+poc_functions,6
+poc_kvm_loads,12
+advanced,1
+newly_admitted,0
+lost,0
+retained_own_admissions,3
+unresolved_ignore_event_bodies,19
+extra_root_null_checks,44
+extra_root_guard_slots,152
+extra_root_guard_bytes,1216
+changed_root_checks,25
+host_controls,78

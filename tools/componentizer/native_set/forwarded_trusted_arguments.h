@@ -2,7 +2,7 @@
 #pragma once
 #include "../btf_image_types.h"
 #include "../btf_object_layout.h"
-#include "../idioms/image_nonnull_arguments.h"
+#include "../idioms/object_writes.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -85,12 +85,12 @@ inline bool embeddedStructAtOffset(ImageTypes &types,unsigned object,
   return false;
 }
 // A required native object argument is also a precondition of a compiled
-// forwarder. This is an obligation at every ordinary BPF call, not a claim
-// that an arbitrary source pointer is trusted. An unchanged formal forwarded
-// by an unconditional entry-block call carries the required non-null interface.
-// A conditional call can carry that obligation when the unchanged source
-// already requires a non-null formal, including an entry-block dereference.
-// Closed forwarding under the source's NULL check can instead retain NULL.
+// forwarder. Every ordinary BPF caller must satisfy that object requirement;
+// no arbitrary source address becomes trusted. Mandatory source accesses can
+// expose the needed object type without proving the input non-NULL. Checked
+// source facts retain their non-null interface; otherwise incoming pointers
+// remain nullable and the normal checked-use pass guards required uses.
+// Closed forwarding under a source NULL check retains that existing branch.
 // Field reloads, integer addresses and scoped lifetimes do not become trusted.
 template<class CompletePointer>
 inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
@@ -208,11 +208,12 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
           type=enclosingParameter(type,source,offset);
           if(!type)return;
         }
-        // Refining void* imposes a type/lifetime requirement at every caller;
-        // it does not prove this value non-NULL. The normal NULL-use pass
-        // checks any unproved native use instead of guessing a live object.
-        if(erased && !ebpfos::checkedNonnullArgument(*function.getArg(index)) &&
-            !function.getAttributes().hasParamAttr(index,ebpfos::ClosedImageNonnullAttribute))mayNull=true;
+        // Forwarding imposes a type/lifetime requirement at every caller;
+        // a consumer's demand does not prove this input non-NULL. Preserve
+        // checked source facts, otherwise the normal NULL-use pass checks
+        // each unproved required use instead of guessing a live object.
+        if(nativeRecordHasPointer(types,type) &&
+            !ebpfos::provenNonnullObjectInput(*function.getArg(index)))mayNull=true;
         auto [old,inserted]=selected.emplace(index,type);
         if(!inserted && !types.equivalent(old->second,type))old->second=0;
         if(inserted && mayNull)selectedNullable.insert(index);

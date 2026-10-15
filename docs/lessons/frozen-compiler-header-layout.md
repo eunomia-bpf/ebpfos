@@ -786,3 +786,6 @@ remain under `results/rt-live-matching-image-20261015-01/` and the cited entry
 runs. A faulted guest supplies no admission or execution credit; retain it and
 repair the image before rerunning. This native L1 rebuild is separate from
 WK's sole whole-image eBPF batch.
+
+
+The October15 [typed-memory replay](../../experiments/v-verifier/TYPED-MEMORY-REGRESSIONS-20261015.md) hit the same snapshot mismatch at pass registration: a newer lowering recipe requested ebpfos-checked-loop-backedges from an older frozen loop plugin, which refused the unknown pass. The failed host attempt is retained; the corrected comparison freezes one supporting plugin for both arms and records every actual binary. This failure is neither a compiler-body rejection nor KVM evidence.

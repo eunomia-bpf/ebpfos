@@ -225,6 +225,17 @@ int main(int argc, char **argv) {
   if(const char *imagePath=std::getenv("EBPFOS_TYPE_BTF")) {
     ebpfos::ImageTypes image(imagePath,m->getDataLayout());
     ebpfos::native_set::StaticDataIdentities storageIdentities(imagePath);
+    // Predict the same checked object interface that final type lowering
+    // emits. A native consumer demands a live object; that demand cannot
+    // establish incoming non-NULL. Unknown inputs retain their optional role
+    // and the normal checked-use pass checks required uses in the global body.
+    if(image.image.data && root->getSubprogram()) {
+      DIBuilder debug(*m,true);
+      ebpfos::DebugTypes descriptions(image,debug,root->getSubprogram()->getFile(),true);
+      ebpfos::native_set::describeForwardedTrustedArguments(*m,image,
+          [&](unsigned id)->DIType * {return descriptions.get(id);});
+      debug.finalize();
+    }
     auto typedInput=[&](Argument &argument)->std::optional<ebpfos::ContainerArgument> {
       if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
           argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||

@@ -136,6 +136,7 @@ long erased_spill(void *p) { void *volatile saved=p; return consume(saved); }
 long erased_user(void __attribute__((btf_type_tag("user"))) *p) { return consume(p); }
 long erased_scalar(void *p) { return scalar_consume(p); }
 '''.replace('__attribute__((noinline)) long outer','long inner(struct item *p);\n__attribute__((noinline)) long outer').replace('__attribute__((noinline)) long nullable_outer','long nullable_inner(struct item *p);\n__attribute__((noinline)) long nullable_outer')
+SOURCE+='\nlong inferred_direct(struct item *p) { return consume(p); }\nlong closed_direct(struct item *p) { return consume(p); }\n'
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--early-contracts',action='store_true',help='also infer native requirements before later object typing')
@@ -156,6 +157,12 @@ def main():
  incoming,n=re.subn(r'(^define[^\n]*@late_write_conditional\(ptr)( )',
      r'\1 "ebpfos.required.memory.extent"="16"\2',incoming,flags=re.M)
  assert n==1
+ # These are already-retained source facts, distinct from an optimization-only
+ # nonnull attribute or a native consumer's demand. Both must survive forwarding.
+ for name,fact in [('inferred_direct','ebpfos.inferred.nonnull'),('closed_direct','ebpfos.closed.image.nonnull')]:
+  incoming,n=re.subn(r'(^define[^\n]*@'+name+r'\(ptr)( )',
+      r'\1 "'+fact+r'"\2',incoming,flags=re.M)
+  assert n==1,name
  (a.out/'incoming.ll').write_text(incoming)
  run('incoming-assemble',['llvm-as-18',a.out/'incoming.ll','-o',a.out/'imports.bc'])
  before=run('before',['llvm-dis-18',a.out/'imports.bc','-o','-'])
@@ -168,7 +175,7 @@ def main():
  positive={'source_guarded_caller','source_closed','direct','inner','outer','conditional','nullable_inner','nullable_outer','guard_too_late','contextual','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'};negative={'scalar_guarded_caller','scalar_closed','optimization_nonnull','load_field','selected','explicit','readonly','integer','interior','wrong_type','optional_forward','flag_only','guarded_reload','guarded_escape','conditional_explicit','choose_nullable','displaced_bad_offset','displaced_past','displaced_dynamic','displaced_negative','displaced_conditional','union_member','conditional_read','unguarded_member_read','guarded_value_escape','guarded_user_void_input'}
  positive.update({'nonnull_object','nonnull_embedded','nonnull_conditional','nonnull_nullable','late_write_conditional'})
  positive.update({'scalar_union_forward','scalar_union_alias_forward'})
- positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer'})
+ positive.update({'erased_direct','erased_guarded','erased_nonnull','erased_inner','erased_outer','inferred_direct','closed_direct'})
  negative.update({'nonnull_scalar','nonnull_untrusted','nonnull_reload'})
  negative.update({'scalar_union_conditional','scalar_union_bad_offset','pointer_union_forward'})
  negative.add('scalar_pointer_union_forward')
@@ -183,6 +190,7 @@ def main():
   assert (name,'arg:nonnull',0) in tags,(name,tags)
  nullable={'source_guarded_caller','conditional','nullable_inner','nullable_outer','contextual','guarded_read_conditional','guarded_write_conditional','guarded_member_read','guarded_member_write','try_contextual','guarded_void_input','guarded_zero'}
  nullable.update({'erased_direct','erased_guarded','erased_inner','erased_outer'})
+ nullable.update({'direct','inner','outer','guard_too_late','member_and_enclosing','member_only','nested_member','read_then_conditional','enclosing_read_then_conditional','displaced_member','shifted_member'})
  for name in positive|negative:assert ((name,'arg:nullable',0) in tags)==(name in nullable),(name,tags)
  assert ('explicit','arg:untrusted',0) in tags
  assert 'context_release:source_lock' in before and 'context_release:source_lock' in after
