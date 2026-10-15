@@ -1,0 +1,16 @@
+measure,value
+rt_originals,135
+latest_wk_originals,827
+latest_wk_own_admitted,206
+new_bodies_timed,10
+independent_checks_per_copy,135
+objects_loaded,3
+writer_rows_per_object,842
+native_timing_windows,22560
+compiled_timing_windows,22560
+timed_source_calls,506400
+recorded_logical_state_words,360960
+new_body_historical_union,73
+rt_untimed_after_union,62
+actual_linux_entries_switched,0
+fixture_sites_bound_together,10

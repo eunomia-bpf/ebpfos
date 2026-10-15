@@ -1,0 +1,5 @@
+check,passed,count,timed_source_calls
+native_same_input_complete_state_windows,1,22560,253200
+compiled_same_input_complete_state_windows,1,22560,253200
+all135_originals_independently_checked_each_copy,1,135,0
+separate_guest_results_and_logical_states_identical,1,40,0
