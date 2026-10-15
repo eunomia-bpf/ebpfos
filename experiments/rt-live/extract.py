@@ -8,7 +8,7 @@ def table(path):return list(csv.DictReader(io.StringIO(read(path)))) if path.exi
 def write(path,rows,fields=None):
  if not rows and not fields:return
  with path.open('w',newline='') as f:
-  writer=csv.DictWriter(f,fieldnames=fields or list(rows[0]));writer.writeheader();writer.writerows(rows)
+  writer=csv.DictWriter(f,fieldnames=fields or list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
  if path.stat().st_size>1_000_000:raise RuntimeError('CSV exceeds repository evidence limit: '+str(path))
 def percentile(values,q):
  if not values:return ''
@@ -29,7 +29,7 @@ def main():
  members={r['function']:r for r in json.loads(gzip.decompress((a.pair/'members.json.gz').read_bytes()))}
  functions=[];protocols=[];costs=[];summaries=[];operations=[]
  for r in reports:
-  symbol=r['function'];row=dict(function=symbol,scheduler=int(symbol in sched),busybox=int(symbol in busy),preparation=r['status'],entry_stage='',entry_error='',entry_verified=0,published=0,calls_v1=0,calls_v2=0,running_in_place=0,both_versions_executed=0,differential='not_executed',workload_equal='',switch_during_workload='',protocol_pass='')
+  symbol=r['function'];row=dict(function=symbol,scheduler=int(symbol in sched),busybox=int(symbol in busy),preparation=r['status'],entry_body_inlined=r.get('entry_body_inlined',''),inline_refusal=r.get('inline_refusal',''),entry_stage='',entry_error='',entry_verified=0,published=0,calls_v1=0,calls_v2=0,running_in_place=0,both_versions_executed=0,workload_window_samples=0,per_call_cost_available=0,differential='not_executed',workload_equal='',switch_during_workload='',protocol_pass='')
   if symbol in preflight:
    pr=list(csv.DictReader(io.StringIO(preflight[symbol].get('result_csv',''))))
    if pr:row.update(entry_stage=pr[0]['stage'],entry_error=pr[0]['result'],entry_verified=int(pr[0]['stage']=='entry_verified'))
@@ -43,15 +43,19 @@ def main():
     checks=table(c/'checks.csv.gz');protocol=bool(checks) and all(x['pass']=='1' for x in checks)
     for index,check in enumerate(checks):protocols.append(dict(function=symbol,index=index,**check))
     for op in table(c/'operations.csv.gz'):operations.append(dict(function=symbol,**op))
-    equal=all((n/(phase+'.stdout.gz')).exists() and (c/(phase+'.stdout.gz')).exists() and read(n/(phase+'.stdout.gz'))==read(c/(phase+'.stdout.gz')) for phase in ['v1','v2','restored'])
-    statuses=all(x.get('stage')=='completed' and x.get('result')=='0' and x.get('workload_v1')=='0' and x.get('workload_v2')=='0' for x in [nr,cr])
+    phases=['v1','v2','restored']+(['timed'] if 'workload_timed' in cr else [])
+    equal=all((n/(phase+'.stdout.gz')).exists() and (c/(phase+'.stdout.gz')).exists() and read(n/(phase+'.stdout.gz'))==read(c/(phase+'.stdout.gz')) for phase in phases)
+    statuses=all(x.get('stage')=='completed' and x.get('result')=='0' and x.get('workload_v1')=='0' and x.get('workload_v2')=='0' and x.get('workload_timed','0')=='0' for x in [nr,cr])
     running=row['calls_v1']+row['calls_v2']>0
     published=cr['stage']=='completed'
     row.update(published=int(published),running_in_place=int(running),both_versions_executed=int(row['calls_v1']>0 and row['calls_v2']>0),workload_equal=int(equal),protocol_pass=int(protocol),differential=('pass' if equal and statuses and protocol else 'fail') if running else ('unexercised' if published else 'activation_refused'))
     for arm,folder in [('native',n),('compiled',c)]:
-     values=durations(folder/'graph-v2.txt.gz',symbol)
-     summaries.append(dict(function=symbol,arm=arm,samples=len(values),min_ns=min(values) if values else '',p10_ns=percentile(values,.1),median_ns=percentile(values,.5),p90_ns=percentile(values,.9),p99_ns=percentile(values,.99),max_ns=max(values) if values else ''))
+     timing='graph-timed.txt.gz' if 'workload_timed' in cr else 'graph-v2.txt.gz'
+     values=durations(folder/timing,symbol)
+     summaries.append(dict(function=symbol,arm=arm,bpf_statistics=0 if timing=='graph-timed.txt.gz' else 1,samples=len(values),min_ns=min(values) if values else '',p10_ns=percentile(values,.1),median_ns=percentile(values,.5),p90_ns=percentile(values,.9),p99_ns=percentile(values,.99),max_ns=max(values) if values else ''))
     native,compiled=summaries[-2:]
+    row['workload_window_samples']=compiled['samples']
+    row['per_call_cost_available']=int(running and bool(native['samples']) and bool(compiled['samples']))
     if running and native['samples'] and compiled['samples']:
      costs.append(dict(function=symbol,scheduler=row['scheduler'],busybox=row['busybox'],native_samples=native['samples'],compiled_samples=compiled['samples'],native_median_ns=native['median_ns'],compiled_median_ns=compiled['median_ns'],median_delta_ns=compiled['median_ns']-native['median_ns'],median_ratio=compiled['median_ns']/native['median_ns'] if native['median_ns'] else '',native_p90_ns=native['p90_ns'],compiled_p90_ns=compiled['p90_ns'],native_p99_ns=native['p99_ns'],compiled_p99_ns=compiled['p99_ns']))
   functions.append(row)
@@ -59,7 +63,7 @@ def main():
  counts=[]
  for scope,predicate in [('all',lambda r:True),('scheduler',lambda r:r['scheduler']),('busybox',lambda r:r['busybox'])]:
   selected=[r for r in functions if predicate(r)]
-  for metric,value in [('selected_own_admitted',len(selected)),('entry_verified',sum(r['entry_verified'] for r in selected)),('published',sum(r['published'] for r in selected)),('running_in_place',sum(r['running_in_place'] for r in selected)),('both_versions_executed',sum(r['both_versions_executed'] for r in selected)),('differential_failed',sum(r['differential']=='fail' for r in selected)),('unexercised',sum(r['differential']=='unexercised' for r in selected)),('activation_refused',sum(r['differential']=='activation_refused' for r in selected))]:counts.append(dict(scope=scope,metric=metric,value=value))
+  for metric,value in [('selected_own_admitted',len(selected)),('entry_verified',sum(r['entry_verified'] for r in selected)),('published',sum(r['published'] for r in selected)),('running_in_place',sum(r['running_in_place'] for r in selected)),('both_versions_executed',sum(r['both_versions_executed'] for r in selected)),('window_timed_functions',sum(r['workload_window_samples']>0 for r in selected)),('per_call_cost_available',sum(r['per_call_cost_available'] for r in selected)),('differential_failed',sum(r['differential']=='fail' for r in selected)),('unexercised',sum(r['differential']=='unexercised' for r in selected)),('activation_refused',sum(r['differential']=='activation_refused' for r in selected))]:counts.append(dict(scope=scope,metric=metric,value=value))
  write(a.out/'counts.csv',counts)
  if costs:
   write(a.out/'cost-distribution.csv',[dict(measure='per-function median delta ns',functions=len(costs),p10=percentile([r['median_delta_ns'] for r in costs],.1),median=percentile([r['median_delta_ns'] for r in costs],.5),p90=percentile([r['median_delta_ns'] for r in costs],.9),minimum=min(r['median_delta_ns'] for r in costs),maximum=max(r['median_delta_ns'] for r in costs))])

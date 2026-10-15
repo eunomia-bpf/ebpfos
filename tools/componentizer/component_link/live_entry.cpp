@@ -16,6 +16,8 @@
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Transforms/IPO/GlobalDCE.h>
+#include <llvm/Transforms/Utils/Cloning.h>
+#include <llvm/Analysis/ValueTracking.h>
 #include <llvm/Passes/PassBuilder.h>
 using namespace llvm;
 using ebpfos::ImageTypes;
@@ -280,7 +282,44 @@ int main(int argc,char **argv) {
   auto *value=ConstantDataArray::getString(context,"GPL",true);
   auto *global=new GlobalVariable(*module,value->getType(),true,GlobalValue::ExternalLinkage,value,"ebpfos_live_license");global->setSection("license");
  }
- debug.finalize();if(verifyModule(*module,&errs()))return finish("invalid_adapter_ir",8);
+ debug.finalize();
+ // The entry adapter is an ABI boundary, not a reason to add a second call
+ // on every invocation. Inline the bound source body using LLVM's ordinary
+ // transformation. Keep the original definition and its independent contract.
+ // Transport write ownership onto the copied instructions just as the common
+ // aggregate-ABI inliner does; restore the original instructions afterwards.
+ SmallVector<Instruction *,16> described;
+ if(auto *fields=source->getMetadata("ebpfos.source.write.fields")) {
+  SmallVector<Metadata *,5> description={MDString::get(context,source->getName()),fields,
+   source->getMetadata("ebpfos.source.write.ranges"),source->getMetadata("ebpfos.source.write.globals")};
+  if(auto *bits=source->getMetadata("ebpfos.source.write.bitfields"))description.push_back(bits);
+  auto *owner=MDNode::get(context,description);
+  for(auto &instruction:instructions(source))
+   if((isa<StoreInst>(instruction)||isa<AtomicRMWInst>(instruction)||
+       isa<AtomicCmpXchgInst>(instruction)||isa<MemIntrinsic>(instruction))&&
+      !instruction.getMetadata("ebpfos.source.write.function")) {
+    instruction.setMetadata("ebpfos.source.write.function",owner);described.push_back(&instruction);
+   }
+ }
+ // Native context pointers and compiled global inputs have distinct verifier
+ // contracts. Keep that checked boundary if a source formal is forwarded to
+ // an external pointer consumer. Inlining must not discard the callee's input
+ // contract or ask the entry context to satisfy a stronger lifetime promise.
+ bool forwardedPointer=false;
+ for(auto &instruction:instructions(source))if(auto *consumer=dyn_cast<CallBase>(&instruction)) {
+  auto *callee=consumer->getCalledFunction();
+  if(!callee||!callee->isDeclaration()||callee->isIntrinsic())continue;
+  for(auto &operand:consumer->args())if(operand->getType()->isPointerTy()) {
+   auto *origin=dyn_cast<Argument>(getUnderlyingObject(operand));
+   if(origin&&origin->getParent()==source)forwardedPointer=true;
+  }
+ }
+ InlineFunctionInfo information;
+ auto inlined=forwardedPointer?InlineResult::failure("native pointer input contract"):InlineFunction(*call,information);
+ for(auto *instruction:described)instruction->setMetadata("ebpfos.source.write.function",nullptr);
+ report["entry_body_inlined"]=inlined.isSuccess();
+ if(!inlined.isSuccess())report["inline_refusal"]=inlined.getFailureReason();
+ if(verifyModule(*module,&errs()))return finish("invalid_adapter_ir",8);
  std::error_code error;raw_fd_ostream out(argv[4],error,sys::fs::OF_None);if(error)return finish("output_error",8);
  WriteBitcodeToFile(*module,out);return finish("prepared_for_entry_verification",0);
 }

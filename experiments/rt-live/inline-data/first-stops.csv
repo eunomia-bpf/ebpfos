@@ -1,0 +1,15 @@
+stage,functions
+bind,1
+compiled_ir_unavailable,136
+completed,22
+entry_load,24
+kernel_storage_contract,2
+missing_or_ambiguous_native_entry,3
+native_instruction_binding,25
+native_result_contract,2
+object_open,4
+object_prepare,1
+physical_argument_count,2
+physical_integer_width,2
+physical_pointer_layout,6
+source_prototype_layout,2

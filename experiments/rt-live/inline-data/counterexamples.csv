@@ -1,0 +1,3 @@
+case,function,before,after,repair,raw
+unconditional root inlining,swake_up_one,entry_load: R1 must be referenced or trusted,entry_verified and both versions executed,retain generic boundary for a formal pointer forwarded to an external consumer,results/rt-live-entry-inline-preflight-20261015-01/prepare/4774/entry1-verifier.log.gz
+interrupted guest output,cohort,compiled export has no PROTO_COMPLETE marker,same compiled inputs rerun to completion,preserve partial serial and give it no execution credit,results/rt-live-entry-inline-paired-20261015-02/interrupted/

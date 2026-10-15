@@ -153,7 +153,9 @@ frozen. Both separately booted arms retain the same function-graph observer.
 Program-body run_time is never substituted for whole-call latency.
 
 The first follow-up also reaches tracefs_d_revalidate during controller activity
-but obtains no BusyBox timing samples for it. Program counts alone therefore
+but initially obtains no timing samples for it; the final run has only one
+observer-window sample per arm. The workload itself does not access tracefs.
+Program counts alone therefore
 cannot credit workload coverage or supply its per-call cost. Report actual
 entry execution, workload samples and available native/compiled comparisons
 separately. Ordered counted/uncounted phases and separate guests still have

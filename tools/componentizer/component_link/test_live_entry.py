@@ -25,10 +25,10 @@ __attribute__((noinline)) long sum_signature(long a,int b,word c){return a+b+c;}
   (w/'native.c').write_text(schema+'int main(void){return 0;}\n')
   subprocess.run(['clang-18','-O0','-g','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',w/'native.c','-o',w/'native'],check=True,capture_output=True)
   subprocess.run([a.pahole,'-J',w/'native'],check=True,capture_output=True)
-  def run(label,source,symbol,expected,unnamed=False,packet=None):
+  def run(label,source,symbol,expected,unnamed=False,packet=None,writes=False,inlined=True):
    (w/(label+'.c')).write_text(source)
    subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',w/(label+'.c'),'-o',w/(label+'.bc')],check=True,capture_output=True)
-   if unnamed or packet:
+   if unnamed or packet or writes:
     text=subprocess.check_output(['llvm-dis-18',w/(label+'.bc'),'-o','-'],text=True)
     if unnamed:text='\n'.join(line.replace('local_unnamed_addr ','').replace('unnamed_addr ','').replace(' constant [4',' unnamed_addr constant [4') if line.startswith('@missing_bytes = ') else line for line in text.splitlines())
     if packet:
@@ -40,6 +40,9 @@ __attribute__((noinline)) long sum_signature(long a,int b,word c){return a+b+c;}
      signature=re.search(r'type: !(\d+)',metadata)[1]
      text='\n'.join(line.replace(' !dbg',' "ebpfos.scalar-tail"="'+description+'" !dbg').replace(' {',' !ebpfos.source.value-abi !999999 {') if line.startswith('define ') and '@'+symbol+'(' in line else line for line in text.splitlines())
      text+='\n!999999 = !{!'+signature+'}\n'
+    if writes:
+     text='\n'.join(line.replace(' {',' !ebpfos.source.write.fields !999998 !ebpfos.source.write.ranges !999997 !ebpfos.source.write.globals !999996 {') if line.startswith('define ') and '@'+symbol+'(' in line else line for line in text.splitlines())
+     text+='\n!999998 = !{}\n!999997 = !{}\n!999996 = !{}\n'
     (w/(label+'.ll')).write_text(text)
     subprocess.run(['llvm-as-18',w/(label+'.ll'),'-o',w/(label+'.bc')],check=True,capture_output=True)
    r=subprocess.run([tool,w/(label+'.bc'),w/'native',symbol,w/(label+'-out.bc'),w/(label+'.json')],capture_output=True)
@@ -50,6 +53,10 @@ __attribute__((noinline)) long sum_signature(long a,int b,word c){return a+b+c;}
     check(label+' source body preserved',r.returncode==0)
     text=subprocess.check_output(['llvm-dis-18',w/(label+'-out.bc'),'-o','-'],text=True)
     check(label+' adapter argument named','define i64 @ebpfos_live_entry(ptr %ctx)' in text)
+    adapter=text.split('define i64 @ebpfos_live_entry(',1)[1].split('\n}',1)[0]
+    check(label+' entry call follows input contract',report.get('entry_body_inlined')==inlined and ('@'+symbol+'(' not in adapter)==inlined)
+    if writes:
+     check(label+' copied store retains source write owner','store i64 ' in adapter and '!ebpfos.source.write.function' in adapter)
     if packet:
      adapter=text.split('define i64 @ebpfos_live_entry(',1)[1].split('\n}',1)[0]
      fields=1 if packet[0]=='native_signature' else 2
@@ -77,6 +84,8 @@ int main(void){unsigned long context[]={(unsigned long)-3,7,11};return ebpfos_li
   run('renamed-record',schema.replace('struct object','struct other'),'read_object','source_prototype_layout')
   run('unbound-instruction',schema.replace('return x-3;','__asm__ volatile(".byte 0x00"); return x-3;'),'number','native_instruction_binding')
   run('anonymous-bytes',schema.replace('return i;','return "abcd"[i%4];'),'byte_read','prepared_for_entry_verification')
+  run('write-owner',schema.replace('return p->value;','p->value=7; return p->value;'),'read_object','prepared_for_entry_verification',writes=True)
+  run('native-pointer-contract','extern void consume(struct object *);\n'+schema.replace('return p->value;','consume(p); return p->value;'),'read_object','prepared_for_entry_verification',inlined=False)
   run('named-bytes','const unsigned char missing_bytes[4]={1,2,3,4};\n'+schema.replace('return i;','return missing_bytes[i%4];'),'byte_read','kernel_storage_contract',unnamed=True)
   run('physical-packet','struct frame {unsigned long address;};\n'+schema.replace('word read_object(struct object *p){return p->value;}','word read_object(struct frame *p){return ((struct object *)p->address)->value;}'),'read_object','prepared_for_entry_verification',packet=('native_signature','r;0:i64;'))
   run('reordered-packet','struct pair {long first;unsigned long second;};\n'+schema.replace('long packed_sum(long a,int b,word c){return a+b+c;}','long packed_sum(int b,struct pair *p){return p->first+b+p->second;}'),'packed_sum','prepared_for_entry_verification',packet=('sum_signature','r1,;0:i64s;2:i64;'))

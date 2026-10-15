@@ -6,13 +6,18 @@ argument lists in the framework. The first measured scope is the union of
 WK's scheduler and BusyBox own-body admissions. [Results and limits](analysis.md)
 and [per-function verdicts](data/functions.csv) distinguish preparation,
 actual entry admission, execution, and differential failure.
+The [entry-cost follow-up](inline-analysis.md) removes an avoidable source
+call and measures steady calls with BPF statistics disabled.
 
 `tools/componentizer/component_link/live_entry.cpp` accepts a compiled source
 member and the execution kernel's BTF. It checks the logical source signature,
 record layout, physical arguments and result against that entry, reconstructs
 the compiler's scalar argument packets, then emits
-one context adapter calling the unchanged compiled member. Its name comes
-from the verdict table. Members stay ordinary subprograms. Existing native
+one context adapter containing the unchanged compiled body through ordinary
+LLVM inlining. If a source pointer is forwarded to an external pointer
+consumer, the compiled call boundary retains its checked input contract.
+The original definition remains unchanged. Its name comes
+from the verdict table. Other members stay ordinary subprograms. Existing native
 imports retain their registered kfunc checks; unbound live storage refuses.
 Already-lowered instruction descriptors must still name their actual execution-image
 primitive; stale numeric bindings refuse. An optimized second compilation supplies
@@ -34,6 +39,14 @@ The same BusyBox script runs for every function. Native and compiled arms boot
 separately. A completed workload with no program calls receives no execution
 or source differential credit. This is a bounded OS-observable differential,
 not a proof for all function arguments.
+
+Execution counts are collected before a further steady-version workload with
+BPF run statistics disabled. Counter snapshots confirm accounting stays off;
+the version binding is unchanged. Native and compiled guests use the same
+function-graph observer at the original entry. The report separates actual
+program execution from entries with workload-window timing samples, and leaves costs
+unavailable when either arm has no samples. Required BPF execution-context
+and recursion bookkeeping still contributes to measured call cost.
 
 Build the adapter with `build.py --tool-only --work WORK --out RAW --libbpf LIB`.
 Run `prepare.py --verdict TABLE [--verdict TABLE] --units UNITS --tool TOOL

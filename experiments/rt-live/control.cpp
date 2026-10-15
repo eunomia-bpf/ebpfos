@@ -42,7 +42,7 @@ int main(int argc,char **argv) {
  checks<<"check,pass\n";
  bool protocol=true;
  auto check=[&](const char *name,bool value){checks<<name<<','<<value<<'\n';checks.flush();protocol &= value;};
- report<<"function,stage,result,calls_v1,calls_v2,workload_v1,workload_v2,update_during_workload,graph_enabled\n";
+ report<<"function,stage,result,calls_v1,calls_v2,workload_v1,workload_v2,update_during_workload,graph_enabled,workload_timed,stats_disabled_timing\n";
  operations<<"operation,epoch,result,nanoseconds\n";
  programs<<"version,program_id,attach_btf_id,instructions,jit_bytes,calls,run_time_ns\n";
  mkdir("/trace",0700);mount("tracefs","/trace","tracefs",0,nullptr);
@@ -79,7 +79,7 @@ int main(int argc,char **argv) {
   }
   for(auto *object:objects)bpf_object__close(object);bpf_object__close(manager);btf__free(image);if(stats>=0)close(stats);
  };
- auto failed=[&](const char *stage,int error){report<<symbol<<','<<stage<<','<<error<<",0,0,-1,-1,0,"<<graph<<'\n';report.flush();cleanup();return 0;};
+ auto failed=[&](const char *stage,int error){report<<symbol<<','<<stage<<','<<error<<",0,0,-1,-1,0,"<<graph<<",-1,0\n";report.flush();cleanup();return 0;};
  if(compiled) {
   manager=load("/manager.o","manager-verifier.log");if(!manager)return failed("manager_load",-1);
   manager_fd=bpf_program__fd(bpf_object__find_program_by_name(manager,"live_manager"));
@@ -134,6 +134,28 @@ int main(int argc,char **argv) {
    calls[version]=info.run_cnt;programs<<version+1<<','<<info.id<<','<<info.attach_btf_id<<','<<info.xlated_prog_len/8<<','<<info.jited_prog_len<<','<<info.run_cnt<<','<<info.run_time_ns<<'\n';
   }
  }
+ // Establish execution counts above, then remove BPF accounting from an
+ // additional steady-v2 workload. The published binding is unchanged. Both
+ // guests retain the same whole-call function-graph observer. No body-only
+ // program run-time counter is used as the source call cost.
+ bool stats_disabled=stats>=0&&close(stats)==0;stats=-1;
+ check("timing excludes BPF statistics",stats_disabled);
+ unsigned long long timing_counts[2]={};
+ if(compiled)for(unsigned version=0;version<2;++version) {
+  bpf_prog_info info={};unsigned size=sizeof(info);
+  check("timing counter snapshot available",!bpf_prog_get_info_by_fd(fds[version],&info,&size));
+  timing_counts[version]=info.run_cnt;
+ }
+ put("/trace/trace","");put("/trace/tracing_on","1");
+ int timed_result=finish(workload("timed"));put("/trace/tracing_on","0");
+ std::ofstream("graph-timed.txt")<<get("/trace/trace");
+ check("timed workload succeeds",timed_result==0);
+ if(compiled)for(unsigned version=0;version<2;++version) {
+  bpf_prog_info info={};unsigned size=sizeof(info);
+  check("timing counters remain unchanged",!bpf_prog_get_info_by_fd(fds[version],&info,&size)&&info.run_cnt==timing_counts[version]);
+ }
+ stats=bpf_enable_stats(BPF_STATS_RUN_TIME);
+ check("retirement counters enabled",stats>=0);
  if(compiled) {
   check("current removal completes",invoke(EBPFOS_NATIVE_FUNCTION_REMOVE,0,state().epoch)==0);
   bpf_prog_info before[2]={};
@@ -147,6 +169,6 @@ int main(int argc,char **argv) {
   check("retired program info unavailable",bpf_prog_get_info_by_fd(fds[version],&info,&size)==-EBADFD);
   check("retired descriptor closed",fcntl(fds[version],F_GETFD)<0&&errno==EBADF);
  }
- report<<symbol<<",completed,"<<(protocol?update:-EPROTO)<<','<<calls[0]<<','<<calls[1]<<','<<first_result<<','<<second_result<<','<<in_flight<<','<<graph<<'\n';report.flush();
+ report<<symbol<<",completed,"<<(protocol?update:-EPROTO)<<','<<calls[0]<<','<<calls[1]<<','<<first_result<<','<<second_result<<','<<in_flight<<','<<graph<<','<<timed_result<<','<<stats_disabled<<'\n';report.flush();
  put("/trace/current_tracer","nop");return 0;
 }

@@ -1,0 +1,2 @@
+measure,functions,p10,median,p90,minimum,maximum
+per-function median delta ns,16,152.5,250.0,785.25,70.0,3331.0

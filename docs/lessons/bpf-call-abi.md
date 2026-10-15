@@ -774,3 +774,20 @@ execution reproduces the old adapter's failure and passes with the common
 repair, including reordered register/packet inputs. Fresh scoped KVM checks
 and separate native/compiled workload guests are retained under
 `results/rt-live-20261015-01/` and the numbered roots linked in the analysis.
+
+## Entry inlining can discard a checked pointer boundary, October 15
+
+The [RT entry-cost follow-up](../../experiments/rt-live/inline-analysis.md)
+inlines the source root into the generated native-entry adapter. Unconditional
+inlining admits three previously rejected entries but makes swake_up_one fail
+at its native spin-lock call: the context pointer does not satisfy that
+consumer's trusted-input requirement. Keeping the verifier rejection is correct;
+inlining cannot invent a lifetime or trust promise. The generic adapter retains
+the compiled call boundary when a pointer formal, including a constant-offset
+derivative, is forwarded to an external pointer consumer. The original source
+definition and all argument checks remain intact. Other roots use ordinary
+LLVM inlining, carrying source-write identity onto copied writes. Host controls
+cover both call shapes and unchanged source definitions; fresh KVM admission
+checks the resulting entries. The raw unconditional rejection is retained in
+results/rt-live-entry-inline-preflight-20261015-01/. This is an optimization
+restriction, not a new pointer permission or a verifier change.

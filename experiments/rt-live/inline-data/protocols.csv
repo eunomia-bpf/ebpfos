@@ -1,0 +1,487 @@
+function,index,check,pass
+lapic_next_deadline,0,handoff drains preparation ownership,1
+lapic_next_deadline,1,stale preparation cleanup refused,1
+lapic_next_deadline,2,active program close refused,1
+lapic_next_deadline,3,stale code update refused,1
+lapic_next_deadline,4,stale removal preserves current version,1
+lapic_next_deadline,5,timing excludes BPF statistics,1
+lapic_next_deadline,6,timing counter snapshot available,1
+lapic_next_deadline,7,timing counter snapshot available,1
+lapic_next_deadline,8,timed workload succeeds,1
+lapic_next_deadline,9,timing counters remain unchanged,1
+lapic_next_deadline,10,timing counters remain unchanged,1
+lapic_next_deadline,11,retirement counters enabled,1
+lapic_next_deadline,12,current removal completes,1
+lapic_next_deadline,13,removed program still owned,1
+lapic_next_deadline,14,removed program still owned,1
+lapic_next_deadline,15,native workload succeeds after removal,1
+lapic_next_deadline,16,retired program count stops,1
+lapic_next_deadline,17,retired program count stops,1
+lapic_next_deadline,18,retired program info unavailable,1
+lapic_next_deadline,19,retired descriptor closed,1
+lapic_next_deadline,20,retired program info unavailable,1
+lapic_next_deadline,21,retired descriptor closed,1
+fault_in_kernel_space,0,handoff drains preparation ownership,1
+fault_in_kernel_space,1,stale preparation cleanup refused,1
+fault_in_kernel_space,2,active program close refused,1
+fault_in_kernel_space,3,stale code update refused,1
+fault_in_kernel_space,4,stale removal preserves current version,1
+fault_in_kernel_space,5,timing excludes BPF statistics,1
+fault_in_kernel_space,6,timing counter snapshot available,1
+fault_in_kernel_space,7,timing counter snapshot available,1
+fault_in_kernel_space,8,timed workload succeeds,1
+fault_in_kernel_space,9,timing counters remain unchanged,1
+fault_in_kernel_space,10,timing counters remain unchanged,1
+fault_in_kernel_space,11,retirement counters enabled,1
+fault_in_kernel_space,12,current removal completes,1
+fault_in_kernel_space,13,removed program still owned,1
+fault_in_kernel_space,14,removed program still owned,1
+fault_in_kernel_space,15,native workload succeeds after removal,1
+fault_in_kernel_space,16,retired program count stops,1
+fault_in_kernel_space,17,retired program count stops,1
+fault_in_kernel_space,18,retired program info unavailable,1
+fault_in_kernel_space,19,retired descriptor closed,1
+fault_in_kernel_space,20,retired program info unavailable,1
+fault_in_kernel_space,21,retired descriptor closed,1
+copy_from_kernel_nofault_allowed,0,handoff drains preparation ownership,1
+copy_from_kernel_nofault_allowed,1,stale preparation cleanup refused,1
+copy_from_kernel_nofault_allowed,2,active program close refused,1
+copy_from_kernel_nofault_allowed,3,stale code update refused,1
+copy_from_kernel_nofault_allowed,4,stale removal preserves current version,1
+copy_from_kernel_nofault_allowed,5,timing excludes BPF statistics,1
+copy_from_kernel_nofault_allowed,6,timing counter snapshot available,1
+copy_from_kernel_nofault_allowed,7,timing counter snapshot available,1
+copy_from_kernel_nofault_allowed,8,timed workload succeeds,1
+copy_from_kernel_nofault_allowed,9,timing counters remain unchanged,1
+copy_from_kernel_nofault_allowed,10,timing counters remain unchanged,1
+copy_from_kernel_nofault_allowed,11,retirement counters enabled,1
+copy_from_kernel_nofault_allowed,12,current removal completes,1
+copy_from_kernel_nofault_allowed,13,removed program still owned,1
+copy_from_kernel_nofault_allowed,14,removed program still owned,1
+copy_from_kernel_nofault_allowed,15,native workload succeeds after removal,1
+copy_from_kernel_nofault_allowed,16,retired program count stops,1
+copy_from_kernel_nofault_allowed,17,retired program count stops,1
+copy_from_kernel_nofault_allowed,18,retired program info unavailable,1
+copy_from_kernel_nofault_allowed,19,retired descriptor closed,1
+copy_from_kernel_nofault_allowed,20,retired program info unavailable,1
+copy_from_kernel_nofault_allowed,21,retired descriptor closed,1
+pid_child_should_wake,0,handoff drains preparation ownership,1
+pid_child_should_wake,1,stale preparation cleanup refused,1
+pid_child_should_wake,2,active program close refused,1
+pid_child_should_wake,3,stale code update refused,1
+pid_child_should_wake,4,stale removal preserves current version,1
+pid_child_should_wake,5,timing excludes BPF statistics,1
+pid_child_should_wake,6,timing counter snapshot available,1
+pid_child_should_wake,7,timing counter snapshot available,1
+pid_child_should_wake,8,timed workload succeeds,1
+pid_child_should_wake,9,timing counters remain unchanged,1
+pid_child_should_wake,10,timing counters remain unchanged,1
+pid_child_should_wake,11,retirement counters enabled,1
+pid_child_should_wake,12,current removal completes,1
+pid_child_should_wake,13,removed program still owned,1
+pid_child_should_wake,14,removed program still owned,1
+pid_child_should_wake,15,native workload succeeds after removal,1
+pid_child_should_wake,16,retired program count stops,1
+pid_child_should_wake,17,retired program count stops,1
+pid_child_should_wake,18,retired program info unavailable,1
+pid_child_should_wake,19,retired descriptor closed,1
+pid_child_should_wake,20,retired program info unavailable,1
+pid_child_should_wake,21,retired descriptor closed,1
+sigaction_compat_abi,0,handoff drains preparation ownership,1
+sigaction_compat_abi,1,stale preparation cleanup refused,1
+sigaction_compat_abi,2,active program close refused,1
+sigaction_compat_abi,3,stale code update refused,1
+sigaction_compat_abi,4,stale removal preserves current version,1
+sigaction_compat_abi,5,timing excludes BPF statistics,1
+sigaction_compat_abi,6,timing counter snapshot available,1
+sigaction_compat_abi,7,timing counter snapshot available,1
+sigaction_compat_abi,8,timed workload succeeds,1
+sigaction_compat_abi,9,timing counters remain unchanged,1
+sigaction_compat_abi,10,timing counters remain unchanged,1
+sigaction_compat_abi,11,retirement counters enabled,1
+sigaction_compat_abi,12,current removal completes,1
+sigaction_compat_abi,13,removed program still owned,1
+sigaction_compat_abi,14,removed program still owned,1
+sigaction_compat_abi,15,native workload succeeds after removal,1
+sigaction_compat_abi,16,retired program count stops,1
+sigaction_compat_abi,17,retired program count stops,1
+sigaction_compat_abi,18,retired program info unavailable,1
+sigaction_compat_abi,19,retired descriptor closed,1
+sigaction_compat_abi,20,retired program info unavailable,1
+sigaction_compat_abi,21,retired descriptor closed,1
+__x64_sys_rseq,0,handoff drains preparation ownership,1
+__x64_sys_rseq,1,stale preparation cleanup refused,1
+__x64_sys_rseq,2,active program close refused,1
+__x64_sys_rseq,3,stale code update refused,1
+__x64_sys_rseq,4,stale removal preserves current version,1
+__x64_sys_rseq,5,timing excludes BPF statistics,1
+__x64_sys_rseq,6,timing counter snapshot available,1
+__x64_sys_rseq,7,timing counter snapshot available,1
+__x64_sys_rseq,8,timed workload succeeds,1
+__x64_sys_rseq,9,timing counters remain unchanged,1
+__x64_sys_rseq,10,timing counters remain unchanged,1
+__x64_sys_rseq,11,retirement counters enabled,1
+__x64_sys_rseq,12,current removal completes,1
+__x64_sys_rseq,13,removed program still owned,1
+__x64_sys_rseq,14,removed program still owned,1
+__x64_sys_rseq,15,native workload succeeds after removal,1
+__x64_sys_rseq,16,retired program count stops,1
+__x64_sys_rseq,17,retired program count stops,1
+__x64_sys_rseq,18,retired program info unavailable,1
+__x64_sys_rseq,19,retired descriptor closed,1
+__x64_sys_rseq,20,retired program info unavailable,1
+__x64_sys_rseq,21,retired descriptor closed,1
+vruntime_eligible,0,handoff drains preparation ownership,1
+vruntime_eligible,1,stale preparation cleanup refused,1
+vruntime_eligible,2,active program close refused,1
+vruntime_eligible,3,stale code update refused,1
+vruntime_eligible,4,stale removal preserves current version,1
+vruntime_eligible,5,timing excludes BPF statistics,1
+vruntime_eligible,6,timing counter snapshot available,1
+vruntime_eligible,7,timing counter snapshot available,1
+vruntime_eligible,8,timed workload succeeds,1
+vruntime_eligible,9,timing counters remain unchanged,1
+vruntime_eligible,10,timing counters remain unchanged,1
+vruntime_eligible,11,retirement counters enabled,1
+vruntime_eligible,12,current removal completes,1
+vruntime_eligible,13,removed program still owned,1
+vruntime_eligible,14,removed program still owned,1
+vruntime_eligible,15,native workload succeeds after removal,1
+vruntime_eligible,16,retired program count stops,1
+vruntime_eligible,17,retired program count stops,1
+vruntime_eligible,18,retired program info unavailable,1
+vruntime_eligible,19,retired descriptor closed,1
+vruntime_eligible,20,retired program info unavailable,1
+vruntime_eligible,21,retired descriptor closed,1
+arch_cpu_idle_exit,0,handoff drains preparation ownership,1
+arch_cpu_idle_exit,1,stale preparation cleanup refused,1
+arch_cpu_idle_exit,2,active program close refused,1
+arch_cpu_idle_exit,3,stale code update refused,1
+arch_cpu_idle_exit,4,stale removal preserves current version,1
+arch_cpu_idle_exit,5,timing excludes BPF statistics,1
+arch_cpu_idle_exit,6,timing counter snapshot available,1
+arch_cpu_idle_exit,7,timing counter snapshot available,1
+arch_cpu_idle_exit,8,timed workload succeeds,1
+arch_cpu_idle_exit,9,timing counters remain unchanged,1
+arch_cpu_idle_exit,10,timing counters remain unchanged,1
+arch_cpu_idle_exit,11,retirement counters enabled,1
+arch_cpu_idle_exit,12,current removal completes,1
+arch_cpu_idle_exit,13,removed program still owned,1
+arch_cpu_idle_exit,14,removed program still owned,1
+arch_cpu_idle_exit,15,native workload succeeds after removal,1
+arch_cpu_idle_exit,16,retired program count stops,1
+arch_cpu_idle_exit,17,retired program count stops,1
+arch_cpu_idle_exit,18,retired program info unavailable,1
+arch_cpu_idle_exit,19,retired descriptor closed,1
+arch_cpu_idle_exit,20,retired program info unavailable,1
+arch_cpu_idle_exit,21,retired descriptor closed,1
+__accumulate_pelt_segments,0,handoff drains preparation ownership,1
+__accumulate_pelt_segments,1,stale preparation cleanup refused,1
+__accumulate_pelt_segments,2,active program close refused,1
+__accumulate_pelt_segments,3,stale code update refused,1
+__accumulate_pelt_segments,4,stale removal preserves current version,1
+__accumulate_pelt_segments,5,timing excludes BPF statistics,1
+__accumulate_pelt_segments,6,timing counter snapshot available,1
+__accumulate_pelt_segments,7,timing counter snapshot available,1
+__accumulate_pelt_segments,8,timed workload succeeds,1
+__accumulate_pelt_segments,9,timing counters remain unchanged,1
+__accumulate_pelt_segments,10,timing counters remain unchanged,1
+__accumulate_pelt_segments,11,retirement counters enabled,1
+__accumulate_pelt_segments,12,current removal completes,1
+__accumulate_pelt_segments,13,removed program still owned,1
+__accumulate_pelt_segments,14,removed program still owned,1
+__accumulate_pelt_segments,15,native workload succeeds after removal,1
+__accumulate_pelt_segments,16,retired program count stops,1
+__accumulate_pelt_segments,17,retired program count stops,1
+__accumulate_pelt_segments,18,retired program info unavailable,1
+__accumulate_pelt_segments,19,retired descriptor closed,1
+__accumulate_pelt_segments,20,retired program info unavailable,1
+__accumulate_pelt_segments,21,retired descriptor closed,1
+swake_up_one,0,handoff drains preparation ownership,1
+swake_up_one,1,stale preparation cleanup refused,1
+swake_up_one,2,active program close refused,1
+swake_up_one,3,stale code update refused,1
+swake_up_one,4,stale removal preserves current version,1
+swake_up_one,5,timing excludes BPF statistics,1
+swake_up_one,6,timing counter snapshot available,1
+swake_up_one,7,timing counter snapshot available,1
+swake_up_one,8,timed workload succeeds,1
+swake_up_one,9,timing counters remain unchanged,1
+swake_up_one,10,timing counters remain unchanged,1
+swake_up_one,11,retirement counters enabled,1
+swake_up_one,12,current removal completes,1
+swake_up_one,13,removed program still owned,1
+swake_up_one,14,removed program still owned,1
+swake_up_one,15,native workload succeeds after removal,1
+swake_up_one,16,retired program count stops,1
+swake_up_one,17,retired program count stops,1
+swake_up_one,18,retired program info unavailable,1
+swake_up_one,19,retired descriptor closed,1
+swake_up_one,20,retired program info unavailable,1
+swake_up_one,21,retired descriptor closed,1
+rcu_gp_slow,0,handoff drains preparation ownership,1
+rcu_gp_slow,1,stale preparation cleanup refused,1
+rcu_gp_slow,2,active program close refused,1
+rcu_gp_slow,3,stale code update refused,1
+rcu_gp_slow,4,stale removal preserves current version,1
+rcu_gp_slow,5,timing excludes BPF statistics,1
+rcu_gp_slow,6,timing counter snapshot available,1
+rcu_gp_slow,7,timing counter snapshot available,1
+rcu_gp_slow,8,timed workload succeeds,1
+rcu_gp_slow,9,timing counters remain unchanged,1
+rcu_gp_slow,10,timing counters remain unchanged,1
+rcu_gp_slow,11,retirement counters enabled,1
+rcu_gp_slow,12,current removal completes,1
+rcu_gp_slow,13,removed program still owned,1
+rcu_gp_slow,14,removed program still owned,1
+rcu_gp_slow,15,native workload succeeds after removal,1
+rcu_gp_slow,16,retired program count stops,1
+rcu_gp_slow,17,retired program count stops,1
+rcu_gp_slow,18,retired program info unavailable,1
+rcu_gp_slow,19,retired descriptor closed,1
+rcu_gp_slow,20,retired program info unavailable,1
+rcu_gp_slow,21,retired descriptor closed,1
+is_mergeable_anon_vma,0,handoff drains preparation ownership,1
+is_mergeable_anon_vma,1,stale preparation cleanup refused,1
+is_mergeable_anon_vma,2,active program close refused,1
+is_mergeable_anon_vma,3,stale code update refused,1
+is_mergeable_anon_vma,4,stale removal preserves current version,1
+is_mergeable_anon_vma,5,timing excludes BPF statistics,1
+is_mergeable_anon_vma,6,timing counter snapshot available,1
+is_mergeable_anon_vma,7,timing counter snapshot available,1
+is_mergeable_anon_vma,8,timed workload succeeds,1
+is_mergeable_anon_vma,9,timing counters remain unchanged,1
+is_mergeable_anon_vma,10,timing counters remain unchanged,1
+is_mergeable_anon_vma,11,retirement counters enabled,1
+is_mergeable_anon_vma,12,current removal completes,1
+is_mergeable_anon_vma,13,removed program still owned,1
+is_mergeable_anon_vma,14,removed program still owned,1
+is_mergeable_anon_vma,15,native workload succeeds after removal,1
+is_mergeable_anon_vma,16,retired program count stops,1
+is_mergeable_anon_vma,17,retired program count stops,1
+is_mergeable_anon_vma,18,retired program info unavailable,1
+is_mergeable_anon_vma,19,retired descriptor closed,1
+is_mergeable_anon_vma,20,retired program info unavailable,1
+is_mergeable_anon_vma,21,retired descriptor closed,1
+vma_fs_can_writeback,0,handoff drains preparation ownership,1
+vma_fs_can_writeback,1,stale preparation cleanup refused,1
+vma_fs_can_writeback,2,active program close refused,1
+vma_fs_can_writeback,3,stale code update refused,1
+vma_fs_can_writeback,4,stale removal preserves current version,1
+vma_fs_can_writeback,5,timing excludes BPF statistics,1
+vma_fs_can_writeback,6,timing counter snapshot available,1
+vma_fs_can_writeback,7,timing counter snapshot available,1
+vma_fs_can_writeback,8,timed workload succeeds,1
+vma_fs_can_writeback,9,timing counters remain unchanged,1
+vma_fs_can_writeback,10,timing counters remain unchanged,1
+vma_fs_can_writeback,11,retirement counters enabled,1
+vma_fs_can_writeback,12,current removal completes,1
+vma_fs_can_writeback,13,removed program still owned,1
+vma_fs_can_writeback,14,removed program still owned,1
+vma_fs_can_writeback,15,native workload succeeds after removal,1
+vma_fs_can_writeback,16,retired program count stops,1
+vma_fs_can_writeback,17,retired program count stops,1
+vma_fs_can_writeback,18,retired program info unavailable,1
+vma_fs_can_writeback,19,retired descriptor closed,1
+vma_fs_can_writeback,20,retired program info unavailable,1
+vma_fs_can_writeback,21,retired descriptor closed,1
+__zone_watermark_ok,0,handoff drains preparation ownership,1
+__zone_watermark_ok,1,stale preparation cleanup refused,1
+__zone_watermark_ok,2,active program close refused,1
+__zone_watermark_ok,3,stale code update refused,1
+__zone_watermark_ok,4,stale removal preserves current version,1
+__zone_watermark_ok,5,timing excludes BPF statistics,1
+__zone_watermark_ok,6,timing counter snapshot available,1
+__zone_watermark_ok,7,timing counter snapshot available,1
+__zone_watermark_ok,8,timed workload succeeds,1
+__zone_watermark_ok,9,timing counters remain unchanged,1
+__zone_watermark_ok,10,timing counters remain unchanged,1
+__zone_watermark_ok,11,retirement counters enabled,1
+__zone_watermark_ok,12,current removal completes,1
+__zone_watermark_ok,13,removed program still owned,1
+__zone_watermark_ok,14,removed program still owned,1
+__zone_watermark_ok,15,native workload succeeds after removal,1
+__zone_watermark_ok,16,retired program count stops,1
+__zone_watermark_ok,17,retired program count stops,1
+__zone_watermark_ok,18,retired program info unavailable,1
+__zone_watermark_ok,19,retired descriptor closed,1
+__zone_watermark_ok,20,retired program info unavailable,1
+__zone_watermark_ok,21,retired descriptor closed,1
+d_op_flags,0,handoff drains preparation ownership,1
+d_op_flags,1,stale preparation cleanup refused,1
+d_op_flags,2,active program close refused,1
+d_op_flags,3,stale code update refused,1
+d_op_flags,4,stale removal preserves current version,1
+d_op_flags,5,timing excludes BPF statistics,1
+d_op_flags,6,timing counter snapshot available,1
+d_op_flags,7,timing counter snapshot available,1
+d_op_flags,8,timed workload succeeds,1
+d_op_flags,9,timing counters remain unchanged,1
+d_op_flags,10,timing counters remain unchanged,1
+d_op_flags,11,retirement counters enabled,1
+d_op_flags,12,current removal completes,1
+d_op_flags,13,removed program still owned,1
+d_op_flags,14,removed program still owned,1
+d_op_flags,15,native workload succeeds after removal,1
+d_op_flags,16,retired program count stops,1
+d_op_flags,17,retired program count stops,1
+d_op_flags,18,retired program info unavailable,1
+d_op_flags,19,retired descriptor closed,1
+d_op_flags,20,retired program info unavailable,1
+d_op_flags,21,retired descriptor closed,1
+inode_just_drop,0,handoff drains preparation ownership,1
+inode_just_drop,1,stale preparation cleanup refused,1
+inode_just_drop,2,active program close refused,1
+inode_just_drop,3,stale code update refused,1
+inode_just_drop,4,stale removal preserves current version,1
+inode_just_drop,5,timing excludes BPF statistics,1
+inode_just_drop,6,timing counter snapshot available,1
+inode_just_drop,7,timing counter snapshot available,1
+inode_just_drop,8,timed workload succeeds,1
+inode_just_drop,9,timing counters remain unchanged,1
+inode_just_drop,10,timing counters remain unchanged,1
+inode_just_drop,11,retirement counters enabled,1
+inode_just_drop,12,current removal completes,1
+inode_just_drop,13,removed program still owned,1
+inode_just_drop,14,removed program still owned,1
+inode_just_drop,15,native workload succeeds after removal,1
+inode_just_drop,16,retired program count stops,1
+inode_just_drop,17,retired program count stops,1
+inode_just_drop,18,retired program info unavailable,1
+inode_just_drop,19,retired descriptor closed,1
+inode_just_drop,20,retired program info unavailable,1
+inode_just_drop,21,retired descriptor closed,1
+pid_delete_dentry,0,handoff drains preparation ownership,1
+pid_delete_dentry,1,stale preparation cleanup refused,1
+pid_delete_dentry,2,active program close refused,1
+pid_delete_dentry,3,stale code update refused,1
+pid_delete_dentry,4,stale removal preserves current version,1
+pid_delete_dentry,5,timing excludes BPF statistics,1
+pid_delete_dentry,6,timing counter snapshot available,1
+pid_delete_dentry,7,timing counter snapshot available,1
+pid_delete_dentry,8,timed workload succeeds,1
+pid_delete_dentry,9,timing counters remain unchanged,1
+pid_delete_dentry,10,timing counters remain unchanged,1
+pid_delete_dentry,11,retirement counters enabled,1
+pid_delete_dentry,12,current removal completes,1
+pid_delete_dentry,13,removed program still owned,1
+pid_delete_dentry,14,removed program still owned,1
+pid_delete_dentry,15,native workload succeeds after removal,1
+pid_delete_dentry,16,retired program count stops,1
+pid_delete_dentry,17,retired program count stops,1
+pid_delete_dentry,18,retired program info unavailable,1
+pid_delete_dentry,19,retired descriptor closed,1
+pid_delete_dentry,20,retired program info unavailable,1
+pid_delete_dentry,21,retired descriptor closed,1
+tracefs_d_revalidate,0,handoff drains preparation ownership,1
+tracefs_d_revalidate,1,stale preparation cleanup refused,1
+tracefs_d_revalidate,2,active program close refused,1
+tracefs_d_revalidate,3,stale code update refused,1
+tracefs_d_revalidate,4,stale removal preserves current version,1
+tracefs_d_revalidate,5,timing excludes BPF statistics,1
+tracefs_d_revalidate,6,timing counter snapshot available,1
+tracefs_d_revalidate,7,timing counter snapshot available,1
+tracefs_d_revalidate,8,timed workload succeeds,1
+tracefs_d_revalidate,9,timing counters remain unchanged,1
+tracefs_d_revalidate,10,timing counters remain unchanged,1
+tracefs_d_revalidate,11,retirement counters enabled,1
+tracefs_d_revalidate,12,current removal completes,1
+tracefs_d_revalidate,13,removed program still owned,1
+tracefs_d_revalidate,14,removed program still owned,1
+tracefs_d_revalidate,15,native workload succeeds after removal,1
+tracefs_d_revalidate,16,retired program count stops,1
+tracefs_d_revalidate,17,retired program count stops,1
+tracefs_d_revalidate,18,retired program info unavailable,1
+tracefs_d_revalidate,19,retired descriptor closed,1
+tracefs_d_revalidate,20,retired program info unavailable,1
+tracefs_d_revalidate,21,retired descriptor closed,1
+_find_last_bit,0,handoff drains preparation ownership,1
+_find_last_bit,1,stale preparation cleanup refused,1
+io_serial_in,0,handoff drains preparation ownership,1
+io_serial_in,1,stale preparation cleanup refused,1
+io_serial_in,2,active program close refused,1
+io_serial_in,3,stale code update refused,1
+io_serial_in,4,stale removal preserves current version,1
+io_serial_in,5,timing excludes BPF statistics,1
+io_serial_in,6,timing counter snapshot available,1
+io_serial_in,7,timing counter snapshot available,1
+io_serial_in,8,timed workload succeeds,1
+io_serial_in,9,timing counters remain unchanged,1
+io_serial_in,10,timing counters remain unchanged,1
+io_serial_in,11,retirement counters enabled,1
+io_serial_in,12,current removal completes,1
+io_serial_in,13,removed program still owned,1
+io_serial_in,14,removed program still owned,1
+io_serial_in,15,native workload succeeds after removal,1
+io_serial_in,16,retired program count stops,1
+io_serial_in,17,retired program count stops,1
+io_serial_in,18,retired program info unavailable,1
+io_serial_in,19,retired descriptor closed,1
+io_serial_in,20,retired program info unavailable,1
+io_serial_in,21,retired descriptor closed,1
+io_serial_out,0,handoff drains preparation ownership,1
+io_serial_out,1,stale preparation cleanup refused,1
+io_serial_out,2,active program close refused,1
+io_serial_out,3,stale code update refused,1
+io_serial_out,4,stale removal preserves current version,1
+io_serial_out,5,timing excludes BPF statistics,1
+io_serial_out,6,timing counter snapshot available,1
+io_serial_out,7,timing counter snapshot available,1
+io_serial_out,8,timed workload succeeds,1
+io_serial_out,9,timing counters remain unchanged,1
+io_serial_out,10,timing counters remain unchanged,1
+io_serial_out,11,retirement counters enabled,1
+io_serial_out,12,current removal completes,1
+io_serial_out,13,removed program still owned,1
+io_serial_out,14,removed program still owned,1
+io_serial_out,15,native workload succeeds after removal,1
+io_serial_out,16,retired program count stops,1
+io_serial_out,17,retired program count stops,1
+io_serial_out,18,retired program info unavailable,1
+io_serial_out,19,retired descriptor closed,1
+io_serial_out,20,retired program info unavailable,1
+io_serial_out,21,retired descriptor closed,1
+i8042_wait_write,0,handoff drains preparation ownership,1
+i8042_wait_write,1,stale preparation cleanup refused,1
+i8042_wait_write,2,active program close refused,1
+i8042_wait_write,3,stale code update refused,1
+i8042_wait_write,4,stale removal preserves current version,1
+i8042_wait_write,5,timing excludes BPF statistics,1
+i8042_wait_write,6,timing counter snapshot available,1
+i8042_wait_write,7,timing counter snapshot available,1
+i8042_wait_write,8,timed workload succeeds,1
+i8042_wait_write,9,timing counters remain unchanged,1
+i8042_wait_write,10,timing counters remain unchanged,1
+i8042_wait_write,11,retirement counters enabled,1
+i8042_wait_write,12,current removal completes,1
+i8042_wait_write,13,removed program still owned,1
+i8042_wait_write,14,removed program still owned,1
+i8042_wait_write,15,native workload succeeds after removal,1
+i8042_wait_write,16,retired program count stops,1
+i8042_wait_write,17,retired program count stops,1
+i8042_wait_write,18,retired program info unavailable,1
+i8042_wait_write,19,retired descriptor closed,1
+i8042_wait_write,20,retired program info unavailable,1
+i8042_wait_write,21,retired descriptor closed,1
+i8042_aux_write,0,handoff drains preparation ownership,1
+i8042_aux_write,1,stale preparation cleanup refused,1
+i8042_aux_write,2,active program close refused,1
+i8042_aux_write,3,stale code update refused,1
+i8042_aux_write,4,stale removal preserves current version,1
+i8042_aux_write,5,timing excludes BPF statistics,1
+i8042_aux_write,6,timing counter snapshot available,1
+i8042_aux_write,7,timing counter snapshot available,1
+i8042_aux_write,8,timed workload succeeds,1
+i8042_aux_write,9,timing counters remain unchanged,1
+i8042_aux_write,10,timing counters remain unchanged,1
+i8042_aux_write,11,retirement counters enabled,1
+i8042_aux_write,12,current removal completes,1
+i8042_aux_write,13,removed program still owned,1
+i8042_aux_write,14,removed program still owned,1
+i8042_aux_write,15,native workload succeeds after removal,1
+i8042_aux_write,16,retired program count stops,1
+i8042_aux_write,17,retired program count stops,1
+i8042_aux_write,18,retired program info unavailable,1
+i8042_aux_write,19,retired descriptor closed,1
+i8042_aux_write,20,retired program info unavailable,1
+i8042_aux_write,21,retired descriptor closed,1
