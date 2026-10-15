@@ -1,0 +1,15 @@
+root,function,rc
+apic_ack_edge,apic_ack_edge,0
+apic_ack_edge,apic_ack_irq,0
+free_pages,___free_pages,0
+free_pages,free_pages,0
+handle_irq_event,handle_irq_event,0
+handle_irq_event,handle_irq_event_percpu,0
+lookup_mnt,__lookup_mnt,0
+lookup_mnt,lookup_mnt,0
+proc_invalidate_siblings_dcache,deactivate_super,0
+proc_invalidate_siblings_dcache,proc_invalidate_siblings_dcache,0
+shmem_getattr,generic_fillattr,0
+shmem_getattr,shmem_getattr,0
+vma_prepare,uprobe_munmap,0
+vma_prepare,vma_prepare,0

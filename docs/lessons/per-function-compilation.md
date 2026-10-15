@@ -643,3 +643,22 @@ diffs pass; focused KVM changes -2 to a successful 135-processed load under
 the unchanged million budget. Existing source-event closure blockers remain;
 no timer execution or whole-class admission count is implied. Raw:
 results/p-compiled-dependencies-20261015/.
+
+
+## Original interfaces across extraction, 2026-10-15
+
+The [eight-regression class replay/CSVs](../../experiments/p-asm-files/compiled-call-prototypes-20261015.md)
+finds that ordinary real callees lost their source debug prototype during
+extraction. Type recovery then substituted matching-image descriptions, whose
+unrelated nested `file` layout differs160/168 bytes. Retain the real provider's
+original C signature before cutting its body, including ordinary pointer
+interfaces; unavailable externs gain no invented source fact. Preserve complete
+logical comparison, physical ABI and verifier contracts rather than relaxing
+array/character comparisons. Five typed-link refusals clear; with the existing
+compiled-provider route seven named bindings advance, two reach verifier checks,
+none admits. Five later failures expose generated helper bodies dropped by the
+unit linker; one unused-pointer ABI still refuses. All17 original bodies and
+allocated ELF sections/relocations agree,14 joined-body LLVM comparisons pass,
+and15 KVM loads retain raw failures. Rebuild extraction for WK: retained old
+terminal units cannot recover the fact without the original source. Raw:
+results/p-binding-regressions-20261015/.

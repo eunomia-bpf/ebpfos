@@ -1,0 +1,9 @@
+function,original_missing_binding,join_status,original_binding_resolved,before_stage,before_rc,after_stage,after_rc,after_load_instructions,later_failure
+apic_ack_edge,apic_ack_irq,ready,True,open,-2,open,-2,0,libbpf: failed to find BTF for extern '__ebpfos_read_32_a8': -2
+free_pages,___free_pages,ready,True,open,-2,open,-2,0,libbpf: failed to find BTF for extern '___free_pages.bounded.group1': -2
+handle_irq_event,handle_irq_event_percpu,ready,True,open,-2,load,-13,52,verifier rejection
+hrtimer_try_to_cancel,hrtimer_active,link_failure,False,open,-2,typed_link,,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+lookup_mnt,__lookup_mnt,ready,True,open,-2,open,-2,0,libbpf: failed to find BTF for extern '__ebpfos_read_64_a8.1': -2
+proc_invalidate_siblings_dcache,deactivate_super,ready,True,open,-2,load,-22,188,verifier rejection
+shmem_getattr,generic_fillattr,ready,True,open,-2,open,-2,0,libbpf: failed to find BTF for extern '__ebpfos_read_64_a8': -2
+vma_prepare,uprobe_munmap,ready,True,open,-2,open,-2,0,libbpf: failed to find BTF for extern '__ebpfos_read_32_a4_volatile': -2

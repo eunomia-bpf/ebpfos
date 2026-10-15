@@ -1,0 +1,12 @@
+measure,value
+reported regression roots,8
+new source type link refusals removed,5
+original missing bindings resolved with 31d route,7
+root first stop reaches verifier,2
+newly admitted,0
+lost prior positive controls,0
+remaining physical ABI refusals,1
+later generated-helper unresolved bindings,5
+original source products with unchanged allocated sections and relocations,17
+joined original-body LLVM comparisons,14
+existing host pointee comparisons,24

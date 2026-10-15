@@ -150,6 +150,13 @@ public:
       // compiled scalar-result contract.
       if (!original && !f->isDeclaration() && ebpfos::addressRepresentationResult(*f))
         original=MDNode::get(unit.getContext(),{f->getSubprogram()->getType()});
+      // Every real compiled provider needs its original C interface, not only
+      // scalar ABI exports. Later type recovery may describe an erased import
+      // with matching-image BTF whose unrelated nested records differ. Retain
+      // the source prototype for the typed linker; actual physical ABI and
+      // verifier-visible argument contracts remain independently checked.
+      if (!original && prototype && !f->isDeclaration())
+        original=MDNode::get(unit.getContext(),{prototype});
       if (original) copy->setMetadata("ebpfos.source.value-abi", original);
       if (auto *containers=f->getMetadata("ebpfos.container.arguments"))
         copy->setMetadata("ebpfos.container.arguments",containers);
