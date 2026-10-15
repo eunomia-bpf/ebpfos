@@ -74,12 +74,67 @@ bool matchesAbi(const ebpfos::BTF &image, unsigned id, StringRef abi) {
 
 // arch_raw_cpu_ptr: select the actual template object instead of converting
 // its numeric address plus a scalar delta into fabricated pointer provenance.
+// A shared GS delta captures one CPU once. Select the actual section once at
+// that source read, then retain all of its original object displacements.
+// Any numeric, escaping or unbound use keeps the original expression intact.
+unsigned selectSharedCpuObjects(Module &module,StringMap<bool> &decoded) {
+  SmallVector<CallInst *,16> sources;
+  for(auto &function:module)for(auto &instruction:instructions(function))
+    if(auto *call=dyn_cast<CallInst>(&instruction);call && !call->hasOneUse() &&
+        x86_effects::currentCpuOffset(call,module,decoded))sources.push_back(call);
+  unsigned count=0;
+  for(auto *source:sources) {
+    struct Selection { IntToPtrInst *address; BinaryOperator *sum;
+      GlobalVariable *global; uint64_t displacement; };
+    SmallVector<Selection,4> selections;
+    bool valid=true;unsigned variable=0,type=0,extent=0;
+    for(User *user:source->users()) {
+      auto *sum=dyn_cast<BinaryOperator>(user);
+      if(!sum || sum->getOpcode()!=Instruction::Add || !sum->hasOneUse()) {valid=false;break;}
+      auto *address=dyn_cast<IntToPtrInst>(*sum->user_begin());
+      Value *other=sum->getOperand(sum->getOperand(0)==source ? 1 : 0);
+      auto *cast=dyn_cast<Operator>(other);
+      if(!address || address->getType()->getPointerAddressSpace() || !cast ||
+          cast->getOpcode()!=Instruction::PtrToInt || !isa<Constant>(cast->getOperand(0))) {
+        valid=false;break;
+      }
+      auto field=x86_effects::cpuFieldAddress(cast->getOperand(0),1,module.getDataLayout());
+      if(!field || !field->indices.empty() || !x86_effects::cpuAreaBound(*field->global) ||
+          !field->global->getMetadata("ebpfos.percpu.symbol")) {valid=false;break;}
+      unsigned next=x86_effects::cpuAreaNumber(*field->global,0);
+      unsigned nextType=x86_effects::cpuAreaNumber(*field->global,1);
+      unsigned nextExtent=x86_effects::cpuAreaNumber(*field->global,3);
+      if(variable && (variable!=next || type!=nextType || extent!=nextExtent)) {valid=false;break;}
+      variable=next;type=nextType;extent=nextExtent;
+      selections.push_back({address,sum,field->global,
+          x86_effects::cpuAreaNumber(*field->global,2)+field->first});
+    }
+    if(!valid || selections.size()<2)continue;
+    auto *root=x86_effects::cpuTemplate(*selections.front().global);if(!root)continue;
+    IRBuilder<> capture(source);capture.SetCurrentDebugLocation(source->getDebugLoc());
+    auto *signature=FunctionType::get(capture.getPtrTy(),{capture.getPtrTy()},false);
+    auto *helper=ConstantExpr::getIntToPtr(capture.getInt64(154),capture.getPtrTy());
+    Value *selected=capture.CreateCall(signature,helper,{root},"source.cpu");
+    for(auto selection:selections) {
+      x86_effects::exposeCpuSymbol(*selection.global);
+      IRBuilder<> address(selection.address);
+      address.SetCurrentDebugLocation(selection.address->getDebugLoc());
+      Value *field=address.CreateGEP(address.getInt8Ty(),selected,
+          address.getInt64(selection.displacement),"source.cpu.field");
+      selection.address->replaceAllUsesWith(field);selection.address->eraseFromParent();
+      selection.sum->eraseFromParent();++count;
+    }
+    source->eraseFromParent();
+  }
+  return count;
+}
+
 unsigned selectCpuObjects(Module &module) {
+  StringMap<bool> decoded;
+  unsigned count=selectSharedCpuObjects(module,decoded);
   SmallVector<IntToPtrInst *,16> addresses;
   for (auto &function:module)for (auto &instruction:instructions(function))
     if (auto *address=dyn_cast<IntToPtrInst>(&instruction))addresses.push_back(address);
-  StringMap<bool> decoded;
-  unsigned count=0;
   for (auto *address:addresses) {
     auto *sum=dyn_cast<BinaryOperator>(address->getOperand(0));
     if (!sum || sum->getOpcode()!=Instruction::Add)continue;

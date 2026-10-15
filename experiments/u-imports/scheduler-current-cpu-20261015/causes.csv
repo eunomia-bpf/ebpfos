@@ -1,0 +1,32 @@
+arm,cause,count
+before,admitted,19
+before,R1 must be referenced or trusted,4
+before,pointer store: destination is not writable,3
+before,At subprogram exit the register R0 is not a scalar value (ptr_),3
+before,pointer store: field authority missing for func#1 type=24573 off=0 size=8,2
+before,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2
+before,arg#0 fixed memory cannot erase typed write authority,1
+before,"invalid access to memory, mem_size=8 off=536870904 size=8",1
+before,infinite loop detected at insn 63,1
+before,"R1 is ptr___btf_global_storage_4022 invalid variable offset: off=0, var_off=(0x0; 0x8)",1
+before,At subprogram exit the register R0 is not a scalar value (ptr_or_null_),1
+before,"invalid access to map value, value_size=1 off=0 size=2944",1
+before,infinite loop detected at insn 53,1
+before,pointer store: field authority missing for func#1 type=25148 off=0 size=8,1
+before,R1 type=scalar expected=fp,1
+before,"arg#0 pointer type STRUCT irq_work must point to scalar, or struct with scalar",1
+after,admitted,21
+after,R1 must be referenced or trusted,4
+after,pointer store: destination is not writable,3
+after,At subprogram exit the register R0 is not a scalar value (ptr_),3
+after,pointer store: field authority missing for func#1 type=24573 off=0 size=8,2
+after,arg#0 fixed memory cannot erase typed write authority,1
+after,"invalid access to memory, mem_size=8 off=536870904 size=8",1
+after,infinite loop detected at insn 63,1
+after,"R1 is ptr___btf_global_storage_4022 invalid variable offset: off=0, var_off=(0x0; 0x8)",1
+after,At subprogram exit the register R0 is not a scalar value (ptr_or_null_),1
+after,"invalid access to map value, value_size=1 off=0 size=2944",1
+after,infinite loop detected at insn 53,1
+after,pointer store: field authority missing for func#1 type=25148 off=0 size=8,1
+after,R1 type=scalar expected=fp,1
+after,"arg#0 pointer type STRUCT irq_work must point to scalar, or struct with scalar",1

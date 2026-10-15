@@ -1,0 +1,15 @@
+metric,value
+current_CPU_functions,2
+storage_regression_group,43
+controls,2
+compiled_pairs,44
+KVM_loads,88
+advanced,2
+newly_admitted,2
+lost,0
+admitted_before,20
+admitted_after,22
+storage_members_admitted_after,21
+shared_CPU_captures,2
+remaining_CPU_offset_first_stops,0
+runtime_cycles_measured,False

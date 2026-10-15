@@ -22,6 +22,8 @@ def main():
  source+='word source_offset(void) { word p; asm volatile("movq %%gs:%1,%0":"=r"(p):"m"(cpu_sample.full)); return p; }\n'
  source+='word selected(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return ((struct sample *)((word)&cpu_sample+off))->count; }\n'
  source+='word shared_delta(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return ((struct sample *)((word)&cpu_sample+off))->count+((struct sample *)((word)&cpu_other+off))->count; }\n'
+ source+='word shared_bits(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); return off+((struct sample *)((word)&cpu_sample+off))->count+((struct sample *)((word)&cpu_other+off))->count; }\n'
+ source+='extern void migrate(void); word delayed_shared(void) { word off; asm volatile("movq %%gs:%1,%0":"=r"(off):"m"(this_cpu_off)); word a=((struct sample *)((word)&cpu_sample+off))->count; migrate(); return a+((struct sample *)((word)&cpu_other+off))->count; }\n'
  source+='word template_address(void) { return (word)&cpu_sample.full; }\n'
  source+='unsigned int template_read(void) { return cpu_sample.count; }\n'
  (a.out/'source.c').write_text(source);run('source',['clang-18','-O2','-g','-emit-llvm','-c',a.out/'source.c','-o',a.out/'source.bc'])
@@ -72,10 +74,20 @@ int main(int argc,char **argv) { struct bpf_object *o=bpf_object__open_file(argv
  run('area-lower',args+['-passes='+area_passes,a.out/'source.bc','-o',a.out/'area.bc'],area_env)
  run('area-dis',['llvm-dis-18',a.out/'area.bc','-o',a.out/'area.ll'])
  area_text=(a.out/'area.ll').read_text()
- for name in ('template_address','template_read','shared_delta'):
+ for name in ('template_address','template_read'):
   body=area_text.split('@'+name+'(',1)[1].split('\n}',1)[0]
   assert '@__percpu_area' in body and '@cpu_sample' not in body and '@cpu_other' not in body,name
   assert 'inttoptr (i64 154 to ptr)' not in body,name
+ for name in ('shared_delta','delayed_shared'):
+  body=area_text.split('@'+name+'(',1)[1].split('\n}',1)[0]
+  assert body.count('inttoptr (i64 154 to ptr)')==1 and '@__percpu_area' in body,name
+  assert 'inttoptr i64' not in body and '.byte' not in body,name
+  if name=='delayed_shared':assert body.index('inttoptr (i64 154 to ptr)')<body.index('@migrate(')
+  checks.append(dict(case='single-source-cpu-snapshot-'+name,passed=True))
+ body=area_text.split('@shared_bits(',1)[1].split('\n}',1)[0]
+ assert 'inttoptr (i64 154 to ptr)' not in body and 'inttoptr i64' in body
+ assert '%gs:' in body or '.byte' in body
+ checks.append(dict(case='numeric-offset-use-keeps-source-read',passed=True))
  checks.append(dict(case='ordinary-address-uses-native-section-not-map',passed=True))
  assert '@cpu_sample = external ' in area_text and '@cpu_other = external ' in area_text
  assert 'getelementptr inbounds (%struct.sample, ptr @__percpu_area, i64 0, i32 1)' in area_text
