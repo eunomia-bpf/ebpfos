@@ -7,6 +7,7 @@
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/TargetParser/Triple.h"
 namespace component_link::compiled_import {
 using namespace llvm;
 static DISubroutineType *logicalSignature(const Function &function)
@@ -161,6 +162,38 @@ static Function *bindDiscardedResult(Function &old,const Function &provider)
 } // namespace component_link::compiled_import
 #include "packet_import.h"
 namespace component_link::compiled_import {
+// Independently checked BPF globals accept unconstrained scalar registers.
+// finalizeSubprograms removes native caller-extension preconditions from their
+// definitions, so codegen emits the required source-width normalization. An
+// import may drop only that now-unnecessary input promise. Keep actual call
+// attributes/operands, every result promise and every other ABI distinction.
+static bool normalizeArgumentExtensions(Function &declaration,const Function &provider) {
+ if(declaration.getFunctionType()!=provider.getFunctionType() ||
+    declaration.isVarArg() || provider.hasLocalLinkage() ||
+    !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+    !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
+    declaration.getSection()==".ksyms" ||
+    !component_link::sameUnitSourceTypes(declaration,provider))return false;
+ SmallVector<std::pair<unsigned,Attribute::AttrKind>,8> removed;
+ for(unsigned index=0;index<=declaration.arg_size();++index){
+  auto left=declaration.getAttributes().getAttributes(index);
+  auto right=provider.getAttributes().getAttributes(index);
+  for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,
+                Attribute::InReg,Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,
+                Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync}){
+   if(left.getAttribute(kind)==right.getAttribute(kind))continue;
+   if(!index || (kind!=Attribute::SExt && kind!=Attribute::ZExt) ||
+      !left.hasAttribute(kind) || right.hasAttribute(Attribute::SExt) || right.hasAttribute(Attribute::ZExt))return false;
+   auto *type=dyn_cast<IntegerType>(declaration.getFunctionType()->getParamType(index-1));
+   if(!type || type->getBitWidth()>=64)return false;
+   removed.push_back({index-1,kind});
+  }
+ }
+ if(removed.empty())return false;
+ for(auto [index,kind]:removed)declaration.removeParamAttr(index,kind);
+ outs()<<"compiled_argument_extensions "<<declaration.getName()<<" attributes="<<removed.size()<<'\n';
+ return true;
+}
 // Used only with a real compiled definition and a declaration in another unit.
 // Full logical source types and register contracts still match. Only proved
 // unused words or private packet values can change their physical transport.
@@ -172,6 +205,7 @@ inline Function *adapt(Function &declaration,const Function &provider) {
     !completeArgumentRecords(declaration) || !completeArgumentRecords(provider))return nullptr;
  if(declaration.hasFnAttribute("ebpfos.scalar-tail") && !provider.hasFnAttribute("ebpfos.scalar-tail"))
   return restorePacketArguments(declaration,provider);
+ if(normalizeArgumentExtensions(declaration,provider))return &declaration;
  if(declaration.getFunctionType()==provider.getFunctionType() ||
     !component_link::sameUnitSourceTypes(declaration,provider))return nullptr;
  if(!unusedPointerArguments(declaration,provider) || !sameRegisterABI(declaration,provider))return nullptr;

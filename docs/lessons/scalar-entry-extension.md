@@ -32,3 +32,8 @@ Compare real formal width/attributes with emitted BPF at the independently verif
 [Checked versus indexed register copies](truncated-index-check-copy.md).
 
 The separate [Boolean host-result ABI lesson](boolean-ffi-result-width.md) records the 2026-10-10 ACPI control's mismatched `i1`/C Boolean interface. It does not change the independently checked global input-width rule.
+
+
+## Compiled-unit imports, October15
+
+The [narrow-import repair/CSVs](../../experiments/sc-static-calls/NARROW-IMPORTS-20261015.md) finds the definition-side rule working as intended, but12 scheduler callers still importing its old native extension promises. The ordinary compiled-unit linker rejected those declaration/definition pairs. Reconcile only the unnecessary input promise against the actual compiled BPF definition, retaining full source/register/result checks and unchanged call attributes. Reintroducing the promise at the definition would suppress its required source-width normalization. All34 current ABI-stop pairs are checked:12 advance and emit BPF,17 previous joins stay byte-identical and five other mismatches refuse. Actual provider bodies compare unchanged;35 controls/10,250 native host pairs retain BPF normalization across five integer widths. No new KVM/admission follows. Rule location remains the existing [scalar-entry idiom](../idioms/scalar-entry-extension.md); compressed commands, terminal-unit recipe chains and failed harness attempts are in `results/sc-argument-extensions-20261015/`.

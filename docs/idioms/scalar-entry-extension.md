@@ -23,10 +23,15 @@ retains the slot choice on declarations and calls through extraction. Logical
 source prototypes remain intact; the physical argument-buffer ABI changes.
 The slot annotation supplies no bound, pointer provenance or write authority.
 
-Static helpers retain their caller-context ABI, and declarations and native
-compilation retain their attributes. This rule supplies no index restriction,
-memory contract or verifier change; unrelated signed-offset failures remain
-open. WK measures image admission; the [type table](../../experiments/v-verifier/WHOLE-IMAGE.md)
+Static helpers retain their caller-context ABI. Unbound declarations and
+native compilation retain their attributes. At a compiled-unit join, an import
+of an actual BPF-global definition may drop a narrow input extension promise
+that the provider no longer requires. Complete source types, physical widths,
+calling convention, packet ABI, results and all other register contracts still
+match. The definition gains no extension assumption; actual calls retain their
+attributes and operands. Native kfunc imports and reverse/opposite promises
+remain strict. This supplies no index restriction, memory contract or verifier
+change; unrelated signed-offset failures remain open. WK measures image admission; the [type table](../../experiments/v-verifier/WHOLE-IMAGE.md)
 records the focused compiler and separate KVM differential evidence.
 
 [The byte-index regression result](../../experiments/v-verifier/SCALAR-REGRESSION-20261010.md)

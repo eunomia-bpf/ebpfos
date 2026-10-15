@@ -1,0 +1,4 @@
+scope,group_size,advanced,admitted,lost,detail
+complete_scheduler_ABI_stop_pair_worklist,34,12,unmeasured,0,17 previous joins byte-identical;5 other mismatches retained
+obsolete_narrow_argument_extension_group,12,12,unmeasured,0,5 providers;12 BPF objects;12 unchanged actual provider bodies
+mechanism_controls,35,,unmeasured,0,10250 native host pairs;10 unchanged BPF provider assembly bodies

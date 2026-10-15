@@ -1,0 +1,107 @@
+suite,case,accepted,provider_bpf_sha256,linked_bpf_sha256,detail
+argument_extensions,1-zeroext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,1-zeroext,1,8dd3a6e513ac7a5e5a531094c56124ea550a206365f90483d6b8a05a8ba7a375,8dd3a6e513ac7a5e5a531094c56124ea550a206365f90483d6b8a05a8ba7a375,compiled_argument_extensions provider attributes=1
+argument_extensions,1-signext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,1-signext,1,29cf3585511347b6d5deb36e307523fb367af7df424c11b51df1a68b5a170fd9,29cf3585511347b6d5deb36e307523fb367af7df424c11b51df1a68b5a170fd9,compiled_argument_extensions provider attributes=1
+argument_extensions,8-zeroext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,8-zeroext,1,3a74f28bb01a2de50d27864e9557b772d38bd9d74b0b0e1a7c7c176d9d91ab38,3a74f28bb01a2de50d27864e9557b772d38bd9d74b0b0e1a7c7c176d9d91ab38,compiled_argument_extensions provider attributes=1
+argument_extensions,8-signext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,8-signext,1,ab3bc0ad54ff381905010ccad841adc07a3943f0356c0245cecc70d5d6cb18f8,ab3bc0ad54ff381905010ccad841adc07a3943f0356c0245cecc70d5d6cb18f8,compiled_argument_extensions provider attributes=1
+argument_extensions,16-zeroext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,16-zeroext,1,68781678f0fa19ec98828e3c99f8cc4ffb8b6cd76fca0c0a15455efc1c3ce6c7,68781678f0fa19ec98828e3c99f8cc4ffb8b6cd76fca0c0a15455efc1c3ce6c7,compiled_argument_extensions provider attributes=1
+argument_extensions,16-signext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,16-signext,1,0a6831b15cec9dab6e07ed7e445a34032fada0906945db4568a5de9d5f665db1,0a6831b15cec9dab6e07ed7e445a34032fada0906945db4568a5de9d5f665db1,compiled_argument_extensions provider attributes=1
+argument_extensions,32-zeroext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,32-zeroext,1,f166d39f599c5c4931612a81dfc52f0644d69ea8dda477394c6479832d14c763,f166d39f599c5c4931612a81dfc52f0644d69ea8dda477394c6479832d14c763,compiled_argument_extensions provider attributes=1
+argument_extensions,32-signext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,32-signext,1,2943289cb86b64bd23e7009b0862d4700973c9f805f05999bc6984dab06f2440,2943289cb86b64bd23e7009b0862d4700973c9f805f05999bc6984dab06f2440,compiled_argument_extensions provider attributes=1
+argument_extensions,63-zeroext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,63-zeroext,1,e39ca4f611bdd53a88d20a139302215c2e00c2256b9e1118b928077dd799a84f,e39ca4f611bdd53a88d20a139302215c2e00c2256b9e1118b928077dd799a84f,compiled_argument_extensions provider attributes=1
+argument_extensions,63-signext-previous,0,,,component unit ABI mismatch: provider
+argument_extensions,63-signext,1,ff14a6bca65c2e3602a0ecbbbce0d3df04a9f3d802dd856808a200ccdcdeabfe,ff14a6bca65c2e3602a0ecbbbce0d3df04a9f3d802dd856808a200ccdcdeabfe,compiled_argument_extensions provider attributes=1
+argument_extensions,reverse-unit-order,1,,,compiled_argument_extensions zz_provider attributes=1
+argument_extensions,typed-code-address-retained,1,,,compiled_argument_extensions provider attributes=1
+argument_extensions,ordinary-source-mode,0,,,component unit ABI mismatch: provider
+argument_extensions,native-target,0,,,component unit ABI mismatch: provider
+argument_extensions,opposite-extension,0,,,component unit ABI mismatch: provider
+argument_extensions,provider-adds-precondition,0,,,component unit ABI mismatch: provider
+argument_extensions,result-precondition,0,,,component unit ABI mismatch: provider
+argument_extensions,register-inreg,0,,,component unit ABI mismatch: provider
+argument_extensions,pointer-contract,0,,,component unit ABI mismatch: provider
+argument_extensions,native-ksym-import,0,,,component unit ABI mismatch: provider
+argument_extensions,changed-source-layout,0,,,component unit ABI mismatch: provider
+argument_extensions,changed-source-width,0,,,component unit ABI mismatch: provider
+argument_extensions,changed-calling-convention,0,,,component unit ABI mismatch: provider
+argument_extensions,packet-descriptor,0,,,component unit ABI mismatch: provider
+argument_extensions,full-width-word,0,,,component unit ABI mismatch: provider
+packet_regression,2-32-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,2-32-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,2-32-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,2-32-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,2-32-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,2-32-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,2-64-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,2-64-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,2-64-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,2-64-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,2-64-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,2-64-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,3-32-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,3-32-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,3-32-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,3-32-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,3-32-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,3-32-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,3-64-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,3-64-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,3-64-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,3-64-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,3-64-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,3-64-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,4-32-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,4-32-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,4-32-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,4-32-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,4-32-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,4-32-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,4-64-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,4-64-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,4-64-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,4-64-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,4-64-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,4-64-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,5-32-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,5-32-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,5-32-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,5-32-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,5-32-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,5-32-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,5-64-pointer-register-before,0,,,component unit ABI mismatch: provider
+packet_regression,5-64-pointer-register,1,,,restored_packet_import provider calls=1
+packet_regression,5-64-pointer-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,5-64-pointer-packet,1,,,restored_packet_import provider calls=1
+packet_regression,5-64-all-packet-before,0,,,component unit ABI mismatch: provider
+packet_regression,5-64-all-packet,1,,,restored_packet_import provider calls=1
+packet_regression,runtime-address,0,,,component unit ABI mismatch: provider
+packet_regression,captured-packet,0,,,component unit ABI mismatch: provider
+packet_regression,repeated-store,0,,,component unit ABI mismatch: provider
+packet_regression,volatile-store,0,,,component unit ABI mismatch: provider
+packet_regression,missing-store,0,,,component unit ABI mismatch: provider
+packet_regression,arithmetic-address,0,,,component unit ABI mismatch: provider
+packet_regression,arbitrary-address,0,,,component unit ABI mismatch: provider
+packet_regression,packet-read,0,,,component unit ABI mismatch: provider
+packet_regression,null-packet,0,,,component unit ABI mismatch: provider
+packet_regression,missing-source,0,,,component unit ABI mismatch: provider
+packet_regression,malformed-descriptor,0,,,component unit ABI mismatch: provider
+packet_regression,unbounded-descriptor,0,,,component unit ABI mismatch: provider
+packet_regression,wrong-width,0,,,component unit ABI mismatch: provider
+packet_regression,wrong-extension,0,,,component unit ABI mismatch: provider
+packet_regression,extra-call,0,,,component unit ABI mismatch: provider
+packet_regression,operand-bundle,0,,,component unit ABI mismatch: provider
+packet_regression,call-convention,0,,,component unit ABI mismatch: provider
+packet_regression,observed-packet-offset,0,,,component unit ABI mismatch: provider
+packet_regression,changed-source-layout,0,,,component unit ABI mismatch: provider
+packet_regression,ordinary-source-mode,0,,,component unit ABI mismatch: provider
+packet_regression,reverse-unit-order,1,,,restored_packet_import zz_provider calls=1
+pointees,24 host comparisons,1,,,changed source field/recursive/array layouts refuse
+helpers,2049 native host pairs,1,,,private helper identity and ownership checks retained
