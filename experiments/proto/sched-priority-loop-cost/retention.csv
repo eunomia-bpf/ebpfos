@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-priority-loop-cost-20261015-01/work-retained.tar.gz,242,10,1240962168,589404491,1d5d1440298c17a1fd677c35bd33ae1961aef21bb9140727f1711a96bffca94b,1,1

@@ -131,3 +131,6 @@ while cpupri_find still needs register-ABI lowering. This fixture adds zero
 real entries or all-task drain evidence. Raw borrowed RT inputs are recovered
 from compressed derived artifacts; its original image is read through an
 anonymous descriptor, with no canonical disk copy. Own .build count stays0.
+
+
+Retained artifacts: `results/proto-sched-priority-loop-cost-20261015-01/work-retained.tar.gz` preserves 242 regular files and 10 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore this work tree from its archive before reusing the diagnostic image; rebuild from current matching RT inputs when needed.
