@@ -9,3 +9,4 @@ kvm_calls,0
 canonical_inputs_copied,0
 current_scheduler_waiter_pid,4103285
 next_image_sha256,b2893972db36dc4b745cdcc32abcbaa793c48a6770f3a4061d5883b8db19eeba
+eligible_controller_repair,518d6633d

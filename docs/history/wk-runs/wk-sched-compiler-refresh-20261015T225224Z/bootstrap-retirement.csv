@@ -1,0 +1,6 @@
+path,allocated_bytes,reason,removed
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T225224Z/packet-bootstrap,4550656,pushed measurement; no active argument or descriptor reader; retained source/compact data,True
+.build/wk-packet-class-handoff-2320.py,8192,pushed measurement; no active argument or descriptor reader; retained source/compact data,True
+.build/wk-packet-class-queue-2321.py,8192,pushed measurement; no active argument or descriptor reader; retained source/compact data,True
+.build/wk-storage-image-readback-2317.py,8192,pushed measurement; no active argument or descriptor reader; retained source/compact data,True
+.build/wk-rt-cohort-readback-2321.py,16384,pushed measurement; no active argument or descriptor reader; retained source/compact data,True
