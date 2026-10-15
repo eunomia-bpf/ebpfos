@@ -33,3 +33,8 @@ initial info-readback failure remain diagnostics, excluded from this result.
 [family](timed-entry-context-20261015-family.csv), [calls](timed-entry-context-20261015-calls.csv),
 [ABI refusals](timed-entry-context-20261015-abi-refusals.csv), [inputs](timed-entry-context-20261015-inputs.csv).
 Raw: `results/p-timed-entry-context-20261015/`; no whole-image or module batch.
+
+After publication, retired **214,663,168 allocated bytes** from665 completed
+raw/build entries; [receipt](timed-entry-context-20261015-retirement.csv). Final
+RT image/object, both restored metadata members and two P build roots remain.
+Raw citations above are historical.
