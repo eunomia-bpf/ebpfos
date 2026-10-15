@@ -1,0 +1,4 @@
+check,pass,count
+final instruction binding check leaves emitted IR objects and field tables identical,1,260
+joining by symbol fixes missing source selection,1,5
+scalar packet native ABI differentials pass,1,2

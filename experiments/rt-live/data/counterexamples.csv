@@ -1,0 +1,4 @@
+case,before,after,scope
+native pointer passed to scalar packet,synthetic native ABI execution signal 11,synthetic native ABI execution return 0,host ABI differential
+pid_delete_dentry phase2 calls,native 225 compiled 450,native 225 compiled 225,separate KVM guests; stdout alone missed the ABI bug
+BPF closed descriptor info error,26 false EBADF assertions,EBADFD plus fcntl EBADF; all pass,KVM observation repair

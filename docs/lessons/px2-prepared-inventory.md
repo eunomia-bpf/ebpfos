@@ -51,3 +51,16 @@ Check the extracted root name before codegen and after changing preparation inpu
 ## Related lessons
 
 [Measurement identity drift](measurement-identity-drift.md), [per-function compilation](per-function-compilation.md), [partial cohort scope](partial-stock-cohort-scope.md), [module packet counts](module-packet-count-versus-frame.md).
+
+## Joining two admitted-function tables, October 15
+
+The [generic entry framework](../../experiments/rt-live/analysis.md) joined
+scheduler and BusyBox verdicts but initially reused one run's numeric row IDs
+as source artifact IDs in another. Five selected symbols were absent from the
+unrelated unit; the idle and accumulation entries also moved by three IDs.
+Join a saved, machine-generated source manifest by symbol, retaining its source
+run, then apply the actual source/native prototype checks and fresh KVM load.
+The corrected selection emits55 members instead of49 without function-specific
+configuration. Both preparations and the final source/object byte comparison
+remain in `results/rt-live-20261015-01/`. No whole-image batch follows from
+this orchestration repair, and missing retired IR stays a separate stop.

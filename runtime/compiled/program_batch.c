@@ -1,5 +1,16 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "program_batch.h"
+int ebpfos_program_batch_take(struct ebpfos_program_batch *batch,ebpfos_u64 expected)
+{
+ if(!batch)return -22;
+ if(batch->epoch!=expected)return -116;
+ if(batch->recovering)return -16;
+ if(batch->epoch==~(ebpfos_u64)0)return -75;
+ unsigned count=batch->count;
+ if(!count||count>EBPFOS_PROGRAM_BATCH_CAPACITY)return -22;
+ unsigned fd=batch->fds[count-1];batch->fds[count-1]=0;
+ batch->count=count-1;batch->epoch=expected+1;return fd;
+}
 int ebpfos_program_batch_release(struct ebpfos_program_batch *batch,ebpfos_u64 expected)
 {
  if(!batch)return -22;

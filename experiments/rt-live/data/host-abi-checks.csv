@@ -1,0 +1,42 @@
+check,pass
+number verdict,1
+number is not execution evidence,1
+number source body preserved,1
+number adapter argument named,1
+boolean verdict,1
+boolean is not execution evidence,1
+boolean source body preserved,1
+boolean adapter argument named,1
+read_object verdict,1
+read_object is not execution evidence,1
+read_object source body preserved,1
+read_object adapter argument named,1
+no_result verdict,1
+no_result is not execution evidence,1
+no_result source body preserved,1
+no_result adapter argument named,1
+pointer-result verdict,1
+changed-result verdict,1
+changed-parameter verdict,1
+changed-field verdict,1
+renamed-record verdict,1
+unbound-instruction verdict,1
+anonymous-bytes verdict,1
+anonymous-bytes is not execution evidence,1
+anonymous-bytes source body preserved,1
+anonymous-bytes adapter argument named,1
+named-bytes verdict,1
+physical-packet verdict,1
+physical-packet is not execution evidence,1
+physical-packet source body preserved,1
+physical-packet adapter argument named,1
+physical-packet native ABI differential rc 0,1
+physical-packet physical packet constructed,1
+physical-packet native pointer stored with authority,1
+reordered-packet verdict,1
+reordered-packet is not execution evidence,1
+reordered-packet source body preserved,1
+reordered-packet adapter argument named,1
+reordered-packet native ABI differential rc 0,1
+reordered-packet physical packet constructed,1
+reordered-packet reordered register and packet indices,1

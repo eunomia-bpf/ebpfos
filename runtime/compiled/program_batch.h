@@ -24,4 +24,8 @@ int ebpfos_program_batch_load(struct ebpfos_program_batch *,ebpfos_u64,
  const struct bpf_func_info *,const struct ebpfos_program_attachment *,
  const struct bpf_ebpfos_field_access *,unsigned);
 int ebpfos_program_batch_release(struct ebpfos_program_batch *,ebpfos_u64);
+/* Return the most recently loaded descriptor to another exclusive owner.
+ * No close or publication is performed;
+ * advancing the epoch prevents delayed preparation cleanup after handoff. */
+int ebpfos_program_batch_take(struct ebpfos_program_batch *,ebpfos_u64);
 #endif

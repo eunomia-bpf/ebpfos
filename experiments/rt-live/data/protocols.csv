@@ -1,0 +1,288 @@
+function,index,check,pass
+fault_in_kernel_space,0,handoff drains preparation ownership,1
+fault_in_kernel_space,1,stale preparation cleanup refused,1
+fault_in_kernel_space,2,active program close refused,1
+fault_in_kernel_space,3,stale code update refused,1
+fault_in_kernel_space,4,stale removal preserves current version,1
+fault_in_kernel_space,5,current removal completes,1
+fault_in_kernel_space,6,removed program still owned,1
+fault_in_kernel_space,7,removed program still owned,1
+fault_in_kernel_space,8,native workload succeeds after removal,1
+fault_in_kernel_space,9,retired program count stops,1
+fault_in_kernel_space,10,retired program count stops,1
+fault_in_kernel_space,11,retired program info unavailable,1
+fault_in_kernel_space,12,retired descriptor closed,1
+fault_in_kernel_space,13,retired program info unavailable,1
+fault_in_kernel_space,14,retired descriptor closed,1
+copy_from_kernel_nofault_allowed,0,handoff drains preparation ownership,1
+copy_from_kernel_nofault_allowed,1,stale preparation cleanup refused,1
+copy_from_kernel_nofault_allowed,2,active program close refused,1
+copy_from_kernel_nofault_allowed,3,stale code update refused,1
+copy_from_kernel_nofault_allowed,4,stale removal preserves current version,1
+copy_from_kernel_nofault_allowed,5,current removal completes,1
+copy_from_kernel_nofault_allowed,6,removed program still owned,1
+copy_from_kernel_nofault_allowed,7,removed program still owned,1
+copy_from_kernel_nofault_allowed,8,native workload succeeds after removal,1
+copy_from_kernel_nofault_allowed,9,retired program count stops,1
+copy_from_kernel_nofault_allowed,10,retired program count stops,1
+copy_from_kernel_nofault_allowed,11,retired program info unavailable,1
+copy_from_kernel_nofault_allowed,12,retired descriptor closed,1
+copy_from_kernel_nofault_allowed,13,retired program info unavailable,1
+copy_from_kernel_nofault_allowed,14,retired descriptor closed,1
+pid_child_should_wake,0,handoff drains preparation ownership,1
+pid_child_should_wake,1,stale preparation cleanup refused,1
+pid_child_should_wake,2,active program close refused,1
+pid_child_should_wake,3,stale code update refused,1
+pid_child_should_wake,4,stale removal preserves current version,1
+pid_child_should_wake,5,current removal completes,1
+pid_child_should_wake,6,removed program still owned,1
+pid_child_should_wake,7,removed program still owned,1
+pid_child_should_wake,8,native workload succeeds after removal,1
+pid_child_should_wake,9,retired program count stops,1
+pid_child_should_wake,10,retired program count stops,1
+pid_child_should_wake,11,retired program info unavailable,1
+pid_child_should_wake,12,retired descriptor closed,1
+pid_child_should_wake,13,retired program info unavailable,1
+pid_child_should_wake,14,retired descriptor closed,1
+sigaction_compat_abi,0,handoff drains preparation ownership,1
+sigaction_compat_abi,1,stale preparation cleanup refused,1
+sigaction_compat_abi,2,active program close refused,1
+sigaction_compat_abi,3,stale code update refused,1
+sigaction_compat_abi,4,stale removal preserves current version,1
+sigaction_compat_abi,5,current removal completes,1
+sigaction_compat_abi,6,removed program still owned,1
+sigaction_compat_abi,7,removed program still owned,1
+sigaction_compat_abi,8,native workload succeeds after removal,1
+sigaction_compat_abi,9,retired program count stops,1
+sigaction_compat_abi,10,retired program count stops,1
+sigaction_compat_abi,11,retired program info unavailable,1
+sigaction_compat_abi,12,retired descriptor closed,1
+sigaction_compat_abi,13,retired program info unavailable,1
+sigaction_compat_abi,14,retired descriptor closed,1
+__x64_sys_rseq,0,handoff drains preparation ownership,1
+__x64_sys_rseq,1,stale preparation cleanup refused,1
+__x64_sys_rseq,2,active program close refused,1
+__x64_sys_rseq,3,stale code update refused,1
+__x64_sys_rseq,4,stale removal preserves current version,1
+__x64_sys_rseq,5,current removal completes,1
+__x64_sys_rseq,6,removed program still owned,1
+__x64_sys_rseq,7,removed program still owned,1
+__x64_sys_rseq,8,native workload succeeds after removal,1
+__x64_sys_rseq,9,retired program count stops,1
+__x64_sys_rseq,10,retired program count stops,1
+__x64_sys_rseq,11,retired program info unavailable,1
+__x64_sys_rseq,12,retired descriptor closed,1
+__x64_sys_rseq,13,retired program info unavailable,1
+__x64_sys_rseq,14,retired descriptor closed,1
+vruntime_eligible,0,handoff drains preparation ownership,1
+vruntime_eligible,1,stale preparation cleanup refused,1
+vruntime_eligible,2,active program close refused,1
+vruntime_eligible,3,stale code update refused,1
+vruntime_eligible,4,stale removal preserves current version,1
+vruntime_eligible,5,current removal completes,1
+vruntime_eligible,6,removed program still owned,1
+vruntime_eligible,7,removed program still owned,1
+vruntime_eligible,8,native workload succeeds after removal,1
+vruntime_eligible,9,retired program count stops,1
+vruntime_eligible,10,retired program count stops,1
+vruntime_eligible,11,retired program info unavailable,1
+vruntime_eligible,12,retired descriptor closed,1
+vruntime_eligible,13,retired program info unavailable,1
+vruntime_eligible,14,retired descriptor closed,1
+arch_cpu_idle_exit,0,handoff drains preparation ownership,1
+arch_cpu_idle_exit,1,stale preparation cleanup refused,1
+arch_cpu_idle_exit,2,active program close refused,1
+arch_cpu_idle_exit,3,stale code update refused,1
+arch_cpu_idle_exit,4,stale removal preserves current version,1
+arch_cpu_idle_exit,5,current removal completes,1
+arch_cpu_idle_exit,6,removed program still owned,1
+arch_cpu_idle_exit,7,removed program still owned,1
+arch_cpu_idle_exit,8,native workload succeeds after removal,1
+arch_cpu_idle_exit,9,retired program count stops,1
+arch_cpu_idle_exit,10,retired program count stops,1
+arch_cpu_idle_exit,11,retired program info unavailable,1
+arch_cpu_idle_exit,12,retired descriptor closed,1
+arch_cpu_idle_exit,13,retired program info unavailable,1
+arch_cpu_idle_exit,14,retired descriptor closed,1
+__accumulate_pelt_segments,0,handoff drains preparation ownership,1
+__accumulate_pelt_segments,1,stale preparation cleanup refused,1
+__accumulate_pelt_segments,2,active program close refused,1
+__accumulate_pelt_segments,3,stale code update refused,1
+__accumulate_pelt_segments,4,stale removal preserves current version,1
+__accumulate_pelt_segments,5,current removal completes,1
+__accumulate_pelt_segments,6,removed program still owned,1
+__accumulate_pelt_segments,7,removed program still owned,1
+__accumulate_pelt_segments,8,native workload succeeds after removal,1
+__accumulate_pelt_segments,9,retired program count stops,1
+__accumulate_pelt_segments,10,retired program count stops,1
+__accumulate_pelt_segments,11,retired program info unavailable,1
+__accumulate_pelt_segments,12,retired descriptor closed,1
+__accumulate_pelt_segments,13,retired program info unavailable,1
+__accumulate_pelt_segments,14,retired descriptor closed,1
+swake_up_one,0,handoff drains preparation ownership,1
+swake_up_one,1,stale preparation cleanup refused,1
+swake_up_one,2,active program close refused,1
+swake_up_one,3,stale code update refused,1
+swake_up_one,4,stale removal preserves current version,1
+swake_up_one,5,current removal completes,1
+swake_up_one,6,removed program still owned,1
+swake_up_one,7,removed program still owned,1
+swake_up_one,8,native workload succeeds after removal,1
+swake_up_one,9,retired program count stops,1
+swake_up_one,10,retired program count stops,1
+swake_up_one,11,retired program info unavailable,1
+swake_up_one,12,retired descriptor closed,1
+swake_up_one,13,retired program info unavailable,1
+swake_up_one,14,retired descriptor closed,1
+rcu_gp_slow,0,handoff drains preparation ownership,1
+rcu_gp_slow,1,stale preparation cleanup refused,1
+rcu_gp_slow,2,active program close refused,1
+rcu_gp_slow,3,stale code update refused,1
+rcu_gp_slow,4,stale removal preserves current version,1
+rcu_gp_slow,5,current removal completes,1
+rcu_gp_slow,6,removed program still owned,1
+rcu_gp_slow,7,removed program still owned,1
+rcu_gp_slow,8,native workload succeeds after removal,1
+rcu_gp_slow,9,retired program count stops,1
+rcu_gp_slow,10,retired program count stops,1
+rcu_gp_slow,11,retired program info unavailable,1
+rcu_gp_slow,12,retired descriptor closed,1
+rcu_gp_slow,13,retired program info unavailable,1
+rcu_gp_slow,14,retired descriptor closed,1
+is_mergeable_anon_vma,0,handoff drains preparation ownership,1
+is_mergeable_anon_vma,1,stale preparation cleanup refused,1
+is_mergeable_anon_vma,2,active program close refused,1
+is_mergeable_anon_vma,3,stale code update refused,1
+is_mergeable_anon_vma,4,stale removal preserves current version,1
+is_mergeable_anon_vma,5,current removal completes,1
+is_mergeable_anon_vma,6,removed program still owned,1
+is_mergeable_anon_vma,7,removed program still owned,1
+is_mergeable_anon_vma,8,native workload succeeds after removal,1
+is_mergeable_anon_vma,9,retired program count stops,1
+is_mergeable_anon_vma,10,retired program count stops,1
+is_mergeable_anon_vma,11,retired program info unavailable,1
+is_mergeable_anon_vma,12,retired descriptor closed,1
+is_mergeable_anon_vma,13,retired program info unavailable,1
+is_mergeable_anon_vma,14,retired descriptor closed,1
+vma_fs_can_writeback,0,handoff drains preparation ownership,1
+vma_fs_can_writeback,1,stale preparation cleanup refused,1
+vma_fs_can_writeback,2,active program close refused,1
+vma_fs_can_writeback,3,stale code update refused,1
+vma_fs_can_writeback,4,stale removal preserves current version,1
+vma_fs_can_writeback,5,current removal completes,1
+vma_fs_can_writeback,6,removed program still owned,1
+vma_fs_can_writeback,7,removed program still owned,1
+vma_fs_can_writeback,8,native workload succeeds after removal,1
+vma_fs_can_writeback,9,retired program count stops,1
+vma_fs_can_writeback,10,retired program count stops,1
+vma_fs_can_writeback,11,retired program info unavailable,1
+vma_fs_can_writeback,12,retired descriptor closed,1
+vma_fs_can_writeback,13,retired program info unavailable,1
+vma_fs_can_writeback,14,retired descriptor closed,1
+__zone_watermark_ok,0,handoff drains preparation ownership,1
+__zone_watermark_ok,1,stale preparation cleanup refused,1
+__zone_watermark_ok,2,active program close refused,1
+__zone_watermark_ok,3,stale code update refused,1
+__zone_watermark_ok,4,stale removal preserves current version,1
+__zone_watermark_ok,5,current removal completes,1
+__zone_watermark_ok,6,removed program still owned,1
+__zone_watermark_ok,7,removed program still owned,1
+__zone_watermark_ok,8,native workload succeeds after removal,1
+__zone_watermark_ok,9,retired program count stops,1
+__zone_watermark_ok,10,retired program count stops,1
+__zone_watermark_ok,11,retired program info unavailable,1
+__zone_watermark_ok,12,retired descriptor closed,1
+__zone_watermark_ok,13,retired program info unavailable,1
+__zone_watermark_ok,14,retired descriptor closed,1
+inode_just_drop,0,handoff drains preparation ownership,1
+inode_just_drop,1,stale preparation cleanup refused,1
+inode_just_drop,2,active program close refused,1
+inode_just_drop,3,stale code update refused,1
+inode_just_drop,4,stale removal preserves current version,1
+inode_just_drop,5,current removal completes,1
+inode_just_drop,6,removed program still owned,1
+inode_just_drop,7,removed program still owned,1
+inode_just_drop,8,native workload succeeds after removal,1
+inode_just_drop,9,retired program count stops,1
+inode_just_drop,10,retired program count stops,1
+inode_just_drop,11,retired program info unavailable,1
+inode_just_drop,12,retired descriptor closed,1
+inode_just_drop,13,retired program info unavailable,1
+inode_just_drop,14,retired descriptor closed,1
+pid_delete_dentry,0,handoff drains preparation ownership,1
+pid_delete_dentry,1,stale preparation cleanup refused,1
+pid_delete_dentry,2,active program close refused,1
+pid_delete_dentry,3,stale code update refused,1
+pid_delete_dentry,4,stale removal preserves current version,1
+pid_delete_dentry,5,current removal completes,1
+pid_delete_dentry,6,removed program still owned,1
+pid_delete_dentry,7,removed program still owned,1
+pid_delete_dentry,8,native workload succeeds after removal,1
+pid_delete_dentry,9,retired program count stops,1
+pid_delete_dentry,10,retired program count stops,1
+pid_delete_dentry,11,retired program info unavailable,1
+pid_delete_dentry,12,retired descriptor closed,1
+pid_delete_dentry,13,retired program info unavailable,1
+pid_delete_dentry,14,retired descriptor closed,1
+_find_last_bit,0,handoff drains preparation ownership,1
+_find_last_bit,1,stale preparation cleanup refused,1
+io_serial_in,0,handoff drains preparation ownership,1
+io_serial_in,1,stale preparation cleanup refused,1
+io_serial_in,2,active program close refused,1
+io_serial_in,3,stale code update refused,1
+io_serial_in,4,stale removal preserves current version,1
+io_serial_in,5,current removal completes,1
+io_serial_in,6,removed program still owned,1
+io_serial_in,7,removed program still owned,1
+io_serial_in,8,native workload succeeds after removal,1
+io_serial_in,9,retired program count stops,1
+io_serial_in,10,retired program count stops,1
+io_serial_in,11,retired program info unavailable,1
+io_serial_in,12,retired descriptor closed,1
+io_serial_in,13,retired program info unavailable,1
+io_serial_in,14,retired descriptor closed,1
+io_serial_out,0,handoff drains preparation ownership,1
+io_serial_out,1,stale preparation cleanup refused,1
+io_serial_out,2,active program close refused,1
+io_serial_out,3,stale code update refused,1
+io_serial_out,4,stale removal preserves current version,1
+io_serial_out,5,current removal completes,1
+io_serial_out,6,removed program still owned,1
+io_serial_out,7,removed program still owned,1
+io_serial_out,8,native workload succeeds after removal,1
+io_serial_out,9,retired program count stops,1
+io_serial_out,10,retired program count stops,1
+io_serial_out,11,retired program info unavailable,1
+io_serial_out,12,retired descriptor closed,1
+io_serial_out,13,retired program info unavailable,1
+io_serial_out,14,retired descriptor closed,1
+i8042_wait_write,0,handoff drains preparation ownership,1
+i8042_wait_write,1,stale preparation cleanup refused,1
+i8042_wait_write,2,active program close refused,1
+i8042_wait_write,3,stale code update refused,1
+i8042_wait_write,4,stale removal preserves current version,1
+i8042_wait_write,5,current removal completes,1
+i8042_wait_write,6,removed program still owned,1
+i8042_wait_write,7,removed program still owned,1
+i8042_wait_write,8,native workload succeeds after removal,1
+i8042_wait_write,9,retired program count stops,1
+i8042_wait_write,10,retired program count stops,1
+i8042_wait_write,11,retired program info unavailable,1
+i8042_wait_write,12,retired descriptor closed,1
+i8042_wait_write,13,retired program info unavailable,1
+i8042_wait_write,14,retired descriptor closed,1
+i8042_aux_write,0,handoff drains preparation ownership,1
+i8042_aux_write,1,stale preparation cleanup refused,1
+i8042_aux_write,2,active program close refused,1
+i8042_aux_write,3,stale code update refused,1
+i8042_aux_write,4,stale removal preserves current version,1
+i8042_aux_write,5,current removal completes,1
+i8042_aux_write,6,removed program still owned,1
+i8042_aux_write,7,removed program still owned,1
+i8042_aux_write,8,native workload succeeds after removal,1
+i8042_aux_write,9,retired program count stops,1
+i8042_aux_write,10,retired program count stops,1
+i8042_aux_write,11,retired program info unavailable,1
+i8042_aux_write,12,retired descriptor closed,1
+i8042_aux_write,13,retired program info unavailable,1
+i8042_aux_write,14,retired descriptor closed,1

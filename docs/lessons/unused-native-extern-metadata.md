@@ -87,3 +87,17 @@ The corrected complete group recovers65 compilations and one scoped KVM body;
 12 initializer controls preserve real reads, retention and opaque assembly.
 Binding must precede the final emitted-initializer check. Raw:
 `results/sc-native-descriptor-reads-20261014/`; full closure stays WK pending.
+
+## Generic native-entry preparation, October 15
+
+The [generic live framework](../../experiments/rt-live/analysis.md) first pulled
+unrelated callbacks, including do_no_restart_syscall, from non-emitted source
+initializer witnesses. After actual storage binding, drop available-external
+initializers, give those declarations external linkage, internalize only data
+emission, and run ordinary global DCE. Keep callable checked global bodies and
+all live storage requirements. Remove dead constant users before unused
+externs. Live named storage still refuses if it cannot bind to the running
+kernel. Anonymous immutable literal bytes are the limited private-constant
+case; named source variables do not qualify just because LLVM marks their
+addresses unobservable. Raw failures and positive/negative controls are under
+`results/rt-live-20261015-01/` and the numbered preflight roots cited there.

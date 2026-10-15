@@ -753,3 +753,24 @@ mapping: C capture accepts it, but the strict compiler parser aborts. Check sour
 ownership before either target branch. The fixed definition parses (39 additions,
 40 existing, one preserved bridge refusal); 5,009-row selector controls pass.
 The before failure and after parse are in the same compressed raw.
+
+## A packed argument pointer is not the source object, October 15
+
+The [generic entry framework](../../experiments/rt-live/analysis.md) first
+compared the retained logical signature and LLVM register kinds, then passed a
+native object pointer directly to a lowered scalar-packet parameter. Both are
+opaque LLVM ptr values, but the callee reads an argument word from the packet
+before accessing the object. pid_delete_dentry consequently received the wrong
+argument even though the bounded BusyBox stdout differential passed. Its
+whole-call count also differed from native; this is not valid execution credit.
+
+Decode the compiler's existing scalar-tail ABI: map each register and packet
+field to its original native argument index, build the caller-owned packet,
+and keep native pointer stores typed. Check actual physical pointer layouts
+separately from the saved logical signature. Unsupported projections still
+refuse; no pointer permission or verifier rule changes. The unchanged source
+body then consumes the correct argument representation. Synthetic native ABI
+execution reproduces the old adapter's failure and passes with the common
+repair, including reordered register/packet inputs. Fresh scoped KVM checks
+and separate native/compiled workload guests are retained under
+`results/rt-live-20261015-01/` and the numbered roots linked in the analysis.
