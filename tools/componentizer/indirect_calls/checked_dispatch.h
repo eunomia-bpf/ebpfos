@@ -41,8 +41,21 @@ struct CheckedDispatch {
     if(!instruction || !use->getType()->isPointerTy() || !getter.arg_empty() ||
        !getter.getReturnType()->isIntegerTy(64))return nullptr;
     Instruction *point=instruction;
-    if(auto *phi=dyn_cast<PHINode>(instruction))
+    if(auto *phi=dyn_cast<PHINode>(instruction)) {
       point=phi->getIncomingBlock(use.getOperandNo())->getTerminator();
+      if(!point || point->isEHPad())return nullptr;
+      // Switches can have several edges from one predecessor. LLVM requires
+      // the same SSA value on all of those PHI inputs. Reuse this symbol's
+      // getter result on that predecessor, regardless of visitation order.
+      for(unsigned i=0;i<phi->getNumIncomingValues();++i) {
+        if(phi->getIncomingBlock(i)!=point->getParent())continue;
+        auto *pointer=dyn_cast<IntToPtrInst>(phi->getIncomingValue(i));
+        auto *call=pointer ? dyn_cast<CallInst>(pointer->getOperand(0)) : nullptr;
+        if(call && call->getCalledFunction()==&getter && call->getParent()==point->getParent()) {
+          use=pointer;return call;
+        }
+      }
+    }
     if(!point || point->isEHPad())return nullptr;
     IRBuilder<> builder(point);auto *value=builder.CreateCall(&getter);
     value->setDebugLoc(instruction->getDebugLoc());

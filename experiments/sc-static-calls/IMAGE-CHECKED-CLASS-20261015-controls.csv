@@ -1,0 +1,11 @@
+check,value
+host_controls,checked_dispatch_controls=355 cases=11 host_only=1
+cases,11
+inputs,64
+negative_targets_trapped,0
+invalid_buffer_lengths_trapped,0
+status_refusals,13
+function_reference_matches,True
+kvm,False
+admitted,0
+reference_phi_differential_pairs,1542

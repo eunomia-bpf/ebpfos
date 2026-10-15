@@ -1050,3 +1050,15 @@ not return to this caller; neither supplies this returning arbitrary kernel
 call with prototype checking. [Per-entry choice/source evidence](../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015-entries.csv)
 and [request](../experiments/sc-static-calls/busybox-fragment-types-20261015.requests.json)
 are for P registration; no new native body, KOperation or admission is claimed.
+
+
+SC complete historical indirect class, 2026-10-15:
+[2,194-member check/CSVs](../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
+provides [one combined checked-status/reference request](../experiments/sc-static-calls/image-checked-class-20261015.requests.json)
+with1084 prototypes/255 symbols. [Every entry's choice and priority](../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015-entries.csv)
+reuses the existing L1 checked dispatch or typed symbol getter. Stock bpf_loop
+uses BPF index/context callbacks and bpf_tail_call does not return; neither
+supplies arbitrary returning kernel calls or typed kernel-symbol addresses.
+All727 previous logical requests remain, with473 dispatch and139 reference
+additions. These are P registration requests, not new native original bodies,
+KOperations, bindings or admissions. Full source/native graph and ABI checks stay.

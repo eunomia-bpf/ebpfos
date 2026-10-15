@@ -65,6 +65,34 @@ def main():
         run('build-' + name, ['clang++', '-O0', here / source, '-o', out / name,
             '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
     controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv', *mode])
+    phi_driver = '''#include <stdint.h>
+#include <stdio.h>
+unsigned long scalar_case(unsigned long x) { return x ^ 0xa55a5aa55aa55aa5UL; }
+unsigned long other_case(unsigned long x) { return x + 19UL; }
+unsigned long getter(void) { return (unsigned long)&scalar_case; }
+unsigned long getter_other(void) { return (unsigned long)&other_case; }
+'''
+    shapes = [(edges, reverse) for edges in (2, 3, 5) for reverse in (0, 1)]
+    for edges, reverse in shapes:
+        phi_driver += f'extern void *phi_duplicate_{edges}_{reverse}(unsigned);\n'
+    phi_driver += 'int main(void) {\n'
+    for edges, reverse in shapes:
+        phi_driver += f'''for(unsigned i=0;i<257;++i) {{
+ unsigned selector=i%9; void *p=phi_duplicate_{edges}_{reverse}(selector);
+ void *expected=selector<{edges}?(void *)&scalar_case:(void *)&other_case;
+ if(p!=expected)return 1;
+ unsigned long x=(unsigned long)i*0x9e3779b97f4a7c15UL;
+ printf("{edges}:{reverse}:%u:%lu\\n",i,((unsigned long (*)(unsigned long))p)(x));
+}}\n'''
+    phi_driver += 'return 0; }\n'
+    (out / 'reference-phi-driver.c').write_text(phi_driver)
+    phi_results = []
+    for arm in ('before', 'after'):
+        run('build-reference-phi-' + arm, ['clang', '-Wno-override-module', '-O2',
+            out / ('dispatch.bc.reference-phi.' + arm + '.bc'), out / 'reference-phi-driver.c',
+            '-o', out / ('reference-phi-' + arm)])
+        phi_results.append(run('reference-phi-' + arm, [out / ('reference-phi-' + arm)]))
+    assert phi_results[0] == phi_results[1] and len(phi_results[0].splitlines()) == 1542
     run('bpf-callers', ['clang', '-target', 'bpf', '-mcpu=v3', '-O2', '-c',
         out / 'dispatch.bc.callers.bc', '-o', out / 'callers.bpf.o'])
     bpf = bpf_metrics(out / 'callers.bpf.o', cases * (2 if args.status else 1))
@@ -141,6 +169,7 @@ ebpfos_native_proto_capture_original_assembly __attribute__((used)) = { &origina
                'status_refusals': 13 if args.status else 0, 'function_reference_matches': True,
                'native_catalog': catalog, 'kvm': False, 'admitted': 0}
     summary['bpf_callers'] = bpf
+    summary['reference_phi_differential_pairs'] = 1542
     summary['original_module_exports'] = exports
     if any([args.source_ir, args.source_btf, args.scope]):
         assert all([args.source_ir, args.source_btf, args.scope])

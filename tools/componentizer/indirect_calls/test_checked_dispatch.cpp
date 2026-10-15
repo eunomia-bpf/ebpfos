@@ -396,6 +396,45 @@ int main(int argc,char **argv) {
     }
     require(&end->front()==phi && !verifyModule(phis,&errs()));
   }
+  {
+    Module phis("symbol-reference-duplicate-edges",c);phis.setDataLayout(native.getDataLayout());
+    auto *target=Function::Create(physical[5],GlobalValue::ExternalLinkage,"scalar_case",phis);
+    auto *other=Function::Create(physical[5],GlobalValue::ExternalLinkage,"other_case",phis);
+    auto *getter=Function::Create(FunctionType::get(i64,false),GlobalValue::ExternalLinkage,"getter",phis);
+    auto *otherGetter=Function::Create(FunctionType::get(i64,false),GlobalValue::ExternalLinkage,"getter_other",phis);
+    SmallVector<std::pair<PHINode *,bool>,8> sites;
+    for(unsigned edges:{2u,3u,5u})for(bool reverse:{false,true}) {
+      auto *f=Function::Create(FunctionType::get(ptr,{i32},false),GlobalValue::ExternalLinkage,
+        "phi_duplicate_"+std::to_string(edges)+"_"+std::to_string(reverse),phis);
+      auto *start=BasicBlock::Create(c,"start",f),*side=BasicBlock::Create(c,"side",f),*end=BasicBlock::Create(c,"end",f);
+      IRBuilder<> b(start);auto *branch=b.CreateSwitch(f->getArg(0),side,edges);
+      for(unsigned i=0;i<edges;++i)branch->addCase(b.getInt32(i),end);
+      b.SetInsertPoint(side);b.CreateBr(end);b.SetInsertPoint(end);
+      auto *phi=b.CreatePHI(ptr,edges+1);
+      for(unsigned i=0;i<edges;++i)phi->addIncoming(target,start);
+      phi->addIncoming(other,side);b.CreateRet(phi);sites.push_back({phi,reverse});
+    }
+    require(!verifyModule(phis,&errs()));
+    auto save=[&](StringRef suffix) {
+      std::error_code error;raw_fd_ostream out(std::string(argv[2])+suffix.str(),error);assert(!error);
+      WriteBitcodeToFile(phis,out);
+    };
+    save(".reference-phi.before.bc");
+    for(auto [phi,reverse]:sites) {
+      SmallVector<CallInst *,8> calls;
+      for(unsigned n=0;n<phi->getNumIncomingValues();++n) {
+        unsigned i=reverse?phi->getNumIncomingValues()-n-1:n;
+        auto *selected=phi->getIncomingValue(i)==other?otherGetter:getter;
+        auto *call=ebpfos::CheckedDispatch::replaceReference(phi->getOperandUse(i),*selected);
+        require(call && call->getParent()==phi->getIncomingBlock(i));calls.push_back(call);
+      }
+      for(unsigned i=1;i+1<phi->getNumIncomingValues();++i)
+        require(phi->getIncomingValue(0)==phi->getIncomingValue(i));
+      SmallPtrSet<CallInst *,8> unique(calls.begin(),calls.end());require(unique.size()==2);
+      require(&phi->getParent()->front()==phi && !verifyFunction(*phi->getFunction(),&errs()));
+    }
+    require(!verifyModule(phis,&errs()));save(".reference-phi.after.bc");
+  }
   if(status) {
     unsigned traps=0;for(auto &f:native)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))
       traps+=call->getIntrinsicID()==Intrinsic::trap;

@@ -833,3 +833,12 @@ and [class report](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-
 The [shared compiled-import proof/CSVs](../../experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) initially failed its standalone build because the moved helper dereferenced Module with only its forward declaration available. Include llvm/IR/Module.h in the shared header itself. The linker also needs the repository's existing kernel/tools/lib and kernel/tools/include roots for libbpf declarations. Frozen final builds and both initial failures remain in `results/sc-compiled-abi-20261015/`.
 
 The October15 [composed native storage refresh/CSV](../../experiments/u-imports/composed-storage-20261015/analysis.md) reapplies the existing C++ VAR-alias rule to a later common image whose encoder output was stale. All156 eligible VAR targets normalize without renumbering types or changing prototypes/code/data;26 KVM loads recover the two remaining rwlock admissions, retain eleven positives and lose zero. Retained-BTF relinking now consumes that actual input directly, instead of first depending on a pruned DWARF encoder whose output would be discarded. Seven host controls preserve fresh encoding/error behavior and retained idempotence. A final clean-source rebuild reproduces both complete image files; unrelated shared helper symlink work stays excluded. One existing registry group replaces the older fourteen-group accounting assumption. No runtime execution or cost is inferred.
+
+
+The [SC full indirect-class check/CSVs](../../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
+initially freezes componentizer sources and the L1 type header but omits
+kernel/tools/lib/bpf, so its class-control build stops at bpf/btf.h. Add the
+matching committed kernel tools/lib/bpf and tools/include trees to the frozen
+relative layout. Failed preparation stays beside the completed355-control and
+1,542-pair host comparison in results/sc-image-call-class-20261015/; it supplies
+no LLVM transformation, KVM or admission credit.

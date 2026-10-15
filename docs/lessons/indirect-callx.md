@@ -682,3 +682,15 @@ source/LLVM evidence only, with P registration and WK admissions pending.
 The initial site-derived selection omitted53 address-only functions; original
 function manifests restore the complete1,006-source/159-scheduler scope.
 Raw: `results/sc-call-alternatives-20261015/evidence.tar.gz`.
+
+
+The [complete image-call class/CSVs](../../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
+extends the scoped check to all2,194 historical WK indirect failures plus prior
+controls. In bpf_convert_ctx_accesses, a switch has two edges from one block
+carrying the same function address into one PHI. Separate inserted getters
+produce different SSA values and fail LLVM verification. Reuse the same getter
+result only on that PHI predecessor; different predecessors/getters stay separate.
+The full selected2,291-function check then validates, with355 controls and1,542
+host differential pairs. Existing matching-image276 call/79 address results and
+all prior prototype/request facts remain unchanged. No KVM/admission is implied.
+Raw: `results/sc-image-call-class-20261015/evidence.tar.gz`.
