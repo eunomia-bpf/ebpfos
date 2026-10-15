@@ -11,28 +11,29 @@
 #include <llvm/Transforms/Scalar/SROA.h>
 #include <llvm/Transforms/Utils/PromoteMemToReg.h>
 using namespace llvm;
-static bool stateUses(Value *value,Value *base,const DataLayout &dl,uint64_t &bytes,bool driver,SmallPtrSetImpl<Value*> &seen){
+static bool stateUses(Value *value,Value *base,const DataLayout &dl,uint64_t &bytes,bool driver,SmallPtrSetImpl<Value*> &seen,const SmallPtrSetImpl<CallInst*> *drivers=nullptr){
  if(!seen.insert(value).second)return true;
  for(auto *u:value->users()){
-  if(auto *gep=dyn_cast<GetElementPtrInst>(u)){int64_t offset=0;if(GetPointerBaseWithConstantOffset(gep,offset,dl)!=base||offset<0||!stateUses(gep,base,dl,bytes,driver,seen))return false;continue;}
+  if(auto *gep=dyn_cast<GetElementPtrInst>(u)){int64_t offset=0;if(GetPointerBaseWithConstantOffset(gep,offset,dl)!=base||offset<0||!stateUses(gep,base,dl,bytes,driver,seen,drivers))return false;continue;}
   if(auto *load=dyn_cast<LoadInst>(u)){int64_t offset=0;auto size=dl.getTypeStoreSize(load->getType());if(load->getPointerOperand()!=value||load->isVolatile()||load->isAtomic()||GetPointerBaseWithConstantOffset(value,offset,dl)!=base||offset<0||size.isScalable()||size.getFixedValue()>8||!isPowerOf2_64(size.getFixedValue())||uint64_t(offset)%size.getFixedValue())return false;bytes=std::max(bytes,uint64_t(offset)+size.getFixedValue());continue;}
   if(auto *store=dyn_cast<StoreInst>(u)){int64_t offset=0;auto size=dl.getTypeStoreSize(store->getValueOperand()->getType());if(store->getPointerOperand()!=value||store->isVolatile()||store->isAtomic()||GetPointerBaseWithConstantOffset(value,offset,dl)!=base||offset<0||size.isScalable()||size.getFixedValue()>8||!isPowerOf2_64(size.getFixedValue())||uint64_t(offset)%size.getFixedValue())return false;if(store->getValueOperand()->getType()->isPointerTy()&&getUnderlyingObject(store->getValueOperand())==base)return false;bytes=std::max(bytes,uint64_t(offset)+size.getFixedValue());continue;}
   if(auto *cmp=dyn_cast<ICmpInst>(u)){if(!cmp->isEquality()||(!isa<ConstantPointerNull>(cmp->getOperand(0))&&!isa<ConstantPointerNull>(cmp->getOperand(1))))return false;continue;}
   if(isa<DbgInfoIntrinsic>(u))continue;
   if(auto *call=dyn_cast<CallInst>(u)){
    if(auto *intr=dyn_cast<IntrinsicInst>(call))if(intr->getIntrinsicID()==Intrinsic::lifetime_start||intr->getIntrinsicID()==Intrinsic::lifetime_end)continue;
-   if(driver&&helper(call)&&call->arg_size()==4&&call->getArgOperand(2)==value)continue;
+   if(driver&&helper(call)&&call->arg_size()==4&&call->getArgOperand(2)==value&&drivers&&drivers->contains(call))continue;
   }
   errs()<<"unsupported state use: "<<*u<<'\n';return false;
  }return true;
 }
 static AllocaInst *origin(CallInst *call,uint64_t bytes){
- SmallPtrSet<Function*,4> seen;
+ SmallPtrSet<Function*,4> seen;SmallPtrSet<CallInst*,4> drivers;
  for(;;){
+  drivers.insert(call);
   auto *ctx=call->getArgOperand(2);int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(ctx,offset,call->getModule()->getDataLayout());if(offset)return nullptr;
   if(auto *slot=dyn_cast<AllocaInst>(base)){
    auto &dl=call->getModule()->getDataLayout();auto size=slot->getAllocationSize(dl);if(!size||size->isScalable()||size->getFixedValue()!=bytes)return nullptr;
-   uint64_t actual=0;SmallPtrSet<Value*,32> uses;if(!stateUses(slot,slot,dl,actual,true,uses)||actual!=bytes)return nullptr;
+   uint64_t actual=0;SmallPtrSet<Value*,32> uses;if(!stateUses(slot,slot,dl,actual,true,uses,&drivers)||actual!=bytes)return nullptr;
    // A newly created private object cannot be observed outside these drivers.
    // Require initialization before the outer helper, including unused words.
    SmallVector<bool,16> initialized(bytes/8,false);DominatorTree dt(*call->getFunction());
@@ -40,12 +41,13 @@ static AllocaInst *origin(CallInst *call,uint64_t bytes){
    if(llvm::is_contained(initialized,false))return nullptr;return slot;
   }
   auto *arg=dyn_cast<Argument>(base);if(!arg||arg->getArgNo()!=1){errs()<<"state origin is neither local allocation nor callback context\n";return nullptr;}auto *owner=arg->getParent();if(owner!=call->getFunction()||!owner->hasOneUse()||!seen.insert(owner).second){errs()<<"shared or cyclic state owner "<<owner->getName()<<'\n';return nullptr;}
+  uint64_t extent=0;SmallPtrSet<Value*,32> uses;if(!stateUses(arg,arg,call->getModule()->getDataLayout(),extent,true,uses,&drivers)||extent>bytes)return nullptr;
   auto *parent=dyn_cast<CallInst>(*owner->user_begin());if(!parent||!helper(parent)||parent->arg_size()!=4||parent->getArgOperand(1)!=owner)return nullptr;call=parent;
  }
 }
 static Function *candidate(CallInst *call,unsigned prefix,uint64_t &bytes){
  auto *cb=leaf(call,1);if(!cb||cast<ConstantInt>(call->getArgOperand(0))->getZExtValue()<=prefix)return nullptr;
- SmallPtrSet<Value*,32> seen;bytes=0;if(!stateUses(cb->getArg(1),cb->getArg(1),call->getModule()->getDataLayout(),bytes,false,seen)||!bytes||bytes>256){errs()<<"unsupported callback state in "<<cb->getName()<<", bytes="<<bytes<<'\n';return nullptr;}if(!origin(call,bytes)){errs()<<"missing private initialized origin, bytes="<<bytes<<'\n';return nullptr;}return cb;
+ SmallPtrSet<Value*,32> seen;bytes=0;if(!stateUses(cb->getArg(1),cb->getArg(1),call->getModule()->getDataLayout(),bytes,false,seen)||!bytes||bytes%8||bytes>256){errs()<<"unsupported callback state in "<<cb->getName()<<", bytes="<<bytes<<'\n';return nullptr;}if(!origin(call,bytes)){errs()<<"missing private initialized origin, bytes="<<bytes<<'\n';return nullptr;}return cb;
 }
 int main(int argc,char **argv){
  if(argc!=5)return 2;unsigned prefix=0;if(StringRef(argv[2]).getAsInteger(10,prefix)||prefix<2||prefix>128)return 3;StringRef mode=argv[3];if(mode!="memory"&&mode!="ssa")return 4;

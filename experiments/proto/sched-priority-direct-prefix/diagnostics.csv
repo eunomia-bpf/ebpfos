@@ -1,0 +1,4 @@
+diagnostic,occurrences,phase,repaired,executed_source_calls
+host_recognizer_initial_word_only_premise,2,host_compiler,1,0
+host_control_main_macro_collision,1,host_compile,1,0
+audit_missing_quad_IR,1,host_inspection,1,0

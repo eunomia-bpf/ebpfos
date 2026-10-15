@@ -8,18 +8,10 @@ helper_ordinal_use_refused,1
 volatile_private_state_refused,1
 atomic_private_state_refused,1
 callback_state_escape_refused,1
+parent_driver_state_escape_refused,1
 root_state_escape_refused,1
 word_not_initialized_before_driver_refused,1
+unexamined_second_state_driver_refused,1
 shared_state_origin_refused,1
 variable_state_offset_refused,1
 original_restored,1
-unsupported callback state in cpupri_find.bounded.callback, bytes=48
-unsupported callback state in cpupri_find.bounded.callback, bytes=48
-unsupported state use:   call void @external.state.user(ptr %1), !dbg !9665
-unsupported callback state in cpupri_find.bounded.callback, bytes=0
-unsupported state use:   call void @external.state.user(ptr %loop.context)
-missing private initialized origin, bytes=72
-missing private initialized origin, bytes=72
-state origin is neither local allocation nor callback context
-missing private initialized origin, bytes=72
-unsupported callback state in cpupri_find.bounded.callback, bytes=0

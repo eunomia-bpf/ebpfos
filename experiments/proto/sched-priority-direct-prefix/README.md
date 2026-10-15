@@ -9,10 +9,10 @@ direct calls, TSC and identical objects. A final guest alternates five compiled
 forms over three resident copies. Normal verifier checks and limits remain.
 
 Result: 8 guests, 34 full-object admissions, 207,552 matching timing windows /
-2,329,440 timed source calls. The 128-step prefix is about82 ns slower than
-four-step callbacks at100 buckets in the paired comparison; the32-step prefix
-is about235 ns slower. The normal verifier processes433,167 instructions for
-the128-step form versus19,586 for four-step callbacks in the real-entry load
+2,329,440 timed source calls. The 128-step prefix is about 82 ns slower than
+four-step callbacks at 100 buckets in the paired comparison; the 32-step prefix
+is about 235 ns slower. The normal verifier processes 433,167 instructions for
+the128-step form versus 19,586 for four-step callbacks in the real-entry load
 context. No new Linux entries are activated.
 
 What it teaches: eliminating callback crossings and promoting private state
@@ -29,3 +29,8 @@ artifacts; raw retention/removal is recorded separately when cleanup occurs.
 [Disk cleanup](cleanup.md) records removed predecessor raw archives. Existing
 current-run inputs remain available for active code inspection; fresh replay
 requires regenerating removed predecessor artifacts.
+
+[Compiler frames](frames.csv) show 8–9 new driver spill slots after direct
+prefix formation, despite a one-byte temporary after scalar replacement.
+The final recognizer checks all enclosing state drivers; 16 host controls pass
+and final-source replay reproduces all six executed transformed ELF objects.

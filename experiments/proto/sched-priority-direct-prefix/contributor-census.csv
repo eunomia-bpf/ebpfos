@@ -1,0 +1,5 @@
+attribute,all135,timed100,untimed35,scope
+loops,4,2,2,retained root IR only; cpupri_find has a separate helper-driven source loop
+spill_bytes,2,1,1,retained root IR only; cpupri_find has a separate helper-driven source loop
+inserted_null_checks,37,21,16,retained root IR only; cpupri_find has a separate helper-driven source loop
+native_boundary_calls,5,2,3,retained root IR only; cpupri_find has a separate helper-driven source loop

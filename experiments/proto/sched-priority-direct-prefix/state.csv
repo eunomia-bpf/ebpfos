@@ -1,0 +1,10 @@
+word,offset,kind,meaning
+0,0,i64,phase: 0 source entry; 1 next bucket; 2 complete
+1,8,i64,source return value
+2,16,i64,saved CPU-priority address from argument packet
+3,24,i1 in initialized 8-byte word,output pointer is NULL
+4,32,i64,converted task-priority end bucket
+5,40,i64,next source bucket index
+6,48,pointer,task input
+7,56,pointer,output mask
+8,64,pointer,saved CPU-priority argument packet
