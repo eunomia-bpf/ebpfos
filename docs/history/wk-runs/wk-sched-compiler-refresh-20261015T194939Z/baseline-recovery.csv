@@ -1,0 +1,13 @@
+metric,value
+archive,results/wk-busybox-open-20261014.tar.gz
+member,wk-busybox-open-20261014/baseline-definition.json.gz
+restored,results/wk-busybox-open-20261014/baseline-definition.json.gz
+restored_compressed_sha256,9fd766c4fea95d64b60596988ff46e1090df02435088650eed89d3ef0123bcb1
+baseline_symbols,120
+preparation_definition_sha256,f8f965363a618082f7d08e7a4b2f0ed1e5b5c3109c4d65da2e4285fd8510bdf2
+preparation_definition_byte_equal,True
+compiler_pin,4c354e7af
+new_compiler_or_KVM_calls_for_recovery,0
+restarted_parent_pid,3792783
+archive_backed_actual_metadata_equal,True
+recovery_host_controls,5

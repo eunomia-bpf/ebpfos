@@ -1,0 +1,33 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+account_system_time,own_body_admitted,gained,False,True,,,callee closure not complete
+apic_ack_irq,own_body_admitted,gained,False,True,,,callee closure not complete
+avg_vruntime,own_body_admitted,gained,False,True,,,callee closure not complete
+bprm_stack_limits,own_body_admitted,gained,False,True,,,callee closure not complete
+chacha_block_generic,own_body_admitted,gained,False,True,,,callee closure not complete
+check_vma_flags,own_body_admitted,gained,False,True,,,callee closure not complete
+count_mounts,own_body_admitted,gained,False,True,,,callee closure not complete
+current_time,own_body_admitted,gained,False,True,,,callee closure not complete
+handle_irq_event_percpu,own_body_admitted,gained,False,True,,,callee closure not complete
+i8042_aux_write,own_body_admitted,gained,False,True,,,callee closure not complete
+internal_add_timer,own_body_admitted,gained,False,True,,,callee closure not complete
+kernfs_active,own_body_admitted,gained,False,True,,,callee closure not complete
+lru_add_drain,own_body_admitted,gained,False,True,,,callee closure not complete
+pcpu_find_block_fit,own_body_admitted,gained,False,True,,,callee closure not complete
+place_entity,own_body_admitted,gained,False,True,,,callee closure not complete
+rcu_accelerate_cbs,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+rcu_advance_cbs,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+rcu_gp_kthread_wake,own_body_admitted,gained,False,True,,,callee closure not complete
+rcu_gpnum_ovf,own_body_admitted,gained,False,True,,,callee closure not complete
+sane_fdtable_size,own_body_admitted,gained,False,True,,,callee closure not complete
+tick_handle_periodic,own_body_admitted,gained,False,True,,,callee closure not complete
+tty_port_default_wakeup,own_body_admitted,gained,False,True,,,callee closure not complete
+tty_write_lock,own_body_admitted,gained,False,True,,,callee closure not complete
+uart_flush_chars,own_body_admitted,gained,False,True,,,callee closure not complete
+up_write,own_body_admitted,gained,False,True,,,callee closure not complete
+vm_unmapped_area,own_body_admitted,gained,False,True,,,callee closure not complete
+__file_ref_put,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+d_flags_for_inode,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+init_file,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+__file_ref_put,closure_complete,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+init_file,closure_complete,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+mm_free_global_asid,closure_complete,lost,True,False,,,callee closure not complete

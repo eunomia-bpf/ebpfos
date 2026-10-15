@@ -18,6 +18,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import threading
 import traceback
 
@@ -28,7 +29,20 @@ from publication import submit
 
 
 def read(path):
-    return json.loads(gzip.decompress(Path(path).read_bytes()))
+    path=Path(path)
+    try:
+        data=path.read_bytes()
+    except FileNotFoundError:
+        # Completed supporting runs may have been compacted in place.
+        # Read their exact small metadata member, not a different boundary.
+        archive=Path(str(path.parent)+'.tar.gz')
+        if not archive.is_file():raise
+        with tarfile.open(archive,'r:gz') as saved:
+            for member in [path.parent.name+'/'+path.name,path.name]:
+                try:data=saved.extractfile(member).read();break
+                except KeyError:continue
+            else:raise FileNotFoundError(path)
+    return json.loads(gzip.decompress(data))
 
 
 def packed(path,value):
