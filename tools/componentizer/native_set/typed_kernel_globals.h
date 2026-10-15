@@ -113,6 +113,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   SmallVector<DIGlobalVariableExpression *,16> added;
   json::Array rows;
   bool boundCpuOffsets=false;
+  SmallPtrSet<GlobalVariable *,16> boundGlobals;
   for(GlobalVariable &global:make_early_inc_range(module.globals())) {
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
@@ -205,6 +206,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     bound->setVisibility(GlobalValue::DefaultVisibility);
     bound->setComdat(nullptr);bound->setUnnamedAddr(GlobalValue::UnnamedAddr::None);
     boundCpuOffsets |= !capture && symbol=="__per_cpu_offset";
+    boundGlobals.insert(bound);
     rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
   }
@@ -218,7 +220,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       unit->replaceGlobalVariables(MDTuple::get(module.getContext(),retained));
     }
   }
-  if(cpuSources) {
+  if(cpuSources || boundCpuOffsets) {
     bool immutableOffsets=false;
     auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");
     if(ids.size()==1) {
@@ -227,7 +229,8 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       immutableOffsets=afterInit.contains(variable) ||
           (bytes>0 && locals.readonlyAfterInit("__per_cpu_offset",bytes));
     }
-    unsigned selections=selectKernelCpuInstances(module,boundCpuOffsets && immutableOffsets);
+    unsigned selections=selectKernelCpuInstances(module,boundCpuOffsets && immutableOffsets,
+        types.image,boundGlobals);
     unsigned templates=x86_effects::exposeCpuTemplateAddresses(module);
     if(selections || templates)rows.push_back(json::Object{
         {"status","original per-CPU storage"},{"selected_instances",selections},

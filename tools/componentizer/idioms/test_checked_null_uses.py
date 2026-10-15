@@ -37,6 +37,16 @@ __attribute__((weak,noinline)) void required(struct object *p
   *(volatile word *)&p->value=1;
 }
 void known_null_call(void) { required((struct object *)0); }
+void *remote_cpu(void *p,unsigned cpu) {
+  return ((void *(*)(void *,unsigned))153)(p,cpu);
+}
+void *current_cpu(void *p) { return ((void *(*)(void *))154)(p); }
+void *checked_cpu(void *p,unsigned cpu) {
+  return p ? ((void *(*)(void *,unsigned))153)(p,cpu) : 0;
+}
+void *wrong_cpu_abi(void *p,unsigned long cpu) {
+  return ((void *(*)(void *,unsigned long))153)(p,cpu);
+}
 '''
 
 
@@ -69,7 +79,8 @@ def main():
     rows={row['function']:row for row in result['functions']}
     expected={'join':0,'open_join':1,'unproved':1,'source_guard':0,'checked':0,
         'trusted':0,'nullable':1,'optimizer_only':1,'literal_null':1,'required':0,
-        'known_null_call':0}
+        'known_null_call':0,'remote_cpu':1,'current_cpu':1,
+        'checked_cpu':0,'wrong_cpu_abi':0}
     for name,count in expected.items():
         assert rows[name]['inserted_checks']==count,(name,rows[name])
         assert rows[name]['runtime_cycles'] is None,rows[name]

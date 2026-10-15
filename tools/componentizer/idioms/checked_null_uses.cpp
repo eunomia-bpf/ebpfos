@@ -69,6 +69,20 @@ bool unreachableByConstantBranch(Instruction &use,DominatorTree &dominance) {
   return false;
 }
 bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &types) {
+  // Stock CPU selectors require a non-NULL template. A loaded per-CPU
+  // pointer retains its nullable type; checking this argument supplies no
+  // per-CPU, trust, lifetime or pointee fact.
+  if(index==0 && isa<CallInst>(call) && !call.hasOperandBundles() &&
+      call.getCallingConv()==CallingConv::C && call.getType()->isPointerTy() &&
+      !call.getType()->getPointerAddressSpace()) {
+    auto *cast=dyn_cast<ConstantExpr>(call.getCalledOperand());
+    auto *id=cast && cast->getOpcode()==Instruction::IntToPtr ?
+        dyn_cast<ConstantInt>(cast->getOperand(0)):nullptr;
+    if(id && id->getType()->isIntegerTy(64) &&
+        ((id->getZExtValue()==154 && call.arg_size()==1) ||
+         (id->getZExtValue()==153 && call.arg_size()==2 &&
+          call.getArgOperand(1)->getType()->isIntegerTy(32))))return true;
+  }
   auto *callee=call.getCalledFunction();
   if (!callee || callee->isIntrinsic() || index>=callee->arg_size())return false;
   if (checkedArgument(*callee->getArg(index)))return true;

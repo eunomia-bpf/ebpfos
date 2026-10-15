@@ -1,0 +1,15 @@
+metric,value
+dynamic_group_functions,4
+storage_regression_group,43
+controls,2
+compiled_pairs,44
+KVM_loads,88
+advanced,4
+newly_admitted,2
+lost,0
+admitted_before,18
+admitted_after,20
+storage_members_admitted_after,19
+selected_CPU_expressions_before,68
+selected_CPU_expressions_after,75
+runtime_cycles_measured,False
