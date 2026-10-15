@@ -120,3 +120,5 @@ followed by a stop-machine rendezvous, retained old graphs, binding-only
 rollback and unchanged data layouts. This does not establish all-CPU stopped
 text publication, NMI atomicity, suspended-frame retirement, arbitrary-version
 migration or reversal of completed source effects.
+
+Cleanup (2026-10-15): removed both cited/pushed raw runs and 73 inactive build outputs/intermediates (3190755328 allocated bytes); retained one active RT input tree, the current object/image/SDK and the native aggregate consumed by P's image; [exact paths](timing-context-data/cleanup.csv).
