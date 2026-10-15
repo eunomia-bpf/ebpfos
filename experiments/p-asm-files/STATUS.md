@@ -135,44 +135,6 @@ WK `.build/p-native-record-abi-20261014/image-machine` SHA039a293b1d2f,
 SC keeps indirect sets. Shared cleanup recovery uses the prior complete machine
 object in place and unchanged registration implementation; no kernel change.
 
-[Native ABI export composition/CSVs](native-adapter-compose-20261014.md):
-17 interfaces (15 packets/2 results),10 current members/993 original functions
-unchanged. Leading entries125 overlapping WK181433Z BusyBox paths;
-36 affected roots compile1→8 (+7), no losses; admissions WK pending.
-KVM5,594 IDs/register0/script0; all5,577 prior and17 contributed graphs match.
-Existing V differential families reused; no entry tests or new KOperation.
-WK `.build/p-native-adapter-compose-20261014/image` SHAa7dcea679b9c,
-`native-adapter-compose-20261014.def`; capture preserves previous registrations.
-P owns167 unresolved bindings/63 ABI stops; SC keeps indirect targets.
-
-[Unused formals in retained providers/CSVs](native-live-retain-20261014.md):
-complete11-entry group on124 overlapping WK181433Z BusyBox paths;
-3 usable interfaces,8 ABI barriers. Four callers compile4→4, gain/loss0,
-with4 new checked native calls. Existing rule,18 generic controls/12,288 host
-comparisons; no native entry tests. KVM5,577 IDs/register0/script0;
-all5,574 previous graphs unchanged. Admission/closure WK pending.
-WK `.build/p-native-live-retain-20261014/image` SHA0d117f37078a,
-`native-live-retain-20261014.def`; includes the preceding37-provider image.
-SC keeps code values/indirect sets; V/P keep the eight remaining ABI barriers.
-
-[Original C retention bulk/CSVs](native-retain-frontier-20261014.md):62 candidates,
-37 new native providers;26 ABI-ready aliases,11 self-only/ABI barriers,25 refusals.
-Leading group124 overlapping paths. Owned KVM5,574 IDs/register0/script0;
-all5,537 prior graphs unchanged,37 new word ABIs unchanged;13 generic controls.
-30 affected callers compile25→25, all20 initial losses recover; admission WK pending.
-WK `.build/p-native-retain-frontier-20261014/image-usable` SHA177602bd52b6,
-`native-retain-frontier-20261014.def`; capture separate. SC keeps code values/
-indirect sets; V/P keep source ABI/extent work. No per-entry test or new KOperation.
-
-[Retained-member provider bulk/CSVs](native-retained-aliases-20261014.md):
-complete9-name/5-unit group on124 overlapping WK163005Z BusyBox paths;
-3 complete original providers register,6 refusals stay. Owned KVM5,537 IDs/
-registration0/script0; all5,534 prior graphs unchanged,3 new word ABIs unchanged.
-No direct callers in borrowed WK181433Z IR, no root compilation/admission claim.
-WK next `.build/p-native-retained-aliases-20261014/image`
-SHAd86933ba9d51, `native-retained-aliases-20261014.def`;
-capture separate. SC keeps callable values/targets, V caller contracts.
-
 [Native operations-table diagnostic/CSV](native-ops-census-20261014.md): six
 selected callers/41 table instances, physical storage matches but complete
 type graphs do not. Broad escaping import withheld; new admissions0, no guest.
