@@ -1,0 +1,381 @@
+module,function,kind,source
+drivers/char/mem.c,memory_open,callback passed across boundary,chr_dev_init -> __register_chrdev arg4
+drivers/char/mem.c,mem_devnode,callback passed across boundary,chr_dev_init -> class_register arg0
+drivers/char/mem.c,mem_devnode,callback passed across boundary,chr_dev_init -> device_create arg0
+drivers/char/mem.c,pipe_to_null,callback passed across boundary,splice_write_null -> splice_from_pipe arg5
+drivers/char/mem.c,memory_open,ops/driver/init initializer,memory_fops
+drivers/char/mem.c,null_lseek,ops/driver/init initializer,null_fops
+drivers/char/mem.c,read_iter_null,ops/driver/init initializer,null_fops
+drivers/char/mem.c,read_null,ops/driver/init initializer,null_fops
+drivers/char/mem.c,splice_write_null,ops/driver/init initializer,null_fops
+drivers/char/mem.c,uring_cmd_null,ops/driver/init initializer,null_fops
+drivers/char/mem.c,write_iter_null,ops/driver/init initializer,null_fops
+drivers/char/mem.c,write_null,ops/driver/init initializer,null_fops
+drivers/char/mem.c,get_unmapped_area_zero,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,mmap_zero_prepare,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,null_lseek,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,read_iter_zero,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,read_zero,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,splice_write_null,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,write_iter_null,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,write_null,ops/driver/init initializer,zero_fops
+drivers/char/mem.c,null_lseek,ops/driver/init initializer,full_fops
+drivers/char/mem.c,read_iter_zero,ops/driver/init initializer,full_fops
+drivers/char/mem.c,write_full,ops/driver/init initializer,full_fops
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_unregister_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_unregister_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_unregister_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_unregister_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_unregister_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_unregister_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_unregister_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_unregister_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,serial8250_interrupt,callback passed across boundary,univ8250_setup_irq -> request_threaded_irq arg1
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_suspend_port -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_suspend_port -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_suspend_port -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_suspend_port -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_resume_port -> uart_resume_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_resume_port -> uart_resume_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_resume_port -> uart_resume_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_resume_port -> uart_resume_port arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_register_8250_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_register_8250_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_register_8250_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_register_8250_port -> serial_core_unregister_port arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_register_8250_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_register_8250_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_register_8250_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_register_8250_port -> serial_core_register_port arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,univ8250_console_init -> register_console arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,univ8250_console_init -> register_console arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,univ8250_console_init -> register_console arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,univ8250_console_init -> register_console arg0
+drivers/tty/serial/8250,serial8250_probe,callback passed across boundary,serial8250_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial8250_remove,callback passed across boundary,serial8250_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial8250_resume,callback passed across boundary,serial8250_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial8250_suspend,callback passed across boundary,serial8250_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial_pnp_probe,callback passed across boundary,serial8250_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial_pnp_remove,callback passed across boundary,serial8250_exit -> driver_unregister arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_exit -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_exit -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_exit -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_exit -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_suspend -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_suspend -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_suspend -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_suspend -> uart_suspend_port arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_init -> uart_register_driver arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_init -> uart_register_driver arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_init -> uart_register_driver arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_init -> uart_register_driver arg0
+drivers/tty/serial/8250,serial_pnp_probe,callback passed across boundary,serial8250_init -> driver_register arg0
+drivers/tty/serial/8250,serial_pnp_remove,callback passed across boundary,serial8250_init -> driver_register arg0
+drivers/tty/serial/8250,serial8250_probe,callback passed across boundary,serial8250_init -> driver_register arg0
+drivers/tty/serial/8250,serial8250_remove,callback passed across boundary,serial8250_init -> driver_register arg0
+drivers/tty/serial/8250,serial8250_resume,callback passed across boundary,serial8250_init -> driver_register arg0
+drivers/tty/serial/8250,serial8250_suspend,callback passed across boundary,serial8250_init -> driver_register arg0
+drivers/tty/serial/8250,serial_pnp_probe,callback passed across boundary,serial8250_init -> driver_unregister arg0
+drivers/tty/serial/8250,serial_pnp_remove,callback passed across boundary,serial8250_init -> driver_unregister arg0
+drivers/tty/serial/8250,univ8250_console_exit,callback passed across boundary,serial8250_init -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_match,callback passed across boundary,serial8250_init -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_setup,callback passed across boundary,serial8250_init -> uart_unregister_driver arg0
+drivers/tty/serial/8250,univ8250_console_write,callback passed across boundary,serial8250_init -> uart_unregister_driver arg0
+drivers/tty/serial/8250,serial_pnp_probe,callback passed across boundary,serial8250_pnp_init -> driver_register arg0
+drivers/tty/serial/8250,serial_pnp_remove,callback passed across boundary,serial8250_pnp_init -> driver_register arg0
+drivers/tty/serial/8250,serial_pnp_probe,callback passed across boundary,serial8250_pnp_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial_pnp_remove,callback passed across boundary,serial8250_pnp_exit -> driver_unregister arg0
+drivers/tty/serial/8250,serial8250_em485_handle_stop_tx,callback passed across boundary,serial8250_em485_config -> hrtimer_setup arg1
+drivers/tty/serial/8250,serial8250_em485_handle_start_tx,callback passed across boundary,serial8250_em485_config -> hrtimer_setup arg1
+drivers/tty/serial/8250,univ8250_release_irq,ops/driver/init initializer,univ8250_driver_ops
+drivers/tty/serial/8250,univ8250_setup_irq,ops/driver/init initializer,univ8250_driver_ops
+drivers/tty/serial/8250,univ8250_setup_timer,ops/driver/init initializer,univ8250_driver_ops
+drivers/tty/serial/8250,univ8250_console_exit,ops/driver/init initializer,univ8250_console
+drivers/tty/serial/8250,univ8250_console_match,ops/driver/init initializer,univ8250_console
+drivers/tty/serial/8250,univ8250_console_setup,ops/driver/init initializer,univ8250_console
+drivers/tty/serial/8250,univ8250_console_write,ops/driver/init initializer,univ8250_console
+drivers/tty/serial/8250,serial8250_probe,ops/driver/init initializer,serial8250_isa_driver
+drivers/tty/serial/8250,serial8250_remove,ops/driver/init initializer,serial8250_isa_driver
+drivers/tty/serial/8250,serial8250_resume,ops/driver/init initializer,serial8250_isa_driver
+drivers/tty/serial/8250,serial8250_suspend,ops/driver/init initializer,serial8250_isa_driver
+drivers/tty/serial/8250,serial_pnp_probe,ops/driver/init initializer,serial_pnp_driver
+drivers/tty/serial/8250,serial_pnp_remove,ops/driver/init initializer,serial_pnp_driver
+drivers/tty/serial/8250,serial8250_break_ctl,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_config_port,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_enable_ms,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_flush_buffer,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_get_mctrl,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_pm,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_release_port,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_request_port,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_set_ldisc,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_set_mctrl,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_set_termios,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_shutdown,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_start_tx,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_startup,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_stop_rx,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_stop_tx,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_throttle,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_tx_empty,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_type,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_unthrottle,ops/driver/init initializer,serial8250_pops
+drivers/tty/serial/8250,serial8250_verify_port,ops/driver/init initializer,serial8250_pops
+fs/pidfs.c,pidfs_free_attr_work,callback passed across boundary,pidfs_free_pid -> queue_work_on arg2
+fs/pidfs.c,pidfs_init_fs_context,callback passed across boundary,pidfs_init -> vfs_kern_mount arg0
+fs/pidfs.c,pidfd_ioctl,ops/driver/init initializer,pidfs_file_operations
+fs/pidfs.c,pidfd_poll,ops/driver/init initializer,pidfs_file_operations
+fs/pidfs.c,pidfd_show_fdinfo,ops/driver/init initializer,pidfs_file_operations
+fs/pidfs.c,pidfs_file_release,ops/driver/init initializer,pidfs_file_operations
+fs/pidfs.c,pidfs_dname,ops/driver/init initializer,pidfs_dentry_operations
+fs/pidfs.c,pidfs_evict_inode,ops/driver/init initializer,pidfs_sops
+fs/pidfs.c,pidfs_encode_fh,ops/driver/init initializer,pidfs_export_operations
+fs/pidfs.c,pidfs_export_open,ops/driver/init initializer,pidfs_export_operations
+fs/pidfs.c,pidfs_export_permission,ops/driver/init initializer,pidfs_export_operations
+fs/pidfs.c,pidfs_fh_to_dentry,ops/driver/init initializer,pidfs_export_operations
+fs/pidfs.c,pidfs_init_inode,ops/driver/init initializer,pidfs_stashed_ops
+fs/pidfs.c,pidfs_put_data,ops/driver/init initializer,pidfs_stashed_ops
+fs/pidfs.c,pidfs_stash_dentry,ops/driver/init initializer,pidfs_stashed_ops
+fs/pidfs.c,pidfs_getattr,ops/driver/init initializer,pidfs_inode_operations
+fs/pidfs.c,pidfs_listxattr,ops/driver/init initializer,pidfs_inode_operations
+fs/pidfs.c,pidfs_setattr,ops/driver/init initializer,pidfs_inode_operations
+fs/pidfs.c,pidfs_init,outside direct caller,start_kernel
+fs/pidfs.c,pidfs_alloc_file,outside direct caller,pidfd_prepare
+fs/pidfs.c,pidfs_exit,outside direct caller,release_task
+fs/pidfs.c,pidfs_free_pid,outside direct caller,put_pid
+fs/pidfs.c,pidfs_remove_pid,outside direct caller,free_pid
+fs/pidfs.c,pidfs_add_pid,outside direct caller,alloc_pid
+fs/pipe.c,pipefs_init_fs_context,callback passed across boundary,init_pipe_fs -> register_filesystem arg0
+fs/pipe.c,pipefs_init_fs_context,callback passed across boundary,init_pipe_fs -> vfs_kern_mount arg0
+fs/pipe.c,pipefs_init_fs_context,callback passed across boundary,init_pipe_fs -> unregister_filesystem arg0
+fs/pipe.c,proc_dopipe_max_size,callback passed across boundary,init_pipe_fs -> __register_sysctl_init arg1
+fs/pipe.c,do_proc_uint_conv_pipe_maxsz,callback passed across boundary,proc_dopipe_max_size -> do_proc_douintvec arg5
+fs/pipe.c,anon_pipe_read,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,anon_pipe_write,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,fifo_open,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,pipe_fasync,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,pipe_ioctl,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,pipe_poll,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,pipe_release,callback passed across boundary,create_pipe_files -> alloc_file_pseudo arg4
+fs/pipe.c,anon_pipe_read,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,anon_pipe_write,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,fifo_open,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,pipe_fasync,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,pipe_ioctl,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,pipe_poll,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,pipe_release,callback passed across boundary,create_pipe_files -> alloc_file_clone arg2
+fs/pipe.c,anon_pipe_read,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,anon_pipe_write,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,fifo_open,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,pipe_fasync,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,pipe_ioctl,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,pipe_poll,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,pipe_release,ops/driver/init initializer,pipeanon_fops
+fs/pipe.c,anon_pipe_buf_release,ops/driver/init initializer,anon_pipe_buf_ops
+fs/pipe.c,anon_pipe_buf_try_steal,ops/driver/init initializer,anon_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_get,ops/driver/init initializer,anon_pipe_buf_ops
+fs/pipe.c,pipefs_init_fs_context,ops/driver/init initializer,pipe_fs_type
+fs/pipe.c,pipefs_dname,ops/driver/init initializer,pipefs_dentry_operations
+fs/pipe.c,fifo_open,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,fifo_pipe_read,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,fifo_pipe_write,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,pipe_fasync,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,pipe_ioctl,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,pipe_poll,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,pipe_release,ops/driver/init initializer,pipefifo_fops
+fs/pipe.c,generic_pipe_buf_get,ops/driver/init initializer,page_cache_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_get,ops/driver/init initializer,default_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_release,ops/driver/init initializer,default_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_try_steal,ops/driver/init initializer,default_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_get,ops/driver/init initializer,nosteal_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_release,ops/driver/init initializer,nosteal_pipe_buf_ops
+fs/pipe.c,generic_pipe_buf_get,ops/driver/init initializer,user_page_pipe_buf_ops
+fs/pipe.c,do_pipe2,outside direct caller,x64_sys_call
+fs/pipe.c,free_pipe_info,outside direct caller,do_exit
+fs/pipe.c,pipe_fcntl,outside direct caller,__x64_sys_fcntl
+fs/pipe.c,alloc_pipe_info,outside direct caller,splice_direct_to_actor
+fs/pipe.c,pipe_unlock,outside direct caller,iter_file_splice_write
+fs/pipe.c,pipe_lock,outside direct caller,iter_file_splice_write
+fs/pipe.c,pipe_wait_readable,outside direct caller,splice_from_pipe_next
+fs/pipe.c,pipe_unlock,outside direct caller,splice_from_pipe
+fs/pipe.c,pipe_lock,outside direct caller,splice_from_pipe
+fs/pipe.c,pipe_unlock,outside direct caller,splice_file_to_pipe
+fs/pipe.c,pipe_lock,outside direct caller,splice_file_to_pipe
+fs/pipe.c,pipe_wait_writable,outside direct caller,wait_for_space
+fs/pipe.c,pipe_unlock,outside direct caller,do_splice
+fs/pipe.c,pipe_double_lock,outside direct caller,do_splice
+fs/pipe.c,pipe_unlock,outside direct caller,ipipe_prep
+fs/pipe.c,pipe_lock,outside direct caller,ipipe_prep
+fs/pipe.c,pipe_wait_readable,outside direct caller,ipipe_prep
+fs/pipe.c,pipe_unlock,outside direct caller,opipe_prep
+fs/pipe.c,pipe_wait_writable,outside direct caller,opipe_prep
+fs/pipe.c,pipe_lock,outside direct caller,opipe_prep
+fs/pipe.c,pipe_unlock,outside direct caller,__x64_sys_vmsplice
+fs/pipe.c,pipe_lock,outside direct caller,__x64_sys_vmsplice
+fs/pipe.c,generic_pipe_buf_try_steal,outside direct caller,user_page_pipe_buf_try_steal
+fs/pipe.c,pipe_unlock,outside direct caller,do_tee
+fs/pipe.c,pipe_double_lock,outside direct caller,do_tee
+fs/ramfs,ramfs_init_fs_context,callback passed across boundary,__initstub__kmod_ramfs__434_329_init_ramfs_fs5 -> register_filesystem arg0
+fs/ramfs,ramfs_kill_sb,callback passed across boundary,__initstub__kmod_ramfs__434_329_init_ramfs_fs5 -> register_filesystem arg0
+fs/ramfs,ramfs_fill_super,callback passed across boundary,ramfs_get_tree -> vfs_get_super arg2
+fs/ramfs,ramfs_create,ops/driver/init initializer,ramfs_dir_inode_operations
+fs/ramfs,ramfs_mkdir,ops/driver/init initializer,ramfs_dir_inode_operations
+fs/ramfs,ramfs_mknod,ops/driver/init initializer,ramfs_dir_inode_operations
+fs/ramfs,ramfs_symlink,ops/driver/init initializer,ramfs_dir_inode_operations
+fs/ramfs,ramfs_tmpfile,ops/driver/init initializer,ramfs_dir_inode_operations
+fs/ramfs,ramfs_free_fc,ops/driver/init initializer,ramfs_context_ops
+fs/ramfs,ramfs_get_tree,ops/driver/init initializer,ramfs_context_ops
+fs/ramfs,ramfs_parse_param,ops/driver/init initializer,ramfs_context_ops
+fs/ramfs,ramfs_show_options,ops/driver/init initializer,ramfs_ops
+fs/ramfs,ramfs_init_fs_context,ops/driver/init initializer,ramfs_fs_type
+fs/ramfs,ramfs_kill_sb,ops/driver/init initializer,ramfs_fs_type
+fs/ramfs,ramfs_mmu_get_unmapped_area,ops/driver/init initializer,ramfs_file_operations
+fs/tracefs,tracefs_getattr,callback passed across boundary,trace_array_create_dir -> __create_dir arg2
+fs/tracefs,tracefs_permission,callback passed across boundary,trace_array_create_dir -> __create_dir arg2
+fs/tracefs,tracefs_setattr,callback passed across boundary,trace_array_create_dir -> __create_dir arg2
+fs/tracefs,tracefs_getattr,callback passed across boundary,init_tracer_tracefs -> __create_dir arg2
+fs/tracefs,tracefs_permission,callback passed across boundary,init_tracer_tracefs -> __create_dir arg2
+fs/tracefs,tracefs_setattr,callback passed across boundary,init_tracer_tracefs -> __create_dir arg2
+fs/tracefs,tracefs_getattr,callback passed across boundary,init_tracer_tracefs -> __create_dir arg2
+fs/tracefs,tracefs_permission,callback passed across boundary,init_tracer_tracefs -> __create_dir arg2
+fs/tracefs,tracefs_setattr,callback passed across boundary,init_tracer_tracefs -> __create_dir arg2
+fs/tracefs,tracefs_getattr,callback passed across boundary,trace_options_init_dentry -> __create_dir arg2
+fs/tracefs,tracefs_permission,callback passed across boundary,trace_options_init_dentry -> __create_dir arg2
+fs/tracefs,tracefs_setattr,callback passed across boundary,trace_options_init_dentry -> __create_dir arg2
+fs/tracefs,tracefs_getattr,callback passed across boundary,register_stat_tracer -> __create_dir arg2
+fs/tracefs,tracefs_permission,callback passed across boundary,register_stat_tracer -> __create_dir arg2
+fs/tracefs,tracefs_setattr,callback passed across boundary,register_stat_tracer -> __create_dir arg2
+fs/tracefs,tracefs_init_fs_context,callback passed across boundary,tracefs_start_creating -> simple_pin_fs arg0
+fs/tracefs,tracefs_fill_super,callback passed across boundary,tracefs_get_tree -> vfs_get_super arg2
+fs/tracefs,tracefs_d_delete,callback passed across boundary,tracefs_fill_super -> d_op_flags arg0
+fs/tracefs,tracefs_d_release,callback passed across boundary,tracefs_fill_super -> d_op_flags arg0
+fs/tracefs,tracefs_d_revalidate,callback passed across boundary,tracefs_fill_super -> d_op_flags arg0
+fs/tracefs,tracefs_init_fs_context,callback passed across boundary,tracefs_init -> register_filesystem arg0
+fs/tracefs,tracefs_init_fs_context,callback passed across boundary,tracefs_remove -> simple_pin_fs arg0
+fs/tracefs,remove_one,callback passed across boundary,tracefs_remove -> __simple_recursive_removal arg1
+fs/tracefs,tracefs_init_fs_context,ops/driver/init initializer,trace_fs_type
+fs/tracefs,tracefs_getattr,ops/driver/init initializer,tracefs_file_inode_operations
+fs/tracefs,tracefs_permission,ops/driver/init initializer,tracefs_file_inode_operations
+fs/tracefs,tracefs_setattr,ops/driver/init initializer,tracefs_file_inode_operations
+fs/tracefs,default_read_file,ops/driver/init initializer,tracefs_file_operations
+fs/tracefs,default_write_file,ops/driver/init initializer,tracefs_file_operations
+fs/tracefs,tracefs_getattr,ops/driver/init initializer,tracefs_dir_inode_operations
+fs/tracefs,tracefs_permission,ops/driver/init initializer,tracefs_dir_inode_operations
+fs/tracefs,tracefs_setattr,ops/driver/init initializer,tracefs_dir_inode_operations
+fs/tracefs,tracefs_getattr,ops/driver/init initializer,tracefs_instance_dir_inode_operations
+fs/tracefs,tracefs_permission,ops/driver/init initializer,tracefs_instance_dir_inode_operations
+fs/tracefs,tracefs_setattr,ops/driver/init initializer,tracefs_instance_dir_inode_operations
+fs/tracefs,tracefs_syscall_mkdir,ops/driver/init initializer,tracefs_instance_dir_inode_operations
+fs/tracefs,tracefs_syscall_rmdir,ops/driver/init initializer,tracefs_instance_dir_inode_operations
+fs/tracefs,tracefs_free_fc,ops/driver/init initializer,tracefs_context_ops
+fs/tracefs,tracefs_get_tree,ops/driver/init initializer,tracefs_context_ops
+fs/tracefs,tracefs_parse_param,ops/driver/init initializer,tracefs_context_ops
+fs/tracefs,tracefs_reconfigure,ops/driver/init initializer,tracefs_context_ops
+fs/tracefs,tracefs_alloc_inode,ops/driver/init initializer,tracefs_super_operations
+fs/tracefs,tracefs_destroy_inode,ops/driver/init initializer,tracefs_super_operations
+fs/tracefs,tracefs_drop_inode,ops/driver/init initializer,tracefs_super_operations
+fs/tracefs,tracefs_free_inode,ops/driver/init initializer,tracefs_super_operations
+fs/tracefs,tracefs_show_options,ops/driver/init initializer,tracefs_super_operations
+fs/tracefs,tracefs_d_delete,ops/driver/init initializer,tracefs_dentry_operations
+fs/tracefs,tracefs_d_release,ops/driver/init initializer,tracefs_dentry_operations
+fs/tracefs,tracefs_d_revalidate,ops/driver/init initializer,tracefs_dentry_operations
+fs/tracefs,eventfs_root_lookup,ops/driver/init initializer,eventfs_dir_inode_operations
+fs/tracefs,eventfs_set_attr,ops/driver/init initializer,eventfs_dir_inode_operations
+fs/tracefs,eventfs_iterate,ops/driver/init initializer,eventfs_file_operations
+fs/tracefs,eventfs_set_attr,ops/driver/init initializer,eventfs_file_inode_operations
+fs/tracefs,tracefs_remove,outside direct caller,trace_array_create_dir
+fs/tracefs,__create_dir,outside direct caller,trace_array_create_dir
+fs/tracefs,__create_dir,outside direct caller,init_tracer_tracefs
+fs/tracefs,__create_dir,outside direct caller,trace_options_init_dentry
+fs/tracefs,tracefs_create_file,outside direct caller,trace_create_file
+fs/tracefs,tracefs_remove,outside direct caller,__remove_instance
+fs/tracefs,tracefs_create_instance_dir,outside direct caller,create_trace_instances
+fs/tracefs,tracefs_create_file,outside direct caller,register_stat_tracer
+fs/tracefs,__create_dir,outside direct caller,register_stat_tracer
+fs/tracefs,tracefs_remove,outside direct caller,destroy_session
+fs/tracefs,eventfs_remove_dir,outside direct caller,remove_event_file_dir
+fs/tracefs,eventfs_create_dir,outside direct caller,event_create_dir
+fs/tracefs,eventfs_create_events_dir,outside direct caller,create_event_toplevel_files
+fs/tracefs,eventfs_remove_events_dir,outside direct caller,event_trace_del_tracer
+mm/shmem.c,generic_setlease,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_fallocate,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_file_llseek,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_file_open,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_file_read_iter,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_file_splice_read,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_file_write_iter,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_get_unmapped_area,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_mmap_prepare,callback passed across boundary,__shmem_file_setup -> alloc_file_pseudo arg4
+mm/shmem.c,shmem_next_opt,callback passed across boundary,shmem_parse_monolithic -> vfs_parse_monolithic_sep arg2
+mm/shmem.c,shmem_fill_super,callback passed across boundary,shmem_get_tree -> vfs_get_super arg2
+mm/shmem.c,shmem_match,callback passed across boundary,shmem_fh_to_dentry -> ilookup5 arg2
+mm/shmem.c,shmem_init_fs_context,callback passed across boundary,shmem_init -> register_filesystem arg0
+mm/shmem.c,shmem_init_fs_context,callback passed across boundary,shmem_init -> vfs_kern_mount arg0
+mm/shmem.c,shmem_init_fs_context,callback passed across boundary,shmem_init -> unregister_filesystem arg0
+mm/shmem.c,shmem_init_fs_context,callback passed across boundary,devtmpfs_init -> vfs_kern_mount arg0
+mm/shmem.c,shmem_error_remove_folio,ops/driver/init initializer,shmem_aops
+mm/shmem.c,shmem_write_begin,ops/driver/init initializer,shmem_aops
+mm/shmem.c,shmem_write_end,ops/driver/init initializer,shmem_aops
+mm/shmem.c,shmem_fault,ops/driver/init initializer,shmem_anon_vm_ops
+mm/shmem.c,shmem_fault,ops/driver/init initializer,shmem_vm_ops
+mm/shmem.c,shmem_free_fc,ops/driver/init initializer,shmem_fs_context_ops
+mm/shmem.c,shmem_get_tree,ops/driver/init initializer,shmem_fs_context_ops
+mm/shmem.c,shmem_parse_monolithic,ops/driver/init initializer,shmem_fs_context_ops
+mm/shmem.c,shmem_parse_one,ops/driver/init initializer,shmem_fs_context_ops
+mm/shmem.c,shmem_reconfigure,ops/driver/init initializer,shmem_fs_context_ops
+mm/shmem.c,shmem_init_fs_context,ops/driver/init initializer,shmem_fs_type
+mm/shmem.c,shmem_encode_fh,ops/driver/init initializer,shmem_export_ops
+mm/shmem.c,shmem_fh_to_dentry,ops/driver/init initializer,shmem_export_ops
+mm/shmem.c,shmem_get_parent,ops/driver/init initializer,shmem_export_ops
+mm/shmem.c,shmem_alloc_inode,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_destroy_inode,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_evict_inode,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_free_in_core_inode,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_put_super,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_show_options,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_statfs,ops/driver/init initializer,shmem_ops
+mm/shmem.c,shmem_getattr,ops/driver/init initializer,shmem_special_inode_operations
+mm/shmem.c,shmem_getattr,ops/driver/init initializer,shmem_inode_operations
+mm/shmem.c,shmem_setattr,ops/driver/init initializer,shmem_inode_operations
+mm/shmem.c,generic_setlease,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_fallocate,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_file_llseek,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_file_open,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_file_read_iter,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_file_splice_read,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_file_write_iter,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_get_unmapped_area,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_mmap_prepare,ops/driver/init initializer,shmem_file_operations
+mm/shmem.c,shmem_create,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_get_offset_ctx,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_getattr,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_link,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_mkdir,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_mknod,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_rename2,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_rmdir,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_symlink,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_tmpfile,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,shmem_unlink,ops/driver/init initializer,shmem_dir_inode_operations
+mm/shmem.c,zero_pipe_buf_get,ops/driver/init initializer,zero_pipe_buf_ops
+mm/shmem.c,zero_pipe_buf_release,ops/driver/init initializer,zero_pipe_buf_ops
+mm/shmem.c,zero_pipe_buf_try_steal,ops/driver/init initializer,zero_pipe_buf_ops
+mm/shmem.c,shmem_getattr,ops/driver/init initializer,shmem_short_symlink_operations
+mm/shmem.c,shmem_setattr,ops/driver/init initializer,shmem_short_symlink_operations
+mm/shmem.c,shmem_get_link,ops/driver/init initializer,shmem_symlink_inode_operations
+mm/shmem.c,shmem_getattr,ops/driver/init initializer,shmem_symlink_inode_operations
+mm/shmem.c,shmem_setattr,ops/driver/init initializer,shmem_symlink_inode_operations
+mm/shmem.c,shmem_init_fs_context,ops/driver/init initializer,internal_fs_type
+mm/shmem.c,shmem_init_fs_context,outside direct caller,rootfs_init_fs_context
+mm/shmem.c,shmem_read_mapping_page_gfp,outside direct caller,install_breakpoint
+mm/shmem.c,shmem_read_folio_gfp,outside direct caller,memfd_pin_folios
+mm/shmem.c,shmem_zero_setup,outside direct caller,mmap_region
+mm/shmem.c,shmem_read_folio_gfp,outside direct caller,memfd_alloc_folio
+mm/shmem.c,__shmem_file_setup,outside direct caller,memfd_alloc_file
+mm/shmem.c,shmem_init,outside direct caller,mnt_init
+mm/shmem.c,shmem_swap_usage,outside direct caller,smap_gather_stats
+mm/shmem.c,shmem_partial_swap_usage,outside direct caller,smaps_pte_range
+mm/shmem.c,shmem_partial_swap_usage,outside direct caller,smaps_pte_hole
+mm/shmem.c,shmem_get_unmapped_area,outside direct caller,get_unmapped_area_zero
+mm/shmem.c,shmem_zero_setup_desc,outside direct caller,mmap_zero_prepare
+mm/shmem.c,shmem_init_fs_context,outside direct caller,devtmpfs_init_fs_context

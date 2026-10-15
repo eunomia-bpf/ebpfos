@@ -1,0 +1,1494 @@
+module,cohort,cause,functions
+drivers/acpi/ac.c,full historical,not checked: dependency not compiled,9
+drivers/acpi/ac.c,full historical,inline assembly,0
+drivers/acpi/ac.c,full historical,unimplemented opcode,0
+drivers/acpi/ac.c,latest open checked,dependency not compiled,0
+drivers/acpi/ac.c,latest open checked,inline assembly,0
+drivers/acpi/ac.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_apd.c,full historical,not checked: dependency not compiled,1
+drivers/acpi/acpi_apd.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/acpi_apd.c,full historical,inline assembly,0
+drivers/acpi/acpi_apd.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_apd.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_apd.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_apd.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_lpat.c,full historical,admitted,2
+drivers/acpi/acpi_lpat.c,full historical,not checked: dependency not compiled,2
+drivers/acpi/acpi_lpat.c,full historical,inline assembly,0
+drivers/acpi/acpi_lpat.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_lpat.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_lpat.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_lpat.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_lpit.c,full historical,not checked: dependency not compiled,4
+drivers/acpi/acpi_lpit.c,full historical,admitted,1
+drivers/acpi/acpi_lpit.c,full historical,inline assembly,0
+drivers/acpi/acpi_lpit.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_lpit.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_lpit.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_lpit.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_memhotplug.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/acpi/acpi_memhotplug.c,full historical,dependency not compiled,0
+drivers/acpi/acpi_memhotplug.c,full historical,inline assembly,0
+drivers/acpi/acpi_memhotplug.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_memhotplug.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_memhotplug.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_memhotplug.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_mrrm.c,full historical,not checked: dependency not compiled,9
+drivers/acpi/acpi_mrrm.c,full historical,admitted,1
+drivers/acpi/acpi_mrrm.c,full historical,inline assembly,0
+drivers/acpi/acpi_mrrm.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_mrrm.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_mrrm.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_mrrm.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_pcc.c,full historical,not checked: dependency not compiled,4
+drivers/acpi/acpi_pcc.c,full historical,inline assembly,0
+drivers/acpi/acpi_pcc.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_pcc.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_pcc.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_pcc.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_platform.c,full historical,not checked: dependency not compiled,3
+drivers/acpi/acpi_platform.c,full historical,admitted,1
+drivers/acpi/acpi_platform.c,full historical,inline assembly,0
+drivers/acpi/acpi_platform.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_platform.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_platform.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_platform.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_pnp.c,full historical,admitted,3
+drivers/acpi/acpi_pnp.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/acpi/acpi_pnp.c,full historical,dependency not compiled,0
+drivers/acpi/acpi_pnp.c,full historical,inline assembly,0
+drivers/acpi/acpi_pnp.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_pnp.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_pnp.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_pnp.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpi_processor.c,full historical,not checked: dependency not compiled,13
+drivers/acpi/acpi_processor.c,full historical,admitted,4
+drivers/acpi/acpi_processor.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/acpi/acpi_processor.c,full historical,inline assembly,0
+drivers/acpi/acpi_processor.c,full historical,unimplemented opcode,0
+drivers/acpi/acpi_processor.c,latest open checked,dependency not compiled,0
+drivers/acpi/acpi_processor.c,latest open checked,inline assembly,0
+drivers/acpi/acpi_processor.c,latest open checked,unimplemented opcode,0
+drivers/acpi/acpica,full historical,not checked: dependency not compiled,629
+drivers/acpi/acpica,full historical,admitted,47
+drivers/acpi/acpica,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,36
+drivers/acpi/acpica,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),11
+drivers/acpi/acpica,full historical,pointer_provenance: # invalid mem access 'scalar',10
+drivers/acpi/acpica,full historical,loop_bound: infinite loop detected at insn #,4
+drivers/acpi/acpica,full historical,not checked: not_checked,3
+drivers/acpi/acpica,full historical,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",2
+drivers/acpi/acpica,full historical,pointer_provenance: # invalid mem access 'mem_or_null',2
+drivers/acpi/acpica,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",2
+drivers/acpi/acpica,full historical,verifier_limit: The sequence of # jumps is too complex.,2
+drivers/acpi/acpica,full historical,btf_prototype: Caller passes invalid args into func## ('<symbol>'),1
+drivers/acpi/acpica,full historical,codegen: unsupported argument ABI,1
+drivers/acpi/acpica,full historical,other: # type=scalar expected=fp,1
+drivers/acpi/acpica,full historical,verifier_limit: BPF program is too large. Processed # insn,1
+drivers/acpi/acpica,full historical,inline assembly,0
+drivers/acpi/acpica,full historical,unimplemented opcode,0
+drivers/acpi/acpica,latest open checked,dependency not compiled,0
+drivers/acpi/acpica,latest open checked,inline assembly,0
+drivers/acpi/acpica,latest open checked,unimplemented opcode,0
+drivers/acpi/battery.c,full historical,not checked: dependency not compiled,20
+drivers/acpi/battery.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/acpi/battery.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/acpi/battery.c,full historical,inline assembly,0
+drivers/acpi/battery.c,full historical,unimplemented opcode,0
+drivers/acpi/battery.c,latest open checked,dependency not compiled,0
+drivers/acpi/battery.c,latest open checked,inline assembly,0
+drivers/acpi/battery.c,latest open checked,unimplemented opcode,0
+drivers/acpi/bus.c,full historical,not checked: dependency not compiled,37
+drivers/acpi/bus.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/acpi/bus.c,full historical,admitted,2
+drivers/acpi/bus.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/acpi/bus.c,full historical,inline assembly,0
+drivers/acpi/bus.c,full historical,unimplemented opcode,0
+drivers/acpi/bus.c,latest open checked,dependency not compiled,0
+drivers/acpi/bus.c,latest open checked,inline assembly,0
+drivers/acpi/bus.c,latest open checked,unimplemented opcode,0
+drivers/acpi/button.c,full historical,not checked: dependency not compiled,17
+drivers/acpi/button.c,full historical,inline assembly,0
+drivers/acpi/button.c,full historical,unimplemented opcode,0
+drivers/acpi/button.c,latest open checked,dependency not compiled,0
+drivers/acpi/button.c,latest open checked,inline assembly,0
+drivers/acpi/button.c,latest open checked,unimplemented opcode,0
+drivers/acpi/container.c,full historical,not checked: dependency not compiled,7
+drivers/acpi/container.c,full historical,inline assembly,0
+drivers/acpi/container.c,full historical,unimplemented opcode,0
+drivers/acpi/container.c,latest open checked,dependency not compiled,0
+drivers/acpi/container.c,latest open checked,inline assembly,0
+drivers/acpi/container.c,latest open checked,unimplemented opcode,0
+drivers/acpi/cppc_acpi.c,full historical,not checked: dependency not compiled,38
+drivers/acpi/cppc_acpi.c,full historical,admitted,5
+drivers/acpi/cppc_acpi.c,full historical,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,2
+drivers/acpi/cppc_acpi.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2
+drivers/acpi/cppc_acpi.c,full historical,not checked: not_checked,1
+drivers/acpi/cppc_acpi.c,full historical,inline assembly,0
+drivers/acpi/cppc_acpi.c,full historical,unimplemented opcode,0
+drivers/acpi/cppc_acpi.c,latest open checked,dependency not compiled,0
+drivers/acpi/cppc_acpi.c,latest open checked,inline assembly,0
+drivers/acpi/cppc_acpi.c,latest open checked,unimplemented opcode,0
+drivers/acpi/device_pm.c,full historical,not checked: dependency not compiled,15
+drivers/acpi/device_pm.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/acpi/device_pm.c,full historical,inline assembly,0
+drivers/acpi/device_pm.c,full historical,unimplemented opcode,0
+drivers/acpi/device_pm.c,latest open checked,dependency not compiled,0
+drivers/acpi/device_pm.c,latest open checked,inline assembly,0
+drivers/acpi/device_pm.c,latest open checked,unimplemented opcode,0
+drivers/acpi/device_sysfs.c,full historical,not checked: dependency not compiled,27
+drivers/acpi/device_sysfs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/device_sysfs.c,full historical,inline assembly,0
+drivers/acpi/device_sysfs.c,full historical,unimplemented opcode,0
+drivers/acpi/device_sysfs.c,latest open checked,dependency not compiled,0
+drivers/acpi/device_sysfs.c,latest open checked,inline assembly,0
+drivers/acpi/device_sysfs.c,latest open checked,unimplemented opcode,0
+drivers/acpi/ec.c,full historical,not checked: dependency not compiled,38
+drivers/acpi/ec.c,full historical,admitted,3
+drivers/acpi/ec.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/ec.c,full historical,inline assembly,0
+drivers/acpi/ec.c,full historical,unimplemented opcode,0
+drivers/acpi/ec.c,latest open checked,dependency not compiled,0
+drivers/acpi/ec.c,latest open checked,inline assembly,0
+drivers/acpi/ec.c,latest open checked,unimplemented opcode,0
+drivers/acpi/event.c,full historical,not checked: dependency not compiled,4
+drivers/acpi/event.c,full historical,admitted,1
+drivers/acpi/event.c,full historical,inline assembly,0
+drivers/acpi/event.c,full historical,unimplemented opcode,0
+drivers/acpi/event.c,latest open checked,dependency not compiled,0
+drivers/acpi/event.c,latest open checked,inline assembly,0
+drivers/acpi/event.c,latest open checked,unimplemented opcode,0
+drivers/acpi/evged.c,full historical,not checked: dependency not compiled,6
+drivers/acpi/evged.c,full historical,inline assembly,0
+drivers/acpi/evged.c,full historical,unimplemented opcode,0
+drivers/acpi/evged.c,latest open checked,dependency not compiled,0
+drivers/acpi/evged.c,latest open checked,inline assembly,0
+drivers/acpi/evged.c,latest open checked,unimplemented opcode,0
+drivers/acpi/fan_attr.c,full historical,not checked: dependency not compiled,5
+drivers/acpi/fan_attr.c,full historical,inline assembly,0
+drivers/acpi/fan_attr.c,full historical,unimplemented opcode,0
+drivers/acpi/fan_attr.c,latest open checked,dependency not compiled,0
+drivers/acpi/fan_attr.c,latest open checked,inline assembly,0
+drivers/acpi/fan_attr.c,latest open checked,unimplemented opcode,0
+drivers/acpi/fan_core.c,full historical,not checked: dependency not compiled,10
+drivers/acpi/fan_core.c,full historical,admitted,2
+drivers/acpi/fan_core.c,full historical,inline assembly,0
+drivers/acpi/fan_core.c,full historical,unimplemented opcode,0
+drivers/acpi/fan_core.c,latest open checked,dependency not compiled,0
+drivers/acpi/fan_core.c,latest open checked,inline assembly,0
+drivers/acpi/fan_core.c,latest open checked,unimplemented opcode,0
+drivers/acpi/glue.c,full historical,not checked: dependency not compiled,8
+drivers/acpi/glue.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/acpi/glue.c,full historical,admitted,1
+drivers/acpi/glue.c,full historical,inline assembly,0
+drivers/acpi/glue.c,full historical,unimplemented opcode,0
+drivers/acpi/glue.c,latest open checked,dependency not compiled,0
+drivers/acpi/glue.c,latest open checked,inline assembly,0
+drivers/acpi/glue.c,latest open checked,unimplemented opcode,0
+drivers/acpi/mipi-disco-img.c,full historical,not checked: dependency not compiled,6
+drivers/acpi/mipi-disco-img.c,full historical,admitted,2
+drivers/acpi/mipi-disco-img.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/mipi-disco-img.c,full historical,inline assembly,0
+drivers/acpi/mipi-disco-img.c,full historical,unimplemented opcode,0
+drivers/acpi/mipi-disco-img.c,latest open checked,dependency not compiled,0
+drivers/acpi/mipi-disco-img.c,latest open checked,inline assembly,0
+drivers/acpi/mipi-disco-img.c,latest open checked,unimplemented opcode,0
+drivers/acpi/nvs.c,full historical,not checked: dependency not compiled,1
+drivers/acpi/nvs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/nvs.c,full historical,inline assembly,0
+drivers/acpi/nvs.c,full historical,unimplemented opcode,0
+drivers/acpi/nvs.c,latest open checked,dependency not compiled,0
+drivers/acpi/nvs.c,latest open checked,inline assembly,0
+drivers/acpi/nvs.c,latest open checked,unimplemented opcode,0
+drivers/acpi/osi.c,full historical,not checked: dependency not compiled,8
+drivers/acpi/osi.c,full historical,admitted,1
+drivers/acpi/osi.c,full historical,inline assembly,0
+drivers/acpi/osi.c,full historical,unimplemented opcode,0
+drivers/acpi/osi.c,latest open checked,dependency not compiled,0
+drivers/acpi/osi.c,latest open checked,inline assembly,0
+drivers/acpi/osi.c,latest open checked,unimplemented opcode,0
+drivers/acpi/osl.c,full historical,not checked: dependency not compiled,46
+drivers/acpi/osl.c,full historical,admitted,13
+drivers/acpi/osl.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/acpi/osl.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/acpi/osl.c,full historical,verifier_limit: BPF program is too large. Processed # insn,1
+drivers/acpi/osl.c,full historical,inline assembly,0
+drivers/acpi/osl.c,full historical,unimplemented opcode,0
+drivers/acpi/osl.c,latest open checked,dependency not compiled,0
+drivers/acpi/osl.c,latest open checked,inline assembly,0
+drivers/acpi/osl.c,latest open checked,unimplemented opcode,0
+drivers/acpi/platform_profile.c,full historical,not checked: dependency not compiled,17
+drivers/acpi/platform_profile.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/acpi/platform_profile.c,full historical,admitted,3
+drivers/acpi/platform_profile.c,full historical,inline assembly,0
+drivers/acpi/platform_profile.c,full historical,unimplemented opcode,0
+drivers/acpi/platform_profile.c,latest open checked,dependency not compiled,0
+drivers/acpi/platform_profile.c,latest open checked,inline assembly,0
+drivers/acpi/platform_profile.c,latest open checked,unimplemented opcode,0
+drivers/acpi/power.c,full historical,not checked: dependency not compiled,26
+drivers/acpi/power.c,full historical,admitted,1
+drivers/acpi/power.c,full historical,inline assembly,0
+drivers/acpi/power.c,full historical,unimplemented opcode,0
+drivers/acpi/power.c,latest open checked,dependency not compiled,0
+drivers/acpi/power.c,latest open checked,inline assembly,0
+drivers/acpi/power.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_core.c,full historical,not checked: dependency not compiled,4
+drivers/acpi/processor_core.c,full historical,admitted,1
+drivers/acpi/processor_core.c,full historical,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,1
+drivers/acpi/processor_core.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+drivers/acpi/processor_core.c,full historical,inline assembly,0
+drivers/acpi/processor_core.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_core.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_core.c,latest open checked,inline assembly,0
+drivers/acpi/processor_core.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_driver.c,full historical,not checked: dependency not compiled,8
+drivers/acpi/processor_driver.c,full historical,inline assembly,0
+drivers/acpi/processor_driver.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_driver.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_driver.c,latest open checked,inline assembly,0
+drivers/acpi/processor_driver.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_idle.c,full historical,not checked: dependency not compiled,15
+drivers/acpi/processor_idle.c,full historical,admitted,3
+drivers/acpi/processor_idle.c,full historical,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,2
+drivers/acpi/processor_idle.c,full historical,assembly: typed CPU/context storage binding required,1
+drivers/acpi/processor_idle.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/acpi/processor_idle.c,full historical,offset_bounds: value -# makes ptr_ pointer be out of bounds,1
+drivers/acpi/processor_idle.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_idle.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_idle.c,latest open checked,inline assembly,0
+drivers/acpi/processor_idle.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_pdc.c,full historical,not checked: dependency not compiled,3
+drivers/acpi/processor_pdc.c,full historical,inline assembly,0
+drivers/acpi/processor_pdc.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_pdc.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_pdc.c,latest open checked,inline assembly,0
+drivers/acpi/processor_pdc.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_perflib.c,full historical,not checked: dependency not compiled,10
+drivers/acpi/processor_perflib.c,full historical,admitted,3
+drivers/acpi/processor_perflib.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/acpi/processor_perflib.c,full historical,inline assembly,0
+drivers/acpi/processor_perflib.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_perflib.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_perflib.c,latest open checked,inline assembly,0
+drivers/acpi/processor_perflib.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_thermal.c,full historical,not checked: dependency not compiled,9
+drivers/acpi/processor_thermal.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/acpi/processor_thermal.c,full historical,inline assembly,0
+drivers/acpi/processor_thermal.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_thermal.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_thermal.c,latest open checked,inline assembly,0
+drivers/acpi/processor_thermal.c,latest open checked,unimplemented opcode,0
+drivers/acpi/processor_throttling.c,full historical,not checked: dependency not compiled,8
+drivers/acpi/processor_throttling.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/acpi/processor_throttling.c,full historical,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,1
+drivers/acpi/processor_throttling.c,full historical,other: pointer store: destination is not writable,1
+drivers/acpi/processor_throttling.c,full historical,inline assembly,0
+drivers/acpi/processor_throttling.c,full historical,unimplemented opcode,0
+drivers/acpi/processor_throttling.c,latest open checked,dependency not compiled,0
+drivers/acpi/processor_throttling.c,latest open checked,inline assembly,0
+drivers/acpi/processor_throttling.c,latest open checked,unimplemented opcode,0
+drivers/acpi/property.c,full historical,not checked: dependency not compiled,33
+drivers/acpi/property.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/acpi/property.c,full historical,admitted,3
+drivers/acpi/property.c,full historical,not checked: not_checked,1
+drivers/acpi/property.c,full historical,pointer_provenance: # invalid mem access '<symbol>',1
+drivers/acpi/property.c,full historical,inline assembly,0
+drivers/acpi/property.c,full historical,unimplemented opcode,0
+drivers/acpi/property.c,latest open checked,dependency not compiled,0
+drivers/acpi/property.c,latest open checked,inline assembly,0
+drivers/acpi/property.c,latest open checked,unimplemented opcode,0
+drivers/acpi/reboot.c,full historical,not checked: dependency not compiled,1
+drivers/acpi/reboot.c,full historical,inline assembly,0
+drivers/acpi/reboot.c,full historical,unimplemented opcode,0
+drivers/acpi/reboot.c,latest open checked,dependency not compiled,0
+drivers/acpi/reboot.c,latest open checked,inline assembly,0
+drivers/acpi/reboot.c,latest open checked,unimplemented opcode,0
+drivers/acpi/resource.c,full historical,admitted,10
+drivers/acpi/resource.c,full historical,not checked: dependency not compiled,9
+drivers/acpi/resource.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/acpi/resource.c,full historical,inline assembly,0
+drivers/acpi/resource.c,full historical,unimplemented opcode,0
+drivers/acpi/resource.c,latest open checked,dependency not compiled,0
+drivers/acpi/resource.c,latest open checked,inline assembly,0
+drivers/acpi/resource.c,latest open checked,unimplemented opcode,0
+drivers/acpi/scan.c,full historical,not checked: dependency not compiled,57
+drivers/acpi/scan.c,full historical,admitted,11
+drivers/acpi/scan.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,9
+drivers/acpi/scan.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/acpi/scan.c,full historical,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1
+drivers/acpi/scan.c,full historical,not checked: not_checked,1
+drivers/acpi/scan.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/acpi/scan.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/acpi/scan.c,full historical,inline assembly,0
+drivers/acpi/scan.c,full historical,unimplemented opcode,0
+drivers/acpi/scan.c,latest open checked,dependency not compiled,0
+drivers/acpi/scan.c,latest open checked,inline assembly,0
+drivers/acpi/scan.c,latest open checked,unimplemented opcode,0
+drivers/acpi/sleep.c,full historical,not checked: dependency not compiled,5
+drivers/acpi/sleep.c,full historical,admitted,1
+drivers/acpi/sleep.c,full historical,inline assembly,0
+drivers/acpi/sleep.c,full historical,unimplemented opcode,0
+drivers/acpi/sleep.c,latest open checked,dependency not compiled,0
+drivers/acpi/sleep.c,latest open checked,inline assembly,0
+drivers/acpi/sleep.c,latest open checked,unimplemented opcode,0
+drivers/acpi/spcr.c,full historical,not checked: dependency not compiled,1
+drivers/acpi/spcr.c,full historical,inline assembly,0
+drivers/acpi/spcr.c,full historical,unimplemented opcode,0
+drivers/acpi/spcr.c,latest open checked,dependency not compiled,0
+drivers/acpi/spcr.c,latest open checked,inline assembly,0
+drivers/acpi/spcr.c,latest open checked,unimplemented opcode,0
+drivers/acpi/sysfs.c,full historical,not checked: dependency not compiled,25
+drivers/acpi/sysfs.c,full historical,admitted,1
+drivers/acpi/sysfs.c,full historical,not checked: not_checked,1
+drivers/acpi/sysfs.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/acpi/sysfs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/sysfs.c,full historical,inline assembly,0
+drivers/acpi/sysfs.c,full historical,unimplemented opcode,0
+drivers/acpi/sysfs.c,latest open checked,dependency not compiled,0
+drivers/acpi/sysfs.c,latest open checked,inline assembly,0
+drivers/acpi/sysfs.c,latest open checked,unimplemented opcode,0
+drivers/acpi/tables.c,full historical,not checked: dependency not compiled,15
+drivers/acpi/tables.c,full historical,admitted,2
+drivers/acpi/tables.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/tables.c,full historical,inline assembly,0
+drivers/acpi/tables.c,full historical,unimplemented opcode,0
+drivers/acpi/tables.c,latest open checked,dependency not compiled,0
+drivers/acpi/tables.c,latest open checked,inline assembly,0
+drivers/acpi/tables.c,latest open checked,unimplemented opcode,0
+drivers/acpi/thermal.c,full historical,not checked: dependency not compiled,18
+drivers/acpi/thermal.c,full historical,admitted,2
+drivers/acpi/thermal.c,full historical,inline assembly,0
+drivers/acpi/thermal.c,full historical,unimplemented opcode,0
+drivers/acpi/thermal.c,latest open checked,dependency not compiled,0
+drivers/acpi/thermal.c,latest open checked,inline assembly,0
+drivers/acpi/thermal.c,latest open checked,unimplemented opcode,0
+drivers/acpi/thermal_lib.c,full historical,not checked: dependency not compiled,9
+drivers/acpi/thermal_lib.c,full historical,inline assembly,0
+drivers/acpi/thermal_lib.c,full historical,unimplemented opcode,0
+drivers/acpi/thermal_lib.c,latest open checked,dependency not compiled,0
+drivers/acpi/thermal_lib.c,latest open checked,inline assembly,0
+drivers/acpi/thermal_lib.c,latest open checked,unimplemented opcode,0
+drivers/acpi/utils.c,full historical,not checked: dependency not compiled,27
+drivers/acpi/utils.c,full historical,admitted,3
+drivers/acpi/utils.c,full historical,not checked: not_checked,1
+drivers/acpi/utils.c,full historical,inline assembly,0
+drivers/acpi/utils.c,full historical,unimplemented opcode,0
+drivers/acpi/utils.c,latest open checked,dependency not compiled,0
+drivers/acpi/utils.c,latest open checked,inline assembly,0
+drivers/acpi/utils.c,latest open checked,unimplemented opcode,0
+drivers/acpi/wakeup.c,full historical,not checked: dependency not compiled,5
+drivers/acpi/wakeup.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/acpi/wakeup.c,full historical,inline assembly,0
+drivers/acpi/wakeup.c,full historical,unimplemented opcode,0
+drivers/acpi/wakeup.c,latest open checked,dependency not compiled,0
+drivers/acpi/wakeup.c,latest open checked,inline assembly,0
+drivers/acpi/wakeup.c,latest open checked,unimplemented opcode,0
+drivers/acpi/x86,full historical,not checked: dependency not compiled,8
+drivers/acpi/x86,full historical,admitted,2
+drivers/acpi/x86,full historical,inline assembly,0
+drivers/acpi/x86,full historical,unimplemented opcode,0
+drivers/acpi/x86,latest open checked,dependency not compiled,0
+drivers/acpi/x86,latest open checked,inline assembly,0
+drivers/acpi/x86,latest open checked,unimplemented opcode,0
+drivers/base/attribute_container.c,full historical,not checked: dependency not compiled,9
+drivers/base/attribute_container.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/base/attribute_container.c,full historical,admitted,2
+drivers/base/attribute_container.c,full historical,inline assembly,0
+drivers/base/attribute_container.c,full historical,unimplemented opcode,0
+drivers/base/attribute_container.c,latest open checked,dependency not compiled,0
+drivers/base/attribute_container.c,latest open checked,inline assembly,0
+drivers/base/attribute_container.c,latest open checked,unimplemented opcode,0
+drivers/base/auxiliary.c,full historical,not checked: dependency not compiled,11
+drivers/base/auxiliary.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/base/auxiliary.c,full historical,admitted,1
+drivers/base/auxiliary.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+drivers/base/auxiliary.c,full historical,inline assembly,0
+drivers/base/auxiliary.c,full historical,unimplemented opcode,0
+drivers/base/auxiliary.c,latest open checked,dependency not compiled,0
+drivers/base/auxiliary.c,latest open checked,inline assembly,0
+drivers/base/auxiliary.c,latest open checked,unimplemented opcode,0
+drivers/base/auxiliary_sysfs.c,full historical,not checked: dependency not compiled,2
+drivers/base/auxiliary_sysfs.c,full historical,inline assembly,0
+drivers/base/auxiliary_sysfs.c,full historical,unimplemented opcode,0
+drivers/base/auxiliary_sysfs.c,latest open checked,dependency not compiled,0
+drivers/base/auxiliary_sysfs.c,latest open checked,inline assembly,0
+drivers/base/auxiliary_sysfs.c,latest open checked,unimplemented opcode,0
+drivers/base/bus.c,full historical,not checked: dependency not compiled,38
+drivers/base/bus.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,14
+drivers/base/bus.c,full historical,not checked: not_checked,1
+drivers/base/bus.c,full historical,inline assembly,0
+drivers/base/bus.c,full historical,unimplemented opcode,0
+drivers/base/bus.c,latest open checked,dependency not compiled,0
+drivers/base/bus.c,latest open checked,inline assembly,0
+drivers/base/bus.c,latest open checked,unimplemented opcode,0
+drivers/base/cacheinfo.c,full historical,not checked: dependency not compiled,20
+drivers/base/cacheinfo.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,5
+drivers/base/cacheinfo.c,full historical,admitted,4
+drivers/base/cacheinfo.c,full historical,inline assembly,0
+drivers/base/cacheinfo.c,full historical,unimplemented opcode,0
+drivers/base/cacheinfo.c,latest open checked,dependency not compiled,0
+drivers/base/cacheinfo.c,latest open checked,inline assembly,0
+drivers/base/cacheinfo.c,latest open checked,unimplemented opcode,0
+drivers/base/class.c,full historical,not checked: dependency not compiled,19
+drivers/base/class.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,7
+drivers/base/class.c,full historical,admitted,1
+drivers/base/class.c,full historical,memory_bounds: access beyond BTF type bounds,1
+drivers/base/class.c,full historical,inline assembly,0
+drivers/base/class.c,full historical,unimplemented opcode,0
+drivers/base/class.c,latest open checked,dependency not compiled,0
+drivers/base/class.c,latest open checked,inline assembly,0
+drivers/base/class.c,latest open checked,unimplemented opcode,0
+drivers/base/component.c,full historical,not checked: dependency not compiled,13
+drivers/base/component.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/base/component.c,full historical,admitted,4
+drivers/base/component.c,full historical,inline assembly,0
+drivers/base/component.c,full historical,unimplemented opcode,0
+drivers/base/component.c,latest open checked,dependency not compiled,0
+drivers/base/component.c,latest open checked,inline assembly,0
+drivers/base/component.c,latest open checked,unimplemented opcode,0
+drivers/base/container.c,full historical,admitted,1
+drivers/base/container.c,full historical,not checked: dependency not compiled,1
+drivers/base/container.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/base/container.c,full historical,inline assembly,0
+drivers/base/container.c,full historical,unimplemented opcode,0
+drivers/base/container.c,latest open checked,dependency not compiled,0
+drivers/base/container.c,latest open checked,inline assembly,0
+drivers/base/container.c,latest open checked,unimplemented opcode,0
+drivers/base/core.c,full historical,not checked: dependency not compiled,121
+drivers/base/core.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,24
+drivers/base/core.c,full historical,admitted,17
+drivers/base/core.c,full historical,not checked: not_checked,5
+drivers/base/core.c,full historical,pointer_provenance: # invalid mem access 'scalar',4
+drivers/base/core.c,full historical,codegen: unsupported argument ABI,2
+drivers/base/core.c,full historical,memory_alignment: misaligned access off (#; #)+# size #,1
+drivers/base/core.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/base/core.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/base/core.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (mem),1
+drivers/base/core.c,full historical,inline assembly,0
+drivers/base/core.c,full historical,unimplemented opcode,0
+drivers/base/core.c,latest open checked,not checked: pending,2
+drivers/base/core.c,latest open checked,dependency not compiled,0
+drivers/base/core.c,latest open checked,inline assembly,0
+drivers/base/core.c,latest open checked,unimplemented opcode,0
+drivers/base/cpu.c,full historical,not checked: dependency not compiled,21
+drivers/base/cpu.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2
+drivers/base/cpu.c,full historical,admitted,1
+drivers/base/cpu.c,full historical,inline assembly,0
+drivers/base/cpu.c,full historical,unimplemented opcode,0
+drivers/base/cpu.c,latest open checked,dependency not compiled,0
+drivers/base/cpu.c,latest open checked,inline assembly,0
+drivers/base/cpu.c,latest open checked,unimplemented opcode,0
+drivers/base/dd.c,full historical,not checked: dependency not compiled,33
+drivers/base/dd.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,7
+drivers/base/dd.c,full historical,admitted,4
+drivers/base/dd.c,full historical,not checked: not_checked,1
+drivers/base/dd.c,full historical,inline assembly,0
+drivers/base/dd.c,full historical,unimplemented opcode,0
+drivers/base/dd.c,latest open checked,dependency not compiled,0
+drivers/base/dd.c,latest open checked,inline assembly,0
+drivers/base/dd.c,latest open checked,unimplemented opcode,0
+drivers/base/devres.c,full historical,not checked: dependency not compiled,31
+drivers/base/devres.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,13
+drivers/base/devres.c,full historical,admitted,7
+drivers/base/devres.c,full historical,codegen: unsupported argument ABI,1
+drivers/base/devres.c,full historical,inline assembly,0
+drivers/base/devres.c,full historical,unimplemented opcode,0
+drivers/base/devres.c,latest open checked,dependency not compiled,0
+drivers/base/devres.c,latest open checked,inline assembly,0
+drivers/base/devres.c,latest open checked,unimplemented opcode,0
+drivers/base/devtmpfs.c,full historical,not checked: dependency not compiled,10
+drivers/base/devtmpfs.c,full historical,not checked: not_checked,1
+drivers/base/devtmpfs.c,full historical,inline assembly,0
+drivers/base/devtmpfs.c,full historical,unimplemented opcode,0
+drivers/base/devtmpfs.c,latest open checked,not checked: not_checked,1
+drivers/base/devtmpfs.c,latest open checked,pointer_provenance: # invalid mem access 'scalar',1
+drivers/base/devtmpfs.c,latest open checked,dependency not compiled,0
+drivers/base/devtmpfs.c,latest open checked,inline assembly,0
+drivers/base/devtmpfs.c,latest open checked,unimplemented opcode,0
+drivers/base/driver.c,full historical,not checked: dependency not compiled,7
+drivers/base/driver.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/base/driver.c,full historical,inline assembly,0
+drivers/base/driver.c,full historical,unimplemented opcode,0
+drivers/base/driver.c,latest open checked,dependency not compiled,0
+drivers/base/driver.c,latest open checked,inline assembly,0
+drivers/base/driver.c,latest open checked,unimplemented opcode,0
+drivers/base/faux.c,full historical,not checked: dependency not compiled,5
+drivers/base/faux.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/base/faux.c,full historical,admitted,1
+drivers/base/faux.c,full historical,inline assembly,0
+drivers/base/faux.c,full historical,unimplemented opcode,0
+drivers/base/faux.c,latest open checked,dependency not compiled,0
+drivers/base/faux.c,latest open checked,inline assembly,0
+drivers/base/faux.c,latest open checked,unimplemented opcode,0
+drivers/base/firmware.c,full historical,not checked: dependency not compiled,1
+drivers/base/firmware.c,full historical,inline assembly,0
+drivers/base/firmware.c,full historical,unimplemented opcode,0
+drivers/base/firmware.c,latest open checked,dependency not compiled,0
+drivers/base/firmware.c,latest open checked,inline assembly,0
+drivers/base/firmware.c,latest open checked,unimplemented opcode,0
+drivers/base/init.c,full historical,not checked: dependency not compiled,1
+drivers/base/init.c,full historical,inline assembly,0
+drivers/base/init.c,full historical,unimplemented opcode,0
+drivers/base/init.c,latest open checked,dependency not compiled,0
+drivers/base/init.c,latest open checked,inline assembly,0
+drivers/base/init.c,latest open checked,unimplemented opcode,0
+drivers/base/map.c,full historical,not checked: dependency not compiled,3
+drivers/base/map.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/base/map.c,full historical,inline assembly,0
+drivers/base/map.c,full historical,unimplemented opcode,0
+drivers/base/map.c,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/base/map.c,latest open checked,dependency not compiled,0
+drivers/base/map.c,latest open checked,inline assembly,0
+drivers/base/map.c,latest open checked,unimplemented opcode,0
+drivers/base/physical_location.c,full historical,not checked: dependency not compiled,6
+drivers/base/physical_location.c,full historical,inline assembly,0
+drivers/base/physical_location.c,full historical,unimplemented opcode,0
+drivers/base/physical_location.c,latest open checked,dependency not compiled,0
+drivers/base/physical_location.c,latest open checked,inline assembly,0
+drivers/base/physical_location.c,latest open checked,unimplemented opcode,0
+drivers/base/platform.c,full historical,not checked: dependency not compiled,37
+drivers/base/platform.c,full historical,admitted,5
+drivers/base/platform.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/base/platform.c,full historical,verifier_limit: The sequence of # jumps is too complex.,3
+drivers/base/platform.c,full historical,inline assembly,0
+drivers/base/platform.c,full historical,unimplemented opcode,0
+drivers/base/platform.c,latest open checked,dependency not compiled,0
+drivers/base/platform.c,latest open checked,inline assembly,0
+drivers/base/platform.c,latest open checked,unimplemented opcode,0
+drivers/base/property.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,35
+drivers/base/property.c,full historical,not checked: dependency not compiled,24
+drivers/base/property.c,full historical,admitted,2
+drivers/base/property.c,full historical,inline assembly,0
+drivers/base/property.c,full historical,unimplemented opcode,0
+drivers/base/property.c,latest open checked,dependency not compiled,0
+drivers/base/property.c,latest open checked,inline assembly,0
+drivers/base/property.c,latest open checked,unimplemented opcode,0
+drivers/base/swnode.c,full historical,not checked: dependency not compiled,33
+drivers/base/swnode.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/base/swnode.c,full historical,admitted,1
+drivers/base/swnode.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/base/swnode.c,full historical,inline assembly,0
+drivers/base/swnode.c,full historical,unimplemented opcode,0
+drivers/base/swnode.c,latest open checked,dependency not compiled,0
+drivers/base/swnode.c,latest open checked,inline assembly,0
+drivers/base/swnode.c,latest open checked,unimplemented opcode,0
+drivers/base/syscore.c,full historical,not checked: dependency not compiled,2
+drivers/base/syscore.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/base/syscore.c,full historical,inline assembly,0
+drivers/base/syscore.c,full historical,unimplemented opcode,0
+drivers/base/syscore.c,latest open checked,dependency not compiled,0
+drivers/base/syscore.c,latest open checked,inline assembly,0
+drivers/base/syscore.c,latest open checked,unimplemented opcode,0
+drivers/base/topology.c,full historical,not checked: dependency not compiled,25
+drivers/base/topology.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/base/topology.c,full historical,inline assembly,0
+drivers/base/topology.c,full historical,unimplemented opcode,0
+drivers/base/topology.c,latest open checked,dependency not compiled,0
+drivers/base/topology.c,latest open checked,inline assembly,0
+drivers/base/topology.c,latest open checked,unimplemented opcode,0
+drivers/base/trace.c,full historical,not checked: dependency not compiled,4
+drivers/base/trace.c,full historical,admitted,1
+drivers/base/trace.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/base/trace.c,full historical,inline assembly,0
+drivers/base/trace.c,full historical,unimplemented opcode,0
+drivers/base/trace.c,latest open checked,dependency not compiled,0
+drivers/base/trace.c,latest open checked,inline assembly,0
+drivers/base/trace.c,latest open checked,unimplemented opcode,0
+drivers/base/transport_class.c,full historical,not checked: dependency not compiled,10
+drivers/base/transport_class.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/base/transport_class.c,full historical,admitted,1
+drivers/base/transport_class.c,full historical,inline assembly,0
+drivers/base/transport_class.c,full historical,unimplemented opcode,0
+drivers/base/transport_class.c,latest open checked,dependency not compiled,0
+drivers/base/transport_class.c,latest open checked,inline assembly,0
+drivers/base/transport_class.c,latest open checked,unimplemented opcode,0
+drivers/block/loop.c,full historical,dependency not compiled,0
+drivers/block/loop.c,full historical,inline assembly,0
+drivers/block/loop.c,full historical,unimplemented opcode,0
+drivers/block/loop.c,latest open checked,dependency not compiled,0
+drivers/block/loop.c,latest open checked,inline assembly,0
+drivers/block/loop.c,latest open checked,unimplemented opcode,0
+drivers/block/virtio_blk.c,full historical,dependency not compiled,0
+drivers/block/virtio_blk.c,full historical,inline assembly,0
+drivers/block/virtio_blk.c,full historical,unimplemented opcode,0
+drivers/block/virtio_blk.c,latest open checked,dependency not compiled,0
+drivers/block/virtio_blk.c,latest open checked,inline assembly,0
+drivers/block/virtio_blk.c,latest open checked,unimplemented opcode,0
+drivers/char/mem.c,full historical,admitted,9
+drivers/char/mem.c,full historical,not checked: dependency not compiled,8
+drivers/char/mem.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/char/mem.c,full historical,inline assembly,0
+drivers/char/mem.c,full historical,unimplemented opcode,0
+drivers/char/mem.c,latest open checked,types: unmaterialized native function address,1
+drivers/char/mem.c,latest open checked,dependency not compiled,0
+drivers/char/mem.c,latest open checked,inline assembly,0
+drivers/char/mem.c,latest open checked,unimplemented opcode,0
+drivers/char/misc.c,full historical,not checked: dependency not compiled,9
+drivers/char/misc.c,full historical,admitted,1
+drivers/char/misc.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/char/misc.c,full historical,inline assembly,0
+drivers/char/misc.c,full historical,unimplemented opcode,0
+drivers/char/misc.c,latest open checked,dependency not compiled,0
+drivers/char/misc.c,latest open checked,inline assembly,0
+drivers/char/misc.c,latest open checked,unimplemented opcode,0
+drivers/char/random.c,full historical,not checked: dependency not compiled,33
+drivers/char/random.c,full historical,admitted,5
+drivers/char/random.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,2
+drivers/char/random.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/char/random.c,full historical,codegen: only small returns supported,1
+drivers/char/random.c,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+drivers/char/random.c,full historical,inline assembly,0
+drivers/char/random.c,full historical,unimplemented opcode,0
+drivers/char/random.c,latest open checked,not checked: not_checked,3
+drivers/char/random.c,latest open checked,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,3
+drivers/char/random.c,latest open checked,admitted,1
+drivers/char/random.c,latest open checked,btf_prototype: arg## fixed memory cannot erase typed write authority,1
+drivers/char/random.c,latest open checked,"btf_prototype: arg## pointer type STRUCT iov_iter must point to scalar, or struct with scalar",1
+drivers/char/random.c,latest open checked,not checked: link_failure,1
+drivers/char/random.c,latest open checked,dependency not compiled,0
+drivers/char/random.c,latest open checked,inline assembly,0
+drivers/char/random.c,latest open checked,unimplemented opcode,0
+drivers/clocksource/acpi_pm.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/clocksource/acpi_pm.c,full historical,admitted,2
+drivers/clocksource/acpi_pm.c,full historical,not checked: dependency not compiled,2
+drivers/clocksource/acpi_pm.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/clocksource/acpi_pm.c,full historical,not checked: not_checked,1
+drivers/clocksource/acpi_pm.c,full historical,inline assembly,0
+drivers/clocksource/acpi_pm.c,full historical,unimplemented opcode,0
+drivers/clocksource/acpi_pm.c,latest open checked,dependency not compiled,0
+drivers/clocksource/acpi_pm.c,latest open checked,inline assembly,0
+drivers/clocksource/acpi_pm.c,latest open checked,unimplemented opcode,0
+drivers/clocksource/i8253.c,full historical,not checked: dependency not compiled,6
+drivers/clocksource/i8253.c,full historical,inline assembly,0
+drivers/clocksource/i8253.c,full historical,unimplemented opcode,0
+drivers/clocksource/i8253.c,latest open checked,dependency not compiled,0
+drivers/clocksource/i8253.c,latest open checked,inline assembly,0
+drivers/clocksource/i8253.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/amd-pstate-trace.c,full historical,not checked: dependency not compiled,12
+drivers/cpufreq/amd-pstate-trace.c,full historical,admitted,3
+drivers/cpufreq/amd-pstate-trace.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/cpufreq/amd-pstate-trace.c,full historical,inline assembly,0
+drivers/cpufreq/amd-pstate-trace.c,full historical,unimplemented opcode,0
+drivers/cpufreq/amd-pstate-trace.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/amd-pstate-trace.c,latest open checked,inline assembly,0
+drivers/cpufreq/amd-pstate-trace.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/amd-pstate.c,full historical,not checked: dependency not compiled,61
+drivers/cpufreq/amd-pstate.c,full historical,admitted,12
+drivers/cpufreq/amd-pstate.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/cpufreq/amd-pstate.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/cpufreq/amd-pstate.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/cpufreq/amd-pstate.c,full historical,inline assembly,0
+drivers/cpufreq/amd-pstate.c,full historical,unimplemented opcode,0
+drivers/cpufreq/amd-pstate.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/amd-pstate.c,latest open checked,inline assembly,0
+drivers/cpufreq/amd-pstate.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/cpufreq.c,full historical,not checked: dependency not compiled,60
+drivers/cpufreq/cpufreq.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22
+drivers/cpufreq/cpufreq.c,full historical,admitted,13
+drivers/cpufreq/cpufreq.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,3
+drivers/cpufreq/cpufreq.c,full historical,btf_prototype: arg## fixed memory cannot erase typed write authority,1
+drivers/cpufreq/cpufreq.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+drivers/cpufreq/cpufreq.c,full historical,inline assembly,0
+drivers/cpufreq/cpufreq.c,full historical,unimplemented opcode,0
+drivers/cpufreq/cpufreq.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/cpufreq.c,latest open checked,inline assembly,0
+drivers/cpufreq/cpufreq.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/cpufreq_governor_attr_set.c,full historical,not checked: dependency not compiled,2
+drivers/cpufreq/cpufreq_governor_attr_set.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/cpufreq/cpufreq_governor_attr_set.c,full historical,admitted,1
+drivers/cpufreq/cpufreq_governor_attr_set.c,full historical,inline assembly,0
+drivers/cpufreq/cpufreq_governor_attr_set.c,full historical,unimplemented opcode,0
+drivers/cpufreq/cpufreq_governor_attr_set.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/cpufreq_governor_attr_set.c,latest open checked,inline assembly,0
+drivers/cpufreq/cpufreq_governor_attr_set.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/cpufreq_performance.c,full historical,not checked: dependency not compiled,4
+drivers/cpufreq/cpufreq_performance.c,full historical,inline assembly,0
+drivers/cpufreq/cpufreq_performance.c,full historical,unimplemented opcode,0
+drivers/cpufreq/cpufreq_performance.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/cpufreq_performance.c,latest open checked,inline assembly,0
+drivers/cpufreq/cpufreq_performance.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/freq_table.c,full historical,not checked: dependency not compiled,4
+drivers/cpufreq/freq_table.c,full historical,verifier_limit: The sequence of # jumps is too complex.,3
+drivers/cpufreq/freq_table.c,full historical,btf_prototype: arg## fixed memory cannot erase typed write authority,1
+drivers/cpufreq/freq_table.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/cpufreq/freq_table.c,full historical,inline assembly,0
+drivers/cpufreq/freq_table.c,full historical,unimplemented opcode,0
+drivers/cpufreq/freq_table.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/freq_table.c,latest open checked,inline assembly,0
+drivers/cpufreq/freq_table.c,latest open checked,unimplemented opcode,0
+drivers/cpufreq/intel_pstate.c,full historical,not checked: dependency not compiled,80
+drivers/cpufreq/intel_pstate.c,full historical,admitted,8
+drivers/cpufreq/intel_pstate.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,6
+drivers/cpufreq/intel_pstate.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/cpufreq/intel_pstate.c,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/cpufreq/intel_pstate.c,full historical,inline assembly,0
+drivers/cpufreq/intel_pstate.c,full historical,unimplemented opcode,0
+drivers/cpufreq/intel_pstate.c,latest open checked,dependency not compiled,0
+drivers/cpufreq/intel_pstate.c,latest open checked,inline assembly,0
+drivers/cpufreq/intel_pstate.c,latest open checked,unimplemented opcode,0
+drivers/cpuidle/cpuidle.c,full historical,not checked: dependency not compiled,17
+drivers/cpuidle/cpuidle.c,full historical,admitted,7
+drivers/cpuidle/cpuidle.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/cpuidle/cpuidle.c,full historical,native_entry: original native body; kfunc call boundary,1
+drivers/cpuidle/cpuidle.c,full historical,pointer_provenance: # invalid mem access '<symbol>',1
+drivers/cpuidle/cpuidle.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/cpuidle/cpuidle.c,full historical,inline assembly,0
+drivers/cpuidle/cpuidle.c,full historical,unimplemented opcode,0
+drivers/cpuidle/cpuidle.c,latest open checked,native_entry: original native body; kfunc call boundary,1
+drivers/cpuidle/cpuidle.c,latest open checked,dependency not compiled,0
+drivers/cpuidle/cpuidle.c,latest open checked,inline assembly,0
+drivers/cpuidle/cpuidle.c,latest open checked,unimplemented opcode,0
+drivers/cpuidle/driver.c,full historical,not checked: dependency not compiled,5
+drivers/cpuidle/driver.c,full historical,admitted,1
+drivers/cpuidle/driver.c,full historical,inline assembly,0
+drivers/cpuidle/driver.c,full historical,unimplemented opcode,0
+drivers/cpuidle/driver.c,latest open checked,dependency not compiled,0
+drivers/cpuidle/driver.c,latest open checked,inline assembly,0
+drivers/cpuidle/driver.c,latest open checked,unimplemented opcode,0
+drivers/cpuidle/governor.c,full historical,not checked: dependency not compiled,2
+drivers/cpuidle/governor.c,full historical,admitted,1
+drivers/cpuidle/governor.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/cpuidle/governor.c,full historical,inline assembly,0
+drivers/cpuidle/governor.c,full historical,unimplemented opcode,0
+drivers/cpuidle/governor.c,latest open checked,dependency not compiled,0
+drivers/cpuidle/governor.c,latest open checked,inline assembly,0
+drivers/cpuidle/governor.c,latest open checked,unimplemented opcode,0
+drivers/cpuidle/governors,full historical,admitted,1
+drivers/cpuidle/governors,full historical,not checked: dependency not compiled,1
+drivers/cpuidle/governors,full historical,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,1
+drivers/cpuidle/governors,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/cpuidle/governors,full historical,inline assembly,0
+drivers/cpuidle/governors,full historical,unimplemented opcode,0
+drivers/cpuidle/governors,latest open checked,dependency not compiled,0
+drivers/cpuidle/governors,latest open checked,inline assembly,0
+drivers/cpuidle/governors,latest open checked,unimplemented opcode,0
+drivers/cpuidle/poll_state.c,full historical,other: pointer store: destination is not writable,2
+drivers/cpuidle/poll_state.c,full historical,dependency not compiled,0
+drivers/cpuidle/poll_state.c,full historical,inline assembly,0
+drivers/cpuidle/poll_state.c,full historical,unimplemented opcode,0
+drivers/cpuidle/poll_state.c,latest open checked,dependency not compiled,0
+drivers/cpuidle/poll_state.c,latest open checked,inline assembly,0
+drivers/cpuidle/poll_state.c,latest open checked,unimplemented opcode,0
+drivers/cpuidle/sysfs.c,full historical,not checked: dependency not compiled,25
+drivers/cpuidle/sysfs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/cpuidle/sysfs.c,full historical,inline assembly,0
+drivers/cpuidle/sysfs.c,full historical,unimplemented opcode,0
+drivers/cpuidle/sysfs.c,latest open checked,dependency not compiled,0
+drivers/cpuidle/sysfs.c,latest open checked,inline assembly,0
+drivers/cpuidle/sysfs.c,latest open checked,unimplemented opcode,0
+drivers/hid/hid-core.c,full historical,not checked: dependency not compiled,35
+drivers/hid/hid-core.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,20
+drivers/hid/hid-core.c,full historical,admitted,3
+drivers/hid/hid-core.c,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",3
+drivers/hid/hid-core.c,full historical,not checked: not_checked,2
+drivers/hid/hid-core.c,full historical,verifier_limit: The sequence of # jumps is too complex.,2
+drivers/hid/hid-core.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/hid/hid-core.c,full historical,inline assembly,0
+drivers/hid/hid-core.c,full historical,unimplemented opcode,0
+drivers/hid/hid-core.c,latest open checked,dependency not compiled,0
+drivers/hid/hid-core.c,latest open checked,inline assembly,0
+drivers/hid/hid-core.c,latest open checked,unimplemented opcode,0
+drivers/hid/hid-generic.c,full historical,not checked: dependency not compiled,6
+drivers/hid/hid-generic.c,full historical,inline assembly,0
+drivers/hid/hid-generic.c,full historical,unimplemented opcode,0
+drivers/hid/hid-generic.c,latest open checked,dependency not compiled,0
+drivers/hid/hid-generic.c,latest open checked,inline assembly,0
+drivers/hid/hid-generic.c,latest open checked,unimplemented opcode,0
+drivers/hid/hid-input.c,full historical,not checked: dependency not compiled,13
+drivers/hid/hid-input.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/hid/hid-input.c,full historical,verifier_limit: The sequence of # jumps is too complex.,3
+drivers/hid/hid-input.c,full historical,admitted,2
+drivers/hid/hid-input.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/hid/hid-input.c,full historical,inline assembly,0
+drivers/hid/hid-input.c,full historical,unimplemented opcode,0
+drivers/hid/hid-input.c,latest open checked,dependency not compiled,0
+drivers/hid/hid-input.c,latest open checked,inline assembly,0
+drivers/hid/hid-input.c,latest open checked,unimplemented opcode,0
+drivers/hid/hid-quirks.c,full historical,not checked: dependency not compiled,3
+drivers/hid/hid-quirks.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+drivers/hid/hid-quirks.c,full historical,inline assembly,0
+drivers/hid/hid-quirks.c,full historical,unimplemented opcode,0
+drivers/hid/hid-quirks.c,latest open checked,dependency not compiled,0
+drivers/hid/hid-quirks.c,latest open checked,inline assembly,0
+drivers/hid/hid-quirks.c,latest open checked,unimplemented opcode,0
+drivers/input/ff-core.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/input/ff-core.c,full historical,not checked: dependency not compiled,3
+drivers/input/ff-core.c,full historical,inline assembly,0
+drivers/input/ff-core.c,full historical,unimplemented opcode,0
+drivers/input/ff-core.c,latest open checked,dependency not compiled,0
+drivers/input/ff-core.c,latest open checked,inline assembly,0
+drivers/input/ff-core.c,latest open checked,unimplemented opcode,0
+drivers/input/input-compat.c,full historical,not checked: not_checked,3
+drivers/input/input-compat.c,full historical,not checked: dependency not compiled,1
+drivers/input/input-compat.c,full historical,inline assembly,0
+drivers/input/input-compat.c,full historical,unimplemented opcode,0
+drivers/input/input-compat.c,latest open checked,dependency not compiled,0
+drivers/input/input-compat.c,latest open checked,inline assembly,0
+drivers/input/input-compat.c,latest open checked,unimplemented opcode,0
+drivers/input/input-mt.c,full historical,not checked: dependency not compiled,9
+drivers/input/input-mt.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',2
+drivers/input/input-mt.c,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+drivers/input/input-mt.c,full historical,inline assembly,0
+drivers/input/input-mt.c,full historical,unimplemented opcode,0
+drivers/input/input-mt.c,latest open checked,dependency not compiled,0
+drivers/input/input-mt.c,latest open checked,inline assembly,0
+drivers/input/input-mt.c,latest open checked,unimplemented opcode,0
+drivers/input/input-poller.c,full historical,not checked: dependency not compiled,10
+drivers/input/input-poller.c,full historical,admitted,3
+drivers/input/input-poller.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/input/input-poller.c,full historical,inline assembly,0
+drivers/input/input-poller.c,full historical,unimplemented opcode,0
+drivers/input/input-poller.c,latest open checked,dependency not compiled,0
+drivers/input/input-poller.c,latest open checked,inline assembly,0
+drivers/input/input-poller.c,latest open checked,unimplemented opcode,0
+drivers/input/input.c,full historical,not checked: dependency not compiled,61
+drivers/input/input.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,22
+drivers/input/input.c,full historical,admitted,8
+drivers/input/input.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/input/input.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/input/input.c,full historical,inline assembly,0
+drivers/input/input.c,full historical,unimplemented opcode,0
+drivers/input/input.c,latest open checked,not checked: libbpf_failure,1
+drivers/input/input.c,latest open checked,dependency not compiled,0
+drivers/input/input.c,latest open checked,inline assembly,0
+drivers/input/input.c,latest open checked,unimplemented opcode,0
+drivers/input/keyboard,full historical,not checked: dependency not compiled,38
+drivers/input/keyboard,full historical,admitted,1
+drivers/input/keyboard,full historical,not checked: not_checked,1
+drivers/input/keyboard,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/input/keyboard,full historical,inline assembly,0
+drivers/input/keyboard,full historical,unimplemented opcode,0
+drivers/input/keyboard,latest open checked,dependency not compiled,0
+drivers/input/keyboard,latest open checked,inline assembly,0
+drivers/input/keyboard,latest open checked,unimplemented opcode,0
+drivers/input/mouse,full historical,not checked: dependency not compiled,148
+drivers/input/mouse,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,21
+drivers/input/mouse,full historical,admitted,13
+drivers/input/mouse,full historical,not checked: not_checked,2
+drivers/input/mouse,full historical,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1
+drivers/input/mouse,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/input/mouse,full historical,inline assembly,0
+drivers/input/mouse,full historical,unimplemented opcode,0
+drivers/input/mouse,latest open checked,types: unmaterialized native function address,4
+drivers/input/mouse,latest open checked,not checked: libbpf_failure,1
+drivers/input/mouse,latest open checked,not checked: not_checked,1
+drivers/input/mouse,latest open checked,dependency not compiled,0
+drivers/input/mouse,latest open checked,inline assembly,0
+drivers/input/mouse,latest open checked,unimplemented opcode,0
+drivers/input/serio,full historical,not checked: dependency not compiled,84
+drivers/input/serio,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,15
+drivers/input/serio,full historical,admitted,2
+drivers/input/serio,full historical,pointer_provenance: # invalid mem access 'mem_or_null',2
+drivers/input/serio,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/input/serio,full historical,codegen: only small returns supported,1
+drivers/input/serio,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/input/serio,full historical,not checked: not_checked,1
+drivers/input/serio,full historical,inline assembly,0
+drivers/input/serio,full historical,unimplemented opcode,0
+drivers/input/serio,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/input/serio,latest open checked,not checked: libbpf_failure,3
+drivers/input/serio,latest open checked,admitted,2
+drivers/input/serio,latest open checked,not checked: not_checked,1
+drivers/input/serio,latest open checked,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/input/serio,latest open checked,pointer_provenance: Possibly NULL pointer passed to trusted arg0,1
+drivers/input/serio,latest open checked,dependency not compiled,0
+drivers/input/serio,latest open checked,inline assembly,0
+drivers/input/serio,latest open checked,unimplemented opcode,0
+drivers/input/touch-overlay.c,full historical,loop_bound: infinite loop detected at insn #,2
+drivers/input/touch-overlay.c,full historical,not checked: dependency not compiled,2
+drivers/input/touch-overlay.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/input/touch-overlay.c,full historical,inline assembly,0
+drivers/input/touch-overlay.c,full historical,unimplemented opcode,0
+drivers/input/touch-overlay.c,latest open checked,dependency not compiled,0
+drivers/input/touch-overlay.c,latest open checked,inline assembly,0
+drivers/input/touch-overlay.c,latest open checked,unimplemented opcode,0
+drivers/input/touchscreen.c,full historical,not checked: dependency not compiled,3
+drivers/input/touchscreen.c,full historical,admitted,1
+drivers/input/touchscreen.c,full historical,inline assembly,0
+drivers/input/touchscreen.c,full historical,unimplemented opcode,0
+drivers/input/touchscreen.c,latest open checked,dependency not compiled,0
+drivers/input/touchscreen.c,latest open checked,inline assembly,0
+drivers/input/touchscreen.c,latest open checked,unimplemented opcode,0
+drivers/input/vivaldi-fmap.c,full historical,not checked: dependency not compiled,1
+drivers/input/vivaldi-fmap.c,full historical,inline assembly,0
+drivers/input/vivaldi-fmap.c,full historical,unimplemented opcode,0
+drivers/input/vivaldi-fmap.c,latest open checked,dependency not compiled,0
+drivers/input/vivaldi-fmap.c,latest open checked,inline assembly,0
+drivers/input/vivaldi-fmap.c,latest open checked,unimplemented opcode,0
+drivers/mailbox/mailbox.c,full historical,not checked: dependency not compiled,10
+drivers/mailbox/mailbox.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,10
+drivers/mailbox/mailbox.c,full historical,admitted,1
+drivers/mailbox/mailbox.c,full historical,inline assembly,0
+drivers/mailbox/mailbox.c,full historical,unimplemented opcode,0
+drivers/mailbox/mailbox.c,latest open checked,dependency not compiled,0
+drivers/mailbox/mailbox.c,latest open checked,inline assembly,0
+drivers/mailbox/mailbox.c,latest open checked,unimplemented opcode,0
+drivers/mailbox/pcc.c,full historical,not checked: dependency not compiled,15
+drivers/mailbox/pcc.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/mailbox/pcc.c,full historical,admitted,1
+drivers/mailbox/pcc.c,full historical,inline assembly,0
+drivers/mailbox/pcc.c,full historical,unimplemented opcode,0
+drivers/mailbox/pcc.c,latest open checked,dependency not compiled,0
+drivers/mailbox/pcc.c,latest open checked,inline assembly,0
+drivers/mailbox/pcc.c,latest open checked,unimplemented opcode,0
+drivers/pci/trace.c,full historical,not checked: dependency not compiled,12
+drivers/pci/trace.c,full historical,admitted,3
+drivers/pci/trace.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/pci/trace.c,full historical,inline assembly,0
+drivers/pci/trace.c,full historical,unimplemented opcode,0
+drivers/pci/trace.c,latest open checked,dependency not compiled,0
+drivers/pci/trace.c,latest open checked,inline assembly,0
+drivers/pci/trace.c,latest open checked,unimplemented opcode,0
+drivers/pnp/card.c,full historical,not checked: dependency not compiled,10
+drivers/pnp/card.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/pnp/card.c,full historical,admitted,1
+drivers/pnp/card.c,full historical,inline assembly,0
+drivers/pnp/card.c,full historical,unimplemented opcode,0
+drivers/pnp/card.c,latest open checked,dependency not compiled,0
+drivers/pnp/card.c,latest open checked,inline assembly,0
+drivers/pnp/card.c,latest open checked,unimplemented opcode,0
+drivers/pnp/core.c,full historical,not checked: dependency not compiled,7
+drivers/pnp/core.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/pnp/core.c,full historical,inline assembly,0
+drivers/pnp/core.c,full historical,unimplemented opcode,0
+drivers/pnp/core.c,latest open checked,dependency not compiled,0
+drivers/pnp/core.c,latest open checked,inline assembly,0
+drivers/pnp/core.c,latest open checked,unimplemented opcode,0
+drivers/pnp/driver.c,full historical,not checked: dependency not compiled,10
+drivers/pnp/driver.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,5
+drivers/pnp/driver.c,full historical,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",1
+drivers/pnp/driver.c,full historical,not checked: not_checked,1
+drivers/pnp/driver.c,full historical,other: # type=scalar expected=fp,1
+drivers/pnp/driver.c,full historical,inline assembly,0
+drivers/pnp/driver.c,full historical,unimplemented opcode,0
+drivers/pnp/driver.c,latest open checked,dependency not compiled,0
+drivers/pnp/driver.c,latest open checked,inline assembly,0
+drivers/pnp/driver.c,latest open checked,unimplemented opcode,0
+drivers/pnp/interface.c,full historical,not checked: dependency not compiled,4
+drivers/pnp/interface.c,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+drivers/pnp/interface.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/pnp/interface.c,full historical,inline assembly,0
+drivers/pnp/interface.c,full historical,unimplemented opcode,0
+drivers/pnp/interface.c,latest open checked,dependency not compiled,0
+drivers/pnp/interface.c,latest open checked,inline assembly,0
+drivers/pnp/interface.c,latest open checked,unimplemented opcode,0
+drivers/pnp/manager.c,full historical,not checked: dependency not compiled,6
+drivers/pnp/manager.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+drivers/pnp/manager.c,full historical,inline assembly,0
+drivers/pnp/manager.c,full historical,unimplemented opcode,0
+drivers/pnp/manager.c,latest open checked,dependency not compiled,0
+drivers/pnp/manager.c,latest open checked,inline assembly,0
+drivers/pnp/manager.c,latest open checked,unimplemented opcode,0
+drivers/pnp/pnpacpi,full historical,not checked: dependency not compiled,25
+drivers/pnp/pnpacpi,full historical,admitted,3
+drivers/pnp/pnpacpi,full historical,not checked: not_checked,1
+drivers/pnp/pnpacpi,full historical,inline assembly,0
+drivers/pnp/pnpacpi,full historical,unimplemented opcode,0
+drivers/pnp/pnpacpi,latest open checked,dependency not compiled,0
+drivers/pnp/pnpacpi,latest open checked,inline assembly,0
+drivers/pnp/pnpacpi,latest open checked,unimplemented opcode,0
+drivers/pnp/quirks.c,full historical,not checked: dependency not compiled,6
+drivers/pnp/quirks.c,full historical,admitted,1
+drivers/pnp/quirks.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/pnp/quirks.c,full historical,inline assembly,0
+drivers/pnp/quirks.c,full historical,unimplemented opcode,0
+drivers/pnp/quirks.c,latest open checked,dependency not compiled,0
+drivers/pnp/quirks.c,latest open checked,inline assembly,0
+drivers/pnp/quirks.c,latest open checked,unimplemented opcode,0
+drivers/pnp/resource.c,full historical,not checked: dependency not compiled,17
+drivers/pnp/resource.c,full historical,admitted,6
+drivers/pnp/resource.c,full historical,loop_bound: infinite loop detected at insn #,2
+drivers/pnp/resource.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+drivers/pnp/resource.c,full historical,inline assembly,0
+drivers/pnp/resource.c,full historical,unimplemented opcode,0
+drivers/pnp/resource.c,latest open checked,dependency not compiled,0
+drivers/pnp/resource.c,latest open checked,inline assembly,0
+drivers/pnp/resource.c,latest open checked,unimplemented opcode,0
+drivers/pnp/support.c,full historical,not checked: dependency not compiled,2
+drivers/pnp/support.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),2
+drivers/pnp/support.c,full historical,admitted,1
+drivers/pnp/support.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/pnp/support.c,full historical,inline assembly,0
+drivers/pnp/support.c,full historical,unimplemented opcode,0
+drivers/pnp/support.c,latest open checked,dependency not compiled,0
+drivers/pnp/support.c,latest open checked,inline assembly,0
+drivers/pnp/support.c,latest open checked,unimplemented opcode,0
+drivers/pnp/system.c,full historical,not checked: dependency not compiled,3
+drivers/pnp/system.c,full historical,inline assembly,0
+drivers/pnp/system.c,full historical,unimplemented opcode,0
+drivers/pnp/system.c,latest open checked,dependency not compiled,0
+drivers/pnp/system.c,latest open checked,inline assembly,0
+drivers/pnp/system.c,latest open checked,unimplemented opcode,0
+drivers/power/supply,full historical,not checked: dependency not compiled,41
+drivers/power/supply,full historical,admitted,13
+drivers/power/supply,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,13
+drivers/power/supply,full historical,verifier_limit: The sequence of # jumps is too complex.,3
+drivers/power/supply,full historical,not checked: not_checked,1
+drivers/power/supply,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+drivers/power/supply,full historical,inline assembly,0
+drivers/power/supply,full historical,unimplemented opcode,0
+drivers/power/supply,latest open checked,dependency not compiled,0
+drivers/power/supply,latest open checked,inline assembly,0
+drivers/power/supply,latest open checked,unimplemented opcode,0
+drivers/rtc/lib.c,full historical,admitted,7
+drivers/rtc/lib.c,full historical,dependency not compiled,0
+drivers/rtc/lib.c,full historical,inline assembly,0
+drivers/rtc/lib.c,full historical,unimplemented opcode,0
+drivers/rtc/lib.c,latest open checked,dependency not compiled,0
+drivers/rtc/lib.c,latest open checked,inline assembly,0
+drivers/rtc/lib.c,latest open checked,unimplemented opcode,0
+drivers/rtc/rtc-mc146818-lib.c,full historical,not checked: dependency not compiled,3
+drivers/rtc/rtc-mc146818-lib.c,full historical,not checked: not_checked,1
+drivers/rtc/rtc-mc146818-lib.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/rtc/rtc-mc146818-lib.c,full historical,inline assembly,0
+drivers/rtc/rtc-mc146818-lib.c,full historical,unimplemented opcode,0
+drivers/rtc/rtc-mc146818-lib.c,latest open checked,dependency not compiled,0
+drivers/rtc/rtc-mc146818-lib.c,latest open checked,inline assembly,0
+drivers/rtc/rtc-mc146818-lib.c,latest open checked,unimplemented opcode,0
+drivers/thermal/gov_step_wise.c,full historical,not checked: dependency not compiled,1
+drivers/thermal/gov_step_wise.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/thermal/gov_step_wise.c,full historical,inline assembly,0
+drivers/thermal/gov_step_wise.c,full historical,unimplemented opcode,0
+drivers/thermal/gov_step_wise.c,latest open checked,dependency not compiled,0
+drivers/thermal/gov_step_wise.c,latest open checked,inline assembly,0
+drivers/thermal/gov_step_wise.c,latest open checked,unimplemented opcode,0
+drivers/thermal/intel,full historical,not checked: dependency not compiled,17
+drivers/thermal/intel,full historical,admitted,3
+drivers/thermal/intel,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/thermal/intel,full historical,inline assembly,0
+drivers/thermal/intel,full historical,unimplemented opcode,0
+drivers/thermal/intel,latest open checked,dependency not compiled,0
+drivers/thermal/intel,latest open checked,inline assembly,0
+drivers/thermal/intel,latest open checked,unimplemented opcode,0
+drivers/thermal/thermal_core.c,full historical,not checked: dependency not compiled,42
+drivers/thermal/thermal_core.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,21
+drivers/thermal/thermal_core.c,full historical,admitted,7
+drivers/thermal/thermal_core.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/thermal/thermal_core.c,full historical,not checked: not_checked,1
+drivers/thermal/thermal_core.c,full historical,inline assembly,0
+drivers/thermal/thermal_core.c,full historical,unimplemented opcode,0
+drivers/thermal/thermal_core.c,latest open checked,dependency not compiled,0
+drivers/thermal/thermal_core.c,latest open checked,inline assembly,0
+drivers/thermal/thermal_core.c,latest open checked,unimplemented opcode,0
+drivers/thermal/thermal_helpers.c,full historical,not checked: dependency not compiled,4
+drivers/thermal/thermal_helpers.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/thermal/thermal_helpers.c,full historical,admitted,2
+drivers/thermal/thermal_helpers.c,full historical,inline assembly,0
+drivers/thermal/thermal_helpers.c,full historical,unimplemented opcode,0
+drivers/thermal/thermal_helpers.c,latest open checked,dependency not compiled,0
+drivers/thermal/thermal_helpers.c,latest open checked,inline assembly,0
+drivers/thermal/thermal_helpers.c,latest open checked,unimplemented opcode,0
+drivers/thermal/thermal_sysfs.c,full historical,not checked: dependency not compiled,26
+drivers/thermal/thermal_sysfs.c,full historical,not checked: not_checked,8
+drivers/thermal/thermal_sysfs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+drivers/thermal/thermal_sysfs.c,full historical,admitted,2
+drivers/thermal/thermal_sysfs.c,full historical,inline assembly,0
+drivers/thermal/thermal_sysfs.c,full historical,unimplemented opcode,0
+drivers/thermal/thermal_sysfs.c,latest open checked,dependency not compiled,0
+drivers/thermal/thermal_sysfs.c,latest open checked,inline assembly,0
+drivers/thermal/thermal_sysfs.c,latest open checked,unimplemented opcode,0
+drivers/thermal/thermal_thresholds.c,full historical,not checked: dependency not compiled,5
+drivers/thermal/thermal_thresholds.c,full historical,admitted,2
+drivers/thermal/thermal_thresholds.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/thermal/thermal_thresholds.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/thermal/thermal_thresholds.c,full historical,inline assembly,0
+drivers/thermal/thermal_thresholds.c,full historical,unimplemented opcode,0
+drivers/thermal/thermal_thresholds.c,latest open checked,dependency not compiled,0
+drivers/thermal/thermal_thresholds.c,latest open checked,inline assembly,0
+drivers/thermal/thermal_thresholds.c,latest open checked,unimplemented opcode,0
+drivers/thermal/thermal_trip.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/thermal/thermal_trip.c,full historical,admitted,1
+drivers/thermal/thermal_trip.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/thermal/thermal_trip.c,full historical,dependency not compiled,0
+drivers/thermal/thermal_trip.c,full historical,inline assembly,0
+drivers/thermal/thermal_trip.c,full historical,unimplemented opcode,0
+drivers/thermal/thermal_trip.c,latest open checked,dependency not compiled,0
+drivers/thermal/thermal_trip.c,latest open checked,inline assembly,0
+drivers/thermal/thermal_trip.c,latest open checked,unimplemented opcode,0
+drivers/tty/n_null.c,full historical,admitted,2
+drivers/tty/n_null.c,full historical,not checked: dependency not compiled,2
+drivers/tty/n_null.c,full historical,inline assembly,0
+drivers/tty/n_null.c,full historical,unimplemented opcode,0
+drivers/tty/n_null.c,latest open checked,dependency not compiled,0
+drivers/tty/n_null.c,latest open checked,inline assembly,0
+drivers/tty/n_null.c,latest open checked,unimplemented opcode,0
+drivers/tty/n_tty.c,full historical,not checked: dependency not compiled,22
+drivers/tty/n_tty.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,9
+drivers/tty/n_tty.c,full historical,pointer_provenance: # invalid mem access 'scalar',3
+drivers/tty/n_tty.c,full historical,inline assembly,0
+drivers/tty/n_tty.c,full historical,unimplemented opcode,0
+drivers/tty/n_tty.c,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/tty/n_tty.c,latest open checked,dependency not compiled,0
+drivers/tty/n_tty.c,latest open checked,inline assembly,0
+drivers/tty/n_tty.c,latest open checked,unimplemented opcode,0
+drivers/tty/pty.c,full historical,not checked: dependency not compiled,22
+drivers/tty/pty.c,full historical,admitted,2
+drivers/tty/pty.c,full historical,codegen: only small returns supported,2
+drivers/tty/pty.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/tty/pty.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/tty/pty.c,full historical,inline assembly,0
+drivers/tty/pty.c,full historical,unimplemented opcode,0
+drivers/tty/pty.c,latest open checked,dependency not compiled,0
+drivers/tty/pty.c,latest open checked,inline assembly,0
+drivers/tty/pty.c,latest open checked,unimplemented opcode,0
+drivers/tty/serial/8250,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,59
+drivers/tty/serial/8250,full historical,not checked: dependency not compiled,37
+drivers/tty/serial/8250,full historical,admitted,20
+drivers/tty/serial/8250,full historical,pointer_provenance: # invalid mem access 'scalar',7
+drivers/tty/serial/8250,full historical,btf_prototype: arg## fixed memory cannot erase typed write authority,2
+drivers/tty/serial/8250,full historical,codegen: BPF stack limit exceeded,1
+drivers/tty/serial/8250,full historical,no_diagnostic,1
+drivers/tty/serial/8250,full historical,offset_bounds: value -# makes map_value pointer be out of bounds,1
+drivers/tty/serial/8250,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/tty/serial/8250,full historical,inline assembly,0
+drivers/tty/serial/8250,full historical,unimplemented opcode,0
+drivers/tty/serial/8250,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,6
+drivers/tty/serial/8250,latest open checked,admitted,2
+drivers/tty/serial/8250,latest open checked,ownership: # must be referenced or trusted,1
+drivers/tty/serial/8250,latest open checked,dependency not compiled,0
+drivers/tty/serial/8250,latest open checked,inline assembly,0
+drivers/tty/serial/8250,latest open checked,unimplemented opcode,0
+drivers/tty/serial/earlycon.c,full historical,not checked: dependency not compiled,5
+drivers/tty/serial/earlycon.c,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+drivers/tty/serial/earlycon.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/tty/serial/earlycon.c,full historical,inline assembly,0
+drivers/tty/serial/earlycon.c,full historical,unimplemented opcode,0
+drivers/tty/serial/earlycon.c,latest open checked,dependency not compiled,0
+drivers/tty/serial/earlycon.c,latest open checked,inline assembly,0
+drivers/tty/serial/earlycon.c,latest open checked,unimplemented opcode,0
+drivers/tty/serial/serial_base_bus.c,full historical,not checked: dependency not compiled,9
+drivers/tty/serial/serial_base_bus.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/tty/serial/serial_base_bus.c,full historical,admitted,1
+drivers/tty/serial/serial_base_bus.c,full historical,inline assembly,0
+drivers/tty/serial/serial_base_bus.c,full historical,unimplemented opcode,0
+drivers/tty/serial/serial_base_bus.c,latest open checked,dependency not compiled,0
+drivers/tty/serial/serial_base_bus.c,latest open checked,inline assembly,0
+drivers/tty/serial/serial_base_bus.c,latest open checked,unimplemented opcode,0
+drivers/tty/serial/serial_core.c,full historical,not checked: dependency not compiled,41
+drivers/tty/serial/serial_core.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,35
+drivers/tty/serial/serial_core.c,full historical,admitted,5
+drivers/tty/serial/serial_core.c,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",2
+drivers/tty/serial/serial_core.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/tty/serial/serial_core.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/tty/serial/serial_core.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+drivers/tty/serial/serial_core.c,full historical,inline assembly,0
+drivers/tty/serial/serial_core.c,full historical,unimplemented opcode,0
+drivers/tty/serial/serial_core.c,latest open checked,pointer_provenance: # invalid mem access 'scalar',3
+drivers/tty/serial/serial_core.c,latest open checked,not checked: not_checked,1
+drivers/tty/serial/serial_core.c,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/tty/serial/serial_core.c,latest open checked,dependency not compiled,0
+drivers/tty/serial/serial_core.c,latest open checked,inline assembly,0
+drivers/tty/serial/serial_core.c,latest open checked,unimplemented opcode,0
+drivers/tty/serial/serial_ctrl.c,full historical,not checked: dependency not compiled,4
+drivers/tty/serial/serial_ctrl.c,full historical,admitted,2
+drivers/tty/serial/serial_ctrl.c,full historical,inline assembly,0
+drivers/tty/serial/serial_ctrl.c,full historical,unimplemented opcode,0
+drivers/tty/serial/serial_ctrl.c,latest open checked,dependency not compiled,0
+drivers/tty/serial/serial_ctrl.c,latest open checked,inline assembly,0
+drivers/tty/serial/serial_ctrl.c,latest open checked,unimplemented opcode,0
+drivers/tty/serial/serial_port.c,full historical,not checked: dependency not compiled,9
+drivers/tty/serial/serial_port.c,full historical,admitted,2
+drivers/tty/serial/serial_port.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+drivers/tty/serial/serial_port.c,full historical,inline assembly,0
+drivers/tty/serial/serial_port.c,full historical,unimplemented opcode,0
+drivers/tty/serial/serial_port.c,latest open checked,dependency not compiled,0
+drivers/tty/serial/serial_port.c,latest open checked,inline assembly,0
+drivers/tty/serial/serial_port.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_baudrate.c,full historical,admitted,3
+drivers/tty/tty_baudrate.c,full historical,btf_prototype: arg## fixed memory cannot erase typed write authority,1
+drivers/tty/tty_baudrate.c,full historical,dependency not compiled,0
+drivers/tty/tty_baudrate.c,full historical,inline assembly,0
+drivers/tty/tty_baudrate.c,full historical,unimplemented opcode,0
+drivers/tty/tty_baudrate.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_baudrate.c,latest open checked,inline assembly,0
+drivers/tty/tty_baudrate.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_buffer.c,full historical,not checked: dependency not compiled,14
+drivers/tty/tty_buffer.c,full historical,admitted,3
+drivers/tty/tty_buffer.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/tty/tty_buffer.c,full historical,inline assembly,0
+drivers/tty/tty_buffer.c,full historical,unimplemented opcode,0
+drivers/tty/tty_buffer.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_buffer.c,latest open checked,inline assembly,0
+drivers/tty/tty_buffer.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_io.c,full historical,not checked: dependency not compiled,50
+drivers/tty/tty_io.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23
+drivers/tty/tty_io.c,full historical,admitted,8
+drivers/tty/tty_io.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+drivers/tty/tty_io.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),2
+drivers/tty/tty_io.c,full historical,codegen: only small returns supported,1
+drivers/tty/tty_io.c,full historical,inline assembly,0
+drivers/tty/tty_io.c,full historical,unimplemented opcode,0
+drivers/tty/tty_io.c,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+drivers/tty/tty_io.c,latest open checked,"btf_prototype: arg## pointer type STRUCT workqueue_struct must point to scalar, or struct with scalar",1
+drivers/tty/tty_io.c,latest open checked,memory_alignment: misaligned access off (#; #)+# size #,1
+drivers/tty/tty_io.c,latest open checked,not checked: not_checked,1
+drivers/tty/tty_io.c,latest open checked,pointer_provenance: # invalid mem access 'scalar',1
+drivers/tty/tty_io.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_io.c,latest open checked,inline assembly,0
+drivers/tty/tty_io.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_ioctl.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,12
+drivers/tty/tty_ioctl.c,full historical,not checked: not_checked,6
+drivers/tty/tty_ioctl.c,full historical,admitted,4
+drivers/tty/tty_ioctl.c,full historical,codegen: only small returns supported,1
+drivers/tty/tty_ioctl.c,full historical,not checked: dependency not compiled,1
+drivers/tty/tty_ioctl.c,full historical,inline assembly,0
+drivers/tty/tty_ioctl.c,full historical,unimplemented opcode,0
+drivers/tty/tty_ioctl.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_ioctl.c,latest open checked,inline assembly,0
+drivers/tty/tty_ioctl.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_jobctrl.c,full historical,not checked: dependency not compiled,11
+drivers/tty/tty_jobctrl.c,full historical,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1
+drivers/tty/tty_jobctrl.c,full historical,unimplemented opcode,0
+drivers/tty/tty_jobctrl.c,latest open checked,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1
+drivers/tty/tty_jobctrl.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_jobctrl.c,latest open checked,inline assembly,0
+drivers/tty/tty_jobctrl.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_ldisc.c,full historical,not checked: dependency not compiled,16
+drivers/tty/tty_ldisc.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,6
+drivers/tty/tty_ldisc.c,full historical,admitted,2
+drivers/tty/tty_ldisc.c,full historical,return_abi: At subprogram exit the register # is not a scalar value (mem),1
+drivers/tty/tty_ldisc.c,full historical,inline assembly,0
+drivers/tty/tty_ldisc.c,full historical,unimplemented opcode,0
+drivers/tty/tty_ldisc.c,latest open checked,not checked: not_checked,1
+drivers/tty/tty_ldisc.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_ldisc.c,latest open checked,inline assembly,0
+drivers/tty/tty_ldisc.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_ldsem.c,full historical,not checked: dependency not compiled,7
+drivers/tty/tty_ldsem.c,full historical,admitted,1
+drivers/tty/tty_ldsem.c,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/tty/tty_ldsem.c,full historical,inline assembly,0
+drivers/tty/tty_ldsem.c,full historical,unimplemented opcode,0
+drivers/tty/tty_ldsem.c,latest open checked,not checked: libbpf_failure,1
+drivers/tty/tty_ldsem.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_ldsem.c,latest open checked,inline assembly,0
+drivers/tty/tty_ldsem.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_mutex.c,full historical,not checked: dependency not compiled,5
+drivers/tty/tty_mutex.c,full historical,admitted,1
+drivers/tty/tty_mutex.c,full historical,inline assembly,0
+drivers/tty/tty_mutex.c,full historical,unimplemented opcode,0
+drivers/tty/tty_mutex.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_mutex.c,latest open checked,inline assembly,0
+drivers/tty/tty_mutex.c,latest open checked,unimplemented opcode,0
+drivers/tty/tty_port.c,full historical,not checked: dependency not compiled,14
+drivers/tty/tty_port.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,10
+drivers/tty/tty_port.c,full historical,codegen: unsupported argument ABI,2
+drivers/tty/tty_port.c,full historical,admitted,1
+drivers/tty/tty_port.c,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/tty/tty_port.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+drivers/tty/tty_port.c,full historical,inline assembly,0
+drivers/tty/tty_port.c,full historical,unimplemented opcode,0
+drivers/tty/tty_port.c,latest open checked,memory_alignment: misaligned access off (#; #)+# size #,1
+drivers/tty/tty_port.c,latest open checked,not checked: not_checked,1
+drivers/tty/tty_port.c,latest open checked,dependency not compiled,0
+drivers/tty/tty_port.c,latest open checked,inline assembly,0
+drivers/tty/tty_port.c,latest open checked,unimplemented opcode,0
+drivers/tty/vt,full historical,not checked: dependency not compiled,164
+drivers/tty/vt,full historical,admitted,42
+drivers/tty/vt,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,30
+drivers/tty/vt,full historical,pointer_provenance: # invalid mem access 'scalar',6
+drivers/tty/vt,full historical,codegen: BPF stack limit exceeded,4
+drivers/tty/vt,full historical,codegen: only small returns supported,4
+drivers/tty/vt,full historical,"assembly: opcode=CALL64pcrel32; exception recovery required at offset 0: type/data 3, fixup section .text offset 5",2
+drivers/tty/vt,full historical,loop_bound: infinite loop detected at insn #,1
+drivers/tty/vt,full historical,not checked: not_checked,1
+drivers/tty/vt,full historical,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",1
+drivers/tty/vt,full historical,offset_bounds: value -# makes map_value pointer be out of bounds,1
+drivers/tty/vt,full historical,other: # type=scalar expected=fp,1
+drivers/tty/vt,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/tty/vt,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+drivers/tty/vt,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/tty/vt,full historical,unimplemented opcode,0
+drivers/tty/vt,latest open checked,dependency not compiled,0
+drivers/tty/vt,latest open checked,inline assembly,0
+drivers/tty/vt,latest open checked,unimplemented opcode,0
+drivers/video/console,full historical,not checked: dependency not compiled,21
+drivers/video/console,full historical,admitted,13
+drivers/video/console,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+drivers/video/console,full historical,return_abi: At subprogram exit the register # is not a scalar value (map_value),1
+drivers/video/console,full historical,inline assembly,0
+drivers/video/console,full historical,unimplemented opcode,0
+drivers/video/console,latest open checked,dependency not compiled,0
+drivers/video/console,latest open checked,inline assembly,0
+drivers/video/console,latest open checked,unimplemented opcode,0
+drivers/virtio,full historical,dependency not compiled,0
+drivers/virtio,full historical,inline assembly,0
+drivers/virtio,full historical,unimplemented opcode,0
+drivers/virtio,latest open checked,dependency not compiled,0
+drivers/virtio,latest open checked,inline assembly,0
+drivers/virtio,latest open checked,unimplemented opcode,0
+fs/anon_inodes.c,full historical,not checked: dependency not compiled,13
+fs/anon_inodes.c,full historical,admitted,1
+fs/anon_inodes.c,full historical,inline assembly,0
+fs/anon_inodes.c,full historical,unimplemented opcode,0
+fs/anon_inodes.c,latest open checked,dependency not compiled,0
+fs/anon_inodes.c,latest open checked,inline assembly,0
+fs/anon_inodes.c,latest open checked,unimplemented opcode,0
+fs/devpts,full historical,not checked: dependency not compiled,17
+fs/devpts,full historical,admitted,1
+fs/devpts,full historical,pointer_provenance: # invalid mem access 'scalar',1
+fs/devpts,full historical,inline assembly,0
+fs/devpts,full historical,unimplemented opcode,0
+fs/devpts,latest open checked,dependency not compiled,0
+fs/devpts,latest open checked,inline assembly,0
+fs/devpts,latest open checked,unimplemented opcode,0
+fs/ext2,full historical,dependency not compiled,0
+fs/ext2,full historical,inline assembly,0
+fs/ext2,full historical,unimplemented opcode,0
+fs/ext2,latest open checked,dependency not compiled,0
+fs/ext2,latest open checked,inline assembly,0
+fs/ext2,latest open checked,unimplemented opcode,0
+fs/kernfs,full historical,not checked: dependency not compiled,75
+fs/kernfs,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,23
+fs/kernfs,full historical,admitted,8
+fs/kernfs,full historical,codegen: unsupported argument ABI,1
+fs/kernfs,full historical,loop_bound: infinite loop detected at insn #,1
+fs/kernfs,full historical,verifier_limit: BPF program is too large. Processed # insn,1
+fs/kernfs,full historical,inline assembly,0
+fs/kernfs,full historical,unimplemented opcode,0
+fs/kernfs,latest open checked,not checked: pending,4
+fs/kernfs,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2
+fs/kernfs,latest open checked,admitted,1
+fs/kernfs,latest open checked,not checked: libbpf_failure,1
+fs/kernfs,latest open checked,not checked: not_checked,1
+fs/kernfs,latest open checked,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1
+fs/kernfs,latest open checked,dependency not compiled,0
+fs/kernfs,latest open checked,inline assembly,0
+fs/kernfs,latest open checked,unimplemented opcode,0
+fs/minix,full historical,dependency not compiled,0
+fs/minix,full historical,inline assembly,0
+fs/minix,full historical,unimplemented opcode,0
+fs/minix,latest open checked,dependency not compiled,0
+fs/minix,latest open checked,inline assembly,0
+fs/minix,latest open checked,unimplemented opcode,0
+fs/nls,full historical,admitted,5
+fs/nls,full historical,not checked: dependency not compiled,4
+fs/nls,full historical,pointer_provenance: # invalid mem access 'mem_or_null',1
+fs/nls,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+fs/nls,full historical,inline assembly,0
+fs/nls,full historical,unimplemented opcode,0
+fs/nls,latest open checked,dependency not compiled,0
+fs/nls,latest open checked,inline assembly,0
+fs/nls,latest open checked,unimplemented opcode,0
+fs/nsfs.c,full historical,not checked: dependency not compiled,11
+fs/nsfs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,8
+fs/nsfs.c,full historical,admitted,3
+fs/nsfs.c,full historical,no_diagnostic,2
+fs/nsfs.c,full historical,pointer_provenance: # invalid mem access '<symbol>',1
+fs/nsfs.c,full historical,verifier_limit: The sequence of # jumps is too complex.,1
+fs/nsfs.c,full historical,inline assembly,0
+fs/nsfs.c,full historical,unimplemented opcode,0
+fs/nsfs.c,latest open checked,not checked: pending,1
+fs/nsfs.c,latest open checked,dependency not compiled,0
+fs/nsfs.c,latest open checked,inline assembly,0
+fs/nsfs.c,latest open checked,unimplemented opcode,0
+fs/pidfs.c,full historical,not checked: dependency not compiled,26
+fs/pidfs.c,full historical,admitted,4
+fs/pidfs.c,full historical,verifier_limit: The sequence of # jumps is too complex.,2
+fs/pidfs.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+fs/pidfs.c,full historical,inline assembly,0
+fs/pidfs.c,full historical,unimplemented opcode,0
+fs/pidfs.c,latest open checked,not checked: pending,2
+fs/pidfs.c,latest open checked,pointer_provenance: # invalid mem access 'scalar',2
+fs/pidfs.c,latest open checked,not checked: libbpf_failure,1
+fs/pidfs.c,latest open checked,not checked: not_checked,1
+fs/pidfs.c,latest open checked,dependency not compiled,0
+fs/pidfs.c,latest open checked,inline assembly,0
+fs/pidfs.c,latest open checked,unimplemented opcode,0
+fs/pipe.c,full historical,not checked: dependency not compiled,33
+fs/pipe.c,full historical,admitted,5
+fs/pipe.c,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,4
+fs/pipe.c,full historical,pointer_provenance: # invalid mem access 'scalar',2
+fs/pipe.c,full historical,inline assembly,0
+fs/pipe.c,full historical,unimplemented opcode,0
+fs/pipe.c,latest open checked,not checked: pending,7
+fs/pipe.c,latest open checked,not checked: not_checked,3
+fs/pipe.c,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,3
+fs/pipe.c,latest open checked,"btf_prototype: arg## pointer type PTR  must point to scalar, or struct with scalar",2
+fs/pipe.c,latest open checked,not checked: libbpf_failure,2
+fs/pipe.c,latest open checked,types: unmaterialized native function address,2
+fs/pipe.c,latest open checked,pointer_provenance: # invalid mem access 'mem_or_null',1
+fs/pipe.c,latest open checked,pointer_provenance: # invalid mem access 'untrusted_ptr_or_null_',1
+fs/pipe.c,latest open checked,dependency not compiled,0
+fs/pipe.c,latest open checked,inline assembly,0
+fs/pipe.c,latest open checked,unimplemented opcode,0
+fs/proc,full historical,not checked: dependency not compiled,240
+fs/proc,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,38
+fs/proc,full historical,admitted,33
+fs/proc,full historical,pointer_provenance: # invalid mem access 'scalar',6
+fs/proc,full historical,not checked: not_checked,3
+fs/proc,full historical,pointer_provenance: # invalid mem access 'mem_or_null',3
+fs/proc,full historical,return_abi: At subprogram exit the register # is not a scalar value (mem),2
+fs/proc,full historical,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,1
+fs/proc,full historical,codegen: BPF stack limit exceeded,1
+fs/proc,full historical,codegen: aggregate returns are not supported,1
+fs/proc,full historical,loop_bound: infinite loop detected at insn #,1
+fs/proc,full historical,memory_bounds: access beyond BTF type bounds,1
+fs/proc,full historical,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,1
+fs/proc,full historical,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,1
+fs/proc,full historical,pointer_provenance: # invalid mem access '<symbol>',1
+fs/proc,full historical,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",1
+fs/proc,full historical,unimplemented opcode,0
+fs/proc,latest open checked,not checked: not_checked,10
+fs/proc,latest open checked,not checked: libbpf_failure,5
+fs/proc,latest open checked,admitted,2
+fs/proc,latest open checked,pointer_provenance: # invalid mem access 'scalar',2
+fs/proc,latest open checked,types: unmaterialized native function address,2
+fs/proc,latest open checked,"btf_prototype: arg## pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",1
+fs/proc,latest open checked,not checked: pending,1
+fs/proc,latest open checked,other: # type=scalar expected=fp,1
+fs/proc,latest open checked,pointer_provenance: # invalid mem access 'mem_or_null',1
+fs/proc,latest open checked,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,1
+fs/proc,latest open checked,dependency not compiled,0
+fs/proc,latest open checked,inline assembly,0
+fs/proc,latest open checked,unimplemented opcode,0
+fs/ramfs,full historical,not checked: dependency not compiled,15
+fs/ramfs,full historical,inline assembly,0
+fs/ramfs,full historical,unimplemented opcode,0
+fs/ramfs,latest open checked,dependency not compiled,0
+fs/ramfs,latest open checked,inline assembly,0
+fs/ramfs,latest open checked,unimplemented opcode,0
+fs/sysfs,full historical,not checked: dependency not compiled,49
+fs/sysfs,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,15
+fs/sysfs,full historical,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",1
+fs/sysfs,full historical,inline assembly,0
+fs/sysfs,full historical,unimplemented opcode,0
+fs/sysfs,latest open checked,dependency not compiled,0
+fs/sysfs,latest open checked,inline assembly,0
+fs/sysfs,latest open checked,unimplemented opcode,0
+fs/tracefs,full historical,not checked: dependency not compiled,34
+fs/tracefs,full historical,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,8
+fs/tracefs,full historical,admitted,7
+fs/tracefs,full historical,not checked: not_checked,3
+fs/tracefs,full historical,inline assembly,0
+fs/tracefs,full historical,unimplemented opcode,0
+fs/tracefs,latest open checked,admitted,2
+fs/tracefs,latest open checked,not checked: not_checked,2
+fs/tracefs,latest open checked,dependency not compiled,0
+fs/tracefs,latest open checked,inline assembly,0
+fs/tracefs,latest open checked,unimplemented opcode,0
+mm/shmem.c,full historical,not checked: dependency not compiled,74
+mm/shmem.c,full historical,admitted,9
+mm/shmem.c,full historical,codegen: BPF stack limit exceeded,2
+mm/shmem.c,full historical,codegen: unsupported argument ABI,1
+mm/shmem.c,full historical,not checked: not_checked,1
+mm/shmem.c,full historical,pointer_provenance: # invalid mem access 'scalar',1
+mm/shmem.c,full historical,inline assembly,0
+mm/shmem.c,full historical,unimplemented opcode,0
+mm/shmem.c,latest open checked,not checked: pending,9
+mm/shmem.c,latest open checked,not checked: libbpf_failure,5
+mm/shmem.c,latest open checked,not checked: not_checked,5
+mm/shmem.c,latest open checked,admitted,1
+mm/shmem.c,latest open checked,"btf_prototype: arg## pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",1
+mm/shmem.c,latest open checked,"btf_prototype: arg## pointer type UNKNOWN  must point to scalar, or struct with scalar",1
+mm/shmem.c,latest open checked,native-boundary: source ABI differs from matching-image FUNC_PROTO,1
+mm/shmem.c,latest open checked,pointer_provenance: # invalid mem access 'scalar',1
+mm/shmem.c,latest open checked,pointer_provenance: Possibly NULL pointer passed to trusted arg0,1
+mm/shmem.c,latest open checked,types: unmaterialized native function address,1
+mm/shmem.c,latest open checked,dependency not compiled,0
+mm/shmem.c,latest open checked,inline assembly,0
+mm/shmem.c,latest open checked,unimplemented opcode,0
+net/unix,full historical,dependency not compiled,0
+net/unix,full historical,inline assembly,0
+net/unix,full historical,unimplemented opcode,0
+net/unix,latest open checked,dependency not compiled,0
+net/unix,latest open checked,inline assembly,0
+net/unix,latest open checked,unimplemented opcode,0
