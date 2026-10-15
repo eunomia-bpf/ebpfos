@@ -1,0 +1,4 @@
+kind,functions,own_body_gains,own_body_losses,closure_gains,closure_losses,new_real_entry_credit
+trace-forwarding wrappers,0,0,0,0,0,0
+boot initstub wrappers,0,0,0,0,0,0
+scheduler logic and initialization,93,0,0,0,0,0

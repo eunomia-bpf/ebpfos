@@ -1,0 +1,39 @@
+module,callee,functions_stopped,cut_side,callee_compiled,callee_cause,example_roots
+kernel/sched,__resched_curr,41,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__balance_push_cpu_stop;balance_dl;balance_rt;build_sched_domains;do_set_cpus_allowed
+kernel/sched,__do_trace_sched_update_nr_running_tp,25,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__getparam_dl;call_trace_sched_update_nr_running;dequeue_dl_entity;dequeue_rt_stack;dequeue_task_dl
+kernel/sched,try_to_wake_up,14,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,autoremove_wake_function;complete;complete_all;complete_on_current_cpu;complete_with_flags
+kernel/sched,__do_trace_sched_migrate_task,9,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__migrate_task;active_load_balance_cpu_stop;detach_task;dl_task_offline_migration;migration_cpu_stop
+kernel/sched,__sched_setscheduler,8,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sched_setparam;__x64_sys_sched_setscheduler;sched_set_fifo;sched_set_fifo_low;sched_set_fifo_secondary
+kernel/sched,__set_cpus_allowed_ptr_locked,6,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__sched_setaffinity;__set_cpus_allowed_ptr;force_compatible_cpus_allowed_ptr;housekeeping_affine;relax_compatible_cpus_allowed_ptr
+kernel/sched,cpu_util,6,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,sched_balance_find_dst_cpu;sched_cpu_util;sugov_get_util;sugov_update_shared;sugov_update_single_freq
+kernel/sched,__do_trace_pelt_cfs_tp.4967,5,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__sched_balance_update_blocked_averages;__update_load_avg_cfs_rq;switched_from_fair;task_tick_fair;update_cfs_rq_load_avg
+kernel/sched,__do_trace_pelt_se_tp,4,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__update_load_avg_blocked_se;__update_load_avg_se;migrate_task_rq_fair;remove_entity_load_avg
+kernel/sched,__do_trace_sched_stat_runtime,4,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,put_prev_task_stop;update_curr_common;update_curr_rt;update_se
+kernel/sched,__do_trace_sched_dl_replenish_tp,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,replenish_dl_new_period;sched_init_dl_servers;setup_new_dl_entity
+kernel/sched,schedule,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sched_yield;do_sched_yield;schedule_preempt_disabled
+kernel/sched,set_rq_offline,3,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,cpu_attach_domain;rq_attach_root;sched_cpu_deactivate
+kernel/sched,__do_trace_pelt_cfs_tp,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,attach_entity_load_avg;detach_entity_load_avg
+kernel/sched,__do_trace_pelt_dl_tp,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,update_dl_rq_load_avg;update_other_load_avgs
+kernel/sched,__do_trace_pelt_rt_tp,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,put_prev_task_rt;update_rt_rq_load_avg
+kernel/sched,__do_trace_sched_dl_throttle_tp,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,enqueue_dl_entity;update_curr_dl_se
+kernel/sched,find_get_task,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sched_setattr;do_sched_setscheduler
+kernel/sched,__dequeue_entity,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,set_next_task_fair
+kernel/sched,__do_trace_sched_cpu_capacity_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,update_group_capacity
+kernel/sched,__do_trace_sched_dl_server_start_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dl_server_start
+kernel/sched,__do_trace_sched_dl_server_stop_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dl_server_stop
+kernel/sched,__do_trace_sched_pi_setprio,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,rt_mutex_setprio
+kernel/sched,__do_trace_sched_set_need_resched_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__trace_set_need_resched
+kernel/sched,__do_trace_sched_util_est_se_tp,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,update_load_avg
+kernel/sched,__do_trace_sched_wake_idle_without_ipi,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,call_function_single_prep_ipi
+kernel/sched,__do_trace_sched_wakeup,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,ttwu_do_activate
+kernel/sched,__do_trace_sched_wakeup_new,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,wake_up_new_task
+kernel/sched,__enqueue_entity,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,put_prev_task_fair
+kernel/sched,housekeeping_setup,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,housekeeping_isolcpus_setup
+kernel/sched,partition_sched_domains,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,sched_cpu_activate
+kernel/sched,preempt_schedule_common,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,preempt_schedule
+kernel/sched,prepare_to_wait,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__wait_on_bit
+kernel/sched,prepare_to_wait_exclusive,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__wait_on_bit_lock
+kernel/sched,replenish_dl_entity,1,internal BPF linkage,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,dl_task_timer
+kernel/sched,sched_balance_rq,1,internal BPF linkage,False,codegen: BPF stack limit exceeded,sched_balance_softirq
+kernel/sched,sched_setaffinity,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sched_setaffinity
+kernel/sched,thread_group_cputime,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,thread_group_cputime_adjusted

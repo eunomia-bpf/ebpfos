@@ -1,0 +1,3 @@
+previous_normalized_cause,compile_gains,kind_breakdown,admission_or_closure_credit
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,95,"{""scheduler logic and initialization"": 52, ""tracepoint/perf instrumentation"": 43}",0
+native-boundary: outside module function lacks a checked native binding,14,"{""scheduler logic and initialization"": 14}",0

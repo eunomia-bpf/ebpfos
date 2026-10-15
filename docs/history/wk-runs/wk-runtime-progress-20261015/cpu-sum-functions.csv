@@ -1,0 +1,5 @@
+function,kind,native_input_median_ns,compiled_input_median_ns,shared_input_median_ns,inline_input_median_ns,current_WK_own_admitted,current_WK_closure,new_real_entry_credit
+nr_context_switches,scheduler logic and initialization,9.375204549917452,46.876129288569224,32.813230840141436,29.688093761875237,True,False,0
+nr_iowait,scheduler logic and initialization,9.375204549917452,46.09486046709307,34.06325868167064,31.25062501250025,True,False,0
+nr_iowait_cpu,scheduler logic and initialization,2.812561364975236,5.937643043218769,5.781378767072539,5.937618752375047,True,False,0
+nr_running,scheduler logic and initialization,5.468869320785181,15.625376429523074,12.187771454909678,11.562731254625092,True,False,0

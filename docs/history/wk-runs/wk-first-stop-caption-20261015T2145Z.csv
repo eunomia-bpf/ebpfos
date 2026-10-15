@@ -1,0 +1,16 @@
+metric,value
+newly_admitted,26
+advanced_phase,174
+regressed,40
+advance_cause_classes,5
+compiler_calls,0
+kvm_calls,0
+verdict_changes,0
+"advance_class:other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",98
+advance_class:unresolved_symbol: unresolved extern or call binding,60
+advance_class:component_link: component unit source type mismatch: <symbol>,12
+advance_class:component_link: component unit ABI mismatch: <symbol>,2
+advance_class:other: [#] VAR dummy_ksym type_id=# linkage=#,2
+initial_cache_bound_preserved,False
+corrected_cache_bound_preserved,True
+scoped_and_original145_preserved_once,True

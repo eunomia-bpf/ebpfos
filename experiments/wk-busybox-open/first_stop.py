@@ -74,6 +74,10 @@ def status_summary(counts, classes):
     def label(cause):
         for text,name in [('unmaterialized native function address','native-address'),
                           ('source ABI differs','native-ABI'),('unsupported argument ABI','argument-ABI'),
+                          ('component unit source type mismatch','unit-type'),
+                          ('component unit ABI mismatch','unit-ABI'),
+                          ('unresolved extern or call binding','native-binding'),
+                          ('VAR dummy_ksym','static-VAR'),
                           ('type=map_value expected=','entry-trust'),('processed # insns','verifier-work')]:
             if text in cause:return name
         return cause.split(':',1)[0].replace(' ','_')

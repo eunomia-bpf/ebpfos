@@ -1,0 +1,16 @@
+metric,value
+source_commit,64ec16e61
+source_tables,11
+selected_logic_functions,4
+object_originals,106
+historical_timed,78
+historical_union_timed,82
+never_timed,24
+not_retimed_here,102
+full_object_admissions,30
+matching_windows,251544
+timed_calls,2823180
+new_real_entry_credit,0
+WK_compiler_calls,0
+WK_KVM_calls,0
+raw_extractor_replayed,False

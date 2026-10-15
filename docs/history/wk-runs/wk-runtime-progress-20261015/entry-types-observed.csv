@@ -1,0 +1,9 @@
+function,canonical_trace_member,current_scheduler_own_admitted,current_scheduler_closure
+account_system_time,True,True,False
+arch_cpu_idle_exit,True,True,True
+avg_vruntime,True,True,False
+calc_global_load,True,True,True
+cputime_adjust,True,True,False
+place_entity,True,True,False
+post_init_entity_util_avg,True,True,False
+vruntime_eligible,True,True,False

@@ -1,0 +1,7 @@
+function,movement,previous_phase,previous_cause,previous_instruction,previous_function,current_phase,current_cause,current_instruction,current_function
+__d_instantiate,regressed,own_body,pointer_provenance: # invalid mem access 'scalar',33,__d_instantiate,load_or_dependency,btf_prototype: Caller passes invalid args into func## ('<symbol>'),22,__d_instantiate
+can_vma_merge_left,newly admitted,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,can_vma_merge_left,admitted,admitted,,can_vma_merge_left
+can_vma_merge_right,newly admitted,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,can_vma_merge_right,admitted,admitted,,can_vma_merge_right
+rcu_advance_cbs,regressed,admitted,admitted,,rcu_advance_cbs,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",33,rcu_advance_cbs
+rcu_watching_snap_save,newly admitted,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,rcu_watching_snap_save,admitted,admitted,,rcu_watching_snap_save
+workingset_activation,newly admitted,own_body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,46,workingset_activation,admitted,admitted,,workingset_activation

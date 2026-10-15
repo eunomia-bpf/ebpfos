@@ -1,0 +1,73 @@
+scope,cause,owner,functions
+own body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,136
+own body,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,119
+own body,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,113
+closure only,callee closure not complete,P/U/V/SC (callees),90
+own body,ownership: # must be referenced or trusted,U,78
+own body,btf_prototype: arg## fixed memory cannot erase typed write authority,V,65
+own body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,55
+own body,pointer_provenance: # invalid mem access 'scalar',V,49
+own body,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,25
+own body,unresolved_symbol: unresolved extern or call binding,P,22
+own body,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,21
+own body,other: # type=scalar expected=fp,V,19
+own body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,18
+own body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,16
+own body,other: pointer store: destination is not writable,V,16
+own body,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,13
+own body,pointer_provenance: # invalid mem access '<symbol>',V,12
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,11
+own body,memory_bounds: access beyond BTF type bounds,V,9
+own body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,7
+own body,btf_metadata: pointer store: stored value is not a BTF pointer,V,6
+own body,codegen: unsupported argument ABI,V,5
+own body,memory_alignment: misaligned access off (#; #)+# size #,V,4
+own body,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,4
+own body,other: # cannot write into rdonly_untrusted_mem,V,4
+own body,"other: # is ptr___btf_global_storage_8540 invalid variable offset: off=#, var_off=(#; #)",V,4
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,4
+own body,component_link: component unit ABI mismatch: <symbol>,V,3
+own body,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,V,3
+own body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,3
+own body,other: kernel function crng_make_state args## pointer type INT unsigned char is not supported,V,3
+own body,other: pointer store: stored value is untrusted or expired,V,3
+own body,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,V,2
+own body,codegen: BPF stack limit exceeded,U,2
+own body,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",V,2
+own body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,2
+own body,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,2
+own body,"other: # is ptr___btf_global_storage_7135 invalid variable offset: off=#, var_off=(#; #)",V,2
+own body,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",V,2
+own body,"other: # is ptr_pid invalid variable offset: off=#, var_off=(#; #)",V,2
+own body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",V,2
+own body,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,2
+own body,pointer_provenance: # bitwise operator |= on pointer prohibited,V,2
+own body,"pointer_provenance: # pointer arithmetic on ptr_or_null_ prohibited, null-check it first",V,2
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg0,V,2
+own body,return_abi: At subprogram exit the register # is not a scalar value (ptr_),V,2
+closure only,loaded global bodies not admitted,P/U/V/SC (callees),1
+own body,btf_prototype: Arg## type UNION in <function>() is not supported yet.,V,1
+own body,component_link: component unit source type mismatch: <symbol>,SC,1
+own body,no_diagnostic,V,1
+own body,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",V,1
+own body,"other: # is ptr___btf_global_storage_28309 invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,other: # is ptr_list_head invalid negative access: off=-#,V,1
+own body,"other: # is ptr_ps2dev invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,other: # is ptr_rb_node invalid negative access: off=-#,V,1
+own body,other: # is ptr_sched_entity invalid negative access: off=-#,V,1
+own body,"other: # is ptr_slab_sheaf invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,other: # pointer |= pointer prohibited,V,1
+own body,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",V,1
+own body,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",V,1
+own body,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,1
+own body,other: arg1 expected pointer to func,V,1
+own body,other: cannot access ptr member next with moff # in struct callback_head with off # size #,V,1
+own body,other: kernel function filp_flush args## expected pointer to STRUCT file but # has a pointer to S,V,1
+own body,other: kernel function ktime_get_update_offsets_now args## pointer type INT unsigned int is not s,V,1
+own body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,1
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg3,V,1
+own body,pointer_provenance: nonzero byte count requires a non-NULL buffer,V,1
+own body,return_abi: At subprogram exit the register # is not a scalar value (mem),V,1
+own body,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,1

@@ -1,0 +1,121 @@
+module,callee,functions,examples,state,compiler_cause,owner
+kernel/sched,cpu_util,570,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,___migrate_enable,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__bpf_trace_sched_compute_energy_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,codegen: unsupported argument ABI,V
+kernel/sched,__dequeue_entity,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_cpu_idle,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_ipi_send_cpu,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_pelt_cfs_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_pelt_cfs_tp.4967,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_pelt_dl_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_pelt_rt_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_pelt_se_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_cpu_capacity_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_dl_replenish_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_dl_server_start_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_dl_server_stop_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_dl_throttle_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_dl_update_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_entry_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_exit_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_migrate_task,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_pi_setprio,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_set_need_resched_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_set_state_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_stat_runtime,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_switch,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_update_nr_running_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_util_est_cfs_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_util_est_se_tp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_wait_task,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_wake_idle_without_ipi,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_wakeup,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_wakeup_new,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__do_trace_sched_waking,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__enqueue_entity,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__finish_swait,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__resched_curr,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__sched_setscheduler,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__schedule,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,__schedule_bug,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,__set_cpus_allowed_ptr_locked,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,call_cpuidle,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,check_same_owner,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,clear_sched_clock_stable,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,cpu_idle_poll,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,cpu_startup_entry,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,default_idle_call,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,do_idle,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,do_task_dead,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,dump_cpu_task,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,enqueue_task_dl,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,finish_swait,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,finish_task_switch,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,finish_wait,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,get_wchan,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,kick_process,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,partition_sched_domains,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_ipi_send_cpu,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_ipi_send_cpumask,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_stop,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_stop_ret,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_work_execute_end,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_work_execute_start,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_kthread_work_queue_work,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_migrate_task,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_pi_setprio,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_prepare_exec,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_exec,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_exit,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_fork,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_template,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_process_wait,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_stat_runtime,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_switch,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_wake_idle_without_ipi,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,perf_trace_sched_wakeup_template,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,preempt_model_str,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,preempt_schedule_common,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,preempt_schedule_irq,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,preempt_schedule_notrace,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,prepare_to_swait_event,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,prepare_to_wait,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,prepare_to_wait_event,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,replenish_dl_entity,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,resched_latency_warn,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,sched_balance_rq,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,codegen: BPF stack limit exceeded,U
+kernel/sched,sched_cpu_dying,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_cpu_wait_empty,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_domains_mutex_lock,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_domains_mutex_unlock,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_exec,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_fork,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_init_smp,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_show_task,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,sched_tick,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,schedule,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,select_task_rq_fair,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,set_rq_offline,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,set_rq_online,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,show_state_filter,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sysrq_sched_debug_show,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,thread_group_cputime,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,trace_cpu_idle,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,trace_event_raw_event_sched_process_wait,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,trace_event_raw_event_sched_switch,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,try_to_wake_up,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,wait_for_common,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,wait_task_inactive,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,wake_q_add,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+kernel/sched,wake_q_add_safe,568,"['___task_rq_lock', '__balance_callbacks', '__balance_push_cpu_stop']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+kernel/sched,find_get_task,5,"['__x64_sys_sched_setaffinity', '__x64_sys_sched_setattr', '__x64_sys_sched_setparam']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sugov_exit,3,"['__initstub__kmod_build_utility__840_950_schedutil_gov_init1', 'cpufreq_default_governor', 'sugov_is_governor']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sugov_init,3,"['__initstub__kmod_build_utility__840_950_schedutil_gov_init1', 'cpufreq_default_governor', 'sugov_is_governor']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sugov_limits,3,"['__initstub__kmod_build_utility__840_950_schedutil_gov_init1', 'cpufreq_default_governor', 'sugov_is_governor']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sugov_work,3,"['__initstub__kmod_build_utility__840_950_schedutil_gov_init1', 'cpufreq_default_governor', 'sugov_is_governor']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,housekeeping_setup,2,"['housekeeping_isolcpus_setup', 'housekeeping_nohz_full_setup']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,wait_for_common_io,2,"['wait_for_completion_io', 'wait_for_completion_io_timeout']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,prepare_to_wait_exclusive,1,['__wait_on_bit_lock'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_clock_init_late,1,['__initstub__kmod_build_utility__808_247_sched_clock_init_late7'],not compiled,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V
+kernel/sched,sched_init_debug,1,['__initstub__kmod_build_utility__844_641_sched_init_debug7'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+kernel/sched,sched_setaffinity,1,['__x64_sys_sched_setaffinity'],not compiled,native-boundary: outside module function lacks a checked native binding,V
