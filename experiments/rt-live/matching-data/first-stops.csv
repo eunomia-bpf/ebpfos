@@ -1,0 +1,11 @@
+stage,functions
+compiled_ir_unavailable,5
+emitted,132
+kernel_storage_contract,2
+missing_or_ambiguous_native_entry,2
+native_instruction_binding,73
+native_result_contract,2
+physical_argument_count,2
+physical_integer_width,2
+physical_pointer_layout,7
+source_prototype_layout,5

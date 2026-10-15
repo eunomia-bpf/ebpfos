@@ -1,0 +1,7 @@
+case,phase,result,repair
+WK native image lacks replacement substrate,entry load,59 EINVAL empty verifier logs plus 5 ELF open failures; zero admission,build native registrations and existing runtime support in one image
+borrowed initializer name after global deletion,host preparation,report 4904 invalid UTF-8; no activation,own the third initializer-only name; retain malformed report as an explicit failure
+mixed native verifier structure layouts,manager load,bpf_compute_scc NULL write; all 132 controllers killed with status137; zero credit,rebuild saved native dependency owners together; final KVM has no fault
+native include remapping,native compilation,BPF_TRACE_REPLACE undeclared then bare-I unused path,remap old absolute source root and preserve split -I arguments
+native archive short suffix,native preparation,kernel/ptrace suffix matches arch/x86/kernel/ptrace too,select complete original archive member path
+independent function binding,publication,three EBUSY refusals,retained as refusals; no source execution credit

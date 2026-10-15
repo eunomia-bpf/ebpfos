@@ -1,0 +1,1679 @@
+function,index,check,pass
+lapic_next_deadline,0,handoff drains preparation ownership,1
+lapic_next_deadline,1,stale preparation cleanup refused,1
+lapic_next_deadline,2,active program close refused,1
+lapic_next_deadline,3,stale code update refused,1
+lapic_next_deadline,4,stale removal preserves current version,1
+lapic_next_deadline,5,timing excludes BPF statistics,1
+lapic_next_deadline,6,timing counter snapshot available,1
+lapic_next_deadline,7,timing counter snapshot available,1
+lapic_next_deadline,8,timed workload succeeds,1
+lapic_next_deadline,9,timing counters remain unchanged,1
+lapic_next_deadline,10,timing counters remain unchanged,1
+lapic_next_deadline,11,retirement counters enabled,1
+lapic_next_deadline,12,current removal completes,1
+lapic_next_deadline,13,removed program still owned,1
+lapic_next_deadline,14,removed program still owned,1
+lapic_next_deadline,15,native workload succeeds after removal,1
+lapic_next_deadline,16,retired program count stops,1
+lapic_next_deadline,17,retired program count stops,1
+lapic_next_deadline,18,retired program info unavailable,1
+lapic_next_deadline,19,retired descriptor closed,1
+lapic_next_deadline,20,retired program info unavailable,1
+lapic_next_deadline,21,retired descriptor closed,1
+fault_in_kernel_space,0,handoff drains preparation ownership,1
+fault_in_kernel_space,1,stale preparation cleanup refused,1
+fault_in_kernel_space,2,active program close refused,1
+fault_in_kernel_space,3,stale code update refused,1
+fault_in_kernel_space,4,stale removal preserves current version,1
+fault_in_kernel_space,5,timing excludes BPF statistics,1
+fault_in_kernel_space,6,timing counter snapshot available,1
+fault_in_kernel_space,7,timing counter snapshot available,1
+fault_in_kernel_space,8,timed workload succeeds,1
+fault_in_kernel_space,9,timing counters remain unchanged,1
+fault_in_kernel_space,10,timing counters remain unchanged,1
+fault_in_kernel_space,11,retirement counters enabled,1
+fault_in_kernel_space,12,current removal completes,1
+fault_in_kernel_space,13,removed program still owned,1
+fault_in_kernel_space,14,removed program still owned,1
+fault_in_kernel_space,15,native workload succeeds after removal,1
+fault_in_kernel_space,16,retired program count stops,1
+fault_in_kernel_space,17,retired program count stops,1
+fault_in_kernel_space,18,retired program info unavailable,1
+fault_in_kernel_space,19,retired descriptor closed,1
+fault_in_kernel_space,20,retired program info unavailable,1
+fault_in_kernel_space,21,retired descriptor closed,1
+copy_from_kernel_nofault_allowed,0,handoff drains preparation ownership,1
+copy_from_kernel_nofault_allowed,1,stale preparation cleanup refused,1
+copy_from_kernel_nofault_allowed,2,active program close refused,1
+copy_from_kernel_nofault_allowed,3,stale code update refused,1
+copy_from_kernel_nofault_allowed,4,stale removal preserves current version,1
+copy_from_kernel_nofault_allowed,5,timing excludes BPF statistics,1
+copy_from_kernel_nofault_allowed,6,timing counter snapshot available,1
+copy_from_kernel_nofault_allowed,7,timing counter snapshot available,1
+copy_from_kernel_nofault_allowed,8,timed workload succeeds,1
+copy_from_kernel_nofault_allowed,9,timing counters remain unchanged,1
+copy_from_kernel_nofault_allowed,10,timing counters remain unchanged,1
+copy_from_kernel_nofault_allowed,11,retirement counters enabled,1
+copy_from_kernel_nofault_allowed,12,current removal completes,1
+copy_from_kernel_nofault_allowed,13,removed program still owned,1
+copy_from_kernel_nofault_allowed,14,removed program still owned,1
+copy_from_kernel_nofault_allowed,15,native workload succeeds after removal,1
+copy_from_kernel_nofault_allowed,16,retired program count stops,1
+copy_from_kernel_nofault_allowed,17,retired program count stops,1
+copy_from_kernel_nofault_allowed,18,retired program info unavailable,1
+copy_from_kernel_nofault_allowed,19,retired descriptor closed,1
+copy_from_kernel_nofault_allowed,20,retired program info unavailable,1
+copy_from_kernel_nofault_allowed,21,retired descriptor closed,1
+pid_child_should_wake,0,handoff drains preparation ownership,1
+pid_child_should_wake,1,stale preparation cleanup refused,1
+pid_child_should_wake,2,active program close refused,1
+pid_child_should_wake,3,stale code update refused,1
+pid_child_should_wake,4,stale removal preserves current version,1
+pid_child_should_wake,5,timing excludes BPF statistics,1
+pid_child_should_wake,6,timing counter snapshot available,1
+pid_child_should_wake,7,timing counter snapshot available,1
+pid_child_should_wake,8,timed workload succeeds,1
+pid_child_should_wake,9,timing counters remain unchanged,1
+pid_child_should_wake,10,timing counters remain unchanged,1
+pid_child_should_wake,11,retirement counters enabled,1
+pid_child_should_wake,12,current removal completes,1
+pid_child_should_wake,13,removed program still owned,1
+pid_child_should_wake,14,removed program still owned,1
+pid_child_should_wake,15,native workload succeeds after removal,1
+pid_child_should_wake,16,retired program count stops,1
+pid_child_should_wake,17,retired program count stops,1
+pid_child_should_wake,18,retired program info unavailable,1
+pid_child_should_wake,19,retired descriptor closed,1
+pid_child_should_wake,20,retired program info unavailable,1
+pid_child_should_wake,21,retired descriptor closed,1
+sigaction_compat_abi,0,handoff drains preparation ownership,1
+sigaction_compat_abi,1,stale preparation cleanup refused,1
+sigaction_compat_abi,2,active program close refused,1
+sigaction_compat_abi,3,stale code update refused,1
+sigaction_compat_abi,4,stale removal preserves current version,1
+sigaction_compat_abi,5,timing excludes BPF statistics,1
+sigaction_compat_abi,6,timing counter snapshot available,1
+sigaction_compat_abi,7,timing counter snapshot available,1
+sigaction_compat_abi,8,timed workload succeeds,1
+sigaction_compat_abi,9,timing counters remain unchanged,1
+sigaction_compat_abi,10,timing counters remain unchanged,1
+sigaction_compat_abi,11,retirement counters enabled,1
+sigaction_compat_abi,12,current removal completes,1
+sigaction_compat_abi,13,removed program still owned,1
+sigaction_compat_abi,14,removed program still owned,1
+sigaction_compat_abi,15,native workload succeeds after removal,1
+sigaction_compat_abi,16,retired program count stops,1
+sigaction_compat_abi,17,retired program count stops,1
+sigaction_compat_abi,18,retired program info unavailable,1
+sigaction_compat_abi,19,retired descriptor closed,1
+sigaction_compat_abi,20,retired program info unavailable,1
+sigaction_compat_abi,21,retired descriptor closed,1
+__x64_sys_rseq,0,handoff drains preparation ownership,1
+__x64_sys_rseq,1,stale preparation cleanup refused,1
+__x64_sys_rseq,2,active program close refused,1
+__x64_sys_rseq,3,stale code update refused,1
+__x64_sys_rseq,4,stale removal preserves current version,1
+__x64_sys_rseq,5,timing excludes BPF statistics,1
+__x64_sys_rseq,6,timing counter snapshot available,1
+__x64_sys_rseq,7,timing counter snapshot available,1
+__x64_sys_rseq,8,timed workload succeeds,1
+__x64_sys_rseq,9,timing counters remain unchanged,1
+__x64_sys_rseq,10,timing counters remain unchanged,1
+__x64_sys_rseq,11,retirement counters enabled,1
+__x64_sys_rseq,12,current removal completes,1
+__x64_sys_rseq,13,removed program still owned,1
+__x64_sys_rseq,14,removed program still owned,1
+__x64_sys_rseq,15,native workload succeeds after removal,1
+__x64_sys_rseq,16,retired program count stops,1
+__x64_sys_rseq,17,retired program count stops,1
+__x64_sys_rseq,18,retired program info unavailable,1
+__x64_sys_rseq,19,retired descriptor closed,1
+__x64_sys_rseq,20,retired program info unavailable,1
+__x64_sys_rseq,21,retired descriptor closed,1
+arch_cpu_idle_exit,0,handoff drains preparation ownership,1
+arch_cpu_idle_exit,1,stale preparation cleanup refused,1
+arch_cpu_idle_exit,2,active program close refused,1
+arch_cpu_idle_exit,3,stale code update refused,1
+arch_cpu_idle_exit,4,stale removal preserves current version,1
+arch_cpu_idle_exit,5,timing excludes BPF statistics,1
+arch_cpu_idle_exit,6,timing counter snapshot available,1
+arch_cpu_idle_exit,7,timing counter snapshot available,1
+arch_cpu_idle_exit,8,timed workload succeeds,1
+arch_cpu_idle_exit,9,timing counters remain unchanged,1
+arch_cpu_idle_exit,10,timing counters remain unchanged,1
+arch_cpu_idle_exit,11,retirement counters enabled,1
+arch_cpu_idle_exit,12,current removal completes,1
+arch_cpu_idle_exit,13,removed program still owned,1
+arch_cpu_idle_exit,14,removed program still owned,1
+arch_cpu_idle_exit,15,native workload succeeds after removal,1
+arch_cpu_idle_exit,16,retired program count stops,1
+arch_cpu_idle_exit,17,retired program count stops,1
+arch_cpu_idle_exit,18,retired program info unavailable,1
+arch_cpu_idle_exit,19,retired descriptor closed,1
+arch_cpu_idle_exit,20,retired program info unavailable,1
+arch_cpu_idle_exit,21,retired descriptor closed,1
+__accumulate_pelt_segments,0,handoff drains preparation ownership,1
+__accumulate_pelt_segments,1,stale preparation cleanup refused,1
+__accumulate_pelt_segments,2,active program close refused,1
+__accumulate_pelt_segments,3,stale code update refused,1
+__accumulate_pelt_segments,4,stale removal preserves current version,1
+__accumulate_pelt_segments,5,timing excludes BPF statistics,1
+__accumulate_pelt_segments,6,timing counter snapshot available,1
+__accumulate_pelt_segments,7,timing counter snapshot available,1
+__accumulate_pelt_segments,8,timed workload succeeds,1
+__accumulate_pelt_segments,9,timing counters remain unchanged,1
+__accumulate_pelt_segments,10,timing counters remain unchanged,1
+__accumulate_pelt_segments,11,retirement counters enabled,1
+__accumulate_pelt_segments,12,current removal completes,1
+__accumulate_pelt_segments,13,removed program still owned,1
+__accumulate_pelt_segments,14,removed program still owned,1
+__accumulate_pelt_segments,15,native workload succeeds after removal,1
+__accumulate_pelt_segments,16,retired program count stops,1
+__accumulate_pelt_segments,17,retired program count stops,1
+__accumulate_pelt_segments,18,retired program info unavailable,1
+__accumulate_pelt_segments,19,retired descriptor closed,1
+__accumulate_pelt_segments,20,retired program info unavailable,1
+__accumulate_pelt_segments,21,retired descriptor closed,1
+is_mergeable_anon_vma,0,handoff drains preparation ownership,1
+is_mergeable_anon_vma,1,stale preparation cleanup refused,1
+is_mergeable_anon_vma,2,active program close refused,1
+is_mergeable_anon_vma,3,stale code update refused,1
+is_mergeable_anon_vma,4,stale removal preserves current version,1
+is_mergeable_anon_vma,5,timing excludes BPF statistics,1
+is_mergeable_anon_vma,6,timing counter snapshot available,1
+is_mergeable_anon_vma,7,timing counter snapshot available,1
+is_mergeable_anon_vma,8,timed workload succeeds,1
+is_mergeable_anon_vma,9,timing counters remain unchanged,1
+is_mergeable_anon_vma,10,timing counters remain unchanged,1
+is_mergeable_anon_vma,11,retirement counters enabled,1
+is_mergeable_anon_vma,12,current removal completes,1
+is_mergeable_anon_vma,13,removed program still owned,1
+is_mergeable_anon_vma,14,removed program still owned,1
+is_mergeable_anon_vma,15,native workload succeeds after removal,1
+is_mergeable_anon_vma,16,retired program count stops,1
+is_mergeable_anon_vma,17,retired program count stops,1
+is_mergeable_anon_vma,18,retired program info unavailable,1
+is_mergeable_anon_vma,19,retired descriptor closed,1
+is_mergeable_anon_vma,20,retired program info unavailable,1
+is_mergeable_anon_vma,21,retired descriptor closed,1
+vma_fs_can_writeback,0,handoff drains preparation ownership,1
+vma_fs_can_writeback,1,stale preparation cleanup refused,1
+vma_fs_can_writeback,2,active program close refused,1
+vma_fs_can_writeback,3,stale code update refused,1
+vma_fs_can_writeback,4,stale removal preserves current version,1
+vma_fs_can_writeback,5,timing excludes BPF statistics,1
+vma_fs_can_writeback,6,timing counter snapshot available,1
+vma_fs_can_writeback,7,timing counter snapshot available,1
+vma_fs_can_writeback,8,timed workload succeeds,1
+vma_fs_can_writeback,9,timing counters remain unchanged,1
+vma_fs_can_writeback,10,timing counters remain unchanged,1
+vma_fs_can_writeback,11,retirement counters enabled,1
+vma_fs_can_writeback,12,current removal completes,1
+vma_fs_can_writeback,13,removed program still owned,1
+vma_fs_can_writeback,14,removed program still owned,1
+vma_fs_can_writeback,15,native workload succeeds after removal,1
+vma_fs_can_writeback,16,retired program count stops,1
+vma_fs_can_writeback,17,retired program count stops,1
+vma_fs_can_writeback,18,retired program info unavailable,1
+vma_fs_can_writeback,19,retired descriptor closed,1
+vma_fs_can_writeback,20,retired program info unavailable,1
+vma_fs_can_writeback,21,retired descriptor closed,1
+__zone_watermark_ok,0,handoff drains preparation ownership,1
+__zone_watermark_ok,1,stale preparation cleanup refused,1
+__zone_watermark_ok,2,active program close refused,1
+__zone_watermark_ok,3,stale code update refused,1
+__zone_watermark_ok,4,stale removal preserves current version,1
+__zone_watermark_ok,5,timing excludes BPF statistics,1
+__zone_watermark_ok,6,timing counter snapshot available,1
+__zone_watermark_ok,7,timing counter snapshot available,1
+__zone_watermark_ok,8,timed workload succeeds,1
+__zone_watermark_ok,9,timing counters remain unchanged,1
+__zone_watermark_ok,10,timing counters remain unchanged,1
+__zone_watermark_ok,11,retirement counters enabled,1
+__zone_watermark_ok,12,current removal completes,1
+__zone_watermark_ok,13,removed program still owned,1
+__zone_watermark_ok,14,removed program still owned,1
+__zone_watermark_ok,15,native workload succeeds after removal,1
+__zone_watermark_ok,16,retired program count stops,1
+__zone_watermark_ok,17,retired program count stops,1
+__zone_watermark_ok,18,retired program info unavailable,1
+__zone_watermark_ok,19,retired descriptor closed,1
+__zone_watermark_ok,20,retired program info unavailable,1
+__zone_watermark_ok,21,retired descriptor closed,1
+d_op_flags,0,handoff drains preparation ownership,1
+d_op_flags,1,stale preparation cleanup refused,1
+d_op_flags,2,active program close refused,1
+d_op_flags,3,stale code update refused,1
+d_op_flags,4,stale removal preserves current version,1
+d_op_flags,5,timing excludes BPF statistics,1
+d_op_flags,6,timing counter snapshot available,1
+d_op_flags,7,timing counter snapshot available,1
+d_op_flags,8,timed workload succeeds,1
+d_op_flags,9,timing counters remain unchanged,1
+d_op_flags,10,timing counters remain unchanged,1
+d_op_flags,11,retirement counters enabled,1
+d_op_flags,12,current removal completes,1
+d_op_flags,13,removed program still owned,1
+d_op_flags,14,removed program still owned,1
+d_op_flags,15,native workload succeeds after removal,1
+d_op_flags,16,retired program count stops,1
+d_op_flags,17,retired program count stops,1
+d_op_flags,18,retired program info unavailable,1
+d_op_flags,19,retired descriptor closed,1
+d_op_flags,20,retired program info unavailable,1
+d_op_flags,21,retired descriptor closed,1
+inode_just_drop,0,handoff drains preparation ownership,1
+inode_just_drop,1,stale preparation cleanup refused,1
+inode_just_drop,2,active program close refused,1
+inode_just_drop,3,stale code update refused,1
+inode_just_drop,4,stale removal preserves current version,1
+inode_just_drop,5,timing excludes BPF statistics,1
+inode_just_drop,6,timing counter snapshot available,1
+inode_just_drop,7,timing counter snapshot available,1
+inode_just_drop,8,timed workload succeeds,1
+inode_just_drop,9,timing counters remain unchanged,1
+inode_just_drop,10,timing counters remain unchanged,1
+inode_just_drop,11,retirement counters enabled,1
+inode_just_drop,12,current removal completes,1
+inode_just_drop,13,removed program still owned,1
+inode_just_drop,14,removed program still owned,1
+inode_just_drop,15,native workload succeeds after removal,1
+inode_just_drop,16,retired program count stops,1
+inode_just_drop,17,retired program count stops,1
+inode_just_drop,18,retired program info unavailable,1
+inode_just_drop,19,retired descriptor closed,1
+inode_just_drop,20,retired program info unavailable,1
+inode_just_drop,21,retired descriptor closed,1
+pid_delete_dentry,0,handoff drains preparation ownership,1
+pid_delete_dentry,1,stale preparation cleanup refused,1
+pid_delete_dentry,2,active program close refused,1
+pid_delete_dentry,3,stale code update refused,1
+pid_delete_dentry,4,stale removal preserves current version,1
+pid_delete_dentry,5,timing excludes BPF statistics,1
+pid_delete_dentry,6,timing counter snapshot available,1
+pid_delete_dentry,7,timing counter snapshot available,1
+pid_delete_dentry,8,timed workload succeeds,1
+pid_delete_dentry,9,timing counters remain unchanged,1
+pid_delete_dentry,10,timing counters remain unchanged,1
+pid_delete_dentry,11,retirement counters enabled,1
+pid_delete_dentry,12,current removal completes,1
+pid_delete_dentry,13,removed program still owned,1
+pid_delete_dentry,14,removed program still owned,1
+pid_delete_dentry,15,native workload succeeds after removal,1
+pid_delete_dentry,16,retired program count stops,1
+pid_delete_dentry,17,retired program count stops,1
+pid_delete_dentry,18,retired program info unavailable,1
+pid_delete_dentry,19,retired descriptor closed,1
+pid_delete_dentry,20,retired program info unavailable,1
+pid_delete_dentry,21,retired descriptor closed,1
+tracefs_d_revalidate,0,handoff drains preparation ownership,1
+tracefs_d_revalidate,1,stale preparation cleanup refused,1
+tracefs_d_revalidate,2,active program close refused,1
+tracefs_d_revalidate,3,stale code update refused,1
+tracefs_d_revalidate,4,stale removal preserves current version,1
+tracefs_d_revalidate,5,timing excludes BPF statistics,1
+tracefs_d_revalidate,6,timing counter snapshot available,1
+tracefs_d_revalidate,7,timing counter snapshot available,1
+tracefs_d_revalidate,8,timed workload succeeds,1
+tracefs_d_revalidate,9,timing counters remain unchanged,1
+tracefs_d_revalidate,10,timing counters remain unchanged,1
+tracefs_d_revalidate,11,retirement counters enabled,1
+tracefs_d_revalidate,12,current removal completes,1
+tracefs_d_revalidate,13,removed program still owned,1
+tracefs_d_revalidate,14,removed program still owned,1
+tracefs_d_revalidate,15,native workload succeeds after removal,1
+tracefs_d_revalidate,16,retired program count stops,1
+tracefs_d_revalidate,17,retired program count stops,1
+tracefs_d_revalidate,18,retired program info unavailable,1
+tracefs_d_revalidate,19,retired descriptor closed,1
+tracefs_d_revalidate,20,retired program info unavailable,1
+tracefs_d_revalidate,21,retired descriptor closed,1
+_find_last_bit,0,handoff drains preparation ownership,1
+_find_last_bit,1,stale preparation cleanup refused,1
+io_serial_in,0,handoff drains preparation ownership,1
+io_serial_in,1,stale preparation cleanup refused,1
+io_serial_in,2,active program close refused,1
+io_serial_in,3,stale code update refused,1
+io_serial_in,4,stale removal preserves current version,1
+io_serial_in,5,timing excludes BPF statistics,1
+io_serial_in,6,timing counter snapshot available,1
+io_serial_in,7,timing counter snapshot available,1
+io_serial_in,8,timed workload succeeds,1
+io_serial_in,9,timing counters remain unchanged,1
+io_serial_in,10,timing counters remain unchanged,1
+io_serial_in,11,retirement counters enabled,1
+io_serial_in,12,current removal completes,1
+io_serial_in,13,removed program still owned,1
+io_serial_in,14,removed program still owned,1
+io_serial_in,15,native workload succeeds after removal,1
+io_serial_in,16,retired program count stops,1
+io_serial_in,17,retired program count stops,1
+io_serial_in,18,retired program info unavailable,1
+io_serial_in,19,retired descriptor closed,1
+io_serial_in,20,retired program info unavailable,1
+io_serial_in,21,retired descriptor closed,1
+io_serial_out,0,handoff drains preparation ownership,1
+io_serial_out,1,stale preparation cleanup refused,1
+io_serial_out,2,active program close refused,1
+io_serial_out,3,stale code update refused,1
+io_serial_out,4,stale removal preserves current version,1
+io_serial_out,5,timing excludes BPF statistics,1
+io_serial_out,6,timing counter snapshot available,1
+io_serial_out,7,timing counter snapshot available,1
+io_serial_out,8,timed workload succeeds,1
+io_serial_out,9,timing counters remain unchanged,1
+io_serial_out,10,timing counters remain unchanged,1
+io_serial_out,11,retirement counters enabled,1
+io_serial_out,12,current removal completes,1
+io_serial_out,13,removed program still owned,1
+io_serial_out,14,removed program still owned,1
+io_serial_out,15,native workload succeeds after removal,1
+io_serial_out,16,retired program count stops,1
+io_serial_out,17,retired program count stops,1
+io_serial_out,18,retired program info unavailable,1
+io_serial_out,19,retired descriptor closed,1
+io_serial_out,20,retired program info unavailable,1
+io_serial_out,21,retired descriptor closed,1
+i8042_wait_write,0,handoff drains preparation ownership,1
+i8042_wait_write,1,stale preparation cleanup refused,1
+i8042_wait_write,2,active program close refused,1
+i8042_wait_write,3,stale code update refused,1
+i8042_wait_write,4,stale removal preserves current version,1
+i8042_wait_write,5,timing excludes BPF statistics,1
+i8042_wait_write,6,timing counter snapshot available,1
+i8042_wait_write,7,timing counter snapshot available,1
+i8042_wait_write,8,timed workload succeeds,1
+i8042_wait_write,9,timing counters remain unchanged,1
+i8042_wait_write,10,timing counters remain unchanged,1
+i8042_wait_write,11,retirement counters enabled,1
+i8042_wait_write,12,current removal completes,1
+i8042_wait_write,13,removed program still owned,1
+i8042_wait_write,14,removed program still owned,1
+i8042_wait_write,15,native workload succeeds after removal,1
+i8042_wait_write,16,retired program count stops,1
+i8042_wait_write,17,retired program count stops,1
+i8042_wait_write,18,retired program info unavailable,1
+i8042_wait_write,19,retired descriptor closed,1
+i8042_wait_write,20,retired program info unavailable,1
+i8042_wait_write,21,retired descriptor closed,1
+__probestub_sched_waking,0,handoff drains preparation ownership,1
+__probestub_sched_waking,1,stale preparation cleanup refused,1
+__probestub_sched_waking,2,active program close refused,1
+__probestub_sched_waking,3,stale code update refused,1
+__probestub_sched_waking,4,stale removal preserves current version,1
+__probestub_sched_waking,5,timing excludes BPF statistics,1
+__probestub_sched_waking,6,timing counter snapshot available,1
+__probestub_sched_waking,7,timing counter snapshot available,1
+__probestub_sched_waking,8,timed workload succeeds,1
+__probestub_sched_waking,9,timing counters remain unchanged,1
+__probestub_sched_waking,10,timing counters remain unchanged,1
+__probestub_sched_waking,11,retirement counters enabled,1
+__probestub_sched_waking,12,current removal completes,1
+__probestub_sched_waking,13,removed program still owned,1
+__probestub_sched_waking,14,removed program still owned,1
+__probestub_sched_waking,15,native workload succeeds after removal,1
+__probestub_sched_waking,16,retired program count stops,1
+__probestub_sched_waking,17,retired program count stops,1
+__probestub_sched_waking,18,retired program info unavailable,1
+__probestub_sched_waking,19,retired descriptor closed,1
+__probestub_sched_waking,20,retired program info unavailable,1
+__probestub_sched_waking,21,retired descriptor closed,1
+__probestub_sched_wakeup_new,0,handoff drains preparation ownership,1
+__probestub_sched_wakeup_new,1,stale preparation cleanup refused,1
+__probestub_sched_wakeup_new,2,active program close refused,1
+__probestub_sched_wakeup_new,3,stale code update refused,1
+__probestub_sched_wakeup_new,4,stale removal preserves current version,1
+__probestub_sched_wakeup_new,5,timing excludes BPF statistics,1
+__probestub_sched_wakeup_new,6,timing counter snapshot available,1
+__probestub_sched_wakeup_new,7,timing counter snapshot available,1
+__probestub_sched_wakeup_new,8,timed workload succeeds,1
+__probestub_sched_wakeup_new,9,timing counters remain unchanged,1
+__probestub_sched_wakeup_new,10,timing counters remain unchanged,1
+__probestub_sched_wakeup_new,11,retirement counters enabled,1
+__probestub_sched_wakeup_new,12,current removal completes,1
+__probestub_sched_wakeup_new,13,removed program still owned,1
+__probestub_sched_wakeup_new,14,removed program still owned,1
+__probestub_sched_wakeup_new,15,native workload succeeds after removal,1
+__probestub_sched_wakeup_new,16,retired program count stops,1
+__probestub_sched_wakeup_new,17,retired program count stops,1
+__probestub_sched_wakeup_new,18,retired program info unavailable,1
+__probestub_sched_wakeup_new,19,retired descriptor closed,1
+__probestub_sched_wakeup_new,20,retired program info unavailable,1
+__probestub_sched_wakeup_new,21,retired descriptor closed,1
+__probestub_sched_wakeup,0,handoff drains preparation ownership,1
+__probestub_sched_wakeup,1,stale preparation cleanup refused,1
+__probestub_sched_wakeup,2,active program close refused,1
+__probestub_sched_wakeup,3,stale code update refused,1
+__probestub_sched_wakeup,4,stale removal preserves current version,1
+__probestub_sched_wakeup,5,timing excludes BPF statistics,1
+__probestub_sched_wakeup,6,timing counter snapshot available,1
+__probestub_sched_wakeup,7,timing counter snapshot available,1
+__probestub_sched_wakeup,8,timed workload succeeds,1
+__probestub_sched_wakeup,9,timing counters remain unchanged,1
+__probestub_sched_wakeup,10,timing counters remain unchanged,1
+__probestub_sched_wakeup,11,retirement counters enabled,1
+__probestub_sched_wakeup,12,current removal completes,1
+__probestub_sched_wakeup,13,removed program still owned,1
+__probestub_sched_wakeup,14,removed program still owned,1
+__probestub_sched_wakeup,15,native workload succeeds after removal,1
+__probestub_sched_wakeup,16,retired program count stops,1
+__probestub_sched_wakeup,17,retired program count stops,1
+__probestub_sched_wakeup,18,retired program info unavailable,1
+__probestub_sched_wakeup,19,retired descriptor closed,1
+__probestub_sched_wakeup,20,retired program info unavailable,1
+__probestub_sched_wakeup,21,retired descriptor closed,1
+__probestub_sched_wake_idle_without_ipi,0,handoff drains preparation ownership,1
+__probestub_sched_wake_idle_without_ipi,1,stale preparation cleanup refused,1
+__probestub_sched_wake_idle_without_ipi,2,active program close refused,1
+__probestub_sched_wake_idle_without_ipi,3,stale code update refused,1
+__probestub_sched_wake_idle_without_ipi,4,stale removal preserves current version,1
+__probestub_sched_wake_idle_without_ipi,5,timing excludes BPF statistics,1
+__probestub_sched_wake_idle_without_ipi,6,timing counter snapshot available,1
+__probestub_sched_wake_idle_without_ipi,7,timing counter snapshot available,1
+__probestub_sched_wake_idle_without_ipi,8,timed workload succeeds,1
+__probestub_sched_wake_idle_without_ipi,9,timing counters remain unchanged,1
+__probestub_sched_wake_idle_without_ipi,10,timing counters remain unchanged,1
+__probestub_sched_wake_idle_without_ipi,11,retirement counters enabled,1
+__probestub_sched_wake_idle_without_ipi,12,current removal completes,1
+__probestub_sched_wake_idle_without_ipi,13,removed program still owned,1
+__probestub_sched_wake_idle_without_ipi,14,removed program still owned,1
+__probestub_sched_wake_idle_without_ipi,15,native workload succeeds after removal,1
+__probestub_sched_wake_idle_without_ipi,16,retired program count stops,1
+__probestub_sched_wake_idle_without_ipi,17,retired program count stops,1
+__probestub_sched_wake_idle_without_ipi,18,retired program info unavailable,1
+__probestub_sched_wake_idle_without_ipi,19,retired descriptor closed,1
+__probestub_sched_wake_idle_without_ipi,20,retired program info unavailable,1
+__probestub_sched_wake_idle_without_ipi,21,retired descriptor closed,1
+__probestub_sched_wait_task,0,handoff drains preparation ownership,1
+__probestub_sched_wait_task,1,stale preparation cleanup refused,1
+__probestub_sched_wait_task,2,active program close refused,1
+__probestub_sched_wait_task,3,stale code update refused,1
+__probestub_sched_wait_task,4,stale removal preserves current version,1
+__probestub_sched_wait_task,5,timing excludes BPF statistics,1
+__probestub_sched_wait_task,6,timing counter snapshot available,1
+__probestub_sched_wait_task,7,timing counter snapshot available,1
+__probestub_sched_wait_task,8,timed workload succeeds,1
+__probestub_sched_wait_task,9,timing counters remain unchanged,1
+__probestub_sched_wait_task,10,timing counters remain unchanged,1
+__probestub_sched_wait_task,11,retirement counters enabled,1
+__probestub_sched_wait_task,12,current removal completes,1
+__probestub_sched_wait_task,13,removed program still owned,1
+__probestub_sched_wait_task,14,removed program still owned,1
+__probestub_sched_wait_task,15,native workload succeeds after removal,1
+__probestub_sched_wait_task,16,retired program count stops,1
+__probestub_sched_wait_task,17,retired program count stops,1
+__probestub_sched_wait_task,18,retired program info unavailable,1
+__probestub_sched_wait_task,19,retired descriptor closed,1
+__probestub_sched_wait_task,20,retired program info unavailable,1
+__probestub_sched_wait_task,21,retired descriptor closed,1
+__probestub_sched_util_est_se_tp,0,handoff drains preparation ownership,1
+__probestub_sched_util_est_se_tp,1,stale preparation cleanup refused,1
+__probestub_sched_util_est_se_tp,2,active program close refused,1
+__probestub_sched_util_est_se_tp,3,stale code update refused,1
+__probestub_sched_util_est_se_tp,4,stale removal preserves current version,1
+__probestub_sched_util_est_se_tp,5,timing excludes BPF statistics,1
+__probestub_sched_util_est_se_tp,6,timing counter snapshot available,1
+__probestub_sched_util_est_se_tp,7,timing counter snapshot available,1
+__probestub_sched_util_est_se_tp,8,timed workload succeeds,1
+__probestub_sched_util_est_se_tp,9,timing counters remain unchanged,1
+__probestub_sched_util_est_se_tp,10,timing counters remain unchanged,1
+__probestub_sched_util_est_se_tp,11,retirement counters enabled,1
+__probestub_sched_util_est_se_tp,12,current removal completes,1
+__probestub_sched_util_est_se_tp,13,removed program still owned,1
+__probestub_sched_util_est_se_tp,14,removed program still owned,1
+__probestub_sched_util_est_se_tp,15,native workload succeeds after removal,1
+__probestub_sched_util_est_se_tp,16,retired program count stops,1
+__probestub_sched_util_est_se_tp,17,retired program count stops,1
+__probestub_sched_util_est_se_tp,18,retired program info unavailable,1
+__probestub_sched_util_est_se_tp,19,retired descriptor closed,1
+__probestub_sched_util_est_se_tp,20,retired program info unavailable,1
+__probestub_sched_util_est_se_tp,21,retired descriptor closed,1
+__probestub_sched_util_est_cfs_tp,0,handoff drains preparation ownership,1
+__probestub_sched_util_est_cfs_tp,1,stale preparation cleanup refused,1
+__probestub_sched_util_est_cfs_tp,2,active program close refused,1
+__probestub_sched_util_est_cfs_tp,3,stale code update refused,1
+__probestub_sched_util_est_cfs_tp,4,stale removal preserves current version,1
+__probestub_sched_util_est_cfs_tp,5,timing excludes BPF statistics,1
+__probestub_sched_util_est_cfs_tp,6,timing counter snapshot available,1
+__probestub_sched_util_est_cfs_tp,7,timing counter snapshot available,1
+__probestub_sched_util_est_cfs_tp,8,timed workload succeeds,1
+__probestub_sched_util_est_cfs_tp,9,timing counters remain unchanged,1
+__probestub_sched_util_est_cfs_tp,10,timing counters remain unchanged,1
+__probestub_sched_util_est_cfs_tp,11,retirement counters enabled,1
+__probestub_sched_util_est_cfs_tp,12,current removal completes,1
+__probestub_sched_util_est_cfs_tp,13,removed program still owned,1
+__probestub_sched_util_est_cfs_tp,14,removed program still owned,1
+__probestub_sched_util_est_cfs_tp,15,native workload succeeds after removal,1
+__probestub_sched_util_est_cfs_tp,16,retired program count stops,1
+__probestub_sched_util_est_cfs_tp,17,retired program count stops,1
+__probestub_sched_util_est_cfs_tp,18,retired program info unavailable,1
+__probestub_sched_util_est_cfs_tp,19,retired descriptor closed,1
+__probestub_sched_util_est_cfs_tp,20,retired program info unavailable,1
+__probestub_sched_util_est_cfs_tp,21,retired descriptor closed,1
+__probestub_sched_update_nr_running_tp,0,handoff drains preparation ownership,1
+__probestub_sched_update_nr_running_tp,1,stale preparation cleanup refused,1
+__probestub_sched_update_nr_running_tp,2,active program close refused,1
+__probestub_sched_update_nr_running_tp,3,stale code update refused,1
+__probestub_sched_update_nr_running_tp,4,stale removal preserves current version,1
+__probestub_sched_update_nr_running_tp,5,timing excludes BPF statistics,1
+__probestub_sched_update_nr_running_tp,6,timing counter snapshot available,1
+__probestub_sched_update_nr_running_tp,7,timing counter snapshot available,1
+__probestub_sched_update_nr_running_tp,8,timed workload succeeds,1
+__probestub_sched_update_nr_running_tp,9,timing counters remain unchanged,1
+__probestub_sched_update_nr_running_tp,10,timing counters remain unchanged,1
+__probestub_sched_update_nr_running_tp,11,retirement counters enabled,1
+__probestub_sched_update_nr_running_tp,12,current removal completes,1
+__probestub_sched_update_nr_running_tp,13,removed program still owned,1
+__probestub_sched_update_nr_running_tp,14,removed program still owned,1
+__probestub_sched_update_nr_running_tp,15,native workload succeeds after removal,1
+__probestub_sched_update_nr_running_tp,16,retired program count stops,1
+__probestub_sched_update_nr_running_tp,17,retired program count stops,1
+__probestub_sched_update_nr_running_tp,18,retired program info unavailable,1
+__probestub_sched_update_nr_running_tp,19,retired descriptor closed,1
+__probestub_sched_update_nr_running_tp,20,retired program info unavailable,1
+__probestub_sched_update_nr_running_tp,21,retired descriptor closed,1
+__probestub_sched_switch,0,handoff drains preparation ownership,1
+__probestub_sched_switch,1,stale preparation cleanup refused,1
+__probestub_sched_switch,2,active program close refused,1
+__probestub_sched_switch,3,stale code update refused,1
+__probestub_sched_switch,4,stale removal preserves current version,1
+__probestub_sched_switch,5,timing excludes BPF statistics,1
+__probestub_sched_switch,6,timing counter snapshot available,1
+__probestub_sched_switch,7,timing counter snapshot available,1
+__probestub_sched_switch,8,timed workload succeeds,1
+__probestub_sched_switch,9,timing counters remain unchanged,1
+__probestub_sched_switch,10,timing counters remain unchanged,1
+__probestub_sched_switch,11,retirement counters enabled,1
+__probestub_sched_switch,12,current removal completes,1
+__probestub_sched_switch,13,removed program still owned,1
+__probestub_sched_switch,14,removed program still owned,1
+__probestub_sched_switch,15,native workload succeeds after removal,1
+__probestub_sched_switch,16,retired program count stops,1
+__probestub_sched_switch,17,retired program count stops,1
+__probestub_sched_switch,18,retired program info unavailable,1
+__probestub_sched_switch,19,retired descriptor closed,1
+__probestub_sched_switch,20,retired program info unavailable,1
+__probestub_sched_switch,21,retired descriptor closed,1
+__probestub_sched_stat_runtime,0,handoff drains preparation ownership,1
+__probestub_sched_stat_runtime,1,stale preparation cleanup refused,1
+__probestub_sched_stat_runtime,2,active program close refused,1
+__probestub_sched_stat_runtime,3,stale code update refused,1
+__probestub_sched_stat_runtime,4,stale removal preserves current version,1
+__probestub_sched_stat_runtime,5,timing excludes BPF statistics,1
+__probestub_sched_stat_runtime,6,timing counter snapshot available,1
+__probestub_sched_stat_runtime,7,timing counter snapshot available,1
+__probestub_sched_stat_runtime,8,timed workload succeeds,1
+__probestub_sched_stat_runtime,9,timing counters remain unchanged,1
+__probestub_sched_stat_runtime,10,timing counters remain unchanged,1
+__probestub_sched_stat_runtime,11,retirement counters enabled,1
+__probestub_sched_stat_runtime,12,current removal completes,1
+__probestub_sched_stat_runtime,13,removed program still owned,1
+__probestub_sched_stat_runtime,14,removed program still owned,1
+__probestub_sched_stat_runtime,15,native workload succeeds after removal,1
+__probestub_sched_stat_runtime,16,retired program count stops,1
+__probestub_sched_stat_runtime,17,retired program count stops,1
+__probestub_sched_stat_runtime,18,retired program info unavailable,1
+__probestub_sched_stat_runtime,19,retired descriptor closed,1
+__probestub_sched_stat_runtime,20,retired program info unavailable,1
+__probestub_sched_stat_runtime,21,retired descriptor closed,1
+__probestub_sched_set_state_tp,0,handoff drains preparation ownership,1
+__probestub_sched_set_state_tp,1,stale preparation cleanup refused,1
+__probestub_sched_set_state_tp,2,active program close refused,1
+__probestub_sched_set_state_tp,3,stale code update refused,1
+__probestub_sched_set_state_tp,4,stale removal preserves current version,1
+__probestub_sched_set_state_tp,5,timing excludes BPF statistics,1
+__probestub_sched_set_state_tp,6,timing counter snapshot available,1
+__probestub_sched_set_state_tp,7,timing counter snapshot available,1
+__probestub_sched_set_state_tp,8,timed workload succeeds,1
+__probestub_sched_set_state_tp,9,timing counters remain unchanged,1
+__probestub_sched_set_state_tp,10,timing counters remain unchanged,1
+__probestub_sched_set_state_tp,11,retirement counters enabled,1
+__probestub_sched_set_state_tp,12,current removal completes,1
+__probestub_sched_set_state_tp,13,removed program still owned,1
+__probestub_sched_set_state_tp,14,removed program still owned,1
+__probestub_sched_set_state_tp,15,native workload succeeds after removal,1
+__probestub_sched_set_state_tp,16,retired program count stops,1
+__probestub_sched_set_state_tp,17,retired program count stops,1
+__probestub_sched_set_state_tp,18,retired program info unavailable,1
+__probestub_sched_set_state_tp,19,retired descriptor closed,1
+__probestub_sched_set_state_tp,20,retired program info unavailable,1
+__probestub_sched_set_state_tp,21,retired descriptor closed,1
+__probestub_sched_set_need_resched_tp,0,handoff drains preparation ownership,1
+__probestub_sched_set_need_resched_tp,1,stale preparation cleanup refused,1
+__probestub_sched_set_need_resched_tp,2,active program close refused,1
+__probestub_sched_set_need_resched_tp,3,stale code update refused,1
+__probestub_sched_set_need_resched_tp,4,stale removal preserves current version,1
+__probestub_sched_set_need_resched_tp,5,timing excludes BPF statistics,1
+__probestub_sched_set_need_resched_tp,6,timing counter snapshot available,1
+__probestub_sched_set_need_resched_tp,7,timing counter snapshot available,1
+__probestub_sched_set_need_resched_tp,8,timed workload succeeds,1
+__probestub_sched_set_need_resched_tp,9,timing counters remain unchanged,1
+__probestub_sched_set_need_resched_tp,10,timing counters remain unchanged,1
+__probestub_sched_set_need_resched_tp,11,retirement counters enabled,1
+__probestub_sched_set_need_resched_tp,12,current removal completes,1
+__probestub_sched_set_need_resched_tp,13,removed program still owned,1
+__probestub_sched_set_need_resched_tp,14,removed program still owned,1
+__probestub_sched_set_need_resched_tp,15,native workload succeeds after removal,1
+__probestub_sched_set_need_resched_tp,16,retired program count stops,1
+__probestub_sched_set_need_resched_tp,17,retired program count stops,1
+__probestub_sched_set_need_resched_tp,18,retired program info unavailable,1
+__probestub_sched_set_need_resched_tp,19,retired descriptor closed,1
+__probestub_sched_set_need_resched_tp,20,retired program info unavailable,1
+__probestub_sched_set_need_resched_tp,21,retired descriptor closed,1
+__probestub_sched_process_wait,0,handoff drains preparation ownership,1
+__probestub_sched_process_wait,1,stale preparation cleanup refused,1
+__probestub_sched_process_wait,2,active program close refused,1
+__probestub_sched_process_wait,3,stale code update refused,1
+__probestub_sched_process_wait,4,stale removal preserves current version,1
+__probestub_sched_process_wait,5,timing excludes BPF statistics,1
+__probestub_sched_process_wait,6,timing counter snapshot available,1
+__probestub_sched_process_wait,7,timing counter snapshot available,1
+__probestub_sched_process_wait,8,timed workload succeeds,1
+__probestub_sched_process_wait,9,timing counters remain unchanged,1
+__probestub_sched_process_wait,10,timing counters remain unchanged,1
+__probestub_sched_process_wait,11,retirement counters enabled,1
+__probestub_sched_process_wait,12,current removal completes,1
+__probestub_sched_process_wait,13,removed program still owned,1
+__probestub_sched_process_wait,14,removed program still owned,1
+__probestub_sched_process_wait,15,native workload succeeds after removal,1
+__probestub_sched_process_wait,16,retired program count stops,1
+__probestub_sched_process_wait,17,retired program count stops,1
+__probestub_sched_process_wait,18,retired program info unavailable,1
+__probestub_sched_process_wait,19,retired descriptor closed,1
+__probestub_sched_process_wait,20,retired program info unavailable,1
+__probestub_sched_process_wait,21,retired descriptor closed,1
+__probestub_sched_process_free,0,handoff drains preparation ownership,1
+__probestub_sched_process_free,1,stale preparation cleanup refused,1
+__probestub_sched_process_free,2,active program close refused,1
+__probestub_sched_process_free,3,stale code update refused,1
+__probestub_sched_process_free,4,stale removal preserves current version,1
+__probestub_sched_process_free,5,timing excludes BPF statistics,1
+__probestub_sched_process_free,6,timing counter snapshot available,1
+__probestub_sched_process_free,7,timing counter snapshot available,1
+__probestub_sched_process_free,8,timed workload succeeds,1
+__probestub_sched_process_free,9,timing counters remain unchanged,1
+__probestub_sched_process_free,10,timing counters remain unchanged,1
+__probestub_sched_process_free,11,retirement counters enabled,1
+__probestub_sched_process_free,12,current removal completes,1
+__probestub_sched_process_free,13,removed program still owned,1
+__probestub_sched_process_free,14,removed program still owned,1
+__probestub_sched_process_free,15,native workload succeeds after removal,1
+__probestub_sched_process_free,16,retired program count stops,1
+__probestub_sched_process_free,17,retired program count stops,1
+__probestub_sched_process_free,18,retired program info unavailable,1
+__probestub_sched_process_free,19,retired descriptor closed,1
+__probestub_sched_process_free,20,retired program info unavailable,1
+__probestub_sched_process_free,21,retired descriptor closed,1
+__probestub_sched_process_fork,0,handoff drains preparation ownership,1
+__probestub_sched_process_fork,1,stale preparation cleanup refused,1
+__probestub_sched_process_fork,2,active program close refused,1
+__probestub_sched_process_fork,3,stale code update refused,1
+__probestub_sched_process_fork,4,stale removal preserves current version,1
+__probestub_sched_process_fork,5,timing excludes BPF statistics,1
+__probestub_sched_process_fork,6,timing counter snapshot available,1
+__probestub_sched_process_fork,7,timing counter snapshot available,1
+__probestub_sched_process_fork,8,timed workload succeeds,1
+__probestub_sched_process_fork,9,timing counters remain unchanged,1
+__probestub_sched_process_fork,10,timing counters remain unchanged,1
+__probestub_sched_process_fork,11,retirement counters enabled,1
+__probestub_sched_process_fork,12,current removal completes,1
+__probestub_sched_process_fork,13,removed program still owned,1
+__probestub_sched_process_fork,14,removed program still owned,1
+__probestub_sched_process_fork,15,native workload succeeds after removal,1
+__probestub_sched_process_fork,16,retired program count stops,1
+__probestub_sched_process_fork,17,retired program count stops,1
+__probestub_sched_process_fork,18,retired program info unavailable,1
+__probestub_sched_process_fork,19,retired descriptor closed,1
+__probestub_sched_process_fork,20,retired program info unavailable,1
+__probestub_sched_process_fork,21,retired descriptor closed,1
+__probestub_sched_process_exit,0,handoff drains preparation ownership,1
+__probestub_sched_process_exit,1,stale preparation cleanup refused,1
+__probestub_sched_process_exit,2,active program close refused,1
+__probestub_sched_process_exit,3,stale code update refused,1
+__probestub_sched_process_exit,4,stale removal preserves current version,1
+__probestub_sched_process_exit,5,timing excludes BPF statistics,1
+__probestub_sched_process_exit,6,timing counter snapshot available,1
+__probestub_sched_process_exit,7,timing counter snapshot available,1
+__probestub_sched_process_exit,8,timed workload succeeds,1
+__probestub_sched_process_exit,9,timing counters remain unchanged,1
+__probestub_sched_process_exit,10,timing counters remain unchanged,1
+__probestub_sched_process_exit,11,retirement counters enabled,1
+__probestub_sched_process_exit,12,current removal completes,1
+__probestub_sched_process_exit,13,removed program still owned,1
+__probestub_sched_process_exit,14,removed program still owned,1
+__probestub_sched_process_exit,15,native workload succeeds after removal,1
+__probestub_sched_process_exit,16,retired program count stops,1
+__probestub_sched_process_exit,17,retired program count stops,1
+__probestub_sched_process_exit,18,retired program info unavailable,1
+__probestub_sched_process_exit,19,retired descriptor closed,1
+__probestub_sched_process_exit,20,retired program info unavailable,1
+__probestub_sched_process_exit,21,retired descriptor closed,1
+__probestub_sched_process_exec,0,handoff drains preparation ownership,1
+__probestub_sched_process_exec,1,stale preparation cleanup refused,1
+__probestub_sched_process_exec,2,active program close refused,1
+__probestub_sched_process_exec,3,stale code update refused,1
+__probestub_sched_process_exec,4,stale removal preserves current version,1
+__probestub_sched_process_exec,5,timing excludes BPF statistics,1
+__probestub_sched_process_exec,6,timing counter snapshot available,1
+__probestub_sched_process_exec,7,timing counter snapshot available,1
+__probestub_sched_process_exec,8,timed workload succeeds,1
+__probestub_sched_process_exec,9,timing counters remain unchanged,1
+__probestub_sched_process_exec,10,timing counters remain unchanged,1
+__probestub_sched_process_exec,11,retirement counters enabled,1
+__probestub_sched_process_exec,12,current removal completes,1
+__probestub_sched_process_exec,13,removed program still owned,1
+__probestub_sched_process_exec,14,removed program still owned,1
+__probestub_sched_process_exec,15,native workload succeeds after removal,1
+__probestub_sched_process_exec,16,retired program count stops,1
+__probestub_sched_process_exec,17,retired program count stops,1
+__probestub_sched_process_exec,18,retired program info unavailable,1
+__probestub_sched_process_exec,19,retired descriptor closed,1
+__probestub_sched_process_exec,20,retired program info unavailable,1
+__probestub_sched_process_exec,21,retired descriptor closed,1
+__probestub_sched_prepare_exec,0,handoff drains preparation ownership,1
+__probestub_sched_prepare_exec,1,stale preparation cleanup refused,1
+__probestub_sched_prepare_exec,2,active program close refused,1
+__probestub_sched_prepare_exec,3,stale code update refused,1
+__probestub_sched_prepare_exec,4,stale removal preserves current version,1
+__probestub_sched_prepare_exec,5,timing excludes BPF statistics,1
+__probestub_sched_prepare_exec,6,timing counter snapshot available,1
+__probestub_sched_prepare_exec,7,timing counter snapshot available,1
+__probestub_sched_prepare_exec,8,timed workload succeeds,1
+__probestub_sched_prepare_exec,9,timing counters remain unchanged,1
+__probestub_sched_prepare_exec,10,timing counters remain unchanged,1
+__probestub_sched_prepare_exec,11,retirement counters enabled,1
+__probestub_sched_prepare_exec,12,current removal completes,1
+__probestub_sched_prepare_exec,13,removed program still owned,1
+__probestub_sched_prepare_exec,14,removed program still owned,1
+__probestub_sched_prepare_exec,15,native workload succeeds after removal,1
+__probestub_sched_prepare_exec,16,retired program count stops,1
+__probestub_sched_prepare_exec,17,retired program count stops,1
+__probestub_sched_prepare_exec,18,retired program info unavailable,1
+__probestub_sched_prepare_exec,19,retired descriptor closed,1
+__probestub_sched_prepare_exec,20,retired program info unavailable,1
+__probestub_sched_prepare_exec,21,retired descriptor closed,1
+__probestub_sched_pi_setprio,0,handoff drains preparation ownership,1
+__probestub_sched_pi_setprio,1,stale preparation cleanup refused,1
+__probestub_sched_pi_setprio,2,active program close refused,1
+__probestub_sched_pi_setprio,3,stale code update refused,1
+__probestub_sched_pi_setprio,4,stale removal preserves current version,1
+__probestub_sched_pi_setprio,5,timing excludes BPF statistics,1
+__probestub_sched_pi_setprio,6,timing counter snapshot available,1
+__probestub_sched_pi_setprio,7,timing counter snapshot available,1
+__probestub_sched_pi_setprio,8,timed workload succeeds,1
+__probestub_sched_pi_setprio,9,timing counters remain unchanged,1
+__probestub_sched_pi_setprio,10,timing counters remain unchanged,1
+__probestub_sched_pi_setprio,11,retirement counters enabled,1
+__probestub_sched_pi_setprio,12,current removal completes,1
+__probestub_sched_pi_setprio,13,removed program still owned,1
+__probestub_sched_pi_setprio,14,removed program still owned,1
+__probestub_sched_pi_setprio,15,native workload succeeds after removal,1
+__probestub_sched_pi_setprio,16,retired program count stops,1
+__probestub_sched_pi_setprio,17,retired program count stops,1
+__probestub_sched_pi_setprio,18,retired program info unavailable,1
+__probestub_sched_pi_setprio,19,retired descriptor closed,1
+__probestub_sched_pi_setprio,20,retired program info unavailable,1
+__probestub_sched_pi_setprio,21,retired descriptor closed,1
+__probestub_sched_overutilized_tp,0,handoff drains preparation ownership,1
+__probestub_sched_overutilized_tp,1,stale preparation cleanup refused,1
+__probestub_sched_overutilized_tp,2,active program close refused,1
+__probestub_sched_overutilized_tp,3,stale code update refused,1
+__probestub_sched_overutilized_tp,4,stale removal preserves current version,1
+__probestub_sched_overutilized_tp,5,timing excludes BPF statistics,1
+__probestub_sched_overutilized_tp,6,timing counter snapshot available,1
+__probestub_sched_overutilized_tp,7,timing counter snapshot available,1
+__probestub_sched_overutilized_tp,8,timed workload succeeds,1
+__probestub_sched_overutilized_tp,9,timing counters remain unchanged,1
+__probestub_sched_overutilized_tp,10,timing counters remain unchanged,1
+__probestub_sched_overutilized_tp,11,retirement counters enabled,1
+__probestub_sched_overutilized_tp,12,current removal completes,1
+__probestub_sched_overutilized_tp,13,removed program still owned,1
+__probestub_sched_overutilized_tp,14,removed program still owned,1
+__probestub_sched_overutilized_tp,15,native workload succeeds after removal,1
+__probestub_sched_overutilized_tp,16,retired program count stops,1
+__probestub_sched_overutilized_tp,17,retired program count stops,1
+__probestub_sched_overutilized_tp,18,retired program info unavailable,1
+__probestub_sched_overutilized_tp,19,retired descriptor closed,1
+__probestub_sched_overutilized_tp,20,retired program info unavailable,1
+__probestub_sched_overutilized_tp,21,retired descriptor closed,1
+__probestub_sched_migrate_task,0,handoff drains preparation ownership,1
+__probestub_sched_migrate_task,1,stale preparation cleanup refused,1
+__probestub_sched_migrate_task,2,active program close refused,1
+__probestub_sched_migrate_task,3,stale code update refused,1
+__probestub_sched_migrate_task,4,stale removal preserves current version,1
+__probestub_sched_migrate_task,5,timing excludes BPF statistics,1
+__probestub_sched_migrate_task,6,timing counter snapshot available,1
+__probestub_sched_migrate_task,7,timing counter snapshot available,1
+__probestub_sched_migrate_task,8,timed workload succeeds,1
+__probestub_sched_migrate_task,9,timing counters remain unchanged,1
+__probestub_sched_migrate_task,10,timing counters remain unchanged,1
+__probestub_sched_migrate_task,11,retirement counters enabled,1
+__probestub_sched_migrate_task,12,current removal completes,1
+__probestub_sched_migrate_task,13,removed program still owned,1
+__probestub_sched_migrate_task,14,removed program still owned,1
+__probestub_sched_migrate_task,15,native workload succeeds after removal,1
+__probestub_sched_migrate_task,16,retired program count stops,1
+__probestub_sched_migrate_task,17,retired program count stops,1
+__probestub_sched_migrate_task,18,retired program info unavailable,1
+__probestub_sched_migrate_task,19,retired descriptor closed,1
+__probestub_sched_migrate_task,20,retired program info unavailable,1
+__probestub_sched_migrate_task,21,retired descriptor closed,1
+__probestub_sched_kthread_work_queue_work,0,handoff drains preparation ownership,1
+__probestub_sched_kthread_work_queue_work,1,stale preparation cleanup refused,1
+__probestub_sched_kthread_work_queue_work,2,active program close refused,1
+__probestub_sched_kthread_work_queue_work,3,stale code update refused,1
+__probestub_sched_kthread_work_queue_work,4,stale removal preserves current version,1
+__probestub_sched_kthread_work_queue_work,5,timing excludes BPF statistics,1
+__probestub_sched_kthread_work_queue_work,6,timing counter snapshot available,1
+__probestub_sched_kthread_work_queue_work,7,timing counter snapshot available,1
+__probestub_sched_kthread_work_queue_work,8,timed workload succeeds,1
+__probestub_sched_kthread_work_queue_work,9,timing counters remain unchanged,1
+__probestub_sched_kthread_work_queue_work,10,timing counters remain unchanged,1
+__probestub_sched_kthread_work_queue_work,11,retirement counters enabled,1
+__probestub_sched_kthread_work_queue_work,12,current removal completes,1
+__probestub_sched_kthread_work_queue_work,13,removed program still owned,1
+__probestub_sched_kthread_work_queue_work,14,removed program still owned,1
+__probestub_sched_kthread_work_queue_work,15,native workload succeeds after removal,1
+__probestub_sched_kthread_work_queue_work,16,retired program count stops,1
+__probestub_sched_kthread_work_queue_work,17,retired program count stops,1
+__probestub_sched_kthread_work_queue_work,18,retired program info unavailable,1
+__probestub_sched_kthread_work_queue_work,19,retired descriptor closed,1
+__probestub_sched_kthread_work_queue_work,20,retired program info unavailable,1
+__probestub_sched_kthread_work_queue_work,21,retired descriptor closed,1
+__probestub_sched_kthread_work_execute_start,0,handoff drains preparation ownership,1
+__probestub_sched_kthread_work_execute_start,1,stale preparation cleanup refused,1
+__probestub_sched_kthread_work_execute_start,2,active program close refused,1
+__probestub_sched_kthread_work_execute_start,3,stale code update refused,1
+__probestub_sched_kthread_work_execute_start,4,stale removal preserves current version,1
+__probestub_sched_kthread_work_execute_start,5,timing excludes BPF statistics,1
+__probestub_sched_kthread_work_execute_start,6,timing counter snapshot available,1
+__probestub_sched_kthread_work_execute_start,7,timing counter snapshot available,1
+__probestub_sched_kthread_work_execute_start,8,timed workload succeeds,1
+__probestub_sched_kthread_work_execute_start,9,timing counters remain unchanged,1
+__probestub_sched_kthread_work_execute_start,10,timing counters remain unchanged,1
+__probestub_sched_kthread_work_execute_start,11,retirement counters enabled,1
+__probestub_sched_kthread_work_execute_start,12,current removal completes,1
+__probestub_sched_kthread_work_execute_start,13,removed program still owned,1
+__probestub_sched_kthread_work_execute_start,14,removed program still owned,1
+__probestub_sched_kthread_work_execute_start,15,native workload succeeds after removal,1
+__probestub_sched_kthread_work_execute_start,16,retired program count stops,1
+__probestub_sched_kthread_work_execute_start,17,retired program count stops,1
+__probestub_sched_kthread_work_execute_start,18,retired program info unavailable,1
+__probestub_sched_kthread_work_execute_start,19,retired descriptor closed,1
+__probestub_sched_kthread_work_execute_start,20,retired program info unavailable,1
+__probestub_sched_kthread_work_execute_start,21,retired descriptor closed,1
+__probestub_sched_kthread_work_execute_end,0,handoff drains preparation ownership,1
+__probestub_sched_kthread_work_execute_end,1,stale preparation cleanup refused,1
+__probestub_sched_kthread_work_execute_end,2,active program close refused,1
+__probestub_sched_kthread_work_execute_end,3,stale code update refused,1
+__probestub_sched_kthread_work_execute_end,4,stale removal preserves current version,1
+__probestub_sched_kthread_work_execute_end,5,timing excludes BPF statistics,1
+__probestub_sched_kthread_work_execute_end,6,timing counter snapshot available,1
+__probestub_sched_kthread_work_execute_end,7,timing counter snapshot available,1
+__probestub_sched_kthread_work_execute_end,8,timed workload succeeds,1
+__probestub_sched_kthread_work_execute_end,9,timing counters remain unchanged,1
+__probestub_sched_kthread_work_execute_end,10,timing counters remain unchanged,1
+__probestub_sched_kthread_work_execute_end,11,retirement counters enabled,1
+__probestub_sched_kthread_work_execute_end,12,current removal completes,1
+__probestub_sched_kthread_work_execute_end,13,removed program still owned,1
+__probestub_sched_kthread_work_execute_end,14,removed program still owned,1
+__probestub_sched_kthread_work_execute_end,15,native workload succeeds after removal,1
+__probestub_sched_kthread_work_execute_end,16,retired program count stops,1
+__probestub_sched_kthread_work_execute_end,17,retired program count stops,1
+__probestub_sched_kthread_work_execute_end,18,retired program info unavailable,1
+__probestub_sched_kthread_work_execute_end,19,retired descriptor closed,1
+__probestub_sched_kthread_work_execute_end,20,retired program info unavailable,1
+__probestub_sched_kthread_work_execute_end,21,retired descriptor closed,1
+__probestub_sched_kthread_stop_ret,0,handoff drains preparation ownership,1
+__probestub_sched_kthread_stop_ret,1,stale preparation cleanup refused,1
+__probestub_sched_kthread_stop_ret,2,active program close refused,1
+__probestub_sched_kthread_stop_ret,3,stale code update refused,1
+__probestub_sched_kthread_stop_ret,4,stale removal preserves current version,1
+__probestub_sched_kthread_stop_ret,5,timing excludes BPF statistics,1
+__probestub_sched_kthread_stop_ret,6,timing counter snapshot available,1
+__probestub_sched_kthread_stop_ret,7,timing counter snapshot available,1
+__probestub_sched_kthread_stop_ret,8,timed workload succeeds,1
+__probestub_sched_kthread_stop_ret,9,timing counters remain unchanged,1
+__probestub_sched_kthread_stop_ret,10,timing counters remain unchanged,1
+__probestub_sched_kthread_stop_ret,11,retirement counters enabled,1
+__probestub_sched_kthread_stop_ret,12,current removal completes,1
+__probestub_sched_kthread_stop_ret,13,removed program still owned,1
+__probestub_sched_kthread_stop_ret,14,removed program still owned,1
+__probestub_sched_kthread_stop_ret,15,native workload succeeds after removal,1
+__probestub_sched_kthread_stop_ret,16,retired program count stops,1
+__probestub_sched_kthread_stop_ret,17,retired program count stops,1
+__probestub_sched_kthread_stop_ret,18,retired program info unavailable,1
+__probestub_sched_kthread_stop_ret,19,retired descriptor closed,1
+__probestub_sched_kthread_stop_ret,20,retired program info unavailable,1
+__probestub_sched_kthread_stop_ret,21,retired descriptor closed,1
+__probestub_sched_kthread_stop,0,handoff drains preparation ownership,1
+__probestub_sched_kthread_stop,1,stale preparation cleanup refused,1
+__probestub_sched_kthread_stop,2,active program close refused,1
+__probestub_sched_kthread_stop,3,stale code update refused,1
+__probestub_sched_kthread_stop,4,stale removal preserves current version,1
+__probestub_sched_kthread_stop,5,timing excludes BPF statistics,1
+__probestub_sched_kthread_stop,6,timing counter snapshot available,1
+__probestub_sched_kthread_stop,7,timing counter snapshot available,1
+__probestub_sched_kthread_stop,8,timed workload succeeds,1
+__probestub_sched_kthread_stop,9,timing counters remain unchanged,1
+__probestub_sched_kthread_stop,10,timing counters remain unchanged,1
+__probestub_sched_kthread_stop,11,retirement counters enabled,1
+__probestub_sched_kthread_stop,12,current removal completes,1
+__probestub_sched_kthread_stop,13,removed program still owned,1
+__probestub_sched_kthread_stop,14,removed program still owned,1
+__probestub_sched_kthread_stop,15,native workload succeeds after removal,1
+__probestub_sched_kthread_stop,16,retired program count stops,1
+__probestub_sched_kthread_stop,17,retired program count stops,1
+__probestub_sched_kthread_stop,18,retired program info unavailable,1
+__probestub_sched_kthread_stop,19,retired descriptor closed,1
+__probestub_sched_kthread_stop,20,retired program info unavailable,1
+__probestub_sched_kthread_stop,21,retired descriptor closed,1
+__probestub_sched_exit_tp,0,handoff drains preparation ownership,1
+__probestub_sched_exit_tp,1,stale preparation cleanup refused,1
+__probestub_sched_exit_tp,2,active program close refused,1
+__probestub_sched_exit_tp,3,stale code update refused,1
+__probestub_sched_exit_tp,4,stale removal preserves current version,1
+__probestub_sched_exit_tp,5,timing excludes BPF statistics,1
+__probestub_sched_exit_tp,6,timing counter snapshot available,1
+__probestub_sched_exit_tp,7,timing counter snapshot available,1
+__probestub_sched_exit_tp,8,timed workload succeeds,1
+__probestub_sched_exit_tp,9,timing counters remain unchanged,1
+__probestub_sched_exit_tp,10,timing counters remain unchanged,1
+__probestub_sched_exit_tp,11,retirement counters enabled,1
+__probestub_sched_exit_tp,12,current removal completes,1
+__probestub_sched_exit_tp,13,removed program still owned,1
+__probestub_sched_exit_tp,14,removed program still owned,1
+__probestub_sched_exit_tp,15,native workload succeeds after removal,1
+__probestub_sched_exit_tp,16,retired program count stops,1
+__probestub_sched_exit_tp,17,retired program count stops,1
+__probestub_sched_exit_tp,18,retired program info unavailable,1
+__probestub_sched_exit_tp,19,retired descriptor closed,1
+__probestub_sched_exit_tp,20,retired program info unavailable,1
+__probestub_sched_exit_tp,21,retired descriptor closed,1
+__probestub_sched_entry_tp,0,handoff drains preparation ownership,1
+__probestub_sched_entry_tp,1,stale preparation cleanup refused,1
+__probestub_sched_entry_tp,2,active program close refused,1
+__probestub_sched_entry_tp,3,stale code update refused,1
+__probestub_sched_entry_tp,4,stale removal preserves current version,1
+__probestub_sched_entry_tp,5,timing excludes BPF statistics,1
+__probestub_sched_entry_tp,6,timing counter snapshot available,1
+__probestub_sched_entry_tp,7,timing counter snapshot available,1
+__probestub_sched_entry_tp,8,timed workload succeeds,1
+__probestub_sched_entry_tp,9,timing counters remain unchanged,1
+__probestub_sched_entry_tp,10,timing counters remain unchanged,1
+__probestub_sched_entry_tp,11,retirement counters enabled,1
+__probestub_sched_entry_tp,12,current removal completes,1
+__probestub_sched_entry_tp,13,removed program still owned,1
+__probestub_sched_entry_tp,14,removed program still owned,1
+__probestub_sched_entry_tp,15,native workload succeeds after removal,1
+__probestub_sched_entry_tp,16,retired program count stops,1
+__probestub_sched_entry_tp,17,retired program count stops,1
+__probestub_sched_entry_tp,18,retired program info unavailable,1
+__probestub_sched_entry_tp,19,retired descriptor closed,1
+__probestub_sched_entry_tp,20,retired program info unavailable,1
+__probestub_sched_entry_tp,21,retired descriptor closed,1
+__probestub_sched_dl_update_tp,0,handoff drains preparation ownership,1
+__probestub_sched_dl_update_tp,1,stale preparation cleanup refused,1
+__probestub_sched_dl_update_tp,2,active program close refused,1
+__probestub_sched_dl_update_tp,3,stale code update refused,1
+__probestub_sched_dl_update_tp,4,stale removal preserves current version,1
+__probestub_sched_dl_update_tp,5,timing excludes BPF statistics,1
+__probestub_sched_dl_update_tp,6,timing counter snapshot available,1
+__probestub_sched_dl_update_tp,7,timing counter snapshot available,1
+__probestub_sched_dl_update_tp,8,timed workload succeeds,1
+__probestub_sched_dl_update_tp,9,timing counters remain unchanged,1
+__probestub_sched_dl_update_tp,10,timing counters remain unchanged,1
+__probestub_sched_dl_update_tp,11,retirement counters enabled,1
+__probestub_sched_dl_update_tp,12,current removal completes,1
+__probestub_sched_dl_update_tp,13,removed program still owned,1
+__probestub_sched_dl_update_tp,14,removed program still owned,1
+__probestub_sched_dl_update_tp,15,native workload succeeds after removal,1
+__probestub_sched_dl_update_tp,16,retired program count stops,1
+__probestub_sched_dl_update_tp,17,retired program count stops,1
+__probestub_sched_dl_update_tp,18,retired program info unavailable,1
+__probestub_sched_dl_update_tp,19,retired descriptor closed,1
+__probestub_sched_dl_update_tp,20,retired program info unavailable,1
+__probestub_sched_dl_update_tp,21,retired descriptor closed,1
+__probestub_sched_dl_throttle_tp,0,handoff drains preparation ownership,1
+__probestub_sched_dl_throttle_tp,1,stale preparation cleanup refused,1
+__probestub_sched_dl_throttle_tp,2,active program close refused,1
+__probestub_sched_dl_throttle_tp,3,stale code update refused,1
+__probestub_sched_dl_throttle_tp,4,stale removal preserves current version,1
+__probestub_sched_dl_throttle_tp,5,timing excludes BPF statistics,1
+__probestub_sched_dl_throttle_tp,6,timing counter snapshot available,1
+__probestub_sched_dl_throttle_tp,7,timing counter snapshot available,1
+__probestub_sched_dl_throttle_tp,8,timed workload succeeds,1
+__probestub_sched_dl_throttle_tp,9,timing counters remain unchanged,1
+__probestub_sched_dl_throttle_tp,10,timing counters remain unchanged,1
+__probestub_sched_dl_throttle_tp,11,retirement counters enabled,1
+__probestub_sched_dl_throttle_tp,12,current removal completes,1
+__probestub_sched_dl_throttle_tp,13,removed program still owned,1
+__probestub_sched_dl_throttle_tp,14,removed program still owned,1
+__probestub_sched_dl_throttle_tp,15,native workload succeeds after removal,1
+__probestub_sched_dl_throttle_tp,16,retired program count stops,1
+__probestub_sched_dl_throttle_tp,17,retired program count stops,1
+__probestub_sched_dl_throttle_tp,18,retired program info unavailable,1
+__probestub_sched_dl_throttle_tp,19,retired descriptor closed,1
+__probestub_sched_dl_throttle_tp,20,retired program info unavailable,1
+__probestub_sched_dl_throttle_tp,21,retired descriptor closed,1
+__probestub_sched_dl_server_stop_tp,0,handoff drains preparation ownership,1
+__probestub_sched_dl_server_stop_tp,1,stale preparation cleanup refused,1
+__probestub_sched_dl_server_stop_tp,2,active program close refused,1
+__probestub_sched_dl_server_stop_tp,3,stale code update refused,1
+__probestub_sched_dl_server_stop_tp,4,stale removal preserves current version,1
+__probestub_sched_dl_server_stop_tp,5,timing excludes BPF statistics,1
+__probestub_sched_dl_server_stop_tp,6,timing counter snapshot available,1
+__probestub_sched_dl_server_stop_tp,7,timing counter snapshot available,1
+__probestub_sched_dl_server_stop_tp,8,timed workload succeeds,1
+__probestub_sched_dl_server_stop_tp,9,timing counters remain unchanged,1
+__probestub_sched_dl_server_stop_tp,10,timing counters remain unchanged,1
+__probestub_sched_dl_server_stop_tp,11,retirement counters enabled,1
+__probestub_sched_dl_server_stop_tp,12,current removal completes,1
+__probestub_sched_dl_server_stop_tp,13,removed program still owned,1
+__probestub_sched_dl_server_stop_tp,14,removed program still owned,1
+__probestub_sched_dl_server_stop_tp,15,native workload succeeds after removal,1
+__probestub_sched_dl_server_stop_tp,16,retired program count stops,1
+__probestub_sched_dl_server_stop_tp,17,retired program count stops,1
+__probestub_sched_dl_server_stop_tp,18,retired program info unavailable,1
+__probestub_sched_dl_server_stop_tp,19,retired descriptor closed,1
+__probestub_sched_dl_server_stop_tp,20,retired program info unavailable,1
+__probestub_sched_dl_server_stop_tp,21,retired descriptor closed,1
+__probestub_sched_dl_server_start_tp,0,handoff drains preparation ownership,1
+__probestub_sched_dl_server_start_tp,1,stale preparation cleanup refused,1
+__probestub_sched_dl_server_start_tp,2,active program close refused,1
+__probestub_sched_dl_server_start_tp,3,stale code update refused,1
+__probestub_sched_dl_server_start_tp,4,stale removal preserves current version,1
+__probestub_sched_dl_server_start_tp,5,timing excludes BPF statistics,1
+__probestub_sched_dl_server_start_tp,6,timing counter snapshot available,1
+__probestub_sched_dl_server_start_tp,7,timing counter snapshot available,1
+__probestub_sched_dl_server_start_tp,8,timed workload succeeds,1
+__probestub_sched_dl_server_start_tp,9,timing counters remain unchanged,1
+__probestub_sched_dl_server_start_tp,10,timing counters remain unchanged,1
+__probestub_sched_dl_server_start_tp,11,retirement counters enabled,1
+__probestub_sched_dl_server_start_tp,12,current removal completes,1
+__probestub_sched_dl_server_start_tp,13,removed program still owned,1
+__probestub_sched_dl_server_start_tp,14,removed program still owned,1
+__probestub_sched_dl_server_start_tp,15,native workload succeeds after removal,1
+__probestub_sched_dl_server_start_tp,16,retired program count stops,1
+__probestub_sched_dl_server_start_tp,17,retired program count stops,1
+__probestub_sched_dl_server_start_tp,18,retired program info unavailable,1
+__probestub_sched_dl_server_start_tp,19,retired descriptor closed,1
+__probestub_sched_dl_server_start_tp,20,retired program info unavailable,1
+__probestub_sched_dl_server_start_tp,21,retired descriptor closed,1
+__probestub_sched_dl_replenish_tp,0,handoff drains preparation ownership,1
+__probestub_sched_dl_replenish_tp,1,stale preparation cleanup refused,1
+__probestub_sched_dl_replenish_tp,2,active program close refused,1
+__probestub_sched_dl_replenish_tp,3,stale code update refused,1
+__probestub_sched_dl_replenish_tp,4,stale removal preserves current version,1
+__probestub_sched_dl_replenish_tp,5,timing excludes BPF statistics,1
+__probestub_sched_dl_replenish_tp,6,timing counter snapshot available,1
+__probestub_sched_dl_replenish_tp,7,timing counter snapshot available,1
+__probestub_sched_dl_replenish_tp,8,timed workload succeeds,1
+__probestub_sched_dl_replenish_tp,9,timing counters remain unchanged,1
+__probestub_sched_dl_replenish_tp,10,timing counters remain unchanged,1
+__probestub_sched_dl_replenish_tp,11,retirement counters enabled,1
+__probestub_sched_dl_replenish_tp,12,current removal completes,1
+__probestub_sched_dl_replenish_tp,13,removed program still owned,1
+__probestub_sched_dl_replenish_tp,14,removed program still owned,1
+__probestub_sched_dl_replenish_tp,15,native workload succeeds after removal,1
+__probestub_sched_dl_replenish_tp,16,retired program count stops,1
+__probestub_sched_dl_replenish_tp,17,retired program count stops,1
+__probestub_sched_dl_replenish_tp,18,retired program info unavailable,1
+__probestub_sched_dl_replenish_tp,19,retired descriptor closed,1
+__probestub_sched_dl_replenish_tp,20,retired program info unavailable,1
+__probestub_sched_dl_replenish_tp,21,retired descriptor closed,1
+__probestub_sched_cpu_capacity_tp,0,handoff drains preparation ownership,1
+__probestub_sched_cpu_capacity_tp,1,stale preparation cleanup refused,1
+__probestub_sched_cpu_capacity_tp,2,active program close refused,1
+__probestub_sched_cpu_capacity_tp,3,stale code update refused,1
+__probestub_sched_cpu_capacity_tp,4,stale removal preserves current version,1
+__probestub_sched_cpu_capacity_tp,5,timing excludes BPF statistics,1
+__probestub_sched_cpu_capacity_tp,6,timing counter snapshot available,1
+__probestub_sched_cpu_capacity_tp,7,timing counter snapshot available,1
+__probestub_sched_cpu_capacity_tp,8,timed workload succeeds,1
+__probestub_sched_cpu_capacity_tp,9,timing counters remain unchanged,1
+__probestub_sched_cpu_capacity_tp,10,timing counters remain unchanged,1
+__probestub_sched_cpu_capacity_tp,11,retirement counters enabled,1
+__probestub_sched_cpu_capacity_tp,12,current removal completes,1
+__probestub_sched_cpu_capacity_tp,13,removed program still owned,1
+__probestub_sched_cpu_capacity_tp,14,removed program still owned,1
+__probestub_sched_cpu_capacity_tp,15,native workload succeeds after removal,1
+__probestub_sched_cpu_capacity_tp,16,retired program count stops,1
+__probestub_sched_cpu_capacity_tp,17,retired program count stops,1
+__probestub_sched_cpu_capacity_tp,18,retired program info unavailable,1
+__probestub_sched_cpu_capacity_tp,19,retired descriptor closed,1
+__probestub_sched_cpu_capacity_tp,20,retired program info unavailable,1
+__probestub_sched_cpu_capacity_tp,21,retired descriptor closed,1
+__probestub_pelt_se_tp,0,handoff drains preparation ownership,1
+__probestub_pelt_se_tp,1,stale preparation cleanup refused,1
+__probestub_pelt_se_tp,2,active program close refused,1
+__probestub_pelt_se_tp,3,stale code update refused,1
+__probestub_pelt_se_tp,4,stale removal preserves current version,1
+__probestub_pelt_se_tp,5,timing excludes BPF statistics,1
+__probestub_pelt_se_tp,6,timing counter snapshot available,1
+__probestub_pelt_se_tp,7,timing counter snapshot available,1
+__probestub_pelt_se_tp,8,timed workload succeeds,1
+__probestub_pelt_se_tp,9,timing counters remain unchanged,1
+__probestub_pelt_se_tp,10,timing counters remain unchanged,1
+__probestub_pelt_se_tp,11,retirement counters enabled,1
+__probestub_pelt_se_tp,12,current removal completes,1
+__probestub_pelt_se_tp,13,removed program still owned,1
+__probestub_pelt_se_tp,14,removed program still owned,1
+__probestub_pelt_se_tp,15,native workload succeeds after removal,1
+__probestub_pelt_se_tp,16,retired program count stops,1
+__probestub_pelt_se_tp,17,retired program count stops,1
+__probestub_pelt_se_tp,18,retired program info unavailable,1
+__probestub_pelt_se_tp,19,retired descriptor closed,1
+__probestub_pelt_se_tp,20,retired program info unavailable,1
+__probestub_pelt_se_tp,21,retired descriptor closed,1
+__probestub_pelt_rt_tp,0,handoff drains preparation ownership,1
+__probestub_pelt_rt_tp,1,stale preparation cleanup refused,1
+__probestub_pelt_rt_tp,2,active program close refused,1
+__probestub_pelt_rt_tp,3,stale code update refused,1
+__probestub_pelt_rt_tp,4,stale removal preserves current version,1
+__probestub_pelt_rt_tp,5,timing excludes BPF statistics,1
+__probestub_pelt_rt_tp,6,timing counter snapshot available,1
+__probestub_pelt_rt_tp,7,timing counter snapshot available,1
+__probestub_pelt_rt_tp,8,timed workload succeeds,1
+__probestub_pelt_rt_tp,9,timing counters remain unchanged,1
+__probestub_pelt_rt_tp,10,timing counters remain unchanged,1
+__probestub_pelt_rt_tp,11,retirement counters enabled,1
+__probestub_pelt_rt_tp,12,current removal completes,1
+__probestub_pelt_rt_tp,13,removed program still owned,1
+__probestub_pelt_rt_tp,14,removed program still owned,1
+__probestub_pelt_rt_tp,15,native workload succeeds after removal,1
+__probestub_pelt_rt_tp,16,retired program count stops,1
+__probestub_pelt_rt_tp,17,retired program count stops,1
+__probestub_pelt_rt_tp,18,retired program info unavailable,1
+__probestub_pelt_rt_tp,19,retired descriptor closed,1
+__probestub_pelt_rt_tp,20,retired program info unavailable,1
+__probestub_pelt_rt_tp,21,retired descriptor closed,1
+__probestub_pelt_irq_tp,0,handoff drains preparation ownership,1
+__probestub_pelt_irq_tp,1,stale preparation cleanup refused,1
+__probestub_pelt_irq_tp,2,active program close refused,1
+__probestub_pelt_irq_tp,3,stale code update refused,1
+__probestub_pelt_irq_tp,4,stale removal preserves current version,1
+__probestub_pelt_irq_tp,5,timing excludes BPF statistics,1
+__probestub_pelt_irq_tp,6,timing counter snapshot available,1
+__probestub_pelt_irq_tp,7,timing counter snapshot available,1
+__probestub_pelt_irq_tp,8,timed workload succeeds,1
+__probestub_pelt_irq_tp,9,timing counters remain unchanged,1
+__probestub_pelt_irq_tp,10,timing counters remain unchanged,1
+__probestub_pelt_irq_tp,11,retirement counters enabled,1
+__probestub_pelt_irq_tp,12,current removal completes,1
+__probestub_pelt_irq_tp,13,removed program still owned,1
+__probestub_pelt_irq_tp,14,removed program still owned,1
+__probestub_pelt_irq_tp,15,native workload succeeds after removal,1
+__probestub_pelt_irq_tp,16,retired program count stops,1
+__probestub_pelt_irq_tp,17,retired program count stops,1
+__probestub_pelt_irq_tp,18,retired program info unavailable,1
+__probestub_pelt_irq_tp,19,retired descriptor closed,1
+__probestub_pelt_irq_tp,20,retired program info unavailable,1
+__probestub_pelt_irq_tp,21,retired descriptor closed,1
+__probestub_pelt_hw_tp,0,handoff drains preparation ownership,1
+__probestub_pelt_hw_tp,1,stale preparation cleanup refused,1
+__probestub_pelt_hw_tp,2,active program close refused,1
+__probestub_pelt_hw_tp,3,stale code update refused,1
+__probestub_pelt_hw_tp,4,stale removal preserves current version,1
+__probestub_pelt_hw_tp,5,timing excludes BPF statistics,1
+__probestub_pelt_hw_tp,6,timing counter snapshot available,1
+__probestub_pelt_hw_tp,7,timing counter snapshot available,1
+__probestub_pelt_hw_tp,8,timed workload succeeds,1
+__probestub_pelt_hw_tp,9,timing counters remain unchanged,1
+__probestub_pelt_hw_tp,10,timing counters remain unchanged,1
+__probestub_pelt_hw_tp,11,retirement counters enabled,1
+__probestub_pelt_hw_tp,12,current removal completes,1
+__probestub_pelt_hw_tp,13,removed program still owned,1
+__probestub_pelt_hw_tp,14,removed program still owned,1
+__probestub_pelt_hw_tp,15,native workload succeeds after removal,1
+__probestub_pelt_hw_tp,16,retired program count stops,1
+__probestub_pelt_hw_tp,17,retired program count stops,1
+__probestub_pelt_hw_tp,18,retired program info unavailable,1
+__probestub_pelt_hw_tp,19,retired descriptor closed,1
+__probestub_pelt_hw_tp,20,retired program info unavailable,1
+__probestub_pelt_hw_tp,21,retired descriptor closed,1
+__probestub_pelt_dl_tp,0,handoff drains preparation ownership,1
+__probestub_pelt_dl_tp,1,stale preparation cleanup refused,1
+__probestub_pelt_dl_tp,2,active program close refused,1
+__probestub_pelt_dl_tp,3,stale code update refused,1
+__probestub_pelt_dl_tp,4,stale removal preserves current version,1
+__probestub_pelt_dl_tp,5,timing excludes BPF statistics,1
+__probestub_pelt_dl_tp,6,timing counter snapshot available,1
+__probestub_pelt_dl_tp,7,timing counter snapshot available,1
+__probestub_pelt_dl_tp,8,timed workload succeeds,1
+__probestub_pelt_dl_tp,9,timing counters remain unchanged,1
+__probestub_pelt_dl_tp,10,timing counters remain unchanged,1
+__probestub_pelt_dl_tp,11,retirement counters enabled,1
+__probestub_pelt_dl_tp,12,current removal completes,1
+__probestub_pelt_dl_tp,13,removed program still owned,1
+__probestub_pelt_dl_tp,14,removed program still owned,1
+__probestub_pelt_dl_tp,15,native workload succeeds after removal,1
+__probestub_pelt_dl_tp,16,retired program count stops,1
+__probestub_pelt_dl_tp,17,retired program count stops,1
+__probestub_pelt_dl_tp,18,retired program info unavailable,1
+__probestub_pelt_dl_tp,19,retired descriptor closed,1
+__probestub_pelt_dl_tp,20,retired program info unavailable,1
+__probestub_pelt_dl_tp,21,retired descriptor closed,1
+__probestub_pelt_cfs_tp,0,handoff drains preparation ownership,1
+__probestub_pelt_cfs_tp,1,stale preparation cleanup refused,1
+__probestub_pelt_cfs_tp,2,active program close refused,1
+__probestub_pelt_cfs_tp,3,stale code update refused,1
+__probestub_pelt_cfs_tp,4,stale removal preserves current version,1
+__probestub_pelt_cfs_tp,5,timing excludes BPF statistics,1
+__probestub_pelt_cfs_tp,6,timing counter snapshot available,1
+__probestub_pelt_cfs_tp,7,timing counter snapshot available,1
+__probestub_pelt_cfs_tp,8,timed workload succeeds,1
+__probestub_pelt_cfs_tp,9,timing counters remain unchanged,1
+__probestub_pelt_cfs_tp,10,timing counters remain unchanged,1
+__probestub_pelt_cfs_tp,11,retirement counters enabled,1
+__probestub_pelt_cfs_tp,12,current removal completes,1
+__probestub_pelt_cfs_tp,13,removed program still owned,1
+__probestub_pelt_cfs_tp,14,removed program still owned,1
+__probestub_pelt_cfs_tp,15,native workload succeeds after removal,1
+__probestub_pelt_cfs_tp,16,retired program count stops,1
+__probestub_pelt_cfs_tp,17,retired program count stops,1
+__probestub_pelt_cfs_tp,18,retired program info unavailable,1
+__probestub_pelt_cfs_tp,19,retired descriptor closed,1
+__probestub_pelt_cfs_tp,20,retired program info unavailable,1
+__probestub_pelt_cfs_tp,21,retired descriptor closed,1
+__probestub_ipi_send_cpumask,0,handoff drains preparation ownership,1
+__probestub_ipi_send_cpumask,1,stale preparation cleanup refused,1
+__probestub_ipi_send_cpumask,2,active program close refused,1
+__probestub_ipi_send_cpumask,3,stale code update refused,1
+__probestub_ipi_send_cpumask,4,stale removal preserves current version,1
+__probestub_ipi_send_cpumask,5,timing excludes BPF statistics,1
+__probestub_ipi_send_cpumask,6,timing counter snapshot available,1
+__probestub_ipi_send_cpumask,7,timing counter snapshot available,1
+__probestub_ipi_send_cpumask,8,timed workload succeeds,1
+__probestub_ipi_send_cpumask,9,timing counters remain unchanged,1
+__probestub_ipi_send_cpumask,10,timing counters remain unchanged,1
+__probestub_ipi_send_cpumask,11,retirement counters enabled,1
+__probestub_ipi_send_cpumask,12,current removal completes,1
+__probestub_ipi_send_cpumask,13,removed program still owned,1
+__probestub_ipi_send_cpumask,14,removed program still owned,1
+__probestub_ipi_send_cpumask,15,native workload succeeds after removal,1
+__probestub_ipi_send_cpumask,16,retired program count stops,1
+__probestub_ipi_send_cpumask,17,retired program count stops,1
+__probestub_ipi_send_cpumask,18,retired program info unavailable,1
+__probestub_ipi_send_cpumask,19,retired descriptor closed,1
+__probestub_ipi_send_cpumask,20,retired program info unavailable,1
+__probestub_ipi_send_cpumask,21,retired descriptor closed,1
+__probestub_ipi_send_cpu,0,handoff drains preparation ownership,1
+__probestub_ipi_send_cpu,1,stale preparation cleanup refused,1
+__probestub_ipi_send_cpu,2,active program close refused,1
+__probestub_ipi_send_cpu,3,stale code update refused,1
+__probestub_ipi_send_cpu,4,stale removal preserves current version,1
+__probestub_ipi_send_cpu,5,timing excludes BPF statistics,1
+__probestub_ipi_send_cpu,6,timing counter snapshot available,1
+__probestub_ipi_send_cpu,7,timing counter snapshot available,1
+__probestub_ipi_send_cpu,8,timed workload succeeds,1
+__probestub_ipi_send_cpu,9,timing counters remain unchanged,1
+__probestub_ipi_send_cpu,10,timing counters remain unchanged,1
+__probestub_ipi_send_cpu,11,retirement counters enabled,1
+__probestub_ipi_send_cpu,12,current removal completes,1
+__probestub_ipi_send_cpu,13,removed program still owned,1
+__probestub_ipi_send_cpu,14,removed program still owned,1
+__probestub_ipi_send_cpu,15,native workload succeeds after removal,1
+__probestub_ipi_send_cpu,16,retired program count stops,1
+__probestub_ipi_send_cpu,17,retired program count stops,1
+__probestub_ipi_send_cpu,18,retired program info unavailable,1
+__probestub_ipi_send_cpu,19,retired descriptor closed,1
+__probestub_ipi_send_cpu,20,retired program info unavailable,1
+__probestub_ipi_send_cpu,21,retired descriptor closed,1
+sched_cancel_fork,0,handoff drains preparation ownership,1
+sched_cancel_fork,1,stale preparation cleanup refused,1
+sched_cancel_fork,2,active program close refused,1
+sched_cancel_fork,3,stale code update refused,1
+sched_cancel_fork,4,stale removal preserves current version,1
+sched_cancel_fork,5,timing excludes BPF statistics,1
+sched_cancel_fork,6,timing counter snapshot available,1
+sched_cancel_fork,7,timing counter snapshot available,1
+sched_cancel_fork,8,timed workload succeeds,1
+sched_cancel_fork,9,timing counters remain unchanged,1
+sched_cancel_fork,10,timing counters remain unchanged,1
+sched_cancel_fork,11,retirement counters enabled,1
+sched_cancel_fork,12,current removal completes,1
+sched_cancel_fork,13,removed program still owned,1
+sched_cancel_fork,14,removed program still owned,1
+sched_cancel_fork,15,native workload succeeds after removal,1
+sched_cancel_fork,16,retired program count stops,1
+sched_cancel_fork,17,retired program count stops,1
+sched_cancel_fork,18,retired program info unavailable,1
+sched_cancel_fork,19,retired descriptor closed,1
+sched_cancel_fork,20,retired program info unavailable,1
+sched_cancel_fork,21,retired descriptor closed,1
+sched_post_fork,0,handoff drains preparation ownership,1
+sched_post_fork,1,stale preparation cleanup refused,1
+sched_post_fork,2,active program close refused,1
+sched_post_fork,3,stale code update refused,1
+sched_post_fork,4,stale removal preserves current version,1
+sched_post_fork,5,timing excludes BPF statistics,1
+sched_post_fork,6,timing counter snapshot available,1
+sched_post_fork,7,timing counter snapshot available,1
+sched_post_fork,8,timed workload succeeds,1
+sched_post_fork,9,timing counters remain unchanged,1
+sched_post_fork,10,timing counters remain unchanged,1
+sched_post_fork,11,retirement counters enabled,1
+sched_post_fork,12,current removal completes,1
+sched_post_fork,13,removed program still owned,1
+sched_post_fork,14,removed program still owned,1
+sched_post_fork,15,native workload succeeds after removal,1
+sched_post_fork,16,retired program count stops,1
+sched_post_fork,17,retired program count stops,1
+sched_post_fork,18,retired program info unavailable,1
+sched_post_fork,19,retired descriptor closed,1
+sched_post_fork,20,retired program info unavailable,1
+sched_post_fork,21,retired descriptor closed,1
+to_ratio,0,handoff drains preparation ownership,1
+to_ratio,1,stale preparation cleanup refused,1
+to_ratio,2,active program close refused,1
+to_ratio,3,stale code update refused,1
+to_ratio,4,stale removal preserves current version,1
+to_ratio,5,timing excludes BPF statistics,1
+to_ratio,6,timing counter snapshot available,1
+to_ratio,7,timing counter snapshot available,1
+to_ratio,8,timed workload succeeds,1
+to_ratio,9,timing counters remain unchanged,1
+to_ratio,10,timing counters remain unchanged,1
+to_ratio,11,retirement counters enabled,1
+to_ratio,12,current removal completes,1
+to_ratio,13,removed program still owned,1
+to_ratio,14,removed program still owned,1
+to_ratio,15,native workload succeeds after removal,1
+to_ratio,16,retired program count stops,1
+to_ratio,17,retired program count stops,1
+to_ratio,18,retired program info unavailable,1
+to_ratio,19,retired descriptor closed,1
+to_ratio,20,retired program info unavailable,1
+to_ratio,21,retired descriptor closed,1
+arch_cpu_idle_prepare,0,handoff drains preparation ownership,1
+arch_cpu_idle_prepare,1,stale preparation cleanup refused,1
+arch_cpu_idle_prepare,2,active program close refused,1
+arch_cpu_idle_prepare,3,stale code update refused,1
+arch_cpu_idle_prepare,4,stale removal preserves current version,1
+arch_cpu_idle_prepare,5,timing excludes BPF statistics,1
+arch_cpu_idle_prepare,6,timing counter snapshot available,1
+arch_cpu_idle_prepare,7,timing counter snapshot available,1
+arch_cpu_idle_prepare,8,timed workload succeeds,1
+arch_cpu_idle_prepare,9,timing counters remain unchanged,1
+arch_cpu_idle_prepare,10,timing counters remain unchanged,1
+arch_cpu_idle_prepare,11,retirement counters enabled,1
+arch_cpu_idle_prepare,12,current removal completes,1
+arch_cpu_idle_prepare,13,removed program still owned,1
+arch_cpu_idle_prepare,14,removed program still owned,1
+arch_cpu_idle_prepare,15,native workload succeeds after removal,1
+arch_cpu_idle_prepare,16,retired program count stops,1
+arch_cpu_idle_prepare,17,retired program count stops,1
+arch_cpu_idle_prepare,18,retired program info unavailable,1
+arch_cpu_idle_prepare,19,retired descriptor closed,1
+arch_cpu_idle_prepare,20,retired program info unavailable,1
+arch_cpu_idle_prepare,21,retired descriptor closed,1
+rt_task_fits_capacity,0,handoff drains preparation ownership,1
+rt_task_fits_capacity,1,stale preparation cleanup refused,1
+task_fork_dl,0,handoff drains preparation ownership,1
+task_fork_dl,1,stale preparation cleanup refused,1
+task_fork_dl,2,active program close refused,1
+task_fork_dl,3,stale code update refused,1
+task_fork_dl,4,stale removal preserves current version,1
+task_fork_dl,5,timing excludes BPF statistics,1
+task_fork_dl,6,timing counter snapshot available,1
+task_fork_dl,7,timing counter snapshot available,1
+task_fork_dl,8,timed workload succeeds,1
+task_fork_dl,9,timing counters remain unchanged,1
+task_fork_dl,10,timing counters remain unchanged,1
+task_fork_dl,11,retirement counters enabled,1
+task_fork_dl,12,current removal completes,1
+task_fork_dl,13,removed program still owned,1
+task_fork_dl,14,removed program still owned,1
+task_fork_dl,15,native workload succeeds after removal,1
+task_fork_dl,16,retired program count stops,1
+task_fork_dl,17,retired program count stops,1
+task_fork_dl,18,retired program info unavailable,1
+task_fork_dl,19,retired descriptor closed,1
+task_fork_dl,20,retired program info unavailable,1
+task_fork_dl,21,retired descriptor closed,1
+balance_idle,0,handoff drains preparation ownership,1
+balance_idle,1,stale preparation cleanup refused,1
+balance_idle,2,active program close refused,1
+balance_idle,3,stale code update refused,1
+balance_idle,4,stale removal preserves current version,1
+balance_idle,5,timing excludes BPF statistics,1
+balance_idle,6,timing counter snapshot available,1
+balance_idle,7,timing counter snapshot available,1
+balance_idle,8,timed workload succeeds,1
+balance_idle,9,timing counters remain unchanged,1
+balance_idle,10,timing counters remain unchanged,1
+balance_idle,11,retirement counters enabled,1
+balance_idle,12,current removal completes,1
+balance_idle,13,removed program still owned,1
+balance_idle,14,removed program still owned,1
+balance_idle,15,native workload succeeds after removal,1
+balance_idle,16,retired program count stops,1
+balance_idle,17,retired program count stops,1
+balance_idle,18,retired program info unavailable,1
+balance_idle,19,retired descriptor closed,1
+balance_idle,20,retired program info unavailable,1
+balance_idle,21,retired descriptor closed,1
+housekeeping_enabled,0,handoff drains preparation ownership,1
+housekeeping_enabled,1,stale preparation cleanup refused,1
+housekeeping_enabled,2,active program close refused,1
+housekeeping_enabled,3,stale code update refused,1
+housekeeping_enabled,4,stale removal preserves current version,1
+housekeeping_enabled,5,timing excludes BPF statistics,1
+housekeeping_enabled,6,timing counter snapshot available,1
+housekeeping_enabled,7,timing counter snapshot available,1
+housekeeping_enabled,8,timed workload succeeds,1
+housekeeping_enabled,9,timing counters remain unchanged,1
+housekeeping_enabled,10,timing counters remain unchanged,1
+housekeeping_enabled,11,retirement counters enabled,1
+housekeeping_enabled,12,current removal completes,1
+housekeeping_enabled,13,removed program still owned,1
+housekeeping_enabled,14,removed program still owned,1
+housekeeping_enabled,15,native workload succeeds after removal,1
+housekeeping_enabled,16,retired program count stops,1
+housekeeping_enabled,17,retired program count stops,1
+housekeeping_enabled,18,retired program info unavailable,1
+housekeeping_enabled,19,retired descriptor closed,1
+housekeeping_enabled,20,retired program info unavailable,1
+housekeeping_enabled,21,retired descriptor closed,1
+sched_clock_stable,0,handoff drains preparation ownership,1
+sched_clock_stable,1,stale preparation cleanup refused,1
+sugov_effective_cpu_perf,0,handoff drains preparation ownership,1
+sugov_effective_cpu_perf,1,stale preparation cleanup refused,1
+sugov_effective_cpu_perf,2,active program close refused,1
+sugov_effective_cpu_perf,3,stale code update refused,1
+sugov_effective_cpu_perf,4,stale removal preserves current version,1
+sugov_effective_cpu_perf,5,timing excludes BPF statistics,1
+sugov_effective_cpu_perf,6,timing counter snapshot available,1
+sugov_effective_cpu_perf,7,timing counter snapshot available,1
+sugov_effective_cpu_perf,8,timed workload succeeds,1
+sugov_effective_cpu_perf,9,timing counters remain unchanged,1
+sugov_effective_cpu_perf,10,timing counters remain unchanged,1
+sugov_effective_cpu_perf,11,retirement counters enabled,1
+sugov_effective_cpu_perf,12,current removal completes,1
+sugov_effective_cpu_perf,13,removed program still owned,1
+sugov_effective_cpu_perf,14,removed program still owned,1
+sugov_effective_cpu_perf,15,native workload succeeds after removal,1
+sugov_effective_cpu_perf,16,retired program count stops,1
+sugov_effective_cpu_perf,17,retired program count stops,1
+sugov_effective_cpu_perf,18,retired program info unavailable,1
+sugov_effective_cpu_perf,19,retired descriptor closed,1
+sugov_effective_cpu_perf,20,retired program info unavailable,1
+sugov_effective_cpu_perf,21,retired descriptor closed,1
+proc_sched_set_task,0,handoff drains preparation ownership,1
+proc_sched_set_task,1,stale preparation cleanup refused,1
+proc_sched_set_task,2,active program close refused,1
+proc_sched_set_task,3,stale code update refused,1
+proc_sched_set_task,4,stale removal preserves current version,1
+proc_sched_set_task,5,timing excludes BPF statistics,1
+proc_sched_set_task,6,timing counter snapshot available,1
+proc_sched_set_task,7,timing counter snapshot available,1
+proc_sched_set_task,8,timed workload succeeds,1
+proc_sched_set_task,9,timing counters remain unchanged,1
+proc_sched_set_task,10,timing counters remain unchanged,1
+proc_sched_set_task,11,retirement counters enabled,1
+proc_sched_set_task,12,current removal completes,1
+proc_sched_set_task,13,removed program still owned,1
+proc_sched_set_task,14,removed program still owned,1
+proc_sched_set_task,15,native workload succeeds after removal,1
+proc_sched_set_task,16,retired program count stops,1
+proc_sched_set_task,17,retired program count stops,1
+proc_sched_set_task,18,retired program info unavailable,1
+proc_sched_set_task,19,retired descriptor closed,1
+proc_sched_set_task,20,retired program info unavailable,1
+proc_sched_set_task,21,retired descriptor closed,1
+calc_load_n,0,handoff drains preparation ownership,1
+calc_load_n,1,stale preparation cleanup refused,1
+calc_load_n,2,active program close refused,1
+calc_load_n,3,stale code update refused,1
+calc_load_n,4,stale removal preserves current version,1
+calc_load_n,5,timing excludes BPF statistics,1
+calc_load_n,6,timing counter snapshot available,1
+calc_load_n,7,timing counter snapshot available,1
+calc_load_n,8,timed workload succeeds,1
+calc_load_n,9,timing counters remain unchanged,1
+calc_load_n,10,timing counters remain unchanged,1
+calc_load_n,11,retirement counters enabled,1
+calc_load_n,12,current removal completes,1
+calc_load_n,13,removed program still owned,1
+calc_load_n,14,removed program still owned,1
+calc_load_n,15,native workload succeeds after removal,1
+calc_load_n,16,retired program count stops,1
+calc_load_n,17,retired program count stops,1
+calc_load_n,18,retired program info unavailable,1
+calc_load_n,19,retired descriptor closed,1
+calc_load_n,20,retired program info unavailable,1
+calc_load_n,21,retired descriptor closed,1
+cpu_smt_flags,0,handoff drains preparation ownership,1
+cpu_smt_flags,1,stale preparation cleanup refused,1
+cpu_smt_flags,2,active program close refused,1
+cpu_smt_flags,3,stale code update refused,1
+cpu_smt_flags,4,stale removal preserves current version,1
+cpu_smt_flags,5,timing excludes BPF statistics,1
+cpu_smt_flags,6,timing counter snapshot available,1
+cpu_smt_flags,7,timing counter snapshot available,1
+cpu_smt_flags,8,timed workload succeeds,1
+cpu_smt_flags,9,timing counters remain unchanged,1
+cpu_smt_flags,10,timing counters remain unchanged,1
+cpu_smt_flags,11,retirement counters enabled,1
+cpu_smt_flags,12,current removal completes,1
+cpu_smt_flags,13,removed program still owned,1
+cpu_smt_flags,14,removed program still owned,1
+cpu_smt_flags,15,native workload succeeds after removal,1
+cpu_smt_flags,16,retired program count stops,1
+cpu_smt_flags,17,retired program count stops,1
+cpu_smt_flags,18,retired program info unavailable,1
+cpu_smt_flags,19,retired descriptor closed,1
+cpu_smt_flags,20,retired program info unavailable,1
+cpu_smt_flags,21,retired descriptor closed,1
+cpu_cluster_flags,0,handoff drains preparation ownership,1
+cpu_cluster_flags,1,stale preparation cleanup refused,1
+cpu_cluster_flags,2,active program close refused,1
+cpu_cluster_flags,3,stale code update refused,1
+cpu_cluster_flags,4,stale removal preserves current version,1
+cpu_cluster_flags,5,timing excludes BPF statistics,1
+cpu_cluster_flags,6,timing counter snapshot available,1
+cpu_cluster_flags,7,timing counter snapshot available,1
+cpu_cluster_flags,8,timed workload succeeds,1
+cpu_cluster_flags,9,timing counters remain unchanged,1
+cpu_cluster_flags,10,timing counters remain unchanged,1
+cpu_cluster_flags,11,retirement counters enabled,1
+cpu_cluster_flags,12,current removal completes,1
+cpu_cluster_flags,13,removed program still owned,1
+cpu_cluster_flags,14,removed program still owned,1
+cpu_cluster_flags,15,native workload succeeds after removal,1
+cpu_cluster_flags,16,retired program count stops,1
+cpu_cluster_flags,17,retired program count stops,1
+cpu_cluster_flags,18,retired program info unavailable,1
+cpu_cluster_flags,19,retired descriptor closed,1
+cpu_cluster_flags,20,retired program info unavailable,1
+cpu_cluster_flags,21,retired descriptor closed,1
+cpu_core_flags,0,handoff drains preparation ownership,1
+cpu_core_flags,1,stale preparation cleanup refused,1
+cpu_core_flags,2,active program close refused,1
+cpu_core_flags,3,stale code update refused,1
+cpu_core_flags,4,stale removal preserves current version,1
+cpu_core_flags,5,timing excludes BPF statistics,1
+cpu_core_flags,6,timing counter snapshot available,1
+cpu_core_flags,7,timing counter snapshot available,1
+cpu_core_flags,8,timed workload succeeds,1
+cpu_core_flags,9,timing counters remain unchanged,1
+cpu_core_flags,10,timing counters remain unchanged,1
+cpu_core_flags,11,retirement counters enabled,1
+cpu_core_flags,12,current removal completes,1
+cpu_core_flags,13,removed program still owned,1
+cpu_core_flags,14,removed program still owned,1
+cpu_core_flags,15,native workload succeeds after removal,1
+cpu_core_flags,16,retired program count stops,1
+cpu_core_flags,17,retired program count stops,1
+cpu_core_flags,18,retired program info unavailable,1
+cpu_core_flags,19,retired descriptor closed,1
+cpu_core_flags,20,retired program info unavailable,1
+cpu_core_flags,21,retired descriptor closed,1
+wakeup_preempt_stop,0,handoff drains preparation ownership,1
+wakeup_preempt_stop,1,stale preparation cleanup refused,1
+wakeup_preempt_stop,2,active program close refused,1
+wakeup_preempt_stop,3,stale code update refused,1
+wakeup_preempt_stop,4,stale removal preserves current version,1
+wakeup_preempt_stop,5,timing excludes BPF statistics,1
+wakeup_preempt_stop,6,timing counter snapshot available,1
+wakeup_preempt_stop,7,timing counter snapshot available,1
+wakeup_preempt_stop,8,timed workload succeeds,1
+wakeup_preempt_stop,9,timing counters remain unchanged,1
+wakeup_preempt_stop,10,timing counters remain unchanged,1
+wakeup_preempt_stop,11,retirement counters enabled,1
+wakeup_preempt_stop,12,current removal completes,1
+wakeup_preempt_stop,13,removed program still owned,1
+wakeup_preempt_stop,14,removed program still owned,1
+wakeup_preempt_stop,15,native workload succeeds after removal,1
+wakeup_preempt_stop,16,retired program count stops,1
+wakeup_preempt_stop,17,retired program count stops,1
+wakeup_preempt_stop,18,retired program info unavailable,1
+wakeup_preempt_stop,19,retired descriptor closed,1
+wakeup_preempt_stop,20,retired program info unavailable,1
+wakeup_preempt_stop,21,retired descriptor closed,1
+task_tick_stop,0,handoff drains preparation ownership,1
+task_tick_stop,1,stale preparation cleanup refused,1
+task_tick_stop,2,active program close refused,1
+task_tick_stop,3,stale code update refused,1
+task_tick_stop,4,stale removal preserves current version,1
+task_tick_stop,5,timing excludes BPF statistics,1
+task_tick_stop,6,timing counter snapshot available,1
+task_tick_stop,7,timing counter snapshot available,1
+task_tick_stop,8,timed workload succeeds,1
+task_tick_stop,9,timing counters remain unchanged,1
+task_tick_stop,10,timing counters remain unchanged,1
+task_tick_stop,11,retirement counters enabled,1
+task_tick_stop,12,current removal completes,1
+task_tick_stop,13,removed program still owned,1
+task_tick_stop,14,removed program still owned,1
+task_tick_stop,15,native workload succeeds after removal,1
+task_tick_stop,16,retired program count stops,1
+task_tick_stop,17,retired program count stops,1
+task_tick_stop,18,retired program info unavailable,1
+task_tick_stop,19,retired descriptor closed,1
+task_tick_stop,20,retired program info unavailable,1
+task_tick_stop,21,retired descriptor closed,1
+update_curr_stop,0,handoff drains preparation ownership,1
+update_curr_stop,1,stale preparation cleanup refused,1
+update_curr_stop,2,active program close refused,1
+update_curr_stop,3,stale code update refused,1
+update_curr_stop,4,stale removal preserves current version,1
+update_curr_stop,5,timing excludes BPF statistics,1
+update_curr_stop,6,timing counter snapshot available,1
+update_curr_stop,7,timing counter snapshot available,1
+update_curr_stop,8,timed workload succeeds,1
+update_curr_stop,9,timing counters remain unchanged,1
+update_curr_stop,10,timing counters remain unchanged,1
+update_curr_stop,11,retirement counters enabled,1
+update_curr_stop,12,current removal completes,1
+update_curr_stop,13,removed program still owned,1
+update_curr_stop,14,removed program still owned,1
+update_curr_stop,15,native workload succeeds after removal,1
+update_curr_stop,16,retired program count stops,1
+update_curr_stop,17,retired program count stops,1
+update_curr_stop,18,retired program info unavailable,1
+update_curr_stop,19,retired descriptor closed,1
+update_curr_stop,20,retired program info unavailable,1
+update_curr_stop,21,retired descriptor closed,1

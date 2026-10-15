@@ -21,16 +21,27 @@ def main():
   uid=str(int(row['id']));folder=work/'adapters'/uid;folder.mkdir(parents=True,exist_ok=True)
   report=dict(id=row['id'],function=symbol,verdict_table=row['verdict_table'],status='compiled_ir_unavailable',verified=False,activated=False)
   artifact=artifacts.get(symbol) if artifacts is not None else row
-  source=a.units/(str(int(artifact['id']))+'.bc') if artifact else None
+  source=a.units/artifact.get('unit',str(int(artifact['id']))+'.bc') if artifact else None
   report['source_unit']=str(source.resolve()) if source else ''
   report['source_compiled_run']=artifact.get('compiled_run','') if artifact else ''
   if source is None or not source.exists():
    reports.append(report);continue
+  if source.suffix=='.gz':
+   # Selected unit artifacts can outlive WK's scratch tree in compressed form.
+   # Materialize only this source member, never the canonical linked IR.
+   try:data=gzip.decompress(source.read_bytes())
+   except (OSError,EOFError) as error:
+    report.update(status='source_ir_read_failed',error=str(error));reports.append(report);continue
+   source=folder/'input.bc';source.write_bytes(data)
   commands=[]
   def command(args):
    args=list(map(str,args));r=subprocess.run(args,capture_output=True);commands.append(dict(argv=args,rc=r.returncode,output=(r.stdout+r.stderr).decode(errors='replace')));return r.returncode
+  (folder/'report.json').unlink(missing_ok=True)
   rc=command([a.tool.resolve(),source.resolve(),a.btf.resolve(),symbol,folder/'entry.bc',folder/'report.json'])
-  if (folder/'report.json').exists():report.update(json.loads((folder/'report.json').read_text()))
+  if (folder/'report.json').exists():
+   try:report.update(json.loads((folder/'report.json').read_text()))
+   except (UnicodeDecodeError,json.JSONDecodeError) as error:
+    report.update(status='generator_report_failed',error=str(error));rc=1
   else:report.update(status='generator_failed')
   if not rc:
    for version in [1,2]:

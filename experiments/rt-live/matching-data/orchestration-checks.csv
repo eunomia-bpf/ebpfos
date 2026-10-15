@@ -1,0 +1,3 @@
+check,passed
+fresh one-member guest matches full cohort for __x64_sys_mmap,1
+fresh one-member guest matches full cohort for lapic_next_deadline,1

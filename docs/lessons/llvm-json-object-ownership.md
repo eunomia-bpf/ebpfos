@@ -23,3 +23,16 @@ mutating or deleting the named IR object. The common storage importer now owns
 all such reported names (U commit02b249cd5). The initial failure and corrected
 reports remain under `results/rt-live-20261015-01/`; admission and execution
 counts come from subsequent real KVM runs, not this host report repair.
+
+The [expanded runtime preparation](../../experiments/rt-live/matching-analysis.md)
+found a third borrowed name in the frozen importer's `source initializer only`
+row. The earlier statement that all rows were repaired was too broad: that
+frozen header still used `getName()` there. Deleting unused initializers then
+made report 4904 invalid UTF-8 and stopped the cohort before execution. Current
+U commit f789182ae already uses `.str()` for that row; RT applies the same
+ownership correction to its retained compiler headers and adds a control with
+64 erased initializer names. The preparation driver retains malformed reports
+as explicit failures and continues independent members. The original failing
+generator and the later reproducer have different hashes; the report predates
+the later binary, so the latter is not attributed as its producer. Raw
+`results/rt-live-matching-image-20261015-01/` retains both and the ordering.

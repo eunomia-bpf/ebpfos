@@ -25,7 +25,7 @@ __attribute__((noinline)) long sum_signature(long a,int b,word c){return a+b+c;}
   (w/'native.c').write_text(schema+'int main(void){return 0;}\n')
   subprocess.run(['clang-18','-O0','-g','-fno-eliminate-unused-debug-types','-fno-pie','-no-pie',w/'native.c','-o',w/'native'],check=True,capture_output=True)
   subprocess.run([a.pahole,'-J',w/'native'],check=True,capture_output=True)
-  def run(label,source,symbol,expected,unnamed=False,packet=None,writes=False,inlined=True):
+  def run(label,source,symbol,expected,unnamed=False,packet=None,writes=False,inlined=True,witnesses=None):
    (w/(label+'.c')).write_text(source)
    subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-eliminate-unused-debug-types','-emit-llvm','-c',w/(label+'.c'),'-o',w/(label+'.bc')],check=True,capture_output=True)
    if unnamed or packet or writes:
@@ -47,6 +47,9 @@ __attribute__((noinline)) long sum_signature(long a,int b,word c){return a+b+c;}
     subprocess.run(['llvm-as-18',w/(label+'.ll'),'-o',w/(label+'.bc')],check=True,capture_output=True)
    r=subprocess.run([tool,w/(label+'.bc'),w/'native',symbol,w/(label+'-out.bc'),w/(label+'.json')],capture_output=True)
    report=json.loads((w/(label+'.json')).read_text());check(label+' verdict',report['status']==expected)
+   if witnesses is not None:
+    names={r['symbol'] for r in report['kernel_storage'] if r['status']=='source initializer only'}
+    check(label+' erased initializer names remain owned',names==set(witnesses))
    if expected=='prepared_for_entry_verification':
     check(label+' is not execution evidence',not report['verified'] and not report['activated'])
     subprocess.run(['llvm-diff-18',w/(label+'.bc'),w/(label+'-out.bc'),symbol],check=True,capture_output=True)
@@ -83,7 +86,10 @@ int main(void){unsigned long context[]={(unsigned long)-3,7,11};return ebpfos_li
   run('changed-field',schema.replace('word value;','unsigned value;'),'read_object','source_prototype_layout')
   run('renamed-record',schema.replace('struct object','struct other'),'read_object','source_prototype_layout')
   run('unbound-instruction',schema.replace('return x-3;','__asm__ volatile(".byte 0x00"); return x-3;'),'number','native_instruction_binding')
+  run('unbound-branch-instruction',schema.replace('return x-3;','__asm__ goto(".byte 0x00" : : : : alternate); return x-3; alternate: return x+3;'),'number','native_instruction_binding')
   run('anonymous-bytes',schema.replace('return i;','return "abcd"[i%4];'),'byte_read','prepared_for_entry_verification')
+  witnesses=['source_initializer_global_'+str(i)+'_retained_in_report' for i in range(64)]
+  run('initializer-report','\n'.join('const unsigned long '+name+' = 7;' for name in witnesses)+'\n'+schema,'number','prepared_for_entry_verification',witnesses=witnesses)
   run('write-owner',schema.replace('return p->value;','p->value=7; return p->value;'),'read_object','prepared_for_entry_verification',writes=True)
   run('native-pointer-contract','extern void consume(struct object *);\n'+schema.replace('return p->value;','consume(p); return p->value;'),'read_object','prepared_for_entry_verification',inlined=False)
   run('named-bytes','const unsigned char missing_bytes[4]={1,2,3,4};\n'+schema.replace('return i;','return missing_bytes[i%4];'),'byte_read','kernel_storage_contract',unnamed=True)

@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Build one L1 image containing both native registrations and runtime support.
+
+Native objects whose saved dependencies include changed frozen headers are
+rebuilt together with the existing BPF/L1 objects. Other native objects stay
+linked in place; no canonical IR, BTF or executable image is copied.
+"""
+import argparse,gzip,hashlib,json,shlex,subprocess,tarfile,io,re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+
+def main():
+ script_source=Path(__file__).read_bytes()
+ p=argparse.ArgumentParser(description=__doc__)
+ for name in ['work','out','base','native-set','pahole']:p.add_argument('--'+name,type=Path,required=True)
+ p.add_argument('--needed-native-set',type=Path,help='Select required registrations while retaining their full declaration metadata')
+ p.add_argument('--jobs',type=int,default=2);p.add_argument('--archive',type=Path);p.add_argument('--tool-source',type=Path);p.add_argument('--resume',action='store_true');a=p.parse_args()
+ w=a.work.resolve();o=a.out.resolve();base=a.base.resolve();w.mkdir(exist_ok=a.resume);o.mkdir(parents=True,exist_ok=True)
+ archive=a.archive.resolve() if a.archive else base/'vmlinux.a'
+ members=subprocess.check_output(['llvm-ar-18','t',archive],text=True).splitlines()
+ missing=[s for s in members if not Path(s).is_file()]
+ if missing:raise RuntimeError('retained archive has missing objects: '+str(missing[:8]))
+ native=a.native_set.resolve()
+ if a.needed_native_set:
+  def records(text):
+   for line in text.splitlines():
+    match=re.fullmatch(r'\s*(NATIVE_\w+)\((.*)\)\s*',line)
+    if match:yield line,match[1],[x.strip().strip('"') for x in match[2].split(',')]
+  registrations={'NATIVE_FUNCTION','NATIVE_INLINE_FUNCTION','NATIVE_STATIC_CALL'}
+  needed=[parts for _,kind,parts in records(a.needed_native_set.read_text()) if kind in registrations]
+  targets={parts[1] for parts in needed};sources={parts[0] for parts in needed};selected=[];found=set()
+  for line,kind,parts in records(native.read_text()):
+   if kind in registrations:
+    if parts[1] not in targets:continue
+    found.add(parts[1])
+   elif kind=='NATIVE_ALIAS':
+    if parts[1] not in targets:continue
+   elif parts[0] not in targets|sources:continue
+   selected.append(line)
+  if found!=targets:raise RuntimeError('required native declarations are absent: '+str(sorted(targets-found)))
+  native=w/'runtime-native-set.def';native.write_text('\n'.join(selected)+'\n')
+ def run(label,args,**kw):
+  args=list(map(str,args));r=subprocess.run(args,capture_output=True,**kw)
+  (o/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
+  print(label,r.returncode,flush=True)
+  if r.returncode:raise RuntimeError(r.stderr.decode(errors='replace')[-3000:])
+  return r.stdout
+ source=w/'source'
+ if a.resume:
+  pin=json.loads(gzip.decompress((o/'source-context.json.gz').read_bytes()))['kernel']
+ else:
+  pin=run('kernel-pin',['git','-C',ROOT/'kernel','rev-parse','HEAD']).decode().strip()
+  source.mkdir()
+  snapshot=run('kernel-source',['git','-C',ROOT/'kernel','archive',pin,'include','arch/x86/include','arch/x86/boot','kernel/bpf','kernel/ebpfos','tools/bpf/resolve_btfids','tools/lib/bpf','tools/include','tools/arch','scripts'])
+  with tarfile.open(fileobj=io.BytesIO(snapshot)) as t:t.extractall(source,filter='data')
+ # Resolve all source and include paths against the frozen source/configuration.
+ # The saved build command keeps Linux's actual compiler flags.
+ original_source=(base/'source').resolve()
+ objects={stem for stem in ['kernel/bpf/'+s for s in ['syscall','trampoline','btf','verifier']]+
+          ['kernel/ebpfos/'+s for s in ['percpu_stores','percpu_arithmetic','locked_bits']]}
+ dependencies={};round_number=0
+ while True:
+  changed={str(original_source/path.relative_to(source)) for path in source.rglob('*.h')
+           if (original_source/path.relative_to(source)).is_file() and
+           path.read_bytes()!=(original_source/path.relative_to(source)).read_bytes()}
+  extra=set()
+  for member in members:
+   original=Path(member);saved=original.parent/('.'+original.name+'.cmd')
+   if not saved.is_file():raise RuntimeError('missing native dependency record: '+str(saved))
+   text=saved.read_text();hits=sorted(header for header in changed if header in text)
+   stem=str(original.relative_to(base).with_suffix(''))
+   if hits:objects.add(stem)
+   if stem not in objects:continue
+   dependencies[str(original.relative_to(base))]=hits
+   for path in re.findall(re.escape(str(original_source))+r'/([^\s\\]+)',text):
+    if not (source/path).is_file() and (original_source/path).is_file():extra.add(path)
+  if not extra:break
+  data=run('native-dependency-sources-'+str(round_number),['git','-C',ROOT/'kernel','archive',pin,*sorted(extra)])
+  with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(source,filter='data')
+  round_number+=1
+ (o/'native-dependencies.json.gz').write_bytes(gzip.compress(json.dumps(dict(changed_headers=sorted(changed),objects=dependencies),indent=2).encode()))
+ # The linker regenerates these two objects using the selected declarations.
+ # Do not replace them again with objects compiled against the source default.
+ objects-={'kernel/ebpfos/native_set','kernel/ebpfos/native_inline'}
+ replacements=[];builds=[]
+ for stem in sorted(objects):
+  suffix=str(base/(stem+'.o'))
+  if sum(s.endswith(suffix) for s in members)!=1:raise RuntimeError('archive must contain exactly one '+stem)
+  args=shlex.split((base/str(Path(stem).parent)/('.'+Path(stem).name+'.o.cmd')).read_text().splitlines()[0].split(':=',1)[1].replace('$(pound)','#'))
+  args=[x for x in args if not x.startswith(('-Wp,-MMD,','-Wp,-MD,','-Wp,-MT,'))]
+  args=[x.replace(str(original_source),str(source)).replace(str(ROOT/'kernel'),str(source)) for x in args]
+  args=[('-I'+str(base/x[2:])) if x.startswith('-I') and len(x)>2 and not Path(x[2:]).is_absolute() else x for x in args]
+  target=w/'objects'/(stem+'.o');target.parent.mkdir(parents=True,exist_ok=True)
+  args[args.index('-o')+1]=str(target)
+  label=stem.replace('/','-')+'-build';log=o/(label+'.log.gz')
+  completed=target.is_file() and log.is_file() and json.loads(gzip.decompress(log.read_bytes()).split(b'\n',1)[0])['rc']==0
+  if not a.resume or not completed:builds.append((label,args))
+  replacements.append(suffix+'='+str(target))
+ with ThreadPoolExecutor(max_workers=max(1,a.jobs)) as pool:
+  futures=[pool.submit(run,label,args,cwd=base) for label,args in builds]
+  for future in futures:future.result()
+ helper=w/'native_set';helper.mkdir(exist_ok=a.resume)
+ parent=run('parent-pin',['git','-C',ROOT,'rev-parse','HEAD']).decode().strip()
+ tool_hashes={};pending=['relink_registered_image.py','prepare_global_vars.cpp']
+ while pending:
+  name=pending.pop(0)
+  if name in tool_hashes:continue
+  data=(a.tool_source.resolve()/name).read_bytes() if a.tool_source else run('freeze-'+name,['git','-C',ROOT,'show',parent+':tools/componentizer/native_set/'+name])
+  (helper/name).parent.mkdir(parents=True,exist_ok=True)
+  (helper/name).write_bytes(data)
+  tool_hashes[name]=hashlib.sha256(data).hexdigest()
+  pending.extend(str(Path(name).parent/relative) for relative in re.findall(rb'^\s*#\s*include\s+"([^"]+)"',data,re.M) for relative in [relative.decode()])
+ record=dict(kernel=pin,parent=parent,tools=tool_hashes,base=str(base),archive=str(archive),native_set=str(native),declarations=str(a.native_set.resolve()),replacements=replacements,canonical_inputs_copied=False)
+ (o/'source-context.json.gz').write_bytes(gzip.compress(json.dumps(record,indent=2).encode()))
+ args=['python3',helper/'relink_registered_image.py','--base',base,'--source',source,'--archive',archive,'--initcall-archive',archive,'--native-set',native,'--typed-globals','--output',w/'image','--raw',o/'image','--pahole',a.pahole.resolve()]
+ for replacement in replacements:args+=['--replacement',replacement]
+ run('relink',args,cwd=ROOT)
+ image=w/'image/arch/x86/boot/bzImage'
+ (o/'ready.json.gz').write_bytes(gzip.compress(json.dumps(dict(image=str(image),sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode()))
+ (o/'build_image.py.gz').write_bytes(gzip.compress(script_source))
+ print('L1 image ready; no eBPF image batch',flush=True)
+if __name__=='__main__':main()

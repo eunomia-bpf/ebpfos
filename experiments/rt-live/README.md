@@ -60,9 +60,21 @@ extents. Build the manager/controller with `build.py` using that same work
 directory and its `--compiler-run`, `--btf`, `--elf-plugin`, `--features`,
 `--asm-table` and `--libbpf` inputs. These storage sizes do not alter verifier
 limits. Place the execution image at `WORK/image/arch/x86/boot/bzImage`.
+The [matching-image follow-up](matching-analysis.md) retains selected compressed
+scheduler units and rebuilds the native L1 dependencies together. `build_image.py`
+selects the needed native registrations with their argument, alias and prototype
+metadata intact. It freezes source/header inputs, replays saved native compiler
+commands, and rebuilds objects whose saved dependencies include changed headers.
+The linker regenerates registration objects from the selected declarations;
+unchanged native objects remain in the retained archive. This is an L1 native
+image build, not an eBPF whole-image batch. Source intermediates may be `.bc.gz`
+entries in the symbol manifest; only selected derived units are decompressed.
+
 `preflight.py` performs scoped, load-only KVM checks. `run.py --preflight
-PREFLIGHT/results.json.gz --work WORK --out RAW` runs separate native/compiled
-guests for the selected slice; `--start`/`--count` split larger cohorts.
+PREFLIGHT/results.json.gz --work WORK --out RAW` runs all freshly admitted
+entries by default, using separate native/compiled guests in slices of at most
+20 members per arm. `--start`/`--count` select a smaller scope. Each function
+still activates alone; automatic slicing does not imply joint publication.
 `extract.py --reports PREPARATION/reports.json.gz --preflight
 PREFLIGHT/results.json.gz --pair PAIRED_RAW --out CSV_DIRECTORY` reports
 execution, differential failures, ownership checks and call distributions.

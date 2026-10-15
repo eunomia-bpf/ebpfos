@@ -64,9 +64,10 @@ def main():
         return shlex.split((base / path).read_text().splitlines()[0].split(":=", 1)[1].replace("$(pound)", "#"))
 
     def dependencies(command):
-        return ["-I" + str(base / item[2:])
-                if item.startswith("-I") and not Path(item[2:]).is_absolute()
-                else item for item in command
+        original_source = str((base / "source").resolve())
+        return [("-I" + str(base / item[2:])
+                if item.startswith("-I") and len(item)>2 and not Path(item[2:]).is_absolute()
+                else item).replace(original_source, str(source)) for item in command
                 if not item.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
 
     for name in ("include", ".config", "scripts", "tools"):

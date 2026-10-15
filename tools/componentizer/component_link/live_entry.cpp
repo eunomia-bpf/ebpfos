@@ -51,11 +51,16 @@ int main(int argc,char **argv) {
  // Check each emitted use against its compiler binding, not just whatever
  // unrelated function happens to have that number in this execution image.
  for(auto &function:*module)for(auto &instruction:instructions(function)) {
-  auto *call=dyn_cast<CallInst>(&instruction);
+  auto *call=dyn_cast<CallBase>(&instruction);
   if(!call||!call->isInlineAsm())continue;
   auto *assembly=cast<InlineAsm>(call->getCalledOperand());
   if(assembly->getAsmString().empty())continue;
   unsigned id=ebpfos::koperationFunction(instruction);std::string operation;
+  if(ebpfos::protectedCallTarget(*call)) {
+   auto *binding=ebpfos::existingKoperationMetadata(instruction,"ebpfos.asm.protected-call");
+   auto *number=mdconst::dyn_extract<ConstantInt>(binding->getOperand(1));
+   id=number->getZExtValue();
+  }
   auto *bindings=module->getNamedMetadata("ebpfos.koperation.bindings");
   if(bindings)for(auto *row:bindings->operands()) {
    if(row->getNumOperands()!=2)continue;
