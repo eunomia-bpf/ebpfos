@@ -122,3 +122,11 @@ candidates refuse the unproven enclosing-type read; compiled C reverses an
 accepted program prefix, protects a later preparation from stale cleanup and
 leaves all eight active component journals unchanged. Existing seventeen
 entries still switch under BusyBox; no new original or layout change is counted.
+
+[Original VMA member and nested-call publication](anon-member-README.md)
+retains is_mergeable_anon_vma as a direct subprogram, observes both Boolean
+results through its left caller, and holds eight real helper calls during
+compiled publication. Native Linux matches64 fork/remap cases with full mapping
+topology, page permissions and contents. Seventeen published entries remain;
+one additional original member gains explicit execution evidence, not a new
+native binding or WK admission.

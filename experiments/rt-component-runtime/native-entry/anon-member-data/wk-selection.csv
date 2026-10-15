@@ -1,0 +1,2 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner,wk_run,native_btf_id,native_proto,source,reason
+is_mergeable_anon_vma,True,True,True,admitted,admitted,,,,,20261014T221552Z,48941,21416,/var/tmp/sc-native-inline-cr4-20261012/image/mm/vma.o,closed original helper; verified native callers already replaced; no external dependency or kernel writes; retain direct source calls instead of inventing a standalone pointer contract

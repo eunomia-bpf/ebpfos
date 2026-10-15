@@ -30,7 +30,7 @@ def main():
  for i in range(8):check('BusyBox output '+str(i),raw(a.run/'native',f'busybox-{i}.stdout')==raw(a.run/'compiled',f'busybox-{i}.stdout') and len(raw(a.run/'native',f'busybox-{i}.stdout').splitlines())==32)
  c=a.run/'compiled';data=rows(c,'trials');check('eight complete switches and rollback trials',len(data)==8 and rows(c,'verdict')[0]['switches']==rows(c,'verdict')[0]['rollbacks']=='8')
  for i,x in enumerate(data):
-  check(f'whole '+('exec' if a.exec else 'accounting')+f' call {i}',x['held_in_flight']=='1' and x['update_result']=='0' and x['held_first']==x['held_last']==x['old_version'])
+  check(f'whole '+('original member' if (c/'anon-counts.csv.gz').exists() else 'exec' if a.exec else 'accounting')+f' call {i}',x['held_in_flight']=='1' and x['update_result']=='0' and x['held_first']==x['held_last']==x['old_version'])
   check(f'journal epoch and rollback {i}',x['epoch']==str(i+2) and x['state']=='0' and x['rollback_result']=='-22' and x['rollback_epoch']==str(i+1) and x['rollback_applied']=='0')
  counts=rows(c,'counts');stable=[x for x in counts if not a.sched or x['entry'] in ['d_op_flags','bprm_stack_limits','vm_stat_account']]
  check(str(16*entries)+' source snapshots with quiescent totals conserved',len(counts)==16*entries and all(x['entered']==x['completed'] and int(x['entered'])==int(x['zero'])+int(x['nonzero']) and x['bad']=='0' for x in stable))
@@ -47,7 +47,9 @@ def main():
   replay=rows(c,'pelt-replay');tables['pelt-replay']=replay;check('both versions match all512 actual Linux results',len(replay)==1024 and all(x['equal']=='1' and x['native_result']==x['compiled_result'] for x in replay))
   for v in ['1','2']:
    selected=[x for x in replay if x['version']==v];check('version'+v+' replay retains native inputs and results',len(selected)==512 and all(tuple(x[k] for k in ['periods','d1','d3','native_result'])==tuple(n[k] for k in ['periods','d1','d3','result']) for x,n in zip(selected,native)))
- check('eight held '+('exec' if a.exec else 'one-page accounting')+' calls',sum(int(x['held_entered']) for x in final)==sum(int(x['held_completed']) for x in final)==8)
+ member_hold=(c/'anon-counts.csv.gz').exists()
+ held=[r for r in rows(c,'anon-counts') if r['trial']=='7'] if member_hold else final
+ check('eight held '+('original member' if member_hold else 'exec' if a.exec else 'one-page accounting')+' calls',sum(int(x['held_entered']) for x in held)==sum(int(x['held_completed']) for x in held)==8)
  if a.exec:
   selected=[x for x in final if x['entry']=='bprm_stack_limits'];check('both exec versions write the live argument bound',len(selected)==2 and all(int(x['work'])>0 for x in selected))
   check('both exec versions return success and source E2BIG',all(int(x['zero'])>0 and int(x['nonzero'])>0 for x in selected))

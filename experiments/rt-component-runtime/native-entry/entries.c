@@ -154,7 +154,11 @@ __attribute__((section("fentry/bprm_stack_limits"),used)) long rt_exec(unsigned 
 {
  RECORD_BUSYBOX(exec);__sync_fetch_and_add(&exec.entered,1);
  unsigned tid=(unsigned)task_id();int held=0;
+#ifndef RT_ANON_MEMBER
  for(unsigned i=0;i<RT_WORKERS;++i)if(setting.tids[i]==tid){held=1;break;}
+#else
+ (void)tid;
+#endif
  if(held){exec.first=RT_VERSION;__sync_fetch_and_add(&exec.held_entered,1);loop(1048576,delay,(void *)0,0);}
  struct linux_binprm *bprm=(struct linux_binprm *)ctx[0];
  unsigned long old=bprm->argmin;int r=bprm_stack_limits(bprm);

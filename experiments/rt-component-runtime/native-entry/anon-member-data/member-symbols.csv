@@ -1,0 +1,5 @@
+function,section,offset,bytes,object
+is_mergeable_anon_vma.observed,.text,10432,1488,component1.o
+is_mergeable_anon_vma,.text,8064,1152,component1.o
+is_mergeable_anon_vma.observed,.text,10448,1496,component2.o
+is_mergeable_anon_vma,.text,8080,1152,component2.o

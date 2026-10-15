@@ -5,7 +5,7 @@ from run_minmax import command,packed
 HERE=Path(__file__).resolve().parent
 
 def build_wait(out,work,image,common,lower,emit):
- d=work/'wait';d.mkdir()
+ d=work/'wait';d.mkdir(exist_ok=True)
  original=Path('/var/tmp/sc-native-inline-cr4-20261012/image/kernel/exit.o')
  command(out,['llvm-extract-18','--func=pid_child_should_wake','--recursive',original,'-o',d/'original.bc'],'wait-select')
  packed(out/'wait-original.bc.gz',(d/'original.bc').read_bytes())

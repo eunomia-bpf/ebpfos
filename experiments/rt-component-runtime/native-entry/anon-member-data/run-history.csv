@@ -1,0 +1,7 @@
+run,native_completed,compiled_completed,stage,outcome
+results/rt-busybox-anon-member-20261015-01,1,0,compiled KVM setup,"unused old exec hold settings map eliminated; stale map locator exits3 after manager admission, before root loads"
+results/rt-busybox-anon-member-20261015-02,1,0,actual program load,left root admits; right root refuses shared observation map at0 instructions; no source root publication
+results/rt-busybox-anon-member-20261015-03,1,0,actual left root load,one observed closure removes sharing; early internalization removes formal before read ABI; scalar dereference refuses after192 instructions
+results/rt-busybox-anon-member-20261015-04,1,1,native and compiled KVM,"retain interface through read ABI then internalize; eight nested held calls, both Boolean results,64 fork/remap cases and retired counter tests pass"
+results/rt-busybox-anon-member-20261015-05,1,1,native and compiled KVM,same BPF executable sections; additional complete procfs topology and permissions for64 fork/remap cases
+results/rt-anon-member-regression-20261015-01,1,1,fresh preceding eight-component KVM pair,"95 timestamp,75 lifetime and424 inherited report checks pass"

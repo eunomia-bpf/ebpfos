@@ -137,3 +137,7 @@ Its two direct negative controls retain EPERM and unchanged observation maps.
 This changes the diagnostic protocol, not component data authority or the
 production call path. Host-writable live gates cannot establish the compiled
 component's ownership contract.
+
+## Diagnostic storage shared by two real entries, October15
+
+The [RT direct-member differential/CSVs](../../experiments/rt-component-runtime/native-entry/anon-member-analysis.md) retains original is_mergeable_anon_vma below two already replaced VMA entries. Run02 admits the left root, then the right root rejects the shared writable observation map at0 processed instructions. This is an observation ownership conflict, not a source-body instruction rejection. The diagnostic observes a separate original-member copy only through the left closure; the right closure keeps its unobserved original. Final actual roots admit without changing L1 ownership, and64 native-matching fork/remap topology cases plus eight held nested calls pass. Private counters are not shared source-global state: this repairs measurement construction and supplies no general multi-entry shared-storage lifetime contract. Raw results/rt-busybox-anon-member-20261015-02/ retains the initial refusal.

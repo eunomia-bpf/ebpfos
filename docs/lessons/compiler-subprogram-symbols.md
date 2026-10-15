@@ -235,3 +235,7 @@ in eight real-entry switches. Raw attempts03/04 remain failures, attempt05
 stops on a missing negative-control BTF symbol before registration, and the
 final06 pair supplies execution evidence. This changes packaging, not verifier
 semantics, and does not justify internalizing checked readers or public roots.
+
+## Preserve the interface until its read ABI is formed, October15
+
+The [RT original-member step/CSVs](../../experiments/rt-component-runtime/native-entry/anon-member-analysis.md) makes a diagnostic copy private before the common read/argument ABI pass. LLVM removes its constant Boolean formal; the original interface description no longer matches, and a scalar dereference at88 rejects after192 processed instructions in run03. Keeping the copy visible through that pass retains its two-formal source description; the existing final context pass then makes it a static member with real ELF FUNC and BTF records. Both final left callers admit at6121/6132 under the unchanged1000000 budget, and a right unobserved direct member stays804. The private helper receives its actual caller context, not a guessed standalone pointer contract. No new pointer trust or source guard is added. Raw results/rt-busybox-anon-member-20261015-03/ and -04/ retain both stages; original source/authority tables stay exact, while the observation code intentionally changes the left executable. This is diagnostic staging, not a new WK admission.
