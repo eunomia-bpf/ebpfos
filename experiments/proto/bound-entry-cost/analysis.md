@@ -1,9 +1,11 @@
-# Checkpoint analysis
+# Analysis
 
 Measured raw is `results/proto-bound-entry-cost-20261015-01/`. Successful
-final binding guests are `24-native` and `25-compiled`; corrected-clock
-attribution is `28-attribute`. The interrupted `30-oracle` produced no
-complete guest result and receives no native comparison credit.
+final binding guests are `24-native` and `25-compiled`. Final attribution is
+the completed `35-attribute`; the separate native oracle is `31-oracle`.
+`attempts.csv` and the named raw directories preserve all preceding attempts.
+The interrupted `30-oracle` produced no complete guest result and receives
+no execution credit.
 
 RT's retained native/compiled kernel logs in
 `results/rt-busybox-random-link-20261015-02/{native,compiled}/kernel.log.gz`
@@ -14,7 +16,11 @@ the native halves are185/160 ns. These are overlapping instrumentation
 intervals. Activation precedes their first timestamp and is excluded.
 
 The same image's new clock controls and actual unchanged replacement reproduce
-the HPET scale and show130 ns with the RNG observer on TSC. They do not price
+the HPET scale and show115 ns with the RNG observer on TSC. Native intervals
+are230 ns on TSC and38.240 us on HPET with that observer; their fentry/fexit
+brackets include observer transitions absent from the compiled inner clock.
+The 256 observed RNG words produce exactly the corresponding native/BPF
+pages, without assuming equal random words across guests. These intervals do not price
 the original activation layer. Its ordinary tracing enter/exit guards are
 measured separately on #63; the complete RT entry/trampoline is not isolated.
 Neither the #63 result nor the pure fixture contracts are projected as a new
@@ -43,15 +49,17 @@ the corrected guest retains the retries and unloads normally.
 The first native direct control was hoisted out of its timing loop; its result
 was rejected and a compiler barrier retains every call, without extra machine
 instructions. Adding the two-scalar adapter required new matched guests.
-The arithmetic-only BPF control is also hoisted and remains explicitly
-unusable as a per-call body price in this checkpoint. A four-vCPU attribution
+The arithmetic-only BPF control was also hoisted; a compiler barrier and
+noinline boundaries repair the final measured forms. A four-vCPU attribution
 guest exhausted diagnostic sampling capacity; the corrected one-vCPU control
 resets sample capacity before each window and records selected clocks.
 The first one-vCPU oracle attempted TSC before calibration exposed its final
 name; the revised controller retries ordinary selection rather than declaring
-TSC reliable. The interrupted retry is not reported as execution evidence.
+TSC reliable. The interrupted retry is not reported as execution evidence;
+the later complete oracle does supply the separate native comparison.
 
-Next: finish that separate native oracle, repair the arithmetic timing control,
-and measure the compiled-to-native edge against a bound direct control.
-The current result is about2.7 ns excess for native scalar caller to bound JIT
-fixture, not an assertion of exact direct-call equality in both directions.
+The original argument-frame adapter costs about2.7 ns above its native scalar
+control. The [typed direct-call follow-up](../link-call-directions/README.md)
+removes that adapter by binding independently verified scalar globals, and
+measures both call directions. No WK function count or whole-kernel speed
+claim follows from either fixture.

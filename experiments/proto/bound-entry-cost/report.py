@@ -56,5 +56,15 @@ def main():
   detail=gzip.decompress(fail.read_bytes()).decode().splitlines()[-1] if fail.exists() else ''
   attempts.append(dict(attempt=r.name,status=status,detail=detail))
  write('attempts.csv',attempts)
+ historical=raw.parent/'rt-busybox-random-link-20261015-02';events=[];intervals=[]
+ for arm in ('native','compiled'):
+  log=gzip.decompress((historical/arm/'kernel.log.gz').read_bytes()).decode()
+  for number,line in enumerate(log.splitlines()):
+   if 'clocksource: Switched to clocksource' in line or 'Marking clocksource tsc unstable' in line:events.append(dict(arm=arm,line=number+1,event=line))
+  source=rows(historical/arm/'random-link-samples.csv.gz');words=rows(historical/arm/'random-link-words.csv.gz')
+  for r in source:
+   matches=[w for w in words if w['task']==r['task'] and int(r['begin'])<=int(w['time'])<=int(r['end'])];assert len(matches)==1
+   stamp=int(matches[0]['time']);intervals.append(dict(arm=arm,version=r['version'],index=r['index'],before_rng_return=stamp-int(r['begin']),after_rng_return=int(r['end'])-stamp,total=int(r['end'])-int(r['begin'])))
+ write('historical-clocks.csv',events);write('historical-intervals.csv',intervals)
  print('extracted',len(data),'activation windows;',len(sample),'attribution windows;',len(real),'real-entry intervals;',len(joined),'RNG matches')
 if __name__=='__main__':main()

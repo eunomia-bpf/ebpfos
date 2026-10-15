@@ -29,3 +29,8 @@ attempt,status,detail
 28-attribute,complete,
 29-build,complete,
 30-oracle,interrupted_or_running,
+31-oracle,complete,
+32-build,complete,
+33-attribute,complete,
+34-build,complete,
+35-attribute,complete,

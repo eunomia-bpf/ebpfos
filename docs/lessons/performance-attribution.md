@@ -165,3 +165,10 @@ work remains, so this change establishes neither zero overhead nor a plain-call
 execution path.
 
 PX2's [controlled bound-entry measurements](../../experiments/proto/bound-entry-cost/README.md) identify the clock-source confound behind WK's historical RT `randomize_page`110× ratio: the native guest used TSC and the compiled guest switched to HPET. WK's [corrected extraction](../history/wk-runs/wk-runtime-progress-20261015/analysis.md) retains the observed340/37,495/37,640 ns intervals, clears their unsupported ratio field, and preserves the clock controls as adjacent CSV. One-CPU source intervals vary80/130 ns on TSC versus20,655/45,875 ns on HPET, without/with the RNG observer; those intervals do not include the activation trampoline. Keep the separate+2.7 ns scalar binding fixture separate from original-entry coverage and RT's traced whole-call observations. No new WK guest or changed admission count follows from the correction.
+
+
+## Direct scalar bindings and controlled clocks, 2026-10-15
+
+The completed [clock attribution](../../experiments/proto/bound-entry-cost/README.md) adds a separate native oracle and repaired per-call controls: 512 real-entry intervals and256 exact observed-RNG matches. Final TSC medians are180/230 ns native and70/115 ns compiled without/with the RNG observer; native observer transitions and compiled inner clocks are different brackets. On HPET the observer-enabled medians are38.240/38.155 us. Neither a cross-clock ratio nor these unequal instrumentation brackets prices activation.
+
+The [typed scalar direct-call follow-up](../../experiments/proto/link-call-directions/README.md) removes the earlier argument-frame adapter and compares the same loaded JIT target through fixed and switchable direct sites. Median differences below0.005 ns are quantization/noise, while paired p99s retain7.3–8.5 ns outliers. Native implementation contrasts of+0.30/−0.31 ns include code generation and layout. Four loaded import bodies contain an ordinary direct E8 call to the native symbol. These small scalar fixtures add no real Linux entry count or general context/effect proof.

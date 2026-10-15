@@ -1,0 +1,7 @@
+arm,line,event
+native,159,clocksource: Switched to clocksource tsc-early
+native,190,clocksource: Switched to clocksource tsc
+compiled,159,clocksource: Switched to clocksource tsc-early
+compiled,191,clocksource: Switched to clocksource tsc
+compiled,193,clocksource: Marking clocksource tsc unstable due to inter CPU skew
+compiled,198,clocksource: Switched to clocksource hpet

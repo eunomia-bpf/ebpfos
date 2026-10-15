@@ -11,14 +11,14 @@ __attribute__((noinline)) static U64 empty(U64 a,U64 b){asm volatile("":::"memor
 __attribute__((section("syscall"),used)) int measure(void *ctx)
 {
  struct call_frame *frame=ctx;
- U64 n=frame->input[0],sum=0,args[2]={frame->input[1],frame->input[2]};
+ U64 n=frame->input[0],word=frame->input[3],sum=0,args[2]={frame->input[1],frame->input[2]};
  if(n<1||n>32)return 1;
  U64 begin=now();
  for(unsigned i=0;i<n;i++){
 #if MODE==0
   sum+=empty(args[0],args[1]);
 #elif MODE==1
-  sum+=arithmetic(args[0],args[1],frame->input[3]);
+  sum+=arithmetic(args[0],args[1],word);
 #elif MODE==2
   sum+=get_random_u64();
 #elif MODE==3

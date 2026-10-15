@@ -102,3 +102,8 @@ Renaming only the variable to `field_license` produces the object and permits
 the read-only differential. `observer-codegen.log` and the corrected source
 remain in `results/v-typed-global-inputs-20261014/checks.tar.gz`; the first
 BPF guest preparation stops on the absent object and executes no program.
+
+
+## Bound-entry timing control recurrence, 2026-10-15
+
+The first [bound-entry control](../../experiments/proto/bound-entry-cost/analysis.md) build again names its GPL data symbol `license` in the `license` section, and LLVM reports a duplicate symbol before any load. Rename the data symbol `bench_license` while preserving the section. `results/proto-bound-entry-cost-20261015-01/attempts/01-build/` retains that real failure; no verifier or execution credit is assigned to it.

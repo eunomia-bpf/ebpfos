@@ -2,6 +2,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Linker/Linker.h"
@@ -35,6 +36,7 @@ int main(int argc,char **argv){
   SmallVector<CallInst*,2> calls;for(auto &b:*dst)for(auto &i:b)if(auto *call=dyn_cast<CallInst>(&i))if(auto *f=call->getCalledFunction();f&&f->getName()=="get_random_u64")calls.push_back(call);
   for(auto *call:calls){call->replaceAllUsesWith(dst->getArg(2));call->eraseFromParent();}
   dst->setAttributes(AttributeList());dst->addFnAttr(Attribute::NoInline);privateFunction(*dst);
+  IRBuilder<> keep(&*dst->getEntryBlock().getFirstInsertionPt());keep.CreateCall(InlineAsm::get(FunctionType::get(keep.getVoidTy(),false),"","~{memory}",true));
  }else if(mode==3||mode==4){
   // Full frozen RT module is supplied for mode 4; original source for mode 3.
   if(auto *used=s->getGlobalVariable("llvm.used"))used->eraseFromParent();
@@ -44,6 +46,7 @@ int main(int argc,char **argv){
   for(auto &f:*s)if(!f.isDeclaration()&&f.getName()!=root)privateFunction(f);
   if(Linker::linkModules(*m,std::move(s)))return 4;
   privateFunction(*m->getFunction(root));
+  m->getFunction(root)->addFnAttr(Attribute::NoInline);
   if(mode==4){
    // Reset only diagnostic sample capacity, before the outer clock bracket.
    auto *samples=m->getGlobalVariable("random_samples",true);
