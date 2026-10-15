@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-eligibility-body-cost-20261015-01/work-retained.tar.gz,168,10,1127287876,531160808,7ed16f928d3e81eb72be6ca8cf23f06f5368c1399e17bc8282668416851b8df9,1,1

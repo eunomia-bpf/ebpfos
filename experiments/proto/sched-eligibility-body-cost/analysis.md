@@ -39,6 +39,8 @@ alternate. No clock-floor subtraction is made. Single-call medians cluster
 at 30–40 ns with about 10 ns timer granularity, so they cannot resolve the
 few-nanosecond transformations. Single-call tails and window-mean tails
 remain distinct in [latency.csv](latency.csv).
+With only 31 batched windows per copy, the empirical p99 is that copy's
+observed maximum, not a population tail bound.
 
 ## Arithmetic and attribution
 
@@ -72,7 +74,8 @@ control ranges from −0.63 to +0.63 ns across copies/cases, despite identical
 JIT bytes. Cleanup alone has identical executable bytecode and JIT, yet a
 separate guest shifts by about 0.63 ns. Small differences require these controls.
 Do not add the individual transformations' savings or assign all carry gains
-to the two spill slots. Outlining alone/with the short path is slower in the
+to the two spill slots. The smallest differences are comparable to the
+unchanged control's spread. Outlining alone/with the short path is slower in the
 separate runs and still spills 16 B inside its helper.
 
 Across the retained set, arithmetic expansion and lost pointer facts remain
@@ -116,3 +119,6 @@ quiescence. The prior [RT readback](../sched-linked-state-cost/handoff.md)
 records 87 installed entries and at least six with retained execution samples;
 the direct publication visibility point still must not be described as a
 drain of old calls. RT owns completing that milestone.
+
+
+Retained artifacts: `results/proto-sched-eligibility-body-cost-20261015-01/work-retained.tar.gz` preserves 168 regular files and 10 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore this work tree from its archive before reusing the diagnostic image; rebuild from current matching RT inputs when needed.
