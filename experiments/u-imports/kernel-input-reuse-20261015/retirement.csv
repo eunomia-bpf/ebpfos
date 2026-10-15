@@ -1,0 +1,2 @@
+result_commit,archive,archive_sha256,all_archive_members_verified,live_members_verified,deleted_regular_build_bytes,retained_U_build_trees,borrowed_files_deleted,raw_evidence_deleted,external_symlink_references,process_references
+12c8f23c9,results/u-input-reuse-20261015/build.tar.gz,0c30e2bd415bcdb5297d3ec848fb497bc987589e66764f73027f0dc7e273bea1,2654,2654,69243877,1,0,0,0,0
