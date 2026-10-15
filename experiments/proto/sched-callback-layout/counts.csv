@@ -1,0 +1,9 @@
+measure,value
+actual_KVM_prepare_refusals,24
+retained_RT_installed,87
+current_model_refuses,24
+missing_function_prototype_case,23
+strict_model_layout_compatible,23
+remaining_array_pointee_mismatch,1
+new_KVM_runs,0
+new_installed_entries,0

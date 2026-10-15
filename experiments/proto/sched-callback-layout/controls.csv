@@ -1,0 +1,8 @@
+control,current_accepts,strict_accepts
+equal_callback,0,1
+different_return,0,0
+extra_argument,0,0
+different_argument,0,0
+pointee_const,0,0
+record_size,0,0
+field_offset,0,0
