@@ -21,3 +21,5 @@ Next U class: the15 actual kernel-global or linker-boundary binding failures rem
 The historical BusyBox pair is not rerun: `pcpu_next_md_free_region` last admits; `pcpu_chunk_refresh_hint` last lacks the checked native `pcpu_block_update` binding before its body. The old six hubs retain their native-boundary status and gain no new eBPF credit.
 
 Raw: `results/u-loop-iterator-exits-20261015/`, including all10 load/verifier/loader triplets, guest command and serial output, reconstruction receipt, both compiler arms, final-product reproduction, host logs and machine audit. [Archive receipt](archive.csv) records the complete build snapshot and its checked member hashes. Raw output is retained after build retirement.
+
+After result commit `3b62c5336` was verified on `origin/main`, all1,437 archive members and the live build were hash-checked again. The38,861,135-byte build tree was deleted; the raw archive/output and75MiB typed image remain. [Retirement receipt](retirement.csv).
