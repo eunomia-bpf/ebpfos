@@ -11,6 +11,6 @@ Bitcode differs through context metadata-kind tables; actual hashes stay distinc
 **The combined 5,808-entry/checked-dispatch image remains incomplete.** The current
 image stays unchanged; the remaining 72 include seven proved separately.
 
-[Providers](native-provider-bulk-20261015-providers.csv), [units](native-provider-bulk-20261015-units.csv), [controls](native-provider-bulk-20261015-controls.csv), [all 164 providers](native-provider-bulk-20261015-remaining.csv), [counts](native-provider-bulk-20261015-counts.csv).
+[Providers](native-provider-bulk-20261015-providers.csv), [units](native-provider-bulk-20261015-units.csv), [final owners](native-provider-bulk-20261015-owners.csv), [controls](native-provider-bulk-20261015-controls.csv), [all 164 providers](native-provider-bulk-20261015-remaining.csv), [counts](native-provider-bulk-20261015-counts.csv).
 Raw: results/p-native-provider-bulk-20261015/; compressed actual units, generators,
 drivers, native/BTF comparisons, initial failures and corrected controls.

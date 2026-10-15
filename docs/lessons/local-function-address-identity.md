@@ -65,3 +65,14 @@ Compare the expected identity-table columns and producer with the supplied file 
 The [native provider composition/CSVs](../../experiments/p-asm-files/native-provider-merge-20261015.md) records a later pre-LTO composition gap: the original-archive catalog lacked164 generated providers in the complete native image. Seven retained exports now merge into their owning LLVM units without replacing483 original bodies or443 initializers. Matching a private callee requires both its physical ABI/attributes and its source definition/owning unit; sixteen controls include wrong units and equal-name ABI changes. The KVM native/native family preserves one shared allocation over32,768 cases, with four original native functions retaining identical machine bytes. Raw `results/p-native-provider-merge-20261015/` keeps the derived units and commands. Complete image composition and source admission remain open.
 
 The same [provider composition report](../../experiments/p-asm-files/native-provider-merge-20261015.md) now records four source-prototype negatives accepted by the initial physical-ABI-only merge: changed record layout, record name, field name and qualifier. Complete source DI graph comparison repairs all four; unknown descriptions and declaration-only callees refuse, with no pointer/layout cast. All seven real replay outputs remain byte-identical. The expanded recursive-record KVM family completes32,768 cases without differences;22 host refusal controls pass. No combined kernel image used the mismatched diagnostic imports. Updated raw/source extracts remain in `results/p-native-provider-merge-20261015/`.
+
+The [bulk provider replay/CSVs](../../experiments/p-asm-files/native-provider-bulk-20261015.md)
+exposes a handoff variant: the build selected one final artifact per original
+C unit, but its provider CSV named producer intermediates. Three versions of
+drivers/base/core.c could therefore be selected by a naive CSV consumer,
+duplicating original storage. Before any combined image used that CSV, all
+rows were corrected to the final owning artifact. An actual symbol audit
+finds every one of92 selected providers exactly once in42 units. Retained
+initial CSV and corrected owner audit are under results/p-native-provider-bulk-20261015/.
+A producer's output is not a second owner; compose its exports into the one
+owning unit before listing the link inputs. No wrong-owner image was built.

@@ -14,8 +14,8 @@ __ebpfos_native_unit_1d14a574e857___do_trace_initcall_finish,init/main.c,origina
 __ebpfos_native_unit_1d14a574e857___do_trace_initcall_level,init/main.c,original private C body,units/17/named.bc,True
 __ebpfos_native_unit_1d14a574e857___do_trace_initcall_start,init/main.c,original private C body,units/17/named.bc,True
 __ebpfos_native_unit_20549bcacb33___do_trace_x86_fpu_regs_deactivated,arch/x86/kernel/fpu/core.c,original private C body,units/2/named.bc,True
-__ebpfos_native_unit_2b16ee69fe32_status_show,drivers/base/core.c,original private C body,units/7/named.bc,True
-__ebpfos_native_unit_2b16ee69fe32_uevent_store,drivers/base/core.c,original private C body,units/7/named.bc,True
+__ebpfos_native_unit_2b16ee69fe32_status_show,drivers/base/core.c,original private C body,words/2/provider.bc,True
+__ebpfos_native_unit_2b16ee69fe32_uevent_store,drivers/base/core.c,original private C body,words/2/provider.bc,True
 __ebpfos_native_unit_3f3195ea219d_parse_probe_arg,kernel/trace/trace_probe.c,original private C body,units/31/named.bc,True
 __ebpfos_native_unit_3fa10b612476___do_trace_contention_begin,kernel/locking/qspinlock.c,original private C body,units/23/named.bc,True
 __ebpfos_native_unit_3fa10b612476___do_trace_contention_end,kernel/locking/qspinlock.c,original private C body,units/23/named.bc,True
@@ -61,11 +61,11 @@ __ebpfos_native_unit_f436d2c0b4f5_modalias_show,drivers/base/platform.c,original
 __ebpfos_native_unit_fa19cdd9c336_set_ps_flags,mm/util.c,original private C body,units/39/named.bc,True
 __ebpfos_native_words__dev_err_2_w_b20e5c5aafccf85de09e0dfff318a503,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
 __ebpfos_native_words__dev_err_2_w_bc504c402cd009ae915412625295d710,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
-__ebpfos_native_words__dev_warn_2_none_6a701873213f09695bee70b7998c1956,drivers/base/core.c,existing guarded formatted export,words/1/provider.bc,True
-__ebpfos_native_words__dev_warn_2_none_bb88f65a51eec6efa2307724eb519b4d,drivers/base/core.c,existing guarded formatted export,words/1/provider.bc,True
-__ebpfos_native_words__dev_warn_2_w_97fe62776af09f5fe5c09cddf17039da,drivers/base/core.c,existing guarded formatted export,words/1/provider.bc,True
-__ebpfos_native_words__dev_warn_2_w_b3c1b0045d77cc720db07615972f61a1,drivers/base/core.c,existing guarded formatted export,words/1/provider.bc,True
-__ebpfos_native_words__dev_warn_2_w_efaf728a797842efaf31b7f4aff7f012,drivers/base/core.c,existing guarded formatted export,words/1/provider.bc,True
+__ebpfos_native_words__dev_warn_2_none_6a701873213f09695bee70b7998c1956,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
+__ebpfos_native_words__dev_warn_2_none_bb88f65a51eec6efa2307724eb519b4d,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
+__ebpfos_native_words__dev_warn_2_w_97fe62776af09f5fe5c09cddf17039da,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
+__ebpfos_native_words__dev_warn_2_w_b3c1b0045d77cc720db07615972f61a1,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
+__ebpfos_native_words__dev_warn_2_w_efaf728a797842efaf31b7f4aff7f012,drivers/base/core.c,existing guarded formatted export,words/2/provider.bc,True
 __ebpfos_native_words__printk_1_none_0bc1d38f43809d6b5be1f1ba0b2a523d,kernel/printk/printk.c,existing guarded formatted export,words/0/provider.bc,True
 __ebpfos_native_words__printk_1_none_237cea2c63c70a7c403305bd55605f50,kernel/printk/printk.c,existing guarded formatted export,words/0/provider.bc,True
 __ebpfos_native_words__printk_1_none_be8e20f1e2e683c40b8a3fb9a0ef3ade,kernel/printk/printk.c,existing guarded formatted export,words/0/provider.bc,True
