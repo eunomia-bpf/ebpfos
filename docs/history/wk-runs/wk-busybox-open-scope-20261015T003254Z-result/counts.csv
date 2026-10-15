@@ -1,0 +1,13 @@
+metric,value
+roots,1012
+compiled,807
+own_body_admitted,94
+closure_complete,82
+failed_own_bodies,918
+admitted_but_unclosed,12
+target,810
+target_gap,728
+real_units,1605
+inventory_only_dependencies,4320
+load_triplets,800
+exact_cache_receipts,800
