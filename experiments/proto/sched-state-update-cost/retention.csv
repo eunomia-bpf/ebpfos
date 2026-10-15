@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-state-update-cost-20261015-01/work-retained.tar.gz,156,20,927780530,412272640,55620d11b1243b92481f4d0f88ca06df09cd0b4bfe8fb0fb908e6936d32d4289,1,1

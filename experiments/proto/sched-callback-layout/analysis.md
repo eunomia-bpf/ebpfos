@@ -54,3 +54,6 @@ source/build output, the current draft snapshot and a receipt naming the
 existing RT evidence read. Native images, BTF and IR are borrowed, never
 copied. This host-only explanation adds zero admissions, installed entries,
 or timed calls. Existing verifier semantics and all budgets remain unchanged.
+
+
+Retained host artifacts: `results/proto-sched-callback-layout-20261015-01/work-retained.tar.gz` preserves three regular files. Every file hash was read back before removing only the owned host diagnostic scratch, after its analysis and extracts were pushed. [Retention sizes/hash](retention.csv). Compressed diagnosis logs and the borrowed-evidence receipt remain; no canonical or RT inputs were removed.

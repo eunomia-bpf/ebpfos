@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-callback-layout-20261015-01/work-retained.tar.gz,3,0,3966807,1815815,8cf9bb8f199ff89d7589a4b10afcfb61269bcc4a7c4e19ec206cefa0f18a4424,1,1

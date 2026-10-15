@@ -159,3 +159,6 @@ Replay: `run.py --out <raw> --stage build`, `image.py --out <raw>`,
 `clean`, `share`, `paired`; `context.py`, `report.py`, `audit.py` take the same
 `--out`. These borrow RT's fixed retained inputs and original native headers;
 they are a small diagnostic, not a whole-image batch.
+
+
+Retained artifacts: `results/proto-sched-state-update-cost-20261015-01/work-retained.tar.gz` preserves 156 regular files and 20 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore this work tree from its archive before reusing the diagnostic image; rebuild from current matching RT inputs when needed.
