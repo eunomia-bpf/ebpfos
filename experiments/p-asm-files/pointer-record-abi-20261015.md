@@ -44,3 +44,9 @@ after this analysis and CSVs are pushed; old citations are historical).
 Operator-requested retirement removed **4,041,428,992 allocated bytes** from766
 published P raw/build paths. [Receipt](pointer-record-abi-20261015-retirement.csv).
 Only active ABI diagnostics and consumed WK/RT image/compiler inputs remained.
+
+After publication, retired a further **1,037,914,112 allocated bytes**
+from completed raw, two superseded image trees and final-link intermediates.
+[Final retirement receipt](pointer-record-abi-20261015-final-retirement.csv).
+The final handoff image and active WK/RT inputs remain; raw citations above
+are now historical.
