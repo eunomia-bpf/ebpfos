@@ -323,13 +323,13 @@ deactivate_task,advanced phase,compiler,types: LLVM ERROR: unresolved indirect c
 default_idle_call,unchanged first stop,compiler,native-boundary: outside module function lacks a checked native binding,,default_idle_call,compiler,native-boundary: outside module function lacks a checked native binding,,default_idle_call
 default_wake_function,unchanged first stop,load_or_dependency,dependency not compiled,,default_wake_function,load_or_dependency,dependency not compiled,,default_wake_function
 dequeue_dl_entity,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,dequeue_dl_entity,load_or_dependency,dependency not compiled,,dequeue_dl_entity
-dequeue_entities,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,dequeue_entities,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,dequeue_entities
+dequeue_entities,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,dequeue_entities,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,dequeue_entities
 dequeue_pushable_dl_task,advanced phase,load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,,dequeue_pushable_dl_task,own_body,other: pointer store: destination is not writable,76,dequeue_pushable_dl_task
 dequeue_pushable_task,advanced phase,load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,,dequeue_pushable_task,own_body,other: # is ptr_list_head invalid negative access: off=-#,25,dequeue_pushable_task
 dequeue_rt_stack,unchanged first stop,load_or_dependency,dependency not compiled,,dequeue_rt_stack,load_or_dependency,dependency not compiled,,dequeue_rt_stack
 dequeue_task,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,dequeue_task,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",18,dequeue_task
 dequeue_task_dl,unchanged first stop,load_or_dependency,dependency not compiled,,dequeue_task_dl,load_or_dependency,dependency not compiled,,dequeue_task_dl
-dequeue_task_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,dequeue_task_fair,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,dequeue_task_fair
+dequeue_task_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,dequeue_task_fair,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,dequeue_task_fair
 dequeue_task_idle,advanced phase,load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,,dequeue_task_idle,own_body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,38,dequeue_task_idle
 dequeue_task_rt,unchanged first stop,load_or_dependency,dependency not compiled,,dequeue_task_rt,load_or_dependency,dependency not compiled,,dequeue_task_rt
 dequeue_task_stop,unchanged first stop,load_or_dependency,dependency not compiled,,dequeue_task_stop,load_or_dependency,dependency not compiled,,dequeue_task_stop
@@ -376,14 +376,14 @@ enqueue_pushable_dl_task,changed stop; direction unestablished,own_body,btf_prot
 enqueue_pushable_task,changed stop; direction unestablished,own_body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,15,enqueue_pushable_task,own_body,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",64,enqueue_pushable_task
 enqueue_task,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,enqueue_task,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",19,enqueue_task
 enqueue_task_dl,changed stop; direction unestablished,compiler,native-boundary: outside module function lacks a checked native binding,,enqueue_task_dl,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,enqueue_task_dl
-enqueue_task_fair,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,enqueue_task_fair,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,enqueue_task_fair
+enqueue_task_fair,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,enqueue_task_fair,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,enqueue_task_fair
 enqueue_task_rt,unchanged first stop,load_or_dependency,dependency not compiled,,enqueue_task_rt,load_or_dependency,dependency not compiled,,enqueue_task_rt
 enqueue_task_stop,unchanged first stop,load_or_dependency,dependency not compiled,,enqueue_task_stop,load_or_dependency,dependency not compiled,,enqueue_task_stop
 enqueue_top_rt_rq,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,enqueue_top_rt_rq,load_or_dependency,dependency not compiled,,enqueue_top_rt_rq
 entity_eligible,unchanged first stop,admitted,admitted,,entity_eligible,admitted,admitted,,entity_eligible
 entity_lag,unchanged first stop,admitted,admitted,,entity_lag,admitted,admitted,,entity_lag
-fair_server_init,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,fair_server_init,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,fair_server_init
-fair_server_pick_task,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,fair_server_pick_task,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,fair_server_pick_task
+fair_server_init,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,fair_server_init,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,fair_server_init
+fair_server_pick_task,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,fair_server_pick_task,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,fair_server_pick_task
 find_get_task,unchanged first stop,compiler,native-boundary: outside module function lacks a checked native binding,,find_get_task,compiler,native-boundary: outside module function lacks a checked native binding,,find_get_task
 find_later_rq,unchanged first stop,own_body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,19,find_later_rq,own_body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,19,find_later_rq
 find_lock_later_rq,position changed; direction unestablished,load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,,find_lock_later_rq,load_or_dependency,btf_prototype: arg## fixed memory cannot erase typed write authority,7,find_lock_later_rq
@@ -481,12 +481,12 @@ perf_trace_sched_switch,unchanged first stop,compiler,native-boundary: outside m
 perf_trace_sched_wake_idle_without_ipi,unchanged first stop,compiler,native-boundary: outside module function lacks a checked native binding,,perf_trace_sched_wake_idle_without_ipi,compiler,native-boundary: outside module function lacks a checked native binding,,perf_trace_sched_wake_idle_without_ipi
 perf_trace_sched_wakeup_template,unchanged first stop,compiler,native-boundary: outside module function lacks a checked native binding,,perf_trace_sched_wakeup_template,compiler,native-boundary: outside module function lacks a checked native binding,,perf_trace_sched_wakeup_template
 pick_earliest_pushable_dl_task,unchanged first stop,admitted,admitted,,pick_earliest_pushable_dl_task,admitted,admitted,,pick_earliest_pushable_dl_task
-pick_next_entity,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,pick_next_entity,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,pick_next_entity
+pick_next_entity,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,pick_next_entity,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,pick_next_entity
 pick_next_pushable_dl_task,unchanged first stop,admitted,admitted,,pick_next_pushable_dl_task,admitted,admitted,,pick_next_pushable_dl_task
 pick_next_pushable_task,unchanged first stop,admitted,admitted,,pick_next_pushable_task,admitted,admitted,,pick_next_pushable_task
-pick_next_task_fair,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,pick_next_task_fair,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,pick_next_task_fair
+pick_next_task_fair,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,pick_next_task_fair,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,pick_next_task_fair
 pick_task_dl,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,pick_task_dl,load_or_dependency,dependency not compiled,,pick_task_dl
-pick_task_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,pick_task_fair,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,pick_task_fair
+pick_task_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,pick_task_fair,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,pick_task_fair
 pick_task_idle,unchanged first stop,admitted,admitted,,pick_task_idle,admitted,admitted,,pick_task_idle
 pick_task_rt,unchanged first stop,admitted,admitted,,pick_task_rt,admitted,admitted,,pick_task_rt
 pick_task_stop,unchanged first stop,admitted,admitted,,pick_task_stop,admitted,admitted,,pick_task_stop
@@ -539,7 +539,7 @@ remove_entity_load_avg,unchanged first stop,load_or_dependency,dependency not co
 remove_wait_queue,unchanged first stop,own_body,other: pointer store: destination is not writable,18,remove_wait_queue,own_body,other: pointer store: destination is not writable,18,remove_wait_queue
 replenish_dl_entity,unchanged first stop,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,replenish_dl_entity,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,replenish_dl_entity
 replenish_dl_new_period,unchanged first stop,load_or_dependency,dependency not compiled,,replenish_dl_new_period,load_or_dependency,dependency not compiled,,replenish_dl_new_period
-requeue_delayed_entity,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,requeue_delayed_entity,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,requeue_delayed_entity
+requeue_delayed_entity,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,requeue_delayed_entity,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,requeue_delayed_entity
 requeue_task_rt,unchanged first stop,own_body,pointer_provenance: # invalid mem access 'scalar',23,requeue_task_rt,own_body,pointer_provenance: # invalid mem access 'scalar',23,requeue_task_rt
 resched_cpu,unchanged first stop,load_or_dependency,dependency not compiled,,resched_cpu,load_or_dependency,dependency not compiled,,resched_cpu
 resched_curr,unchanged first stop,load_or_dependency,dependency not compiled,,resched_curr,load_or_dependency,dependency not compiled,,resched_curr
@@ -698,7 +698,7 @@ task_can_attach,unchanged first stop,admitted,admitted,,task_can_attach,admitted
 task_contending,advanced phase,compiler,native-boundary: outside module function lacks a checked native binding,,task_contending,own_body,other: # is ptr_sched_dl_entity invalid negative access: off=-#,18,task_contending
 task_cputime_adjusted,changed stop; direction unestablished,own_body,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",22,task_cputime_adjusted,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",24,task_cputime_adjusted
 task_curr,unchanged first stop,admitted,admitted,,task_curr,admitted,admitted,,task_curr
-task_dead_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,task_dead_fair,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,task_dead_fair
+task_dead_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,task_dead_fair,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,task_dead_fair
 task_fork_dl,unchanged first stop,admitted,admitted,,task_fork_dl,admitted,admitted,,task_fork_dl
 task_fork_fair,regressed,admitted,admitted,,task_fork_fair,own_body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",5,task_fork_fair
 task_non_contending,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,task_non_contending,own_body,ownership: # must be referenced or trusted,139,task_non_contending
@@ -814,7 +814,7 @@ wake_up_state,unchanged first stop,load_or_dependency,dependency not compiled,,w
 wake_up_var,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,wake_up_var,load_or_dependency,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,2,wake_up_var
 wakeup_preempt,advanced phase,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,wakeup_preempt,load_or_dependency,dependency not compiled,,wakeup_preempt
 wakeup_preempt_dl,unchanged first stop,load_or_dependency,dependency not compiled,,wakeup_preempt_dl,load_or_dependency,dependency not compiled,,wakeup_preempt_dl
-wakeup_preempt_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,wakeup_preempt_fair,load_or_dependency,component_link: restored_packet_import __update_load_avg_se calls=#,,wakeup_preempt_fair
+wakeup_preempt_fair,changed stop; direction unestablished,load_or_dependency,dependency not compiled,,wakeup_preempt_fair,load_or_dependency,component_link: component unit ABI mismatch: <symbol>,,wakeup_preempt_fair
 wakeup_preempt_idle,unchanged first stop,load_or_dependency,dependency not compiled,,wakeup_preempt_idle,load_or_dependency,dependency not compiled,,wakeup_preempt_idle
 wakeup_preempt_rt,unchanged first stop,load_or_dependency,dependency not compiled,,wakeup_preempt_rt,load_or_dependency,dependency not compiled,,wakeup_preempt_rt
 wakeup_preempt_stop,unchanged first stop,admitted,admitted,,wakeup_preempt_stop,admitted,admitted,,wakeup_preempt_stop

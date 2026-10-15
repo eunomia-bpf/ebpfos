@@ -322,7 +322,10 @@ def enrich_compiler_failures(run, rows):
 
 def refresh_preparation_failures(run, rows):
     """Read actual preparation exits; a killed linker supplies no body verdict."""
-    from run import message
+    # Frozen controllers keep an older run.message alias. This stateless
+    # report parser must follow the freshly reloaded report, not that alias.
+    import importlib
+    message = importlib.reload(importlib.import_module('verifier_diagnostics')).message
     identity = run/'identity.json.gz'
     recipes = []
     if identity.exists():
@@ -332,14 +335,14 @@ def refresh_preparation_failures(run, rows):
             row.pop('preparation_cause', None)
             if row.get('verification') != 'link_failure': continue
             hint = (row.get('verifier_class') or '').removeprefix('linked_')
-            stages = dict.fromkeys(['source','driver', *[stage[0] for stage in recipes], hint,'codegen'])
+            stages = dict.fromkeys(['compiled-dependencies','source','driver', *[stage[0] for stage in recipes], hint,'codegen'])
             for stage in stages:
                 data = raw.read(f'{row["id"]}/{stage}.gz')
                 if data is None: continue
                 header, text = gzip.decompress(data).decode(errors='replace').split('\n', 1)
                 rc = json.loads(header)['rc']
                 if not rc: continue
-                category = 'component_link' if stage in {'source','driver'} else 'linked_'+stage
+                category = 'component_link' if stage in {'compiled-dependencies','source','driver'} else 'linked_'+stage
                 diagnostic = message(text)
                 if rc == -9:
                     category, diagnostic = 'batch_process', 'load preparation process killed by signal 9'

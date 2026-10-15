@@ -28,6 +28,30 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_compiled_dependency_error_survives_later_import_progress(self):
+        rows=[]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for index, provider in enumerate(['entity_lag', 'another_provider'], 1):
+                logs=root/'link'/str(index); logs.mkdir(parents=True)
+                text=('component unit ABI mismatch: '+provider+'\n'
+                      'compiled_argument_extensions cpudl_clear attributes=1\n'
+                      'restored_packet_import __update_load_avg_se calls=1\n')
+                (logs/'compiled-dependencies.gz').write_bytes(gzip.compress(
+                    (json.dumps(dict(rc=1))+'\n'+text).encode()))
+                rows.append(dict(id=index,function='caller'+str(index),compiled=True,
+                    admitted=False,verification='link_failure',verifier_class='component_link',
+                    verifier_message=text.splitlines()[-1],own_body_verdict='not_checked'))
+            with patch('run.message', return_value='restored_packet_import stale calls=1'):
+                refresh_preparation_failures(root,rows)
+        self.assertEqual({cause(row) for row in rows},
+                         {'component_link: component unit ABI mismatch: <symbol>'})
+        self.assertTrue(all(row['preparation_stage']=='compiled-dependencies'
+                            and row['preparation_rc']==1 for row in rows))
+        self.assertTrue(all(not row['admitted'] and row['own_body_verdict']=='not_checked'
+                            for row in rows))
+        self.assertTrue(rows[0]['verifier_message'].endswith('entity_lag'))
+
     def test_provider_names_do_not_split_linker_type_mechanisms(self):
         rows=[]
         for name in ['update_curr_dl_se','__wake_up_common_lock']:

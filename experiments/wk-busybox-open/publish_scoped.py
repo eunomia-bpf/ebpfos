@@ -185,7 +185,9 @@ def retire_intermediates(raw, evidence, build=None, wait=False, refresh_guest=Fa
         elif path.is_file():
             path.unlink()
             removed.append(str(path))
-    receipt = dict(removed=removed, pushed_evidence=evidence,
+    previous_receipt = raw / 'intermediate-retirement.json.gz'
+    previous_removed = read(previous_receipt).get('removed', []) if previous_receipt.exists() else []
+    receipt = dict(removed=list(dict.fromkeys(previous_removed + removed)), pushed_evidence=evidence,
                    compiler_calls=0, kvm_calls=0)
     (raw / 'intermediate-retirement.json.gz').write_bytes(
         gzip.compress(json.dumps(receipt, sort_keys=True).encode(), mtime=0))

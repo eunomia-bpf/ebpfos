@@ -385,6 +385,9 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(set(receipt['removed']),
                          {str(self.raw / name) for name in ('units', 'objects', 'load-objects')}
                          | {str(self.build)})
+        with patch.object(publisher, 'published', return_value=True):
+            self.assertTrue(publisher.retire_intermediates(self.raw, self.evidence, self.build))
+        self.assertEqual(publisher.read(self.raw / 'intermediate-retirement.json.gz'), receipt)
 
     def test_enriched_report_retires_only_against_current_pushed_tables(self):
         report = self.base / 'report'

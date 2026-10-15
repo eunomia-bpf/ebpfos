@@ -1,0 +1,10 @@
+scope,item,state,source
+wk-busybox-open-scope-20261015T200434Z,/workspaces/repository/results/wk-busybox-open-scope-20261015T200434Z/objects,removed after pushed analysis/CSV,retirement receipt
+wk-busybox-open-scope-20261015T200434Z,/workspaces/repository/results/wk-busybox-open-scope-20261015T200434Z/units,removed after pushed analysis/CSV,retirement receipt
+wk-busybox-open-scope-20261015T200434Z,/workspaces/repository/results/wk-busybox-open-scope-20261015T200434Z/load-objects,removed after pushed analysis/CSV,retirement receipt
+wk-busybox-open-scope-20261015T200434Z,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T200434Z,removed after pushed analysis/CSV,retirement receipt
+wk-busybox-open-scope-20261015T200434Z,/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261015T200434Z-controller.py,removed after pushed analysis/CSV,retirement receipt
+wk-sched-compiler-refresh-20261015T205136Z,earlier four removals reported; repeat receipt list empty,past exact receipt overwritten; not reconstructed,source-kind observer stdout and repeated receipt
+wk-sched-compiler-refresh-20261015T205136Z,.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T205136Z,removed inactive parent build/scripts after ec4 push,manual retirement receipt
+wk-sched-compiler-refresh-20261015T205136Z,.build/wk-whole-kernel/wk-sched-compiler-refresh-20261015T205136Z-run.py,removed inactive parent build/scripts after ec4 push,manual retirement receipt
+wk-sched-compiler-refresh-20261015T205136Z,.build/wk-whole-kernel/wk-sched-compiler-refresh-20261015T205136Z-scoped.py,removed inactive parent build/scripts after ec4 push,manual retirement receipt

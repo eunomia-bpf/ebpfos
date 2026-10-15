@@ -169,6 +169,8 @@ def publish(args,completed):
                     for field in ['compiler_stage','compiler_message','compiler_cause']:
                         row[field]=original[field]
         audit_module.enrich_compiler_failures(arm,all_rows)
+        from report import refresh_preparation_failures
+        refresh_preparation_failures(arm,all_rows)
         audit_module.refresh_verifier_causes(arm,all_rows)
         from report import dependency_rank
         graph={r['function']:r for r in csv.DictReader(io.StringIO(

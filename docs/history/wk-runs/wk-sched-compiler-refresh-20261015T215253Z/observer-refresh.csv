@@ -1,0 +1,8 @@
+metric,value
+parent_before,3975220
+parent_after,3984932
+compiler_child_preserved,3975223
+compiler_revision,232687c6e185057cb3e1c222aefbd0cb4f5a69f7
+compiled_or_verified_functions_added,0
+new_compiler_or_KVM_calls,0
+reason,report-only compiled-dependency diagnostic recovery
