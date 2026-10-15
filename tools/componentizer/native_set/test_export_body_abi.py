@@ -34,12 +34,15 @@ unsigned long original(struct box *b) { return helper(42, b); }
         text = subprocess.check_output(['llvm-dis-18', work / 'body.bc', '-o', '-']).decode()
         base = 'NATIVE_FUNCTION(helper, helper, KF_DESTRUCTIVE)\n'
         checks = []
-        def check(label, body=text, definition=base, requested='helper', exported=False, fail=False):
+        def check(label, body=text, definition=base, requested='helper', exported=False, fail=False, prefix=None):
             (work / 'input.ll').write_text(body)
             (work / 'native.def').write_text(definition)
             (work / 'requests').write_text(requested + '\n')
-            result = subprocess.run([tool, work / 'input.ll', work / 'native.def', work / 'requests',
-                                     work / 'output.bc', work / 'fragment.def'], capture_output=True, text=True)
+            command = [tool, work / 'input.ll', work / 'native.def', work / 'requests',
+                       work / 'output.bc', work / 'fragment.def']
+            if prefix is not None:
+                command.append(prefix)
+            result = subprocess.run(command, capture_output=True, text=True)
             if fail:
                 assert result.returncode, (label, result.stdout, result.stderr)
             else:
@@ -71,6 +74,13 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
                        check=True, capture_output=True)
         subprocess.run([work / 'differential'], check=True)
         checks.append('4096 generic host result-and-store comparisons')
+        check('existing provider name with the same source-formal proof',
+              prefix='__ebpfos_native_live_', exported=True)
+        named = subprocess.check_output(['llvm-dis-18', work / 'output.bc', '-o', '-']).decode()
+        assert '@__ebpfos_native_live_helper(' in named and '@__ebpfos_native_abi_helper(' not in named
+        assert 'NATIVE_FUNCTION(helper, __ebpfos_native_live_helper,' in (work / 'fragment.def').read_text()
+        check('existing provider name collision refuses', prefix='__ebpfos_native_live_',
+              body=text+'\ndeclare i64 @__ebpfos_native_live_helper(ptr)\n', fail=True)
         assert 'metadata i64 poison,' in text and 'metadata ptr %0,' in text
         check('killed erased debug value is not an argument value',
               body=text.replace('metadata i64 poison,', 'metadata !{},'), exported=True)

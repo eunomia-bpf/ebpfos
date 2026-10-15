@@ -234,8 +234,8 @@ static bool registerFragment(DbgValueInst &value, Argument *&argument, uint64_t 
 }
 
 int main(int argc, char **argv) {
-  if (argc != 6) {
-    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS OUTPUT_BC DEFINITION_FRAGMENT\n";
+  if (argc != 6 && argc != 7) {
+    errs() << "usage: export-body-abi NATIVE_MEMBER BASE_DEF FUNCTIONS OUTPUT_BC DEFINITION_FRAGMENT [SYMBOL_PREFIX]\n";
     return 2;
   }
   LLVMContext context; SMDiagnostic error;
@@ -343,7 +343,10 @@ int main(int argc, char **argv) {
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");
     else {
-      std::string exportedName = "__ebpfos_native_abi_" + binding->second;
+      // Naming is independent of whether the owning unit already optimized
+      // away a physical formal. Keep an existing declared provider name when
+      // replaying its source-formal proof directly in that original unit.
+      std::string exportedName = std::string(argc == 7 ? argv[6] : "__ebpfos_native_abi_") + binding->second;
       if (native->getNamedValue(exportedName)) { errs() << "export symbol collision\n"; return 1; }
       auto *entry = Function::Create(body->getFunctionType(), GlobalValue::ExternalLinkage, exportedName, native.get());
       entry->setCallingConv(CallingConv::C); entry->setAttributes(body->getAttributes());

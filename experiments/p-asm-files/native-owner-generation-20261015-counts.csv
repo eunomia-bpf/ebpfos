@@ -1,0 +1,20 @@
+metric,value,scope
+requested provider definitions,58,entire preceding unresolved set; all original source units selected
+recovered provider definitions,56,49 direct class exports and7 existing-name source-formal exports
+common provider definitions,162,106 previous plus56;164 total
+owning native units,67,one final artifact per C unit
+unresolved common providers,2,refused; no ABI or contract fact guessed
+original unit audits,29,all touched units; original code/attributes/globals/assembly unchanged
+original function IR entries compared,4687,declarations and definitions after stripping debug; actual semantic attributes retained separately
+original allocations retained,2294,same original initialized globals; llvm.compiler.used excluded
+original IR losses,0,host audit; not an admission delta
+BTF prototypes checked,162,existing image full type context
+changed BTF prototypes,0,"all162; host comparison, not a new image"
+changed-device prototypes refused,87,negative control;162 compared
+existing ABI family host controls,34,two new naming checks;4096 result/store and4096 aggregate host comparisons
+audit controls,5,new-export accepts;instruction/allocation/function-attribute/call-attribute changes refuse
+KVM family cases,4096,one static native/native userspace ABI family;not scheduler/BPF
+KVM differences,0,result and store comparisons;exact frozen source/executable
+family executable SHA256,3ebf2dea024ece73d362b9efe8a8c537fb5943eb0594dd534a8d99728427ea20,matches guest input and initramfs copy
+new scheduler admissions,WK pending,WK owns the sole module/whole-image batches
+combined image ready,0,existing5808 image unchanged;2 common providers unresolved

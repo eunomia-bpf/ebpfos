@@ -1,0 +1,6 @@
+control,expected_rc,actual_rc
+new-export,0,0
+instruction,1,1
+allocation,1,1
+function-attribute,1,1
+call-attribute,1,1

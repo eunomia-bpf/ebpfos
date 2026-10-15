@@ -789,3 +789,12 @@ WK's sole whole-image eBPF batch.
 
 
 The October15 [typed-memory replay](../../experiments/v-verifier/TYPED-MEMORY-REGRESSIONS-20261015.md) hit the same snapshot mismatch at pass registration: a newer lowering recipe requested ebpfos-checked-loop-backedges from an older frozen loop plugin, which refused the unknown pass. The failed host attempt is retained; the corrected comparison freezes one supporting plugin for both arms and records every actual binary. This failure is neither a compiler-body rejection nor KVM evidence.
+
+The [owning-unit ABI replay/CSVs](../../experiments/p-asm-files/native-owner-generation-20261015.md)
+freezes componentizer sources but initially omits the runner’s tools/kvm_guest.py
+sibling, causing ModuleNotFoundError before KVM. A reused fixture path also
+contains the last negative input, not the earlier positive driver’s source.
+Freeze the selected existing positive family and the complete runner dependency
+before launch. The corrected unique guest completes4096 result/store pairs
+with no differences; the two stopped host preparations remain in
+results/p-native-owner-generation-20261015/. Neither receives guest credit.

@@ -1,0 +1,35 @@
+control,scope
+C export of actual optimized one-argument body,host; existing ABI family
+original native body instructions unchanged,host; existing ABI family
+4096 generic host result-and-store comparisons,host; existing ABI family
+existing provider name with the same source-formal proof,host; existing ABI family
+existing provider name collision refuses,host; existing ABI family
+killed erased debug value is not an argument value,host; existing ABI family
+killed live debug value cannot establish a formal map,host; existing ABI family
+live source argument contract remapped,host; existing ABI family
+erased contracted formal refuses,host; existing ABI family
+undeclared request refuses,host; existing ABI family
+missing member body refuses,host; existing ABI family
+missing debug formal refuses,host; existing ABI family
+ambiguous formal refuses,host; existing ABI family
+C body without optimized signature refuses,host; existing ABI family
+retained integer width must match physical return,host; existing ABI family
+symbol collision refuses,host; existing ABI family
+explicit erased uncontracted pointer exports,host; existing ABI family
+unknown erased pointer refuses,host; existing ABI family
+missing erased pointer witness refuses,host; existing ABI family
+late erased pointer witness refuses,host; existing ABI family
+erased pointer contract refuses,host; existing ABI family
+erased pointer acquire interface refuses,host; existing ABI family
+erased pointer release interface refuses,host; existing ABI family
+erased pointer variable annotation refuses,host; existing ABI family
+erased pointer type annotation refuses,host; existing ABI family
+erased pointer pointee qualifier annotation refuses,host; existing ABI family
+complete ordinary C scalar record register ABI,host; existing ABI family
+scalar-only record argument and result C registers,host; existing ABI family
+"4096 scalar-record argument, result and store host comparisons",host; existing ABI family
+scalar record parameter contract refuses,host; existing ABI family
+scalar record physical width mismatch refuses,host; existing ABI family
+incomplete physical register fragments refuse,host; existing ABI family
+shifted physical register fragment refuses,host; existing ABI family
+pointer-bearing value record refuses,host; existing ABI family

@@ -93,3 +93,13 @@ The one frozen KVM native/native family completes32768 cases with shared state,
 zero differences and46 host refusal controls. All106 composed provider graphs
 match in image context; changing device layout rejects47. No new image or
 scheduler admission follows from this evidence. Raw: results/p-native-provider-state-20261015/.
+
+The [owning-unit ABI replay/CSVs](../../experiments/p-asm-files/native-owner-generation-20261015.md)
+recovers56 of58 missing providers by applying existing exporters to the actual
+original units, rather than importing separately regenerated capture bodies.
+All29 touched units retain original code, attributes, assembly and2294
+allocations. Seven helpers whose physical formals were already optimized away
+reuse the existing source-formal proof under their declared provider names;
+name selection changes no proof. Two missing contract/formal witnesses still
+refuse. All162 common provider graphs match; no combined image or admission
+is claimed. Raw: results/p-native-owner-generation-20261015/.

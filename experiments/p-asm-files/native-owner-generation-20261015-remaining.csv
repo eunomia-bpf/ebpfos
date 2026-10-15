@@ -1,0 +1,3 @@
+native_symbol,source_unit,reason
+__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock,fs/pidfs.c,erased or ambiguous contracted formal; inverse source/physical contract map remains unproved
+__ebpfos_native_live___free_slab,mm/slub.c,no complete live-formal mapping with supported erased inputs

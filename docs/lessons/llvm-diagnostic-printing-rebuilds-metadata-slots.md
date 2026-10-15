@@ -103,3 +103,13 @@ completion records, not a controlled speedup or kernel timing. The initial
 small census also required explicit Module/Dwarf headers. Interrupted recipes,
 control failures and completed output remain compressed in
 `results/sc-index-ranges-20261014/evidence.tar.gz`.
+
+The [owning-unit ABI replay/CSVs](../../experiments/p-asm-files/native-owner-generation-20261015.md)
+repeats printout drift: new function attribute groups shift existing call-site
+#N slots. Initial full-function text checks report changes despite unchanged
+attributes. The corrected diagnostic serializes each original function/call’s
+actual AttributeList separately, removes only those indexed function attributes
+in analysis copies, then compares complete debug-stripped IR and globals. All29
+units match; instruction, allocation, function-attribute and call-attribute
+mutations each refuse. Initial printouts and both audits remain compressed in
+results/p-native-owner-generation-20261015/. No product attribute is removed.

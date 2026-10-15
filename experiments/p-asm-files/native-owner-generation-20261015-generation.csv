@@ -1,0 +1,59 @@
+function,native_symbol,source_unit,initial_export_status,initial_reason,final_status
+alloc_isa_irq_from_domain,__ebpfos_native_live___ebpfos_native_unit_ed56c4b8b1ff_alloc_isa_irq_from_domain,arch/x86/kernel/apic/io_apic.c,exported,,replayed
+arch_get_unmapped_area_topdown,__ebpfos_native_packet_arch_get_unmapped_area_topdown,arch/x86/kernel/sys_x86_64.c,exported,,replayed
+remove_nodes,__ebpfos_native_live___ebpfos_native_unit_6d5f5aff07e7_remove_nodes,drivers/base/devres.c,exported,,replayed
+extract_entropy,__ebpfos_native_abi_extract_entropy,drivers/char/random.c,exported,,replayed
+file_tty_write,__ebpfos_native_live_file_tty_write,drivers/tty/tty_io.c,refused,no unused formals or more than five live registers,replayed
+load_elf_interp,__ebpfos_native_abi_load_elf_interp,fs/binfmt_elf.c,exported,,replayed
+fdget,__ebpfos_native_abi_fdget,fs/file.c,exported,,replayed
+fdget_raw,__ebpfos_native_abi_fdget_raw,fs/file.c,exported,,replayed
+lookup_open,__ebpfos_native_loads_lookup_open,fs/namei.c,exported,,replayed
+may_o_create,__ebpfos_native_abi_may_o_create,fs/namei.c,exported,,replayed
+rht_unlock.15334,__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock,fs/pidfs.c,refused,no unused formals or more than five live registers,refused
+inherit_task_group,__ebpfos_native_live_inherit_task_group,kernel/events/core.c,refused,no unused formals or more than five live registers,replayed
+perf_event_exit_event,__ebpfos_native_live_perf_event_exit_event,kernel/events/core.c,refused,no unused formals or more than five live registers,replayed
+mm_init,__ebpfos_native_abi_mm_init,kernel/fork.c,exported,,replayed
+in_group_p,__ebpfos_native_abi_in_group_p,kernel/groups.c,exported,,replayed
+__sched_fork,__ebpfos_native_live___sched_fork,kernel/sched/core.c,refused,no unused formals or more than five live registers,replayed
+__dequeue_signal,__ebpfos_native_loads___dequeue_signal,kernel/signal.c,exported,,replayed
+do_sigaltstack,__ebpfos_native_abi_do_sigaltstack,kernel/signal.c,exported,,replayed
+flush_sigqueue_mask,__ebpfos_native_live_flush_sigqueue_mask,kernel/signal.c,refused,no unused formals or more than five live registers,replayed
+retarget_shared_pending,__ebpfos_native_loads_retarget_shared_pending,kernel/signal.c,exported,,replayed
+switch_hrtimer_base,__ebpfos_native_abi_switch_hrtimer_base,kernel/time/hrtimer.c,exported,,replayed
+alloc_cpu_data,__ebpfos_native_live___ebpfos_native_unit_446a57a3a878_alloc_cpu_data,kernel/trace/ring_buffer.c,exported,,replayed
+alloc_ucounts,__ebpfos_native_abi_alloc_ucounts,kernel/ucount.c,exported,,replayed
+mtree_alloc_cyclic,__ebpfos_native_packet_mtree_alloc_cyclic,lib/maple_tree.c,exported,,replayed
+__xa_alloc,__ebpfos_native_abi___xa_alloc,lib/xarray.c,exported,,replayed
+__get_user_pages,__ebpfos_native_packet___get_user_pages,mm/gup.c,exported,,replayed
+get_user_pages_remote,__ebpfos_native_packet_get_user_pages_remote,mm/gup.c,exported,,replayed
+pmd_lock,__ebpfos_native_live___ebpfos_native_unit_b7746cf0f2ab_pmd_lock,mm/gup.c,refused,no unused formals or more than five live registers,replayed
+do_remap_pfn_range,__ebpfos_native_abi_do_remap_pfn_range,mm/memory.c,exported,,replayed
+finish_mkwrite_fault,__ebpfos_native_abi_finish_mkwrite_fault,mm/memory.c,exported,,replayed
+insert_pages,__ebpfos_native_abi_insert_pages,mm/memory.c,exported,,replayed
+vm_normal_page,__ebpfos_native_abi_vm_normal_page,mm/memory.c,exported,,replayed
+__get_unmapped_area,__ebpfos_native_packet___get_unmapped_area,mm/mmap.c,exported,,replayed
+do_mmap,__ebpfos_native_packet_do_mmap,mm/mmap.c,exported,,replayed
+ksys_mmap_pgoff,__ebpfos_native_packet_ksys_mmap_pgoff,mm/mmap.c,exported,,replayed
+mm_get_unmapped_area_vmflags,__ebpfos_native_packet_mm_get_unmapped_area_vmflags,mm/mmap.c,exported,,replayed
+mprotect_folio_pte_batch,__ebpfos_native_abi_mprotect_folio_pte_batch,mm/mprotect.c,exported,,replayed
+__rmqueue_pcplist,__ebpfos_native_packet___rmqueue_pcplist,mm/page_alloc.c,exported,,replayed
+free_frozen_page_commit,__ebpfos_native_packet_free_frozen_page_commit,mm/page_alloc.c,exported,,replayed
+shmem_confirm_swap,__ebpfos_native_abi_shmem_confirm_swap,mm/shmem.c,exported,,replayed
+shmem_get_folio_gfp,__ebpfos_native_live_shmem_get_folio_gfp,mm/shmem.c,refused,no unused formals or more than five live registers,replayed
+shmem_get_inode,__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,mm/shmem.c,exported,,replayed
+___slab_alloc,__ebpfos_native_abi____slab_alloc,mm/slub.c,exported,,replayed
+__do_trace_kmalloc,__ebpfos_native_packet___do_trace_kmalloc,mm/slub.c,exported,,replayed
+__free_slab,__ebpfos_native_live___free_slab,mm/slub.c,refused,no unused formals or more than five live registers,refused
+alloc_from_pcs,__ebpfos_native_abi_alloc_from_pcs,mm/slub.c,exported,,replayed
+free_slab,__ebpfos_native_loads_free_slab,mm/slub.c,exported,,replayed
+free_to_partial_list,__ebpfos_native_abi_free_to_partial_list,mm/slub.c,exported,,replayed
+free_to_pcs,__ebpfos_native_abi_free_to_pcs,mm/slub.c,exported,,replayed
+slab_alloc_node,__ebpfos_native_live_slab_alloc_node,mm/slub.c,exported,,replayed
+slab_free,__ebpfos_native_abi_slab_free,mm/slub.c,exported,,replayed
+vm_mmap_pgoff,__ebpfos_native_packet_vm_mmap_pgoff,mm/util.c,exported,,replayed
+do_vmi_munmap,__ebpfos_native_packet_do_vmi_munmap,mm/vma.c,exported,,replayed
+vma_modify_flags,__ebpfos_native_packet_vma_modify_flags,mm/vma.c,exported,,replayed
+__vmalloc_node_range_noprof,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,mm/vmalloc.c,exported,,replayed
+__vmap_pages_range_noflush,__ebpfos_native_abi___vmap_pages_range_noflush,mm/vmalloc.c,exported,,replayed
+alloc_vmap_area,__ebpfos_native_packet_alloc_vmap_area,mm/vmalloc.c,exported,,replayed
+vmap_range_noflush,__ebpfos_native_abi_vmap_range_noflush,mm/vmalloc.c,exported,,replayed
