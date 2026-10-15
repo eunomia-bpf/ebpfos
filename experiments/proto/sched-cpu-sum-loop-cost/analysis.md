@@ -132,3 +132,6 @@ Two host diagnostics preceded successful emission: an extraction requested a
 nonexistent entry name; the initial scalar scanner asserted on a void return.
 Both were repaired before any transformed guest executed. Neither is a
 verifier failure or timed result. [Diagnostics](diagnostics.csv).
+
+The completed raw run was deleted after publication under the shared-disk
+cleanup instruction. [Removal record](cleanup.md), [pushed citation](retirement.csv).

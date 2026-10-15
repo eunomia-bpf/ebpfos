@@ -47,3 +47,6 @@ For the eight-CPU control, create `<path>/domain-eight/work` as a symlink to
 and run `native` and `paired` there with `--cpus 8`. Finish with
 `complete.py --out <path>`. Reproduction of these exact objects requires the
 retained RT inputs identified in [artifacts.csv](artifacts.csv).
+
+The completed raw run was deleted after publication under the shared-disk
+cleanup instruction. [Removal record](cleanup.md), [pushed citation](retirement.csv).
