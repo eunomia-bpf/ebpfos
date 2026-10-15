@@ -1,0 +1,12 @@
+metric,value
+batch,32
+qemu_rc,0
+guest_cpus,4
+guest_memory_mb,4096
+loader_signal9_lines,2
+guest_memory_panic,True
+result_begin_seen,True
+result_end_seen,False
+completion_seen,False
+compiler_calls,0
+kvm_calls_for_readback,0

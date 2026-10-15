@@ -57,3 +57,5 @@ controller termination after boot-ROM text; these failure classes must remain
 separate. No host counter comparison or allocation/function cause is established.
 Missing-load recovery and full admission/closure remain pending at this bounded
 observation; no RAM, verifier budget or compiled body is changed.
+
+The [October15 WK guest32 recurrence/CSV](../history/wk-runs/wk-20261014T114931Z-guest32-memory-20261015.md) records two signal9 loader deaths and the same Linux memory-deadlock panic in the existing four-CPU/4-GiB full run. QEMU returns0; results begin but never end or complete. The controller survives and its existing individual missing-load retry remains responsible for recovery. No host cgroup counter was read, no allocation/function cause is inferred and no missing verdict becomes a rejection. Raw serial and readback remain under results/wk-20261014T114931Z/.

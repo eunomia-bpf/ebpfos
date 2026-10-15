@@ -35,3 +35,5 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
 [All original145 regression names, commit evidence and current stops](busybox-145.md) remain separate from the full-cohort net delta.
 
 Final admitted typed source inputs are retained in `admitted-sources.zip`; [availability counts](runtime-source-inputs.csv) and `admitted-sources-01.csv` parts retain missing units explicitly. These derived runtime inputs survive generated-unit retirement and add no admission or execution.
+
+[Independent completion audit](completion.md):823 exact receipts (560 reused/263 fresh),91 admitted sources andfour failed own sources retained with prior hashes. Allfour own losses are missing bindings to real compiled callees; the three closure-only losses retain own admission and source event obligations.

@@ -177,3 +177,5 @@ explicit LF preserves every parsed field. `publication-first.csv`,
 `publication-first-check.log` and `csv-normalization.json` remain in
 `results/sc-native-descriptor-reads-20261014/evidence.tar.gz`; compiler/KVM
 verdicts are unchanged.
+
+WK’s [typed linked-scheduler readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/px2-typed-linked-set.md) repeats the default terminator on two new CSVs (ten physical records total). The tracked-worktree check omits untracked files; the staged publication check stops the commit. Explicit LF preserves every parsed field and the retry pushes in efb7374cf. Actual publication diagnostics, clearly labelled reconstructed CRLF extracts, parsed-field equality and corrected extraction source are compressed in results/wk-sched-compiler-refresh-20261015T113914Z/sched/runtime-typed-readback/. No compiler/KVM verdict changes.

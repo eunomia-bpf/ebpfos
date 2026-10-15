@@ -21,3 +21,5 @@ admitted_gains,27
 admitted_losses,12
 closure_complete_gains,0
 closure_complete_losses,22
+retired_parent_observer_paths,3
+canonical_images_removed,0

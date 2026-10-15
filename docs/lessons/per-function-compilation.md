@@ -622,3 +622,5 @@ in the combined worklist. All 157 current BusyBox SC functions are present.
 Measure the available originals together and retain the unavailable names;
 do not fabricate their bodies or count them as source repairs. The failed
 attempt and complete availability table are retained beside the class check.
+
+The [WK105555Z BusyBox audit/CSVs](../history/wk-runs/wk-busybox-open-scope-20261015T105555Z-result/completion.md) again loses four own admissions before body checks, all at missing bindings to real compiled callees. `i8042_command` itself admits; its caller’s retained input changes the callee declaration from native `.ksyms` to ordinary hidden linkage without resolving the real compiled body in that load. Three other errors name `do_no_restart_syscall`, absent from the corresponding retained root units and therefore a linked-support obligation. Classify the loaded frontier rather than invent a direct call or label compiled targets dependency-not-compiled. All four failed final inputs and previous admitted hashes survive retirement; the exact source comparison and823 physical receipts are retained.

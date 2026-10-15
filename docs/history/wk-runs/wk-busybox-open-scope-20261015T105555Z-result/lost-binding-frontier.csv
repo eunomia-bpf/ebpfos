@@ -1,0 +1,5 @@
+function,missing_binding,callee_compiled,callee_own_body_admitted,callee_own_body_verdict,remaining_mechanism
+down_write,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+down_write_killable,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+futex_cleanup_begin,do_no_restart_syscall,True,False,not_checked,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder
+i8042_aux_write,i8042_command,True,True,admitted,link real compiled global callee with its actual source ABI/BTF; no native exemption or placeholder

@@ -1,0 +1,4 @@
+function,own_body_admitted,source_event_entries_reachable,blocking_names,current_closure_blocker,same_loaded_ELF
+avg_vruntime,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+calc_global_load_tick,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False
+vm_stat_account,True,"asm_exc_invalid_op,exc_invalid_op",72,uncompiled_callee,False

@@ -262,3 +262,5 @@ is withdrawn. Retaining the original scalar widths admits the body with
 source-layout, widened-span and final receipts remain compressed under
 `results/u-source-write-completion-20261014/`; no budget or verifier semantics
 change.
+
+The [WK readback of RT’s complete scheduler table/CSVs](../history/wk-runs/wk-runtime-progress-20261015/rt-publication-progress.md) exposes a separate pre-verifier transport bound. Recovering all768 source array writes raises the exact component table to842 records; the existing one-page L1 load interface accepts256 sixteen-byte records and returns E2BIG before instruction verification. The prior132 selected/14 support completed checks are a refused prefix, not object admission. Preserve the full per-function authority table while repairing representation/transport; dropping records, unioning authority or raising an instruction budget does not establish safe delivery. Committed472a0707a primary KVM evidence is under results/rt-scheduler-publication-20261015-02/; WK’s compressed fixed-source readback is under results/wk-sched-compiler-refresh-20261015T113914Z/sched/runtime-publication-readback/.
