@@ -1,0 +1,7 @@
+# Separate implementation and generated wrapper gains
+
+The completed113914Z cut has **26 scheduler logic/initialization gains, one boot-initstub wrapper gain and zero trace-forwarding gains**; implementation own-body losses remain12. Total own gains/losses stay27/12 and closures stay0/22. The previous wording counted all27 non-trace functions together but explicitly identified the single initstub. [Three separate rows](admission-gains-by-kind.csv). No admission, closure or execution total changes.
+
+The module reporter now emits this breakdown and its STATUS text automatically for later completed comparisons. Six reporting controls replay both real827-function cohorts: the preceding pair retains38 trace/two implementation gains, and the latest retains0 trace/one initstub/26 implementation gains. Category totals equal the full own-body delta; each remains zero new real-entry credit. These are function-kind breakdowns, separate from the cause-first failure table.
+
+The retained admitted-source ZIP provides the boot-initstub's exact final typed input; its root is disassembled read-only and hash-checked. `results/wk-sched-compiler-refresh-20261015T113914Z/sched/gain-kinds-readback/` retains the compressed root, reporter/control source, test log and receipt. No compiler/KVM run or canonical input copy is added. Active frozen parent reporters remain unchanged; later queued parents use the new common reporting code.

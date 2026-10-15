@@ -99,6 +99,25 @@ def wait_with_checkpoints(process, checkpoint):
     return process.wait()
 
 
+def admission_kinds(old,new):
+    """Keep generated tracing/init wrappers out of scheduler implementation gains."""
+    kinds = ['trace-forwarding wrappers', 'boot initstub wrappers',
+             'scheduler logic and initialization']
+    result = []
+    for kind in kinds:
+        names = [name for name in old if
+                 ('trace-forwarding wrappers' if name.startswith('__bpf_trace_') else
+                  'boot initstub wrappers' if name.startswith('__initstub__') else
+                  'scheduler logic and initialization') == kind]
+        row = dict(kind=kind)
+        for flag in ['admitted', 'closure_complete']:
+            row[flag+'_gains'] = sum(not old[n][flag] and new[n][flag] for n in names)
+            row[flag+'_losses'] = sum(old[n][flag] and not new[n][flag] for n in names)
+        row['new_real_entry_credit'] = 0
+        result.append(row)
+    return result
+
+
 def publish_delta(previous,rows,out):
     old={}
     for part in sorted(previous.glob('functions-*.csv')):
@@ -125,6 +144,8 @@ def publish_delta(previous,rows,out):
         delta.append(dict(metric=key,previous=sum(r[field] for r in old.values()),
             current=sum(r[field] for r in new.values()),gained=gains,lost=losses,net=gains-losses))
     table(out/'delta.csv',list(delta[0]),delta)
+    kinds=admission_kinds(old,new)
+    table(out/'admission-gains-by-kind.csv',list(kinds[0]),kinds)
     return movement
 
 
@@ -269,6 +290,10 @@ def publish(args,completed):
         lines += ['', 'VFS cause-first frontier (full mechanisms in the class CSV): '+leading+'.']
     if movement is not None:
         lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler/image/boundary identities are recorded in each run; this pair alone does not isolate one compiler rule. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
+        with (out/'admission-gains-by-kind.csv').open() as stream:kinds=list(csv.DictReader(stream))
+        lines += ['', '[Own-body gains/losses by function kind](admission-gains-by-kind.csv): '+
+                  '; '.join(f"{r['kind']} {r['admitted_gains']}/{r['admitted_losses']}" for r in kinds)+
+                  '. Generated tracing and boot-init wrappers stay separate from scheduler implementation; admission adds no real-entry credit.']
     if regression_summary is not None:
         lines += ['', '[Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.']
     if source_inputs:
@@ -288,6 +313,8 @@ def publish(args,completed):
                 with (out/'delta.csv').open() as stream:changes=list(csv.DictReader(stream))
                 after+=' Delta compiled/own-body/closure: '+ '/'.join(f"{int(r['net']):+d}" for r in changes)+'.'
                 after+=f" First stops: {movement.get('newly admitted',0)} newly admitted /{movement.get('advanced phase',0)} advanced phase /{movement.get('regressed',0)} regressed."
+                after+=' Own gains/losses: '+ '; '.join(
+                    f"{r['kind']} {r['admitted_gains']}/{r['admitted_losses']}" for r in kinds)+'.'
             status.write_text(text.replace(before,after));selected.append(str(status.relative_to(ROOT)))
     submit(ROOT,selected)
     print('published or queued scoped module checkpoint',len(completed),flush=True)

@@ -1,3 +1,4 @@
 kind,admitted_gains,admitted_losses,closure_complete_gains,closure_complete_losses,new_real_entry_credit
 trace-forwarding wrappers,0,0,0,0,0
-scheduler logic and initialization,27,12,0,22,0
+boot initstub wrappers,1,0,0,0,0
+scheduler logic and initialization,26,12,0,22,0

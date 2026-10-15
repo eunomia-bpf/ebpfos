@@ -128,12 +128,27 @@ def queue_guest_refresh(raw):
     return request
 
 
-def retire_intermediates(raw, evidence, build=None, wait=False, refresh_guest=False):
+def retire_intermediates(raw, evidence, build=None, wait=False, refresh_guest=False,
+                         analysis_dir=None):
     """Retire generated units only after this audited result is pushed."""
     if not all((raw / name).is_file() for name in
                ('result.json.gz', 'audit.json.gz', 'per-function.jsonl.gz')):
         return False
-    while not published(ROOT, evidence):
+    original_paths = set(evidence)
+    while True:
+        if analysis_dir is not None:
+            # Completion audits may enrich the report while publication waits.
+            # Require every original extract and every current report/table;
+            # an unpublished enrichment must keep its source intermediates.
+            paths = {p for p in (ROOT / analysis_dir).rglob('*')
+                     if p.is_file() and p.suffix in {'.md', '.csv'}}
+            paths.update(ROOT / name for name in original_paths)
+            if not all(p.is_file() for p in paths):
+                return False
+            evidence = {str(p.relative_to(ROOT)): digest(p.read_bytes())
+                        for p in sorted(paths)}
+        if published(ROOT, evidence):
+            break
         if not wait:
             return False
         time.sleep(30)
@@ -531,7 +546,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
     if publish_git:
         print('pushed' if submit(ROOT, selected) else 'queued for WK publication phase', flush=True)
         print(json.dumps(counts, sort_keys=True), flush=True)
-        retire_intermediates(raw, evidence, build=build, wait=wait_for_push, refresh_guest=True)
+        retire_intermediates(raw, evidence, build=build, wait=wait_for_push,
+                             refresh_guest=True, analysis_dir=output)
     else:
         print(json.dumps(counts, sort_keys=True), flush=True)
 

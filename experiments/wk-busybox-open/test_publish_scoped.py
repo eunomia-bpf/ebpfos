@@ -326,6 +326,65 @@ class RetirementTests(unittest.TestCase):
                          {str(self.raw / name) for name in ('units', 'objects', 'load-objects')}
                          | {str(self.build)})
 
+    def test_enriched_report_retires_only_against_current_pushed_tables(self):
+        report = self.base / 'report'
+        report.mkdir()
+        analysis = report / 'analysis.md'
+        analysis.write_text('initial analysis')
+        evidence = {'report/analysis.md': publisher.digest(analysis.read_bytes())}
+        analysis.write_text('independently enriched analysis')
+        extract = report / 'completion.csv'
+        extract.write_text('metric,value\nchecked,1\n')
+        pushed = {'report/analysis.md': publisher.digest(analysis.read_bytes())}
+        def matching(_, current):
+            return all(pushed.get(name) == digest for name, digest in current.items())
+        with patch.object(publisher, 'ROOT', self.base), \
+             patch.object(publisher, 'published', side_effect=matching):
+            self.assertFalse(publisher.retire_intermediates(
+                self.raw, evidence, self.build, analysis_dir=report))
+            self.assertTrue(all(path.exists() for path in self.generated))
+            pushed['report/completion.csv'] = publisher.digest(extract.read_bytes())
+            self.assertTrue(publisher.retire_intermediates(
+                self.raw, evidence, self.build, analysis_dir=Path('report')))
+        receipt = publisher.read(self.raw / 'intermediate-retirement.json.gz')
+        self.assertEqual(receipt['pushed_evidence'], pushed)
+        self.assertTrue(all(not path.exists() for path in self.generated))
+
+    def test_wait_rechecks_report_bytes_and_new_extracts_after_enrichment(self):
+        report = self.base / 'report'
+        report.mkdir()
+        analysis = report / 'analysis.md'
+        analysis.write_text('initial analysis')
+        evidence = {'report/analysis.md': publisher.digest(analysis.read_bytes())}
+        observed = []
+        def published_after_wait(_, current):
+            observed.append(current)
+            return len(observed) == 2
+        def enrich(_):
+            self.assertTrue(all(path.exists() for path in self.generated))
+            analysis.write_text('final reviewed analysis')
+            (report / 'completion.csv').write_text('metric,value\nchecked,1\n')
+        with patch.object(publisher, 'ROOT', self.base), \
+             patch.object(publisher, 'published', side_effect=published_after_wait), \
+             patch.object(publisher.time, 'sleep', side_effect=enrich):
+            self.assertTrue(publisher.retire_intermediates(
+                self.raw, evidence, self.build, wait=True, analysis_dir=report))
+        self.assertEqual(observed[0], evidence)
+        self.assertEqual(set(observed[1]), {'report/analysis.md', 'report/completion.csv'})
+        self.assertNotEqual(observed[1]['report/analysis.md'], evidence['report/analysis.md'])
+
+    def test_missing_original_extract_cannot_retire_after_report_refresh(self):
+        report = self.base / 'report'
+        report.mkdir()
+        (report / 'analysis.md').write_text('analysis')
+        evidence = {'report/analysis.md': 'old hash', 'report/counts.csv': 'missing extract'}
+        with patch.object(publisher, 'ROOT', self.base), \
+             patch.object(publisher, 'published', return_value=True) as readback:
+            self.assertFalse(publisher.retire_intermediates(
+                self.raw, evidence, self.build, analysis_dir=report))
+        readback.assert_not_called()
+        self.assertTrue(all(path.exists() for path in self.generated))
+
     def test_shared_cache_backing_is_not_deleted(self):
         cache = self.base / 'shared-cache'
         cache.mkdir()

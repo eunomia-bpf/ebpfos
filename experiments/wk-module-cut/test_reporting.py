@@ -15,9 +15,9 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 BASE=ROOT/'docs/history/wk-runs/wk-scheduler-cut-20261015T052501Z'
 
 
-def baseline_rows():
+def baseline_rows(source=BASE):
     rows=[]
-    for part in sorted(BASE.glob('functions-*.csv')):
+    for part in sorted(source.glob('functions-*.csv')):
         with part.open() as stream:
             for row in csv.DictReader(stream):
                 if row['module']!='kernel/sched':continue
@@ -100,6 +100,27 @@ class ModuleDelta(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError,'cohorts differ'):
                 module.publish_delta(BASE,baseline_rows()[:-1],Path(directory))
+
+    def test_published_trace_and_boot_wrappers_do_not_inflate_logic_gains(self):
+        cases=[('093420Z','103846Z',(38,0,2,0)),
+               ('103846Z','113914Z',(0,1,26,12))]
+        for previous,current,expected in cases:
+            before=BASE.parent/('wk-sched-compiler-refresh-20261015T'+previous)
+            after=BASE.parent/('wk-sched-compiler-refresh-20261015T'+current)
+            with self.subTest(current=current), tempfile.TemporaryDirectory() as directory:
+                output=Path(directory)
+                module.publish_delta(before,baseline_rows(after),output)
+                with (output/'admission-gains-by-kind.csv').open() as stream:
+                    rows={r['kind']:r for r in csv.DictReader(stream)}
+                self.assertEqual((int(rows['trace-forwarding wrappers']['admitted_gains']),
+                    int(rows['boot initstub wrappers']['admitted_gains']),
+                    int(rows['scheduler logic and initialization']['admitted_gains']),
+                    int(rows['scheduler logic and initialization']['admitted_losses'])),expected)
+                with (output/'delta.csv').open() as stream:
+                    own=next(r for r in csv.DictReader(stream) if r['metric']=='own_body_admitted')
+                self.assertEqual(sum(int(r['admitted_gains']) for r in rows.values()),int(own['gained']))
+                self.assertEqual(sum(int(r['admitted_losses']) for r in rows.values()),int(own['lost']))
+                self.assertTrue(all(r['new_real_entry_credit']=='0' for r in rows.values()))
 
 
 if __name__=='__main__':unittest.main()

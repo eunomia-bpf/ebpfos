@@ -1,0 +1,12 @@
+metric,value
+actual_temporary_git_tree,True
+unpublished_new_extract_retired,False
+old_snapshot_after_final_push_retired,False
+refreshed_pushed_report_retired,True
+current_pushed_evidence_files,3
+removed_generated_paths,4
+lifecycle_control_compiler_calls,0
+kvm_calls,0
+project_git_mutations_for_control,0
+publisher_unit_controls_passed,26
+publisher_suite_BPF_fixture_compiler_calls,1
