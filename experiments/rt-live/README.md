@@ -138,3 +138,12 @@ separately; the failure arm requires whole-set rollback after terminating
 BusyBox. `entry_extract.py` checks the journals, actual jumps and JIT prefixes,
 and emits every function's admission, binding, timing and differential status.
 Raw records remain untracked; the adjacent analysis/CSVs describe their scope.
+
+The [callback-layout follow-up](entry-callback-analysis.md) uses P's checked
+image with the same source and framework binaries: **110 functions active
+together**, up from 87. `entry_extract.py --pair ENTRY_RUN_OUTPUT` reads
+`entry_run.py`'s output directly and derives the accepted set from its journal.
+Every original retains a verdict; `sampling.csv` includes omissions and
+unmatched events from both arms. Differential mismatches are written to the
+extracts before the command exits 3. These observations retain the protocol's
+documented drain, retirement and stateful-oracle limits.

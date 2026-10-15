@@ -4,7 +4,9 @@ import argparse,collections,csv,gzip,io,json,math,re,statistics
 from pathlib import Path
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--pair',type=Path,help='entry_run.py output directory; omitted for the original retained run')
+ a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  def read(path):return gzip.decompress(path.read_bytes()).decode()
  def data(path):return json.loads(read(path))
  def rows(path):return list(csv.DictReader(io.StringIO(read(path))))
@@ -20,10 +22,10 @@ def main():
  def median(values):return statistics.median(values)if values else ''
  selection=data(a.raw/'entry-inputs/selection.json.gz');abi=data(a.raw/'entry-inputs/abi.json.gz');sites=data(a.raw/'entry-inputs/sites.json.gz');identity=data(a.raw/'entry-inputs/context.json.gz')
  originals={x['function']for x in selection};metadata={x['function']:x for x in sites['entries']};capacity=len(metadata)
- assert len(originals)==135 and abi['members']==135 and abi['compatible']==120 and capacity==111
+ assert len(originals)==abi['members'] and capacity and set(metadata)<=originals
  summaries={};folders={};journals={};timings={};counters={};slot_names={};events={};workloads=[];admissions=[]
  for arm in ['native','compiled','failure']:
-  folder=a.raw/('entry-kvm-04-'+arm)/arm;folders[arm]=folder
+  folder=(a.pair/arm if a.pair else a.raw/('entry-kvm-04-'+arm))/arm;folders[arm]=folder
   summary=data(folder/'summary.json.gz');summaries[arm]=summary
   assert read(folder/'clock-before.gz').strip()==read(folder/'clock-after.gz').strip()=='tsc'
   kernel=read(folder/'kernel.log.gz');assert 'Oops:'not in kernel and 'Kernel panic'not in kernel
@@ -66,7 +68,7 @@ def main():
   assert sum(x['recorded']for x in counts.values())==sum(len(v)for cases in events[arm].values()for v in cases.values())
  accepted={x['step'].removeprefix('prepare-only-')for x in journals['compiled']if x['step'].startswith('prepare-only-')and x['result']=='0'}
  if not accepted:accepted=set(metadata)
- assert len(accepted)==summaries['compiled']['cells']==summaries['failure']['cells']==87
+ assert accepted<=set(metadata) and len(accepted)==summaries['compiled']['cells']==summaries['failure']['cells']
  assert summaries['compiled']['observers']==2*len(accepted)and summaries['native']['observers']==capacity
  for label,state,result in [('native-to-first',1,0),('stale-from',1,-116),('first-to-second',2,0),('cancel-whole-set',0,0),('reactivate-first',1,0),('rollback-native',0,0),('unobserved-rollback',0,0)]:
   found=[x for x in journals['compiled']if x['step']==label];assert found and all(int(x['active_version'])==state and int(x['result'])==result for x in found),label
@@ -99,11 +101,13 @@ def main():
    if len(examples)<1000:examples.append(dict(function=name,version=version,input_bits=';'.join(map(str,arguments)),native_result=';'.join(map(str,sorted(nr))),compiled_result=';'.join(map(str,sorted(cr))),match=ok,native_calls=len(native[arguments]),compiled_calls=len(compiled[arguments])))
   if bad:failed_functions.add(name)
   differences.append(dict(function=name,version=version,native_distinct_inputs=len(native),compiled_distinct_inputs=len(compiled),common_inputs=len(common),failed_inputs=bad,native_only=len(set(native)-set(compiled)),compiled_only=len(set(compiled)-set(native)),common_native_median_ns=median(native_times),common_compiled_median_ns=median(compiled_times),kind='scalar_return'if metadata[name]['result_bits']else'void_no_memory_effect',scope='observed_same_input_cases'))
- observed={k[0]for k,v in timings['compiled'].items()if v};observed_versions={version:len({name for (name,v),values in timings['compiled'].items()if v==version and values})for version in [1,2]};checked={x['function']for x in differences if x['common_inputs']}
- counts=dict(selected_originals=len(originals),originals_loaded_together=135,support_globals_checked=14,register_abi_compatible=120,live_trace_candidates=capacity,functions_active_together=len(accepted),compiled_functions_observed=len(observed),first_version_functions_observed=observed_versions[1],second_version_functions_observed=observed_versions[2],differential_functions_checked=len(checked),differential_functions_failed=len(failed_functions),unique_same_input_cases=len(unique_common),versioned_case_comparisons=case_comparisons,active_functions_without_differential=len(accepted-checked),native_timing_samples=sum(map(len,timings['native'].values())),compiled_timing_samples=sum(map(len,timings['compiled'].values())),direct_entry_checks=len(code)//2,unobserved_jit_prefix_checks=len(code)//2,busybox_failure_group_rollback=True,verifier_limit=1000000,write_declarations=len(list(csv.DictReader(io.StringIO(read(a.raw/'entry-inputs/fields.tsv.gz')),delimiter='\t'))))
- assert counts['write_declarations']==842 and not failed_functions
+ observed={k[0]for k,v in counters['compiled'].items()if v['entries']};observed_versions={version:len({name for (name,v,cpu),values in counters['compiled'].items()if v==version and values['entries']})for version in [1,2]};checked={x['function']for x in differences if x['common_inputs']}
+ support={row['support_globals_checked']for row in admissions};assert len(support)==1
+ counts=dict(selected_originals=len(originals),originals_loaded_together=len(originals),support_globals_checked=support.pop(),register_abi_compatible=abi['compatible'],live_trace_candidates=capacity,functions_active_together=len(accepted),compiled_functions_observed=len(observed),first_version_functions_observed=observed_versions[1],second_version_functions_observed=observed_versions[2],differential_functions_checked=len(checked),differential_functions_failed=len(failed_functions),unique_same_input_cases=len(unique_common),versioned_case_comparisons=case_comparisons,active_functions_without_differential=len(accepted-checked),native_timing_samples=sum(map(len,timings['native'].values())),compiled_timing_samples=sum(map(len,timings['compiled'].values())),direct_entry_checks=len(code)//2,unobserved_jit_prefix_checks=len(code)//2,busybox_failure_group_rollback=True,verifier_limit=1000000,write_declarations=len(list(csv.DictReader(io.StringIO(read(a.raw/'entry-inputs/fields.tsv.gz')),delimiter='\t'))))
  save('counts',(dict(metric=k,value=v)for k,v in counts.items()));save('bindings',bindings);save('per-call',costs);save('differential',differences);save('differential-cases',examples);save('entry-code',code);save('admission',admissions);save('workloads',workloads)
+ save('sampling',(dict(arm=arm,function=name,version=version,cpu=cpu,**values)for arm in ['native','compiled']for (name,version,cpu),values in sorted(counters[arm].items())))
  save('journal',(dict(arm=arm,**row)for arm in ['compiled','failure']for row in journals[arm]))
  save('identity',(dict(artifact=k,**v)for k,v in identity['artifacts'].items()))
  print(json.dumps(counts,indent=2),flush=True)
+ if failed_functions:raise SystemExit(3)
 if __name__=='__main__':main()

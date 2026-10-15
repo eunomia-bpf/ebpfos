@@ -1,0 +1,4 @@
+control,result,scope
+previous ten CSVs byte-identical,pass,retained KVM replay extraction
+injected result-bit mismatch emits one failed function and exits 3,pass,"host reporting control, not a guest failure"
+Python syntax,pass,host diagnostic
