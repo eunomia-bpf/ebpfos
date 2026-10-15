@@ -1,0 +1,10 @@
+control,result,expected,scope
+unmarked ktime_get,-13,reject,KVM
+unmarked get_random_u64,-13,reject,KVM
+unmarked sched_clock,-13,reject,KVM
+embedded E8 is data and indirect call stays indirect,0,pass,host diagnostic
+truncated instruction refused,0,pass,host diagnostic
+incomplete function image refused,0,pass,host diagnostic
+hidden symbols refused,0,pass,host diagnostic
+noncontiguous image refused,0,pass,host diagnostic
+all shared runtime groups syntax,0,pass,host diagnostic

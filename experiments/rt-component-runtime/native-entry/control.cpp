@@ -25,6 +25,7 @@
 #include <sys/wait.h>
 #include "manager.h"
 #include "../../../tools/componentizer/idioms/field_authority.h"
+#include "../../../tools/componentizer/native_set/jit_readback.h"
 #include "../time_transport.h"
 #ifdef RT_BUSYBOX_LOAD
 #include "pelt_samples.h"
@@ -211,7 +212,11 @@ done[i].store(true);});
 #else
  (void)token;
 #endif
-bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");return req;};
+bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=sizeof(req);need(!bpf_prog_test_run_opts(manager_fd,&run)&&!run.retval,"compiled manager invocation");
+// One diagnostic for every admitted entry, independent of its Linux symbol.
+// Readback occurs after load, never on the replacement's ordinary call path.
+if(operation==1 && req.result>=0){static std::atomic<unsigned long> sequence{0};auto prefix="/output/jit-"+std::to_string(sequence.fetch_add(1));int result=ebpfos::native_set::readbackJit(req.result,prefix);std::ofstream(prefix+".status")<<result<<'\n';}
+return req;};
 #ifdef RT_STEPPED_UPDATE
  std::unique_ptr<SteppedUpdates> stepped;
  if(compiled)stepped.reset(new SteppedUpdates(manager,state,write,raw_call));else {SteppedUpdates::workload(0);
