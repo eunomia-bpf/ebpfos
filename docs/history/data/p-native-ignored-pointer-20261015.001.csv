@@ -1,0 +1,210 @@
+member,line_in_preview,record,key,value
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,commit,8f5ec71a92746e20e8b34d140d9a1d916ecf29a5
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,remote,8f5ec71a92746e20e8b34d140d9a1d916ecf29a5
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed.length,12
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[0],baseline
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[1],source
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[2],units
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[3],switch
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[4],candidate-units
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[5],lowered-before
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[6],lowered-after
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[7],current-lowered-before
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[8],current-lowered-after
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[9],compiler-before
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[10],compiler-after
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,removed[11],ignored-pointer-result-family-fs
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,bytes_retired,92990517
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,raw_retained,true
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,canonical_inputs_touched,false
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,tools_retained.length,2
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,tools_retained[0],types-after
+p-native-ignored-pointer-20261015/retirement.json.gz,0,json,tools_retained[1],units-after
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv.length,16
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[2],-cpu
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[3],host
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[4],-smp
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[5],4
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[6],-m
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[7],1024
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[8],-kernel
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/native-data/image/arch/x86/boot/bzImage
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[10],-initrd
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[11],/tmp/p-native-abi-current-20261015/ignored-pointer-result-family.initramfs.gz
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[12],-append
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[14],-nographic
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,argv[15],-no-reboot
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,image_sha256,7141de957149affb54a1071848ef1160e231fe0b7cd0c900c186593b18fa3e28
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.command.json.gz,0,json,inputs.bin/family,d6300364ae0bdd14035e657d2152e022f201f108569c3ab4f9ec6dfd149d9555
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,commit,8f5ec71a92746e20e8b34d140d9a1d916ecf29a5
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,parent,f228c12026ed4ddcebe7125ce5d5db084b3f7b5c
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs.length,10
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[0],experiments/p-asm-files/native-ignored-pointer-20261015.md
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[1],experiments/p-asm-files/native-ignored-pointer-20261015-callers.csv
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[2],experiments/p-asm-files/native-ignored-pointer-20261015-controls.csv
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[3],experiments/p-asm-files/native-ignored-pointer-20261015-counts.csv
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[4],tools/componentizer/discarded_result_abi.h
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[5],tools/componentizer/native_set/scalar_result_calls.h
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[6],tools/componentizer/native_set/test_discarded_scalar_results.cpp
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[7],tools/componentizer/whole_kernel/batch_units.cpp
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[8],experiments/p-asm-files/STATUS.md
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,pathspecs[9],docs/lessons/bpf-call-abi.md
+p-native-ignored-pointer-20261015/publication-local.json.gz,0,json,foreign_work_preserved,true
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,.length,2
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[0].arm,before
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[0].function,schedule_tail
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[0].compiled,false
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[0].stage,native-boundary
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[0].message,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].arm,after
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].function,schedule_tail
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].compiled,true
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].stage,compiled
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].message,
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].object,/tmp/p-native-abi-current-20261015/current-lowered-after/program.o
+p-native-ignored-pointer-20261015/current-lowering.json.gz,0,json,[1].instructions,29
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,2,repeated_observation,occurrences,4
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,2,repeated_observation,last_source_line,7
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,1,observation,text,SeaBIOS (version 1.16.3-debian-1.16.3-2)
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,4,observation,text,iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+3EFCADD0+3EF0ADD0 CA00
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,5,observation,text,Press Ctrl-B to configure iPXE (PCI 00:03.0)...
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,8,observation,text,Booting from ROM...
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,9,observation,text,USER_WINDOW_DATA_BEGIN
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,10,observation,text,H4sIAAAAAAAAA+1b+3PaypLOr1d/RVedH4L3GJCEXrDFrcXYSVwONmtwTnZTKUpII6wTIenq4dj5
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,11,observation,text,6/frkcA8bOexJ9m6e60qgzTT09PT04+vR7jVfvHTLxWXbZryG9fut7zXTN0y1I6hGtxu6R37BZk/
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,12,observation,text,X7QXL8q8cDOiF+rXFvErhPn1V6v9SWSxiFpRsvhZc/AGW4bxyP7rhmbv7L+m6rr1gn6Jyv/F9/9t
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,13,observation,text,GJe3dCOyPExisltay6FGliTFf3iJL7Jm1+lqrmm6zY4WuE1jbjjNrqH5zW7HnAeWJlTVmDdNy/OM
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,14,observation,text,eTDves3YL7ybA2pczcu4KMmL3HixZq854N+hhlbKXu3gkGq6t2+P694D+s2iyWhM48uTk9F4SiMM
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,15,observation,text,vPAK0nTStZ5q9gyHrqZD0lXdUobJcunGPkVhLHrkJXGeRKJfFHcTlWDRkbgRUb9DqRuHXr+p0acy
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,16,observation,text,DouWiN05yFQK8dRv86dydHoxaaZZchP6wqf0+i4PPTeiy8GIlm7aq/qFo6s9+rAUS1Jv1Z2rudXU
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,17,observation,text,DeZB8JFocpcXIAefp1l0A2+fRSBZ+OIm9ARlIhfZjfC3+CzcdJuPuy+KkHyenj7YHxZ8w/S7fLRd
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,18,observation,text,TXSCwK/5fJMmQC/2WXyLKNuaMPY3JYAe5l/RBNN4+8O+e/og2J++mv3p6avZd4Z99/TaavCaT+Ct
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,19,observation,text,+Tw6feDvDwuemP78PTVOboVXFoKOw5xd6oDgQYXwCnh7j1x83whlMD4d9mhSuEXoEXwqyqXfhW4U
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,20,observation,text,fgGbSpIy9V3w2dHHShApwL39UL//9z1xKj6ZWCY3m3w2/KFeyIYdRm5ezNIgpj6IpenB2W9nbuZd
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,21,observation,text,r5tXlqQqt47VHg+mPcIH5WWaJllBfrVyn+bCc8tc0PDi/NXp69l7x5oxXZjfk4QxFdeC6ox7z2+Y
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,22,observation,text,xEG4KDOX9UYf1Kb9sUd/HBH9MSW6GjbxR3vPSpCUiHwcKkfjZsEzkFtsrDwwDWe1ctxi56/yENH4
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,23,observation,text,9RHi4ULkFCQZZMuwXRziUvQpUMrx6eRsbRmdQNh+pcC1JyuD4fi0RyduFt1RNa93LbxPebnkSB8G
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,24,observation,text,CJxyIat11wMuJ8fj7aDzytS7KkmLNahxo6p0dDF8M6GD+xHTzdjw6tWJdmx15YiOHKHVI+jo/Rg6
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,25,observation,text,wbVygapl9bTi+ApfuxyHqinp7B/ieLwvI0cf0GlHQ/MHZZzscVQrPRlqTcROtbcQu1INdIppO985
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,26,observation,text,7Zvxyb6y1VrZzo8s5I/BAxwNTdLpP8TxUjo7G7HcyMr4YKlJdrdh++zImqeazdWt7XzcYyD37QkG
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,27,observation,text,rOs1A9XYZyC36UkGK7cRnMP2GcgtfHIJdnclga8+sAS5Y08x8NV7Boa6z0Bu0JMMDG3NwFpLMB41
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,28,observation,text,p+FSZHR6QWPEwB7ILdWpe9/yumbno1NquF4azkL/g3rLcdcPIvkHrFagSft4oJxeMPEHFeHOTUMP
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,29,observation,text,tKQe3sNF+5Bc30eEzzFDIGRqRP/rySmpTb1TT3h6Pp1NLoezi3eX1JiXoCV8zsLsH7hbRMncjeSD
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,30,observation,text,vpLg4OsDzc2BJl2Hi2uSYPIbxnY3x3a/b6y2JTGevm+0tjVae2B0lQL4nhqjwfH0QGYBTiLeVhIK
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,31,observation,text,Y7Qv5f1mfAh93mxHdSxXh5PO3Vz05N5U2EGZToZIzK7PeJwKaSTujRtGbGPKcHxFRZImPRq5ty3G
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,32,observation,text,5xJip673ifNRD+6vPUYUoxqRFDtE5+WyVXVSislqXr0nOPnhmtE+EXfuMNonKq4zLLGi85Jsj0jK
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,33,observation,text,xB17rIiMXbpNZhuUm3SDKEo+87YZgFdw3rggdGJIJHf/Oilwt5BtSg0EN+DvGvbe74Tc8/HwtMZQ
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,34,observation,text,ueJFCfJ3UmaeYAgVYPf85p9hEEhdLd38k9zl+pIYybvzIu68bz6U7aEfiVmMDtsyTFPrWoj1mmZa
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,35,observation,text,DsW58t8JzCJDSYiRCtHxaNDRWSsPVFSa+nAdgWHnbJkRhollWtwpo+RGLuoLM+dqvpDrE653LS1D
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,36,observation,text,qZBKHeG4pRYBrOQTss6DRd2OCJxZRS3CE+MeL4GUU8BeJs9FUaYVD/W71n4R16MOq9VKBfZIqwEd
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,37,observation,text,8GUZ3+9yvcpHBnXtHxmF/XpqlFzZDLbspSUM/HIGo5z0sPfZDC1sSLN5WOQ9o26BudQPPJl80pTV
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,38,observation,text,8JPlXPhcjRtWNWkbzZRrZldTDcpU8vVuR9OpNHVDdxwlRXcT9UXi9R6nIknQ1/5NV7u2Zupbo5CJ
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,39,observation,text,sCMaUkWHlDMJ0+HIf9URA3TkJ0vwyODL3EI+NKukGRIiHAzMEMmRa4HK3cKl32Gy+OJ7bHFHU20d
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,40,observation,text,bYbp2KaOysR0uo5u0PyugN6PERRg3B5sXtC1m1/XaZ2bpQ/X4xtJ5ousR84hkovhmLZVMTiUy3Mz
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,41,observation,text,pGTeiObjjCzT7FhrPsjQtVp32ByVYVRAk2w7UZgX6Fom8zAKiztaZEnJ1QYlcYtomhQyCcgMoFtI
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,42,observation,text,K4bCLuGWRdJkLfXYqb1PPexR44vIkoNDuhaIctWeJRx45HOQCcGPyuTt1RHy1R8oMBdx3zIO6YKl
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,43,observation,text,7atN7ZBGYXwx/xM1T96HaXPM7IPgnDNIX1OCInM5BkreyH4QUrNtw1ytn83eVitpd4lhqKsu+hwW
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,44,observation,text,17AhudJcyTxY85tQZFxYVsdKwysKl2kklmAss2yrovob9yDIYzZPTi8jfZAly5U39R2khQ336Rst
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,45,observation,text,5W/TzF2micy6N24WukgRSUBT+Fsu56rM0QflZel/lQbcPJ77aTIpL7dgQV4ZSQXcuFEpmD6H/fhl
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,46,observation,text,JLKmiHn/eZ1IN5F7xxWxblKdXWo2A//PMpfrXYgEZg9b5hiOvlngxklZzCLhBn3NOtxaucLTS9F6
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,47,observation,text,NBGFZJBfh0HBKtKpctslP2iSV8EByJvPXDldf7PxXplrnsS6+gsZYwNPL/9z0iOjY+pyIYBpnCnx
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,48,observation,text,gMR+b0ZVs2ZVusmZV+UIa1G4CTZSonTPwy8wOEZiPhyKA1QBXUuL2krrf0E6Vw3NdswqwXE6H1bB
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,49,observation,text,kKNihFno3evB7+Sot7p5H9TEwvXuVmGTPsi4+XFlRDW0HAIrwehvQgn7dVU3NV3Tt8W/TkXxo7Jr
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,50,observation,text,XU3TLdUwLJvFrg+k4KNACNjC/G7JJhd6dNq+QJiCg8g8prRa09PRyWUPFYlXJAggtx1VFioaAjsi
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,51,observation,text,mNbX5aPOcR/P/K0UORLJlVwfM4dzhPOMz7bchRvGeUHj02lFVObrKg6YS2Qi9sSanoG3pDoWfKCG
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,52,observation,text,zdW1brfFSxi9+cLnbABueZJtawkjmoLhzr6qHlGZFsyNzhwxXTV2tGYYqt01dXzYptztlWQQuvLk
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,53,observation,text,KElSauSfwjQVPsJy5f0b4aBaYVUHIDz/o8QS71otOEDXaXU7dJQsktHpeEKNKP2z72Amx3IOlLcu
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,54,observation,text,1CQTK4XTt0f3ycc4OyLYxiHpoyMEEfOQDNxour05xP+2IciAr49IVZZhES6kvkF9Utkl6mBOOfW+
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,55,observation,text,c3AZTWmLUOaZVMiFhjeCJgXb8NFd6ubofVdGMaI9Fz1MVKDrnU5b7Zcn06NICP9hYm2LuEezWZlz
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,56,observation,text,gZDAq/Cdu3yA+qUq1TgYca+XpHeIAxnWneUIBdHdvwPCUf7ZTRf5ukOeOgYMrybVCSbv0PvJ4N0J
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,57,observation,text,BcItSszOyFPr0ctbx6YgSqodl1PDThcI5mDz8hv5ADK+nExOvn+ggYGDd+8fHHgLQFCIGfYAfvpB
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,58,observation,text,/4iCCUjmcNUuI2LVrJvW/bDV5lZkq9n4bAHGIOPmbRVOOUU5QLo1pqms+CWAIAo0mPVLqmrjlpKG
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,59,observation,text,/gw+04M/BG4ZFYyPbZQ6S4TrZQmo11E11CdlXDyBqHQAsTWggqFqVscxdvGUZCL34H/L6d0rZKBX
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,60,observation,text,EDBHhka0A19eHr/zC9hsKC6jKACUX6ZztPUYgaDOGYyO6WT8X0OyLwGmDacpg/Z4FYaoEbjLkOMO
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,61,observation,text,Qop9KKNoxA8dYC7snzxe5mf1QBmLTCqQw93JDaSH6K/cpWZf/y7LZq6FA/jBoZx0PLoiP4OPZS0E
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,62,observation,text,5NbqdGhVwm9eqiRAgQH85RfX+ySGIykWAo7FLyN48SLLNwitLQKw4pd/W3NsXZ1A0gfhLQrmtMzS
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,63,observation,text,JBfbbNUHCLbYqjtXtUgZSasQvrtIdfO9TFAJACNkrYWJ/yC9vUtfHxNBydHuLHsLzIGi3agn58B9
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,64,observation,text,AKgppJtwVWGpD6DbyePwdsSCwnYFQlOzxoNIimwLObsdg4sW216PjgAhFmyaqJVzAf/0XcBCiYex
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,65,observation,text,hHv7hH+DGLdMu3eS1eP1tuqC/bca8tfL/U2j33T6raOsk/RMijSr3oo0DmB4ibRcufg5Z6swzQnw
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,66,observation,text,PFxyCFFRh2lqV3NUU10JnZSL64Jl1uSkyDfVycxa3qrgAUY27rN4Xr0sk0mzgYrD7rYcbZ0e4f7y
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,67,observation,text,8AIK57OBrn7W5upNNa2zjUOdhtm17bP67RJ5cu6uAZLsM9eQEARD8JRUT5pq4YlxJXKjDbJ5jijR
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,68,observation,text,MREyztZv1Q4JNN7Sba4aDhRf3BTLNIAON9/iBSWi58OVp4oqtVGVjTIUcYzR6PxqNKgO7g4Bk1gj
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,69,observation,text,lkFn4dE6ULWU4lrwQc8sv8v51LrKA1BQ3U6LBLEgRux5yQFm9jnMxUsFeJsRzApdrWki10dYVF6h
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,70,observation,text,SFzZiRuBXyzzd14fDyFsGmeKmKdBkjOsRVEVc+XC2SFLIsRG4KYyJz6zu1u9ipFnFLOLyWljlHDN
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,71,observation,text,A8jGx2oH+/334fIbSAaLBZKfW+xQ00mWJYjvg5PZ0eB4Nh5cDkYn05PLQzou2WOkpuQJbr07FUpo
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,72,observation,text,rGB1u5jfclb3m6a+PhVew1XukC8p67ekxyL3sjCVLKZMlG8JMUzKyMc2FqsXr5PhKawgxg5kG1OK
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,73,observation,text,m2UIZIqng228WoFw3lMg5fuOexyrpDG8ahyPqZJ0/U5xi4180ZAud0Hvg9XBDsrVVce0VWmkwLgp
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,74,observation,text,4BznJsoKb+Yt2Qiye8MLUKLNGReuyS6nw/oQVbmK+fg2rI92ECSDnMPU5yTjxpyrFwbCiHXLVB6C
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,75,observation,text,9S2dGihukcpM50BKJVN3X3NoXnqfRFE/qysy5M6V/co5/LXVaoaunikTZACO1I5uqm0NLqfWmZOD
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,76,observation,text,EEMt+BoqUFSyrrSUtTJzOZCHQUh5suUWshjilz+AFPw6oU8oELjMnM3d0ufAp6E4UA84arskZxso
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,77,observation,text,oaMagHzj83GPzhMaT9r6ynfYIuQr69aaKkvmFbSEZPWb6OiuJaVJEF6Yis6OjiUBS8SvmQ7xYZB8
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,78,observation,text,v7FNOLh6/xihrrhLf5ZK2NeT1j0bjoeUyHMglp8NeHW0HsY04Z9IELsgm/paS2GcltjFwZSmmRvn
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,79,observation,text,VYmDkpx0BN27eeJiQ9yc2vWpentlJW0pYFtKq7Yll+pTVaroQ5+CMvZI2ogED3yAIM2uymH9xwmN
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,80,observation,text,byXUv5Ww85cT6va3Uu4t+xT6z6+xqxxTaJ4hOnmo9HrrAwR5zjSTwYDfzkhf4/NCmRANx1E7pq0h
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,81,observation,text,6zc7ZrdrWt3uQfPvDQOZ0ux2OsCpTdvWuh3dOnhUJtPs7il55YVlXPKxS51ygQkWmDWsTvkP7p2T
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,82,observation,text,M63yRxYCMax+H8Nl8fqnIDKdNLliW5326rrjfHp6Gq5W2lUyp4WbbkxnIYU9ObQa1X5oKI+9LGOS
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,83,observation,text,J9ZszfK7xikKVQebbrYolxK3KwyjqtPtuk/EN2GWxNxd9b65GJ302/IWWWrUj/gXh8r/9e8en6/q
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,84,observation,text,arWF/AkXQ/TM+zlzcB3x+O9/+dJ3f/9rWurz739/xaU+e+K/9NVqV+c2reK2+FlzfNX/TXvv9/9W
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,85,observation,text,59n/f8UVLlAcA0HVJ8szgOAyKmapG2Z539G6OqFyW7pcpOX952Dx/+5qtedF0EJBqJvWz5rja/6v
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,86,observation,text,dXbyv2rbxnP+/yWXZtpCtZxA67iaEczVwNBc3dWFbbiGb+l2p+t1RMdVhWXMg25gdQPeL6Hbelfz
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,87,observation,text,HGEA/ed3ef1PZGxL7ZvlM8L/57la7fp9yk+c46v+r+/+/6dtPfv/r7mq//9rxEksDup///uO/7/j
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,88,observation,text,dy8zy6DX51ftt89e/3w9X8/X8/VPdP0PNI2l4ABCAAA=
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,89,observation,text,USER_WINDOW_DATA_END
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,90,observation,text,USER_WINDOW_COMPLETE
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,91,observation,text,reboot: Power off not available: System halted instead
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.serial.log.gz,92,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2645752 (python3)
+p-native-ignored-pointer-20261015/family.json.gz,0,json,pairs,8192
+p-native-ignored-pointer-20261015/family.json.gz,0,json,execution_rc,0
+p-native-ignored-pointer-20261015/family.json.gz,0,json,output,"ignored_pointer_result_pairs=8192 mismatches=0
+"
+p-native-ignored-pointer-20261015/family.json.gz,0,json,bpf_execution,false
+p-native-ignored-pointer-20261015/family.json.gz,0,json,linux_entry_execution,false
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,.length,2
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[0].arm,before
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[0].function,schedule_tail
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[0].compiled,false
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[0].stage,native-boundary
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[0].message,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].arm,after
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].function,schedule_tail
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].compiled,false
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].stage,types
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].message,LLVM ERROR: native function __traceiter_sched_exit_tp: unmaterialized native function address in global initializer __tracepoint_sched_exit_tp
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].object,null
+p-native-ignored-pointer-20261015/lowering.json.gz,0,json,[1].instructions,null
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,1,observation,text,selected PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,2,observation,text,shard PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,3,observation,text,inventory PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,4,observation,text,prepare PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,5,observation,text,aliases PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,6,observation,text,data aliases PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,7,observation,text,text PASS
+p-native-ignored-pointer-20261015/lazy-controls.log.gz,8,observation,text,prepared contracts PASS
+p-native-ignored-pointer-20261015/transport.json.gz,0,json,before_declaration,declare dso_local fastcc void @finish_task_switch(ptr noundef) unnamed_addr #2 align 16
+p-native-ignored-pointer-20261015/transport.json.gz,0,json,after_declaration,declare !dbg !58596 !ebpfos.source.value-abi !66284 dso_local fastcc void @finish_task_switch(ptr noundef) unnamed_addr #2 align 16
+p-native-ignored-pointer-20261015/transport.json.gz,0,json,imported_declaration,"declare !dbg !68497 !ebpfos.source.value-abi !68655 !ebpfos.native.entry !58494 ptr @finish_task_switch(ptr noundef) unnamed_addr section "".ksyms"" align 16"
+p-native-ignored-pointer-20261015/transport.json.gz,0,json,actual_source_fact_retained,true
+p-native-ignored-pointer-20261015/transport.json.gz,0,json,ignored_result,true
+p-native-ignored-pointer-20261015/publication-preflight-crlf.log.gz,4,observation,text,"+schedule_tail,244,before,False,native-boundary,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO,"
+p-native-ignored-pointer-20261015/publication-preflight-crlf.log.gz,8,observation,text,"+control,result"
+p-native-ignored-pointer-20261015/publication-preflight-crlf.log.gz,24,observation,text,"+wrong_result_width,refused"
+p-native-ignored-pointer-20261015/publication-preflight-crlf.log.gz,26,observation,text,"+pointer_result,refused"
+p-native-ignored-pointer-20261015/publication-preflight-crlf.log.gz,60,observation,text,"+group,ignored native pointer result"
+p-native-ignored-pointer-20261015/publication-preflight-crlf.log.gz,100,observation,text,"+ranking,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/blocking-callees.csv"
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.guest.json.gz,0,json,complete,true
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.guest.json.gz,0,json,returncode,0
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.guest.json.gz,0,json,elapsed_seconds,8.035048436373472
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.guest.json.gz,0,json,host_reclaimed,true
+p-native-ignored-pointer-20261015/ignored-pointer-result-family.guest.json.gz,0,json,source_admission_claim,false
+p-native-ignored-pointer-20261015/ignored-pointer-result-family/family.txt.gz,1,observation,text,ignored_pointer_result_pairs=8192 mismatches=0
+p-native-ignored-pointer-20261015/ignored-pointer-result-family/family.txt.gz,1,field,ignored_pointer_result_pairs,8192
+p-native-ignored-pointer-20261015/ignored-pointer-result-family/family.txt.gz,1,field,mismatches,0
+p-native-ignored-pointer-20261015/ignored-pointer-result-family/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-ignored-pointer-20261015/ignored-pointer-result-family/kernel.log.gz,157,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-ignored-pointer-20261015/ignored-pointer-result-family/kernel.log.gz,159,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-ignored-pointer-20261015:artifact-counts,0,json,regular_files,39
+p-native-ignored-pointer-20261015:artifact-counts,0,json,member_bytes,45737377
+p-native-ignored-pointer-20261015:artifact-counts,0,json,extensions..gz,39

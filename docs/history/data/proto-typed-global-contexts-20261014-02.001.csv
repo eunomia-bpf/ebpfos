@@ -1,0 +1,1137 @@
+member,line_in_preview,record,key,value
+proto-typed-global-contexts-20261014-02/field_authority-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority.c"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/field_authority.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/field_authority-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4530-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-source.bc"", ""--entry"", ""cputime_adjust"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-driver.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4530-driver.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4774-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-source.bc"", ""--entry"", ""swake_up_one"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-driver.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4774-driver.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/native-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/module"", ""modules"", ""-j2""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/native-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/native-build.log.gz,1,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64"","
+proto-typed-global-contexts-20261014-02/native-build.log.gz,1,field,M,"/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/module"","
+proto-typed-global-contexts-20261014-02/3120-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/strip"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-cached.bc"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-source.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/3120-strip.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4774-map-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""swake_up_one"", ""map"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-map.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4774-map-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""/workspaces/repository/experiments/proto/typed-global-call-contexts/control.cpp"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/field_authority.o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/field_authority_load.o"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/control""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/control-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/compiled-host-guest.json.gz,0,json,returncode,0
+proto-typed-global-contexts-20261014-02/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-typed-global-contexts-20261014-02/3120-typed-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-typed.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-typed.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/3120-typed-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/3120-typed-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-02/3120-typed-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-02/3120-typed-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-02/4774-map-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-map.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-map.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4774-map-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4774-map-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-02/4774-map-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-02/4774-map-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-02/4774-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/strip"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-cached.bc"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-source.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4774-strip.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv.length,16
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[3],host
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[4],-smp
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[5],4
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[6],-m
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[7],1024
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/compiled-guest/initramfs.gz
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[12],-append
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-typed-global-contexts-20261014-02/compiled-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+proto-typed-global-contexts-20261014-02/4774-typed-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-typed.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-typed.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4774-typed-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4774-typed-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-02/4774-typed-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-02/4774-typed-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-02/4774-typed-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""swake_up_one"", ""typed"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4774-typed.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4774-typed-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/3120-typed-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""ptrace_may_access"", ""typed"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-typed.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/3120-typed-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv.length,28
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[3],2532517
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[7],600s
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[11],0
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[15],host
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[17],4
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[18],-m
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[19],1024
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/native-guest/initramfs.gz
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[24],-append
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-typed-global-contexts-20261014-02/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-typed-global-contexts-20261014-02/field_authority_load-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-c"", ""/workspaces/repository/tools/componentizer/idioms/field_authority_load.c"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/field_authority_load.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/field_authority_load-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4530-strip.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/strip"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-cached.bc"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-source.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4530-strip.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4530-typed-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""cputime_adjust"", ""typed"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-typed.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4530-typed-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[3],2532517
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[7],600s
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/compiled-guest/initramfs.gz
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-typed-global-contexts-20261014-02/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected.length,3
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[0].length,2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[0][0],3120
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[0][1],ptrace_may_access
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[1].length,2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[1][0],4530
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[1][1],cputime_adjust
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[2].length,2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[2][0],4774
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,selected[2][1],swake_up_one
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.record,db2aec01db07e4d9d7aeb99d270a8cba6527071d008719b4d06ee852c5442a4c
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.blob,c7d3ff08394693f48bc8edda9aafa0ed622260c855ad7c215c819e36c85f3053
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.object_sha256,5a0a6e4f32b11b7282f438963f7bb2ee310573ba2bd9ba239c2c90a4d3c2e3c8
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv.length,7
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[0],llc-18
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[1],-mtriple=bpf
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[2],-mcpu=v3
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[3],-filetype=obj
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[4],$INPUT:unit
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[5],-o
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.argv[6],$OUTPUT:object
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.binaries.length,1
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.binaries[0].length,2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.binaries[0][0],llc-18
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.inputs.unit,c7d3ff08394693f48bc8edda9aafa0ed622260c855ad7c215c819e36c85f3053
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.kind,lower/codegen
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.3120.recipe.stdin,null
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.record,45db96accd6af93fd43bbd56db05aa685ac7a838cb827b67a83c718d657d40ba
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.blob,b3064ff2e7c1135e3f97614f9b82b25d73c2e082180e2fef3412224f9ec4a660
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.object_sha256,5400d539aa3669b890beb3e7ec8c1ed9503339bdabc798a9c395766870c23cc2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv.length,7
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[0],llc-18
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[1],-mtriple=bpf
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[2],-mcpu=v3
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[3],-filetype=obj
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[4],$INPUT:unit
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[5],-o
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.argv[6],$OUTPUT:object
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.binaries.length,1
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.binaries[0].length,2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.binaries[0][0],llc-18
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.inputs.unit,b3064ff2e7c1135e3f97614f9b82b25d73c2e082180e2fef3412224f9ec4a660
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.kind,lower/codegen
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4530.recipe.stdin,null
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.record,1b4543f6e5b9a417083a6f5269ea608f7dd2678481db5aa4570c977c859f3b24
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.blob,7c466e47f6b8f11133e17802ad404519137ba5b3cf7ed137a0399880fed22ffe
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.object_sha256,000ceb55644d4140c5ff66a0c771c96fe26af9aa0d3f1542ecfacf317c8eb05f
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv.length,7
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[0],llc-18
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[1],-mtriple=bpf
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[2],-mcpu=v3
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[3],-filetype=obj
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[4],$INPUT:unit
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[5],-o
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.argv[6],$OUTPUT:object
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.binaries.length,1
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.binaries[0].length,2
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.binaries[0][0],llc-18
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.binaries[0][1],1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.btf,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.features,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.ir,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.llvm,5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.native_set,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.preparation_native_set,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.context.source_table,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.inputs.unit,7c466e47f6b8f11133e17802ad404519137ba5b3cf7ed137a0399880fed22ffe
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.kind,lower/codegen
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,prefixes.4774.recipe.stdin,null
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,image,/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,native_image,/workspaces/repository/.build/kvm-test-kernel-x86_64
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,native_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,limits,unchanged
+proto-typed-global-contexts-20261014-02/context.json.gz,0,json,new_operations,0
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv.length,16
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[2],-cpu
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[3],host
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[4],-smp
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[5],4
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[6],-m
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[7],1024
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[8],-kernel
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[10],-initrd
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/native-guest/initramfs.gz
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[12],-append
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[14],-nographic
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-typed-global-contexts-20261014-02/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-typed-global-contexts-20261014-02/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I"", ""/workspaces/repository"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/typed-global-call-contexts/shape.cpp"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/shape-build.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-typed-global-contexts-20261014-02/shape-build.log.gz,1,field,std,"c++17"","
+proto-typed-global-contexts-20261014-02/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-typed-global-contexts-20261014-02/native-serial.log.gz,516,observation,text,PROTO_RESULTS_END
+proto-typed-global-contexts-20261014-02/native-host-guest.json.gz,0,json,returncode,0
+proto-typed-global-contexts-20261014-02/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-typed-global-contexts-20261014-02/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-typed-global-contexts-20261014-02/compiled-serial.log.gz,1636,observation,text,PROTO_RESULTS_END
+proto-typed-global-contexts-20261014-02/3120-map-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-map.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-map.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/3120-map-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/3120-map-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-02/3120-map-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-02/3120-map-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-02/3120-driver.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/driver-final-corrected"", ""--input"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-source.bc"", ""--entry"", ""ptrace_may_access"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-driver.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/3120-driver.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/3120-map-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""ptrace_may_access"", ""map"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/3120-map.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/3120-map-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4530-typed-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-typed.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-typed.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4530-typed-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4530-typed-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-02/4530-typed-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-02/4530-typed-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-02/4530-map-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-map.bc"", ""-o"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-map.o""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4530-map-codegen.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/4530-map-codegen.log.gz,1,field,mtriple,"bpf"","
+proto-typed-global-contexts-20261014-02/4530-map-codegen.log.gz,1,field,mcpu,"v3"","
+proto-typed-global-contexts-20261014-02/4530-map-codegen.log.gz,1,field,filetype,"obj"","
+proto-typed-global-contexts-20261014-02/4530-map-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/shape"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-driver.bc"", ""/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux"", ""cputime_adjust"", ""map"", ""/workspaces/repository/results/proto-typed-global-contexts-20261014-02/work/4530-map.bc""], ""rc"": 0}"
+proto-typed-global-contexts-20261014-02/4530-map-shape.log.gz,1,json_log_field,rc,0
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,rows,258
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,malformed_rows,256
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.csv.gz,0,json,small_rows.length,258
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.log.gz,5,observation,text,libbpf: failed to load object '/4530-map.o'
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,rows,258
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,malformed_rows,256
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.csv.gz,0,json,small_rows.length,258
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,rows,258
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,malformed_rows,256
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.csv.gz,0,json,small_rows.length,258
+proto-typed-global-contexts-20261014-02/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-typed-global-contexts-20261014-02/compiled/kernel.log.gz,158,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-typed-global-contexts-20261014-02/compiled/kernel.log.gz,160,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.log.gz,5,observation,text,libbpf: failed to load object '/4774-map.o'
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0][1],ptrace_may_access-map
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.csv.gz,0,json,small_rows[0][2],-13
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0][1],cputime_adjust-map
+proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.csv.gz,0,json,small_rows[0][2],-13
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.log.gz,5,observation,text,libbpf: failed to load object '/3120-map.o'
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,rows,1
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,columns.length,3
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,columns[0],column_1
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,columns[1],column_2
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,columns[2],column_3
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,malformed_rows,0
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,header_recognized,false
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,preface.length,0
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,schema_known,false
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,schema_source,unknown
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,outcomes.length,0
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,small_rows.length,1
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0].length,3
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0][0],LOAD
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0][1],swake_up_one-map
+proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.csv.gz,0,json,small_rows[0][2],-13
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,349,observation,text,"[    1.620986] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,356,observation,text,[    1.633116] busybox (68) used greatest stack depth: 13848 bytes left
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,360,observation,text,"[    2.624041] RESULT,ptrace_may_access,0,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,361,observation,text,"[    2.624048] RESULT,cputime_adjust,0,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,362,observation,text,"[    2.624049] RESULT,swake_up_one,0,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,363,observation,text,"[    2.624050] RESULT,ptrace_may_access,1,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,364,observation,text,"[    2.624051] RESULT,cputime_adjust,1,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,365,observation,text,"[    2.624052] RESULT,swake_up_one,1,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,366,observation,text,"[    2.624053] RESULT,ptrace_may_access,2,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,367,observation,text,"[    2.624054] RESULT,cputime_adjust,2,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,368,observation,text,"[    2.624055] RESULT,swake_up_one,2,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,369,observation,text,"[    2.624056] RESULT,ptrace_may_access,3,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,370,observation,text,"[    2.624057] RESULT,cputime_adjust,3,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,371,observation,text,"[    2.624057] RESULT,swake_up_one,3,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,372,observation,text,"[    2.624058] RESULT,ptrace_may_access,4,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,373,observation,text,"[    2.624059] RESULT,cputime_adjust,4,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,374,observation,text,"[    2.624060] RESULT,swake_up_one,4,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,375,observation,text,"[    2.624061] RESULT,ptrace_may_access,5,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,376,observation,text,"[    2.624061] RESULT,cputime_adjust,5,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,377,observation,text,"[    2.624062] RESULT,swake_up_one,5,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,378,observation,text,"[    2.624063] RESULT,ptrace_may_access,6,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,379,observation,text,"[    2.624064] RESULT,cputime_adjust,6,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,380,observation,text,"[    2.624065] RESULT,swake_up_one,6,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,381,observation,text,"[    2.624066] RESULT,ptrace_may_access,7,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,382,observation,text,"[    2.624190] RESULT,cputime_adjust,7,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,383,observation,text,"[    2.624191] RESULT,swake_up_one,7,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,384,observation,text,"[    2.624192] RESULT,ptrace_may_access,8,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,385,observation,text,"[    2.624193] RESULT,cputime_adjust,8,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,386,observation,text,"[    2.624194] RESULT,swake_up_one,8,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,387,observation,text,"[    2.624195] RESULT,ptrace_may_access,9,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,388,observation,text,"[    2.624195] RESULT,cputime_adjust,9,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,389,observation,text,"[    2.624196] RESULT,swake_up_one,9,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,390,observation,text,"[    2.624197] RESULT,ptrace_may_access,10,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,391,observation,text,"[    2.624198] RESULT,cputime_adjust,10,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,392,observation,text,"[    2.624199] RESULT,swake_up_one,10,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,393,observation,text,"[    2.624200] RESULT,ptrace_may_access,11,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,394,observation,text,"[    2.624200] RESULT,cputime_adjust,11,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,395,observation,text,"[    2.624201] RESULT,swake_up_one,11,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,396,observation,text,"[    2.624273] RESULT,ptrace_may_access,12,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,397,observation,text,"[    2.624274] RESULT,cputime_adjust,12,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,398,observation,text,"[    2.624275] RESULT,swake_up_one,12,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,399,observation,text,"[    2.624276] RESULT,ptrace_may_access,13,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,400,observation,text,"[    2.624277] RESULT,cputime_adjust,13,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,401,observation,text,"[    2.624278] RESULT,swake_up_one,13,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,402,observation,text,"[    2.624278] RESULT,ptrace_may_access,14,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,403,observation,text,"[    2.624279] RESULT,cputime_adjust,14,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,404,observation,text,"[    2.624280] RESULT,swake_up_one,14,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,405,observation,text,"[    2.624281] RESULT,ptrace_may_access,15,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,406,observation,text,"[    2.624282] RESULT,cputime_adjust,15,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,407,observation,text,"[    2.624283] RESULT,swake_up_one,15,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,408,observation,text,"[    2.624283] RESULT,ptrace_may_access,16,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,409,observation,text,"[    2.624284] RESULT,cputime_adjust,16,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,410,observation,text,"[    2.624285] RESULT,swake_up_one,16,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,411,observation,text,"[    2.624286] RESULT,ptrace_may_access,17,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,412,observation,text,"[    2.624287] RESULT,cputime_adjust,17,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,413,observation,text,"[    2.624287] RESULT,swake_up_one,17,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,414,observation,text,"[    2.624288] RESULT,ptrace_may_access,18,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,415,observation,text,"[    2.624351] RESULT,cputime_adjust,18,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,416,observation,text,"[    2.624352] RESULT,swake_up_one,18,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,417,observation,text,"[    2.624353] RESULT,ptrace_may_access,19,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,418,observation,text,"[    2.624354] RESULT,cputime_adjust,19,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,419,observation,text,"[    2.624354] RESULT,swake_up_one,19,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,420,observation,text,"[    2.624355] RESULT,ptrace_may_access,20,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,421,observation,text,"[    2.624356] RESULT,cputime_adjust,20,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,422,observation,text,"[    2.624357] RESULT,swake_up_one,20,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,423,observation,text,"[    2.624358] RESULT,ptrace_may_access,21,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,424,observation,text,"[    2.624358] RESULT,cputime_adjust,21,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,425,observation,text,"[    2.624359] RESULT,swake_up_one,21,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,426,observation,text,"[    2.624360] RESULT,ptrace_may_access,22,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,427,observation,text,"[    2.624361] RESULT,cputime_adjust,22,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,428,observation,text,"[    2.624362] RESULT,swake_up_one,22,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,429,observation,text,"[    2.624363] RESULT,ptrace_may_access,23,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,430,observation,text,"[    2.624363] RESULT,cputime_adjust,23,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,431,observation,text,"[    2.624364] RESULT,swake_up_one,23,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,432,observation,text,"[    2.624365] RESULT,ptrace_may_access,24,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,433,observation,text,"[    2.624366] RESULT,cputime_adjust,24,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,434,observation,text,"[    2.624367] RESULT,swake_up_one,24,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,435,observation,text,"[    2.624367] RESULT,ptrace_may_access,25,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,436,observation,text,"[    2.624368] RESULT,cputime_adjust,25,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,437,observation,text,"[    2.624369] RESULT,swake_up_one,25,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,438,observation,text,"[    2.624370] RESULT,ptrace_may_access,26,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,439,observation,text,"[    2.624371] RESULT,cputime_adjust,26,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,440,observation,text,"[    2.624372] RESULT,swake_up_one,26,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,441,observation,text,"[    2.624372] RESULT,ptrace_may_access,27,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,442,observation,text,"[    2.624432] RESULT,cputime_adjust,27,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,443,observation,text,"[    2.624433] RESULT,swake_up_one,27,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,444,observation,text,"[    2.624435] RESULT,ptrace_may_access,28,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,445,observation,text,"[    2.624435] RESULT,cputime_adjust,28,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,446,observation,text,"[    2.624436] RESULT,swake_up_one,28,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,447,observation,text,"[    2.624437] RESULT,ptrace_may_access,29,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,448,observation,text,"[    2.624438] RESULT,cputime_adjust,29,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,449,observation,text,"[    2.624439] RESULT,swake_up_one,29,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,450,observation,text,"[    2.624439] RESULT,ptrace_may_access,30,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,451,observation,text,"[    2.624440] RESULT,cputime_adjust,30,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,452,observation,text,"[    2.624526] RESULT,swake_up_one,30,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,453,observation,text,"[    2.624528] RESULT,ptrace_may_access,31,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,454,observation,text,"[    2.624528] RESULT,cputime_adjust,31,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,455,observation,text,"[    2.624529] RESULT,swake_up_one,31,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,456,observation,text,"[    2.624530] RESULT,ptrace_may_access,32,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,457,observation,text,"[    2.624531] RESULT,cputime_adjust,32,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,458,observation,text,"[    2.624532] RESULT,swake_up_one,32,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,459,observation,text,"[    2.624532] RESULT,ptrace_may_access,33,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,460,observation,text,"[    2.624533] RESULT,cputime_adjust,33,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,461,observation,text,"[    2.624534] RESULT,swake_up_one,33,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,462,observation,text,"[    2.624535] RESULT,ptrace_may_access,34,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,463,observation,text,"[    2.624536] RESULT,cputime_adjust,34,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,464,observation,text,"[    2.624537] RESULT,swake_up_one,34,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,465,observation,text,"[    2.624537] RESULT,ptrace_may_access,35,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,466,observation,text,"[    2.624538] RESULT,cputime_adjust,35,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,467,observation,text,"[    2.624539] RESULT,swake_up_one,35,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,468,observation,text,"[    2.624540] RESULT,ptrace_may_access,36,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,469,observation,text,"[    2.624541] RESULT,cputime_adjust,36,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,470,observation,text,"[    2.624541] RESULT,swake_up_one,36,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,471,observation,text,"[    2.624542] RESULT,ptrace_may_access,37,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,472,observation,text,"[    2.624543] RESULT,cputime_adjust,37,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,473,observation,text,"[    2.624544] RESULT,swake_up_one,37,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,474,observation,text,"[    2.624545] RESULT,ptrace_may_access,38,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,475,observation,text,"[    2.624545] RESULT,cputime_adjust,38,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,476,observation,text,"[    2.624546] RESULT,swake_up_one,38,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,477,observation,text,"[    2.624547] RESULT,ptrace_may_access,39,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,478,observation,text,"[    2.624548] RESULT,cputime_adjust,39,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,479,observation,text,"[    2.624549] RESULT,swake_up_one,39,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,480,observation,text,"[    2.624550] RESULT,ptrace_may_access,40,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,481,observation,text,"[    2.624550] RESULT,cputime_adjust,40,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,482,observation,text,"[    2.624599] RESULT,swake_up_one,40,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,483,observation,text,"[    2.624600] RESULT,ptrace_may_access,41,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,484,observation,text,"[    2.624601] RESULT,cputime_adjust,41,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,485,observation,text,"[    2.624602] RESULT,swake_up_one,41,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,486,observation,text,"[    2.624602] RESULT,ptrace_may_access,42,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,487,observation,text,"[    2.624603] RESULT,cputime_adjust,42,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,488,observation,text,"[    2.624604] RESULT,swake_up_one,42,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,489,observation,text,"[    2.624672] RESULT,ptrace_may_access,43,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,490,observation,text,"[    2.624673] RESULT,cputime_adjust,43,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,491,observation,text,"[    2.624674] RESULT,swake_up_one,43,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,492,observation,text,"[    2.624675] RESULT,ptrace_may_access,44,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,493,observation,text,"[    2.624676] RESULT,cputime_adjust,44,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,494,observation,text,"[    2.624677] RESULT,swake_up_one,44,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,495,observation,text,"[    2.624677] RESULT,ptrace_may_access,45,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,496,observation,text,"[    2.624678] RESULT,cputime_adjust,45,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,497,observation,text,"[    2.624679] RESULT,swake_up_one,45,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,498,observation,text,"[    2.624680] RESULT,ptrace_may_access,46,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,499,observation,text,"[    2.624681] RESULT,cputime_adjust,46,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,500,observation,text,"[    2.624681] RESULT,swake_up_one,46,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,501,observation,text,"[    2.624682] RESULT,ptrace_may_access,47,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,502,observation,text,"[    2.624683] RESULT,cputime_adjust,47,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,503,observation,text,"[    2.624684] RESULT,swake_up_one,47,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,504,observation,text,"[    2.624685] RESULT,ptrace_may_access,48,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,505,observation,text,"[    2.624685] RESULT,cputime_adjust,48,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,506,observation,text,"[    2.624686] RESULT,swake_up_one,48,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,507,observation,text,"[    2.624687] RESULT,ptrace_may_access,49,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,508,observation,text,"[    2.624688] RESULT,cputime_adjust,49,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,509,observation,text,"[    2.624689] RESULT,swake_up_one,49,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,510,observation,text,"[    2.624690] RESULT,ptrace_may_access,50,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,511,observation,text,"[    2.624690] RESULT,cputime_adjust,50,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,512,observation,text,"[    2.624691] RESULT,swake_up_one,50,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,513,observation,text,"[    2.624692] RESULT,ptrace_may_access,51,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,514,observation,text,"[    2.624693] RESULT,cputime_adjust,51,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,515,observation,text,"[    2.624694] RESULT,swake_up_one,51,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,516,observation,text,"[    2.624694] RESULT,ptrace_may_access,52,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,517,observation,text,"[    2.624695] RESULT,cputime_adjust,52,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,518,observation,text,"[    2.624696] RESULT,swake_up_one,52,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,519,observation,text,"[    2.624697] RESULT,ptrace_may_access,53,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,520,observation,text,"[    2.624698] RESULT,cputime_adjust,53,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,521,observation,text,"[    2.624788] RESULT,swake_up_one,53,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,522,observation,text,"[    2.624789] RESULT,ptrace_may_access,54,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,523,observation,text,"[    2.624790] RESULT,cputime_adjust,54,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,524,observation,text,"[    2.624791] RESULT,swake_up_one,54,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,525,observation,text,"[    2.624792] RESULT,ptrace_may_access,55,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,526,observation,text,"[    2.624792] RESULT,cputime_adjust,55,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,527,observation,text,"[    2.624793] RESULT,swake_up_one,55,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,528,observation,text,"[    2.624794] RESULT,ptrace_may_access,56,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,529,observation,text,"[    2.624795] RESULT,cputime_adjust,56,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,530,observation,text,"[    2.624796] RESULT,swake_up_one,56,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,531,observation,text,"[    2.624796] RESULT,ptrace_may_access,57,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,532,observation,text,"[    2.624797] RESULT,cputime_adjust,57,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,533,observation,text,"[    2.624798] RESULT,swake_up_one,57,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,534,observation,text,"[    2.624799] RESULT,ptrace_may_access,58,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,535,observation,text,"[    2.624861] RESULT,cputime_adjust,58,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,536,observation,text,"[    2.624862] RESULT,swake_up_one,58,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,537,observation,text,"[    2.624863] RESULT,ptrace_may_access,59,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,538,observation,text,"[    2.624864] RESULT,cputime_adjust,59,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,539,observation,text,"[    2.624865] RESULT,swake_up_one,59,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,540,observation,text,"[    2.624865] RESULT,ptrace_may_access,60,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,541,observation,text,"[    2.624866] RESULT,cputime_adjust,60,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,542,observation,text,"[    2.624867] RESULT,swake_up_one,60,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,543,observation,text,"[    2.624868] RESULT,ptrace_may_access,61,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,544,observation,text,"[    2.624869] RESULT,cputime_adjust,61,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,545,observation,text,"[    2.624870] RESULT,swake_up_one,61,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,546,observation,text,"[    2.624870] RESULT,ptrace_may_access,62,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,547,observation,text,"[    2.624871] RESULT,cputime_adjust,62,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,548,observation,text,"[    2.624872] RESULT,swake_up_one,62,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,549,observation,text,"[    2.624873] RESULT,ptrace_may_access,63,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,550,observation,text,"[    2.624874] RESULT,cputime_adjust,63,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,551,observation,text,"[    2.624874] RESULT,swake_up_one,63,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,552,observation,text,"[    2.624875] RESULT,ptrace_may_access,64,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,553,observation,text,"[    2.624876] RESULT,cputime_adjust,64,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,554,observation,text,"[    2.624877] RESULT,swake_up_one,64,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,555,observation,text,"[    2.624878] RESULT,ptrace_may_access,65,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,556,observation,text,"[    2.624878] RESULT,cputime_adjust,65,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,557,observation,text,"[    2.624879] RESULT,swake_up_one,65,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,558,observation,text,"[    2.624880] RESULT,ptrace_may_access,66,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,559,observation,text,"[    2.624881] RESULT,cputime_adjust,66,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,560,observation,text,"[    2.624882] RESULT,swake_up_one,66,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,561,observation,text,"[    2.624883] RESULT,ptrace_may_access,67,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,562,observation,text,"[    2.624883] RESULT,cputime_adjust,67,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,563,observation,text,"[    2.624884] RESULT,swake_up_one,67,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,564,observation,text,"[    2.624885] RESULT,ptrace_may_access,68,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,565,observation,text,"[    2.624886] RESULT,cputime_adjust,68,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,566,observation,text,"[    2.624887] RESULT,swake_up_one,68,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,567,observation,text,"[    2.624888] RESULT,ptrace_may_access,69,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,568,observation,text,"[    2.624888] RESULT,cputime_adjust,69,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,569,observation,text,"[    2.624889] RESULT,swake_up_one,69,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,570,observation,text,"[    2.624890] RESULT,ptrace_may_access,70,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,571,observation,text,"[    2.624891] RESULT,cputime_adjust,70,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,572,observation,text,"[    2.624892] RESULT,swake_up_one,70,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,573,observation,text,"[    2.624893] RESULT,ptrace_may_access,71,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,574,observation,text,"[    2.624893] RESULT,cputime_adjust,71,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,575,observation,text,"[    2.624894] RESULT,swake_up_one,71,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,576,observation,text,"[    2.624895] RESULT,ptrace_may_access,72,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,577,observation,text,"[    2.624896] RESULT,cputime_adjust,72,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,578,observation,text,"[    2.624897] RESULT,swake_up_one,72,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,579,observation,text,"[    2.624898] RESULT,ptrace_may_access,73,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,580,observation,text,"[    2.624898] RESULT,cputime_adjust,73,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,581,observation,text,"[    2.624899] RESULT,swake_up_one,73,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,582,observation,text,"[    2.624961] RESULT,ptrace_may_access,74,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,583,observation,text,"[    2.624962] RESULT,cputime_adjust,74,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,584,observation,text,"[    2.624963] RESULT,swake_up_one,74,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,585,observation,text,"[    2.624963] RESULT,ptrace_may_access,75,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,586,observation,text,"[    2.625024] RESULT,cputime_adjust,75,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,587,observation,text,"[    2.625025] RESULT,swake_up_one,75,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,588,observation,text,"[    2.625026] RESULT,ptrace_may_access,76,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,589,observation,text,"[    2.625027] RESULT,cputime_adjust,76,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,590,observation,text,"[    2.625028] RESULT,swake_up_one,76,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,591,observation,text,"[    2.625118] RESULT,ptrace_may_access,77,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,592,observation,text,"[    2.625119] RESULT,cputime_adjust,77,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,593,observation,text,"[    2.625120] RESULT,swake_up_one,77,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,594,observation,text,"[    2.625121] RESULT,ptrace_may_access,78,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,595,observation,text,"[    2.625122] RESULT,cputime_adjust,78,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,596,observation,text,"[    2.625123] RESULT,swake_up_one,78,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,597,observation,text,"[    2.625123] RESULT,ptrace_may_access,79,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,598,observation,text,"[    2.625124] RESULT,cputime_adjust,79,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,599,observation,text,"[    2.625125] RESULT,swake_up_one,79,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,600,observation,text,"[    2.625126] RESULT,ptrace_may_access,80,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,601,observation,text,"[    2.625127] RESULT,cputime_adjust,80,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,602,observation,text,"[    2.625127] RESULT,swake_up_one,80,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,603,observation,text,"[    2.625128] RESULT,ptrace_may_access,81,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,604,observation,text,"[    2.625129] RESULT,cputime_adjust,81,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,605,observation,text,"[    2.625130] RESULT,swake_up_one,81,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,606,observation,text,"[    2.625131] RESULT,ptrace_may_access,82,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,607,observation,text,"[    2.625131] RESULT,cputime_adjust,82,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,608,observation,text,"[    2.625132] RESULT,swake_up_one,82,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,609,observation,text,"[    2.625133] RESULT,ptrace_may_access,83,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,610,observation,text,"[    2.625134] RESULT,cputime_adjust,83,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,611,observation,text,"[    2.625135] RESULT,swake_up_one,83,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,612,observation,text,"[    2.625136] RESULT,ptrace_may_access,84,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,613,observation,text,"[    2.625136] RESULT,cputime_adjust,84,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,614,observation,text,"[    2.625137] RESULT,swake_up_one,84,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,615,observation,text,"[    2.625138] RESULT,ptrace_may_access,85,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,616,observation,text,"[    2.625139] RESULT,cputime_adjust,85,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,617,observation,text,"[    2.625140] RESULT,swake_up_one,85,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,618,observation,text,"[    2.625140] RESULT,ptrace_may_access,86,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,619,observation,text,"[    2.625141] RESULT,cputime_adjust,86,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,620,observation,text,"[    2.625142] RESULT,swake_up_one,86,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,621,observation,text,"[    2.625143] RESULT,ptrace_may_access,87,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,622,observation,text,"[    2.625144] RESULT,cputime_adjust,87,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,623,observation,text,"[    2.625145] RESULT,swake_up_one,87,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,624,observation,text,"[    2.625145] RESULT,ptrace_may_access,88,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,625,observation,text,"[    2.625146] RESULT,cputime_adjust,88,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,626,observation,text,"[    2.625147] RESULT,swake_up_one,88,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,627,observation,text,"[    2.625148] RESULT,ptrace_may_access,89,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,628,observation,text,"[    2.625149] RESULT,cputime_adjust,89,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,629,observation,text,"[    2.625230] RESULT,swake_up_one,89,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,630,observation,text,"[    2.625231] RESULT,ptrace_may_access,90,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,631,observation,text,"[    2.625232] RESULT,cputime_adjust,90,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,632,observation,text,"[    2.625233] RESULT,swake_up_one,90,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,633,observation,text,"[    2.625234] RESULT,ptrace_may_access,91,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,634,observation,text,"[    2.625235] RESULT,cputime_adjust,91,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,635,observation,text,"[    2.625236] RESULT,swake_up_one,91,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,636,observation,text,"[    2.625236] RESULT,ptrace_may_access,92,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,637,observation,text,"[    2.625237] RESULT,cputime_adjust,92,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,638,observation,text,"[    2.625238] RESULT,swake_up_one,92,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,639,observation,text,"[    2.625239] RESULT,ptrace_may_access,93,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,640,observation,text,"[    2.625240] RESULT,cputime_adjust,93,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,641,observation,text,"[    2.625241] RESULT,swake_up_one,93,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,642,observation,text,"[    2.625241] RESULT,ptrace_may_access,94,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,643,observation,text,"[    2.625242] RESULT,cputime_adjust,94,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,644,observation,text,"[    2.625243] RESULT,swake_up_one,94,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,645,observation,text,"[    2.625244] RESULT,ptrace_may_access,95,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,646,observation,text,"[    2.625245] RESULT,cputime_adjust,95,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,647,observation,text,"[    2.625245] RESULT,swake_up_one,95,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,648,observation,text,"[    2.625246] RESULT,ptrace_may_access,96,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,649,observation,text,"[    2.625247] RESULT,cputime_adjust,96,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,650,observation,text,"[    2.625248] RESULT,swake_up_one,96,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,651,observation,text,"[    2.625249] RESULT,ptrace_may_access,97,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,652,observation,text,"[    2.625249] RESULT,cputime_adjust,97,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,653,observation,text,"[    2.625250] RESULT,swake_up_one,97,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,654,observation,text,"[    2.625251] RESULT,ptrace_may_access,98,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,655,observation,text,"[    2.625252] RESULT,cputime_adjust,98,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,656,observation,text,"[    2.625253] RESULT,swake_up_one,98,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,657,observation,text,"[    2.625254] RESULT,ptrace_may_access,99,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,658,observation,text,"[    2.625254] RESULT,cputime_adjust,99,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,659,observation,text,"[    2.625255] RESULT,swake_up_one,99,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,660,observation,text,"[    2.625256] RESULT,ptrace_may_access,100,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,661,observation,text,"[    2.625355] RESULT,cputime_adjust,100,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,662,observation,text,"[    2.625356] RESULT,swake_up_one,100,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,663,observation,text,"[    2.625357] RESULT,ptrace_may_access,101,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,664,observation,text,"[    2.625358] RESULT,cputime_adjust,101,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,665,observation,text,"[    2.625359] RESULT,swake_up_one,101,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,666,observation,text,"[    2.625359] RESULT,ptrace_may_access,102,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,667,observation,text,"[    2.625360] RESULT,cputime_adjust,102,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,668,observation,text,"[    2.625361] RESULT,swake_up_one,102,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,669,observation,text,"[    2.625362] RESULT,ptrace_may_access,103,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,670,observation,text,"[    2.625363] RESULT,cputime_adjust,103,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,671,observation,text,"[    2.625364] RESULT,swake_up_one,103,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,672,observation,text,"[    2.625365] RESULT,ptrace_may_access,104,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,673,observation,text,"[    2.625365] RESULT,cputime_adjust,104,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,674,observation,text,"[    2.625366] RESULT,swake_up_one,104,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,675,observation,text,"[    2.625429] RESULT,ptrace_may_access,105,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,676,observation,text,"[    2.625430] RESULT,cputime_adjust,105,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,677,observation,text,"[    2.625431] RESULT,swake_up_one,105,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,678,observation,text,"[    2.625432] RESULT,ptrace_may_access,106,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,679,observation,text,"[    2.625432] RESULT,cputime_adjust,106,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,680,observation,text,"[    2.625433] RESULT,swake_up_one,106,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,681,observation,text,"[    2.625434] RESULT,ptrace_may_access,107,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,682,observation,text,"[    2.625435] RESULT,cputime_adjust,107,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,683,observation,text,"[    2.625436] RESULT,swake_up_one,107,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,684,observation,text,"[    2.625437] RESULT,ptrace_may_access,108,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,685,observation,text,"[    2.625437] RESULT,cputime_adjust,108,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,686,observation,text,"[    2.625438] RESULT,swake_up_one,108,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,687,observation,text,"[    2.625439] RESULT,ptrace_may_access,109,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,688,observation,text,"[    2.625440] RESULT,cputime_adjust,109,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,689,observation,text,"[    2.625441] RESULT,swake_up_one,109,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,690,observation,text,"[    2.625441] RESULT,ptrace_may_access,110,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,691,observation,text,"[    2.625442] RESULT,cputime_adjust,110,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,692,observation,text,"[    2.625443] RESULT,swake_up_one,110,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,693,observation,text,"[    2.625444] RESULT,ptrace_may_access,111,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,694,observation,text,"[    2.625445] RESULT,cputime_adjust,111,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,695,observation,text,"[    2.625446] RESULT,swake_up_one,111,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,696,observation,text,"[    2.625446] RESULT,ptrace_may_access,112,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,697,observation,text,"[    2.625447] RESULT,cputime_adjust,112,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,698,observation,text,"[    2.625448] RESULT,swake_up_one,112,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,699,observation,text,"[    2.625449] RESULT,ptrace_may_access,113,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,700,observation,text,"[    2.625450] RESULT,cputime_adjust,113,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,701,observation,text,"[    2.625451] RESULT,swake_up_one,113,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,702,observation,text,"[    2.625451] RESULT,ptrace_may_access,114,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,703,observation,text,"[    2.625452] RESULT,cputime_adjust,114,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,704,observation,text,"[    2.625453] RESULT,swake_up_one,114,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,705,observation,text,"[    2.625454] RESULT,ptrace_may_access,115,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,706,observation,text,"[    2.625455] RESULT,cputime_adjust,115,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,707,observation,text,"[    2.625456] RESULT,swake_up_one,115,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,708,observation,text,"[    2.625456] RESULT,ptrace_may_access,116,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,709,observation,text,"[    2.625457] RESULT,cputime_adjust,116,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,710,observation,text,"[    2.625458] RESULT,swake_up_one,116,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,711,observation,text,"[    2.625459] RESULT,ptrace_may_access,117,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,712,observation,text,"[    2.625460] RESULT,cputime_adjust,117,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,713,observation,text,"[    2.625460] RESULT,swake_up_one,117,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,714,observation,text,"[    2.625461] RESULT,ptrace_may_access,118,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,715,observation,text,"[    2.625462] RESULT,cputime_adjust,118,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,716,observation,text,"[    2.625463] RESULT,swake_up_one,118,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,717,observation,text,"[    2.625464] RESULT,ptrace_may_access,119,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,718,observation,text,"[    2.625465] RESULT,cputime_adjust,119,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,719,observation,text,"[    2.625465] RESULT,swake_up_one,119,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,720,observation,text,"[    2.625466] RESULT,ptrace_may_access,120,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,721,observation,text,"[    2.625467] RESULT,cputime_adjust,120,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,722,observation,text,"[    2.625531] RESULT,swake_up_one,120,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,723,observation,text,"[    2.625532] RESULT,ptrace_may_access,121,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,724,observation,text,"[    2.625533] RESULT,cputime_adjust,121,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,725,observation,text,"[    2.625533] RESULT,swake_up_one,121,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,726,observation,text,"[    2.625534] RESULT,ptrace_may_access,122,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,727,observation,text,"[    2.625535] RESULT,cputime_adjust,122,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,728,observation,text,"[    2.625536] RESULT,swake_up_one,122,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,729,observation,text,"[    2.625537] RESULT,ptrace_may_access,123,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,730,observation,text,"[    2.625538] RESULT,cputime_adjust,123,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,731,observation,text,"[    2.625676] RESULT,swake_up_one,123,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,732,observation,text,"[    2.625677] RESULT,ptrace_may_access,124,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,733,observation,text,"[    2.625678] RESULT,cputime_adjust,124,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,734,observation,text,"[    2.625679] RESULT,swake_up_one,124,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,735,observation,text,"[    2.625680] RESULT,ptrace_may_access,125,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,736,observation,text,"[    2.625681] RESULT,cputime_adjust,125,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,737,observation,text,"[    2.625682] RESULT,swake_up_one,125,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,738,observation,text,"[    2.625683] RESULT,ptrace_may_access,126,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,739,observation,text,"[    2.625683] RESULT,cputime_adjust,126,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,740,observation,text,"[    2.625684] RESULT,swake_up_one,126,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,741,observation,text,"[    2.625685] RESULT,ptrace_may_access,127,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,742,observation,text,"[    2.625686] RESULT,cputime_adjust,127,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,743,observation,text,"[    2.625687] RESULT,swake_up_one,127,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,744,observation,text,"[    2.625688] RESULT,ptrace_may_access,128,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,745,observation,text,"[    2.625688] RESULT,cputime_adjust,128,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,746,observation,text,"[    2.625689] RESULT,swake_up_one,128,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,747,observation,text,"[    2.625690] RESULT,ptrace_may_access,129,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,748,observation,text,"[    2.625691] RESULT,cputime_adjust,129,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,749,observation,text,"[    2.625692] RESULT,swake_up_one,129,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,750,observation,text,"[    2.625693] RESULT,ptrace_may_access,130,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,751,observation,text,"[    2.625694] RESULT,cputime_adjust,130,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,752,observation,text,"[    2.625694] RESULT,swake_up_one,130,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,753,observation,text,"[    2.625695] RESULT,ptrace_may_access,131,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,754,observation,text,"[    2.625696] RESULT,cputime_adjust,131,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,755,observation,text,"[    2.625697] RESULT,swake_up_one,131,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,756,observation,text,"[    2.625758] RESULT,ptrace_may_access,132,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,757,observation,text,"[    2.625759] RESULT,cputime_adjust,132,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,758,observation,text,"[    2.625760] RESULT,swake_up_one,132,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,759,observation,text,"[    2.625761] RESULT,ptrace_may_access,133,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,760,observation,text,"[    2.625761] RESULT,cputime_adjust,133,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,761,observation,text,"[    2.625762] RESULT,swake_up_one,133,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,762,observation,text,"[    2.625763] RESULT,ptrace_may_access,134,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,763,observation,text,"[    2.625764] RESULT,cputime_adjust,134,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,764,observation,text,"[    2.625765] RESULT,swake_up_one,134,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,765,observation,text,"[    2.625766] RESULT,ptrace_may_access,135,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,766,observation,text,"[    2.625766] RESULT,cputime_adjust,135,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,767,observation,text,"[    2.625767] RESULT,swake_up_one,135,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,768,observation,text,"[    2.625830] RESULT,ptrace_may_access,136,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,769,observation,text,"[    2.625831] RESULT,cputime_adjust,136,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,770,observation,text,"[    2.625831] RESULT,swake_up_one,136,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,771,observation,text,"[    2.625832] RESULT,ptrace_may_access,137,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,772,observation,text,"[    2.625833] RESULT,cputime_adjust,137,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,773,observation,text,"[    2.625834] RESULT,swake_up_one,137,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,774,observation,text,"[    2.625835] RESULT,ptrace_may_access,138,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,775,observation,text,"[    2.625836] RESULT,cputime_adjust,138,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,776,observation,text,"[    2.625836] RESULT,swake_up_one,138,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,777,observation,text,"[    2.625837] RESULT,ptrace_may_access,139,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,778,observation,text,"[    2.625838] RESULT,cputime_adjust,139,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,779,observation,text,"[    2.625839] RESULT,swake_up_one,139,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,780,observation,text,"[    2.625840] RESULT,ptrace_may_access,140,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,781,observation,text,"[    2.625840] RESULT,cputime_adjust,140,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,782,observation,text,"[    2.625841] RESULT,swake_up_one,140,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,783,observation,text,"[    2.625842] RESULT,ptrace_may_access,141,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,784,observation,text,"[    2.625843] RESULT,cputime_adjust,141,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,785,observation,text,"[    2.625844] RESULT,swake_up_one,141,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,786,observation,text,"[    2.625845] RESULT,ptrace_may_access,142,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,787,observation,text,"[    2.625845] RESULT,cputime_adjust,142,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,788,observation,text,"[    2.625846] RESULT,swake_up_one,142,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,789,observation,text,"[    2.625847] RESULT,ptrace_may_access,143,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,790,observation,text,"[    2.625848] RESULT,cputime_adjust,143,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,791,observation,text,"[    2.625849] RESULT,swake_up_one,143,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,792,observation,text,"[    2.625850] RESULT,ptrace_may_access,144,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,793,observation,text,"[    2.625850] RESULT,cputime_adjust,144,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,794,observation,text,"[    2.625851] RESULT,swake_up_one,144,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,795,observation,text,"[    2.625852] RESULT,ptrace_may_access,145,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,796,observation,text,"[    2.625853] RESULT,cputime_adjust,145,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,797,observation,text,"[    2.625854] RESULT,swake_up_one,145,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,798,observation,text,"[    2.625855] RESULT,ptrace_may_access,146,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,799,observation,text,"[    2.625855] RESULT,cputime_adjust,146,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,800,observation,text,"[    2.625856] RESULT,swake_up_one,146,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,801,observation,text,"[    2.625949] RESULT,ptrace_may_access,147,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,802,observation,text,"[    2.625950] RESULT,cputime_adjust,147,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,803,observation,text,"[    2.625951] RESULT,swake_up_one,147,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,804,observation,text,"[    2.625952] RESULT,ptrace_may_access,148,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,805,observation,text,"[    2.625953] RESULT,cputime_adjust,148,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,806,observation,text,"[    2.625954] RESULT,swake_up_one,148,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,807,observation,text,"[    2.625954] RESULT,ptrace_may_access,149,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,808,observation,text,"[    2.625955] RESULT,cputime_adjust,149,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,809,observation,text,"[    2.625956] RESULT,swake_up_one,149,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,810,observation,text,"[    2.625957] RESULT,ptrace_may_access,150,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,811,observation,text,"[    2.625958] RESULT,cputime_adjust,150,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,812,observation,text,"[    2.625959] RESULT,swake_up_one,150,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,813,observation,text,"[    2.625959] RESULT,ptrace_may_access,151,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,814,observation,text,"[    2.625960] RESULT,cputime_adjust,151,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,815,observation,text,"[    2.626021] RESULT,swake_up_one,151,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,816,observation,text,"[    2.626023] RESULT,ptrace_may_access,152,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,817,observation,text,"[    2.626023] RESULT,cputime_adjust,152,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,818,observation,text,"[    2.626024] RESULT,swake_up_one,152,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,819,observation,text,"[    2.626025] RESULT,ptrace_may_access,153,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,820,observation,text,"[    2.626026] RESULT,cputime_adjust,153,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,821,observation,text,"[    2.626027] RESULT,swake_up_one,153,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,822,observation,text,"[    2.626028] RESULT,ptrace_may_access,154,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,823,observation,text,"[    2.626028] RESULT,cputime_adjust,154,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,824,observation,text,"[    2.626029] RESULT,swake_up_one,154,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,825,observation,text,"[    2.626030] RESULT,ptrace_may_access,155,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,826,observation,text,"[    2.626031] RESULT,cputime_adjust,155,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,827,observation,text,"[    2.626032] RESULT,swake_up_one,155,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,828,observation,text,"[    2.626033] RESULT,ptrace_may_access,156,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,829,observation,text,"[    2.626033] RESULT,cputime_adjust,156,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,830,observation,text,"[    2.626034] RESULT,swake_up_one,156,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,831,observation,text,"[    2.626035] RESULT,ptrace_may_access,157,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,832,observation,text,"[    2.626036] RESULT,cputime_adjust,157,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,833,observation,text,"[    2.626037] RESULT,swake_up_one,157,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,834,observation,text,"[    2.626037] RESULT,ptrace_may_access,158,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,835,observation,text,"[    2.626038] RESULT,cputime_adjust,158,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,836,observation,text,"[    2.626039] RESULT,swake_up_one,158,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,837,observation,text,"[    2.626040] RESULT,ptrace_may_access,159,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,838,observation,text,"[    2.626041] RESULT,cputime_adjust,159,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,839,observation,text,"[    2.626042] RESULT,swake_up_one,159,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,840,observation,text,"[    2.626042] RESULT,ptrace_may_access,160,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,841,observation,text,"[    2.626043] RESULT,cputime_adjust,160,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,842,observation,text,"[    2.626044] RESULT,swake_up_one,160,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,843,observation,text,"[    2.626045] RESULT,ptrace_may_access,161,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,844,observation,text,"[    2.626046] RESULT,cputime_adjust,161,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,845,observation,text,"[    2.626047] RESULT,swake_up_one,161,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,846,observation,text,"[    2.626047] RESULT,ptrace_may_access,162,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,847,observation,text,"[    2.626048] RESULT,cputime_adjust,162,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,848,observation,text,"[    2.626049] RESULT,swake_up_one,162,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,849,observation,text,"[    2.626050] RESULT,ptrace_may_access,163,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,850,observation,text,"[    2.626051] RESULT,cputime_adjust,163,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,851,observation,text,"[    2.626052] RESULT,swake_up_one,163,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,852,observation,text,"[    2.626052] RESULT,ptrace_may_access,164,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,853,observation,text,"[    2.626053] RESULT,cputime_adjust,164,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,854,observation,text,"[    2.626054] RESULT,swake_up_one,164,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,855,observation,text,"[    2.626055] RESULT,ptrace_may_access,165,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,856,observation,text,"[    2.626056] RESULT,cputime_adjust,165,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,857,observation,text,"[    2.626057] RESULT,swake_up_one,165,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,858,observation,text,"[    2.626057] RESULT,ptrace_may_access,166,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,859,observation,text,"[    2.626058] RESULT,cputime_adjust,166,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,860,observation,text,"[    2.626059] RESULT,swake_up_one,166,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,861,observation,text,"[    2.626121] RESULT,ptrace_may_access,167,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,862,observation,text,"[    2.626122] RESULT,cputime_adjust,167,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,863,observation,text,"[    2.626123] RESULT,swake_up_one,167,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,864,observation,text,"[    2.626124] RESULT,ptrace_may_access,168,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,865,observation,text,"[    2.626124] RESULT,cputime_adjust,168,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,866,observation,text,"[    2.626125] RESULT,swake_up_one,168,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,867,observation,text,"[    2.626126] RESULT,ptrace_may_access,169,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,868,observation,text,"[    2.626127] RESULT,cputime_adjust,169,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,869,observation,text,"[    2.626128] RESULT,swake_up_one,169,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,870,observation,text,"[    2.626129] RESULT,ptrace_may_access,170,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,871,observation,text,"[    2.626243] RESULT,cputime_adjust,170,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,872,observation,text,"[    2.626244] RESULT,swake_up_one,170,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,873,observation,text,"[    2.626245] RESULT,ptrace_may_access,171,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,874,observation,text,"[    2.626246] RESULT,cputime_adjust,171,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,875,observation,text,"[    2.626247] RESULT,swake_up_one,171,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,876,observation,text,"[    2.626248] RESULT,ptrace_may_access,172,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,877,observation,text,"[    2.626249] RESULT,cputime_adjust,172,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,878,observation,text,"[    2.626249] RESULT,swake_up_one,172,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,879,observation,text,"[    2.626250] RESULT,ptrace_may_access,173,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,880,observation,text,"[    2.626251] RESULT,cputime_adjust,173,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,881,observation,text,"[    2.626252] RESULT,swake_up_one,173,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,882,observation,text,"[    2.626253] RESULT,ptrace_may_access,174,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,883,observation,text,"[    2.626253] RESULT,cputime_adjust,174,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,884,observation,text,"[    2.626254] RESULT,swake_up_one,174,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,885,observation,text,"[    2.626255] RESULT,ptrace_may_access,175,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,886,observation,text,"[    2.626256] RESULT,cputime_adjust,175,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,887,observation,text,"[    2.626257] RESULT,swake_up_one,175,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,888,observation,text,"[    2.626258] RESULT,ptrace_may_access,176,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,889,observation,text,"[    2.626258] RESULT,cputime_adjust,176,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,890,observation,text,"[    2.626259] RESULT,swake_up_one,176,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,891,observation,text,"[    2.626260] RESULT,ptrace_may_access,177,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,892,observation,text,"[    2.626261] RESULT,cputime_adjust,177,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,893,observation,text,"[    2.626262] RESULT,swake_up_one,177,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,894,observation,text,"[    2.626262] RESULT,ptrace_may_access,178,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,895,observation,text,"[    2.626263] RESULT,cputime_adjust,178,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,896,observation,text,"[    2.626264] RESULT,swake_up_one,178,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,897,observation,text,"[    2.626265] RESULT,ptrace_may_access,179,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,898,observation,text,"[    2.626266] RESULT,cputime_adjust,179,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,899,observation,text,"[    2.626266] RESULT,swake_up_one,179,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,900,observation,text,"[    2.626267] RESULT,ptrace_may_access,180,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,901,observation,text,"[    2.626268] RESULT,cputime_adjust,180,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,902,observation,text,"[    2.626269] RESULT,swake_up_one,180,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,903,observation,text,"[    2.626270] RESULT,ptrace_may_access,181,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,904,observation,text,"[    2.626271] RESULT,cputime_adjust,181,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,905,observation,text,"[    2.626271] RESULT,swake_up_one,181,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,906,observation,text,"[    2.626272] RESULT,ptrace_may_access,182,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,907,observation,text,"[    2.626273] RESULT,cputime_adjust,182,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,908,observation,text,"[    2.626336] RESULT,swake_up_one,182,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,909,observation,text,"[    2.626337] RESULT,ptrace_may_access,183,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,910,observation,text,"[    2.626338] RESULT,cputime_adjust,183,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,911,observation,text,"[    2.626339] RESULT,swake_up_one,183,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,912,observation,text,"[    2.626340] RESULT,ptrace_may_access,184,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,913,observation,text,"[    2.626341] RESULT,cputime_adjust,184,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,914,observation,text,"[    2.626342] RESULT,swake_up_one,184,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,915,observation,text,"[    2.626342] RESULT,ptrace_may_access,185,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,916,observation,text,"[    2.626343] RESULT,cputime_adjust,185,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,917,observation,text,"[    2.626344] RESULT,swake_up_one,185,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,918,observation,text,"[    2.626345] RESULT,ptrace_may_access,186,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,919,observation,text,"[    2.626346] RESULT,cputime_adjust,186,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,920,observation,text,"[    2.626347] RESULT,swake_up_one,186,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,921,observation,text,"[    2.626347] RESULT,ptrace_may_access,187,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,922,observation,text,"[    2.626348] RESULT,cputime_adjust,187,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,923,observation,text,"[    2.626349] RESULT,swake_up_one,187,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,924,observation,text,"[    2.626350] RESULT,ptrace_may_access,188,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,925,observation,text,"[    2.626351] RESULT,cputime_adjust,188,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,926,observation,text,"[    2.626351] RESULT,swake_up_one,188,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,927,observation,text,"[    2.626413] RESULT,ptrace_may_access,189,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,928,observation,text,"[    2.626414] RESULT,cputime_adjust,189,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,929,observation,text,"[    2.626415] RESULT,swake_up_one,189,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,930,observation,text,"[    2.626415] RESULT,ptrace_may_access,190,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,931,observation,text,"[    2.626416] RESULT,cputime_adjust,190,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,932,observation,text,"[    2.626417] RESULT,swake_up_one,190,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,933,observation,text,"[    2.626418] RESULT,ptrace_may_access,191,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,934,observation,text,"[    2.626419] RESULT,cputime_adjust,191,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,935,observation,text,"[    2.626419] RESULT,swake_up_one,191,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,936,observation,text,"[    2.626420] RESULT,ptrace_may_access,192,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,937,observation,text,"[    2.626421] RESULT,cputime_adjust,192,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,938,observation,text,"[    2.626422] RESULT,swake_up_one,192,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,939,observation,text,"[    2.626423] RESULT,ptrace_may_access,193,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,940,observation,text,"[    2.626512] RESULT,cputime_adjust,193,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,941,observation,text,"[    2.626513] RESULT,swake_up_one,193,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,942,observation,text,"[    2.626514] RESULT,ptrace_may_access,194,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,943,observation,text,"[    2.626515] RESULT,cputime_adjust,194,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,944,observation,text,"[    2.626515] RESULT,swake_up_one,194,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,945,observation,text,"[    2.626516] RESULT,ptrace_may_access,195,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,946,observation,text,"[    2.626517] RESULT,cputime_adjust,195,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,947,observation,text,"[    2.626518] RESULT,swake_up_one,195,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,948,observation,text,"[    2.626519] RESULT,ptrace_may_access,196,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,949,observation,text,"[    2.626519] RESULT,cputime_adjust,196,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,950,observation,text,"[    2.626520] RESULT,swake_up_one,196,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,951,observation,text,"[    2.626521] RESULT,ptrace_may_access,197,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,952,observation,text,"[    2.626522] RESULT,cputime_adjust,197,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,953,observation,text,"[    2.626523] RESULT,swake_up_one,197,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,954,observation,text,"[    2.626634] RESULT,ptrace_may_access,198,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,955,observation,text,"[    2.626635] RESULT,cputime_adjust,198,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,956,observation,text,"[    2.626635] RESULT,swake_up_one,198,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,957,observation,text,"[    2.626636] RESULT,ptrace_may_access,199,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,958,observation,text,"[    2.626637] RESULT,cputime_adjust,199,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,959,observation,text,"[    2.626638] RESULT,swake_up_one,199,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,960,observation,text,"[    2.626639] RESULT,ptrace_may_access,200,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,961,observation,text,"[    2.626640] RESULT,cputime_adjust,200,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,962,observation,text,"[    2.626640] RESULT,swake_up_one,200,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,963,observation,text,"[    2.626641] RESULT,ptrace_may_access,201,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,964,observation,text,"[    2.626642] RESULT,cputime_adjust,201,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,965,observation,text,"[    2.626643] RESULT,swake_up_one,201,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,966,observation,text,"[    2.626644] RESULT,ptrace_may_access,202,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,967,observation,text,"[    2.626645] RESULT,cputime_adjust,202,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,968,observation,text,"[    2.626645] RESULT,swake_up_one,202,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,969,observation,text,"[    2.626646] RESULT,ptrace_may_access,203,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,970,observation,text,"[    2.626647] RESULT,cputime_adjust,203,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,971,observation,text,"[    2.626648] RESULT,swake_up_one,203,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,972,observation,text,"[    2.626649] RESULT,ptrace_may_access,204,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,973,observation,text,"[    2.626650] RESULT,cputime_adjust,204,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,974,observation,text,"[    2.626650] RESULT,swake_up_one,204,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,975,observation,text,"[    2.626651] RESULT,ptrace_may_access,205,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,976,observation,text,"[    2.626652] RESULT,cputime_adjust,205,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,977,observation,text,"[    2.626653] RESULT,swake_up_one,205,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,978,observation,text,"[    2.626654] RESULT,ptrace_may_access,206,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,979,observation,text,"[    2.626654] RESULT,cputime_adjust,206,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,980,observation,text,"[    2.626655] RESULT,swake_up_one,206,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,981,observation,text,"[    2.626656] RESULT,ptrace_may_access,207,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,982,observation,text,"[    2.626657] RESULT,cputime_adjust,207,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,983,observation,text,"[    2.626658] RESULT,swake_up_one,207,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,984,observation,text,"[    2.626659] RESULT,ptrace_may_access,208,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,985,observation,text,"[    2.626659] RESULT,cputime_adjust,208,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,986,observation,text,"[    2.626660] RESULT,swake_up_one,208,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,987,observation,text,"[    2.626661] RESULT,ptrace_may_access,209,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,988,observation,text,"[    2.626662] RESULT,cputime_adjust,209,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,989,observation,text,"[    2.626663] RESULT,swake_up_one,209,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,990,observation,text,"[    2.626663] RESULT,ptrace_may_access,210,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,991,observation,text,"[    2.626664] RESULT,cputime_adjust,210,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,992,observation,text,"[    2.626665] RESULT,swake_up_one,210,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,993,observation,text,"[    2.626666] RESULT,ptrace_may_access,211,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,994,observation,text,"[    2.626667] RESULT,cputime_adjust,211,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,995,observation,text,"[    2.626668] RESULT,swake_up_one,211,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,996,observation,text,"[    2.626668] RESULT,ptrace_may_access,212,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,997,observation,text,"[    2.626669] RESULT,cputime_adjust,212,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,998,observation,text,"[    2.626670] RESULT,swake_up_one,212,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,999,observation,text,"[    2.626671] RESULT,ptrace_may_access,213,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1000,observation,text,"[    2.626672] RESULT,cputime_adjust,213,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1001,observation,text,"[    2.626734] RESULT,swake_up_one,213,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1002,observation,text,"[    2.626736] RESULT,ptrace_may_access,214,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1003,observation,text,"[    2.626736] RESULT,cputime_adjust,214,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1004,observation,text,"[    2.626737] RESULT,swake_up_one,214,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1005,observation,text,"[    2.626738] RESULT,ptrace_may_access,215,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1006,observation,text,"[    2.626739] RESULT,cputime_adjust,215,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1007,observation,text,"[    2.626740] RESULT,swake_up_one,215,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1008,observation,text,"[    2.626741] RESULT,ptrace_may_access,216,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1009,observation,text,"[    2.626742] RESULT,cputime_adjust,216,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1010,observation,text,"[    2.626833] RESULT,swake_up_one,216,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1011,observation,text,"[    2.626834] RESULT,ptrace_may_access,217,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1012,observation,text,"[    2.626835] RESULT,cputime_adjust,217,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1013,observation,text,"[    2.626835] RESULT,swake_up_one,217,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1014,observation,text,"[    2.626836] RESULT,ptrace_may_access,218,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1015,observation,text,"[    2.626837] RESULT,cputime_adjust,218,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1016,observation,text,"[    2.626838] RESULT,swake_up_one,218,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1017,observation,text,"[    2.626839] RESULT,ptrace_may_access,219,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1018,observation,text,"[    2.626839] RESULT,cputime_adjust,219,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1019,observation,text,"[    2.626840] RESULT,swake_up_one,219,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1020,observation,text,"[    2.626841] RESULT,ptrace_may_access,220,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1021,observation,text,"[    2.626842] RESULT,cputime_adjust,220,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1022,observation,text,"[    2.626843] RESULT,swake_up_one,220,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1023,observation,text,"[    2.626844] RESULT,ptrace_may_access,221,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1024,observation,text,"[    2.626844] RESULT,cputime_adjust,221,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1025,observation,text,"[    2.626845] RESULT,swake_up_one,221,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1026,observation,text,"[    2.626846] RESULT,ptrace_may_access,222,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1027,observation,text,"[    2.626847] RESULT,cputime_adjust,222,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1028,observation,text,"[    2.626848] RESULT,swake_up_one,222,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1029,observation,text,"[    2.626849] RESULT,ptrace_may_access,223,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1030,observation,text,"[    2.626849] RESULT,cputime_adjust,223,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1031,observation,text,"[    2.626850] RESULT,swake_up_one,223,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1032,observation,text,"[    2.626851] RESULT,ptrace_may_access,224,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1033,observation,text,"[    2.626852] RESULT,cputime_adjust,224,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1034,observation,text,"[    2.626853] RESULT,swake_up_one,224,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1035,observation,text,"[    2.626853] RESULT,ptrace_may_access,225,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1036,observation,text,"[    2.626854] RESULT,cputime_adjust,225,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1037,observation,text,"[    2.626855] RESULT,swake_up_one,225,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1038,observation,text,"[    2.626856] RESULT,ptrace_may_access,226,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1039,observation,text,"[    2.626857] RESULT,cputime_adjust,226,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1040,observation,text,"[    2.626857] RESULT,swake_up_one,226,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1041,observation,text,"[    2.626858] RESULT,ptrace_may_access,227,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1042,observation,text,"[    2.626859] RESULT,cputime_adjust,227,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1043,observation,text,"[    2.626860] RESULT,swake_up_one,227,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1044,observation,text,"[    2.626861] RESULT,ptrace_may_access,228,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1045,observation,text,"[    2.626862] RESULT,cputime_adjust,228,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1046,observation,text,"[    2.626862] RESULT,swake_up_one,228,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1047,observation,text,"[    2.626925] RESULT,ptrace_may_access,229,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1048,observation,text,"[    2.626926] RESULT,cputime_adjust,229,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1049,observation,text,"[    2.626927] RESULT,swake_up_one,229,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1050,observation,text,"[    2.626928] RESULT,ptrace_may_access,230,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1051,observation,text,"[    2.626929] RESULT,cputime_adjust,230,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1052,observation,text,"[    2.626930] RESULT,swake_up_one,230,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1053,observation,text,"[    2.626930] RESULT,ptrace_may_access,231,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1054,observation,text,"[    2.626931] RESULT,cputime_adjust,231,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1055,observation,text,"[    2.626932] RESULT,swake_up_one,231,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1056,observation,text,"[    2.626933] RESULT,ptrace_may_access,232,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1057,observation,text,"[    2.626934] RESULT,cputime_adjust,232,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1058,observation,text,"[    2.626935] RESULT,swake_up_one,232,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1059,observation,text,"[    2.626935] RESULT,ptrace_may_access,233,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1060,observation,text,"[    2.626936] RESULT,cputime_adjust,233,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1061,observation,text,"[    2.626937] RESULT,swake_up_one,233,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1062,observation,text,"[    2.626938] RESULT,ptrace_may_access,234,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1063,observation,text,"[    2.626939] RESULT,cputime_adjust,234,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1064,observation,text,"[    2.626940] RESULT,swake_up_one,234,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1065,observation,text,"[    2.626940] RESULT,ptrace_may_access,235,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1066,observation,text,"[    2.626941] RESULT,cputime_adjust,235,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1067,observation,text,"[    2.626942] RESULT,swake_up_one,235,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1068,observation,text,"[    2.626943] RESULT,ptrace_may_access,236,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1069,observation,text,"[    2.626944] RESULT,cputime_adjust,236,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1070,observation,text,"[    2.626944] RESULT,swake_up_one,236,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1071,observation,text,"[    2.626945] RESULT,ptrace_may_access,237,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1072,observation,text,"[    2.626946] RESULT,cputime_adjust,237,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1073,observation,text,"[    2.626947] RESULT,swake_up_one,237,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1074,observation,text,"[    2.626948] RESULT,ptrace_may_access,238,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1075,observation,text,"[    2.626949] RESULT,cputime_adjust,238,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1076,observation,text,"[    2.626949] RESULT,swake_up_one,238,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1077,observation,text,"[    2.626950] RESULT,ptrace_may_access,239,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1078,observation,text,"[    2.626951] RESULT,cputime_adjust,239,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1079,observation,text,"[    2.626952] RESULT,swake_up_one,239,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1080,observation,text,"[    2.627041] RESULT,ptrace_may_access,240,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1081,observation,text,"[    2.627042] RESULT,cputime_adjust,240,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1082,observation,text,"[    2.627043] RESULT,swake_up_one,240,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1083,observation,text,"[    2.627044] RESULT,ptrace_may_access,241,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1084,observation,text,"[    2.627044] RESULT,cputime_adjust,241,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1085,observation,text,"[    2.627045] RESULT,swake_up_one,241,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1086,observation,text,"[    2.627046] RESULT,ptrace_may_access,242,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1087,observation,text,"[    2.627047] RESULT,cputime_adjust,242,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1088,observation,text,"[    2.627048] RESULT,swake_up_one,242,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1089,observation,text,"[    2.627049] RESULT,ptrace_may_access,243,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1090,observation,text,"[    2.627049] RESULT,cputime_adjust,243,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1091,observation,text,"[    2.627050] RESULT,swake_up_one,243,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1092,observation,text,"[    2.627051] RESULT,ptrace_may_access,244,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1093,observation,text,"[    2.627052] RESULT,cputime_adjust,244,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1094,observation,text,"[    2.627115] RESULT,swake_up_one,244,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1095,observation,text,"[    2.627116] RESULT,ptrace_may_access,245,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1096,observation,text,"[    2.627117] RESULT,cputime_adjust,245,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1097,observation,text,"[    2.627118] RESULT,swake_up_one,245,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1098,observation,text,"[    2.627201] RESULT,ptrace_may_access,246,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1099,observation,text,"[    2.627202] RESULT,cputime_adjust,246,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1100,observation,text,"[    2.627203] RESULT,swake_up_one,246,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1101,observation,text,"[    2.627204] RESULT,ptrace_may_access,247,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1102,observation,text,"[    2.627205] RESULT,cputime_adjust,247,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1103,observation,text,"[    2.627206] RESULT,swake_up_one,247,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1104,observation,text,"[    2.627207] RESULT,ptrace_may_access,248,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1105,observation,text,"[    2.627207] RESULT,cputime_adjust,248,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1106,observation,text,"[    2.627208] RESULT,swake_up_one,248,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1107,observation,text,"[    2.627209] RESULT,ptrace_may_access,249,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1108,observation,text,"[    2.627210] RESULT,cputime_adjust,249,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1109,observation,text,"[    2.627211] RESULT,swake_up_one,249,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1110,observation,text,"[    2.627212] RESULT,ptrace_may_access,250,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1111,observation,text,"[    2.627212] RESULT,cputime_adjust,250,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1112,observation,text,"[    2.627213] RESULT,swake_up_one,250,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1113,observation,text,"[    2.627214] RESULT,ptrace_may_access,251,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1114,observation,text,"[    2.627215] RESULT,cputime_adjust,251,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1115,observation,text,"[    2.627216] RESULT,swake_up_one,251,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1116,observation,text,"[    2.627217] RESULT,ptrace_may_access,252,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1117,observation,text,"[    2.627217] RESULT,cputime_adjust,252,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1118,observation,text,"[    2.627218] RESULT,swake_up_one,252,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1119,observation,text,"[    2.627219] RESULT,ptrace_may_access,253,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1120,observation,text,"[    2.627220] RESULT,cputime_adjust,253,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1121,observation,text,"[    2.627221] RESULT,swake_up_one,253,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1122,observation,text,"[    2.627222] RESULT,ptrace_may_access,254,1,17,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1123,observation,text,"[    2.627222] RESULT,cputime_adjust,254,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1124,observation,text,"[    2.627223] RESULT,swake_up_one,254,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1125,observation,text,"[    2.627224] RESULT,ptrace_may_access,255,1,19,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1126,observation,text,"[    2.627225] RESULT,cputime_adjust,255,0,0,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1127,observation,text,"[    2.627226] RESULT,swake_up_one,255,1,1,0,0,0,0,0,0,0"
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1129,observation,text,[    2.629646] busybox (78) used greatest stack depth: 13800 bytes left
+proto-typed-global-contexts-20261014-02/native/kernel.log.gz,1130,observation,text,[    2.634735] busybox (79) used greatest stack depth: 13688 bytes left
+proto-typed-global-contexts-20261014-02:artifact-counts,0,json,regular_files,96
+proto-typed-global-contexts-20261014-02:artifact-counts,0,json,member_bytes,6213758
+proto-typed-global-contexts-20261014-02:artifact-counts,0,json,extensions..gz,96

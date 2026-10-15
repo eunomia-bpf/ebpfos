@@ -1,0 +1,463 @@
+member,line_in_preview,record,key,value
+proto-uprobe-attempt-20261015-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/1.o""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-uprobe-attempt-20261015-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-uprobe-attempt-20261015-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-uprobe-attempt-20261015-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/qemu.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/0-full.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/prune-0.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/0-full.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/0.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/prune-0.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/prune-0.log.gz,1,field,passes,"globaldce"","
+proto-uprobe-attempt-20261015-01/prune-1.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/1-full.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/1.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/prune-1.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/prune-1.log.gz,1,field,passes,"globaldce"","
+proto-uprobe-attempt-20261015-01/native-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/native-ir.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/native-ir.log.gz,141,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-uprobe-attempt-20261015-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/sources/uprobe-attempt-outlining/control.cpp"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/control""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/control-build.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/control-build.log.gz,1,field,std,"c++17"","
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/16.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,542,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,653,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,810,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,844,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-uprobe-attempt-20261015-01/ir-16.log.gz,859,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-uprobe-attempt-20261015-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/1-full.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/outline-region.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/original.bc"", ""scope"", ""0"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/scope-full.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/outline-region.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-uprobe-attempt-20261015-01/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,532,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,646,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,676,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,710,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-uprobe-attempt-20261015-01/ir-1.log.gz,723,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-uprobe-attempt-20261015-01/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/2-full.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/shape-2.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/shape-2.log.gz,5,observation,text,"outlined_attempt,parameters,i64_count_address;i32_expected,result,i64_observed_word"
+proto-uprobe-attempt-20261015-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/compiler.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv.length,16
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[3],host
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[5],4
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/compiled-guest/initramfs.gz
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-uprobe-attempt-20261015-01/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-uprobe-attempt-20261015-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/sources/uprobe-attempt-outlining/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/reader.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/report.log.gz,1,observation,text,"{""compiled_comparisons"": 1620, ""coverage"": {""compiled_variant16_events"": 25419, ""compiled_variant16_pending"": 162, ""compiled_variant16_pending_max"": 1, ""compiled_variant1_events"": 25419, ""compiled_variant1_pending"": 4563, ""compiled_variant1_pending_max"": 31, ""compiled_variant2_events"": 25419, ""compiled_variant2_pending"": 4563, ""compiled_variant2_pending_max"": 31, ""native_attempts"": 5049, ""native_backedges"": 4563, ""native_events"": 25419, ""native_failed_observation_changes_sign"": 1716, ""native_failed_observation_zero"": 135, ""native_failed_zero_exits"": 135, ""native_initial_zero_exits"": 54, ""native_offset_eight_cases"": 180, ""native_originals"": 540, ""native_saturation_stores"": 120, ""native_source_writes"": 471, ""native_staged_writes"": 4698, ""native_successful_increment_crosses_sign"": 24, ""native_successful_increment_wraps"": 12, ""native_true_results"": 351}, ""csv_bytes"": 99947, ""measurements"": [[0, 1, ""inline_attempt"", ""-22"", ""41"", ""1000000"", ""0"", ""0"", ""0"", 48, 0, 0], [1, 1, ""inline_attempt"", ""0"", ""748"", ""1000000"", ""483"", ""2391"", ""14368"", 104, 540, 4563], [2, 1, ""outlined_attempt"", ""0"", ""751"", ""1000000"", ""486"", ""2415"", ""14368"", 104, 540, 4563], [16, 16, ""outlined_attempt"", ""0"", ""799"", ""1000000"", ""549"", ""2693"", ""14368"", 104, 540, 162]], ""originals"": 540, ""pending_records"": 9288}"
+proto-uprobe-attempt-20261015-01/report.log.gz,1,json_log_field,compiled_comparisons,1620
+proto-uprobe-attempt-20261015-01/report.log.gz,1,json_log_field,csv_bytes,99947
+proto-uprobe-attempt-20261015-01/report.log.gz,1,json_log_field,originals,540
+proto-uprobe-attempt-20261015-01/report.log.gz,1,json_log_field,pending_records,9288
+proto-uprobe-attempt-20261015-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/ir-0.log.gz,599,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-uprobe-attempt-20261015-01/ir-0.log.gz,633,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-uprobe-attempt-20261015-01/ir-0.log.gz,646,observation,text,"!49 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-uprobe-attempt-20261015-01/prune-2.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/2-full.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/2.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/prune-2.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/prune-2.log.gz,1,field,passes,"globaldce"","
+proto-uprobe-attempt-20261015-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/0.o""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-uprobe-attempt-20261015-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-uprobe-attempt-20261015-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[3],2727795
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native-guest/initramfs.gz
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-uprobe-attempt-20261015-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-uprobe-attempt-20261015-01/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/2.o""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/codegen-2.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-uprobe-attempt-20261015-01/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-uprobe-attempt-20261015-01/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[3],2727795
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/compiled-guest/initramfs.gz
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-uprobe-attempt-20261015-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-uprobe-attempt-20261015-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native.o""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-uprobe-attempt-20261015-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-uprobe-attempt-20261015-01/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-uprobe-attempt-20261015-01/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-uprobe-attempt-20261015-01/context.json.gz,0,json,function,try_get_uprobe
+proto-uprobe-attempt-20261015-01/context.json.gz,0,json,source,/workspaces/repository/results/proto-refcount-source-20261014-preflight/try_get_uprobe.bc.gz
+proto-uprobe-attempt-20261015-01/context.json.gz,0,json,scope,Complete original reference acquisition in separate native and compiled KVM guests; staged interfering count writes; inline versus outlined compare/exchange attempt; existing stock BPF atomic; no new operation or whole-image run
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,before,d4a44ae797aec1aa3e1d36ac3635df8bfd88279c
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,commit,5f5ce27299180e1b5c432827090919c5213da4df
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths.length,19
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[0],docs/implementation.md
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[1],experiments/proto/uprobe-attempt-outlining/README.md
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[2],experiments/proto/uprobe-attempt-outlining/analysis.md
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[3],experiments/proto/uprobe-attempt-outlining/attempts.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[4],experiments/proto/uprobe-attempt-outlining/boundaries.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[5],experiments/proto/uprobe-attempt-outlining/cases.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[6],experiments/proto/uprobe-attempt-outlining/context.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[7],experiments/proto/uprobe-attempt-outlining/control.cpp
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[8],experiments/proto/uprobe-attempt-outlining/coverage.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[9],experiments/proto/uprobe-attempt-outlining/extract.py
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[10],experiments/proto/uprobe-attempt-outlining/fixture.h
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[11],experiments/proto/uprobe-attempt-outlining/measurements.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[12],experiments/proto/uprobe-attempt-outlining/native.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[13],experiments/proto/uprobe-attempt-outlining/outlining.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[14],experiments/proto/uprobe-attempt-outlining/priority.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[15],experiments/proto/uprobe-attempt-outlining/reader.bpf.c
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[16],experiments/proto/uprobe-attempt-outlining/run.py
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[17],experiments/proto/uprobe-attempt-outlining/saved-state.csv
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,paths[18],experiments/proto/uprobe-attempt-outlining/shape.cpp
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,foreign_staged.length,0
+proto-uprobe-attempt-20261015-01/publication.json.gz,0,json,shared_index_preserved,true
+proto-uprobe-attempt-20261015-01/prune-16.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/16-full.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/16.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/prune-16.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/prune-16.log.gz,1,field,passes,"globaldce"","
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv.length,16
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[3],host
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[4],-smp
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[5],4
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[6],-m
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[7],1024
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native-guest/initramfs.gz
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[12],-append
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-uprobe-attempt-20261015-01/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-uprobe-attempt-20261015-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/machine.bc"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/combined.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/sources/uprobe-attempt-outlining/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-uprobe-attempt-20261015-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-uprobe-attempt-20261015-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/sources/uprobe-attempt-outlining/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-uprobe-attempt-20261015-01/codegen-16.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/16.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/16.o""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/codegen-16.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/codegen-16.log.gz,1,field,mtriple,"bpf"","
+proto-uprobe-attempt-20261015-01/codegen-16.log.gz,1,field,mcpu,"v3"","
+proto-uprobe-attempt-20261015-01/codegen-16.log.gz,1,field,filetype,"obj"","
+proto-uprobe-attempt-20261015-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-uprobe-attempt-20261015-01/native-serial.log.gz,712,observation,text,PROTO_RESULTS_END
+proto-uprobe-attempt-20261015-01/native-host-guest.json.gz,0,json,returncode,0
+proto-uprobe-attempt-20261015-01/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-uprobe-attempt-20261015-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-uprobe-attempt-20261015-01/compiled-serial.log.gz,3818,observation,text,PROTO_RESULTS_END
+proto-uprobe-attempt-20261015-01/scope-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/scope-full.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/scope.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/scope-prune.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/scope-prune.log.gz,1,field,passes,"globaldce"","
+proto-uprobe-attempt-20261015-01/existing-machine-lowering.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/assembly.so"", ""-passes=p-x86-lower"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/scope.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/machine.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/existing-machine-lowering.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/existing-machine-lowering.log.gz,1,field,passes,"p-x86-lower"","
+proto-uprobe-attempt-20261015-01/native-prune.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native-full.bc"", ""-o"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/native-prune.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/native-prune.log.gz,1,field,passes,"globaldce"","
+proto-uprobe-attempt-20261015-01/region-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/scope.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/region-ir.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/region-ir.log.gz,73,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-uprobe-attempt-20261015-01/shape-16.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/combined.bc"", ""bpf"", ""16"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/16-full.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/shape-16.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/shape-16.log.gz,5,observation,text,"outlined_attempt,parameters,i64_count_address;i32_expected,result,i64_observed_word"
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,function,try_get_uprobe
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,wk_run,wk-20261013T184705Z
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.function,try_get_uprobe
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.owner,U
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.paths_blocked,841
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.own_body_state,not admitted
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.kind,body
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.greedy_80,1
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.mandatory_80,1
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.closure_cause,
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,blocker.closure_owner,
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,scope,complete original uprobe acquisition; inline versus outlined atomic attempt; private objects with count at offset24
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,original_admission_gain,0
+proto-uprobe-attempt-20261015-01/selection.json.gz,0,json,new_operations,0
+proto-uprobe-attempt-20261015-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/shape"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/scope.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/native-full.bc""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-uprobe-attempt-20261015-01/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,1,json_log_field,rc,0
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,542,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,653,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,683,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !8, splitDebugInlining: false, nameTableKind: None)"
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,717,observation,text,"!36 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-uprobe-attempt-20261015-01/ir-2.log.gz,732,observation,text,"!51 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-uprobe-attempt-20261015-01/compiled/1-verifier.log.gz,2731,observation,text,stack depth 0+0+24+0+0+8+0+0+0+8+0
+proto-uprobe-attempt-20261015-01/compiled/1-verifier.log.gz,2732,observation,text,processed 748 insns (limit 1000000) max_states_per_insn 1 total_states 60 peak_states 60 mark_read 0
+proto-uprobe-attempt-20261015-01/compiled/0-verifier.log.gz,2,observation,text,infinite loop detected at insn 17
+proto-uprobe-attempt-20261015-01/compiled/0-verifier.log.gz,6,observation,text,stack depth 0+0+0+0+0+0+0+0+0+0+0
+proto-uprobe-attempt-20261015-01/compiled/0-verifier.log.gz,7,observation,text,processed 41 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,rows,1621
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns.length,15
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[7],column_8
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[8],column_9
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[9],column_10
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[10],column_11
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[11],column_12
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[12],column_13
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[13],column_14
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,columns[14],column_15
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,header_recognized,false
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,schema_known,false
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+proto-uprobe-attempt-20261015-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-uprobe-attempt-20261015-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-uprobe-attempt-20261015-01/compiled/kernel.log.gz,157,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-uprobe-attempt-20261015-01/compiled/kernel.log.gz,159,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,rows,5
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns[0],column_1
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns[1],column_2
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns[2],column_3
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns[3],column_4
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns[4],column_5
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,columns[5],column_6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,header_recognized,false
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,schema_known,false
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,schema_source,unknown
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows.length,5
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0][0],quantum
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0][1],rc
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0][2],errno
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0][3],instructions
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0][4],jit_bytes
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[0][5],map_bytes
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1][0],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1][1],-22
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1][2],22
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1][3],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1][4],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[1][5],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2][0],1
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2][3],483
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2][4],2391
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[2][5],14368
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3].length,6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3][0],2
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3][1],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3][2],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3][3],486
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3][4],2415
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[3][5],14368
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4].length,6
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4][0],16
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4][1],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4][2],0
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4][3],549
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4][4],2693
+proto-uprobe-attempt-20261015-01/compiled/admission.csv.gz,0,json,small_rows[4][5],14368
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],1620
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],3
+proto-uprobe-attempt-20261015-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,92,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,137,observation,text,libbpf: prog 'refcount_entry': BPF program load failed: -EINVAL
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,138,observation,text,libbpf: prog 'refcount_entry': failed to load: -EINVAL
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,139,observation,text,libbpf: failed to load object '/0.o'
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,231,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,369,observation,text,"libbpf: object '2': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-uprobe-attempt-20261015-01/compiled/control.log.gz,526,observation,text,"libbpf: object '16': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-uprobe-attempt-20261015-01/compiled/16-verifier.log.gz,3062,observation,text,stack depth 0+0+0+24+0+0+0+8+0+0+0+8+0
+proto-uprobe-attempt-20261015-01/compiled/16-verifier.log.gz,3063,observation,text,processed 799 insns (limit 1000000) max_states_per_insn 1 total_states 69 peak_states 69 mark_read 0
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,rows,9289
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns.length,36
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[0],column_1
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[1],column_2
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[2],column_3
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[3],column_4
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[4],column_5
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[5],column_6
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[6],column_7
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[7],column_8
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[8],column_9
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[9],column_10
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[10],column_11
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[11],column_12
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[12],column_13
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[13],column_14
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[14],column_15
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[15],column_16
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[16],column_17
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[17],column_18
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[18],column_19
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[19],column_20
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[20],column_21
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[21],column_22
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[22],column_23
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[23],column_24
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[24],column_25
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[25],column_26
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[26],column_27
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[27],column_28
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[28],column_29
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[29],column_30
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[30],column_31
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[31],column_32
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[32],column_33
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[33],column_34
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[34],column_35
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,columns[35],column_36
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,malformed_rows,0
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,header_recognized,false
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,preface.length,0
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,schema_known,false
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,schema_source,unknown
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,outcomes.length,0
+proto-uprobe-attempt-20261015-01/compiled/pending.csv.gz,0,json,small_rows.length,0
+proto-uprobe-attempt-20261015-01/compiled/2-verifier.log.gz,2754,observation,text,stack depth 0+0+24+0+0+0+8+0+0+0+8+0
+proto-uprobe-attempt-20261015-01/compiled/2-verifier.log.gz,2755,observation,text,processed 751 insns (limit 1000000) max_states_per_insn 1 total_states 61 peak_states 61 mark_read 0
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,rows,540
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns.length,19
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[0],id
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[1],initial
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[2],failures
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[3],style
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[4],node
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[5],result
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[6],final
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[7],attempts
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[8],backedges
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[9],saturates
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[10],events
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[11],steps
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[12],prefix_checks
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[13],prefix_errors
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[14],ptrace_errors
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[15],trace_errors
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[16],input_errors
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[17],result_errors
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,columns[18],errors
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,preface.length,0
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,schema_known,true
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.failures.0,90
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.failures.1,90
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.failures.2,90
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.failures.7,90
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.failures.17,90
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.failures.31,90
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.result.0,189
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.result.4294967296,117
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.result.4294967304,117
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.result.4294967424,117
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,counts.result_errors.0,540
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,outcomes.length,540
+proto-uprobe-attempt-20261015-01/native/cases.csv.gz,0,json,small_rows.length,540
+proto-uprobe-attempt-20261015-01/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-uprobe-attempt-20261015-01/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-uprobe-attempt-20261015-01/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-uprobe-attempt-20261015-01:artifact-counts,0,json,regular_files,96
+proto-uprobe-attempt-20261015-01:artifact-counts,0,json,member_bytes,3762939
+proto-uprobe-attempt-20261015-01:artifact-counts,0,json,extensions..gz,96

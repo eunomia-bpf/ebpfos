@@ -1,0 +1,90 @@
+member,line_in_preview,record,key,value
+proto-btf-file-dispatch-20261015-04/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/btf-checked-file-dispatch/control.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/control""], ""rc"": 0}"
+proto-btf-file-dispatch-20261015-04/control-build.log.gz,1,json_log_field,rc,0
+proto-btf-file-dispatch-20261015-04/caller-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-O2"", ""-g"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include/uapi"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/proto/btf-checked-file-dispatch/caller.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/caller.o""], ""rc"": 0}"
+proto-btf-file-dispatch-20261015-04/caller-build.log.gz,1,json_log_field,rc,0
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv.length,28
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[3],2747367
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[7],240s
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[11],0
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[15],host
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[17],4
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[18],-m
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[19],1024
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/native-guest/initramfs.gz
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[24],-append
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-btf-file-dispatch-20261015-04/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-btf-file-dispatch-20261015-04/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-btf-file-dispatch-20261015-04/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-btf-file-dispatch-20261015-04/context.json.gz,0,json,kernel_source,948cc21f660593c0bd5fa60208f1737f439d3089
+proto-btf-file-dispatch-20261015-04/context.json.gz,0,json,guard,SC working-tree sources frozen alongside raw; no foreign code committed
+proto-btf-file-dispatch-20261015-04/context.json.gz,0,json,scope,"three real simple_dir_operations callbacks; module L1 entries retain typed kfunc arguments; original native targets, not BPF target admission"
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv.length,16
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[2],-cpu
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[3],host
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[4],-smp
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[5],4
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[6],-m
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[7],1024
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[8],-kernel
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[10],-initrd
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/native-guest/initramfs.gz
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[12],-append
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[14],-nographic
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-btf-file-dispatch-20261015-04/native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+proto-btf-file-dispatch-20261015-04/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-btf-file-dispatch-20261015-04/native-serial.log.gz,186,observation,text,PROTO_RESULTS_END
+proto-btf-file-dispatch-20261015-04/native-host-guest.json.gz,0,json,returncode,0
+proto-btf-file-dispatch-20261015-04/native-host-guest.json.gz,0,json,host_reclaimed,false
+proto-btf-file-dispatch-20261015-04/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/module"", ""modules"", ""-j2""], ""rc"": 0}"
+proto-btf-file-dispatch-20261015-04/module-build.log.gz,1,json_log_field,rc,0
+proto-btf-file-dispatch-20261015-04/module-build.log.gz,1,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64"","
+proto-btf-file-dispatch-20261015-04/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/module"","
+proto-btf-file-dispatch-20261015-04/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/results/proto-btf-file-dispatch-20261015-04/work/module/probe.o""], ""rc"": 0}"
+proto-btf-file-dispatch-20261015-04/module-disassembly.log.gz,1,json_log_field,rc,0
+proto-btf-file-dispatch-20261015-04/module-disassembly.log.gz,418,observation,text,48e: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-btf-file-dispatch-20261015-04/module-disassembly.log.gz,540,observation,text,60b: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-btf-file-dispatch-20261015-04/module-disassembly.log.gz,626,observation,text,6d6: R_X86_64_PLT32	__stack_chk_fail-0x4
+proto-btf-file-dispatch-20261015-04/failure.log.gz,5,observation,text,AssertionError: native module
+proto-btf-file-dispatch-20261015-04/native/module.log.gz,1,observation,text,insmod: can't insert '/probe.ko': Invalid argument
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,rows,0
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,columns.length,0
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,malformed_rows,0
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,header_recognized,false
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,preface.length,0
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,schema_known,true
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,schema_source,empty table
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,outcomes.length,0
+proto-btf-file-dispatch-20261015-04/native/cases.csv.gz,0,json,small_rows.length,0
+proto-btf-file-dispatch-20261015-04/native/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+proto-btf-file-dispatch-20261015-04/native/kernel.log.gz,349,observation,text,"[    1.365802] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+proto-btf-file-dispatch-20261015-04/native/kernel.log.gz,356,observation,text,[    1.386084] busybox (68) used greatest stack depth: 13848 bytes left
+proto-btf-file-dispatch-20261015-04/native/kernel.log.gz,357,observation,text,[    1.410662] busybox (73) used greatest stack depth: 13840 bytes left
+proto-btf-file-dispatch-20261015-04/native/kernel.log.gz,359,observation,text,[    1.839922] busybox (78) used greatest stack depth: 13808 bytes left
+proto-btf-file-dispatch-20261015-04/native/kernel.log.gz,363,observation,text,[    2.750838] busybox (84) used greatest stack depth: 13688 bytes left
+proto-btf-file-dispatch-20261015-04:artifact-counts,0,json,regular_files,30
+proto-btf-file-dispatch-20261015-04:artifact-counts,0,json,member_bytes,2373121
+proto-btf-file-dispatch-20261015-04:artifact-counts,0,json,extensions..gz,30

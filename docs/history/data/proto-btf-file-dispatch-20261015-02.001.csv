@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/proto-btf-file-dispatch-20261015-02/work/module"", ""modules"", ""-j2""], ""rc"": 2}"
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,1,json_log_field,rc,2
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,1,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64"","
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-btf-file-dispatch-20261015-02/work/module"","
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,8,observation,text,/tmp/cca0S4Jg.s:70: Error: invalid operands (*UND* and *ABS* sections) for `|'
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,9,observation,text,/tmp/cca0S4Jg.s:79: Error: invalid operands (*UND* and *ABS* sections) for `|'
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,10,observation,text,/tmp/cca0S4Jg.s:88: Error: invalid operands (*UND* and *ABS* sections) for `|'
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,11,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,12,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,13,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-02/module-build.log.gz,14,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-02/failure.log.gz,8,observation,text,RuntimeError: module-build: /tmp/cca0S4Jg.s: Assembler messages:
+proto-btf-file-dispatch-20261015-02/failure.log.gz,9,observation,text,/tmp/cca0S4Jg.s:70: Error: invalid operands (*UND* and *ABS* sections) for `|'
+proto-btf-file-dispatch-20261015-02/failure.log.gz,10,observation,text,/tmp/cca0S4Jg.s:79: Error: invalid operands (*UND* and *ABS* sections) for `|'
+proto-btf-file-dispatch-20261015-02/failure.log.gz,11,observation,text,/tmp/cca0S4Jg.s:88: Error: invalid operands (*UND* and *ABS* sections) for `|'
+proto-btf-file-dispatch-20261015-02/failure.log.gz,12,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+proto-btf-file-dispatch-20261015-02/failure.log.gz,13,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+proto-btf-file-dispatch-20261015-02/failure.log.gz,14,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-02/failure.log.gz,15,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-02:artifact-counts,0,json,regular_files,9
+proto-btf-file-dispatch-20261015-02:artifact-counts,0,json,member_bytes,8763
+proto-btf-file-dispatch-20261015-02:artifact-counts,0,json,extensions..gz,9

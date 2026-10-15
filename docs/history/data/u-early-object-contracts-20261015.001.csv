@@ -1,0 +1,1601 @@
+member,line_in_preview,record,key,value
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-2767-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-10546-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/retirement.json.gz,0,json,build,.build/u-early-object-contracts-20261015
+u-early-object-contracts-20261015/retirement.json.gz,0,json,bytes,275748193
+u-early-object-contracts-20261015/retirement.json.gz,0,json,objects_verified,34
+u-early-object-contracts-20261015/retirement.json.gz,0,json,authority_tables_verified,34
+u-early-object-contracts-20261015/retirement.json.gz,0,json,source_files_verified,3
+u-early-object-contracts-20261015/retirement.json.gz,0,json,pushed_source_commit,b7db031ba
+u-early-object-contracts-20261015/retirement.json.gz,0,json,raw_deleted,false
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,load_instructions,125
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,verifier_log_bytes,14969
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12619-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,load_instructions,75
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,verifier_log_bytes,13225
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12741-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-18278-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-18278-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-18278-before.load.log.gz,5,observation,text,libbpf: failed to load object '/18278-before.o'
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,load_instructions,122
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,verifier_log_bytes,16867
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-14468-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12861-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12861-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12861-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12861-after.o'
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,load_instructions,62
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,verifier_log_bytes,12342
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12982-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/groups.json.gz,0,json,.length,3
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].group,ownership17
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].size,17
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].advanced,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].admitted,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].lost,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].before,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].after,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].evidence,new scoped KVM diagnostic
+u-early-object-contracts-20261015/groups.json.gz,0,json,[0].original_executions,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].group,scalar65
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].size,65
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].advanced,1
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].admitted,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].lost,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].before,3
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].after,3
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].evidence,exact early-module reproduction of V paired KVM
+u-early-object-contracts-20261015/groups.json.gz,0,json,[1].original_executions,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].group,walk2
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].size,2
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].advanced,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].admitted,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].lost,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].before,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].after,0
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].evidence,exact early-module reproduction of V paired KVM
+u-early-object-contracts-20261015/groups.json.gz,0,json,[2].original_executions,0
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,load_instructions,29
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,verifier_log_bytes,6173
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12010-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-2767-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-12741-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12741-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12741-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12741-after.o'
+u-early-object-contracts-20261015/scope-1292-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-3000-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-3000-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,load_instructions,86
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,verifier_log_bytes,10588
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-13010-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-5804-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-4820-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-early-object-contracts-20261015/scope-4820-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-early-object-contracts-20261015/scope-4820-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4820-before.o'
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,load_instructions,86
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,verifier_log_bytes,10588
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-13010-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-14468-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-14468-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-14468-before.load.log.gz,5,observation,text,libbpf: failed to load object '/14468-before.o'
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-1292-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,load_instructions,37
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,verifier_log_bytes,6199
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12629-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,load_instructions,122
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,verifier_log_bytes,16867
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-14468-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-18278-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-18278-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-18278-after.load.log.gz,5,observation,text,libbpf: failed to load object '/18278-after.o'
+u-early-object-contracts-20261015/scope-5804-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-12982-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12982-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12982-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12982-after.o'
+u-early-object-contracts-20261015/scope-10546-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,rc,-13
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,errno,13
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,load_instructions,35
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,verifier_log_bytes,5785
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-4820-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12619-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12619-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12619-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12619-before.o'
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv.length,16
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[1],-enable-kvm
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[2],-cpu
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[3],host
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[4],-smp
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[5],4
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[6],-m
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[7],4096
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[8],-kernel
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/arch/x86/boot/bzImage
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[10],-initrd
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-early-object-contracts-20261015/guests/ownership-1-initramfs.gz
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[12],-append
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[14],-nographic
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,argv[15],-no-reboot
+u-early-object-contracts-20261015/ownership-1-command.json.gz,0,json,image_sha256,c74a822dde6512173ccf0908a5109b1998287871f5b1df73550a9c0f347c8778
+u-early-object-contracts-20261015/screens.json.gz,0,json,.length,84
+u-early-object-contracts-20261015/screens.json.gz,0,json,[0].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[0].id,12741
+u-early-object-contracts-20261015/screens.json.gz,0,json,[0].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[0].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[0].before_sha256,a77c7e25651cfb8988486d9d2cbd873930105d3a93e5482cd9c4192bc10d274f
+u-early-object-contracts-20261015/screens.json.gz,0,json,[0].after_sha256,a77c7e25651cfb8988486d9d2cbd873930105d3a93e5482cd9c4192bc10d274f
+u-early-object-contracts-20261015/screens.json.gz,0,json,[1].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[1].id,3000
+u-early-object-contracts-20261015/screens.json.gz,0,json,[1].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[1].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[1].before_sha256,9a9ed7d012d8ed9cea386e79300ba612707583fe7eef5414bc6b05baaeda259c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[1].after_sha256,9a9ed7d012d8ed9cea386e79300ba612707583fe7eef5414bc6b05baaeda259c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[2].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[2].id,13010
+u-early-object-contracts-20261015/screens.json.gz,0,json,[2].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[2].early_bytes_equal,false
+u-early-object-contracts-20261015/screens.json.gz,0,json,[2].before_sha256,65330e7ef80a55c35369af5603d9f08cecea4064c9db756358eaab0d5cc1d271
+u-early-object-contracts-20261015/screens.json.gz,0,json,[2].after_sha256,90a963678f7949369b0091a5c82e9c96bc3d8f9cfd875c448f96e3b84329840f
+u-early-object-contracts-20261015/screens.json.gz,0,json,[3].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[3].id,3555
+u-early-object-contracts-20261015/screens.json.gz,0,json,[3].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[3].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[3].before_sha256,0f88bbd8611afe1eda7f6a21674cebb73119b88c92bc67ef717c1f194ae6ddd2
+u-early-object-contracts-20261015/screens.json.gz,0,json,[3].after_sha256,0f88bbd8611afe1eda7f6a21674cebb73119b88c92bc67ef717c1f194ae6ddd2
+u-early-object-contracts-20261015/screens.json.gz,0,json,[4].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[4].id,12982
+u-early-object-contracts-20261015/screens.json.gz,0,json,[4].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[4].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[4].before_sha256,1b74e081066cb58c5f1dcfb62b09c3f069e69e4def0b32860b6b4dc53ffa44d7
+u-early-object-contracts-20261015/screens.json.gz,0,json,[4].after_sha256,1b74e081066cb58c5f1dcfb62b09c3f069e69e4def0b32860b6b4dc53ffa44d7
+u-early-object-contracts-20261015/screens.json.gz,0,json,[5].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[5].id,4820
+u-early-object-contracts-20261015/screens.json.gz,0,json,[5].contracts,1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[5].early_bytes_equal,false
+u-early-object-contracts-20261015/screens.json.gz,0,json,[5].before_sha256,4efa4842fa36242c5f547dac538f28afd28722639212fd51a381771020d70569
+u-early-object-contracts-20261015/screens.json.gz,0,json,[5].after_sha256,0d4997b16f8a92b7947db0d88da7161d487457e95f2bab5988d703a66c0d5b3f
+u-early-object-contracts-20261015/screens.json.gz,0,json,[6].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[6].id,5804
+u-early-object-contracts-20261015/screens.json.gz,0,json,[6].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[6].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[6].before_sha256,5ea247e33db79bfaa7b9ee1914c2d6a44f39b5f98f91c217b1b42e64f65a98ae
+u-early-object-contracts-20261015/screens.json.gz,0,json,[6].after_sha256,5ea247e33db79bfaa7b9ee1914c2d6a44f39b5f98f91c217b1b42e64f65a98ae
+u-early-object-contracts-20261015/screens.json.gz,0,json,[7].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[7].id,12861
+u-early-object-contracts-20261015/screens.json.gz,0,json,[7].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[7].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[7].before_sha256,2311dc53797bf64c2e2699d957c4d5a83216ea343b19d854213bf0b601871b6c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[7].after_sha256,2311dc53797bf64c2e2699d957c4d5a83216ea343b19d854213bf0b601871b6c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[8].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[8].id,10546
+u-early-object-contracts-20261015/screens.json.gz,0,json,[8].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[8].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[8].before_sha256,f552b604d28bfc6e7b89ee0952f17b3db03b628d828a1b066f4b991811157a09
+u-early-object-contracts-20261015/screens.json.gz,0,json,[8].after_sha256,f552b604d28bfc6e7b89ee0952f17b3db03b628d828a1b066f4b991811157a09
+u-early-object-contracts-20261015/screens.json.gz,0,json,[9].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[9].id,12619
+u-early-object-contracts-20261015/screens.json.gz,0,json,[9].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[9].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[9].before_sha256,11bb6217640a6e2d264e2b3aa62ab37b54e4087c01bda842435d9e29416c66d4
+u-early-object-contracts-20261015/screens.json.gz,0,json,[9].after_sha256,11bb6217640a6e2d264e2b3aa62ab37b54e4087c01bda842435d9e29416c66d4
+u-early-object-contracts-20261015/screens.json.gz,0,json,[10].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[10].id,14468
+u-early-object-contracts-20261015/screens.json.gz,0,json,[10].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[10].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[10].before_sha256,193f24325a0529b41d68e4e07d6d29fb714ecc1da79f1dabedad41c2a23bbc2a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[10].after_sha256,193f24325a0529b41d68e4e07d6d29fb714ecc1da79f1dabedad41c2a23bbc2a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[11].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[11].id,1292
+u-early-object-contracts-20261015/screens.json.gz,0,json,[11].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[11].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[11].before_sha256,838181c39b35a12f79f229052717ca24df347b516dacdfabd97180cc88532c1c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[11].after_sha256,838181c39b35a12f79f229052717ca24df347b516dacdfabd97180cc88532c1c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[12].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[12].id,12010
+u-early-object-contracts-20261015/screens.json.gz,0,json,[12].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[12].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[12].before_sha256,585f0d2a96d69c0f5e25945b680bc30980f23904970254ae200f4edeed553c7c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[12].after_sha256,585f0d2a96d69c0f5e25945b680bc30980f23904970254ae200f4edeed553c7c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[13].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[13].id,2767
+u-early-object-contracts-20261015/screens.json.gz,0,json,[13].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[13].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[13].before_sha256,77f44a8d9a8a1ce6a6e87ae430cc9648823ff0348da9ac941331967ae5632147
+u-early-object-contracts-20261015/screens.json.gz,0,json,[13].after_sha256,77f44a8d9a8a1ce6a6e87ae430cc9648823ff0348da9ac941331967ae5632147
+u-early-object-contracts-20261015/screens.json.gz,0,json,[14].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[14].id,12629
+u-early-object-contracts-20261015/screens.json.gz,0,json,[14].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[14].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[14].before_sha256,2c394e5530e56fb651805da5ef084e5c0095c9a2f3accb8480983ab58b5daa84
+u-early-object-contracts-20261015/screens.json.gz,0,json,[14].after_sha256,2c394e5530e56fb651805da5ef084e5c0095c9a2f3accb8480983ab58b5daa84
+u-early-object-contracts-20261015/screens.json.gz,0,json,[15].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[15].id,18278
+u-early-object-contracts-20261015/screens.json.gz,0,json,[15].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[15].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[15].before_sha256,ce23ec3ef0ce1e1e606ddb720c11c077faa5ea3796db5490ee5aa720a9e27c5d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[15].after_sha256,ce23ec3ef0ce1e1e606ddb720c11c077faa5ea3796db5490ee5aa720a9e27c5d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[16].group,ownership
+u-early-object-contracts-20261015/screens.json.gz,0,json,[16].id,13505
+u-early-object-contracts-20261015/screens.json.gz,0,json,[16].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[16].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[16].before_sha256,c7bc774b4fbafe6d69a186b2f19d709bbd3b8955df06dfe655bd2caf208c485a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[16].after_sha256,c7bc774b4fbafe6d69a186b2f19d709bbd3b8955df06dfe655bd2caf208c485a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[17].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[17].id,13606
+u-early-object-contracts-20261015/screens.json.gz,0,json,[17].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[17].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[17].before_sha256,c40018427d02fa7acfe3567bfecc7a4a755ac42b7a992e3b5d95c2b7717c06b1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[17].after_sha256,c40018427d02fa7acfe3567bfecc7a4a755ac42b7a992e3b5d95c2b7717c06b1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[18].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[18].id,6604
+u-early-object-contracts-20261015/screens.json.gz,0,json,[18].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[18].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[18].before_sha256,661201bca634bdda0d9ad9192963acba8998b75331497ac6f169466d9fe72e6e
+u-early-object-contracts-20261015/screens.json.gz,0,json,[18].after_sha256,661201bca634bdda0d9ad9192963acba8998b75331497ac6f169466d9fe72e6e
+u-early-object-contracts-20261015/screens.json.gz,0,json,[19].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[19].id,13330
+u-early-object-contracts-20261015/screens.json.gz,0,json,[19].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[19].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[19].before_sha256,0112352b98f8e2cc7f3fba9106435ff505cd6f6dfede3227ea4e7310840f9fe3
+u-early-object-contracts-20261015/screens.json.gz,0,json,[19].after_sha256,0112352b98f8e2cc7f3fba9106435ff505cd6f6dfede3227ea4e7310840f9fe3
+u-early-object-contracts-20261015/screens.json.gz,0,json,[20].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[20].id,11663
+u-early-object-contracts-20261015/screens.json.gz,0,json,[20].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[20].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[20].before_sha256,debf652e22da1c9d9908823d6299d26d8fed90c1aaa6a7c454cf4043243f3b64
+u-early-object-contracts-20261015/screens.json.gz,0,json,[20].after_sha256,debf652e22da1c9d9908823d6299d26d8fed90c1aaa6a7c454cf4043243f3b64
+u-early-object-contracts-20261015/screens.json.gz,0,json,[21].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[21].id,13562
+u-early-object-contracts-20261015/screens.json.gz,0,json,[21].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[21].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[21].before_sha256,fa328a5cbea2073a01fee0fa8adb95bd8bca7ba40b4b44f83102c80b7f14d43e
+u-early-object-contracts-20261015/screens.json.gz,0,json,[21].after_sha256,fa328a5cbea2073a01fee0fa8adb95bd8bca7ba40b4b44f83102c80b7f14d43e
+u-early-object-contracts-20261015/screens.json.gz,0,json,[22].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[22].id,2728
+u-early-object-contracts-20261015/screens.json.gz,0,json,[22].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[22].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[22].before_sha256,f7eb562c31f1df00ef222cbcd31eefefb188ff63fb998c88faf0d39ebe80859c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[22].after_sha256,f7eb562c31f1df00ef222cbcd31eefefb188ff63fb998c88faf0d39ebe80859c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[23].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[23].id,3188
+u-early-object-contracts-20261015/screens.json.gz,0,json,[23].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[23].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[23].before_sha256,f0dd60d2f11a2551b014a8c96fd39505595251b77a39e5e88d8e6bc9eb34de75
+u-early-object-contracts-20261015/screens.json.gz,0,json,[23].after_sha256,f0dd60d2f11a2551b014a8c96fd39505595251b77a39e5e88d8e6bc9eb34de75
+u-early-object-contracts-20261015/screens.json.gz,0,json,[24].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[24].id,2293
+u-early-object-contracts-20261015/screens.json.gz,0,json,[24].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[24].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[24].before_sha256,576243ff78e980ac088f788941fd798bb4d655207c2a0d1eb2d80560f7d2d9ed
+u-early-object-contracts-20261015/screens.json.gz,0,json,[24].after_sha256,576243ff78e980ac088f788941fd798bb4d655207c2a0d1eb2d80560f7d2d9ed
+u-early-object-contracts-20261015/screens.json.gz,0,json,[25].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[25].id,18115
+u-early-object-contracts-20261015/screens.json.gz,0,json,[25].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[25].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[25].before_sha256,aac7f2f9822fbc4558ec5be85c655ad4014f0f8c2a8b274f999e1fadbff9e315
+u-early-object-contracts-20261015/screens.json.gz,0,json,[25].after_sha256,aac7f2f9822fbc4558ec5be85c655ad4014f0f8c2a8b274f999e1fadbff9e315
+u-early-object-contracts-20261015/screens.json.gz,0,json,[26].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[26].id,14152
+u-early-object-contracts-20261015/screens.json.gz,0,json,[26].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[26].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[26].before_sha256,206f5c21f4899c9db4a1dec76e2b3964efddd263985b1bec84b6e366a352b89b
+u-early-object-contracts-20261015/screens.json.gz,0,json,[26].after_sha256,206f5c21f4899c9db4a1dec76e2b3964efddd263985b1bec84b6e366a352b89b
+u-early-object-contracts-20261015/screens.json.gz,0,json,[27].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[27].id,3498
+u-early-object-contracts-20261015/screens.json.gz,0,json,[27].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[27].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[27].before_sha256,6f4670d548b96388dc56e465ef699eb5f10746c1e3ebf1d86eb22f4a2ca38a56
+u-early-object-contracts-20261015/screens.json.gz,0,json,[27].after_sha256,6f4670d548b96388dc56e465ef699eb5f10746c1e3ebf1d86eb22f4a2ca38a56
+u-early-object-contracts-20261015/screens.json.gz,0,json,[28].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[28].id,12195
+u-early-object-contracts-20261015/screens.json.gz,0,json,[28].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[28].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[28].before_sha256,9c5e39d0f5dae77fb5defa96d2117657a02a607e05e574b6a8d2934c7e4f3426
+u-early-object-contracts-20261015/screens.json.gz,0,json,[28].after_sha256,9c5e39d0f5dae77fb5defa96d2117657a02a607e05e574b6a8d2934c7e4f3426
+u-early-object-contracts-20261015/screens.json.gz,0,json,[29].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[29].id,11803
+u-early-object-contracts-20261015/screens.json.gz,0,json,[29].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[29].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[29].before_sha256,6edcc4b56f0a90d1a21b47d11a963c1622c72ca3d0fe01f47f332c84452b8c07
+u-early-object-contracts-20261015/screens.json.gz,0,json,[29].after_sha256,6edcc4b56f0a90d1a21b47d11a963c1622c72ca3d0fe01f47f332c84452b8c07
+u-early-object-contracts-20261015/screens.json.gz,0,json,[30].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[30].id,11386
+u-early-object-contracts-20261015/screens.json.gz,0,json,[30].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[30].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[30].before_sha256,aee83a4d01ad87b3d70443edf39d9eb89b15512a1ceb532baa1afafad29ddb05
+u-early-object-contracts-20261015/screens.json.gz,0,json,[30].after_sha256,aee83a4d01ad87b3d70443edf39d9eb89b15512a1ceb532baa1afafad29ddb05
+u-early-object-contracts-20261015/screens.json.gz,0,json,[31].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[31].id,6340
+u-early-object-contracts-20261015/screens.json.gz,0,json,[31].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[31].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[31].before_sha256,a214bf7e2480d25af4e2b948af59b4561dc924003d451100be6bf6690da6c113
+u-early-object-contracts-20261015/screens.json.gz,0,json,[31].after_sha256,a214bf7e2480d25af4e2b948af59b4561dc924003d451100be6bf6690da6c113
+u-early-object-contracts-20261015/screens.json.gz,0,json,[32].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[32].id,13104
+u-early-object-contracts-20261015/screens.json.gz,0,json,[32].contracts,1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[32].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[32].before_sha256,08495fb487c7e77b6aafb21be601c0abea4d2cbcd55fd285f334adc92b3609f2
+u-early-object-contracts-20261015/screens.json.gz,0,json,[32].after_sha256,08495fb487c7e77b6aafb21be601c0abea4d2cbcd55fd285f334adc92b3609f2
+u-early-object-contracts-20261015/screens.json.gz,0,json,[33].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[33].id,4505
+u-early-object-contracts-20261015/screens.json.gz,0,json,[33].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[33].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[33].before_sha256,40a17f0b1ce2b406e7752d2046926a8027e4b050e8195c066866f07e33ced03d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[33].after_sha256,40a17f0b1ce2b406e7752d2046926a8027e4b050e8195c066866f07e33ced03d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[34].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[34].id,12351
+u-early-object-contracts-20261015/screens.json.gz,0,json,[34].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[34].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[34].before_sha256,8808154628540d23985d74dcc3de2dced6858e5385bab76c2419e0223e1efec6
+u-early-object-contracts-20261015/screens.json.gz,0,json,[34].after_sha256,8808154628540d23985d74dcc3de2dced6858e5385bab76c2419e0223e1efec6
+u-early-object-contracts-20261015/screens.json.gz,0,json,[35].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[35].id,11677
+u-early-object-contracts-20261015/screens.json.gz,0,json,[35].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[35].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[35].before_sha256,f75c7f4f7b2828a97f7eaafec3b172f898bd6cc7391f63b3b158dddaef9b2f5c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[35].after_sha256,f75c7f4f7b2828a97f7eaafec3b172f898bd6cc7391f63b3b158dddaef9b2f5c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[36].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[36].id,17573
+u-early-object-contracts-20261015/screens.json.gz,0,json,[36].contracts,1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[36].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[36].before_sha256,184a5d89d002e2dc1a5b1c59f1c3246516e9d0e54da9e06f26633199aef495c1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[36].after_sha256,184a5d89d002e2dc1a5b1c59f1c3246516e9d0e54da9e06f26633199aef495c1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[37].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[37].id,14504
+u-early-object-contracts-20261015/screens.json.gz,0,json,[37].contracts,1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[37].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[37].before_sha256,a63c6fc8abd33c6c80d6433a216f194f9c1a8c2cca326d36ecb6c234298fe752
+u-early-object-contracts-20261015/screens.json.gz,0,json,[37].after_sha256,a63c6fc8abd33c6c80d6433a216f194f9c1a8c2cca326d36ecb6c234298fe752
+u-early-object-contracts-20261015/screens.json.gz,0,json,[38].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[38].id,11809
+u-early-object-contracts-20261015/screens.json.gz,0,json,[38].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[38].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[38].before_sha256,832053b86e776965506be79d987427e7506851286f3d5dfe23d12b2ec0ba9924
+u-early-object-contracts-20261015/screens.json.gz,0,json,[38].after_sha256,832053b86e776965506be79d987427e7506851286f3d5dfe23d12b2ec0ba9924
+u-early-object-contracts-20261015/screens.json.gz,0,json,[39].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[39].id,13249
+u-early-object-contracts-20261015/screens.json.gz,0,json,[39].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[39].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[39].before_sha256,8ad26d453f310f146c62a6165b1e8d9964926e40bf5f366fb20df90eab0a7618
+u-early-object-contracts-20261015/screens.json.gz,0,json,[39].after_sha256,8ad26d453f310f146c62a6165b1e8d9964926e40bf5f366fb20df90eab0a7618
+u-early-object-contracts-20261015/screens.json.gz,0,json,[40].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[40].id,12870
+u-early-object-contracts-20261015/screens.json.gz,0,json,[40].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[40].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[40].before_sha256,6e9690b8734727d6a2b29fc659fa5f370d5c121ce6fd29617c37b101d55920e9
+u-early-object-contracts-20261015/screens.json.gz,0,json,[40].after_sha256,6e9690b8734727d6a2b29fc659fa5f370d5c121ce6fd29617c37b101d55920e9
+u-early-object-contracts-20261015/screens.json.gz,0,json,[41].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[41].id,14331
+u-early-object-contracts-20261015/screens.json.gz,0,json,[41].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[41].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[41].before_sha256,7032ca854c14e4ba32eaa0efab1a1bfb5ebe938455f9345cfeb6c004d76c2096
+u-early-object-contracts-20261015/screens.json.gz,0,json,[41].after_sha256,7032ca854c14e4ba32eaa0efab1a1bfb5ebe938455f9345cfeb6c004d76c2096
+u-early-object-contracts-20261015/screens.json.gz,0,json,[42].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[42].id,13581
+u-early-object-contracts-20261015/screens.json.gz,0,json,[42].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[42].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[42].before_sha256,7bf0a6a89dea60ad70f42f4187b3a1fd7b92fb963a958afb536bca871d68ce0a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[42].after_sha256,7bf0a6a89dea60ad70f42f4187b3a1fd7b92fb963a958afb536bca871d68ce0a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[43].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[43].id,10727
+u-early-object-contracts-20261015/screens.json.gz,0,json,[43].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[43].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[43].before_sha256,35d89f80b7c57200bb5451d4d45ed7046bd672c47833a5b485fab981d2d09d78
+u-early-object-contracts-20261015/screens.json.gz,0,json,[43].after_sha256,35d89f80b7c57200bb5451d4d45ed7046bd672c47833a5b485fab981d2d09d78
+u-early-object-contracts-20261015/screens.json.gz,0,json,[44].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[44].id,11654
+u-early-object-contracts-20261015/screens.json.gz,0,json,[44].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[44].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[44].before_sha256,6ca9a163f44397c69b2ad4fde7804d7c2e35389fcb0f79d65423e05dd8d42087
+u-early-object-contracts-20261015/screens.json.gz,0,json,[44].after_sha256,6ca9a163f44397c69b2ad4fde7804d7c2e35389fcb0f79d65423e05dd8d42087
+u-early-object-contracts-20261015/screens.json.gz,0,json,[45].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[45].id,13000
+u-early-object-contracts-20261015/screens.json.gz,0,json,[45].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[45].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[45].before_sha256,5fb75400655a3090dce9c2d711068d72ee0224fae5afa0f537edcdb20c3ffe25
+u-early-object-contracts-20261015/screens.json.gz,0,json,[45].after_sha256,5fb75400655a3090dce9c2d711068d72ee0224fae5afa0f537edcdb20c3ffe25
+u-early-object-contracts-20261015/screens.json.gz,0,json,[46].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[46].id,4775
+u-early-object-contracts-20261015/screens.json.gz,0,json,[46].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[46].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[46].before_sha256,48f92ff8cb716b9655d269f8ea2a3dfd5943b8ceb2fd2323a7fb3a2f03ff0e9d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[46].after_sha256,48f92ff8cb716b9655d269f8ea2a3dfd5943b8ceb2fd2323a7fb3a2f03ff0e9d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[47].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[47].id,14516
+u-early-object-contracts-20261015/screens.json.gz,0,json,[47].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[47].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[47].before_sha256,4828d2353d26c1959385ba5c326c11c8054e73686b45f86dd73786c6dcbf01f3
+u-early-object-contracts-20261015/screens.json.gz,0,json,[47].after_sha256,4828d2353d26c1959385ba5c326c11c8054e73686b45f86dd73786c6dcbf01f3
+u-early-object-contracts-20261015/screens.json.gz,0,json,[48].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[48].id,11366
+u-early-object-contracts-20261015/screens.json.gz,0,json,[48].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[48].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[48].before_sha256,0bdb63e6f14483cabd95a30236abdb4d7098dbceea7aab4825052a9bdcd1726b
+u-early-object-contracts-20261015/screens.json.gz,0,json,[48].after_sha256,0bdb63e6f14483cabd95a30236abdb4d7098dbceea7aab4825052a9bdcd1726b
+u-early-object-contracts-20261015/screens.json.gz,0,json,[49].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[49].id,3497
+u-early-object-contracts-20261015/screens.json.gz,0,json,[49].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[49].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[49].before_sha256,8659d0dd5b65ba43870c07dd7d96f4df95bc4c76e7047f846eb898863a22c768
+u-early-object-contracts-20261015/screens.json.gz,0,json,[49].after_sha256,8659d0dd5b65ba43870c07dd7d96f4df95bc4c76e7047f846eb898863a22c768
+u-early-object-contracts-20261015/screens.json.gz,0,json,[50].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[50].id,14157
+u-early-object-contracts-20261015/screens.json.gz,0,json,[50].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[50].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[50].before_sha256,10a2e58a6544de2817c73090750781fa4b77a8e13d8fc00f2884ef9e7ad934ab
+u-early-object-contracts-20261015/screens.json.gz,0,json,[50].after_sha256,10a2e58a6544de2817c73090750781fa4b77a8e13d8fc00f2884ef9e7ad934ab
+u-early-object-contracts-20261015/screens.json.gz,0,json,[51].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[51].id,13552
+u-early-object-contracts-20261015/screens.json.gz,0,json,[51].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[51].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[51].before_sha256,a3543b796d399a24e11cd8121788cbf8b9649bf0db10f93a1391840094ddaf75
+u-early-object-contracts-20261015/screens.json.gz,0,json,[51].after_sha256,a3543b796d399a24e11cd8121788cbf8b9649bf0db10f93a1391840094ddaf75
+u-early-object-contracts-20261015/screens.json.gz,0,json,[52].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[52].id,18125
+u-early-object-contracts-20261015/screens.json.gz,0,json,[52].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[52].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[52].before_sha256,47d2dab3584828705fd227447040b20a0ae574ead2312c7f688a6d383ec89ba9
+u-early-object-contracts-20261015/screens.json.gz,0,json,[52].after_sha256,47d2dab3584828705fd227447040b20a0ae574ead2312c7f688a6d383ec89ba9
+u-early-object-contracts-20261015/screens.json.gz,0,json,[53].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[53].id,12192
+u-early-object-contracts-20261015/screens.json.gz,0,json,[53].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[53].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[53].before_sha256,e8b306ecbcbf181c60fe0722a2bbd3cfc9b01ea6507ae4e5e2868c7769f9869a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[53].after_sha256,e8b306ecbcbf181c60fe0722a2bbd3cfc9b01ea6507ae4e5e2868c7769f9869a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[54].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[54].id,13101
+u-early-object-contracts-20261015/screens.json.gz,0,json,[54].contracts,1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[54].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[54].before_sha256,29c85ac8a19ae420ca2eb521c8c52bd868247b0487f44bc83273129c7f9f4f00
+u-early-object-contracts-20261015/screens.json.gz,0,json,[54].after_sha256,29c85ac8a19ae420ca2eb521c8c52bd868247b0487f44bc83273129c7f9f4f00
+u-early-object-contracts-20261015/screens.json.gz,0,json,[55].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[55].id,13656
+u-early-object-contracts-20261015/screens.json.gz,0,json,[55].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[55].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[55].before_sha256,8c5f5e5456117e77f6f8eab3987241fcabd718e1cf67da44e38fb22fca169bcb
+u-early-object-contracts-20261015/screens.json.gz,0,json,[55].after_sha256,8c5f5e5456117e77f6f8eab3987241fcabd718e1cf67da44e38fb22fca169bcb
+u-early-object-contracts-20261015/screens.json.gz,0,json,[56].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[56].id,13017
+u-early-object-contracts-20261015/screens.json.gz,0,json,[56].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[56].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[56].before_sha256,55ed9b1566bcd769ff89a0e66831b2c04ee290d3301e1d2424e4b7fa20760e7c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[56].after_sha256,55ed9b1566bcd769ff89a0e66831b2c04ee290d3301e1d2424e4b7fa20760e7c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[57].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[57].id,11362
+u-early-object-contracts-20261015/screens.json.gz,0,json,[57].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[57].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[57].before_sha256,90516c3e452b280209c8e926687eeecfd8ac72c91d2caec043614526faac691d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[57].after_sha256,90516c3e452b280209c8e926687eeecfd8ac72c91d2caec043614526faac691d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[58].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[58].id,2134
+u-early-object-contracts-20261015/screens.json.gz,0,json,[58].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[58].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[58].before_sha256,36e80a0db334726b24e1dabd3f89a2872094ce56528c67f079f730d8b243c178
+u-early-object-contracts-20261015/screens.json.gz,0,json,[58].after_sha256,36e80a0db334726b24e1dabd3f89a2872094ce56528c67f079f730d8b243c178
+u-early-object-contracts-20261015/screens.json.gz,0,json,[59].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[59].id,13535
+u-early-object-contracts-20261015/screens.json.gz,0,json,[59].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[59].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[59].before_sha256,36fb9a1c9d7199b063694e49c2b4490d9c998549ab06c613634e771b6de3c0b6
+u-early-object-contracts-20261015/screens.json.gz,0,json,[59].after_sha256,36fb9a1c9d7199b063694e49c2b4490d9c998549ab06c613634e771b6de3c0b6
+u-early-object-contracts-20261015/screens.json.gz,0,json,[60].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[60].id,12191
+u-early-object-contracts-20261015/screens.json.gz,0,json,[60].contracts,1
+u-early-object-contracts-20261015/screens.json.gz,0,json,[60].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[60].before_sha256,ff4b432ae36f60e096af02fa91d0eeca11adf0baccb36bc4d94d507c7cf57722
+u-early-object-contracts-20261015/screens.json.gz,0,json,[60].after_sha256,ff4b432ae36f60e096af02fa91d0eeca11adf0baccb36bc4d94d507c7cf57722
+u-early-object-contracts-20261015/screens.json.gz,0,json,[61].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[61].id,12611
+u-early-object-contracts-20261015/screens.json.gz,0,json,[61].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[61].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[61].before_sha256,f0fea2d73114ecc47e5199f36ff701a9aeed29452f3695064e88750e88634c71
+u-early-object-contracts-20261015/screens.json.gz,0,json,[61].after_sha256,f0fea2d73114ecc47e5199f36ff701a9aeed29452f3695064e88750e88634c71
+u-early-object-contracts-20261015/screens.json.gz,0,json,[62].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[62].id,3990
+u-early-object-contracts-20261015/screens.json.gz,0,json,[62].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[62].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[62].before_sha256,9efc54b0eb90477771034ef9d2865c32a1709445119887c1fb66a561cdc605cb
+u-early-object-contracts-20261015/screens.json.gz,0,json,[62].after_sha256,9efc54b0eb90477771034ef9d2865c32a1709445119887c1fb66a561cdc605cb
+u-early-object-contracts-20261015/screens.json.gz,0,json,[63].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[63].id,4678
+u-early-object-contracts-20261015/screens.json.gz,0,json,[63].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[63].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[63].before_sha256,f2f0a205ea1bac336959a7cc82dc10a6b3a4195752ae0165f3e3f8cf4b1aa4df
+u-early-object-contracts-20261015/screens.json.gz,0,json,[63].after_sha256,f2f0a205ea1bac336959a7cc82dc10a6b3a4195752ae0165f3e3f8cf4b1aa4df
+u-early-object-contracts-20261015/screens.json.gz,0,json,[64].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[64].id,13374
+u-early-object-contracts-20261015/screens.json.gz,0,json,[64].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[64].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[64].before_sha256,47efc2d78f201cdfb480391fb4621d110517403a4f3c2417685adda1ef5842e8
+u-early-object-contracts-20261015/screens.json.gz,0,json,[64].after_sha256,47efc2d78f201cdfb480391fb4621d110517403a4f3c2417685adda1ef5842e8
+u-early-object-contracts-20261015/screens.json.gz,0,json,[65].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[65].id,3166
+u-early-object-contracts-20261015/screens.json.gz,0,json,[65].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[65].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[65].before_sha256,e8df234a647773764acab24333476804c357dddd4b666a8738c76c07c02d4c8c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[65].after_sha256,e8df234a647773764acab24333476804c357dddd4b666a8738c76c07c02d4c8c
+u-early-object-contracts-20261015/screens.json.gz,0,json,[66].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[66].id,13566
+u-early-object-contracts-20261015/screens.json.gz,0,json,[66].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[66].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[66].before_sha256,dc3e716d11eea274e4eec4ad689fb45c86641457a79a35d5e477d8bb21aa7501
+u-early-object-contracts-20261015/screens.json.gz,0,json,[66].after_sha256,dc3e716d11eea274e4eec4ad689fb45c86641457a79a35d5e477d8bb21aa7501
+u-early-object-contracts-20261015/screens.json.gz,0,json,[67].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[67].id,4485
+u-early-object-contracts-20261015/screens.json.gz,0,json,[67].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[67].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[67].before_sha256,13e894d170116edcfe43e9dd5947554384ba8ec552882ea6d53d231447f6b13a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[67].after_sha256,13e894d170116edcfe43e9dd5947554384ba8ec552882ea6d53d231447f6b13a
+u-early-object-contracts-20261015/screens.json.gz,0,json,[68].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[68].id,2916
+u-early-object-contracts-20261015/screens.json.gz,0,json,[68].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[68].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[68].before_sha256,09a4ce367a79a02b4814c3d08ccb0ad84e826de02fe2c553f7851ab41625a130
+u-early-object-contracts-20261015/screens.json.gz,0,json,[68].after_sha256,09a4ce367a79a02b4814c3d08ccb0ad84e826de02fe2c553f7851ab41625a130
+u-early-object-contracts-20261015/screens.json.gz,0,json,[69].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[69].id,3186
+u-early-object-contracts-20261015/screens.json.gz,0,json,[69].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[69].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[69].before_sha256,336c2d765d0db88d7133ba3fd218cf9dcd1803535f333f7154ab0891a611b3df
+u-early-object-contracts-20261015/screens.json.gz,0,json,[69].after_sha256,336c2d765d0db88d7133ba3fd218cf9dcd1803535f333f7154ab0891a611b3df
+u-early-object-contracts-20261015/screens.json.gz,0,json,[70].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[70].id,13323
+u-early-object-contracts-20261015/screens.json.gz,0,json,[70].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[70].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[70].before_sha256,8be74e2e66c8c4bbecd2bfebccfb2e6d08249ccc4d91eff0305860c57388dad4
+u-early-object-contracts-20261015/screens.json.gz,0,json,[70].after_sha256,8be74e2e66c8c4bbecd2bfebccfb2e6d08249ccc4d91eff0305860c57388dad4
+u-early-object-contracts-20261015/screens.json.gz,0,json,[71].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[71].id,12372
+u-early-object-contracts-20261015/screens.json.gz,0,json,[71].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[71].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[71].before_sha256,220302855bcf75b22bd769494a7afc5681a1c656ea0dd8562535e9257f21b0ed
+u-early-object-contracts-20261015/screens.json.gz,0,json,[71].after_sha256,220302855bcf75b22bd769494a7afc5681a1c656ea0dd8562535e9257f21b0ed
+u-early-object-contracts-20261015/screens.json.gz,0,json,[72].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[72].id,14329
+u-early-object-contracts-20261015/screens.json.gz,0,json,[72].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[72].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[72].before_sha256,bc6a3acd5a5ba20aae2e6f9d1bee31eb0cb18f46ba2ff0f19e96a23db62f2ff5
+u-early-object-contracts-20261015/screens.json.gz,0,json,[72].after_sha256,bc6a3acd5a5ba20aae2e6f9d1bee31eb0cb18f46ba2ff0f19e96a23db62f2ff5
+u-early-object-contracts-20261015/screens.json.gz,0,json,[73].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[73].id,18118
+u-early-object-contracts-20261015/screens.json.gz,0,json,[73].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[73].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[73].before_sha256,c0957bdec86f40eb8bdd61650c14d85789fe3acf59306eb9f9f03683a06bb0fd
+u-early-object-contracts-20261015/screens.json.gz,0,json,[73].after_sha256,c0957bdec86f40eb8bdd61650c14d85789fe3acf59306eb9f9f03683a06bb0fd
+u-early-object-contracts-20261015/screens.json.gz,0,json,[74].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[74].id,19103
+u-early-object-contracts-20261015/screens.json.gz,0,json,[74].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[74].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[74].before_sha256,099718280d99283a2ca79561d8f5c82afe54696ca6b127dc44a48110fc8b557d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[74].after_sha256,099718280d99283a2ca79561d8f5c82afe54696ca6b127dc44a48110fc8b557d
+u-early-object-contracts-20261015/screens.json.gz,0,json,[75].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[75].id,13557
+u-early-object-contracts-20261015/screens.json.gz,0,json,[75].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[75].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[75].before_sha256,0bc891b6aec469de7d46c95c9c467624fa587ec7df221500853d1d124c32393f
+u-early-object-contracts-20261015/screens.json.gz,0,json,[75].after_sha256,0bc891b6aec469de7d46c95c9c467624fa587ec7df221500853d1d124c32393f
+u-early-object-contracts-20261015/screens.json.gz,0,json,[76].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[76].id,13120
+u-early-object-contracts-20261015/screens.json.gz,0,json,[76].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[76].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[76].before_sha256,ddbe2639afc3e9f7a845e44df0dd89979964c93b22c90ed560e6e4aae4b6b081
+u-early-object-contracts-20261015/screens.json.gz,0,json,[76].after_sha256,ddbe2639afc3e9f7a845e44df0dd89979964c93b22c90ed560e6e4aae4b6b081
+u-early-object-contracts-20261015/screens.json.gz,0,json,[77].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[77].id,13007
+u-early-object-contracts-20261015/screens.json.gz,0,json,[77].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[77].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[77].before_sha256,6fd0fbda8ef8b06d1a8ffda33315bf5aa23f2c52d272b2703ccace07426fe356
+u-early-object-contracts-20261015/screens.json.gz,0,json,[77].after_sha256,6fd0fbda8ef8b06d1a8ffda33315bf5aa23f2c52d272b2703ccace07426fe356
+u-early-object-contracts-20261015/screens.json.gz,0,json,[78].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[78].id,4297
+u-early-object-contracts-20261015/screens.json.gz,0,json,[78].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[78].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[78].before_sha256,f5fde629e0baca8ae0622ab462577cae47ec87091c8f0b45ee5230e81f5f6cb7
+u-early-object-contracts-20261015/screens.json.gz,0,json,[78].after_sha256,f5fde629e0baca8ae0622ab462577cae47ec87091c8f0b45ee5230e81f5f6cb7
+u-early-object-contracts-20261015/screens.json.gz,0,json,[79].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[79].id,2081
+u-early-object-contracts-20261015/screens.json.gz,0,json,[79].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[79].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[79].before_sha256,d94fc6cd218f2c84994ab2e509e1826e3c1284fa755a6a4f2cebf69d81e87eb7
+u-early-object-contracts-20261015/screens.json.gz,0,json,[79].after_sha256,d94fc6cd218f2c84994ab2e509e1826e3c1284fa755a6a4f2cebf69d81e87eb7
+u-early-object-contracts-20261015/screens.json.gz,0,json,[80].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[80].id,11810
+u-early-object-contracts-20261015/screens.json.gz,0,json,[80].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[80].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[80].before_sha256,c9392c9b8347c92889cfa7b3c77e2e7883904cb137aac18617d557751dcd7ba6
+u-early-object-contracts-20261015/screens.json.gz,0,json,[80].after_sha256,c9392c9b8347c92889cfa7b3c77e2e7883904cb137aac18617d557751dcd7ba6
+u-early-object-contracts-20261015/screens.json.gz,0,json,[81].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[81].id,14684
+u-early-object-contracts-20261015/screens.json.gz,0,json,[81].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[81].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[81].before_sha256,f59c6047e8b7b8bb538b39e8edf2765760fa400604d55b8795c01c3d2b24d6f4
+u-early-object-contracts-20261015/screens.json.gz,0,json,[81].after_sha256,f59c6047e8b7b8bb538b39e8edf2765760fa400604d55b8795c01c3d2b24d6f4
+u-early-object-contracts-20261015/screens.json.gz,0,json,[82].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[82].id,13681
+u-early-object-contracts-20261015/screens.json.gz,0,json,[82].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[82].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[82].before_sha256,4136c22a525add136a62bfca943e652ebc9318466a027c01abd9b0bee4661cdd
+u-early-object-contracts-20261015/screens.json.gz,0,json,[82].after_sha256,4136c22a525add136a62bfca943e652ebc9318466a027c01abd9b0bee4661cdd
+u-early-object-contracts-20261015/screens.json.gz,0,json,[83].group,v-controls
+u-early-object-contracts-20261015/screens.json.gz,0,json,[83].id,11991
+u-early-object-contracts-20261015/screens.json.gz,0,json,[83].contracts,0
+u-early-object-contracts-20261015/screens.json.gz,0,json,[83].early_bytes_equal,true
+u-early-object-contracts-20261015/screens.json.gz,0,json,[83].before_sha256,b69d6cb3260a852bfc5f29f28dbbcf9cfbcde9d53f6ceb32d69fe58c3bd635e9
+u-early-object-contracts-20261015/screens.json.gz,0,json,[83].after_sha256,b69d6cb3260a852bfc5f29f28dbbcf9cfbcde9d53f6ceb32d69fe58c3bd635e9
+u-early-object-contracts-20261015/scope-12629-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12629-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12629-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12629-after.o'
+u-early-object-contracts-20261015/scope-3555-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-3555-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-3555-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3555-before.o'
+u-early-object-contracts-20261015/scope-12619-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12619-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12619-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12619-after.o'
+u-early-object-contracts-20261015/scope-4820-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-early-object-contracts-20261015/scope-4820-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-early-object-contracts-20261015/scope-4820-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4820-after.o'
+u-early-object-contracts-20261015/scope-12629-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12629-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12629-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12629-before.o'
+u-early-object-contracts-20261015/scope-12982-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12982-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12982-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12982-before.o'
+u-early-object-contracts-20261015/scope-12861-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12861-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12861-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12861-before.o'
+u-early-object-contracts-20261015/scope-12010-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12010-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12010-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12010-before.o'
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,load_instructions,125
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,verifier_log_bytes,14969
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12619-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,verifier_log_bytes,2007
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12861-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,load_instructions,60
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,verifier_log_bytes,7977
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-18278-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-13010-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-13010-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-13010-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13010-after.o'
+u-early-object-contracts-20261015/scope-13010-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-13010-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-13010-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13010-before.o'
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-1292-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-2767-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,rc,-13
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,errno,13
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,load_instructions,35
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,verifier_log_bytes,5785
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-4820-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,load_instructions,37
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,verifier_log_bytes,6199
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12629-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-14468-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-14468-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-14468-after.load.log.gz,5,observation,text,libbpf: failed to load object '/14468-after.o'
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,load_instructions,56
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,verifier_log_bytes,10046
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-13505-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,load_instructions,60
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,verifier_log_bytes,7977
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-18278-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-3000-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,load_instructions,56
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,verifier_log_bytes,10046
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-13505-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12010-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12010-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12010-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12010-after.o'
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-10546-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,load_instructions,75
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,verifier_log_bytes,13225
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12741-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv.length,16
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[1],-enable-kvm
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[2],-cpu
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[3],host
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[4],-smp
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[5],4
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[6],-m
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[7],4096
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[8],-kernel
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/arch/x86/boot/bzImage
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[10],-initrd
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-early-object-contracts-20261015/guests/ownership-0-initramfs.gz
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[12],-append
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[14],-nographic
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,argv[15],-no-reboot
+u-early-object-contracts-20261015/ownership-0-command.json.gz,0,json,image_sha256,c74a822dde6512173ccf0908a5109b1998287871f5b1df73550a9c0f347c8778
+u-early-object-contracts-20261015/scope-13505-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-13505-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-13505-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13505-before.o'
+u-early-object-contracts-20261015/scope-1292-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-5804-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-2767-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-3555-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-3555-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-3555-after.load.log.gz,5,observation,text,libbpf: failed to load object '/3555-after.o'
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,verifier_log_bytes,2007
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12861-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-10546-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-12741-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-12741-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-12741-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12741-before.o'
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,verifier_log_bytes,2089
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-3555-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,verifier_log_bytes,2089
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-3555-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-3000-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/scope-13505-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/scope-13505-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/scope-13505-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13505-after.o'
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,load_instructions,29
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,verifier_log_bytes,6173
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12010-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-5804-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,load_instructions,62
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,verifier_log_bytes,12342
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/scope-12982-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/extract.log.gz,1,observation,text,"{""argv"": ["".build/wk-busybox-open-scope-20261015T003254Z/units"", ""--input"", "".build/wk-busybox-open-scope-20261015T003254Z/prepared/linked.bc"", ""--out"", "".build/u-early-object-contracts-20261015/extract"", ""--select-function=flush_thread,unshare_fd,irq_exit_rcu,delayed_put_pid,add_wait_queue,invoke_rcu_core,perf_event_task_tick,mlock_drain_local,kmem_cache_free_bulk,__kmem_cache_free_bulk,do_truncate,____fput,vfs_statx,do_open_execat,may_setattr,proc_invalidate_siblings_dcache,serial8250_handle_irq""], ""rc"": 0}"
+u-early-object-contracts-20261015/extract.log.gz,1,json_log_field,rc,0
+u-early-object-contracts-20261015/extract.log.gz,1,field,select-function,"flush_thread,unshare_fd,irq_exit_rcu,delayed_put_pid,add_wait_queue,invoke_rcu_core,perf_event_task_tick,mlock_drain_local,kmem_cache_free_bulk,__kmem_cache_free_bulk,do_truncate,____fput,vfs_statx,do_open_execat,may_setattr,proc_invalidate_siblings_dcache,serial8250_handle_irq""],"
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,load_instructions,125
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,verifier_log_bytes,14969
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,load_instructions,75
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,verifier_log_bytes,13225
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.load.log.gz,5,observation,text,libbpf: failed to load object '/18278-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,load_instructions,122
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,verifier_log_bytes,16867
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12861-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,load_instructions,62
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,verifier_log_bytes,12342
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,load_instructions,29
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,verifier_log_bytes,6173
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12741-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,load_instructions,86
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,verifier_log_bytes,10588
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.load.log.gz,5,observation,text,libbpf: failed to load object '/4820-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,load_instructions,86
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,verifier_log_bytes,10588
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-serial.log.gz,281,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2702416 (timeout)
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.load.log.gz,5,observation,text,libbpf: failed to load object '/14468-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,load_instructions,37
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,verifier_log_bytes,6199
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,load_instructions,122
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,verifier_log_bytes,16867
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.load.log.gz,5,observation,text,libbpf: failed to load object '/18278-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12982-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,rc,-13
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,errno,13
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,load_instructions,35
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,verifier_log_bytes,5785
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12619-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv.length,16
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[1],-enable-kvm
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[2],-cpu
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[3],host
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[4],-smp
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[5],4
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[6],-m
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[7],4096
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[8],-kernel
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/arch/x86/boot/bzImage
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[10],-initrd
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-early-object-contracts-20261015/guests/ownership-1-initramfs.gz
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[12],-append
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[14],-nographic
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,argv[15],-no-reboot
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-1-command.json.gz,0,json,image_sha256,c74a822dde6512173ccf0908a5109b1998287871f5b1df73550a9c0f347c8778
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12629-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.load.log.gz,5,observation,text,libbpf: failed to load object '/3555-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12619-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.load.log.gz,5,observation,text,libbpf: failed to load object '/4820-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12629-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12982-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12861-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12010-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,load_instructions,125
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,verifier_log_bytes,14969
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12619-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,verifier_log_bytes,2007
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,load_instructions,60
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,verifier_log_bytes,7977
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13010-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13010-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13010-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,rc,-13
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,errno,13
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,load_instructions,35
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,verifier_log_bytes,5785
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-4820-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,load_instructions,37
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,verifier_log_bytes,6199
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12629-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-14468-after.load.log.gz,5,observation,text,libbpf: failed to load object '/14468-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,load_instructions,56
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,verifier_log_bytes,10046
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,load_instructions,60
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,verifier_log_bytes,7977
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-18278-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,load_instructions,56
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,verifier_log_bytes,10046
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12010-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,load_instructions,75
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,verifier_log_bytes,13225
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv.length,16
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[1],-enable-kvm
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[2],-cpu
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[3],host
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[4],-smp
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[5],4
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[6],-m
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[7],4096
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[8],-kernel
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/erased-pointers/image/arch/x86/boot/bzImage
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[10],-initrd
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-early-object-contracts-20261015/guests/ownership-0-initramfs.gz
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[12],-append
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[14],-nographic
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,argv[15],-no-reboot
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/ownership-0-command.json.gz,0,json,image_sha256,c74a822dde6512173ccf0908a5109b1998287871f5b1df73550a9c0f347c8778
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-before.load.log.gz,5,observation,text,libbpf: failed to load object '/13505-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-1292-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-2767-before.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,.length,34
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[0].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[0].id,1292
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[0].function,flush_thread
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[0].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[0].object_sha256,3d92a3057bc32f8e61d9bba26a9c60f84f6c611da864bc0c4c7360c4ea44ddc8
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[0].authority_sha256,0e1ad33cc62dad3e8960e696db3040b6d91e57ed38e43542e4fb77a68f598471
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[1].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[1].id,1292
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[1].function,flush_thread
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[1].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[1].object_sha256,3d92a3057bc32f8e61d9bba26a9c60f84f6c611da864bc0c4c7360c4ea44ddc8
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[1].authority_sha256,0e1ad33cc62dad3e8960e696db3040b6d91e57ed38e43542e4fb77a68f598471
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[2].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[2].id,2767
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[2].function,unshare_fd
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[2].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[2].object_sha256,7c64c4a2a65ec1909a245bb03eb3bf089bb8f729fe97bad7a014e444970a6777
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[2].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[3].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[3].id,2767
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[3].function,unshare_fd
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[3].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[3].object_sha256,7c64c4a2a65ec1909a245bb03eb3bf089bb8f729fe97bad7a014e444970a6777
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[3].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[4].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[4].id,3000
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[4].function,irq_exit_rcu
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[4].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[4].object_sha256,039fe8634562b8bfaf4c5a793f627a43665f6c037ccac3ef499d114d905ad374
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[4].authority_sha256,d9c0eacfaeaf3f44178db03ad8c8135fdeccc02a2ebbdc87eca36c625a9ed367
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[5].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[5].id,3000
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[5].function,irq_exit_rcu
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[5].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[5].object_sha256,039fe8634562b8bfaf4c5a793f627a43665f6c037ccac3ef499d114d905ad374
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[5].authority_sha256,d9c0eacfaeaf3f44178db03ad8c8135fdeccc02a2ebbdc87eca36c625a9ed367
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[6].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[6].id,3555
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[6].function,delayed_put_pid
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[6].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[6].object_sha256,6c2080e74e16ffed5d21462e1ada3550511750562b0b2a90c5ac65f62bb8114f
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[6].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[7].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[7].id,3555
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[7].function,delayed_put_pid
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[7].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[7].object_sha256,6c2080e74e16ffed5d21462e1ada3550511750562b0b2a90c5ac65f62bb8114f
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[7].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[8].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[8].id,4820
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[8].function,add_wait_queue
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[8].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[8].object_sha256,90157e22a3e53eec0d46e1b1075950947c12993a1177b47c74e8c11b410b0c45
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[8].authority_sha256,e5aaabad070e00cca99149fdb08de45c61b26f0e258b8cf11c367b41922eeb74
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[9].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[9].id,4820
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[9].function,add_wait_queue
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[9].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[9].object_sha256,90157e22a3e53eec0d46e1b1075950947c12993a1177b47c74e8c11b410b0c45
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[9].authority_sha256,e5aaabad070e00cca99149fdb08de45c61b26f0e258b8cf11c367b41922eeb74
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[10].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[10].id,5804
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[10].function,invoke_rcu_core
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[10].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[10].object_sha256,8af3e26c38eefdc2a99730fe9a9c8b4b34d0c4509a0b84f3e65be80a9142451f
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[10].authority_sha256,8a0e87e5097696ab257303d338bbd51eee584d7e595ed2817b0118ac7f811ea7
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[11].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[11].id,5804
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[11].function,invoke_rcu_core
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[11].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[11].object_sha256,8af3e26c38eefdc2a99730fe9a9c8b4b34d0c4509a0b84f3e65be80a9142451f
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[11].authority_sha256,8a0e87e5097696ab257303d338bbd51eee584d7e595ed2817b0118ac7f811ea7
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[12].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[12].id,10546
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[12].function,perf_event_task_tick
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[12].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[12].object_sha256,239ec155e0c35105197c9d4b6920fcd3bb48a0249cbae1d38101f49aaba79c68
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[12].authority_sha256,cfe3a95ac8fe1424c7b1207383fdeda89e73beba671618c2fa1c02aa585815d5
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[13].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[13].id,10546
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[13].function,perf_event_task_tick
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[13].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[13].object_sha256,239ec155e0c35105197c9d4b6920fcd3bb48a0249cbae1d38101f49aaba79c68
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[13].authority_sha256,cfe3a95ac8fe1424c7b1207383fdeda89e73beba671618c2fa1c02aa585815d5
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[14].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[14].id,12010
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[14].function,mlock_drain_local
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[14].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[14].object_sha256,66afad200c81c1f079b09033246220bb9b7c790fd4eedd2e9d4518c12bfe263d
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[14].authority_sha256,d355840846f533c5ce1f90ab5644168f30be3bc0b8237df0028b1da935b95875
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[15].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[15].id,12010
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[15].function,mlock_drain_local
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[15].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[15].object_sha256,66afad200c81c1f079b09033246220bb9b7c790fd4eedd2e9d4518c12bfe263d
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[15].authority_sha256,d355840846f533c5ce1f90ab5644168f30be3bc0b8237df0028b1da935b95875
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[16].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[16].id,12619
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[16].function,kmem_cache_free_bulk
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[16].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[16].object_sha256,5ccf0a7f35644e3a5b14b4f4ab422c5c75d4a0f7cd842ae4f623e3a230640a4c
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[16].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[17].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[17].id,12619
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[17].function,kmem_cache_free_bulk
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[17].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[17].object_sha256,5ccf0a7f35644e3a5b14b4f4ab422c5c75d4a0f7cd842ae4f623e3a230640a4c
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[17].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[18].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[18].id,12629
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[18].function,__kmem_cache_free_bulk
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[18].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[18].object_sha256,3dd3845741dd44500590a538b49dd7e41508f67a3e1af57072e4cbd01b3404b0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[18].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[19].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[19].id,12629
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[19].function,__kmem_cache_free_bulk
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[19].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[19].object_sha256,3dd3845741dd44500590a538b49dd7e41508f67a3e1af57072e4cbd01b3404b0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[19].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[20].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[20].id,12741
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[20].function,do_truncate
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[20].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[20].object_sha256,300e3bab6266c0ace9046f27b0cbae8148dfdbf95572914bd45496bf8d34235d
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[20].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[21].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[21].id,12741
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[21].function,do_truncate
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[21].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[21].object_sha256,300e3bab6266c0ace9046f27b0cbae8148dfdbf95572914bd45496bf8d34235d
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[21].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[22].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[22].id,12861
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[22].function,____fput
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[22].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[22].object_sha256,dd089cd96d6c9ae225a4eb647f55b334faf9f3eeabd327fe558210514649b72e
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[22].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[23].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[23].id,12861
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[23].function,____fput
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[23].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[23].object_sha256,dd089cd96d6c9ae225a4eb647f55b334faf9f3eeabd327fe558210514649b72e
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[23].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[24].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[24].id,12982
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[24].function,vfs_statx
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[24].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[24].object_sha256,2c902506bf0e6c6f498d564cafd0ee4fda6dd0a2fab1c16e3d83d275b8f55c61
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[24].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[25].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[25].id,12982
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[25].function,vfs_statx
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[25].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[25].object_sha256,2c902506bf0e6c6f498d564cafd0ee4fda6dd0a2fab1c16e3d83d275b8f55c61
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[25].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[26].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[26].id,13010
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[26].function,do_open_execat
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[26].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[26].object_sha256,7d5bb548e14ae2ae10bcf32629586c2bf35aa39a8b52a912eaa6f81ef6a81c26
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[26].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[27].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[27].id,13010
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[27].function,do_open_execat
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[27].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[27].object_sha256,7d5bb548e14ae2ae10bcf32629586c2bf35aa39a8b52a912eaa6f81ef6a81c26
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[27].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[28].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[28].id,13505
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[28].function,may_setattr
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[28].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[28].object_sha256,5f89c34b6bd7053df8692429c5d4b278a49ef4bdcd33f9583bbdbacbda1d1b72
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[28].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[29].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[29].id,13505
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[29].function,may_setattr
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[29].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[29].object_sha256,5f89c34b6bd7053df8692429c5d4b278a49ef4bdcd33f9583bbdbacbda1d1b72
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[29].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[30].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[30].id,14468
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[30].function,proc_invalidate_siblings_dcache
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[30].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[30].object_sha256,fceda6345d764061f500d4e464187fdcb0233855b7d1f7b57a6dd06ac2db9677
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[30].authority_sha256,89b228431b8a61ee61897705a13b1e2407b55e2f56d7710bb493f6c2a882a59e
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[31].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[31].id,14468
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[31].function,proc_invalidate_siblings_dcache
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[31].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[31].object_sha256,fceda6345d764061f500d4e464187fdcb0233855b7d1f7b57a6dd06ac2db9677
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[31].authority_sha256,89b228431b8a61ee61897705a13b1e2407b55e2f56d7710bb493f6c2a882a59e
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[32].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[32].id,18278
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[32].function,serial8250_handle_irq
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[32].arm,before
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[32].object_sha256,d94b8885126bc25a7c6be9a26edb409ac00e1f458a5593cbc8bebfbec7ffbab1
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[32].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[33].group,ownership
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[33].id,18278
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[33].function,serial8250_handle_irq
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[33].arm,after
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[33].object_sha256,d94b8885126bc25a7c6be9a26edb409ac00e1f458a5593cbc8bebfbec7ffbab1
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/objects.json.gz,0,json,[33].authority_sha256,c2575bf9ab5e8167c1009dadecd7d2e2e42141b0839a855cdb5b85755b31b743
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.load.log.gz,5,observation,text,libbpf: failed to load object '/3555-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,verifier_log_bytes,2007
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12861-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-10546-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12741-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12741-before.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,verifier_log_bytes,2089
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,load_instructions,9
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,verifier_log_bytes,2089
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3555-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-3000-after.load.log.gz,3,observation,text,libbpf: failed to find BTF for extern 'do_no_restart_syscall': -2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-13505-after.load.log.gz,5,observation,text,libbpf: failed to load object '/13505-after.o'
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,load_instructions,29
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,verifier_log_bytes,6173
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12010-after.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,rc,-2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,errno,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,stage,open
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,load_instructions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,verifier_log_bytes,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-5804-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,rc,-22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,errno,22
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,stage,load
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,load_instructions,62
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,global_functions,0
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,verifier_log_capacity,8388608
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,verifier_log_bytes,12342
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,verifier_log_full,false
+u-early-object-contracts-20261015/initial-old-subprogram-plugin/scope-12982-before.json.gz,0,json,verifier_log_level,2
+u-early-object-contracts-20261015:artifact-counts,0,json,regular_files,831
+u-early-object-contracts-20261015:artifact-counts,0,json,member_bytes,152269271
+u-early-object-contracts-20261015:artifact-counts,0,json,extensions..gz,831

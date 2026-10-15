@@ -1,0 +1,387 @@
+member,line_in_preview,record,key,value
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.unknown writer.functions,88
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.unknown writer.source_reach.CORE,1580
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.unknown writer.source_reach.image,14894
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.unknown writer.source_reach.BusyBox,853
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.missing prototype.functions,14
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.missing prototype.source_reach.CORE,1576
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.missing prototype.source_reach.image,14858
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.missing prototype.source_reach.BusyBox,840
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.parameter flow.functions,3
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.parameter flow.source_reach.CORE,2
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.parameter flow.source_reach.image,4
+sc-core-call-domains-20261014/summary.json.gz,0,json,root_groups.parameter flow.source_reach.BusyBox,4
+sc-core-call-domains-20261014/summary.json.gz,0,json,source_barriers,1368
+sc-core-call-domains-20261014/summary.json.gz,0,json,indirect_functions,2189
+sc-core-call-domains-20261014/summary.json.gz,0,json,indirect_fields,1005
+sc-core-call-domains-20261014/summary.json.gz,0,json,static_bindings,363
+sc-core-call-domains-20261014/summary.json.gz,0,json,writer_functions,423
+sc-core-call-domains-20261014/summary.json.gz,0,json,writer_sites,1395
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_function_scope,298
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_saved_sites,904
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_result.functions,298
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_result.incompatible_phis.length,0
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_result.known.length,0
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_result.selections,42
+sc-core-call-domains-20261014/summary.json.gz,0,json,guard_result.writes,2800
+sc-core-call-domains-20261014/summary.json.gz,0,json,percpu.functions,20
+sc-core-call-domains-20261014/summary.json.gz,0,json,percpu.arguments,26
+sc-core-call-domains-20261014/summary.json.gz,0,json,percpu.actuals,62
+sc-core-call-domains-20261014/summary.json.gz,0,json,percpu.data4,34
+sc-core-call-domains-20261014/summary.json.gz,0,json,percpu.data28,28
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities.length,12
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].name,struct clocksource.read
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].functions,23
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].known_targets,5
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].CORE,1581
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].image,14888
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[0].BusyBox,843
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].name,struct fwnode_operations.get_parent
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].functions,13
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].known_targets,3
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].CORE,1581
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].image,14876
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[1].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].name,struct fwnode_operations.put
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].functions,19
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].known_targets,1
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].CORE,1581
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].image,14874
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[2].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].name,struct regex.match
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].functions,1
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].known_targets,5
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].CORE,1580
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].image,14860
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[3].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].name,struct fwnode_operations.get
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].functions,7
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].known_targets,1
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].CORE,1579
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].image,14861
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[4].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].name,struct event_command.count_func
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].functions,2
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].known_targets,4
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].CORE,1579
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].image,14859
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[5].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].name,struct event_command.trigger
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].functions,2
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].known_targets,5
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].CORE,1579
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].image,14859
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[6].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].name,struct pmu.pmu_enable
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].functions,14
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].known_targets,2
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].CORE,1578
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].image,14862
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[7].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].name,struct fwnode_operations.get_name
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].functions,4
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].known_targets,3
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].CORE,1578
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].image,14861
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[8].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].name,struct pmu.pmu_disable
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].functions,12
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].known_targets,2
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].CORE,1578
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].image,14861
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[9].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].name,struct fwnode_operations.get_name_prefix
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].functions,3
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].known_targets,2
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].CORE,1578
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].image,14859
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[10].BusyBox,838
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].record,indirect field
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].name,struct wait_queue_entry.func
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].functions,1
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].known_targets,11
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].unknown,unattributed_memory_writes
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].CORE,1577
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].image,14860
+sc-core-call-domains-20261014/summary.json.gz,0,json,top_priorities[11].BusyBox,839
+sc-core-call-domains-20261014/summary.json.gz,0,json,csv_bytes,580714
+sc-core-call-domains-20261014/summary.json.gz,0,json,M2_tool,experiments/m2-busybox-set/core.py:reachability
+sc-core-call-domains-20261014/summary.json.gz,0,json,new_admissions,0
+sc-core-call-domains-20261014/summary.json.gz,0,json,newly_closed_sets,0
+sc-core-call-domains-20261014/summary.json.gz,0,json,compiler_rule_shipped,false
+sc-core-call-domains-20261014/summary.json.gz,0,json,KVM_runs,0
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,revision,078c88e65f3692cd13b714654dfe5f72cce4f5c5
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.compiler_archive,results/sc-live-argument-identities-20261014/evidence.tar.gz
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.compiler_directory,sc-container-read-domains-20261014/candidate
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.compiler_base,eb81cd3cf738ba9b48422c8f1ee3dfb003672848
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.product_overlay.tools/componentizer/static_calls/pass.cpp,650add2b98c6514deb0389edc19e2b21e1685328f2aecedf77ba4756ad2cf3f6
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.product_overlay.tools/componentizer/static_calls/test_object_types.cpp,fc8a01b6a16dd7801f6f3c7aa94d8a3d8901da9b7ee03acc225cb1996061ee38
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope.length,20
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[0],__is_kernel_percpu_address
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[1],free_percpu
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[2],pcpu_alloc_alloc_info
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[3],pcpu_alloc_noprof
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[4],pcpu_balance_workfn
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[5],pcpu_block_refresh_hint
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[6],pcpu_block_update
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[7],pcpu_block_update_hint_alloc
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[8],pcpu_build_alloc_info
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[9],pcpu_chunk_depopulated
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[10],pcpu_chunk_refresh_hint
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[11],pcpu_chunk_relocate
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[12],pcpu_dump_alloc_info
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[13],pcpu_embed_first_chunk
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[14],pcpu_free_area
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[15],pcpu_init_md_blocks
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[16],pcpu_next_fit_region
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[17],pcpu_next_md_free_region
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[18],pcpu_page_first_chunk
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.scope[19],pcpu_setup_first_chunk
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.compiled_queries,1
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.whole_image_rounds,0
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.rule_shipped,false
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.differential,false
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.csv_bytes,29658
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.csv_sha256,19adb16cf27dd118b1b18f1352039f2f6951b817933adeec298d79c57a684d64
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.pointer_arguments,26
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.actual_inputs,62
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.positive_data4,34
+sc-core-call-domains-20261014/source-pin.json.gz,0,json,prior_reference.positive_data28,28
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,archive_bytes,4094398
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,archive_sha256,d7f82ee40898ba3a233ebdc4ca99e18cf936b4e65c8c3ed79f002b709953ecb6
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,csv_bytes,580714
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,csv_sha256,ffee2a51e964b821e2483899cb62830ee6c5f9e99b82223d525448ef1d899467
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,query_stage_sha256,4ba598f642f24c24794e493399ae71e1b1a8f590dd03066474418a423793d628
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,borrowed_cache_blob_exists,true
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,canonical_copies,0
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,new_KVM_calls,0
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,own_build_roots.length,1
+sc-core-call-domains-20261014/artifact-receipt.json.gz,0,json,own_build_roots[0],/workspaces/repository/.build/sc-core-call-domains-20261014
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,commit,18bea50add94d498cc7d6a3845f060841abc37cf
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,pushed,true
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,verified_committed_paths.length,4
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,verified_committed_paths[0],experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,verified_committed_paths[1],experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.csv
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,verified_committed_paths[2],docs/lessons/zero-gain-probes.md
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,verified_committed_paths[3],docs/implementation.md
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,evidence_archive_sha256,d7f82ee40898ba3a233ebdc4ca99e18cf936b4e65c8c3ed79f002b709953ecb6
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,raw_archive_retained,true
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,deleted_build,/workspaces/repository/.build/sc-core-call-domains-20261014
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,retired_build_bytes,29730715
+sc-core-call-domains-20261014/post-push-audit.json.gz,0,json,remaining_SC_build_roots.length,0
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,commit,18bea50add94d498cc7d6a3845f060841abc37cf
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,prior_head,98be211a538f5aa03aad68b7eae82a89e6cd7f76
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,paths.length,4
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,paths[1],docs/lessons/zero-gain-probes.md
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.csv
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md,41f082193b55fbba3197ef8a89758f64e8c70b6a292cb0e0a842ffabe5944046
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.csv,ffee2a51e964b821e2483899cb62830ee6c5f9e99b82223d525448ef1d899467
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,content_sha256.docs/lessons/zero-gain-probes.md,89369f760d82fcc2a2b7a5fd1b9e8ce838e17f86f7cf00bb884b24f879f337eb
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,55a774e06820e3cb348b99d3c366a99a43d94cf0fda647b3b18ab7a74cb34d68
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-core-call-domains-20261014/parent-publication.json.gz,0,json,kernel_gitlink,afcb9745d94aecc2c106f8908342d2ff27172d3b
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks.length,17
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[0].name,struct clocksource.read
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[0].observed.CORE,1581
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[0].observed.image,14888
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[0].observed.BusyBox,843
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[0].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[1].name,struct fwnode_operations.get_parent
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[1].observed.CORE,1581
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[1].observed.image,14876
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[1].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[1].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[2].name,struct fwnode_operations.put
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[2].observed.CORE,1581
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[2].observed.image,14874
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[2].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[2].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[3].name,struct regex.match
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[3].observed.CORE,1580
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[3].observed.image,14860
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[3].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[3].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[4].name,struct fwnode_operations.get
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[4].observed.CORE,1579
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[4].observed.image,14861
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[4].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[4].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[5].name,struct event_command.count_func
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[5].observed.CORE,1579
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[5].observed.image,14859
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[5].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[5].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[6].name,struct event_command.trigger
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[6].observed.CORE,1579
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[6].observed.image,14859
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[6].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[6].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[7].name,struct pmu.pmu_enable
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[7].observed.CORE,1578
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[7].observed.image,14862
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[7].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[7].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[8].name,struct fwnode_operations.get_name
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[8].observed.CORE,1578
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[8].observed.image,14861
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[8].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[8].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[9].name,struct pmu.pmu_disable
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[9].observed.CORE,1578
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[9].observed.image,14861
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[9].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[9].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[10].name,struct fwnode_operations.get_name_prefix
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[10].observed.CORE,1578
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[10].observed.image,14859
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[10].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[10].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[11].name,struct wait_queue_entry.func
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[11].observed.CORE,1577
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[11].observed.image,14860
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[11].observed.BusyBox,839
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[11].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[12].name,unknown writer
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[12].observed.CORE,1580
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[12].observed.image,14894
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[12].observed.BusyBox,853
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[12].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[13].name,missing prototype
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[13].observed.CORE,1576
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[13].observed.image,14858
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[13].observed.BusyBox,840
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[13].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[14].name,parameter flow
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[14].observed.CORE,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[14].observed.image,4
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[14].observed.BusyBox,4
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[14].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[15].name,__const_udelay
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[15].observed.CORE,1583
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[15].observed.image,14889
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[15].observed.BusyBox,841
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[15].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[16].name,__SCK__apic_call_send_IPI_mask
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[16].observed.CORE,1577
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[16].observed.image,14857
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[16].observed.BusyBox,838
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks[16].match,true
+sc-core-call-domains-20261014/audit.json.gz,0,json,reverse_checks_passed,17
+sc-core-call-domains-20261014/audit.json.gz,0,json,source_roots.CORE,1924
+sc-core-call-domains-20261014/audit.json.gz,0,json,source_roots.image,20965
+sc-core-call-domains-20261014/audit.json.gz,0,json,source_roots.BusyBox,1012
+sc-core-call-domains-20261014/audit.json.gz,0,json,input_sha256./workspaces/repository/results/wk-busybox-open-scope-20261014T200028Z/functions.tsv.gz,75b714905d084cf01a09a49fe9b470c2a9570e10d4caefa4a347d20a9482e82d
+sc-core-call-domains-20261014/audit.json.gz,0,json,input_sha256./workspaces/repository/results/wk-busybox-open-scope-20261014T200028Z/field-bindings.json.gz,59d2c0a24c1bc454804201df5625985e51249f28cdcfe69bae8a19f68024b2bc
+sc-core-call-domains-20261014/audit.json.gz,0,json,input_sha256./workspaces/repository/results/wk-busybox-open-scope-20261014T200028Z/static-bindings.json.gz,0e92f6a06871cb7e07131c03bb5b833fd58e3bcae6f94fc2b4cbcae7727ecf51
+sc-core-call-domains-20261014/audit.json.gz,0,json,input_sha256./workspaces/repository/experiments/m2-busybox-set/CORE-132432.csv,863a7a0a81003c7205d0783b5450721a21db9cece58c809630aea2d1468651e2
+sc-core-call-domains-20261014/audit.json.gz,0,json,input_sha256./workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv,8d4814d34b01ea7639bc52f9ee79b8be09060aa9fc984b1dd1c3586770a9d05b
+sc-core-call-domains-20261014/audit.json.gz,0,json,input_sha256./workspaces/canonical/20261006-2d3e88d9f/canonical-executed.tsv,14491cca3c8a3a95fad2602c89c1ee54047a989b4525422d8c1f8629e2eaf8ce
+sc-core-call-domains-20261014/audit.json.gz,0,json,scoped_stores,2800
+sc-core-call-domains-20261014/audit.json.gz,0,json,guard_matches,0
+sc-core-call-domains-20261014/audit.json.gz,0,json,new_closed_sets,0
+sc-core-call-domains-20261014/audit.json.gz,0,json,new_admissions,0
+sc-core-call-domains-20261014/audit.json.gz,0,json,KVM_runs,0
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_parse_diagnostics,0
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections.length,5
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].counts.ENDBR64,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].counts.RET64,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].counts.instructions,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].counts.unmodeled,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].labels.length,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].labels[0],nop_func
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].section,.entry.text
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[0].label_count,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.INT3,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.MOV32mi,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.NOOP,4
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.RET64,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.instructions,8
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.may_load,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.may_store,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].counts.unmodeled,3
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].labels.length,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].labels[0],int3_selftest_asm
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].labels[1],int3_selftest_callee
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].section,.init.text
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[1].label_count,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.INT3,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.MOV64ri32,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.POP64r,5
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.PUSH64r,6
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.RET64,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.SYSCALL,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.instructions,19
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.may_load,7
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.may_store,8
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].counts.unmodeled,6
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].labels.length,3
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].labels[0],uprobe_trampoline_entry
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].labels[1],uretprobe_syscall_check
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].labels[2],uretprobe_trampoline_end
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].section,.rodata
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[2].label_count,4
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.INT3,50
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.NOOP,150
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.RET64,50
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.byte_directive_bytes,1446
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.expression_bytes,1296
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.instructions,250
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.may_load,50
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.may_store,50
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].counts.unmodeled,100
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].labels.length,3
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].labels[0],__SCT__amd_pmu_branch_add
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].labels[1],__SCT__amd_pmu_branch_del
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].labels[2],__SCT__amd_pmu_branch_hw_config
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].section,.static_call.text
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[3].label_count,374
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].counts.INT3,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].counts.RET64,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].counts.instructions,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].counts.may_load,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].counts.may_store,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].counts.unmodeled,2
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].labels.length,1
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].labels[0],__static_call_return
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].section,.text
+sc-core-call-domains-20261014/audit.json.gz,0,json,module_executable_sections[4].label_count,1
+sc-core-call-domains-20261014/push.json.gz,0,json,argv.length,4
+sc-core-call-domains-20261014/push.json.gz,0,json,argv[0],git
+sc-core-call-domains-20261014/push.json.gz,0,json,argv[1],push
+sc-core-call-domains-20261014/push.json.gz,0,json,argv[2],origin
+sc-core-call-domains-20261014/push.json.gz,0,json,argv[3],main
+sc-core-call-domains-20261014/push.json.gz,0,json,rc,0
+sc-core-call-domains-20261014/push.json.gz,0,json,stdout,
+sc-core-call-domains-20261014/push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   98be211a5..18bea50ad  main -> main
+"
+sc-core-call-domains-20261014:artifact-counts,0,json,regular_files,9
+sc-core-call-domains-20261014:artifact-counts,0,json,member_bytes,4160927
+sc-core-call-domains-20261014:artifact-counts,0,json,extensions..gz,9

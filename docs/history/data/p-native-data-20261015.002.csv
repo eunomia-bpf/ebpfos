@@ -1,0 +1,559 @@
+member,line_in_preview,record,key,value
+p-native-data-20261015/lowered-after/12472/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/12472/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/12472/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/12472/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/12472/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/12472/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/12472/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12472/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/12472/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/12472/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/12472/types.gz,5,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,call_parameters,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,field_accesses,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,global_storage_roots,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,import_prototypes,1
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,integer_pointer_values,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,native_global_scalar_reads,1
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,pointer_values,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,read_chain_loads,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/12472/types.gz,5,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/12472/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/12472/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12472/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/12472/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/12472/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/12472/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/12472/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/12472/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12472/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/12472/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/11958/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/11958/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11958/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11958/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11958/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/11958/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/11958/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/11958/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11958/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11958/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11958/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/11958/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/11958/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/11958/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11958/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/11958/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/11958/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11958/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11958/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/11958/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/11958/types.gz,5,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":5,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,call_parameters,1
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,field_accesses,6
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,global_storage_roots,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,import_prototypes,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,integer_pointer_values,2
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,native_global_scalar_reads,1
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,pointer_values,5
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,read_chain_loads,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/11958/types.gz,5,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/11958/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/11958/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11958/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11958/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11958/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/11958/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/11958/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/11958/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11958/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/11958/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/3308/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/3308/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/3308/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/3308/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/3308/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/3308/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/3308/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/3308/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/3308/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/3308/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/3308/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/3308/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/3308/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/3308/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/3308/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/3308/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/3308/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/3308/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/3308/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/3308/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/3308/types.gz,5,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":5,""import_prototypes"":1,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":1,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""typed_object_parameters"":1,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,call_parameters,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,field_accesses,4
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,global_storage_roots,5
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,import_prototypes,1
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,integer_pointer_values,1
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,koperation_pointer_results,1
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,native_global_scalar_reads,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,pointer_values,8
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,read_chain_loads,2
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,typed_object_parameters,1
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/3308/types.gz,5,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/3308/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/3308/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/3308/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/3308/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/3308/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/3308/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/3308/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/3308/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/3308/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/3308/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/129/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/129/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/129/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/129/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/129/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/129/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/129/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/129/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/129/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/129/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/129/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/129/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/129/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/129/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/129/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/129/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/129/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/129/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/129/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/129/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/129/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/129/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/129/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/129/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/129/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/129/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/129/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/129/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/129/types.gz,5,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":3,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,call_parameters,1
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,field_accesses,2
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,global_storage_roots,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,import_prototypes,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,integer_pointer_values,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,native_global_scalar_reads,1
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,pointer_values,3
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,read_chain_loads,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/129/types.gz,5,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/129/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/129/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/129/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/129/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/129/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/129/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/129/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/129/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/129/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/129/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/129/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/129/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/129/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/129/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/129/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/129/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/11960/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/11960/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11960/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11960/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11960/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/11960/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/11960/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/11960/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11960/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11960/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11960/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/11960/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/11960/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/11960/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11960/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/11960/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/11960/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11960/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11960/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/11960/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/11960/types.gz,5,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":1,""import_prototypes"":1,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,call_parameters,1
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,field_accesses,6
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,global_storage_roots,1
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,import_prototypes,1
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,integer_pointer_values,1
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,native_global_scalar_reads,1
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,pointer_values,8
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,read_chain_loads,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/11960/types.gz,5,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/11960/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/11960/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11960/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11960/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11960/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/11960/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/11960/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/11960/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11960/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/11960/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/11961/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/11961/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11961/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11961/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11961/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/11961/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/11961/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/11961/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11961/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11961/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11961/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/11961/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/11961/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/11961/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11961/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/11961/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/11961/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11961/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11961/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/11961/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/11961/types.gz,5,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":1,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,call_parameters,1
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,field_accesses,6
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,global_storage_roots,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,import_prototypes,1
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,integer_pointer_values,1
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,native_global_scalar_reads,1
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,pointer_values,9
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,read_chain_loads,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/11961/types.gz,5,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/11961/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/11961/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11961/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11961/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11961/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/11961/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/11961/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/11961/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/11961/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/11961/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/2479/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/2479/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2479/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2479/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2479/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/2479/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/2479/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/2479/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2479/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2479/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2479/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/2479/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/2479/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/2479/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2479/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/2479/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/2479/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2479/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2479/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/2479/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/2479/types.gz,3,observation,text,pointer_result_abi pgd_alloc
+p-native-data-20261015/lowered-after/2479/types.gz,6,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":6,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":2,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":1,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,call_parameters,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,field_accesses,6
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,global_storage_roots,2
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,import_prototypes,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,integer_pointer_values,1
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,native_global_scalar_reads,1
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,pointer_values,8
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,read_chain_loads,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/2479/types.gz,6,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/2479/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/2479/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2479/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2479/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2479/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/2479/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/2479/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/2479/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2479/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/2479/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/12625/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/12625/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12625/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/12625/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/12625/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/12625/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/12625/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/12625/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12625/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/12625/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/12625/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12625/types.bc""], ""rc"": -6}"
+p-native-data-20261015/lowered-after/12625/types.gz,1,json_log_field,rc,-6
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/12625/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/12625/types.gz,3,observation,text,LLVM ERROR: native function __traceiter_kfree: unmaterialized native function address in global initializer __tracepoint_kfree
+p-native-data-20261015/lowered-after/12625/types.gz,6,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so -passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify /tmp/p-native-data-20261015/lowered-after/12625/refine.bc -o /tmp/p-native-data-20261015/lowered-after/12625/types.bc"
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so
+p-native-data-20261015/lowered-after/12625/types.gz,6,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-data-20261015/lowered-after/12625/types.gz,15,observation,text,"#8 0x0000731ba37edb85 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-data-20261015/lowered-after/12625/types.gz,16,observation,text,"#9 0x0000731ba37ed01d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/12625/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/12625/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/12625/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/lowered-after/2473/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-data-20261015/lowered-after/2473/types.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2473/assembly-requirements.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2473/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2473/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/2473/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-data-20261015/lowered-after/2473/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-data-20261015/lowered-after/2473/idioms.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2473/assembly.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2473/assembly.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2473/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-data-20261015/lowered-after/2473/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-data-20261015/lowered-after/2473/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-data-20261015/lowered-after/2473/assembly.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2473/optimize.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/2473/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-data-20261015/lowered-after/2473/refine.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2473/types.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2473/types.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-data-20261015/lowered-after/2473/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-data-20261015/lowered-after/2473/types.gz,3,observation,text,pointer_result_abi pte_alloc_one
+p-native-data-20261015/lowered-after/2473/types.gz,6,observation,text,"{""call_parameters"":1,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":0,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,call_parameters,1
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,container_argument_contracts,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,container_relations,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,field_accesses,1
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,fixed_memory_equalities,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,forward_enums,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,forwarded_trusted_arguments,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,global_storage_roots,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,import_prototypes,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,indexed_object_arguments,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,instruction_reader_contracts,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,integer_pointer_values,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,koperation_pointer_results,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,loop_pointer_values,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,native_global_identities,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,native_global_object_arguments,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,native_global_scalar_reads,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,pointer_exchanges,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,pointer_values,6
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,prototypes,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,read_chain_loads,1
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,same_object_pointer_differences,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,typed_object_parameters,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,unused_pointer_operands,0
+p-native-data-20261015/lowered-after/2473/types.gz,6,json_log_field,user_address_copies,0
+p-native-data-20261015/lowered-after/2473/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-data-20261015/lowered-after/2473/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2473/program.o""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2473/codegen.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2473/codegen.gz,1,field,mtriple,"bpf"","
+p-native-data-20261015/lowered-after/2473/codegen.gz,1,field,mcpu,"v3"","
+p-native-data-20261015/lowered-after/2473/codegen.gz,1,field,filetype,"obj"","
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-data-20261015/lowered-after/2473/native.bc"", ""-o"", ""/tmp/p-native-data-20261015/lowered-after/2473/idioms.bc""], ""rc"": 0}"
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,json_log_field,rc,0
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-data-20261015/lowered-after/2473/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-data-20261015/registry-and-data-descriptions-final/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-data-20261015/registry-and-data-descriptions-final/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-data-20261015/registry-and-data-descriptions-final/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-data-20261015/registry-and-data-descriptions-final/family.log.gz,1,observation,text,"native data descriptions: 8192 result/full-store pairs, 0 differences"
+p-native-data-20261015:artifact-counts,0,json,regular_files,782
+p-native-data-20261015:artifact-counts,0,json,member_bytes,3702028
+p-native-data-20261015:artifact-counts,0,json,extensions..gz,782

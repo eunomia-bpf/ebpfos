@@ -1,0 +1,43 @@
+member,line_in_preview,record,key,value
+sc-writer-origins-20261015/push-receipt.json.gz,0,json,returncode,0
+sc-writer-origins-20261015/push-receipt.json.gz,0,json,stdout,
+sc-writer-origins-20261015/push-receipt.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   25490598d..4b77fd4bd  main -> main
+"
+sc-writer-origins-20261015/post-push-audit.json.gz,0,json,commit,4b77fd4bd91b0244d6649f60a2d6e4d4f762f068
+sc-writer-origins-20261015/post-push-audit.json.gz,0,json,pushed,true
+sc-writer-origins-20261015/post-push-audit.json.gz,0,json,archive_matches,true
+sc-writer-origins-20261015/post-push-audit.json.gz,0,json,removed_build_bytes,81609558
+sc-writer-origins-20261015/artifact-receipt.json,0,json,archive_bytes,10483784
+sc-writer-origins-20261015/artifact-receipt.json,0,json,archive_sha256,8e140d400cc36c1d83207aee37a7fb337abc913fa88a760fc3098a519961213e
+sc-writer-origins-20261015/artifact-receipt.json,0,json,csv_bytes,604876
+sc-writer-origins-20261015/artifact-receipt.json,0,json,csv_sha256,aec0b18c8764df7a4f3d2e830ac68601e3405c2b26065b99c9142b1bf8a39afe
+sc-writer-origins-20261015/artifact-receipt.json,0,json,paths.length,5
+sc-writer-origins-20261015/artifact-receipt.json,0,json,paths[0],docs/implementation.md
+sc-writer-origins-20261015/artifact-receipt.json,0,json,paths[1],docs/lessons/repeated-component-analysis-scans.md
+sc-writer-origins-20261015/artifact-receipt.json,0,json,paths[2],docs/lessons/temporary-analysis-gep-lifetime.md
+sc-writer-origins-20261015/artifact-receipt.json,0,json,paths[3],experiments/sc-static-calls/WRITER-DOMAINS-20261015.csv
+sc-writer-origins-20261015/artifact-receipt.json,0,json,paths[4],experiments/sc-static-calls/WRITER-DOMAINS-20261015.md
+sc-writer-origins-20261015/artifact-receipt.json,0,json,compiler_base,8ab67c2ba3b16bfe773dc5c7806eb4a8347868c9
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,commit,4b77fd4bd91b0244d6649f60a2d6e4d4f762f068
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,prior_head,25490598d10fd972d9a9837232ebbd0da1e76bca
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,paths.length,5
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,paths[1],docs/lessons/repeated-component-analysis-scans.md
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,paths[2],docs/lessons/temporary-analysis-gep-lifetime.md
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/WRITER-DOMAINS-20261015.csv
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,paths[4],experiments/sc-static-calls/WRITER-DOMAINS-20261015.md
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/WRITER-DOMAINS-20261015.md,0665d8f7554894b49937f40d2eb3b46bd28438f186df837bd70492765929ac0a
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/WRITER-DOMAINS-20261015.csv,aec0b18c8764df7a4f3d2e830ac68601e3405c2b26065b99c9142b1bf8a39afe
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,content_sha256.docs/lessons/temporary-analysis-gep-lifetime.md,d924b65c3f50dfa51784b0cdff252531f52d2c88024b730aa9575e3702a34c08
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,content_sha256.docs/lessons/repeated-component-analysis-scans.md,898016ba04458ddbab3332c67cf19200d570d752bc42223a48f5ca0e335ff078
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,c64f1bd3e72bc38264fbb9b91555a926dbfdbcc858d771a149566c5a6652e92e
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-writer-origins-20261015/parent-publication.json.gz,0,json,kernel_gitlink,afcb9745d94aecc2c106f8908342d2ff27172d3b
+sc-writer-origins-20261015:artifact-counts,0,json,regular_files,6
+sc-writer-origins-20261015:artifact-counts,0,json,member_bytes,10563007
+sc-writer-origins-20261015:artifact-counts,0,json,extensions..gz,5
+sc-writer-origins-20261015:artifact-counts,0,json,extensions..json,1

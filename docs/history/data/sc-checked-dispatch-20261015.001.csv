@@ -1,0 +1,303 @@
+member,line_in_preview,record,key,value
+sc-checked-dispatch-20261015/archive.json.gz,0,json,archive,results/sc-checked-dispatch-20261015/evidence.tar.gz
+sc-checked-dispatch-20261015/archive.json.gz,0,json,bytes,9309413
+sc-checked-dispatch-20261015/archive.json.gz,0,json,sha256,d660df608d4b156599805a8ab29ddc9f115fe276b2550073481a1299f433508d
+sc-checked-dispatch-20261015/archive.json.gz,0,json,kernel_commit,722893ac20eddd84b43d13c257e3a3443842816b
+sc-checked-dispatch-20261015/archive.json.gz,0,json,final_host_run,final-4
+sc-checked-dispatch-20261015/archive.json.gz,0,json,kernel_image_built,false
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,command.length,4
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,command[0],git
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,command[1],push
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,command[2],origin
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,command[3],e508ce7847047ff84850ea167971f28c19dcd9b5:refs/heads/main
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,rc,0
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,stdout,
+sc-checked-dispatch-20261015/parent-push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   318601b98..e508ce784  e508ce7847047ff84850ea167971f28c19dcd9b5 -> main
+"
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_commit,4244b4ce45587945c8ebe8c1b3ec434b6ac1fedc
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,correction_commit,e508ce7847047ff84850ea167971f28c19dcd9b5
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,kernel_commit,722893ac20eddd84b43d13c257e3a3443842816b
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths.length,18
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[0],docs/implementation.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[1],docs/lessons/btf-generator-debug-format-crash.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[2],docs/lessons/canonical-inputs-tmp.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[3],docs/lessons/indirect-callx.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[4],docs/lessons/test-snapshot-runtime-fixtures.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[5],docs/native-set.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[6],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[7],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[8],kernel
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[9],tools/componentizer/indirect_calls/checked_dispatch.h
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[10],tools/componentizer/indirect_calls/checked_dispatch_cases.c
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[11],tools/componentizer/indirect_calls/checked_dispatch_poc.cpp
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[12],tools/componentizer/indirect_calls/checked_lower.h
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[13],tools/componentizer/indirect_calls/native_function_catalog.cpp
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[14],tools/componentizer/indirect_calls/test_checked_dispatch.cpp
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[15],tools/componentizer/indirect_calls/test_checked_dispatch.py
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[16],tools/componentizer/indirect_calls/test_checked_dispatch_native.cpp
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,main_paths[17],tools/componentizer/static_calls/pass.cpp
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,correction_paths.length,4
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,correction_paths[0],docs/lessons/native-symbol-inventory-kind.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,correction_paths[1],docs/native-set.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,correction_paths[2],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,correction_paths[3],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,kernel_paths.length,4
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,kernel_paths[0],kernel/ebpfos/Makefile
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,kernel_paths[1],kernel/ebpfos/checked_dispatch.c
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,kernel_paths[2],kernel/ebpfos/checked_dispatch_types.h
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,kernel_paths[3],kernel/ebpfos/native_set.c
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,all_published,true
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,all_staged_bytes_match_commits,true
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,source_unchanged_by_correction,true
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,archive_sha256,d660df608d4b156599805a8ab29ddc9f115fe276b2550073481a1299f433508d
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,raw_retained,true
+sc-checked-dispatch-20261015/post-push-audit.json.gz,0,json,build_bytes_retired,39965683
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,repo,/workspaces/repository
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,commit,4244b4ce45587945c8ebe8c1b3ec434b6ac1fedc
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,parent,d54a718aedfc8d4626fc5a30d58d2024e6467f2d
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths.length,18
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[1],docs/lessons/btf-generator-debug-format-crash.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[2],docs/lessons/canonical-inputs-tmp.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[3],docs/lessons/indirect-callx.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[4],docs/lessons/test-snapshot-runtime-fixtures.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[5],docs/native-set.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[6],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[7],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[8],kernel
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[9],tools/componentizer/indirect_calls/checked_dispatch.h
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[10],tools/componentizer/indirect_calls/checked_dispatch_cases.c
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[11],tools/componentizer/indirect_calls/checked_dispatch_poc.cpp
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[12],tools/componentizer/indirect_calls/checked_lower.h
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[13],tools/componentizer/indirect_calls/native_function_catalog.cpp
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[14],tools/componentizer/indirect_calls/test_checked_dispatch.cpp
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[15],tools/componentizer/indirect_calls/test_checked_dispatch.py
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[16],tools/componentizer/indirect_calls/test_checked_dispatch_native.cpp
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,paths[17],tools/componentizer/static_calls/pass.cpp
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/static_calls/pass.cpp.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/static_calls/pass.cpp.oid,a21afb134e2f4799aef79c45b25c629c1fd21850
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/static_calls/pass.cpp.sha256,4d6405aa8c017eb019abeeee8ec8fac8bfb5df74eaf5a494b2590299bb323177
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch.h.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch.h.oid,534d1e36e69e6e4c758022658f2881372cd1ca43
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch.h.sha256,af716be79d041d5606908341b424c73641e56a99518e8ee2c23b25124cb9e729
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_lower.h.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_lower.h.oid,57e7eb029cd07ed287366cc029441563c89d573a
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_lower.h.sha256,acc1f1497c068c74b1369bbdd6264d4835e8b014f8fac485724b6df9837b5c48
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.oid,99d8d42d15a92226faa4db0dca7787b9e3ec7d61
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_poc.cpp.sha256,87a5767f1d40dae752dc092f7c8ca9ff5459d2e11c8c3cc51338679474359006
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/native_function_catalog.cpp.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/native_function_catalog.cpp.oid,8471f64fb149cbd0ee7c614043aa861ee512c516
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/native_function_catalog.cpp.sha256,d54ff26d7730f63fc89fb1a95d4cce294787f501fb9c418c3006607a3d1e7b3b
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.oid,05a61bbac2e2160d5a6e6ab1a0f7505b31348492
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.cpp.sha256,1d225a8d4ba97751493a176ff459f9b54cfa3fdb922dd52976f42e86679bc2ff
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch_native.cpp.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch_native.cpp.oid,192456d0f8fdd59d0b10b3d9c4169758ae3cdac3
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch_native.cpp.sha256,5b81b8778c205cf271991149b0992fca4ad17bcfa80c9f9b511d5118716fd73f
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_cases.c.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_cases.c.oid,4508a152eb03d540fb7b3674d1e98170d07b54f1
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/checked_dispatch_cases.c.sha256,7cc961d7076a47a14c48dd00efd2fbf07d9136f2e21b40f49af21af6259f82ef
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.py.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.py.oid,bf1c8b6a3992ebb2f76b99776b25e3585b5201aa
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.tools/componentizer/indirect_calls/test_checked_dispatch.py.sha256,a87c92e045288ee853a82d97f34d63a6e2f2f09f0c0107614b80e40b1ae76042
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.oid,92d558c4beba5cc990b68f53e598d729213500db
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.sha256,371e5ea6337dc445cad96861b74430d188ebb8999437cebaf4ee8bbceecdae58
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.oid,146b5415dd2d0d6016672b12b81163cce10e852e
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.sha256,a206e9a8b87c0e17d37613d5d08e6c7ee76c29d70bea8d9c494a3c9b153b13b7
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/indirect-callx.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/indirect-callx.md.oid,5daa7ba54d90d62de6ccd13d29a1f20042f1e3ff
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/indirect-callx.md.sha256,e976ce52ef84a0461f3a4516cce399f7bddef91c73c4d43205bf8509a50f4bab
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/btf-generator-debug-format-crash.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/btf-generator-debug-format-crash.md.oid,0fbb63038a6f7dd53f00f38de57102799c553061
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/btf-generator-debug-format-crash.md.sha256,69e00059ecf4364602926a2f9136831d524154aea6b488753e5224dae3ab88dd
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/test-snapshot-runtime-fixtures.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/test-snapshot-runtime-fixtures.md.oid,35418fd4e20a1f9f16f4d1012ab820df80d3647d
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/test-snapshot-runtime-fixtures.md.sha256,7bbb8521eaa5e1cac3253c428a7010fd62f9934096163940898f62f9a0b320e1
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/canonical-inputs-tmp.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/canonical-inputs-tmp.md.oid,ee909bc09b63e9e4b837fe6d859cbc434ccd624a
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/lessons/canonical-inputs-tmp.md.sha256,d22a627b81b975bdd1cf97c648d993bebc1eeef87c38d88898837d322d92b32c
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/native-set.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/native-set.md.oid,4ba89e68950be9f4e59b35636b5211c0ae818319
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/native-set.md.sha256,f55f465a0439b84d490e517ffc85661b5db96f9cceb61d4b1d446d5b56791f67
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/implementation.md.mode,100644
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/implementation.md.oid,0b499416ed382917e02beeaec42ae585de6cb02e
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.docs/implementation.md.sha256,a6e0b4e392830e1145572fc670659e1e554dbb36bed5aace3f1200f5e88f9a33
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.kernel.mode,160000
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,staged.kernel.oid,722893ac20eddd84b43d13c257e3a3443842816b
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,foreign_staged.length,0
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,foreign_index_preserved,true
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,attempts.length,1
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,attempts[0].parent,d54a718aedfc8d4626fc5a30d58d2024e6467f2d
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,attempts[0].commit,4244b4ce45587945c8ebe8c1b3ec434b6ac1fedc
+sc-checked-dispatch-20261015/parent-publication.json.gz,0,json,attempts[0].cas_rc,0
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,kernel,722893ac20eddd84b43d13c257e3a3443842816b
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,path,kernel/bpf/syscall.c
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,source_excerpt,"BPF_CALL_4(bpf_kallsyms_lookup_name, const char *, name, int, name_sz, int, flags, u64 *, res)
+{
+	*res = 0;
+	if (flags)
+		return -EINVAL;
+
+	if (name_sz <= 1 || name[name_sz - 1])
+		return -EINVAL;
+
+	if (!bpf_dump_raw_ok(current_cred()))
+		return -EPERM;
+
+	*res = kallsyms_lookup_name(name);
+	return *res ? 0 : -ENOENT;
+}
+
+static const struct bpf_func_proto bpf_kallsyms_lookup_name_proto = {
+	.func		= bpf_kallsyms_lookup_name,
+	.gpl_only	= false,
+	.ret_type	= RET_INTEGER,
+	.arg1_type	= ARG_PTR_TO_MEM | MEM_RDONLY,
+	.arg2_type	= ARG_CONST_SIZE_OR_ZERO,
+	.arg3_type	= ARG_ANYTHING,
+	.arg4_type	= ARG_PTR_TO_FIXED_SIZE_MEM | MEM_UNINIT | MEM_WRITE | MEM_ALIGNED,
+	.arg4_size	= sizeof(u64),
+};
+
+static const struct bpf_func_proto *
+syscall_prog_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+{
+	switch (func_id) {
+	case BPF_FUNC_sys_bpf:
+		return !bpf_token_capable(prog->aux->token, CAP_PERFMON)
+		       ? NULL : &bpf_sys_bpf_proto;
+	case BPF_FUNC_btf_find_by_name_kind:
+		return &bpf_btf_find_by_name_kind_proto;
+	case BPF_FUNC_sys_close:
+		return &bpf_sys_close_proto;
+	case BPF_FUNC_kallsyms_lookup_name:
+		return &bpf_kallsyms_lookup_name_proto;
+	default:
+		return tracing_prog_func_proto(func_id, prog);
+	}
+}
+
+"
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,initial_commit,4244b4ce45587945c8ebe8c1b3ec434b6ac1fedc
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,initial_claim_incorrect,true
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,implementation_changed,false
+sc-checked-dispatch-20261015/helper-audit-correction.json.gz,0,json,execution,false
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,branch,main
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,subject,SC: correct stock symbol-helper semantics comparison
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.docs/native-set.md.kind,replace_append
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.docs/native-set.md.old,"
+## Checked indirect calls (operator, 2026-10-15; PoC)
+
+The current class mechanism uses a typed L1 entry, checking a kernel function's
+BTF prototype and its native C ABI catalog before the call. The eight entries
+below are generated PoC exports, **not registered or admitted yet**. Pointer,
+context, size, reference and result checks remain with the ordinary importer
+and P's registration. Stronger declared native effects refuse; raw JIT/module
+addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md).
+
+| Generated entry | Choice / existing-interface comparison |
+|---|---|
+| `__ebpfos_checked_p193` | New typed dispatch; no stock arbitrary kernel-function call with this source prototype |
+| `__ebpfos_checked_p197` | Same mechanism; preserves the distinct source write prototype |
+| `__ebpfos_checked_p200` | Same mechanism; typed iterator-call prototype |
+| `__ebpfos_checked_p823` | Same mechanism; void callback prototype |
+| `__ebpfos_checked_p1659` | Same mechanism; integer callback prototype |
+| `__ebpfos_function_ref_autoremove_wake_function` | Typed original symbol reference; no stock named-function-address helper |
+| `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; emit in the original native module to retain private symbols |
+| `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism |
+
+Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
+program without returning; `bpf_get_func_ip` reports the current attachment's
+function. None implements these calls or named symbol references. Their
+configured definitions/comments were checked in `kernel/include/uapi/linux/bpf.h`.
+P supplies the real image/registration and published eBPF ABI entries; WK
+supplies class disappearance and closure counts. The full class is not yet removed.
+"
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.docs/native-set.md.new,"
+## Checked indirect calls (operator, 2026-10-15; PoC)
+
+The current class mechanism uses a typed L1 entry, checking a kernel function's
+BTF prototype and its native C ABI catalog before the call. The eight entries
+below are generated PoC exports, **not registered or admitted yet**. Pointer,
+context, size, reference and result checks remain with the ordinary importer
+and P's registration. Stronger declared native effects refuse; raw JIT/module
+addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md).
+
+| Generated entry | Choice / existing-interface comparison |
+|---|---|
+| `__ebpfos_checked_p193` | New typed dispatch; no stock arbitrary kernel-function call with this source prototype |
+| `__ebpfos_checked_p197` | Same mechanism; preserves the distinct source write prototype |
+| `__ebpfos_checked_p200` | Same mechanism; typed iterator-call prototype |
+| `__ebpfos_checked_p823` | Same mechanism; void callback prototype |
+| `__ebpfos_checked_p1659` | Same mechanism; integer callback prototype |
+| `__ebpfos_function_ref_autoremove_wake_function` | Typed linked symbol reference; stock lookup has credential/error semantics |
+| `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; name lookup cannot identify a private definition in general |
+| `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism; independent of current task credentials |
+
+Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
+program without returning; `bpf_get_func_ip` reports the current attachment's
+function. Stock `bpf_kallsyms_lookup_name` does perform name lookup, but can
+return `-EPERM` from current credentials and `-ENOENT`, and does not identify
+a particular private definition. It is not equivalent to an infallible linked
+C function reference in every task/context. The configured definitions in
+`kernel/include/uapi/linux/bpf.h` and `kernel/kernel/bpf/syscall.c` supply these
+return/error distinctions; no exact stock interface replaces these entries.
+P supplies the real image/registration and published eBPF ABI entries; WK
+supplies class disappearance and closure counts. The full class is not yet removed.
+"
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.docs/native-set.md.addition,
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.kind,append
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.addition,"
+The stock-helper comparison was corrected after the initial commit:
+`bpf_kallsyms_lookup_name` exists, but its current-credential failures and
+name lookup differ from an exact linked C function reference. No compiler
+change or new execution follows. Source excerpts are retained in
+`results/sc-checked-dispatch-20261015/helper-audit-correction.json.gz`.
+"
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.kind,append
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.addition,"helper_audit,stock lookup,,bpf_kallsyms_lookup_name,,,0,0,0,not equivalent to exact linked symbol,Current-credential EPERM; ENOENT; return-status/out-value ABI; name does not identify a particular private definition
+helper_audit,correction source,,kernel/kernel/bpf/syscall.c,,,0,0,0,source read only; no new execution,BPF_CALL_4 definition and syscall_prog_func_proto
+"
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.docs/lessons/native-symbol-inventory-kind.md.kind,append
+sc-checked-dispatch-20261015/helper-audit-correction-spec.json.gz,0,json,entries.docs/lessons/native-symbol-inventory-kind.md.addition,"
+The [October 15 dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+corrects an initial claim that stock lacks a named-address helper. The
+configured `bpf_kallsyms_lookup_name` exists, but returns `-EPERM` from current
+credentials or `-ENOENT` and selects by name, rather than identifying the
+particular linked C definition. Those semantics differ from a constant source
+function reference. The raw `helper-audit-correction.json.gz` retains the
+actual helper body/prototype; no new execution or admission is claimed.
+"
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,repo,/workspaces/repository
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,commit,e508ce7847047ff84850ea167971f28c19dcd9b5
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,parent,318601b98686262596aef5e6e99bcb58476ed50b
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,paths.length,4
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,paths[0],docs/lessons/native-symbol-inventory-kind.md
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,paths[1],docs/native-set.md
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.docs/native-set.md.mode,100644
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.docs/native-set.md.oid,cbc3968151099c70e93033b5d0818ef4cd3368ea
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.docs/native-set.md.sha256,f737ec6d8f0000ecbc221d8c76001e664f45ac99208d57fd72b860ca7cf0434b
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.mode,100644
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.oid,fe3b78993096bd9a632b6fd69692f400dc14a056
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md.sha256,08c7bfeed52c3ab603d1596e4c9009e1e3c6b61d4b20a44ebdc5a8b89663f165
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.mode,100644
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.oid,800b0b95a121a3a3c09ca22c8dca1a02460c4b9c
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.experiments/sc-static-calls/CHECKED-DISPATCH-20261015.csv.sha256,f936d09e49228e6f9a7c15eef241a35354adc0a7b0efc8300871f8cc7fa76579
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.docs/lessons/native-symbol-inventory-kind.md.mode,100644
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.docs/lessons/native-symbol-inventory-kind.md.oid,8cfba84aa8aa1fcc9d6032499c5a048580877028
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,staged.docs/lessons/native-symbol-inventory-kind.md.sha256,c283167ee747cdeffb84034ed22ee5b1e961b762e055934fce98616a88274305
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,foreign_staged.length,0
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,foreign_index_preserved,true
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,attempts.length,1
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,attempts[0].parent,318601b98686262596aef5e6e99bcb58476ed50b
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,attempts[0].commit,e508ce7847047ff84850ea167971f28c19dcd9b5
+sc-checked-dispatch-20261015/correction-publication.json.gz,0,json,attempts[0].cas_rc,0
+sc-checked-dispatch-20261015:artifact-counts,0,json,regular_files,10
+sc-checked-dispatch-20261015:artifact-counts,0,json,member_bytes,9342894
+sc-checked-dispatch-20261015:artifact-counts,0,json,extensions..gz,10

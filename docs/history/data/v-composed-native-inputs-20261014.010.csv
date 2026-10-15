@@ -1,0 +1,1014 @@
+member,line_in_preview,record,key,value
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3997,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3997,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3997,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3997,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,observation,text,case=3997 calls=3998 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,case,3997
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,calls,3998
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3998,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,observation,text,case=3998 calls=3999 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,case,3998
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,calls,3999
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,3999,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,observation,text,case=3999 calls=4000 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,case,3999
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,calls,4000
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4000,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,observation,text,case=4000 calls=4001 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,case,4000
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,calls,4001
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4001,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,observation,text,case=4001 calls=4002 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,case,4001
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,calls,4002
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4002,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,observation,text,case=4002 calls=4003 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,case,4002
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,calls,4003
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4003,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,observation,text,case=4003 calls=4004 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,case,4003
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,calls,4004
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4004,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,observation,text,case=4004 calls=4005 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,case,4004
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,calls,4005
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4005,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,observation,text,case=4005 calls=4006 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,case,4005
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,calls,4006
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4006,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,observation,text,case=4006 calls=4007 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,case,4006
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,calls,4007
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4007,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,observation,text,case=4007 calls=4008 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,case,4007
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,calls,4008
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4008,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,observation,text,case=4008 calls=4009 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,case,4008
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,calls,4009
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4009,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,observation,text,case=4009 calls=4010 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,case,4009
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,calls,4010
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4010,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,observation,text,case=4010 calls=4011 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,case,4010
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,calls,4011
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4011,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,observation,text,case=4011 calls=4012 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,case,4011
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,calls,4012
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4012,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,observation,text,case=4012 calls=4013 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,case,4012
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,calls,4013
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4013,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,observation,text,case=4013 calls=4014 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,case,4013
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,calls,4014
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4014,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,observation,text,case=4014 calls=4015 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,case,4014
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,calls,4015
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4015,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,observation,text,case=4015 calls=4016 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,case,4015
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,calls,4016
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4016,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,observation,text,case=4016 calls=4017 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,case,4016
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,calls,4017
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4017,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,observation,text,case=4017 calls=4018 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,case,4017
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,calls,4018
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4018,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,observation,text,case=4018 calls=4019 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,case,4018
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,calls,4019
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4019,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,observation,text,case=4019 calls=4020 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,case,4019
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,calls,4020
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4020,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,observation,text,case=4020 calls=4021 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,case,4020
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,calls,4021
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4021,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,observation,text,case=4021 calls=4022 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,case,4021
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,calls,4022
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4022,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,observation,text,case=4022 calls=4023 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,case,4022
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,calls,4023
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4023,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,observation,text,case=4023 calls=4024 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,case,4023
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,calls,4024
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4024,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,observation,text,case=4024 calls=4025 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,case,4024
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,calls,4025
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4025,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,observation,text,case=4025 calls=4026 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,case,4025
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,calls,4026
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4026,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,observation,text,case=4026 calls=4027 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,case,4026
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,calls,4027
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4027,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,observation,text,case=4027 calls=4028 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,case,4027
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,calls,4028
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4028,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,observation,text,case=4028 calls=4029 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,case,4028
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,calls,4029
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4029,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,observation,text,case=4029 calls=4030 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,case,4029
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,calls,4030
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4030,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,observation,text,case=4030 calls=4031 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,case,4030
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,calls,4031
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4031,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,observation,text,case=4031 calls=4032 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,case,4031
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,calls,4032
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4032,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,observation,text,case=4032 calls=4033 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,case,4032
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,calls,4033
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4033,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,observation,text,case=4033 calls=4034 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,case,4033
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,calls,4034
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4034,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,observation,text,case=4034 calls=4035 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,case,4034
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,calls,4035
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4035,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,observation,text,case=4035 calls=4036 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,case,4035
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,calls,4036
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4036,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,observation,text,case=4036 calls=4037 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,case,4036
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,calls,4037
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4037,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,observation,text,case=4037 calls=4038 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,case,4037
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,calls,4038
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4038,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,observation,text,case=4038 calls=4039 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,case,4038
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,calls,4039
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4039,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,observation,text,case=4039 calls=4040 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,case,4039
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,calls,4040
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4040,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,observation,text,case=4040 calls=4041 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,case,4040
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,calls,4041
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4041,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,observation,text,case=4041 calls=4042 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,case,4041
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,calls,4042
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4042,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,observation,text,case=4042 calls=4043 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,case,4042
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,calls,4043
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4043,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,observation,text,case=4043 calls=4044 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,case,4043
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,calls,4044
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4044,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,observation,text,case=4044 calls=4045 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,case,4044
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,calls,4045
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4045,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,observation,text,case=4045 calls=4046 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,case,4045
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,calls,4046
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4046,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,observation,text,case=4046 calls=4047 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,case,4046
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,calls,4047
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4047,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,observation,text,case=4047 calls=4048 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,case,4047
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,calls,4048
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4048,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,observation,text,case=4048 calls=4049 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,case,4048
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,calls,4049
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4049,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,observation,text,case=4049 calls=4050 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,case,4049
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,calls,4050
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4050,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,observation,text,case=4050 calls=4051 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,case,4050
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,calls,4051
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4051,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,observation,text,case=4051 calls=4052 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,case,4051
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,calls,4052
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4052,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,observation,text,case=4052 calls=4053 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,case,4052
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,calls,4053
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4053,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,observation,text,case=4053 calls=4054 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,case,4053
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,calls,4054
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4054,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,observation,text,case=4054 calls=4055 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,case,4054
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,calls,4055
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4055,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,observation,text,case=4055 calls=4056 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,case,4055
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,calls,4056
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4056,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,observation,text,case=4056 calls=4057 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,case,4056
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,calls,4057
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4057,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,observation,text,case=4057 calls=4058 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,case,4057
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,calls,4058
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4058,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,observation,text,case=4058 calls=4059 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,case,4058
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,calls,4059
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4059,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,observation,text,case=4059 calls=4060 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,case,4059
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,calls,4060
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4060,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,observation,text,case=4060 calls=4061 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,case,4060
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,calls,4061
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4061,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,observation,text,case=4061 calls=4062 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,case,4061
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,calls,4062
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4062,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,observation,text,case=4062 calls=4063 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,case,4062
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,calls,4063
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4063,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,observation,text,case=4063 calls=4064 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,case,4063
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,calls,4064
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4064,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,observation,text,case=4064 calls=4065 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,case,4064
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,calls,4065
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4065,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,observation,text,case=4065 calls=4066 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,case,4065
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,calls,4066
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4066,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,observation,text,case=4066 calls=4067 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,case,4066
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,calls,4067
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4067,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,observation,text,case=4067 calls=4068 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,case,4067
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,calls,4068
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4068,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,observation,text,case=4068 calls=4069 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,case,4068
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,calls,4069
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4069,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,observation,text,case=4069 calls=4070 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,case,4069
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,calls,4070
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4070,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,observation,text,case=4070 calls=4071 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,case,4070
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,calls,4071
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4071,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,observation,text,case=4071 calls=4072 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,case,4071
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,calls,4072
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4072,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,observation,text,case=4072 calls=4073 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,case,4072
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,calls,4073
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4073,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,observation,text,case=4073 calls=4074 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,case,4073
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,calls,4074
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4074,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,observation,text,case=4074 calls=4075 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,case,4074
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,calls,4075
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4075,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,observation,text,case=4075 calls=4076 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,case,4075
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,calls,4076
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4076,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,observation,text,case=4076 calls=4077 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,case,4076
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,calls,4077
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4077,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,observation,text,case=4077 calls=4078 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,case,4077
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,calls,4078
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4078,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,observation,text,case=4078 calls=4079 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,case,4078
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,calls,4079
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4079,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,observation,text,case=4079 calls=4080 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,case,4079
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,calls,4080
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4080,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,observation,text,case=4080 calls=4081 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,case,4080
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,calls,4081
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4081,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,observation,text,case=4081 calls=4082 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,case,4081
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,calls,4082
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4082,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,observation,text,case=4082 calls=4083 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,case,4082
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,calls,4083
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4083,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,observation,text,case=4083 calls=4084 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,case,4083
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,calls,4084
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4084,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,observation,text,case=4084 calls=4085 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,case,4084
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,calls,4085
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4085,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,observation,text,case=4085 calls=4086 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,case,4085
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,calls,4086
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4086,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,observation,text,case=4086 calls=4087 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,case,4086
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,calls,4087
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4087,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,observation,text,case=4087 calls=4088 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,case,4087
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,calls,4088
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4088,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,observation,text,case=4088 calls=4089 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,case,4088
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,calls,4089
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4089,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,observation,text,case=4089 calls=4090 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,case,4089
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,calls,4090
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4090,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,observation,text,case=4090 calls=4091 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,case,4090
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,calls,4091
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4091,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,observation,text,case=4091 calls=4092 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,case,4091
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,calls,4092
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4092,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,observation,text,case=4092 calls=4093 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,case,4092
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,calls,4093
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4093,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,observation,text,case=4093 calls=4094 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,case,4093
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,calls,4094
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4094,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,observation,text,case=4094 calls=4095 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,case,4094
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,calls,4095
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4095,field,equal,1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,observation,text,case=4095 calls=4096 ino=10 expected_ino=10 mode=33261 expected_mode=33261 missing=0 equal=1
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,case,4095
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,calls,4096
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,expected_ino,10
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,expected_mode,33261
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,missing,0
+v-composed-native-inputs-20261014/differential/bpf-execution.txt.gz,4096,field,equal,1
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv.length,24
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[0],clang++-18
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[1],-O0
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[2],-I/usr/lib/llvm-18/include
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[3],-std=c++17
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[4],-fno-exceptions
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[5],-funwind-tables
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[6],-D_GNU_SOURCE
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[7],-D__STDC_CONSTANT_MACROS
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[8],-D__STDC_FORMAT_MACROS
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[9],-D__STDC_LIMIT_MACROS
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[10],-L/usr/lib/llvm-18/lib
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[11],-lLLVM-18
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[12],-std=c++17
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[13],-I/workspaces/repository/kernel/tools/lib
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[14],-I/workspaces/repository/kernel/tools/include/uapi
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[15],-I/workspaces/repository/tools/componentizer/idioms
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[16],-I/workspaces/repository/.build/v-composed-native-inputs-20261014/source
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[17],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/field-observer.cpp
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[18],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[19],-lelf
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[20],-lz
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[21],-lzstd
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[22],-o
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,argv[23],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/generator
+v-composed-native-inputs-20261014/differential/generator-build.json.gz,0,json,rc,0
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv.length,9
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[0],clang-18
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[1],-O2
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[2],-I/workspaces/repository/kernel/tools/lib
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[3],-I/workspaces/repository/kernel/tools/include/uapi
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[4],-I/workspaces/repository/tools/componentizer/idioms
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[5],-c
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[6],/workspaces/repository/tools/componentizer/idioms/field_authority_load.c
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[7],-o
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,argv[8],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/field_authority_load.o
+v-composed-native-inputs-20261014/differential/build-field_authority_load.json.gz,0,json,rc,0
+v-composed-native-inputs-20261014/differential/generate.json.gz,0,json,argv.length,2
+v-composed-native-inputs-20261014/differential/generate.json.gz,0,json,argv[0],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/generator
+v-composed-native-inputs-20261014/differential/generate.json.gz,0,json,argv[1],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/vmlinux
+v-composed-native-inputs-20261014/differential/generate.json.gz,0,json,rc,0
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv.length,15
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[0],clang++-18
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[1],-O2
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[2],-static
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[3],-I/workspaces/repository/kernel/tools/lib
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[4],-I/workspaces/repository/kernel/tools/include/uapi
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[5],-I/workspaces/repository/tools/componentizer/idioms
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[6],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/observe-execute.cpp
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[7],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/field_authority.o
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[8],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/field_authority_load.o
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[10],-lelf
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[11],-lz
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[12],-lzstd
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[13],-o
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,argv[14],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/execute-bpf
+v-composed-native-inputs-20261014/differential/bpf-build.json.gz,0,json,rc,0
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv.length,10
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[0],clang-18
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[1],-O2
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[2],-g
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[3],-target
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[4],bpf
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[5],-mcpu=v3
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[6],-c
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[7],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/observer.c
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[8],-o
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,argv[9],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/observer.o
+v-composed-native-inputs-20261014/differential/bpf-compile.json.gz,0,json,rc,0
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv.length,16
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[1],-enable-kvm
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[2],-cpu
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[3],host
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[4],-smp
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[5],4
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[6],-m
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[7],1024
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[8],-kernel
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[10],-initrd
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/guests/composed-field-native-initramfs.gz
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[12],-append
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[14],-nographic
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,argv[15],-no-reboot
+v-composed-native-inputs-20261014/differential/composed-field-native-command.json.gz,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv.length,7
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[0],clang++-18
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[1],-O2
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[2],-static
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[3],-DNATIVE
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[4],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/observe-execute.cpp
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[5],-o
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,argv[6],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/execute-native
+v-composed-native-inputs-20261014/differential/native-build.json.gz,0,json,rc,0
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv.length,16
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[2],-cpu
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[3],host
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[4],-smp
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[5],4
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[6],-m
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[7],1024
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[8],-kernel
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[10],-initrd
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/v-composed-native-inputs-20261014/differential/guests/composed-field-bpf-initramfs.gz
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[12],-append
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[14],-nographic
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,argv[15],-no-reboot
+v-composed-native-inputs-20261014/differential/composed-field-bpf-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+v-composed-native-inputs-20261014:artifact-counts,0,json,regular_files,177
+v-composed-native-inputs-20261014:artifact-counts,0,json,member_bytes,242718857
+v-composed-native-inputs-20261014:artifact-counts,0,json,extensions..gz,177

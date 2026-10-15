@@ -1,0 +1,57 @@
+member,line_in_preview,record,key,value
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,argv.length,4
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,argv[0],git
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,argv[1],push
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,argv[2],origin
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,argv[3],main
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,rc,0
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,stdout,
+sc-cyclic-null-spans-20261015/push-receipt.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   bd2031a34..8ab67c2ba  main -> main
+"
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,commit,8ab67c2ba3b16bfe773dc5c7806eb4a8347868c9
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,published_on_origin_main,true
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,committed_paths_match_archive,true
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,csv_bytes,414298
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,compressed_evidence_bytes,14627939
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,build_removed,.build/sc-effect-causes-20261015
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,build_bytes_removed,77962821
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,remaining_own_build_roots.length,0
+sc-cyclic-null-spans-20261015/post-push-audit.json.gz,0,json,owned_git_status," M docs/implementation.md
+"
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,archive_bytes,14627939
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,archive_sha256,321f864f71ede9a0703a114b0bfc1e9a9a6845972dd931617f2ee2f11fd614b9
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,key_csv_bytes,414298
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,key_csv_sha256,78364b9942c9d90780ca72907f80e6f03c7aa6b63f517a2caccc2fc5ffdeea75
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,compiler_base,381499ce4b2a0bac97f2a791b2bdbe527fd08fcd
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths.length,6
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths[0],docs/implementation.md
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths[1],docs/lessons/pointer-type-recovery-cycles.md
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths[2],experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.csv
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths[3],experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths[4],tools/componentizer/static_calls/indirect_calls.h
+sc-cyclic-null-spans-20261015/artifact-receipt.json,0,json,paths[5],tools/componentizer/static_calls/test_object_types.cpp
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,commit,8ab67c2ba3b16bfe773dc5c7806eb4a8347868c9
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,prior_head,bd2031a346b9c95674bfd08d5453c10d640a2ce7
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths.length,6
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths[0],docs/implementation.md
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths[1],docs/lessons/pointer-type-recovery-cycles.md
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths[2],experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.csv
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths[3],experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths[4],tools/componentizer/static_calls/indirect_calls.h
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,paths[5],tools/componentizer/static_calls/test_object_types.cpp
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/indirect_calls.h,f4c64161556d2c1d95a6acb04fab91b2413e062290fe567221326d02006bafa1
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,content_sha256.tools/componentizer/static_calls/test_object_types.cpp,2a0290ca5a36f8a38bcf824fd65fc8e0d4cc142f349357adcdd18dd2a9fee8e9
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md,e429c7fb746a7dcd0d086907690942320a8d0b42fa6876e4c9fe315af85418c4
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,content_sha256.experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.csv,78364b9942c9d90780ca72907f80e6f03c7aa6b63f517a2caccc2fc5ffdeea75
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,content_sha256.docs/lessons/pointer-type-recovery-cycles.md,04205953a310e15d86f1d2fa00a2ff1298f76f5df6bd580a73ca9c11545930a4
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,content_sha256.docs/implementation.md,46bb916c320435d67ddbb8175bcbc1337318e039deb70c6c904f34ea31a9975b
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,foreign_staged_paths_preserved.length,0
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,foreign_index_entries_equal,true
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,foreign_worktree_document_preserved,true
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,method,temporary commit index; shared lock; explicit cacheinfo paths; final index retains all foreign entries
+sc-cyclic-null-spans-20261015/parent-publication.json.gz,0,json,kernel_gitlink,afcb9745d94aecc2c106f8908342d2ff27172d3b
+sc-cyclic-null-spans-20261015:artifact-counts,0,json,regular_files,6
+sc-cyclic-null-spans-20261015:artifact-counts,0,json,member_bytes,14679821
+sc-cyclic-null-spans-20261015:artifact-counts,0,json,extensions..gz,5
+sc-cyclic-null-spans-20261015:artifact-counts,0,json,extensions..json,1

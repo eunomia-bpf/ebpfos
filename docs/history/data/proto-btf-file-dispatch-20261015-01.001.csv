@@ -1,0 +1,30 @@
+member,line_in_preview,record,key,value
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"", ""M=/workspaces/repository/results/proto-btf-file-dispatch-20261015-01/work/module"", ""modules"", ""-j2""], ""rc"": 2}"
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,1,json_log_field,rc,2
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,1,field,O,"/workspaces/repository/.build/kvm-test-kernel-x86_64"","
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,1,field,M,"/workspaces/repository/results/proto-btf-file-dispatch-20261015-01/work/module"","
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,7,observation,text,probe.c:14:75: error: ‘lookup_address’ redeclared as different kind of symbol
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,21,observation,text,/workspaces/repository/kernel/include/linux/module.h:132:49: error: redefinition of ‘__inittest’
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,36,observation,text,/workspaces/repository/kernel/include/linux/module.h:134:13: error: redefinition of ‘init_module’
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,52,observation,text,probe.c:20:259: error: control reaches end of non-void function [-Werror=return-type]
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,52,field,Werror,return-type]
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,56,observation,text,probe.c:14:75: error: ‘lookup_address’ defined but not used [-Werror=unused-variable]
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,56,field,Werror,unused-variable]
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,60,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,61,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,62,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-01/module-build.log.gz,63,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-01/failure.log.gz,8,observation,text,"RuntimeError: module-build: of ‘lookup_address’ with type ‘pte_t *(long unsigned int,  unsigned int *)’"
+proto-btf-file-dispatch-20261015-01/failure.log.gz,11,observation,text,/workspaces/repository/kernel/include/linux/module.h:132:49: error: redefinition of ‘__inittest’
+proto-btf-file-dispatch-20261015-01/failure.log.gz,26,observation,text,/workspaces/repository/kernel/include/linux/module.h:134:13: error: redefinition of ‘init_module’
+proto-btf-file-dispatch-20261015-01/failure.log.gz,42,observation,text,probe.c:20:259: error: control reaches end of non-void function [-Werror=return-type]
+proto-btf-file-dispatch-20261015-01/failure.log.gz,42,field,Werror,return-type]
+proto-btf-file-dispatch-20261015-01/failure.log.gz,46,observation,text,probe.c:14:75: error: ‘lookup_address’ defined but not used [-Werror=unused-variable]
+proto-btf-file-dispatch-20261015-01/failure.log.gz,46,field,Werror,unused-variable]
+proto-btf-file-dispatch-20261015-01/failure.log.gz,50,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+proto-btf-file-dispatch-20261015-01/failure.log.gz,51,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+proto-btf-file-dispatch-20261015-01/failure.log.gz,52,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-01/failure.log.gz,53,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+proto-btf-file-dispatch-20261015-01:artifact-counts,0,json,regular_files,9
+proto-btf-file-dispatch-20261015-01:artifact-counts,0,json,member_bytes,10104
+proto-btf-file-dispatch-20261015-01:artifact-counts,0,json,extensions..gz,9

@@ -1,0 +1,1564 @@
+member,line_in_preview,record,key,value
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].function,insert_pages
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].native_body,insert_pages
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi_insert_pages
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].physical_arguments,5
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].scalar_record_registers,true
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].source_arguments,5
+p-native-record-packets-20261014/memory-export.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/memory-export.json.gz,0,json,exported,1
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order.length,9
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[0],8
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[1],0
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[2],1
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[3],2
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[4],3
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[5],4
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[6],5
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[7],6
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].argument_order[8],7
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].function,record_packet_original
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].native_body,__ebpfos_native_abi_record_packet_original
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_packet___ebpfos_native_abi_record_packet_original
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,entries[0].tail_words,5
+p-native-record-packets-20261014/retained-family-packet.json.gz,0,json,exported,1
+p-native-record-packets-20261014/mmap-export.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/mmap-export.json.gz,0,json,entries[0].function,do_brk_flags
+p-native-record-packets-20261014/mmap-export.json.gz,0,json,entries[0].reason,no native body in member
+p-native-record-packets-20261014/mmap-export.json.gz,0,json,entries[0].status,refused
+p-native-record-packets-20261014/mmap-export.json.gz,0,json,exported,0
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].function,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].native_body,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].physical_arguments,9
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].scalar_record_registers,true
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].source_arguments,9
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/vmalloc-export.json.gz,0,json,exported,1
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,.length,6
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,[0],/tmp/p-native-constant-formals-20261014/units
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,[1],--input
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,[2],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,[3],--out
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,[4],/tmp/p-native-record-packets-20261014/units
+p-native-record-packets-20261014/source-extraction-command.json.gz,0,json,[5],"--select-function=__kvmalloc_node_noprof,__vmalloc_node_noprof,mmap_action_complete"
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,pushed_commit,01646ed56b66fb35984a22866524fa8d24351efa
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,build_bytes_before,554897716
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,build_bytes_after,197456864
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,build_bytes_retired,357440852
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,files_retired,49
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,preserved_files.image/vmlinux,d32b2c1d740a6d636347048f43433b8a61479581b947b5ecdb0d6cb33f45c46f
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,preserved_files.image/arch/x86/boot/bzImage,ed9f030b3091c2f9b92cca1e6e2e633aabd077cd02a1b765acf3da054a825e30
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,preserved_files.image/vmlinux.o,f430c9da6dcac6521b1cbe95909feb708d1b5e256061416927c26bccc6ef71be
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,preserved_files.image/kernel/ebpfos/native_inline.o,3fb1a81490950350db81c0664cf3315716b4e1c77b9a975fc46433c1a645351b
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,symlinks_preserved,true
+p-native-record-packets-20261014/build-retirement.json.gz,0,json,raw_deleted,false
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order.length,9
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[0],8
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[1],0
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[2],1
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[3],2
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[4],3
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[5],4
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[6],5
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[7],6
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].argument_order[8],7
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].function,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].native_body,__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,entries[0].tail_words,5
+p-native-record-packets-20261014/retained-vmalloc-packet.json.gz,0,json,exported,1
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order.length,9
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[0],8
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[1],0
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[2],1
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[3],2
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[4],3
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[5],4
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[6],5
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[7],6
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].argument_order[8],7
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].function,record_packet_original
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].native_body,__ebpfos_native_abi_record_packet_original
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_packet___ebpfos_native_abi_record_packet_original
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,entries[0].tail_words,5
+p-native-record-packets-20261014/family-packet-export.json.gz,0,json,exported,1
+p-native-record-packets-20261014/registry-and-record-packets.guest.json.gz,0,json,complete,true
+p-native-record-packets-20261014/registry-and-record-packets.guest.json.gz,0,json,returncode,0
+p-native-record-packets-20261014/registry-and-record-packets.guest.json.gz,0,json,elapsed_seconds,9.043265827000141
+p-native-record-packets-20261014/registry-and-record-packets.guest.json.gz,0,json,host_reclaimed,true
+p-native-record-packets-20261014/registry-and-record-packets.guest.json.gz,0,json,source_admission_claim,false
+p-native-record-packets-20261014/publication-local.json.gz,0,json,commit,01646ed56b66fb35984a22866524fa8d24351efa
+p-native-record-packets-20261014/publication-local.json.gz,0,json,parent,ff19f808f4e93f95398d080b6f7bf74ca1ebb47a
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs.length,12
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[0],experiments/p-asm-files/native-record-packets-20261014.md
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[1],experiments/p-asm-files/native-record-packets-20261014-callers.csv
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[2],experiments/p-asm-files/native-record-packets-20261014-interfaces.csv
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[3],experiments/p-asm-files/native-record-packets-20261014-counts.csv
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[4],experiments/p-asm-files/native-record-packets-20261014-registrations.csv
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[5],experiments/p-asm-files/native-record-packets-20261014-prototypes.csv
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[6],experiments/p-asm-files/native-record-packets-20261014.def
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[7],experiments/p-asm-files/native-record-packets-20261014-capture.def
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[8],tools/componentizer/native_set/export_body_abi.cpp
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[9],tools/componentizer/native_set/test_record_packets.py
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[10],experiments/p-asm-files/STATUS.md
+p-native-record-packets-20261014/publication-local.json.gz,0,json,pathspecs[11],docs/lessons/bpf-call-abi.md
+p-native-record-packets-20261014/publication-local.json.gz,0,json,foreign_work_preserved,true
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order.length,9
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[0],8
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[1],0
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[2],1
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[3],2
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[4],3
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[5],4
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[6],5
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[7],6
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].argument_order[8],7
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].function,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].native_body,__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,entries[0].tail_words,5
+p-native-record-packets-20261014/vmalloc-packet-export.json.gz,0,json,exported,1
+p-native-record-packets-20261014/machine-symbols.log.gz,190,observation,text,00000000000006a8 d TRACE_SYSTEM_MR_MEMORY_FAILURE
+p-native-record-packets-20261014/machine-symbols.log.gz,214,observation,text,0000000000000790 d TRACE_SYSTEM_THERMAL_TRIP_PASSIVE
+p-native-record-packets-20261014/machine-symbols.log.gz,231,observation,text,00000000000001f0 d TRACE_SYSTEM_XDP_PASS
+p-native-record-packets-20261014/machine-symbols.log.gz,319,observation,text,00000000000000f0 d TRACE_SYSTEM____GFP_NOFAIL_BIT
+p-native-record-packets-20261014/machine-symbols.log.gz,320,observation,text,0000000000000298 d TRACE_SYSTEM____GFP_NOFAIL_BIT.12715
+p-native-record-packets-20261014/machine-symbols.log.gz,321,observation,text,00000000000003a0 d TRACE_SYSTEM____GFP_NOFAIL_BIT.13048
+p-native-record-packets-20261014/machine-symbols.log.gz,322,observation,text,00000000000004c8 d TRACE_SYSTEM____GFP_NOFAIL_BIT.13550
+p-native-record-packets-20261014/machine-symbols.log.gz,323,observation,text,00000000000005d0 d TRACE_SYSTEM____GFP_NOFAIL_BIT.13768
+p-native-record-packets-20261014/machine-symbols.log.gz,344,observation,text,00000000000000e8 d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT
+p-native-record-packets-20261014/machine-symbols.log.gz,345,observation,text,0000000000000290 d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12720
+p-native-record-packets-20261014/machine-symbols.log.gz,346,observation,text,0000000000000398 d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.13053
+p-native-record-packets-20261014/machine-symbols.log.gz,347,observation,text,00000000000004c0 d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.13555
+p-native-record-packets-20261014/machine-symbols.log.gz,348,observation,text,00000000000005c8 d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.13773
+p-native-record-packets-20261014/machine-symbols.log.gz,633,observation,text,0000000000003b6c r __BTF_ID__func____SCT__tp_func_percpu_alloc_percpu_fail__21031908
+p-native-record-packets-20261014/machine-symbols.log.gz,784,observation,text,000000000000417c r __BTF_ID__func____bpf_trace_bpf_xdp_link_attach_failed__22972194
+p-native-record-packets-20261014/machine-symbols.log.gz,874,observation,text,000000000000444c r __BTF_ID__func____bpf_trace_mm_vmscan_kswapd_reclaim_fail__23872284
+p-native-record-packets-20261014/machine-symbols.log.gz,904,observation,text,000000000000453c r __BTF_ID__func____bpf_trace_percpu_alloc_percpu_fail__24172314
+p-native-record-packets-20261014/machine-symbols.log.gz,1044,observation,text,00000000000048ec r __BTF_ID__func____dev_probe_failed__25352432
+p-native-record-packets-20261014/machine-symbols.log.gz,1127,observation,text,0000000000001c3c r __BTF_ID__func____do_trace_percpu_alloc_percpu_fail__1105812
+p-native-record-packets-20261014/machine-symbols.log.gz,1204,observation,text,0000000000001d6c r __BTF_ID__func____do_trace_x86_fpu_xstate_check_failed__1143850
+p-native-record-packets-20261014/machine-symbols.log.gz,1270,observation,text,000000000000b54c r __BTF_ID__func____ebpfos_native_result_current_time__60035968
+p-native-record-packets-20261014/machine-symbols.log.gz,1271,observation,text,000000000000b554 r __BTF_ID__func____ebpfos_native_result_inode_set_ctime_current__60045969
+p-native-record-packets-20261014/machine-symbols.log.gz,1272,observation,text,000000000000c93c r __BTF_ID__func____ebpfos_native_result_inode_set_ctime_to_ts__4111
+p-native-record-packets-20261014/machine-symbols.log.gz,1699,observation,text,00000000000050e4 r __BTF_ID__func____traceiter_percpu_alloc_percpu_fail__27902687
+p-native-record-packets-20261014/machine-symbols.log.gz,1899,observation,text,000000000000544c r __BTF_ID__func__acpi_ds_delete_result_if_not_used__28992796
+p-native-record-packets-20261014/machine-symbols.log.gz,1930,observation,text,0000000000005544 r __BTF_ID__func__acpi_ds_is_result_used__29302827
+p-native-record-packets-20261014/machine-symbols.log.gz,1950,observation,text,00000000000055e4 r __BTF_ID__func__acpi_ds_result_pop__29502847
+p-native-record-packets-20261014/machine-symbols.log.gz,1951,observation,text,00000000000055ec r __BTF_ID__func__acpi_ds_result_push__29512848
+p-native-record-packets-20261014/machine-symbols.log.gz,3249,observation,text,00000000000069bc r __BTF_ID__func__cpu_show_spec_store_bypass__35853482
+p-native-record-packets-20261014/machine-symbols.log.gz,4119,observation,text,000000000000b074 r __BTF_ID__func__input_pass_values__58485745
+p-native-record-packets-20261014/machine-symbols.log.gz,4847,observation,text,00000000000085bc r __BTF_ID__func__perf_trace_bpf_xdp_link_attach_failed__44814378
+p-native-record-packets-20261014/machine-symbols.log.gz,4943,observation,text,00000000000088bc r __BTF_ID__func__perf_trace_mm_vmscan_kswapd_reclaim_fail__45774474
+p-native-record-packets-20261014/machine-symbols.log.gz,4967,observation,text,000000000000897c r __BTF_ID__func__perf_trace_percpu_alloc_percpu_fail__46014498
+p-native-record-packets-20261014/machine-symbols.log.gz,5846,observation,text,0000000000009bac r __BTF_ID__func__speculative_store_bypass_ht_init__51835080
+p-native-record-packets-20261014/machine-symbols.log.gz,6065,observation,text,000000000000a0cc r __BTF_ID__func__trace_event_raw_event_bpf_xdp_link_attach_failed__53475244
+p-native-record-packets-20261014/machine-symbols.log.gz,6155,observation,text,000000000000a39c r __BTF_ID__func__trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail__54375334
+p-native-record-packets-20261014/machine-symbols.log.gz,6179,observation,text,000000000000a45c r __BTF_ID__func__trace_event_raw_event_percpu_alloc_percpu_fail__54615358
+p-native-record-packets-20261014/machine-symbols.log.gz,7097,observation,text,0000000000000000 D __SCK__tp_func_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,7216,observation,text,0000000000000000 D __SCK__tp_func_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,7252,observation,text,0000000000000000 D __SCK__tp_func_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,7387,observation,text,0000000000000000 D __SCK__tp_func_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,7471,observation,text,0000000000000850 T __SCT__tp_func_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,7590,observation,text,0000000000000970 T __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,7626,observation,text,0000000000000990 T __SCT__tp_func_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,7761,observation,text,0000000000000050 T __SCT__tp_func_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,7860,observation,text,0000000000055040 d __TRACE_SYSTEM_MR_MEMORY_FAILURE
+p-native-record-packets-20261014/machine-symbols.log.gz,7884,observation,text,000000000005c208 d __TRACE_SYSTEM_THERMAL_TRIP_PASSIVE
+p-native-record-packets-20261014/machine-symbols.log.gz,7901,observation,text,00000000000540d8 d __TRACE_SYSTEM_XDP_PASS
+p-native-record-packets-20261014/machine-symbols.log.gz,7989,observation,text,0000000000050be8 d __TRACE_SYSTEM____GFP_NOFAIL_BIT
+p-native-record-packets-20261014/machine-symbols.log.gz,7990,observation,text,00000000000542d0 d __TRACE_SYSTEM____GFP_NOFAIL_BIT.12748
+p-native-record-packets-20261014/machine-symbols.log.gz,7991,observation,text,00000000000545e8 d __TRACE_SYSTEM____GFP_NOFAIL_BIT.13081
+p-native-record-packets-20261014/machine-symbols.log.gz,7992,observation,text,0000000000054a50 d __TRACE_SYSTEM____GFP_NOFAIL_BIT.13583
+p-native-record-packets-20261014/machine-symbols.log.gz,7993,observation,text,0000000000054db8 d __TRACE_SYSTEM____GFP_NOFAIL_BIT.13801
+p-native-record-packets-20261014/machine-symbols.log.gz,8014,observation,text,0000000000050bd0 d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT
+p-native-record-packets-20261014/machine-symbols.log.gz,8015,observation,text,00000000000542b8 d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12753
+p-native-record-packets-20261014/machine-symbols.log.gz,8016,observation,text,00000000000545d0 d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.13086
+p-native-record-packets-20261014/machine-symbols.log.gz,8017,observation,text,0000000000054a38 d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.13588
+p-native-record-packets-20261014/machine-symbols.log.gz,8018,observation,text,0000000000054da0 d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.13806
+p-native-record-packets-20261014/machine-symbols.log.gz,9057,observation,text,0000000000007b38 d __UNIQUE_ID_addressable_acpi_evaluation_failure_warn_201
+p-native-record-packets-20261014/machine-symbols.log.gz,9155,observation,text,0000000000008320 d __UNIQUE_ID_addressable_acpi_passive_trip_temp_189
+p-native-record-packets-20261014/machine-symbols.log.gz,10459,observation,text,0000000000006118 d __UNIQUE_ID_addressable_iget_failed_295
+p-native-record-packets-20261014/machine-symbols.log.gz,11565,observation,text,0000000000004408 d __UNIQUE_ID_addressable_rcu_check_boost_fail_789
+p-native-record-packets-20261014/machine-symbols.log.gz,12218,observation,text,0000000000008340 d __UNIQUE_ID_addressable_thermal_acpi_passive_trip_temp_193
+p-native-record-packets-20261014/machine-symbols.log.gz,13346,observation,text,0000000000000000 t __bpf_trace_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,13436,observation,text,0000000000000000 t __bpf_trace_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,13466,observation,text,0000000000000000 t __bpf_trace_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,13538,observation,text,00000000000019e0 d __bpf_trace_tp_map_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,13657,observation,text,0000000000001e60 d __bpf_trace_tp_map_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,13693,observation,text,0000000000001ee0 d __bpf_trace_tp_map_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,13827,observation,text,0000000000000120 d __bpf_trace_tp_map_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,14002,observation,text,0000000000000000 t __dev_probe_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,14447,observation,text,0000000000000000 t __do_trace_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,14448,observation,text,0000000000005838 d __do_trace_mm_vmscan_kswapd_reclaim_fail.__UNIQUE_ID_addressable___SCK__tp_func_mm_vmscan_kswapd_reclaim_fail_566
+p-native-record-packets-20261014/machine-symbols.log.gz,14449,observation,text,0000000000001b80 r __do_trace_mm_vmscan_kswapd_reclaim_fail.__trace_check_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,14533,observation,text,0000000000000000 t __do_trace_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,14534,observation,text,00000000000059a8 d __do_trace_percpu_alloc_percpu_fail.__UNIQUE_ID_addressable___SCK__tp_func_percpu_alloc_percpu_fail_409
+p-native-record-packets-20261014/machine-symbols.log.gz,14535,observation,text,0000000000001c40 r __do_trace_percpu_alloc_percpu_fail.__trace_check_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,14927,observation,text,0000000000000000 t __do_trace_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,14928,observation,text,0000000000002cf8 d __do_trace_x86_fpu_xstate_check_failed.__UNIQUE_ID_addressable___SCK__tp_func_x86_fpu_xstate_check_failed_431
+p-native-record-packets-20261014/machine-symbols.log.gz,14929,observation,text,0000000000000d00 r __do_trace_x86_fpu_xstate_check_failed.__trace_check_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,15014,observation,text,0000000000000000 T __ebpfos_native_result_current_time
+p-native-record-packets-20261014/machine-symbols.log.gz,15015,observation,text,0000000000000000 T __ebpfos_native_result_inode_set_ctime_current
+p-native-record-packets-20261014/machine-symbols.log.gz,15016,observation,text,00000000000056d4 T __ebpfos_native_result_inode_set_ctime_to_ts
+p-native-record-packets-20261014/machine-symbols.log.gz,15135,observation,text,0000000000000668 d __event_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,15264,observation,text,0000000000000788 d __event_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,15297,observation,text,00000000000007a8 d __event_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,15422,observation,text,0000000000000048 d __event_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,16168,observation,text,000000000000cf60 r __export_symbol_acpi_evaluation_failure_warn
+p-native-record-packets-20261014/machine-symbols.log.gz,16266,observation,text,000000000000ded0 r __export_symbol_acpi_passive_trip_temp
+p-native-record-packets-20261014/machine-symbols.log.gz,17573,observation,text,0000000000009e88 r __export_symbol_iget_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,18686,observation,text,0000000000006f70 r __export_symbol_rcu_check_boost_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,19341,observation,text,000000000000df40 r __export_symbol_thermal_acpi_passive_trip_temp
+p-native-record-packets-20261014/machine-symbols.log.gz,21307,observation,text,0000000000000000 T __probestub_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,21426,observation,text,0000000000000000 T __probestub_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,21462,observation,text,0000000000000000 T __probestub_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,21597,observation,text,0000000000000000 T __probestub_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,22315,observation,text,0000000000001320 r __tpstrtab_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,22434,observation,text,0000000000001770 r __tpstrtab_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,22470,observation,text,00000000000017f0 r __tpstrtab_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,22605,observation,text,00000000000000e0 r __tpstrtab_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,22691,observation,text,0000000000000000 T __traceiter_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,22810,observation,text,0000000000000000 T __traceiter_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,22846,observation,text,0000000000000000 T __traceiter_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,22981,observation,text,0000000000000000 T __traceiter_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,23001,observation,text,00000000000030c0 D __tracepoint_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,23146,observation,text,00000000000039c0 D __tracepoint_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,23182,observation,text,0000000000003b40 D __tracepoint_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,23317,observation,text,00000000000010c0 D __tracepoint_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,24454,observation,text,0000000000000000 T acpi_ds_delete_result_if_not_used
+p-native-record-packets-20261014/machine-symbols.log.gz,24487,observation,text,0000000000000000 T acpi_ds_is_result_used
+p-native-record-packets-20261014/machine-symbols.log.gz,24507,observation,text,0000000000000000 T acpi_ds_result_pop
+p-native-record-packets-20261014/machine-symbols.log.gz,24508,observation,text,0000000000000000 T acpi_ds_result_push
+p-native-record-packets-20261014/machine-symbols.log.gz,24640,observation,text,0000000000000000 T acpi_evaluation_failure_warn
+p-native-record-packets-20261014/machine-symbols.log.gz,25439,observation,text,0000000000000000 T acpi_passive_trip_temp
+p-native-record-packets-20261014/machine-symbols.log.gz,26287,observation,text,0000000000000000 t alps_passthrough_mode_v2
+p-native-record-packets-20261014/machine-symbols.log.gz,26288,observation,text,0000000000000000 t alps_passthrough_mode_v3
+p-native-record-packets-20261014/machine-symbols.log.gz,28050,observation,text,0000000000000000 W bpf_jit_bypass_spec_v1
+p-native-record-packets-20261014/machine-symbols.log.gz,28051,observation,text,0000000000000000 W bpf_jit_bypass_spec_v4
+p-native-record-packets-20261014/machine-symbols.log.gz,28528,observation,text,0000000000000000 t bpf_selem_unlink_nofail
+p-native-record-packets-20261014/machine-symbols.log.gz,30354,observation,text,0000000000000000 T cpu_show_spec_store_bypass
+p-native-record-packets-20261014/machine-symbols.log.gz,31129,observation,text,0000000000000000 d dev_attr_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,31244,observation,text,0000000000000000 d dev_attr_spec_store_bypass
+p-native-record-packets-20261014/machine-symbols.log.gz,33489,observation,text,000000000000e230 t error
+p-native-record-packets-20261014/machine-symbols.log.gz,33614,observation,text,0000000000000000 d event_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,33633,observation,text,0000000000002820 d event_class_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,33741,observation,text,0000000000003120 d event_class_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,33765,observation,text,0000000000003240 d event_class_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,34007,observation,text,0000000000000000 d event_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,34042,observation,text,0000000000000000 d event_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,34208,observation,text,0000000000000000 d event_x86_fpu_xstate_check_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,36507,observation,text,0000000000000000 b hw_failure_emergency_action
+p-native-record-packets-20261014/machine-symbols.log.gz,36508,observation,text,0000000000000000 t hw_failure_emergency_action_func
+p-native-record-packets-20261014/machine-symbols.log.gz,36509,observation,text,0000000000000000 d hw_failure_emergency_action_work
+p-native-record-packets-20261014/machine-symbols.log.gz,36750,observation,text,0000000000000000 T iget_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,37217,observation,text,0000000000000000 t input_pass_values
+p-native-record-packets-20261014/machine-symbols.log.gz,40713,observation,text,0000000000000000 T panic
+p-native-record-packets-20261014/machine-symbols.log.gz,40964,observation,text,0000000000000000 b pcpu_atomic_alloc_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,42031,observation,text,0000000000000000 t perf_trace_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,42129,observation,text,0000000000000000 t perf_trace_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,42153,observation,text,0000000000000000 t perf_trace_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,42468,observation,text,0000000000000000 t platform_probe_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,42894,observation,text,0000000000000000 d print_fmt_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,42984,observation,text,0000000000000000 d print_fmt_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,43008,observation,text,0000000000000000 d print_fmt_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,44161,observation,text,0000000000000000 T rcu_check_boost_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,46542,observation,text,0000000000000000 T speculative_store_bypass_ht_init
+p-native-record-packets-20261014/machine-symbols.log.gz,47554,observation,text,0000000000000000 T thermal_acpi_passive_trip_temp
+p-native-record-packets-20261014/machine-symbols.log.gz,48016,observation,text,0000000000000000 d trace_event_fields_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,48106,observation,text,0000000000000000 d trace_event_fields_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48130,observation,text,0000000000000000 d trace_event_fields_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48230,observation,text,0000000000000000 t trace_event_raw_event_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,48320,observation,text,0000000000000000 t trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48344,observation,text,0000000000000000 t trace_event_raw_event_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48442,observation,text,0000000000000000 d trace_event_type_funcs_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,48532,observation,text,0000000000000000 d trace_event_type_funcs_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48556,observation,text,0000000000000000 d trace_event_type_funcs_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48790,observation,text,0000000000000000 t trace_raw_output_bpf_xdp_link_attach_failed
+p-native-record-packets-20261014/machine-symbols.log.gz,48921,observation,text,0000000000000000 t trace_raw_output_mm_vmscan_kswapd_reclaim_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,48956,observation,text,0000000000000000 t trace_raw_output_percpu_alloc_percpu_fail
+p-native-record-packets-20261014/machine-symbols.log.gz,49141,observation,text,0000000000000000 T tracefs_failed_creating
+p-native-record-packets-20261014/machine-symbols.log.gz,49637,observation,text,0000000000000000 t tty_ldisc_failto
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,.length,3
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[0].arm,after
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[0].function,mmap_action_complete
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[0].compiled,false
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[0].stage,native-boundary
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[0].message,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[1].arm,after
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[1].function,__vmalloc_node_noprof
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[1].compiled,true
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[1].stage,compiled
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[1].message,
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[1].instructions,31
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[2].arm,after
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[2].function,__kvmalloc_node_noprof
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[2].compiled,false
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[2].stage,types
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[2].message,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+p-native-record-packets-20261014/retained-lowering-after.json.gz,0,json,[2].instructions,null
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,.length,2
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[0].member,vmalloc
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[0].image_instructions_match_final_export,true
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[0].original_bodies_unchanged,true
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[0].unchanged_functions,22
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[1].member,memory
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[1].image_instructions_match_final_export,true
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[1].original_bodies_unchanged,true
+p-native-record-packets-20261014/retained-body-audits.json.gz,0,json,[1].unchanged_functions,17
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,.length,49
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[0].path,vmalloc.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[0].bytes,251264
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[1].path,memory.bc
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[1].bytes,226380
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[2].path,registration.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[2].bytes,198844
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[3].path,machine-base.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[3].bytes,120216120
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[4].path,vmalloc.bc
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[4].bytes,225844
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[5].path,machine-base.a
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[5].bytes,220
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[6].path,memory.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[6].bytes,255776
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[7].path,image/.tmp_vmlinux2
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[7].bytes,19329240
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[8].path,image/.tmp_vmlinux1
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[8].bytes,68449632
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[9].path,image/.tmp_vmlinux0.syms
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[9].bytes,0
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[10].path,image/.tmp_vmlinux2.kallsyms.S
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[10].bytes,10552391
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[11].path,image/.tmp_initcalls.lds
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[11].bytes,13698
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[12].path,image/.tmp_vmlinux.nm-sort
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[12].bytes,2661148
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[13].path,image/vmlinux.unstripped
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[13].bytes,72643936
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[14].path,image/configured-pahole.py
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[14].bytes,536
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[15].path,image/vmlinux.a
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[15].bytes,666
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[16].path,image/.tmp_vmlinux1.BTF_ids
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[16].bytes,51836
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[17].path,image/.tmp_vmlinux1.syms
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[17].bytes,1941121
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[18].path,image/System.map
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[18].bytes,1941121
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[19].path,image/.tmp_vmlinux1.kallsyms.S
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[19].bytes,10538814
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[20].path,image/configured-cc.py
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[20].bytes,257
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[21].path,image/.vmlinux.unstripped.d
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[21].bytes,115
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[22].path,image/.tmp_vmlinux1.btf.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[22].bytes,2817984
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[23].path,image/.tmp_vmlinux2.kallsyms.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[23].bytes,1931240
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[24].path,image/.tmp_vmlinux1.kallsyms.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[24].bytes,1931240
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[25].path,image/.tmp_vmlinux0.kallsyms.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[25].bytes,1968
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[26].path,image/compiler-flags.json
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[26].bytes,4642
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[27].path,image/.tmp_vmlinux2.syms
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[27].bytes,1941121
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[28].path,image/.tmp_vmlinux0.kallsyms.S
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[28].bytes,6214
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[29].path,partial-list/linux/ebpfos_native_set.def
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[29].bytes,227
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[30].path,image/native-resolver/resolve_btfids
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[30].bytes,2303504
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[31].path,image/native-resolver/resolve_btfids-in.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[31].bytes,866216
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[32].path,image/native-resolver/prepare-global-vars
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[32].bytes,83816
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[33].path,image/native-resolver/main.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[33].bytes,777920
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[34].path,image/native-list/linux/ebpfos_native_set.def
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[34].bytes,494503
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[35].path,image/arch/x86/boot/vmlinux.bin
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[35].bytes,3089408
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[36].path,image/arch/x86/boot/zoffset.h
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[36].bytes,390
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[37].path,image/arch/x86/boot/setup.elf
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[37].bytes,107212
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[38].path,image/arch/x86/boot/setup.bin
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[38].bytes,15820
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[39].path,image/arch/x86/boot/header.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[39].bytes,3568
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[40].path,image/arch/x86/boot/compressed/vmlinux.bin
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[40].bytes,17173280
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[41].path,image/arch/x86/boot/compressed/vmlinux.bin.xz
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[41].bytes,3060556
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[42].path,image/arch/x86/boot/compressed/vmlinux
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[42].bytes,3100672
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[43].path,image/arch/x86/boot/compressed/piggy.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[43].bytes,3061288
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[44].path,image/arch/x86/boot/compressed/piggy.S
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[44].bytes,364
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[45].path,image/kernel/ebpfos/native_set.o
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[45].bytes,4622348
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[46].path,image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[46].bytes,38875
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[47].path,image/native-resolver/source/tools/bpf/resolve_btfids/native_set.h
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[47].bytes,13014
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[48].path,image/native-resolver/source/include/linux/ebpfos_native_set.def
+p-native-record-packets-20261014/build-retired-files.json.gz,0,json,[48].bytes,494503
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].function,record_packet_original
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].native_body,record_packet_original
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi_record_packet_original
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].physical_arguments,9
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].scalar_record_registers,true
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].source_arguments,9
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/retained-family-body.json.gz,0,json,exported,1
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,.length,28
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[0],python3
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[1],/workspaces/repository/.build/p-native-record-abi-20261014/frozen-native-set/relink_registered_image.py
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[2],--base
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[3],/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[4],--source
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[5],/workspaces/repository/.build/p-native-record-abi-20261014/source-215e
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[6],--archive
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[7],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/machine-base.a
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[8],--native-set
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[9],/tmp/p-native-record-packets-20261014/capture.def
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[10],--output
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[11],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[12],--raw
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[13],/workspaces/repository/results/p-native-record-packets-20261014/image
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[14],--pahole
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[15],/workspaces/repository/.build/p-native-record-abi-20261014/toolchain/pahole-build/pahole
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[16],--inline-header
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[17],linux/mm.h
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[18],--inline-header
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[19],asm/tlb.h
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[20],--inline-header
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[21],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/kernel/fpu/legacy.h
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[22],--extra-object
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[23],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.o
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[24],--extra-object
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[25],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.o
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[26],--extra-object
+p-native-record-packets-20261014/retained-relink.json.gz,0,json,[27],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/registration.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,.length,12
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].label,extract-vmalloc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv.length,6
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv[0],llvm-extract-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv[1],--func=__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv[2],--func=__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv[3],/tmp/p-native-record-packets-20261014/vmalloc-packet.bc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv[4],-o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.bc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[0].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].label,codegen-vmalloc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv.length,8
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[0],llc-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[1],-O2
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[2],-filetype=obj
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[3],-code-model=kernel
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[4],-relocation-model=static
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[5],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.bc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[6],-o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].argv[7],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[1].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].label,extract-memory
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].argv.length,5
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].argv[0],llvm-extract-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].argv[1],--func=__ebpfos_native_abi_insert_pages
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].argv[2],/tmp/p-native-record-packets-20261014/memory-export.bc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].argv[3],-o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].argv[4],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.bc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[2].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].label,codegen-memory
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv.length,8
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[0],llc-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[1],-O2
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[2],-filetype=obj
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[3],-code-model=kernel
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[4],-relocation-model=static
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[5],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.bc
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[6],-o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].argv[7],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[3].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[4].label,vmalloc-references
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[4].argv.length,3
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[4].argv[0],llvm-nm-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[4].argv[1],--undefined-only
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[4].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[4].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[5].label,memory-references
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[5].argv.length,3
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[5].argv[0],llvm-nm-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[5].argv[1],--undefined-only
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[5].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[5].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[6].label,machine-symbols
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[6].argv.length,3
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[6].argv[0],llvm-nm-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[6].argv[1],--defined-only
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[6].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/live-inputs/image/vmlinux.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[6].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].label,link-visible-original-symbols
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].argv.length,4
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].argv[0],llvm-objcopy-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].argv[1],--globalize-symbols=/tmp/p-native-record-packets-20261014/globalize.names
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/live-inputs/image/vmlinux.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].argv[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/machine-base.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[7].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].label,machine-archive
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].argv.length,4
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].argv[0],llvm-ar-18
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].argv[1],cDPrST
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/machine-base.a
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].argv[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/machine-base.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[8].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].label,compiler-definition
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].argv.length,5
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].argv[0],/tmp/p-native-record-abi-20261014/merge-exports
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].argv[1],/workspaces/repository/experiments/p-asm-files/native-live-inputs-20261014.def
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].argv[2],/tmp/p-native-record-packets-20261014/native.def
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].argv[3],/tmp/p-native-record-packets-20261014/vmalloc-packet.def
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].argv[4],/tmp/p-native-record-packets-20261014/memory.def
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[9].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[10].label,registration-object
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[10].argv.length,126
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[10].rc,0
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].label,image
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv.length,28
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[0],python3
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[1],/workspaces/repository/.build/p-native-record-abi-20261014/frozen-native-set/relink_registered_image.py
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[2],--base
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[3],/var/tmp/sc-native-inline-cr4-20261012/image
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[4],--source
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[5],/workspaces/repository/.build/p-native-record-abi-20261014/source-215e
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[6],--archive
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[7],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/machine-base.a
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[8],--native-set
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[9],/tmp/p-native-record-packets-20261014/capture.def
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[10],--output
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[11],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[12],--raw
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[13],/workspaces/repository/results/p-native-record-packets-20261014/image
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[14],--pahole
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[15],/workspaces/repository/.build/p-native-record-abi-20261014/toolchain/pahole-build/pahole
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[16],--inline-header
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[17],linux/mm.h
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[18],--inline-header
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[19],asm/tlb.h
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[20],--inline-header
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[21],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/kernel/fpu/legacy.h
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[22],--extra-object
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[23],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[24],--extra-object
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[25],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[26],--extra-object
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].argv[27],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/registration.o
+p-native-record-packets-20261014/image-commands.json.gz,0,json,[11].rc,0
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,.length,3
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[0].arm,before
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[0].function,mmap_action_complete
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[0].compiled,false
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[0].stage,native-boundary
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[0].message,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[1].arm,before
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[1].function,__vmalloc_node_noprof
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[1].compiled,false
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[1].stage,native-boundary
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[1].message,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[2].arm,before
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[2].function,__kvmalloc_node_noprof
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[2].compiled,false
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[2].stage,native-boundary
+p-native-record-packets-20261014/retained-lowering-before.json.gz,0,json,[2].message,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].function,record_packet_original
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].native_body,record_packet_original
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi_record_packet_original
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].physical_arguments,9
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].scalar_record_registers,true
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].source_arguments,9
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/family-body-export.json.gz,0,json,exported,1
+p-native-record-packets-20261014/source-unit-sha256.json.gz,0,json,12633.bc,ff6dee0e9256f0696ff07d4f89efdf6277cde5b681dd383ffef6bb43f18ef395
+p-native-record-packets-20261014/source-unit-sha256.json.gz,0,json,12285.bc,ba41c5904f163c369416aa3d70fff8e448fad99f0e80586c32a536b883e3f4f3
+p-native-record-packets-20261014/source-unit-sha256.json.gz,0,json,11477.bc,fd9c26f12fd8f5b2c94e16b718338dc0c1a4cc785b54cbd27ff81b695250087c
+p-native-record-packets-20261014/verification.json.gz,0,json,native_ids,5630
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations.length,6
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[0].length,2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[0][0],2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[0][1],0
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[1].length,2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[1][0],3
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[1][1],0
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[2].length,2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[2][0],3
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[2][1],0
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[3].length,2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[3][0],27
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[3][1],0
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[4].length,2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[4][0],1
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[4][1],0
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[5].length,2
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[5][0],5594
+p-native-record-packets-20261014/verification.json.gz,0,json,registrations[5][1],0
+p-native-record-packets-20261014/verification.json.gz,0,json,kvm_family_pairs,8192
+p-native-record-packets-20261014/verification.json.gz,0,json,kvm_rc,0
+p-native-record-packets-20261014/verification.json.gz,0,json,bpf_execution,false
+p-native-record-packets-20261014/verification.json.gz,0,json,entry_tests,0
+p-native-record-packets-20261014/verification.json.gz,0,json,original_alloc_sections,26117
+p-native-record-packets-20261014/verification.json.gz,0,json,original_alloc_sections_unchanged,true
+p-native-record-packets-20261014/verification.json.gz,0,json,previous_complete_btf_graphs_unchanged,5628
+p-native-record-packets-20261014/retained-mmap.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/retained-mmap.json.gz,0,json,entries[0].function,do_brk_flags
+p-native-record-packets-20261014/retained-mmap.json.gz,0,json,entries[0].reason,no native body in member
+p-native-record-packets-20261014/retained-mmap.json.gz,0,json,entries[0].status,refused
+p-native-record-packets-20261014/retained-mmap.json.gz,0,json,exported,0
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,.length,2
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order.length,9
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[0],8
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[1],0
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[2],1
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[3],2
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[4],3
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[5],4
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[6],5
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[7],6
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].argument_order[8],7
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].function,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].native_body,__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].native_symbol,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].status,exported
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[0].tail_words,5
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].function,insert_pages
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].native_body,insert_pages
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].native_symbol,__ebpfos_native_abi_insert_pages
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].physical_arguments,5
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].scalar_record_registers,true
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].source_arguments,5
+p-native-record-packets-20261014/retained-exports.json.gz,0,json,[1].status,exported
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,.length,3
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[0].arm,after
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[0].function,mmap_action_complete
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[0].compiled,false
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[0].stage,native-boundary
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[0].message,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[1].arm,after
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[1].function,__vmalloc_node_noprof
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[1].compiled,true
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[1].stage,compiled
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[1].message,
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[1].instructions,31
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[2].arm,after
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[2].function,__kvmalloc_node_noprof
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[2].compiled,false
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[2].stage,types
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[2].message,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+p-native-record-packets-20261014/lowering-after.json.gz,0,json,[2].instructions,null
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].function,insert_pages
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].native_body,insert_pages
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi_insert_pages
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].physical_arguments,5
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].scalar_record_registers,true
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].source_arguments,5
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/retained-memory.json.gz,0,json,exported,1
+p-native-record-packets-20261014/identity.json.gz,0,json,bzImage,ed9f030b3091c2f9b92cca1e6e2e633aabd077cd02a1b765acf3da054a825e30
+p-native-record-packets-20261014/identity.json.gz,0,json,vmlinux,d32b2c1d740a6d636347048f43433b8a61479581b947b5ecdb0d6cb33f45c46f
+p-native-record-packets-20261014/identity.json.gz,0,json,definition,ff48173c23e083b4e8870b53d382e2c6848cd7f08808c3d6265b10f97809c7aa
+p-native-record-packets-20261014/complete-prototypes.json.gz,0,json,changed,0
+p-native-record-packets-20261014/complete-prototypes.json.gz,0,json,checked,5628
+p-native-record-packets-20261014/complete-prototypes.json.gz,0,json,failures.length,0
+p-native-record-packets-20261014/retained-identity.json.gz,0,json,bzImage,ed9f030b3091c2f9b92cca1e6e2e633aabd077cd02a1b765acf3da054a825e30
+p-native-record-packets-20261014/retained-identity.json.gz,0,json,vmlinux,d32b2c1d740a6d636347048f43433b8a61479581b947b5ecdb0d6cb33f45c46f
+p-native-record-packets-20261014/retained-identity.json.gz,0,json,definition,ff48173c23e083b4e8870b53d382e2c6848cd7f08808c3d6265b10f97809c7aa
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,native_ids,5630
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations.length,6
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[0].length,2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[0][0],2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[0][1],0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[1].length,2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[1][0],3
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[1][1],0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[2].length,2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[2][0],3
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[2][1],0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[3].length,2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[3][0],27
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[3][1],0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[4].length,2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[4][0],1
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[4][1],0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[5].length,2
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[5][0],5594
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,registrations[5][1],0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,kvm_family_pairs,8192
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,kvm_rc,0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,bpf_execution,false
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,entry_tests,0
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,original_alloc_sections,26117
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,original_alloc_sections_unchanged,true
+p-native-record-packets-20261014/retained-verification.json.gz,0,json,previous_complete_btf_graphs_unchanged,5628
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,.length,3
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].argc,5
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments.length,5
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[0].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[0].bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[0].index,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[0].kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[0].name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[1].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[1].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[1].index,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[1].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[1].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[2].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[2].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[2].index,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[2].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[2].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[3].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[3].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[3].index,3
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[3].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[3].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[4].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[4].bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[4].index,4
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[4].kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].arguments[4].name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].native,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].return_bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].return_bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].return_kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[0].return_name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].argc,5
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments.length,5
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[0].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[0].bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[0].index,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[0].kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[0].name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[1].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[1].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[1].index,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[1].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[1].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[2].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[2].bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[2].index,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[2].kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[2].name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[3].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[3].bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[3].index,3
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[3].kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[3].name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[4].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[4].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[4].index,4
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[4].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].arguments[4].name,__ebpfos_value_u64
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].native,__ebpfos_native_abi_insert_pages
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].return_bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].return_bytes,4
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].return_kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[1].return_name,int
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].argc,9
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments.length,9
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[0].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[0].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[0].index,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[0].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[0].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[1].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[1].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[1].index,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[1].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[1].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[2].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[2].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[2].index,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[2].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[2].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[3].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[3].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[3].index,3
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[3].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[3].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[4].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[4].bytes,4
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[4].index,4
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[4].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[4].name,unsigned int
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[5].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[5].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[5].index,5
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[5].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[5].name,__ebpfos_value_u64
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[6].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[6].bytes,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[6].index,6
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[6].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[6].name,unsigned long
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[7].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[7].bytes,4
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[7].index,7
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[7].kind,1
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[7].name,int
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[8].bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[8].bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[8].index,8
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[8].kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].arguments[8].name,
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].native,__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].return_bool,false
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].return_bytes,0
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].return_kind,2
+p-native-record-packets-20261014/new-prototypes.json.gz,0,json,[2].return_name,
+p-native-record-packets-20261014/globalize.json.gz,0,json,undefined.length,3
+p-native-record-packets-20261014/globalize.json.gz,0,json,undefined[0],__fentry__
+p-native-record-packets-20261014/globalize.json.gz,0,json,undefined[1],__vmalloc_node_range_noprof
+p-native-record-packets-20261014/globalize.json.gz,0,json,undefined[2],insert_pages
+p-native-record-packets-20261014/globalize.json.gz,0,json,globalized.length,1
+p-native-record-packets-20261014/globalize.json.gz,0,json,globalized[0],insert_pages
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,experiments/p-asm-files/STATUS.md.length,3
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,experiments/p-asm-files/STATUS.md[0],"[Scalar-record/packet composition/CSVs](native-record-packets-20261014.md):2 bindings/3
+BusyBox callers, compilation0→1/no losses; leading vmalloc blocker243 paths.
+KVM5,630 IDs register/all5,628 old BTF graphs unchanged; one generic C ABI
+family8,192 pairs,44 host controls. Admission WK pending; no entry tests.
+WK image `.build/p-native-binding-bulk-20261014/record-packets/image`,
+`native-record-packets-20261014.def`; compiler unchanged from concrete formals.
+V keeps caller/pointee typing;SC keeps code-value/indirect closure.
+
+"
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,experiments/p-asm-files/STATUS.md[1],[Retained scalar-formal bulk/CSVs]
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,experiments/p-asm-files/STATUS.md[2],false
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,docs/lessons/bpf-call-abi.md.length,3
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,docs/lessons/bpf-call-abi.md[0],"The [scalar-record/packet composition/CSVs](../../experiments/p-asm-files/native-record-packets-20261014.md)
+finds the five-argument BPF limit incorrectly applied to an intermediate ordinary
+native C export. Permit the existing packet exporter's16-source-input domain;
+register only its five-slot result, retaining both matching-image prototypes.
+The first16-input control used a debug-only `DW_OP_constu`/shift fragment
+unsupported by the record mapper. It remains refused; a one-cell scalar record
+separates the arity boundary from that unsupported expression. The failed
+control is retained under `results/p-native-record-packets-20261014/`;44 host
+controls pass and8,192 generic C ABI KVM pairs match. Caller admission is pending.
+
+"
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,docs/lessons/bpf-call-abi.md[1],"## What happened
+
+"
+p-native-record-packets-20261014/retained-additions.json.gz,0,json,docs/lessons/bpf-call-abi.md[2],true
+p-native-record-packets-20261014/family-prior-five-slot-refusal.log.gz,6,observation,text,"""reason"": ""unsupported physical C export ABI"","
+p-native-record-packets-20261014/registry-and-record-packets.serial.log.gz,94,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2533324 (timeout)
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries.length,1
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].function,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].native_body,__vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].native_symbol,__ebpfos_native_abi___vmalloc_node_range_noprof
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].physical_arguments,9
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].scalar_record_registers,true
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].source_arguments,9
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,entries[0].status,exported
+p-native-record-packets-20261014/retained-vmalloc.json.gz,0,json,exported,1
+p-native-record-packets-20261014/original-machine-sections.json.gz,0,json,alloc_sections,26117
+p-native-record-packets-20261014/original-machine-sections.json.gz,0,json,unchanged,true
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv.length,16
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[0],qemu-system-x86_64
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[1],-enable-kvm
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[2],-cpu
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[3],host
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[4],-smp
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[5],4
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[6],-m
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[7],1024
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[8],-kernel
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/bzImage
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[10],-initrd
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[11],/tmp/p-native-record-packets-20261014/registry-and-record-packets.initramfs.gz
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[12],-append
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[14],-nographic
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,argv[15],-no-reboot
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,image_sha256,ed9f030b3091c2f9b92cca1e6e2e633aabd077cd02a1b765acf3da054a825e30
+p-native-record-packets-20261014/registry-and-record-packets.command.json.gz,0,json,inputs.bin/family,ec85ca27c88ff0ea539ef9f9bd7788a7ba8bb21902e4d29dbae7e92f1f1ce968
+p-native-record-packets-20261014/body-controls.log.gz,1,observation,text,"{""chunk_id"":""b9c88c"",""wall_time_seconds"":0.00000511,""exit_code"":0,""original_token_count"":368,""output"":""{\n  \""controls\"": 29,\n  \""host_cases\"": 4096,\n  \""aggregate_host_cases\"": 4096,\n  \""status\"": \""PASS\"",\n  \""checks\"": [\n    \""C export of actual optimized one-argument body\"",\n    \""original native body instructions unchanged\"",\n    \""4096 generic host result-and-store comparisons\"",\n    \""killed erased debug value is not an argument value\"",\n    \""killed live debug value cannot establish a formal map\"",\n    \""live source argument contract remapped\"",\n    \""erased contracted formal refuses\"",\n    \""undeclared request refuses\"",\n    \""missing member body refuses\"",\n    \""missing debug formal refuses\"",\n    \""ambiguous formal refuses\"",\n    \""C body without optimized signature refuses\"",\n    \""retained integer width must match physical return\"",\n    \""symbol collision refuses\"",\n    \""erased pointer capability refuses\"",\n    \""complete ordinary C scalar record register ABI\"",\n    \""scalar-only record argument and result C registers\"",\n    \""4096 scalar-record argument, result and store host comparisons\"",\n    \""scalar record parameter contract refuses\"",\n    \""scalar record physical width mismatch refuses\"",\n    \""incomplete physical register fragments refuse\"",\n    \""shifted physical register fragment refuses\"",\n    \""pointer-bearing value record refuses\"",\n    \""complete registration directives survive\"",\n    \""lost buffer or lifetime contract refuses\"",\n    \""changed parameter contract refuses\"",\n    \""changed native flags refuse\"",\n    \""undeclared replacement refuses\"",\n    \""repeated replacement refuses\""\n  ]\n}\n""}"
+p-native-record-packets-20261014/body-controls.log.gz,1,json_log_field,chunk_id,b9c88c
+p-native-record-packets-20261014/body-controls.log.gz,1,json_log_field,wall_time_seconds,5.11e-06
+p-native-record-packets-20261014/body-controls.log.gz,1,json_log_field,exit_code,0
+p-native-record-packets-20261014/body-controls.log.gz,1,json_log_field,original_token_count,368
+p-native-record-packets-20261014/body-controls.log.gz,1,json_log_field,output,"{
+  ""controls"": 29,
+  ""host_cases"": 4096,
+  ""aggregate_host_cases"": 4096,
+  ""status"": ""PASS"",
+  ""checks"": [
+    ""C export of actual optimized one-argument body"",
+    ""original native body instructions unchanged"",
+    ""4096 generic host result-and-store comparisons"",
+    ""killed erased debug value is not an argument value"",
+    ""killed live debug value cannot establish a formal map"",
+    ""live source argument contract remapped"",
+    ""erased contracted formal refuses"",
+    ""undeclared request refuses"",
+    ""missing member body refuses"",
+    ""missing debug formal refuses"",
+    ""ambiguous formal refuses"",
+    ""C body without optimized signature refuses"",
+    ""retained integer width must match physical return"",
+    ""symbol collision refuses"",
+    ""erased pointer capability refuses"",
+    ""complete ordinary C scalar record register ABI"",
+    ""scalar-only record argument and result C registers"",
+    ""4096 scalar-record argument, result and store host comparisons"",
+    ""scalar record parameter contract refuses"",
+    ""scalar record physical width mismatch refuses"",
+    ""incomplete physical register fragments refuse"",
+    ""shifted physical register fragment refuses"",
+    ""pointer-bearing value record refuses"",
+    ""complete registration directives survive"",
+    ""lost buffer or lifetime contract refuses"",
+    ""changed parameter contract refuses"",
+    ""changed native flags refuse"",
+    ""undeclared replacement refuses"",
+    ""repeated replacement refuses""
+  ]
+}
+"
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,.length,3
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[0].arm,before
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[0].function,mmap_action_complete
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[0].compiled,false
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[0].stage,native-boundary
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[0].message,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[1].arm,before
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[1].function,__vmalloc_node_noprof
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[1].compiled,false
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[1].stage,native-boundary
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[1].message,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[2].arm,before
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[2].function,__kvmalloc_node_noprof
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[2].compiled,false
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[2].stage,native-boundary
+p-native-record-packets-20261014/lowering-before.json.gz,0,json,[2].message,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO
+p-native-record-packets-20261014/registry-and-record-packets/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+p-native-record-packets-20261014/registry-and-record-packets/kernel.log.gz,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-native-record-packets-20261014/registry-and-record-packets/kernel.log.gz,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-native-record-packets-20261014/registry-and-record-packets/family.log.gz,1,observation,text,"scalar record and packet ABI: 8192 result/store/tail pairs, zero differences"
+p-native-record-packets-20261014/image/linux-final-link.log.gz,300,observation,text,removed VAR 25548 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=344760 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,300,field,offset,344760
+p-native-record-packets-20261014/image/linux-final-link.log.gz,300,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,300,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,300,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,301,observation,text,removed VAR 25550 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=344784 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,301,field,offset,344784
+p-native-record-packets-20261014/image/linux-final-link.log.gz,301,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,301,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,301,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,333,observation,text,removed VAR 25785 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=345552 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,333,field,offset,345552
+p-native-record-packets-20261014/image/linux-final-link.log.gz,333,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,333,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,333,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,334,observation,text,removed VAR 25787 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=345576 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,334,field,offset,345576
+p-native-record-packets-20261014/image/linux-final-link.log.gz,334,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,334,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,334,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,366,observation,text,removed VAR 26059 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=346680 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,366,field,offset,346680
+p-native-record-packets-20261014/image/linux-final-link.log.gz,366,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,366,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,366,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,367,observation,text,removed VAR 26061 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=346704 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,367,field,offset,346704
+p-native-record-packets-20261014/image/linux-final-link.log.gz,367,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,367,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,367,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,399,observation,text,removed VAR 26221 __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=347552 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,399,field,offset,347552
+p-native-record-packets-20261014/image/linux-final-link.log.gz,399,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,399,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,399,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,400,observation,text,removed VAR 26223 __TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=347576 size=24 source_size=24 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,400,field,offset,347576
+p-native-record-packets-20261014/image/linux-final-link.log.gz,400,field,size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,400,field,source_size,24
+p-native-record-packets-20261014/image/linux-final-link.log.gz,400,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,439,observation,text,removed VAR 25549 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=548760 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,439,field,offset,548760
+p-native-record-packets-20261014/image/linux-final-link.log.gz,439,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,439,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,439,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,440,observation,text,removed VAR 25551 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=548768 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,440,field,offset,548768
+p-native-record-packets-20261014/image/linux-final-link.log.gz,440,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,440,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,440,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,472,observation,text,removed VAR 25786 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=549024 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,472,field,offset,549024
+p-native-record-packets-20261014/image/linux-final-link.log.gz,472,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,472,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,472,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,473,observation,text,removed VAR 25788 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=549032 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,473,field,offset,549032
+p-native-record-packets-20261014/image/linux-final-link.log.gz,473,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,473,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,473,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,505,observation,text,removed VAR 26060 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=549320 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,505,field,offset,549320
+p-native-record-packets-20261014/image/linux-final-link.log.gz,505,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,505,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,505,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,506,observation,text,removed VAR 26062 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=549328 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,506,field,offset,549328
+p-native-record-packets-20261014/image/linux-final-link.log.gz,506,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,506,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,506,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,538,observation,text,removed VAR 26222 TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT .init.data offset=549584 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,538,field,offset,549584
+p-native-record-packets-20261014/image/linux-final-link.log.gz,538,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,538,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,538,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,539,observation,text,removed VAR 26224 TRACE_SYSTEM____GFP_NOFAIL_BIT .init.data offset=549592 size=8 source_size=8 matches=0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,539,field,offset,549592
+p-native-record-packets-20261014/image/linux-final-link.log.gz,539,field,size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,539,field,source_size,8
+p-native-record-packets-20261014/image/linux-final-link.log.gz,539,field,matches,0
+p-native-record-packets-20261014/image/linux-final-link.log.gz,588,observation,text,kept 66280 types; removed 583 invalid allocation descriptions
+p-native-record-packets-20261014/image/linux-zoffset-symbols.log.gz,53,observation,text,00000000002efd70 t error
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,.length,23
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].label,native-resolver-object
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command.length,14
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[0],clang-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[1],-I/workspaces/repository/.build/p-native-record-abi-20261014/source-215e/tools/bpf/resolve_btfids
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[2],-DBUILD_STR(s)=#s
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[3],-g
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/tools/include/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[8],-Wall
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[9],-Werror
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[10],-c
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[11],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[12],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/main.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].command[13],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/source/tools/bpf/resolve_btfids/main.c
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[0].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].label,native-resolver-objects
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command.length,11
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[0],ld.lld-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[1],-r
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[2],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/resolve_btfids-in.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[4],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/main.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/percpu_layout.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[6],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/rbtree.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[7],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/zalloc.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[8],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/string.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[9],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/ctype.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/str_error_r.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[1].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].label,native-resolver-link
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command.length,8
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[0],clang-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[1],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/resolve_btfids-in.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[2],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/resolve_btfids
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[4],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libbpf/libbpf.a
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[5],/var/tmp/sc-native-inline-cr4-20261012/image/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[6],-lelf
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].command[7],-lz
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[2].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[3].label,native_set-object
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[3].command.length,119
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[3].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[3].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[4].label,native_inline-object
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[4].command.length,125
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[4].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[4].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].label,thin-archive
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command.length,7
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[0],llvm-ar-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[1],cDPrST
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[2],vmlinux.a
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/machine-base.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[4],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/vmalloc.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[5],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/memory.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].command[6],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/registration.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[5].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].label,initcall-order
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].command.length,3
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].command[0],perl
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].command[1],/workspaces/repository/.build/p-native-record-abi-20261014/source-215e/scripts/generate_initcall_order.pl
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].command[2],vmlinux.a
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[6].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].label,lto-link
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command.length,18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[0],ld.lld-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[1],--threads=1
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[2],-m
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[3],elf_x86_64
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[4],-mllvm
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[5],-import-instr-limit=5
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[6],-z
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[7],noexecstack
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[8],-r
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[9],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[10],vmlinux.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[11],-T
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[12],.tmp_initcalls.lds
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[13],--whole-archive
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[14],vmlinux.a
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[15],--no-whole-archive
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[16],--start-group
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].command[17],--end-group
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[7].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].label,objtool
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command.length,10
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[0],/var/tmp/sc-native-inline-cr4-20261012/image/tools/objtool/objtool
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[1],--hacks=jump_label
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[2],--hacks=noinstr
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[3],--ibt
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[4],--mcount
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[5],--mnop
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[6],--static-call
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[7],--uaccess
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[8],--link
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].command[9],vmlinux.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[8].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].label,global-vars-tool
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command.length,9
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[0],clang++-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[1],-std=c++17
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[2],-I/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[3],/workspaces/repository/.build/p-native-record-abi-20261014/frozen-native-set/prepare_global_vars.cpp
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[4],-l:libbpf.so.1
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[5],-lelf
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[6],-lz
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[7],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].command[8],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/native-resolver/prepare-global-vars
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[9].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].label,linux-final-link
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].command.length,5
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].command[0],/workspaces/repository/.build/p-native-record-abi-20261014/source-215e/scripts/link-vmlinux.sh
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].command[1],ld.lld-18 --threads=1
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].command[2],-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].command[3],-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].command[4],vmlinux.unstripped
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[10].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].label,linux-vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].command.length,5
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].command[0],llvm-objcopy-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].command[1],--set-section-flags
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].command[2],.modinfo=noload
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].command[3],vmlinux.unstripped
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].command[4],vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[11].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].label,linux-strip-modinfo
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].command.length,5
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].command[0],llvm-objcopy-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].command[1],--remove-section=.modinfo
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].command[2],-w
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].command[3],--strip-unneeded-symbol=__mod_device_table__*
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].command[4],vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[12].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].label,compression-input
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command.length,6
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command[0],llvm-objcopy-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command[1],-R
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command[2],.comment
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command[3],-S
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command[4],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].command[5],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/compressed/vmlinux.bin
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[13].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[14].label,linux-xz
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[14].command.length,2
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[14].command[0],sh
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[14].command[1],/workspaces/repository/.build/p-native-record-abi-20261014/source-215e/scripts/xz_wrap.sh
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[14].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[14].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[15].label,linux-mkpiggy
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[15].command.length,2
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[15].command[0],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/mkpiggy
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[15].command[1],arch/x86/boot/compressed/vmlinux.bin.xz
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[15].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[15].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].label,linux-piggy-object
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command.length,63
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[0],clang-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[1],-nostdinc
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[2],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[3],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/source/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/image/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[8],-I/var/tmp/sc-native-inline-cr4-20261012/source/include/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[9],-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[10],-include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[11],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/compiler-version.h
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[12],-include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[13],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/kconfig.h
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[14],-D__KERNEL__
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[15],--target=x86_64-linux-gnu
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[16],-fintegrated-as
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[17],-Werror=unknown-warning-option
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[18],-Werror=ignored-optimization-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[19],-Werror=option-ignored
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[20],-Werror=unused-command-line-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[21],-fmacro-prefix-map=/var/tmp/sc-native-inline-cr4-20261012/source/=
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[22],-m64
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[23],-O2
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[24],--target=x86_64-linux-gnu
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[25],-fintegrated-as
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[26],-Werror=unknown-warning-option
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[27],-Werror=ignored-optimization-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[28],-Werror=option-ignored
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[29],-Werror=unused-command-line-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[30],-std=gnu11
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[31],-fms-extensions
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[32],-Wno-gnu
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[33],-Wno-microsoft-anon-tag
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[34],-fno-strict-aliasing
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[35],-fPIE
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[36],-fno-jump-tables
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[37],-Wundef
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[38],-DDISABLE_BRANCH_PROFILING
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[39],-mcmodel=small
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[40],-mno-red-zone
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[41],-mno-mmx
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[42],-mno-sse
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[43],-ffreestanding
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[44],-fshort-wchar
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[45],-fno-stack-protector
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[46],-Wno-address-of-packed-member
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[47],-Wno-pointer-sign
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[48],-fno-asynchronous-unwind-tables
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[49],-D__DISABLE_EXPORTS
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[50],"-Wa,-mrelax-relocations=no"
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[51],-include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[52],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/hidden.h
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[53],-D__ASSEMBLY__
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[54],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/compressed
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[55],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[56],"-DKBUILD_MODFILE=""arch/x86/boot/compressed/piggy"""
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[57],"-DKBUILD_MODNAME=""piggy"""
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[58],-D__KBUILD_MODNAME=piggy
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[59],-c
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[60],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[61],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/compressed/piggy.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].command[62],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/compressed/piggy.S
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[16].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].label,linux-boot-link
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command.length,27
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[0],ld.lld-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[1],--threads=1
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[2],-m
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[3],elf_x86_64
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[4],-pie
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[5],--no-dynamic-linker
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[6],--orphan-handling=warn
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[7],-z
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[8],noexecstack
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[9],-T
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[10],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/vmlinux.lds
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[11],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/kernel_info.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[12],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/head_64.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[13],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/misc.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/string.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/cmdline.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/error.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[17],arch/x86/boot/compressed/piggy.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[18],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/cpuflags.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[19],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/ident_map_64.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[20],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/idt_64.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[21],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/idt_handlers_64.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[22],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/pgtable_64.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[23],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/compressed/acpi.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/lib.a
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[25],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].command[26],arch/x86/boot/compressed/vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[17].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[18].label,linux-zoffset-symbols
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[18].command.length,2
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[18].command[0],llvm-nm-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[18].command[1],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/compressed/vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[18].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[18].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].label,linux-header-object
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command.length,65
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[0],clang-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[1],-I/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[2],-nostdinc
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[3],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[4],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[5],-I/var/tmp/sc-native-inline-cr4-20261012/source/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[6],-I/var/tmp/sc-native-inline-cr4-20261012/image/include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[7],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[8],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/include/generated/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[9],-I/var/tmp/sc-native-inline-cr4-20261012/source/include/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[10],-I/var/tmp/sc-native-inline-cr4-20261012/image/include/generated/uapi
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[11],-include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[12],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/compiler-version.h
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[13],-include
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[14],/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/kconfig.h
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[15],-D__KERNEL__
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[16],--target=x86_64-linux-gnu
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[17],-fintegrated-as
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[18],-Werror=unknown-warning-option
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[19],-Werror=ignored-optimization-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[20],-Werror=option-ignored
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[21],-Werror=unused-command-line-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[22],-fmacro-prefix-map=/var/tmp/sc-native-inline-cr4-20261012/source/=
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[23],-std=gnu11
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[24],-fms-extensions
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[25],-Wno-gnu
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[26],-Wno-microsoft-anon-tag
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[27],-m16
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[28],-g
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[29],-Os
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[30],-DDISABLE_BRANCH_PROFILING
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[31],-D__DISABLE_EXPORTS
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[32],-Wall
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[33],-Wstrict-prototypes
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[34],-march=i386
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[35],-mregparm=3
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[36],-fno-strict-aliasing
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[37],-fomit-frame-pointer
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[38],-fno-pic
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[39],-mno-mmx
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[40],-mno-sse
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[41],-fcf-protection=none
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[42],-ffreestanding
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[43],-fno-stack-protector
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[44],-Wno-address-of-packed-member
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[45],-mstack-alignment=4
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[46],--target=x86_64-linux-gnu
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[47],-fintegrated-as
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[48],-Werror=unknown-warning-option
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[49],-Werror=ignored-optimization-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[50],-Werror=option-ignored
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[51],-Werror=unused-command-line-argument
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[52],-D_SETUP
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[53],-D__ASSEMBLY__
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[54],-DSVGA_MODE=NORMAL_VGA
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[55],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[56],-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[57],-I/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[58],"-DKBUILD_MODFILE=""arch/x86/boot/header"""
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[59],"-DKBUILD_MODNAME=""header"""
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[60],-D__KBUILD_MODNAME=header
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[61],-c
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[62],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[63],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/header.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].command[64],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/header.S
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[19].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].label,linux-setup-link
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command.length,40
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[0],ld.lld-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[1],--threads=1
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[2],-m
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[3],elf_x86_64
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[4],-mllvm
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[5],-import-instr-limit=5
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[6],-z
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[7],noexecstack
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[8],-m
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[9],elf_i386
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[10],-z
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[11],noexecstack
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[12],-T
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[13],/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/boot/setup.ld
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/a20.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/bioscall.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cmdline.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[17],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/copy.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[18],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpu.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[19],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpuflags.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[20],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/cpucheck.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[21],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/early_serial_console.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[22],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/edd.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[23],arch/x86/boot/header.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/main.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[25],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/memory.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[26],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/pm.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[27],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/pmjump.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[28],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/printf.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[29],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/regs.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[30],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/string.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[31],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/tty.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[32],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[33],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-mode.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[34],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/version.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[35],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-vga.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[36],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-vesa.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[37],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/video-bios.o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[38],-o
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].command[39],arch/x86/boot/setup.elf
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[20].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].label,linux-boot-binary
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command.length,10
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[0],llvm-objcopy-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[1],-O
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[2],binary
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[3],-R
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[4],.note
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[5],-R
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[6],.comment
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[7],-S
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[8],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/compressed/vmlinux
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].command[9],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/vmlinux.bin
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[21].rc,0
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].label,linux-setup-binary
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].command.length,5
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].command[0],llvm-objcopy-18
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].command[1],-O
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].command[2],binary
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].command[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/setup.elf
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].command[4],/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image/arch/x86/boot/setup.bin
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].cwd,/workspaces/repository/.build/p-native-binding-bulk-20261014/record-packets/image
+p-native-record-packets-20261014/image/native-link-commands.json.gz,0,json,[22].rc,0
+p-native-record-packets-20261014/lowered-after/12633/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/idioms.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/assembly.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12633/assembly.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12633/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-record-packets-20261014/lowered-after/12633/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-record-packets-20261014/lowered-after/12633/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/assembly.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/optimize.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-record-packets-20261014/lowered-after/12633/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/refine.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/types.bc""], ""rc"": -6}"
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,json_log_field,rc,-6
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-record-packets-20261014/lowered-after/12633/types.gz,3,observation,text,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so -load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so -passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify /tmp/p-native-record-packets-20261014/lowered-after/12633/refine.bc -o /tmp/p-native-record-packets-20261014/lowered-after/12633/types.bc"
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,load-pass-plugin,/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so
+p-native-record-packets-20261014/lowered-after/12633/types.gz,6,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-native-record-packets-20261014/lowered-after/12633/types.gz,15,observation,text,"#8 0x0000798a6c7f2b85 (anonymous namespace)::TypeRecovery::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-record-packets-20261014/lowered-after/12633/types.gz,16,observation,text,"#9 0x0000798a6c7f201d llvm::detail::PassModel<llvm::Module, (anonymous namespace)::TypeRecovery, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) btf_type_pass.cpp:0:0"
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/native.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12633/idioms.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-record-packets-20261014/lowered-after/12633/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-record-packets-20261014/lowered-after/12285/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/types.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/assembly-requirements.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12285/assembly-requirements.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12285/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-record-packets-20261014/lowered-after/12285/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-native-record-packets-20261014/lowered-after/12285/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/idioms.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/assembly.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12285/assembly.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12285/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/kop-bindings.so"","
+p-native-record-packets-20261014/lowered-after/12285/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/assembly.so"","
+p-native-record-packets-20261014/lowered-after/12285/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-passes=function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/assembly.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/optimize.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/memory.so"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/bounds.so"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/cttz.so"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/returns.so"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/offsets.so"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-record-packets-20261014/lowered-after/12285/optimize.gz,1,field,passes,"function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/refine.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/types.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/types.so"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/abi.so"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/arg-packets.so"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/subprograms.so"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/wide-integers.so"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-native-record-packets-20261014/lowered-after/12285/types.gz,3,observation,text,pointer_result_abi __vmalloc_node_noprof
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,observation,text,"{""call_parameters"":0,""container_argument_contracts"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""forwarded_trusted_arguments"":0,""global_storage_roots"":1,""import_prototypes"":0,""indexed_object_arguments"":0,""instruction_reader_contracts"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""native_global_identities"":0,""native_global_object_arguments"":0,""native_global_scalar_reads"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,call_parameters,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,container_argument_contracts,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,container_relations,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,field_accesses,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,fixed_memory_equalities,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,forward_enums,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,forwarded_trusted_arguments,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,global_storage_roots,1
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,import_prototypes,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,indexed_object_arguments,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,instruction_reader_contracts,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,integer_pointer_values,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,koperation_pointer_results,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,loop_pointer_values,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,native_global_identities,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,native_global_object_arguments,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,native_global_scalar_reads,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,pointer_exchanges,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,pointer_values,1
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,prototypes,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,read_chain_loads,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,same_object_pointer_differences,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,typed_object_parameters,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,unused_pointer_operands,0
+p-native-record-packets-20261014/lowered-after/12285/types.gz,6,json_log_field,user_address_copies,0
+p-native-record-packets-20261014/lowered-after/12285/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/assembly-requirements.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/program.o""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12285/codegen.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12285/codegen.gz,1,field,mtriple,"bpf"","
+p-native-record-packets-20261014/lowered-after/12285/codegen.gz,1,field,mcpu,"v3"","
+p-native-record-packets-20261014/lowered-after/12285/codegen.gz,1,field,filetype,"obj"","
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"", ""-passes=ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/native.bc"", ""-o"", ""/tmp/p-native-record-packets-20261014/lowered-after/12285/idioms.bc""], ""rc"": 0}"
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,json_log_field,rc,0
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/loop-counts.so"","
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/sections.so"","
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/clamp.so"","
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-native-record-abi-20261014/compiler/fences.so"","
+p-native-record-packets-20261014/lowered-after/12285/idioms.gz,1,field,passes,"ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-native-record-packets-20261014:artifact-counts,0,json,regular_files,127
+p-native-record-packets-20261014:artifact-counts,0,json,member_bytes,5029844
+p-native-record-packets-20261014:artifact-counts,0,json,extensions..gz,127

@@ -1,0 +1,470 @@
+member,line_in_preview,record,key,value
+proto-parser-overflow-20261014-01/codegen-1.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/1.bc"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/1.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/codegen-1.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/codegen-1.log.gz,1,field,mtriple,"bpf"","
+proto-parser-overflow-20261014-01/codegen-1.log.gz,1,field,mcpu,"v3"","
+proto-parser-overflow-20261014-01/codegen-1.log.gz,1,field,filetype,"obj"","
+proto-parser-overflow-20261014-01/qemu.log.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""--version""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/qemu.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/shape-0.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/shape"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/combined.bc"", ""bpf"", ""0"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/0.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/shape-0.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/stack-0.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/0.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/stack-0.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/source-unused-declarations.log.gz,1,observation,text,"{""argv"": [""opt-18"", ""--strip-debug"", ""-passes=globaldce"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/reduced.bc"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/source.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/source-unused-declarations.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/source-unused-declarations.log.gz,1,field,passes,"globaldce"","
+proto-parser-overflow-20261014-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/sources/parser-outlined-overflow/control.cpp"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/native.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/control""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/control-build.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/control-build.log.gz,1,field,std,"c++17"","
+proto-parser-overflow-20261014-01/shape-1.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/shape"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/combined.bc"", ""bpf"", ""1"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/1.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/shape-1.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/compiled-host-guest.json.gz,0,json,returncode,0
+proto-parser-overflow-20261014-01/compiled-host-guest.json.gz,0,json,host_reclaimed,true
+proto-parser-overflow-20261014-01/ir-1.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/1.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/ir-1.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/ir-1.log.gz,117,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-parser-overflow-20261014-01/ir-1.log.gz,343,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-parser-overflow-20261014-01/ir-1.log.gz,371,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-parser-overflow-20261014-01/ir-1.log.gz,404,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-parser-overflow-20261014-01/ir-1.log.gz,417,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-parser-overflow-20261014-01/stack-2.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/2.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/stack-2.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/shape-2.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/shape"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/combined.bc"", ""bpf"", ""2"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/2.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/shape-2.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/compiler.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""--version""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/compiler.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/compiler.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv.length,16
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[2],-cpu
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[3],host
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[4],-smp
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[5],4
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[6],-m
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[7],1024
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[8],-kernel
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[10],-initrd
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-parser-overflow-20261014-01/work/compiled-guest/initramfs.gz
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[12],-append
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[14],-nographic
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+proto-parser-overflow-20261014-01/compiled-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-parser-overflow-20261014-01/reader-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-fshort-wchar"", ""-O2"", ""-g"", ""-emit-llvm"", ""-c"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/sources/parser-outlined-overflow/reader.bpf.c"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/reader.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/reader-build.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/report.log.gz,1,observation,text,"{""rc"": 0}"
+proto-parser-overflow-20261014-01/report.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/report.log.gz,16,observation,text,"""processed"": 65570,"
+proto-parser-overflow-20261014-01/report.log.gz,38,observation,text,"""processed"": 272,"
+proto-parser-overflow-20261014-01/report.log.gz,60,observation,text,"""processed"": 247,"
+proto-parser-overflow-20261014-01/ir-0.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/0.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/ir-0.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/ir-0.log.gz,79,observation,text,"br i1 %0, label %invalid, label %dispatch, !dbg !101"
+proto-parser-overflow-20261014-01/ir-0.log.gz,167,observation,text,"invalid:                                          ; preds = %dispatch, %guard"
+proto-parser-overflow-20261014-01/ir-0.log.gz,173,observation,text,"switch i64 %5, label %invalid ["
+proto-parser-overflow-20261014-01/ir-0.log.gz,201,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-parser-overflow-20261014-01/ir-0.log.gz,234,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-parser-overflow-20261014-01/ir-0.log.gz,247,observation,text,"!48 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-parser-overflow-20261014-01/codegen-0.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/0.bc"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/0.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/codegen-0.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/codegen-0.log.gz,1,field,mtriple,"bpf"","
+proto-parser-overflow-20261014-01/codegen-0.log.gz,1,field,mcpu,"v3"","
+proto-parser-overflow-20261014-01/codegen-0.log.gz,1,field,filetype,"obj"","
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv.length,28
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[3],2509363
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[4],timeout
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[7],240s
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[11],0
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[14],-cpu
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[15],host
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[16],-smp
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[17],4
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[18],-m
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[19],1024
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[20],-kernel
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[22],-initrd
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-parser-overflow-20261014-01/work/native-guest/initramfs.gz
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[24],-append
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[26],-nographic
+proto-parser-overflow-20261014-01/native-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-parser-overflow-20261014-01/codegen-2.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-stack-size-section"", ""-filetype=obj"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/2.bc"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/2.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/codegen-2.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/codegen-2.log.gz,1,field,mtriple,"bpf"","
+proto-parser-overflow-20261014-01/codegen-2.log.gz,1,field,mcpu,"v3"","
+proto-parser-overflow-20261014-01/codegen-2.log.gz,1,field,filetype,"obj"","
+proto-parser-overflow-20261014-01/source-reduction.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/shape"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/original.bc"", ""source"", ""0"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/reduced.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/source-reduction.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv.length,28
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[0],/usr/bin/python3
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[1],/workspaces/repository/tools/kvm_guest.py
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[2],--owned-exec
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[3],2509363
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[4],timeout
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[5],--signal=TERM
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[6],--kill-after=5s
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[7],240s
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[8],/usr/bin/python3
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[9],/workspaces/repository/tools/kvm_guest.py
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[10],--owned-exec
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[11],0
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[12],qemu-system-x86_64
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[13],-enable-kvm
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[14],-cpu
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[15],host
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[16],-smp
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[17],4
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[18],-m
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[19],1024
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[20],-kernel
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[21],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[22],-initrd
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[23],/workspaces/repository/results/proto-parser-overflow-20261014-01/work/compiled-guest/initramfs.gz
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[24],-append
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[25],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[26],-nographic
+proto-parser-overflow-20261014-01/compiled-owned-command.json.gz,0,json,argv[27],-no-reboot
+proto-parser-overflow-20261014-01/native-codegen.log.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=x86_64-linux-gnu"", ""-filetype=obj"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/native.bc"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/native.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/native-codegen.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/native-codegen.log.gz,1,field,mtriple,"x86_64-linux-gnu"","
+proto-parser-overflow-20261014-01/native-codegen.log.gz,1,field,filetype,"obj"","
+proto-parser-overflow-20261014-01/context.json.gz,0,json,image,/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-parser-overflow-20261014-01/context.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-parser-overflow-20261014-01/context.json.gz,0,json,source,results/proto-parser-overflow-20261014-preflight-02/source.bc.gz
+proto-parser-overflow-20261014-01/context.json.gz,0,json,function,_parse_integer_limit
+proto-parser-overflow-20261014-01/context.json.gz,0,json,native_plan,docs/native-set.md
+proto-parser-overflow-20261014-01/context.json.gz,0,json,scope,Same parser source and loop cut; outline only the overflow arithmetic with scalar inputs/result; no new operation or full batch
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,commit,0defad7257648810c5406e21c690e03851a7f2a6
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,remote,0defad7257648810c5406e21c690e03851a7f2a6
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths.length,24
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[0],experiments/proto/parser-outlined-overflow/README.md
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[1],experiments/proto/parser-outlined-overflow/analysis.md
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[2],experiments/proto/parser-outlined-overflow/attempts.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[3],experiments/proto/parser-outlined-overflow/boundaries.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[4],experiments/proto/parser-outlined-overflow/cases.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[5],experiments/proto/parser-outlined-overflow/code-control.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[6],experiments/proto/parser-outlined-overflow/control.cpp
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[7],experiments/proto/parser-outlined-overflow/coverage.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[8],experiments/proto/parser-outlined-overflow/extract.py
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[9],experiments/proto/parser-outlined-overflow/fixture.h
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[10],experiments/proto/parser-outlined-overflow/measurements.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[11],experiments/proto/parser-outlined-overflow/native.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[12],experiments/proto/parser-outlined-overflow/outline-inputs.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[13],experiments/proto/parser-outlined-overflow/outline-operations.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[14],experiments/proto/parser-outlined-overflow/priority.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[15],experiments/proto/parser-outlined-overflow/reader.bpf.c
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[16],experiments/proto/parser-outlined-overflow/record-accesses.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[17],experiments/proto/parser-outlined-overflow/record-audit.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[18],experiments/proto/parser-outlined-overflow/record-stores.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[19],experiments/proto/parser-outlined-overflow/run.py
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[20],experiments/proto/parser-outlined-overflow/saved-state.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[21],experiments/proto/parser-outlined-overflow/shape.cpp
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[22],experiments/proto/parser-outlined-overflow/source-histories.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,paths[23],experiments/proto/parser-outlined-overflow/stack.csv
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,own_prototype_clean,true
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,temporary_workspaces,0
+proto-parser-overflow-20261014-01/publication.json.gz,0,json,lane_build_trees_created,0
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv.length,16
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[1],-enable-kvm
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[2],-cpu
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[3],host
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[4],-smp
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[5],4
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[6],-m
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[7],1024
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[8],-kernel
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[10],-initrd
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[11],/workspaces/repository/results/proto-parser-overflow-20261014-01/work/native-guest/initramfs.gz
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[12],-append
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[14],-nographic
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,argv[15],-no-reboot
+proto-parser-overflow-20261014-01/native-command.json.gz,0,json,image_sha256,2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd
+proto-parser-overflow-20261014-01/reader-link.log.gz,1,observation,text,"{""argv"": [""llvm-link-18"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/source.bc"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/reader.bc"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/combined.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/reader-link.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/source-ir.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/source.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/source-ir.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/source-ir.log.gz,82,observation,text,"!1 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-parser-overflow-20261014-01/shape-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/sources/parser-outlined-overflow/shape.cpp"", ""-o"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/shape""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/shape-build.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-parser-overflow-20261014-01/shape-build.log.gz,1,field,std,"c++17"","
+proto-parser-overflow-20261014-01/shape-build.log.gz,3,observation,text,/workspaces/repository/results/proto-parser-overflow-20261014-01/work/sources/parser-outlined-overflow/../integer-parser-verified-steps/shape.cpp:188:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+proto-parser-overflow-20261014-01/native-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-parser-overflow-20261014-01/native-serial.log.gz,800,observation,text,PROTO_RESULTS_END
+proto-parser-overflow-20261014-01/native-serial.log.gz,803,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2509547 (timeout)
+proto-parser-overflow-20261014-01/native-host-guest.json.gz,0,json,returncode,0
+proto-parser-overflow-20261014-01/native-host-guest.json.gz,0,json,host_reclaimed,true
+proto-parser-overflow-20261014-01/compiled-serial.log.gz,10,observation,text,PROTO_RESULTS_BEGIN
+proto-parser-overflow-20261014-01/compiled-serial.log.gz,14718,observation,text,PROTO_RESULTS_END
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,wk_run,wk-20261011T175901Z
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.rank,1
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.function,_parse_integer_limit
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.compiled_callers,12390
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.wk_id,15398
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.verifier_class,verifier_limit
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.diagnostic,The sequence of 8193 jumps is too complex.
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.selected,1
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,row.wk_run,wk-20261011T175901Z
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.kind,blocker
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.function,_parse_integer_limit
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.metric,trace_functions_blocked
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.value,841
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.state,rejected
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.cause,verifier_limit: The sequence of # jumps is too complex.
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,historical_busybox.owner,U
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.function,_parse_integer_limit
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.cause,
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.owner,
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.paths_blocked,0
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.own_body_state,admitted
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.kind,body
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.greedy_80,0
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.mandatory_80,0
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.closure_cause,
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,later_worklist.closure_owner,
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,latest_scoped.callee,_parse_integer_limit
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,latest_scoped.functions,243
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,latest_scoped.state,not_checked
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,latest_scoped.cause,pending
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,latest_scoped.owner,V
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,previous,Generic parser back-edge cut already measured
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,question,Outline the finite five-operation overflow arithmetic block with four scalar arguments and an i32 result; keep original guard and loop cut
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,original_admission_gain,0
+proto-parser-overflow-20261014-01/selection.json.gz,0,json,new_operations,0
+proto-parser-overflow-20261014-01/native-shape.log.gz,1,observation,text,"{""argv"": [""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/shape"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/source.bc"", ""native"", ""0"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/native.bc""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/native-shape.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/ir-2.log.gz,1,observation,text,"{""argv"": [""llvm-dis-18"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/2.bc"", ""-o"", ""-""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/ir-2.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/ir-2.log.gz,117,observation,text,"switch i64 %1, label %invalid.phase ["
+proto-parser-overflow-20261014-01/ir-2.log.gz,337,observation,text,invalid.phase:                                    ; preds = %resume.dispatch
+proto-parser-overflow-20261014-01/ir-2.log.gz,376,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+proto-parser-overflow-20261014-01/ir-2.log.gz,409,observation,text,"!35 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+proto-parser-overflow-20261014-01/ir-2.log.gz,424,observation,text,"!50 = !DIFile(filename: ""integer-parser-verified-steps"", directory: ""."")"
+proto-parser-overflow-20261014-01/stack-1.log.gz,1,observation,text,"{""argv"": [""llvm-readobj-18"", ""--stack-sizes"", ""/workspaces/repository/results/proto-parser-overflow-20261014-01/work/1.o""], ""rc"": 0}"
+proto-parser-overflow-20261014-01/stack-1.log.gz,1,json_log_field,rc,0
+proto-parser-overflow-20261014-01/compiled/1-verifier.log.gz,946,observation,text,stack depth 0+0+0
+proto-parser-overflow-20261014-01/compiled/1-verifier.log.gz,947,observation,text,processed 272 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+proto-parser-overflow-20261014-01/compiled/0-verifier.log.gz,3,observation,text,stack depth 0+24+0
+proto-parser-overflow-20261014-01/compiled/0-verifier.log.gz,4,observation,text,processed 65570 insns (limit 1000000) max_states_per_insn 4 total_states 694 peak_states 694 mark_read 0
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,rows,2464
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns.length,18
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[0],variant
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[1],id
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[2],result
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[3],oracle
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[4],value
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[5],oracle_value
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[6],reads
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[7],calls
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[8],pending
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[9],trace_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[10],input_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[11],result_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[12],access_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[13],done_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[14],invalid_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[15],test_run_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[16],pending_result_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,columns[17],pending_output_errors
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,malformed_rows,0
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,header_recognized,true
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,preface.length,0
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,schema_known,true
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,schema_source,named header
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.0,1796
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.1,270
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2,128
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4,30
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.3,38
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.6,16
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.16,68
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.20,2
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483668,10
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.17,6
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483665,2
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483713,12
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.1023,10
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.4095,10
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.5,12
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.7,6
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.9,14
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.8,10
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.11,6
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483666,2
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.14,2
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483667,2
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result.2147483903,12
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.result_errors.0,2464
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,counts.pending_result_errors.0,2464
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,outcomes.length,2464
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.count,2464
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.min,3.0
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.max,4098.0
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,numeric.calls.sum,65024.0
+proto-parser-overflow-20261014-01/compiled/cases.csv.gz,0,json,small_rows.length,0
+proto-parser-overflow-20261014-01/compiled/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-parser-overflow-20261014-01/compiled/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-parser-overflow-20261014-01/compiled/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,rows,3
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns.length,6
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns[0],variant
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns[1],rc
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns[2],errno
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns[3],instructions
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns[4],jit_bytes
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,columns[5],map_bytes
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,malformed_rows,0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,header_recognized,true
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,preface.length,0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,schema_known,true
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,schema_source,named header
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,outcomes.length,0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.count,3
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.min,0.0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.max,1075.0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.jit_bytes.sum,2119.0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.count,3
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.min,0.0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.max,74768.0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,numeric.map_bytes.sum,149536.0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows.length,3
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0].length,6
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][0],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][1],-7
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][2],7
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][3],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][4],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[0][5],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1].length,6
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][0],1
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][1],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][2],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][3],191
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][4],1044
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[1][5],74768
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2].length,6
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][0],2
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][1],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][2],0
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][3],194
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][4],1075
+proto-parser-overflow-20261014-01/compiled/admission.csv.gz,0,json,small_rows[2][5],74768
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,rows,2
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,columns.length,3
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,columns[0],column_1
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,columns[1],column_2
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,columns[2],column_3
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,malformed_rows,0
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,header_recognized,false
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,preface.length,0
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,schema_known,false
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,schema_source,unknown
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,outcomes.length,0
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows.length,2
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0].length,3
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][0],cases
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][1],admitted
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[0][2],errors
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1].length,3
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][0],2464
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][1],2
+proto-parser-overflow-20261014-01/compiled/verdict.csv.gz,0,json,small_rows[1][2],0
+proto-parser-overflow-20261014-01/compiled/control.log.gz,43,observation,text,"libbpf: object '0': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-parser-overflow-20261014-01/compiled/control.log.gz,49,observation,text,libbpf: prog 'parser_entry': BPF program load failed: -E2BIG
+proto-parser-overflow-20261014-01/compiled/control.log.gz,50,observation,text,libbpf: prog 'parser_entry': failed to load: -E2BIG
+proto-parser-overflow-20261014-01/compiled/control.log.gz,51,observation,text,libbpf: failed to load object '/0.o'
+proto-parser-overflow-20261014-01/compiled/control.log.gz,94,observation,text,"libbpf: object '1': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-parser-overflow-20261014-01/compiled/control.log.gz,144,observation,text,"libbpf: object '2': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+proto-parser-overflow-20261014-01/compiled/2-verifier.log.gz,936,observation,text,stack depth 0+0+0+0
+proto-parser-overflow-20261014-01/compiled/2-verifier.log.gz,937,observation,text,processed 247 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,rows,1232
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns.length,14
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[0],id
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[1],base
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[2],limit
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[3],start
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[4],input_hex
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[5],result
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[6],traced_result
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[7],model
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[8],value
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[9],traced_value
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[10],model_value
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[11],reads
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[12],errors
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,columns[13],input_errors
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,malformed_rows,0
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,header_recognized,true
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,preface.length,0
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,schema_known,true
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,schema_source,named header
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.0,898
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.1,135
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2,64
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.4,15
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.3,19
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.6,8
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.16,34
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.20,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483668,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.17,3
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483665,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483713,6
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.1023,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.4095,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.5,6
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.7,3
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.9,7
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.8,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.11,3
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483666,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.14,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483667,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.result.2147483903,6
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.0,898
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.1,135
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2,64
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4,15
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.3,19
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.6,8
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.16,34
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.20,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2147483668,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.17,3
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2147483665,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2147483713,6
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.1023,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.4095,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.5,6
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.7,3
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.9,7
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.8,5
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.11,3
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2147483666,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.14,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2147483667,1
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,counts.traced_result.2147483903,6
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,outcomes.length,1232
+proto-parser-overflow-20261014-01/native/cases.csv.gz,0,json,small_rows.length,0
+proto-parser-overflow-20261014-01/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+proto-parser-overflow-20261014-01/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+proto-parser-overflow-20261014-01/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+proto-parser-overflow-20261014-01:artifact-counts,0,json,regular_files,81
+proto-parser-overflow-20261014-01:artifact-counts,0,json,member_bytes,4915935
+proto-parser-overflow-20261014-01:artifact-counts,0,json,extensions..gz,81

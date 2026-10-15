@@ -1,0 +1,781 @@
+member,line_in_preview,record,key,value
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,rc,-22
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,errno,22
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,load_instructions,117
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,verifier_log_bytes,17073
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-5809-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-1439-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-1439-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-1439-before.load.log.gz,5,observation,text,libbpf: failed to load object '/1439-before.o'
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,load_instructions,19
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,verifier_log_bytes,4138
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-10562-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/retirement.json.gz,0,json,commit,a0dc22447
+u-source-return-storage-20261014/retirement.json.gz,0,json,deleted.length,2
+u-source-return-storage-20261014/retirement.json.gz,0,json,deleted[0].path,.build/u-loop-group-20261014
+u-source-return-storage-20261014/retirement.json.gz,0,json,deleted[0].bytes,92078
+u-source-return-storage-20261014/retirement.json.gz,0,json,deleted[1].path,.build/u-source-return-storage-20261014
+u-source-return-storage-20261014/retirement.json.gz,0,json,deleted[1].bytes,77087913
+u-source-return-storage-20261014/implementation-row.json.gz,0,json,after,"| U | Generic effect rules, storage and nullability | Latest complete [seven-function returned-storage pair](../experiments/u-imports/source-return-storage-20261014/analysis.md):1→1 original bodies/full loads, new0/lost0; one source-derived208/4 write row clears perf_pin_task_context, then its global typed-pointer return rejects at18 (V interface work). All7 ELFs unchanged;2048 private returned-object records match baseline/corrected BPF and separate native;47 host controls pass. The preceding [source writes](../experiments/u-imports/source-write-completion-20261014/analysis.md) gained __sched_fork; [118 storage pairs](../experiments/u-imports/static-native-storage-20261014/analysis.md) gained swake_up_one/internal_add_timer; containing WK acceptance remains pending. Current WK200028 U38 has no U admission losses; largest19 ownership stays open (formal callers, stored lifetimes, callback containers). Seven current loop inputs need source or structural progress proofs; no retry cutoff is added. Next: repair checked pointer producers and remaining source write/loop groups without inventing field lifetime. Allocator scan still rejects scalar R0 access76, refresh native pcpu_chunk scalar-only pointee35 (V); neither rechecked here. Annotations+0/total1; test+0. U runs no whole-image batch; both small build trees retire after push. |
+"
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,pointer_tables_equal,7
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,nullability_tables_equal,7
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,original_objects_equal,7
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,added_rows,1
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,production_annotations_added,0
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,production_annotations_total,1
+u-source-return-storage-20261014/authority-invariants.json.gz,0,json,test_annotations_added,0
+u-source-return-storage-20261014/scope-21423-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-21423-before.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-21423-before.load.log.gz,6,observation,text,libbpf: failed to load object '/21423-before.o'
+u-source-return-storage-20261014/scope-12202-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-12202-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-12202-after.load.log.gz,5,observation,text,libbpf: failed to load object '/12202-after.o'
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,load_instructions,377
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,verifier_log_bytes,42028
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-21423-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,load_instructions,156
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,verifier_log_bytes,17490
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-10630-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-serial.log.gz,426,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 2540000 (timeout)
+u-source-return-storage-20261014/scope-1439-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-1439-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-1439-after.load.log.gz,5,observation,text,libbpf: failed to load object '/1439-after.o'
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,load_instructions,31
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,verifier_log_bytes,7497
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-1439-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-12202-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-12202-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-12202-before.load.log.gz,5,observation,text,libbpf: failed to load object '/12202-before.o'
+u-source-return-storage-20261014/inspect-strict.log.gz,1,observation,text,"{""argv"": ["".build/u-source-return-storage-20261014/inspect"", "".build/u-source-return-storage-20261014/perf.bc"", "".build/p-native-next-layer-bulk-20261014/image/vmlinux""], ""rc"": 0}"
+u-source-return-storage-20261014/inspect-strict.log.gz,1,json_log_field,rc,0
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,load_instructions,377
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,verifier_log_bytes,42028
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-21423-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,rc,0
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,errno,0
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,load_instructions,40
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,global_functions,2
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,verifier_log_bytes,7722
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-4386-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/commit.json.gz,0,json,commit,a0dc2244713fef52e2eed13900debcbbdf7d802e
+u-source-return-storage-20261014/commit.json.gz,0,json,stdout,
+u-source-return-storage-20261014/commit.json.gz,0,json,stderr,
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv.length,16
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[1],-enable-kvm
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[2],-cpu
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[3],host
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[4],-smp
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[5],4
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[6],-m
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[7],4096
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[8],-kernel
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[10],-initrd
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-source-return-storage-20261014/guests/scope-initramfs.gz
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[12],-append
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[14],-nographic
+u-source-return-storage-20261014/scope-command.json.gz,0,json,argv[15],-no-reboot
+u-source-return-storage-20261014/scope-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv.length,16
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[1],-enable-kvm
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[2],-cpu
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[3],host
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[4],-smp
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[5],4
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[6],-m
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[7],1024
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[8],-kernel
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[9],/workspaces/repository/.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[10],-initrd
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-source-return-storage-20261014/guests/pair-bpf-initramfs.gz
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[12],-append
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[14],-nographic
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,argv[15],-no-reboot
+u-source-return-storage-20261014/pair-bpf-command.json.gz,0,json,image_sha256,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,rc,0
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,errno,0
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,load_instructions,40
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,global_functions,2
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,verifier_log_bytes,7722
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-4386-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-10562-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-10562-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-10562-before.load.log.gz,5,observation,text,libbpf: failed to load object '/10562-before.o'
+u-source-return-storage-20261014/pairs.json.gz,0,json,.length,7
+u-source-return-storage-20261014/pairs.json.gz,0,json,[0].id,1439
+u-source-return-storage-20261014/pairs.json.gz,0,json,[0].function,user_disable_single_step
+u-source-return-storage-20261014/pairs.json.gz,0,json,[0].object_sha256,92c4f093f837d5ff8bad4664719d2af6c78d857dc2569dbea07b798031849d7d
+u-source-return-storage-20261014/pairs.json.gz,0,json,[0].before,6
+u-source-return-storage-20261014/pairs.json.gz,0,json,[0].after,6
+u-source-return-storage-20261014/pairs.json.gz,0,json,[0].added.length,0
+u-source-return-storage-20261014/pairs.json.gz,0,json,[1].id,4386
+u-source-return-storage-20261014/pairs.json.gz,0,json,[1].function,__sched_fork
+u-source-return-storage-20261014/pairs.json.gz,0,json,[1].object_sha256,5fdad58b8f58a31ee736733d433ecf53871dfe4f2e8efc7e215e87aa55669011
+u-source-return-storage-20261014/pairs.json.gz,0,json,[1].before,24
+u-source-return-storage-20261014/pairs.json.gz,0,json,[1].after,24
+u-source-return-storage-20261014/pairs.json.gz,0,json,[1].added.length,0
+u-source-return-storage-20261014/pairs.json.gz,0,json,[2].id,5809
+u-source-return-storage-20261014/pairs.json.gz,0,json,[2].function,__note_gp_changes
+u-source-return-storage-20261014/pairs.json.gz,0,json,[2].object_sha256,0a98c48dd3443dd45761516bd522b58bf59e6f4aff4479072382324f650bd35f
+u-source-return-storage-20261014/pairs.json.gz,0,json,[2].before,11
+u-source-return-storage-20261014/pairs.json.gz,0,json,[2].after,11
+u-source-return-storage-20261014/pairs.json.gz,0,json,[2].added.length,0
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].id,10562
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].function,perf_pin_task_context
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].object_sha256,c8ac94bec319cc38e4ceb967a6ee98ce68ba6f3c97278919b5b4a2781e15a59b
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].before,4
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].after,5
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].added.length,1
+u-source-return-storage-20261014/pairs.json.gz,0,json,[3].added[0],perf_pin_task_context	55251	208	4
+u-source-return-storage-20261014/pairs.json.gz,0,json,[4].id,10630
+u-source-return-storage-20261014/pairs.json.gz,0,json,[4].function,perf_event_init_task
+u-source-return-storage-20261014/pairs.json.gz,0,json,[4].object_sha256,2935f63120cf549d8c98d555e5b1d316834f09e6744b292b7a0e55e169371ebc
+u-source-return-storage-20261014/pairs.json.gz,0,json,[4].before,19
+u-source-return-storage-20261014/pairs.json.gz,0,json,[4].after,19
+u-source-return-storage-20261014/pairs.json.gz,0,json,[4].added.length,0
+u-source-return-storage-20261014/pairs.json.gz,0,json,[5].id,12202
+u-source-return-storage-20261014/pairs.json.gz,0,json,[5].function,flush_tlb_batched_pending
+u-source-return-storage-20261014/pairs.json.gz,0,json,[5].object_sha256,2abdda1bb284c3d8a51aea4b6383e84dcfd9df42497b6a30f0d99c719f15b0ca
+u-source-return-storage-20261014/pairs.json.gz,0,json,[5].before,13
+u-source-return-storage-20261014/pairs.json.gz,0,json,[5].after,13
+u-source-return-storage-20261014/pairs.json.gz,0,json,[5].added.length,0
+u-source-return-storage-20261014/pairs.json.gz,0,json,[6].id,21423
+u-source-return-storage-20261014/pairs.json.gz,0,json,[6].function,mm_init
+u-source-return-storage-20261014/pairs.json.gz,0,json,[6].object_sha256,02d0a11f74a489c5db012515fede0147eefdbb0dd5e66c06c764f0a3bf3d40cf
+u-source-return-storage-20261014/pairs.json.gz,0,json,[6].before,77
+u-source-return-storage-20261014/pairs.json.gz,0,json,[6].after,77
+u-source-return-storage-20261014/pairs.json.gz,0,json,[6].added.length,0
+u-source-return-storage-20261014/scope-5809-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-source-return-storage-20261014/scope-5809-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-source-return-storage-20261014/scope-5809-before.load.log.gz,5,observation,text,libbpf: failed to load object '/5809-before.o'
+u-source-return-storage-20261014/scope-21423-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-21423-after.load.log.gz,5,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-21423-after.load.log.gz,6,observation,text,libbpf: failed to load object '/21423-after.o'
+u-source-return-storage-20261014/scope-10630-before.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-10630-before.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-10630-before.load.log.gz,5,observation,text,libbpf: failed to load object '/10630-before.o'
+u-source-return-storage-20261014/scope-5809-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-source-return-storage-20261014/scope-5809-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-source-return-storage-20261014/scope-5809-after.load.log.gz,5,observation,text,libbpf: failed to load object '/5809-after.o'
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv.length,16
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[1],-enable-kvm
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[2],-cpu
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[3],host
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[4],-smp
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[5],4
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[6],-m
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[7],1024
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[8],-kernel
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[10],-initrd
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/u-source-return-storage-20261014/guests/pair-native-initramfs.gz
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[12],-append
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[14],-nographic
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,argv[15],-no-reboot
+u-source-return-storage-20261014/pair-native-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+u-source-return-storage-20261014/push.json.gz,0,json,rc,0
+u-source-return-storage-20261014/push.json.gz,0,json,stdout,
+u-source-return-storage-20261014/push.json.gz,0,json,stderr,"To https://github.com/eunomia-bpf/ebpfos.git
+   c8c06a7a4..a0dc22447  main -> main
+"
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,rc,-22
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,errno,22
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,load_instructions,117
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,verifier_log_bytes,17073
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-5809-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-10630-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+u-source-return-storage-20261014/scope-10630-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EACCES
+u-source-return-storage-20261014/scope-10630-after.load.log.gz,5,observation,text,libbpf: failed to load object '/10630-after.o'
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,load_instructions,31
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,verifier_log_bytes,7497
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-1439-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,.length,14
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].id,1439
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].function,user_disable_single_step
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].object_sha256,92c4f093f837d5ff8bad4664719d2af6c78d857dc2569dbea07b798031849d7d
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].before,6
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].after,6
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].load_instructions,31
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_log_bytes,7497
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_message,R1 cannot write into rdonly_untrusted_mem
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].verifier_class,other
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].load_verifier_message,R1 cannot write into rdonly_untrusted_mem
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].load_verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].load_verifier_class,other
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts[0].function,user_disable_single_step
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_757365725f64697361626c655f73696e676c655f73746570
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts[0].message,R1 cannot write into rdonly_untrusted_mem
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].subprogram_verdicts[0].instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].failed_subprogram,user_disable_single_step
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[0].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].id,1439
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].function,user_disable_single_step
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].object_sha256,92c4f093f837d5ff8bad4664719d2af6c78d857dc2569dbea07b798031849d7d
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].before,6
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].after,6
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].load_instructions,31
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_log_bytes,7497
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_message,R1 cannot write into rdonly_untrusted_mem
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].verifier_class,other
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].load_verifier_message,R1 cannot write into rdonly_untrusted_mem
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].load_verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].load_verifier_class,other
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts[0].function,user_disable_single_step
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts[0].raw_function,__wk_btf_757365725f64697361626c655f73696e676c655f73746570
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts[0].message,R1 cannot write into rdonly_untrusted_mem
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].subprogram_verdicts[0].instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].failed_subprogram,user_disable_single_step
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[1].arm,after
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].id,4386
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].function,__sched_fork
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].object_sha256,5fdad58b8f58a31ee736733d433ecf53871dfe4f2e8efc7e215e87aa55669011
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].before,24
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].after,24
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].rc,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].errno,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].load_instructions,40
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].global_functions,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_log_bytes,7722
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verification,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_message,
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_instruction,null
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].verifier_class,null
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].load_verification,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].load_verifier_message,
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].load_verifier_instruction,37
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].load_verifier_class,no_diagnostic
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].load_verifier_note,no terminating verifier diagnostic (last instruction: instruction)
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].subprogram_verdicts[0].function,__sched_fork
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].subprogram_verdicts[0].raw_function,__wk_btf_5f5f73636865645f666f726b
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].subprogram_verdicts[0].verdict,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].failed_subprogram,null
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].own_body_verdict,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].admitted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[2].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].id,4386
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].function,__sched_fork
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].object_sha256,5fdad58b8f58a31ee736733d433ecf53871dfe4f2e8efc7e215e87aa55669011
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].before,24
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].after,24
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].rc,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].errno,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].load_instructions,40
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].global_functions,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_log_bytes,7722
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verification,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_message,
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_instruction,null
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].verifier_class,null
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].load_verification,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].load_verifier_message,
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].load_verifier_instruction,37
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].load_verifier_class,no_diagnostic
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].load_verifier_note,no terminating verifier diagnostic (last instruction: instruction)
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].subprogram_verdicts[0].function,__sched_fork
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].subprogram_verdicts[0].raw_function,__wk_btf_5f5f73636865645f666f726b
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].subprogram_verdicts[0].verdict,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].failed_subprogram,null
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].own_body_verdict,admitted
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].admitted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[3].arm,after
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].id,5809
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].function,__note_gp_changes
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].object_sha256,0a98c48dd3443dd45761516bd522b58bf59e6f4aff4479072382324f650bd35f
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].before,11
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].after,11
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].rc,-22
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].errno,22
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].load_instructions,117
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_log_bytes,17073
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_instruction,64
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].verifier_class,offset_bounds
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].load_verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].load_verifier_instruction,64
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].load_verifier_class,offset_bounds
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts[0].function,__note_gp_changes
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts[0].raw_function,__wk_btf_5f5f6e6f74655f67705f6368616e676573
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts[0].message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].subprogram_verdicts[0].instruction,64
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].failed_subprogram,__note_gp_changes
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[4].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].id,5809
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].function,__note_gp_changes
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].object_sha256,0a98c48dd3443dd45761516bd522b58bf59e6f4aff4479072382324f650bd35f
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].before,11
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].after,11
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].rc,-22
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].errno,22
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].load_instructions,117
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_log_bytes,17073
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_instruction,64
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].verifier_class,offset_bounds
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].load_verifier_message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].load_verifier_instruction,64
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].load_verifier_class,offset_bounds
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts[0].function,__note_gp_changes
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts[0].raw_function,__wk_btf_5f5f6e6f74655f67705f6368616e676573
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts[0].message,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].subprogram_verdicts[0].instruction,64
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].failed_subprogram,__note_gp_changes
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[5].arm,after
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].id,10562
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].function,perf_pin_task_context
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].object_sha256,c8ac94bec319cc38e4ceb967a6ee98ce68ba6f3c97278919b5b4a2781e15a59b
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].before,4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].after,5
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].added.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].added[0],perf_pin_task_context	55251	208	4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].load_instructions,19
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_log_bytes,4138
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_message,pointer store: field authority missing for func#1 type=55251 off=208 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].load_verifier_message,pointer store: field authority missing for func#1 type=55251 off=208 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].load_verifier_instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts[0].function,perf_pin_task_context
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts[0].raw_function,__wk_btf_706572665f70696e5f7461736b5f636f6e74657874
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts[0].message,pointer store: field authority missing for func#1 type=55251 off=208 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].subprogram_verdicts[0].instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].failed_subprogram,perf_pin_task_context
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[6].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].id,10562
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].function,perf_pin_task_context
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].object_sha256,c8ac94bec319cc38e4ceb967a6ee98ce68ba6f3c97278919b5b4a2781e15a59b
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].before,4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].after,5
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].added.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].added[0],perf_pin_task_context	55251	208	4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].rc,-22
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].errno,22
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].load_instructions,19
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_log_bytes,4645
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_message,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_instruction,18
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].verifier_class,return_abi
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].load_verifier_message,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].load_verifier_instruction,18
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].load_verifier_class,return_abi
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts[0].function,perf_pin_task_context
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts[0].raw_function,__wk_btf_706572665f70696e5f7461736b5f636f6e74657874
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts[0].message,At subprogram exit the register R0 is not a scalar value (trusted_ptr_)
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].subprogram_verdicts[0].instruction,18
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].failed_subprogram,perf_pin_task_context
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[7].arm,after
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].id,10630
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].function,perf_event_init_task
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].object_sha256,2935f63120cf549d8c98d555e5b1d316834f09e6744b292b7a0e55e169371ebc
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].before,19
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].after,19
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].load_instructions,156
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_log_bytes,17490
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_message,pointer store: field authority missing for func#1 type=61565 off=1812 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].load_verifier_message,pointer store: field authority missing for func#1 type=61565 off=1812 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].load_verifier_instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts[0].function,perf_event_init_task
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts[0].raw_function,__wk_btf_706572665f6576656e745f696e69745f7461736b
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts[0].message,pointer store: field authority missing for func#1 type=61565 off=1812 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].subprogram_verdicts[0].instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].failed_subprogram,perf_event_init_task
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[8].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].id,10630
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].function,perf_event_init_task
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].object_sha256,2935f63120cf549d8c98d555e5b1d316834f09e6744b292b7a0e55e169371ebc
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].before,19
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].after,19
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].load_instructions,156
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_log_bytes,17490
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_message,pointer store: field authority missing for func#1 type=61565 off=1812 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].load_verifier_message,pointer store: field authority missing for func#1 type=61565 off=1812 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].load_verifier_instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts[0].function,perf_event_init_task
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts[0].raw_function,__wk_btf_706572665f6576656e745f696e69745f7461736b
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts[0].subprogram,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts[0].message,pointer store: field authority missing for func#1 type=61565 off=1812 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].subprogram_verdicts[0].instruction,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].failed_subprogram,perf_event_init_task
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[9].arm,after
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].id,12202
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].function,flush_tlb_batched_pending
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].object_sha256,2abdda1bb284c3d8a51aea4b6383e84dcfd9df42497b6a30f0d99c719f15b0ca
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].before,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].after,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].load_instructions,37
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_log_bytes,7857
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_message,pointer store: field authority missing for func#2 type=52779 off=1164 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].load_verifier_message,pointer store: field authority missing for func#2 type=52779 off=1164 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].load_verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts[0].function,flush_tlb_batched_pending
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts[0].raw_function,__wk_btf_666c7573685f746c625f626174636865645f70656e64696e67
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts[0].subprogram,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts[0].message,pointer store: field authority missing for func#2 type=52779 off=1164 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].subprogram_verdicts[0].instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].failed_subprogram,flush_tlb_batched_pending
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[10].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].id,12202
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].function,flush_tlb_batched_pending
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].object_sha256,2abdda1bb284c3d8a51aea4b6383e84dcfd9df42497b6a30f0d99c719f15b0ca
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].before,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].after,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].load_instructions,37
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_log_bytes,7857
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_message,pointer store: field authority missing for func#2 type=52779 off=1164 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].load_verifier_message,pointer store: field authority missing for func#2 type=52779 off=1164 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].load_verifier_instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts[0].function,flush_tlb_batched_pending
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts[0].raw_function,__wk_btf_666c7573685f746c625f626174636865645f70656e64696e67
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts[0].subprogram,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts[0].message,pointer store: field authority missing for func#2 type=52779 off=1164 size=4
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].subprogram_verdicts[0].instruction,35
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].failed_subprogram,flush_tlb_batched_pending
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[11].arm,after
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].id,21423
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].function,mm_init
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].object_sha256,02d0a11f74a489c5db012515fede0147eefdbb0dd5e66c06c764f0a3bf3d40cf
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].before,77
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].after,77
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].load_instructions,377
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_log_bytes,42028
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_message,pointer store: field authority missing for func#2 type=52779 off=887 size=1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_instruction,28
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].load_verifier_message,pointer store: field authority missing for func#2 type=52779 off=887 size=1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].load_verifier_instruction,28
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts[0].function,mm_init
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts[0].raw_function,__wk_btf_6d6d5f696e6974
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts[0].subprogram,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts[0].message,pointer store: field authority missing for func#2 type=52779 off=887 size=1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].subprogram_verdicts[0].instruction,28
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].failed_subprogram,mm_init
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[12].arm,before
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].id,21423
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].function,mm_init
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].object_sha256,02d0a11f74a489c5db012515fede0147eefdbb0dd5e66c06c764f0a3bf3d40cf
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].before,77
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].after,77
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].added.length,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].rc,-13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].errno,13
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].stage,load
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].load_instructions,377
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].global_functions,0
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_log_capacity,8388608
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_log_bytes,42028
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_log_full,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_log_level,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].stock_verifier_attempted,true
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_message,pointer store: field authority missing for func#2 type=52779 off=887 size=1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_instruction,28
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].load_verification,verifier_failure
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].load_verifier_message,pointer store: field authority missing for func#2 type=52779 off=887 size=1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].load_verifier_instruction,28
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].load_verifier_class,field_authority
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts.length,1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts[0].function,mm_init
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts[0].raw_function,__wk_btf_6d6d5f696e6974
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts[0].subprogram,2
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts[0].verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts[0].message,pointer store: field authority missing for func#2 type=52779 off=887 size=1
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].subprogram_verdicts[0].instruction,28
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].failed_subprogram,mm_init
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].own_body_verdict,rejected
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].admitted,false
+u-source-return-storage-20261014/final-verdicts.json.gz,0,json,[13].arm,after
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,load_instructions,37
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,verifier_log_bytes,7857
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-12202-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,load_instructions,156
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,verifier_log_bytes,17490
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-10630-before.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,rc,-22
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,errno,22
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,load_instructions,19
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,verifier_log_bytes,4645
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-10562-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014/scope-10562-after.load.log.gz,3,observation,text,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+u-source-return-storage-20261014/scope-10562-after.load.log.gz,4,observation,text,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+u-source-return-storage-20261014/scope-10562-after.load.log.gz,5,observation,text,libbpf: failed to load object '/10562-after.o'
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,rc,-13
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,errno,13
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,stage,load
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,load_instructions,37
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,global_functions,0
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,verifier_log_capacity,8388608
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,verifier_log_bytes,7857
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,verifier_log_full,false
+u-source-return-storage-20261014/scope-12202-after.json.gz,0,json,verifier_log_level,2
+u-source-return-storage-20261014:artifact-counts,0,json,regular_files,186
+u-source-return-storage-20261014:artifact-counts,0,json,member_bytes,15964640
+u-source-return-storage-20261014:artifact-counts,0,json,extensions..gz,186
