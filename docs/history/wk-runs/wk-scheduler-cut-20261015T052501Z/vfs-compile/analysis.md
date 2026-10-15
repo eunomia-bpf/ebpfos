@@ -1,0 +1,7 @@
+# VFS core compiler checkpoint
+
+**1,141/1,684 original `fs/*.c` functions compiled (67.76%);543 compiler failures. Own-body admission and closure are pending.** [Every original](functions.csv), [cause-first compiler frontier](causes.csv), [counts](counts.csv). Mandatory assembly/opcode rows retain observed zero counts; the dependency row is explicitly unmeasured at the load/closure phase. No native body receives eBPF credit.
+
+This is the optional VFS arm of the completed scheduler baseline, frozen compiler43aef470583fc021fb48feab54c0a44a8acee5fd and registered image15098517ab8a3fbe7cc7293dc03f22ddf64ad58dca04f89f9b451d14edbe58c6. Every internal original remains eBPF; outside calls require checked native bindings. Callees must have real compiled bodies; no placeholders. The four-CPU/4-GiB verifier and its limits remain unchanged. The current scheduler refresh and whole-image batch continue independently.
+
+Raw: `results/wk-scheduler-cut-20261015T052501Z/vfs/root-compile-checkpoint.json.gz`, per-function table and compressed `compile/` diagnostics. This extractor rereads the complete joined root cohort and normalizes actual failures; it launches no compiler or KVM. Verification/load preparation is active, so its objects and units remain necessary. The final module report will supersede this partial checkpoint and supply own-body/closure counts, real object readback and uncompiled-callee ranking before retirement.

@@ -1,0 +1,1685 @@
+function,compiled,compiler_cause,owner,own_body_admitted,closure_complete
+vfs_truncate,True,,,pending,pending
+do_truncate,True,,,pending,pending
+vfs_fallocate,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+file_start_write,True,,,pending,pending
+file_end_write,True,,,pending,pending
+stream_open,True,,,pending,pending
+nonseekable_open,True,,,pending,pending
+kernel_file_open,True,,,pending,pending
+do_dentry_open,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_file_open,True,,,pending,pending
+finish_open,True,,,pending,pending
+finish_no_open,True,,,pending,pending
+filp_open,True,,,pending,pending
+file_open_name,True,,,pending,pending
+build_open_flags,True,,,pending,pending
+filp_close,True,,,pending,pending
+filp_flush,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+file_path,True,,,pending,pending
+file_open_root,True,,,pending,pending
+dentry_open,True,,,pending,pending
+ksys_truncate,True,,,pending,pending
+__x64_sys_truncate,True,,,pending,pending
+do_ftruncate,True,,,pending,pending
+ksys_ftruncate,True,,,pending,pending
+__x64_sys_ftruncate,True,,,pending,pending
+ksys_fallocate,True,,,pending,pending
+__x64_sys_fallocate,True,,,pending,pending
+__x64_sys_faccessat,True,,,pending,pending
+do_faccessat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_faccessat2,True,,,pending,pending
+__x64_sys_access,True,,,pending,pending
+__x64_sys_chdir,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_fchdir,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_chroot,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+chmod_common,True,,,pending,pending
+vfs_fchmod,True,,,pending,pending
+__x64_sys_fchmod,True,,,pending,pending
+__x64_sys_fchmodat2,True,,,pending,pending
+do_fchmodat,True,,,pending,pending
+__x64_sys_fchmodat,True,,,pending,pending
+__x64_sys_chmod,True,,,pending,pending
+chown_common,True,,,pending,pending
+do_fchownat,True,,,pending,pending
+__x64_sys_fchownat,True,,,pending,pending
+__x64_sys_chown,True,,,pending,pending
+__x64_sys_lchown,True,,,pending,pending
+vfs_fchown,True,,,pending,pending
+ksys_fchown,True,,,pending,pending
+__x64_sys_fchown,True,,,pending,pending
+vfs_open,True,,,pending,pending
+dentry_open_nonotify,True,,,pending,pending
+build_open_how,True,,,pending,pending
+do_sys_open,True,,,pending,pending
+do_sys_openat2,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_open,True,,,pending,pending
+__x64_sys_openat,True,,,pending,pending
+__x64_sys_openat2,True,,,pending,pending
+__x64_sys_creat,True,,,pending,pending
+__x64_sys_close,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_vhangup,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_setpos,True,,,pending,pending
+vfs_llseek,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_iter_write,True,,,pending,pending
+rw_verify_area,True,,,pending,pending
+do_iter_readv_writev,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_iter_read,True,,,pending,pending
+vfs_iocb_iter_write,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_iocb_iter_read,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_copy_file_range,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+generic_file_rw_checks,True,,,pending,pending
+generic_write_check_limits,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+noop_llseek,True,,,pending,pending
+no_seek_end_llseek_size,True,,,pending,pending
+generic_file_llseek_size,True,,,pending,pending
+no_seek_end_llseek,True,,,pending,pending
+kernel_write,True,,,pending,pending
+__kernel_write,True,,,pending,pending
+__kernel_write_iter,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+warn_unsupported,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+kernel_read,True,,,pending,pending
+__kernel_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+generic_write_checks_count,True,,,pending,pending
+generic_write_checks,True,,,pending,pending
+generic_file_llseek,True,,,pending,pending
+generic_setlease.14071,True,,,pending,pending
+generic_llseek_cookie,True,,,pending,pending
+generic_atomic_write_valid,True,,,pending,pending
+fixed_size_llseek,True,,,pending,pending
+default_llseek,True,,,pending,pending
+__x64_sys_lseek,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_write,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ksys_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_read,True,,,pending,pending
+ksys_write,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_write,True,,,pending,pending
+ksys_pread64,True,,,pending,pending
+__x64_sys_pread64,True,,,pending,pending
+ksys_pwrite64,True,,,pending,pending
+__x64_sys_pwrite64,True,,,pending,pending
+__x64_sys_readv,True,,,pending,pending
+do_readv,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_readv,False,codegen: unsupported argument ABI,V,pending,pending
+do_loop_readv_writev,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__x64_sys_writev,True,,,pending,pending
+do_writev,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_writev,False,codegen: unsupported argument ABI,V,pending,pending
+__x64_sys_preadv,True,,,pending,pending
+do_preadv,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_preadv2,True,,,pending,pending
+__x64_sys_pwritev,True,,,pending,pending
+do_pwritev,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_pwritev2,True,,,pending,pending
+__x64_sys_sendfile,True,,,pending,pending
+do_sendfile,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_sendfile64,True,,,pending,pending
+__x64_sys_copy_file_range,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+get_max_files,True,,,pending,pending
+fput,True,,,pending,pending
+__fput_deferred,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+file_free,True,,,pending,pending
+____fput,True,,,pending,pending
+delayed_fput,True,,,pending,pending
+__fput,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+backing_file_free,True,,,pending,pending
+flush_delayed_fput,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+backing_file_user_path,True,,,pending,pending
+backing_file_set_user_path,True,,,pending,pending
+alloc_file_pseudo_noaccount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+alloc_empty_file_noaccount,True,,,pending,pending
+file_init_path,True,,,pending,pending
+init_file,True,,,pending,pending
+alloc_file_pseudo,True,,,pending,pending
+alloc_file,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+alloc_empty_file,True,,,pending,pending
+alloc_empty_backing_file,True,,,pending,pending
+__initstub__kmod_file_table__446_176_init_fs_stat_sysctls5,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+proc_nr_files,False,codegen: unsupported argument ABI,V,pending,pending
+__fput_sync,True,,,pending,pending
+alloc_file_clone,True,,,pending,pending
+fput_close_sync,True,,,pending,pending
+fput_close,True,,,pending,pending
+files_init,True,,,pending,pending
+files_maxfiles_init,True,,,pending,pending
+vfs_get_tree,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+thaw_super,True,,,pending,pending
+super_lock,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+thaw_super_locked,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+freeze_inc,True,,,pending,pending
+deactivate_locked_super,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+kill_super_notify,True,,,pending,pending
+__put_super,True,,,pending,pending
+destroy_super_rcu,True,,,pending,pending
+destroy_super_work,True,,,pending,pending
+super_setup_bdi_name,True,,,pending,pending
+super_setup_bdi,True,,,pending,pending
+sget_fc,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+alloc_super,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+destroy_unused_super,True,,,pending,pending
+grab_super,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+super_cache_scan,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+super_cache_count,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+super_trylock_shared,True,,,pending,pending
+sget_dev,True,,,pending,pending
+super_s_dev_test,True,,,pending,pending
+super_s_dev_set,True,,,pending,pending
+sget,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+set_anon_super_fc,True,,,pending,pending
+set_anon_super,True,,,pending,pending
+sb_init_dio_done_wq,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+retire_super,True,,,pending,pending
+kill_anon_super,True,,,pending,pending
+generic_shutdown_super,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+iterate_supers_type,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+get_tree_single,True,,,pending,pending
+test_single_super,True,,,pending,pending
+vfs_get_super,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+get_tree_nodev,True,,,pending,pending
+get_tree_keyed,True,,,pending,pending
+test_keyed_super,True,,,pending,pending
+get_anon_bdev,True,,,pending,pending
+freeze_super,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+free_anon_bdev,True,,,pending,pending
+drop_super_exclusive,True,,,pending,pending
+drop_super,True,,,pending,pending
+deactivate_super,True,,,pending,pending
+put_super,True,,,pending,pending
+mount_capable,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+iterate_supers,True,,,pending,pending
+__iterate_supers,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+user_get_super,True,,,pending,pending
+reconfigure_super,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+emergency_remount,True,,,pending,pending
+do_emergency_remount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_emergency_remount_callback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+emergency_thaw_all,True,,,pending,pending
+do_thaw_all,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_thaw_all_callback,True,,,pending,pending
+filesystems_freeze,True,,,pending,pending
+filesystems_freeze_callback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+filesystems_thaw,True,,,pending,pending
+filesystems_thaw_callback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+unregister_chrdev_region,True,,,pending,pending
+__unregister_chrdev_region,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+register_chrdev_region,True,,,pending,pending
+__register_chrdev_region,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+cdev_set_parent,True,,,pending,pending
+cdev_init,True,,,pending,pending
+cdev_default_release,True,,,pending,pending
+cdev_purge,True,,,pending,pending
+cdev_device_del,True,,,pending,pending
+cdev_device_add,True,,,pending,pending
+cdev_add,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+exact_match,True,,,pending,pending
+exact_lock,True,,,pending,pending
+cdev_del,True,,,pending,pending
+cdev_alloc,True,,,pending,pending
+cdev_dynamic_release,True,,,pending,pending
+alloc_chrdev_region,True,,,pending,pending
+__unregister_chrdev,True,,,pending,pending
+__register_chrdev,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+chrdev_show,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+cdev_put,True,,,pending,pending
+cd_forget,True,,,pending,pending
+chrdev_init,True,,,pending,pending
+base_probe,True,,,pending,pending
+chrdev_open,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_getattr_nosec,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_fillattr,True,,,pending,pending
+fill_mg_cmtime,True,,,pending,pending
+__do_trace_fill_mg_cmtime,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_getattr,True,,,pending,pending
+inode_sub_bytes,True,,,pending,pending
+inode_set_bytes,True,,,pending,pending
+inode_get_bytes,True,,,pending,pending
+inode_add_bytes,True,,,pending,pending
+generic_fill_statx_attr,True,,,pending,pending
+generic_fill_statx_atomic_writes,True,,,pending,pending
+__inode_sub_bytes,True,,,pending,pending
+__inode_add_bytes,True,,,pending,pending
+vfs_fstat,True,,,pending,pending
+vfs_fstatat,True,,,pending,pending
+vfs_statx,True,,,pending,pending
+vfs_statx_path,True,,,pending,pending
+__x64_sys_stat,True,,,pending,pending
+cp_old_stat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_lstat,True,,,pending,pending
+__x64_sys_fstat,True,,,pending,pending
+__x64_sys_newstat,True,,,pending,pending
+cp_new_stat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_newlstat,True,,,pending,pending
+__x64_sys_newfstatat,True,,,pending,pending
+__x64_sys_newfstat,True,,,pending,pending
+__x64_sys_readlinkat,True,,,pending,pending
+do_readlinkat,True,,,pending,pending
+__x64_sys_readlink,True,,,pending,pending
+do_statx,True,,,pending,pending
+cp_statx,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_statx_fd,True,,,pending,pending
+__x64_sys_statx,True,,,pending,pending
+would_dump,True,,,pending,pending
+unregister_binfmt,True,,,pending,pending
+setup_new_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+setup_arg_pages,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+set_binfmt,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+remove_arg_zero,True,,,pending,pending
+get_arg_page,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+put_arg_page,True,,,pending,pending
+acct_arg_size,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+open_exec,True,,,pending,pending
+do_open_execat,True,,,pending,pending
+finalize_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+copy_string_kernel,True,,,pending,pending
+bprm_change_interp,True,,,pending,pending
+begin_new_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_sched_prepare_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+exec_mmap,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+unshare_sighand,True,,,pending,pending
+set_dumpable,True,,,pending,pending
+__set_task_comm,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+class_fd_prepare_destructor,True,,,pending,pending
+__do_trace_task_rename,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__register_binfmt,True,,,pending,pending
+__initstub__kmod_exec__755_2003_init_fs_exec_sysctls5,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+proc_dointvec_minmax_coredump,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+path_noexec,True,,,pending,pending
+kernel_execve,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+alloc_bprm,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+count_strings_kernel,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+bprm_stack_limits,True,,,pending,pending
+copy_strings_kernel,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+bprm_execve,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+free_bprm,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_sched_process_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_execve,True,,,pending,pending
+do_execveat_common,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+count,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+copy_strings,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_execveat,True,,,pending,pending
+pipe_unlock,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pipe_lock,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+generic_pipe_buf_try_steal,True,,,pending,pending
+generic_pipe_buf_release,True,,,pending,pending
+generic_pipe_buf_get,True,,,pending,pending
+__initstub__kmod_pipe__467_1552_init_pipe_fs5,True,,,pending,pending
+init_pipe_fs,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+proc_dopipe_max_size,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_proc_uint_conv_pipe_maxsz,True,,,pending,pending
+pipefs_init_fs_context,True,,,pending,pending
+pipefs_dname,True,,,pending,pending
+pipe_double_lock,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+account_pipe_buffers,True,,,pending,pending
+too_many_pipe_buffers_soft,True,,,pending,pending
+too_many_pipe_buffers_hard,True,,,pending,pending
+pipe_is_unprivileged_user,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+alloc_pipe_info,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+free_pipe_info,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+create_pipe_files,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+put_pipe_info,True,,,pending,pending
+anon_pipe_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+anon_pipe_write,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pipe_poll,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+pipe_ioctl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fifo_open,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pipe_release,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pipe_fasync,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wait_for_partner,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+anon_pipe_put_page,True,,,pending,pending
+anon_pipe_buf_release,True,,,pending,pending
+anon_pipe_buf_try_steal,True,,,pending,pending
+do_pipe_flags,True,,,pending,pending
+__do_pipe_flags,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_pipe2,True,,,pending,pending
+do_pipe2,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_pipe,True,,,pending,pending
+pipe_wait_readable,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pipe_wait_writable,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+round_pipe_size,True,,,pending,pending
+pipe_resize_ring,True,,,pending,pending
+get_pipe_info,True,,,pending,pending
+fifo_pipe_read,True,,,pending,pending
+fifo_pipe_write,True,,,pending,pending
+pipe_fcntl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_unlink,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+may_delete_dentry,True,,,pending,pending
+inode_permission,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__check_sticky,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+generic_permission,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_symlink,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+may_create_dentry,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_rmdir,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_rename,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+dont_mount,True,,,pending,pending
+vfs_readlink,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_path_parent_lookup,True,,,pending,pending
+__filename_parentat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+path_parentat,True,,,pending,pending
+restore_nameidata,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+path_init,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+link_path_walk,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+complete_walk,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+terminate_walk,True,,,pending,pending
+drop_links,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+try_to_unlazy,True,,,pending,pending
+legitimize_links,True,,,pending,pending
+__legitimize_path,True,,,pending,pending
+legitimize_root,True,,,pending,pending
+put_link,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+handle_dots,True,,,pending,pending
+lookup_fast,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+lookup_slow,True,,,pending,pending
+step_into_slowpath,True,,,pending,pending
+__follow_mount_rcu,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+try_to_unlazy_next,True,,,pending,pending
+__traverse_mounts,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+pick_link,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+nd_alloc_stack,True,,,pending,pending
+path_put,True,,,pending,pending
+nd_jump_root,True,,,pending,pending
+set_root.14227,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+path_get,True,,,pending,pending
+__lookup_slow,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+choose_mountpoint_rcu,True,,,pending,pending
+choose_mountpoint,True,,,pending,pending
+vfs_path_lookup,True,,,pending,pending
+do_getname_kernel,True,,,pending,pending
+filename_lookup,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+putname,True,,,pending,pending
+path_lookupat,True,,,pending,pending
+handle_lookup_down,True,,,pending,pending
+vfs_mkobj,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_mknod,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_mkdir,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+end_dirop,True,,,pending,pending
+vfs_link,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_get_link,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_create,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+user_path_at,True,,,pending,pending
+do_getname,True,,,pending,pending
+getname_long,True,,,pending,pending
+try_lookup_noperm,True,,,pending,pending
+lookup_noperm_common,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+full_name_hash,True,,,pending,pending
+start_renaming_two_dentries,True,,,pending,pending
+lock_rename_child,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+unlock_rename,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+lock_two_directories,True,,,pending,pending
+start_renaming_dentry,True,,,pending,pending
+lookup_one_common,True,,,pending,pending
+lookup_one_qstr_excl,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+lookup_dcache,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+start_renaming,True,,,pending,pending
+__start_renaming,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+start_removing_user_path_at,True,,,pending,pending
+__start_removing_path,True,,,pending,pending
+__start_dirop,True,,,pending,pending
+start_removing_noperm,True,,,pending,pending
+start_removing_killable,True,,,pending,pending
+start_removing_dentry,True,,,pending,pending
+start_removing,True,,,pending,pending
+start_creating_user_path,True,,,pending,pending
+filename_create,True,,,pending,pending
+start_creating_path,True,,,pending,pending
+start_creating_noperm,True,,,pending,pending
+start_creating_killable,True,,,pending,pending
+start_creating_dentry,True,,,pending,pending
+start_creating,True,,,pending,pending
+page_get_link,True,,,pending,pending
+__page_get_link,True,,,pending,pending
+page_put_link,True,,,pending,pending
+page_symlink,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+page_readlink,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+page_get_link_raw,True,,,pending,pending
+lookup_one_unlocked,True,,,pending,pending
+lookup_one_positive_unlocked,True,,,pending,pending
+lookup_one_positive_killable,True,,,pending,pending
+lookup_one,True,,,pending,pending
+lookup_noperm_unlocked,True,,,pending,pending
+lookup_noperm_positive_unlocked,True,,,pending,pending
+lookup_noperm,True,,,pending,pending
+kernel_tmpfile_open,True,,,pending,pending
+vfs_tmpfile,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+may_open,True,,,pending,pending
+kern_path,True,,,pending,pending
+hashlen_string,True,,,pending,pending
+getname_kernel,True,,,pending,pending
+follow_up,True,,,pending,pending
+follow_down_one,True,,,pending,pending
+follow_down,True,,,pending,pending
+end_renaming,True,,,pending,pending
+end_creating_path,True,,,pending,pending
+dentry_create,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+may_o_create,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+atomic_open,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__initstub__kmod_namei__483_1249_init_fs_namei_sysctls5,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+filename_init,True,,,pending,pending
+getname_flags,True,,,pending,pending
+getname_uflags,True,,,pending,pending
+__getname_maybe_null,True,,,pending,pending
+delayed_getname,True,,,pending,pending
+delayed_getname_uflags,True,,,pending,pending
+putname_to_delayed,True,,,pending,pending
+dismiss_delayed_filename,True,,,pending,pending
+complete_getname,True,,,pending,pending
+nd_jump_link,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+may_linkat,True,,,pending,pending
+start_dirop,True,,,pending,pending
+kern_path_parent,True,,,pending,pending
+start_removing_path,True,,,pending,pending
+path_pts,True,,,pending,pending
+may_open_dev,True,,,pending,pending
+do_file_open,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+path_openat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_tmpfile,True,,,pending,pending
+do_o_path,True,,,pending,pending
+lookup_open,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_file_open_root,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+filename_mknodat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_mknodat,True,,,pending,pending
+__x64_sys_mknod,True,,,pending,pending
+filename_mkdirat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_mkdirat,True,,,pending,pending
+__x64_sys_mkdir,True,,,pending,pending
+filename_rmdir,True,,,pending,pending
+__x64_sys_rmdir,True,,,pending,pending
+filename_unlinkat,True,,,pending,pending
+__x64_sys_unlinkat,True,,,pending,pending
+__x64_sys_unlink,True,,,pending,pending
+filename_symlinkat,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__x64_sys_symlinkat,True,,,pending,pending
+__x64_sys_symlink,True,,,pending,pending
+filename_linkat,True,,,pending,pending
+__x64_sys_linkat,True,,,pending,pending
+__x64_sys_link,True,,,pending,pending
+filename_renameat2,True,,,pending,pending
+__x64_sys_renameat2,True,,,pending,pending
+__x64_sys_renameat,True,,,pending,pending
+__x64_sys_rename,True,,,pending,pending
+readlink_copy,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+kill_fasync,True,,,pending,pending
+send_sigio,True,,,pending,pending
+send_sigio_to_task,True,,,pending,pending
+file_f_owner_allocate,True,,,pending,pending
+fasync_helper,True,,,pending,pending
+fasync_remove_entry,True,,,pending,pending
+fasync_insert_entry,True,,,pending,pending
+f_setown,True,,,pending,pending
+__f_setown,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__initstub__kmod_fcntl__461_1183_fcntl_init6,True,,,pending,pending
+file_f_owner_release,True,,,pending,pending
+f_delown,True,,,pending,pending
+f_getown,True,,,pending,pending
+__x64_sys_fcntl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+check_fcntl_cmd,True,,,pending,pending
+send_sigurg,True,,,pending,pending
+send_sigurg_to_task,True,,,pending,pending
+fasync_alloc,True,,,pending,pending
+fasync_free,True,,,pending,pending
+fiemap_prep,True,,,pending,pending
+fiemap_fill_next_extent,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_ioctl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ioctl_file_clone,True,,,pending,pending
+file_ioctl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ioctl_preallocate,True,,,pending,pending
+wrap_directory_iterator,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+iterate_dir,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__x64_sys_old_readdir,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fillonedir,True,,,pending,pending
+__x64_sys_getdents,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+filldir,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_getdents64,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+filldir64,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+poll_initwait,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__pollwait,True,,,pending,pending
+pollwake,True,,,pending,pending
+poll_freewait,True,,,pending,pending
+select_estimate_accuracy,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+poll_select_set_timeout,True,,,pending,pending
+core_sys_select,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_select,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+poll_schedule_timeout,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_select,True,,,pending,pending
+poll_select_finish,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_pselect6,True,,,pending,pending
+__x64_sys_poll,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_sys_poll,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_restart_poll,True,,,pending,pending
+__x64_sys_ppoll,True,,,pending,pending
+set_dhash_entries,True,,,pending,pending
+vfs_pressure_ratio,True,,,pending,pending
+take_dentry_name_snapshot,True,,,pending,pending
+release_dentry_name_snapshot,True,,,pending,pending
+shrink_dentry_list,True,,,pending,pending
+lock_for_kill,True,,,pending,pending
+dentry_free,True,,,pending,pending
+__dentry_kill,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+d_lru_del,True,,,pending,pending
+___d_drop,True,,,pending,pending
+dentry_unlink_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__d_free_external,True,,,pending,pending
+__d_free,True,,,pending,pending
+shrink_dcache_sb,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+dentry_lru_isolate_shrink,True,,,pending,pending
+shrink_dcache_parent,True,,,pending,pending
+shrink_dcache_tree,True,,,pending,pending
+select_collect_umount,True,,,pending,pending
+select_collect,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+d_walk,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+select_collect2,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+to_shrink_list,True,,,pending,pending
+set_default_d_op,True,,,pending,pending
+d_op_flags,True,,,pending,pending
+path_has_submounts,True,,,pending,pending
+path_check_mount,True,,,pending,pending
+is_subdir,True,,,pending,pending
+dput,True,,,pending,pending
+fast_dput,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+finish_dput,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+d_lru_add,True,,,pending,pending
+dget_parent,True,,,pending,pending
+d_tmpfile,True,,,pending,pending
+d_mark_tmpfile,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+d_instantiate,True,,,pending,pending
+__d_instantiate,True,,,pending,pending
+d_flags_for_inode,True,,,pending,pending
+d_splice_alias,True,,,pending,pending
+d_splice_alias_ops,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__d_unalias,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__d_move,True,,,pending,pending
+__d_add,True,,,pending,pending
+__d_lookup_unhash,True,,,pending,pending
+__d_rehash,True,,,pending,pending
+d_same_name,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+d_rehash,True,,,pending,pending
+d_prune_aliases,True,,,pending,pending
+d_dispose_if_unused,True,,,pending,pending
+d_parent_ino,True,,,pending,pending
+d_obtain_root,True,,,pending,pending
+__d_obtain_alias,True,,,pending,pending
+d_find_any_alias,True,,,pending,pending
+__d_alloc,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+d_obtain_alias,True,,,pending,pending
+d_move,True,,,pending,pending
+d_mark_tmpfile_name,True,,,pending,pending
+d_mark_dontcache,True,,,pending,pending
+d_make_root,True,,,pending,pending
+d_make_persistent,True,,,pending,pending
+d_make_discardable,True,,,pending,pending
+d_lookup,True,,,pending,pending
+__d_lookup,True,,,pending,pending
+d_invalidate,True,,,pending,pending
+find_submount,True,,,pending,pending
+d_instantiate_new,True,,,pending,pending
+d_find_alias,True,,,pending,pending
+d_exchange,True,,,pending,pending
+d_drop,True,,,pending,pending
+d_delete,True,,,pending,pending
+d_alloc_parallel,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__d_lookup_rcu,True,,,pending,pending
+__d_lookup_rcu_op_compare,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+d_alloc_name,True,,,pending,pending
+d_alloc,True,,,pending,pending
+d_alloc_anon,True,,,pending,pending
+d_add_ci,True,,,pending,pending
+d_hash_and_lookup,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__d_lookup_unhash_wake,True,,,pending,pending
+d_add,True,,,pending,pending
+__initstub__kmod_dcache__425_246_init_fs_dcache_sysctls5,True,,,pending,pending
+init_fs_dcache_sysctls,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+proc_nr_dentry,False,codegen: unsupported argument ABI,V,pending,pending
+__d_drop,True,,,pending,pending
+dput_to_list,True,,,pending,pending
+d_find_alias_rcu,True,,,pending,pending
+prune_dcache_sb,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+dentry_lru_isolate,True,,,pending,pending
+d_set_mounted,True,,,pending,pending
+shrink_dcache_for_umount,True,,,pending,pending
+do_one_tree,True,,,pending,pending
+umount_check,True,,,pending,pending
+d_alloc_cursor,True,,,pending,pending
+d_alloc_pseudo,True,,,pending,pending
+d_ancestor,True,,,pending,pending
+vfs_caches_init_early,True,,,pending,pending
+dcache_init_early,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_caches_init,True,,,pending,pending
+dcache_init,True,,,pending,pending
+trace_raw_output_ctime,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_fill_mg_cmtime,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_ctime_ns_xchg,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_fill_mg_cmtime,True,,,pending,pending
+perf_trace_fill_mg_cmtime,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_ctime_ns_xchg,True,,,pending,pending
+perf_trace_ctime_ns_xchg,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_ctime,True,,,pending,pending
+perf_trace_ctime,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__traceiter_inode_set_ctime_to_ts,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_inode_set_ctime_to_ts,True,,,pending,pending
+__traceiter_fill_mg_cmtime,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_fill_mg_cmtime,True,,,pending,pending
+__traceiter_ctime_xchg_skip,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_ctime_xchg_skip,True,,,pending,pending
+__traceiter_ctime_ns_xchg,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_ctime_ns_xchg,True,,,pending,pending
+set_ihash_entries,True,,,pending,pending
+__bpf_trace_ctime,True,,,pending,pending
+__bpf_trace_fill_mg_cmtime,True,,,pending,pending
+__bpf_trace_ctime_ns_xchg,True,,,pending,pending
+wait_on_new_inode,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+unlock_two_nondirectories,True,,,pending,pending
+unlock_new_inode,True,,,pending,pending
+touch_atime,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+atime_needs_update,True,,,pending,pending
+generic_update_time,True,,,pending,pending
+inode_update_time,True,,,pending,pending
+current_time,True,,,pending,pending
+inode_set_ctime_current,True,,,pending,pending
+timestamp_truncate,True,,,pending,pending
+inode_set_ctime_to_ts,True,,,pending,pending
+__do_trace_ctime_xchg_skip,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_ctime_ns_xchg,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_inode_set_ctime_to_ts,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+set_nlink,True,,,pending,pending
+new_inode,True,,,pending,pending
+alloc_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+inode_init_always_gfp,True,,,pending,pending
+no_open,True,,,pending,pending
+mode_strip_sgid,True,,,pending,pending
+lock_two_nondirectories,True,,,pending,pending
+kiocb_modified,True,,,pending,pending
+file_modified_flags,True,,,pending,pending
+file_remove_privs_flags,True,,,pending,pending
+file_update_time_flags,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+dentry_needs_remove_privs,True,,,pending,pending
+iunique,True,,,pending,pending
+iput_not_last,True,,,pending,pending
+iput,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__inode_lru_list_add,True,,,pending,pending
+evict,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+clear_inode,True,,,pending,pending
+__remove_inode_hash,True,,,pending,pending
+destroy_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+i_callback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+insert_inode_locked,True,,,pending,pending
+__wait_on_freeing_inode,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+insert_inode_locked4,True,,,pending,pending
+inode_insert5,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+find_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+inode_set_flags,True,,,pending,pending
+inode_set_ctime_deleg,True,,,pending,pending
+inode_sb_list_add,True,,,pending,pending
+inode_owner_or_capable,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_nohighmem,True,,,pending,pending
+inode_needs_sync,True,,,pending,pending
+inode_just_drop,True,,,pending,pending
+inode_init_owner,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_init_once,True,,,pending,pending
+inode_dio_wait_interruptible,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_dio_wait,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_dio_finished,True,,,pending,pending
+inode_bit_waitqueue,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+init_special_inode,True,,,pending,pending
+inc_nlink,True,,,pending,pending
+in_group_or_capable,True,,,pending,pending
+ilookup,True,,,pending,pending
+find_inode_fast,True,,,pending,pending
+ilookup5_nowait,True,,,pending,pending
+ilookup5,True,,,pending,pending
+ihold,True,,,pending,pending
+igrab,True,,,pending,pending
+iget_locked,True,,,pending,pending
+iget5_locked_rcu,True,,,pending,pending
+iget5_locked,True,,,pending,pending
+get_next_ino,True,,,pending,pending
+free_inode_nonrcu,True,,,pending,pending
+find_inode_rcu,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+find_inode_nowait,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+find_inode_by_ino_rcu,True,,,pending,pending
+file_update_time,True,,,pending,pending
+file_remove_privs,True,,,pending,pending
+file_modified,True,,,pending,pending
+evict_inodes,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+dispose_list,True,,,pending,pending
+drop_nlink,True,,,pending,pending
+discard_new_inode,True,,,pending,pending
+clear_nlink,True,,,pending,pending
+address_space_init_once,True,,,pending,pending
+__insert_inode_hash,True,,,pending,pending
+__initstub__kmod_inode__627_209_init_fs_inode_sysctlsearly,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+proc_nr_inodes,False,codegen: unsupported argument ABI,V,pending,pending
+get_nr_inodes,True,,,pending,pending
+__destroy_inode,True,,,pending,pending
+get_nr_dirty_inodes,True,,,pending,pending
+inode_lru_list_add,True,,,pending,pending
+dump_mapping,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+prune_icache_sb,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_lru_isolate,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_unpin_lru_isolating,True,,,pending,pending
+inode_init_early,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_init,True,,,pending,pending
+init_once,True,,,pending,pending
+setattr_should_drop_suidgid,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+setattr_should_drop_sgid,True,,,pending,pending
+setattr_prepare,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_newsize_ok,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+setattr_copy,True,,,pending,pending
+notify_change,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+may_setattr,True,,,pending,pending
+make_bad_inode,True,,,pending,pending
+bad_file_open,True,,,pending,pending
+bad_inode_lookup,True,,,pending,pending
+bad_inode_get_link,True,,,pending,pending
+bad_inode_permission,True,,,pending,pending
+bad_inode_get_acl,True,,,pending,pending
+bad_inode_readlink,True,,,pending,pending
+bad_inode_create,True,,,pending,pending
+bad_inode_link,True,,,pending,pending
+bad_inode_unlink,True,,,pending,pending
+bad_inode_symlink,True,,,pending,pending
+bad_inode_mkdir,True,,,pending,pending
+bad_inode_rmdir,True,,,pending,pending
+bad_inode_mknod,True,,,pending,pending
+bad_inode_rename2,True,,,pending,pending
+bad_inode_setattr,True,,,pending,pending
+bad_inode_getattr,True,,,pending,pending
+bad_inode_listxattr,True,,,pending,pending
+bad_inode_fiemap,True,,,pending,pending
+bad_inode_update_time,True,,,pending,pending
+bad_inode_atomic_open,True,,,pending,pending
+bad_inode_tmpfile,True,,,pending,pending
+bad_inode_set_acl,True,,,pending,pending
+is_bad_inode,True,,,pending,pending
+iget_failed,True,,,pending,pending
+receive_fd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+alloc_fd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fd_install,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+put_unused_fd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__put_unused_fd,True,,,pending,pending
+fd_install_slowpath,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+expand_files,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+alloc_fdtable,True,,,pending,pending
+free_fdtable_rcu,True,,,pending,pending
+__free_fdtable,True,,,pending,pending
+iterate_fd,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+get_unused_fd_flags,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+get_file_rcu,True,,,pending,pending
+__get_file_rcu,True,,,pending,pending
+get_file_active,True,,,pending,pending
+fget_task_next,True,,,pending,pending
+fget_raw,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__fget_files,True,,,pending,pending
+fget,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fdget,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+close_fd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+file_close_fd_locked,True,,,pending,pending
+__file_ref_put,True,,,pending,pending
+__file_ref_put_badval,True,,,pending,pending
+dup_fd,True,,,pending,pending
+sane_fdtable_size,True,,,pending,pending
+put_files_struct,True,,,pending,pending
+exit_files,True,,,pending,pending
+__get_unused_fd_flags,True,,,pending,pending
+__x64_sys_close_range,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+file_close_fd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_close_on_exec,True,,,pending,pending
+fget_task,True,,,pending,pending
+fdget_raw,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+file_seek_cur_needs_f_lock,True,,,pending,pending
+fdget_pos,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__f_unlock_pos,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+set_close_on_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+get_close_on_exec,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+replace_fd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_dup2,True,,,pending,pending
+receive_fd_replace,True,,,pending,pending
+__x64_sys_dup3,True,,,pending,pending
+ksys_dup3,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_dup2,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__fget_files_rcu,True,,,pending,pending
+__x64_sys_dup,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+f_dupfd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+unregister_filesystem,True,,,pending,pending
+register_filesystem,True,,,pending,pending
+find_filesystem,True,,,pending,pending
+get_fs_type,True,,,pending,pending
+__initstub__kmod_filesystems__427_259_proc_filesystems_init6,True,,,pending,pending
+filesystems_proc_show,True,,,pending,pending
+get_filesystem,True,,,pending,pending
+put_filesystem,True,,,pending,pending
+list_bdev_fs_names,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+set_mphash_entries,True,,,pending,pending
+set_mhash_entries,True,,,pending,pending
+initramfs_options_setup,True,,,pending,pending
+vfsmount_to_propagation_flags,True,,,pending,pending
+vfs_kern_mount,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+fc_mount,True,,,pending,pending
+vfs_create_mount,True,,,pending,pending
+alloc_vfsmnt,True,,,pending,pending
+setup_mnt,True,,,pending,pending
+path_is_under,True,,,pending,pending
+path_is_mountpoint,True,,,pending,pending
+__lookup_mnt,True,,,pending,pending
+mount_subtree,True,,,pending,pending
+alloc_mnt_ns,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,pending,pending
+mntput_no_expire,True,,,pending,pending
+mnt_add_to_ns,True,,,pending,pending
+put_mnt_ns,True,,,pending,pending
+umount_tree,True,,,pending,pending
+namespace_unlock,True,,,pending,pending
+free_mnt_ns,True,,,pending,pending
+mnt_ns_release_rcu,True,,,pending,pending
+mnt_ns_release,True,,,pending,pending
+__umount_mnt,True,,,pending,pending
+maybe_free_mountpoint,True,,,pending,pending
+mntput_no_expire_slowpath,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_get_count,True,,,pending,pending
+__cleanup_mnt,True,,,pending,pending
+cleanup_mnt,True,,,pending,pending
+mnt_get_writers,True,,,pending,pending
+delayed_free_vfsmnt,True,,,pending,pending
+free_vfsmnt,True,,,pending,pending
+delayed_mntput,True,,,pending,pending
+mntns_get,True,,,pending,pending
+mntns_put,True,,,pending,pending
+mntns_install,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mntns_owner,True,,,pending,pending
+mntput,True,,,pending,pending
+mntget,True,,,pending,pending
+mnt_want_write_file,True,,,pending,pending
+mnt_get_write_access_file,True,,,pending,pending
+mnt_get_write_access,True,,,pending,pending
+mnt_want_write,True,,,pending,pending
+mnt_set_expiry,True,,,pending,pending
+mnt_put_write_access,True,,,pending,pending
+mnt_drop_write_file,True,,,pending,pending
+mnt_drop_write,True,,,pending,pending
+may_umount_tree,True,,,pending,pending
+may_umount,True,,,pending,pending
+mark_mounts_for_expiry,True,,,pending,pending
+kern_unmount_array,True,,,pending,pending
+kern_unmount,True,,,pending,pending
+kern_mount,True,,,pending,pending
+fc_mount_longterm,True,,,pending,pending
+clone_private_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+check_for_nsfs_mounts,True,,,pending,pending
+__has_locked_children,True,,,pending,pending
+clone_mnt,True,,,pending,pending
+mnt_ns_loop,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__mnt_is_readonly,True,,,pending,pending
+__initstub__kmod_namespace__543_6532_init_fs_namespace_sysctls5,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_release_group_id,True,,,pending,pending
+mnt_put_write_access_file,True,,,pending,pending
+sb_prepare_remount_readonly,True,,,pending,pending
+__legitimize_mnt,True,,,pending,pending
+lookup_mnt,True,,,pending,pending
+__is_local_mountpoint,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_set_mountpoint,True,,,pending,pending
+mnt_change_mountpoint,True,,,pending,pending
+make_visible,True,,,pending,pending
+mnt_make_shortterm,True,,,pending,pending
+mnt_clone_internal,True,,,pending,pending
+__detach_mounts,True,,,pending,pending
+lookup_mountpoint,True,,,pending,pending
+may_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+path_umount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_umount,True,,,pending,pending
+ksys_umount,True,,,pending,pending
+__x64_sys_oldumount,True,,,pending,pending
+from_mnt_ns,True,,,pending,pending
+get_sequential_mnt_ns,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_ns_from_dentry,True,,,pending,pending
+copy_tree,True,,,pending,pending
+collect_paths,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+drop_collected_paths,True,,,pending,pending
+dissolve_on_fput,True,,,pending,pending
+has_locked_children,True,,,pending,pending
+count_mounts,True,,,pending,pending
+__x64_sys_open_tree,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_open_tree,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+open_new_namespace,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_loopback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+lock_mount_exact,True,,,pending,pending
+lock_mnt_tree,True,,,pending,pending
+__unlock_mount,True,,,pending,pending
+get_mountpoint,True,,,pending,pending
+finish_automount,True,,,pending,pending
+do_add_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+graft_tree,True,,,pending,pending
+attach_recursive_mnt,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+invent_group_ids,True,,,pending,pending
+cleanup_group_ids,True,,,pending,pending
+path_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+can_change_locked_flags,True,,,pending,pending
+set_mount_attributes,True,,,pending,pending
+mnt_warn_timestamp_expiry,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_lock_mount,True,,,pending,pending
+do_change_type,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_move_mount_old,True,,,pending,pending
+do_new_mount,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+mount_too_revealing,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_move_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+may_use_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+can_move_mount_beneath,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+tree_contains_unbindable,True,,,pending,pending
+do_mount,True,,,pending,pending
+copy_mnt_ns,True,,,pending,pending
+__x64_sys_mount,True,,,pending,pending
+__x64_sys_fsmount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+class_fd_prepare_destructor.14684,True,,,pending,pending
+__x64_sys_move_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_move_mount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+is_path_reachable,True,,,pending,pending
+path_pivot_root,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+attach_mnt,True,,,pending,pending
+touch_mnt_namespace,True,,,pending,pending
+__x64_sys_pivot_root,True,,,pending,pending
+__x64_sys_mount_setattr,True,,,pending,pending
+wants_mount_setattr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_mount_setattr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_open_tree_attr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+show_path,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__x64_sys_statmount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+copy_mnt_id_req,True,,,pending,pending
+grab_requested_mnt_ns,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+grab_requested_root,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+statmount_string,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_listmount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_init,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+init_mount_tree,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+our_mnt,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+current_chrooted,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_may_suid,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+m_start,True,,,pending,pending
+m_stop,True,,,pending,pending
+m_next,True,,,pending,pending
+m_show,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+single_release,True,,,pending,pending
+single_open_size,True,,,pending,pending
+single_open,True,,,pending,pending
+single_start,True,,,pending,pending
+single_next,True,,,pending,pending
+single_stop,True,,,pending,pending
+seq_open,True,,,pending,pending
+seq_write,True,,,pending,pending
+seq_vprintf,True,,,pending,pending
+seq_release_private,True,,,pending,pending
+seq_release,True,,,pending,pending
+seq_read_iter,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+traverse,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+seq_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+seq_putc,True,,,pending,pending
+seq_put_decimal_ull,True,,,pending,pending
+seq_put_decimal_ull_width,True,,,pending,pending
+seq_put_decimal_ll,True,,,pending,pending
+seq_printf,True,,,pending,pending
+seq_path,True,,,pending,pending
+mangle_path,True,,,pending,pending
+seq_pad,True,,,pending,pending
+seq_open_private,True,,,pending,pending
+__seq_open_private,True,,,pending,pending
+seq_lseek,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+seq_list_start_rcu,True,,,pending,pending
+seq_list_start_head_rcu,True,,,pending,pending
+seq_list_start_head,True,,,pending,pending
+seq_list_start,True,,,pending,pending
+seq_list_next_rcu,True,,,pending,pending
+seq_list_next,True,,,pending,pending
+seq_hlist_start_rcu,True,,,pending,pending
+seq_hlist_start_percpu,True,,,pending,pending
+seq_hlist_start_head_rcu,True,,,pending,pending
+seq_hlist_start_head,True,,,pending,pending
+seq_hlist_start,True,,,pending,pending
+seq_hlist_next_rcu,True,,,pending,pending
+seq_hlist_next_percpu,True,,,pending,pending
+seq_hlist_next,True,,,pending,pending
+seq_hex_dump,False,codegen: unsupported argument ABI,V,pending,pending
+seq_file_path,True,,,pending,pending
+seq_escape_mem,False,codegen: unsupported argument ABI,V,pending,pending
+seq_dentry,True,,,pending,pending
+seq_bprintf,True,,,pending,pending
+__seq_puts,True,,,pending,pending
+seq_path_root,True,,,pending,pending
+seq_put_hex_ll,True,,,pending,pending
+seq_file_init,True,,,pending,pending
+xattr_supports_user_prefix,True,,,pending,pending
+xattr_full_name,True,,,pending,pending
+vfs_setxattr,True,,,pending,pending
+__vfs_setxattr_locked,True,,,pending,pending
+xattr_permission,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__vfs_setxattr_noperm,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__vfs_setxattr,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+xattr_resolve_name,True,,,pending,pending
+may_write_xattr,True,,,pending,pending
+vfs_removexattr,True,,,pending,pending
+__vfs_removexattr_locked,True,,,pending,pending
+__vfs_removexattr,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_listxattr,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_getxattr,True,,,pending,pending
+__vfs_getxattr,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_listxattr,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_getxattr_alloc,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+import_xattr_name,True,,,pending,pending
+setxattr_copy,True,,,pending,pending
+file_setxattr,True,,,pending,pending
+do_setxattr,True,,,pending,pending
+filename_setxattr,True,,,pending,pending
+__x64_sys_setxattrat,True,,,pending,pending
+path_setxattrat,True,,,pending,pending
+__x64_sys_setxattr,True,,,pending,pending
+__x64_sys_lsetxattr,True,,,pending,pending
+__x64_sys_fsetxattr,True,,,pending,pending
+file_getxattr,True,,,pending,pending
+do_getxattr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+filename_getxattr,True,,,pending,pending
+__x64_sys_getxattrat,True,,,pending,pending
+path_getxattrat,True,,,pending,pending
+__x64_sys_getxattr,True,,,pending,pending
+__x64_sys_lgetxattr,True,,,pending,pending
+__x64_sys_fgetxattr,True,,,pending,pending
+__x64_sys_listxattrat,True,,,pending,pending
+path_listxattrat,True,,,pending,pending
+listxattr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_listxattr,True,,,pending,pending
+__x64_sys_llistxattr,True,,,pending,pending
+__x64_sys_flistxattr,True,,,pending,pending
+__x64_sys_removexattrat,True,,,pending,pending
+path_removexattrat,True,,,pending,pending
+removexattr,True,,,pending,pending
+__x64_sys_removexattr,True,,,pending,pending
+__x64_sys_lremovexattr,True,,,pending,pending
+__x64_sys_fremovexattr,True,,,pending,pending
+xattr_list_one,True,,,pending,pending
+simple_xattr_space,True,,,pending,pending
+simple_xattr_free,True,,,pending,pending
+simple_xattr_free_rcu,True,,,pending,pending
+simple_xattr_rcu_free,True,,,pending,pending
+simple_xattr_alloc,True,,,pending,pending
+simple_xattr_get,True,,,pending,pending
+simple_xattr_hashfn,True,,,pending,pending
+simple_xattr_obj_cmpfn,True,,,pending,pending
+sx_hashfn,True,,,pending,pending
+jhash.14808,True,,,pending,pending
+simple_xattr_set,True,,,pending,pending
+simple_xattrs_lazy_alloc,True,,,pending,pending
+simple_xattr_obj_hashfn,True,,,pending,pending
+rht_lock,True,,,pending,pending
+rht_unlock.14809,True,,,pending,pending
+rht_assign_unlock,True,,,pending,pending
+simple_xattr_set_limited,True,,,pending,pending
+simple_xattr_list,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+simple_xattr_add,True,,,pending,pending
+simple_xattrs_free,True,,,pending,pending
+simple_xattr_cache_cleanup,True,,,pending,pending
+simple_write_to_buffer,True,,,pending,pending
+simple_write_begin,True,,,pending,pending
+simple_unlink,True,,,pending,pending
+__simple_unlink,True,,,pending,pending
+simple_transaction_set,True,,,pending,pending
+simple_transaction_release,True,,,pending,pending
+simple_transaction_read,True,,,pending,pending
+simple_read_from_buffer,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+simple_transaction_get,True,,,pending,pending
+simple_get_link,True,,,pending,pending
+simple_statfs,True,,,pending,pending
+simple_start_creating,True,,,pending,pending
+simple_setattr,True,,,pending,pending
+simple_rmdir,True,,,pending,pending
+simple_empty,True,,,pending,pending
+__simple_rmdir,True,,,pending,pending
+simple_rename_timestamp,True,,,pending,pending
+simple_rename_exchange,True,,,pending,pending
+simple_rename,True,,,pending,pending
+simple_remove_by_name,True,,,pending,pending
+__simple_recursive_removal,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+find_next_child,True,,,pending,pending
+simple_release_fs,True,,,pending,pending
+simple_recursive_removal,True,,,pending,pending
+simple_pin_fs,True,,,pending,pending
+simple_open,True,,,pending,pending
+simple_lookup,True,,,pending,pending
+simple_link,True,,,pending,pending
+simple_inode_init_ts,True,,,pending,pending
+simple_getattr,True,,,pending,pending
+simple_fsync_noflush,True,,,pending,pending
+simple_fsync,True,,,pending,pending
+simple_fill_super,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+dcache_dir_lseek,True,,,pending,pending
+generic_read_dir,True,,,pending,pending
+dcache_readdir,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+dcache_dir_open,True,,,pending,pending
+dcache_dir_close,True,,,pending,pending
+noop_fsync,True,,,pending,pending
+scan_positives,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+simple_done_creating,True,,,pending,pending
+simple_attr_write_signed,True,,,pending,pending
+simple_attr_write_xsigned,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+simple_attr_write,True,,,pending,pending
+simple_attr_release,True,,,pending,pending
+simple_attr_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+simple_attr_open,True,,,pending,pending
+simple_read_folio,True,,,pending,pending
+simple_write_end,True,,,pending,pending
+noop_direct_IO,True,,,pending,pending
+memory_read_from_buffer,True,,,pending,pending
+locked_recursive_removal,True,,,pending,pending
+kfree_link,True,,,pending,pending
+inode_query_iversion,True,,,pending,pending
+inode_maybe_inc_iversion,True,,,pending,pending
+init_pseudo,True,,,pending,pending
+pseudo_fs_free,True,,,pending,pending
+pseudo_fs_get_tree,True,,,pending,pending
+pseudo_fs_fill_super,True,,,pending,pending
+generic_set_sb_d_ops,True,,,pending,pending
+generic_fh_to_parent,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_fh_to_dentry,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_encode_ino32_fh,True,,,pending,pending
+generic_check_addressable,True,,,pending,pending
+direct_write_fallback,True,,,pending,pending
+always_delete_dentry,True,,,pending,pending
+alloc_anon_inode,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+simple_offset_init,True,,,pending,pending
+simple_offset_add,True,,,pending,pending
+simple_offset_remove,True,,,pending,pending
+simple_offset_rename,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+simple_offset_rename_exchange,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+simple_offset_destroy,True,,,pending,pending
+make_empty_dir_inode,True,,,pending,pending
+empty_dir_llseek,True,,,pending,pending
+empty_dir_readdir,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+empty_dir_lookup,True,,,pending,pending
+empty_dir_setattr,True,,,pending,pending
+empty_dir_listxattr,True,,,pending,pending
+is_empty_dir_inode,True,,,pending,pending
+stashed_dentry_get,True,,,pending,pending
+stash_dentry,False,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,pending,pending
+path_from_stashed,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+stashed_dentry_prune,False,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,pending,pending
+offset_dir_llseek,True,,,pending,pending
+offset_readdir,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_setlease.14882,True,,,pending,pending
+offset_dir_lookup,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+find_positive_dentry,True,,,pending,pending
+trace_raw_output_writeback_work_class,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_write_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_class,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_single_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_sb_inodes_requeue,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_queue_io,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_pages_written,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_dirty_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_folio_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_writeback_bdi_register,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_wbc_class,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_global_dirty_state,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_write_inode_template,True,,,pending,pending
+perf_trace_writeback_write_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_work_class,True,,,pending,pending
+perf_trace_writeback_work_class,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_single_inode_template,True,,,pending,pending
+perf_trace_writeback_single_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_sb_inodes_requeue,True,,,pending,pending
+perf_trace_writeback_sb_inodes_requeue,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_queue_io,True,,,pending,pending
+perf_trace_writeback_queue_io,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_pages_written,True,,,pending,pending
+perf_trace_writeback_pages_written,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_inode_template,True,,,pending,pending
+perf_trace_writeback_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_folio_template,True,,,pending,pending
+perf_trace_writeback_folio_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_dirty_inode_template,True,,,pending,pending
+perf_trace_writeback_dirty_inode_template,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_class,True,,,pending,pending
+perf_trace_writeback_class,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_writeback_bdi_register,True,,,pending,pending
+perf_trace_writeback_bdi_register,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_wbc_class,True,,,pending,pending
+perf_trace_wbc_class,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_global_dirty_state,True,,,pending,pending
+perf_trace_global_dirty_state,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_bdi_dirty_ratelimit,True,,,pending,pending
+perf_trace_bdi_dirty_ratelimit,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_event_raw_event_balance_dirty_pages,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+perf_trace_balance_dirty_pages,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_bdi_dirty_ratelimit,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+trace_raw_output_balance_dirty_pages,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__traceiter_writeback_written,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_written,True,,,pending,pending
+__traceiter_writeback_write_inode_start,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_write_inode_start,True,,,pending,pending
+__traceiter_writeback_write_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_write_inode,True,,,pending,pending
+__traceiter_writeback_wake_background,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_wake_background,True,,,pending,pending
+__traceiter_writeback_wait,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_wait,True,,,pending,pending
+__traceiter_writeback_start,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_start,True,,,pending,pending
+__traceiter_writeback_single_inode_start,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_single_inode_start,True,,,pending,pending
+__traceiter_writeback_single_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_single_inode,True,,,pending,pending
+__traceiter_writeback_sb_inodes_requeue,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_sb_inodes_requeue,True,,,pending,pending
+__traceiter_writeback_queue_io,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_queue_io,True,,,pending,pending
+__traceiter_writeback_queue,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_queue,True,,,pending,pending
+__traceiter_writeback_pages_written,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_pages_written,True,,,pending,pending
+__traceiter_writeback_mark_inode_dirty,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_mark_inode_dirty,True,,,pending,pending
+__traceiter_writeback_lazytime,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_lazytime,True,,,pending,pending
+__traceiter_writeback_exec,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_exec,True,,,pending,pending
+__traceiter_writeback_dirty_inode_start,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_dirty_inode_start,True,,,pending,pending
+__traceiter_writeback_dirty_inode_enqueue,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_dirty_inode_enqueue,True,,,pending,pending
+__traceiter_writeback_dirty_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_dirty_inode,True,,,pending,pending
+__traceiter_writeback_dirty_folio,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_dirty_folio,True,,,pending,pending
+__traceiter_writeback_bdi_register,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_writeback_bdi_register,True,,,pending,pending
+__traceiter_wbc_writepage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_wbc_writepage,True,,,pending,pending
+__traceiter_sb_mark_inode_writeback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_sb_mark_inode_writeback,True,,,pending,pending
+__traceiter_sb_clear_inode_writeback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_sb_clear_inode_writeback,True,,,pending,pending
+__traceiter_global_dirty_state,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_global_dirty_state,True,,,pending,pending
+__traceiter_folio_wait_writeback,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_folio_wait_writeback,True,,,pending,pending
+__traceiter_bdi_dirty_ratelimit,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_bdi_dirty_ratelimit,True,,,pending,pending
+__traceiter_balance_dirty_pages,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__probestub_balance_dirty_pages,True,,,pending,pending
+__bpf_trace_writeback_work_class,True,,,pending,pending
+__bpf_trace_writeback_write_inode_template,True,,,pending,pending
+__bpf_trace_writeback_class,True,,,pending,pending
+__bpf_trace_writeback_single_inode_template,True,,,pending,pending
+__bpf_trace_writeback_sb_inodes_requeue,True,,,pending,pending
+__bpf_trace_writeback_queue_io,True,,,pending,pending
+__bpf_trace_writeback_pages_written,True,,,pending,pending
+__bpf_trace_writeback_dirty_inode_template,True,,,pending,pending
+__bpf_trace_writeback_inode_template,True,,,pending,pending
+__bpf_trace_writeback_folio_template,True,,,pending,pending
+__bpf_trace_writeback_bdi_register,True,,,pending,pending
+__bpf_trace_wbc_class,True,,,pending,pending
+__bpf_trace_global_dirty_state,True,,,pending,pending
+__bpf_trace_bdi_dirty_ratelimit,True,,,pending,pending
+__bpf_trace_balance_dirty_pages,False,codegen: unsupported argument ABI,V,pending,pending
+writeback_inodes_sb_nr,True,,,pending,pending
+__writeback_inodes_sb_nr,True,,,pending,pending
+bdi_split_work_to_wbs,True,,,pending,pending
+wb_wait_for_completion,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_queue,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+finish_writeback_work,True,,,pending,pending
+writeback_inodes_sb,True,,,pending,pending
+write_inode_now,True,,,pending,pending
+writeback_single_inode,True,,,pending,pending
+inode_wait_for_writeback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__writeback_single_inode,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+inode_cgwb_move_to_attached,True,,,pending,pending
+redirty_tail_locked,True,,,pending,pending
+inode_io_list_move_locked,True,,,pending,pending
+inode_sync_complete,True,,,pending,pending
+wb_io_lists_depopulated,True,,,pending,pending
+__do_trace_writeback_single_inode_start,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+sync_lazytime,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__do_trace_writeback_write_inode_start,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_write_inode,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_single_inode,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_lazytime,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__mark_inode_dirty,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__do_trace_writeback_mark_inode_dirty,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_dirty_inode_start,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_dirty_inode,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wb_wakeup_delayed,True,,,pending,pending
+__do_trace_writeback_dirty_inode_enqueue,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+try_to_writeback_inodes_sb,True,,,pending,pending
+sync_inodes_sb,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wakeup_flusher_threads_bdi,True,,,pending,pending
+__wakeup_flusher_threads_bdi,True,,,pending,pending
+wb_wakeup,True,,,pending,pending
+sync_inode_metadata,True,,,pending,pending
+inode_io_list_del,True,,,pending,pending
+__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6,True,,,pending,pending
+start_dirtytime_writeback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+dirtytime_interval_handler,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wakeup_dirtytime_writeback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wb_start_background_writeback,True,,,pending,pending
+__do_trace_writeback_wake_background,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+sb_mark_inode_writeback,True,,,pending,pending
+__do_trace_sb_mark_inode_writeback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+sb_clear_inode_writeback,True,,,pending,pending
+__do_trace_sb_clear_inode_writeback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wb_workfn,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wb_writeback,True,,,pending,pending
+__do_trace_writeback_pages_written,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+writeback_inodes_wb,True,,,pending,pending
+queue_io,True,,,pending,pending
+__writeback_inodes_wb,True,,,pending,pending
+writeback_sb_inodes,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_sb_inodes_requeue,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+inode_sleep_on_writeback,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+move_expired_inodes,True,,,pending,pending
+__do_trace_writeback_queue_io,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_start,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_written,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__do_trace_writeback_wait,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wakeup_flusher_threads,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+get_dominating_id,True,,,pending,pending
+change_mnt_propagation,True,,,pending,pending
+transfer_propagation,True,,,pending,pending
+bulk_make_private,True,,,pending,pending
+propagate_mnt,True,,,pending,pending
+propagation_would_overmount,True,,,pending,pending
+propagate_mount_busy,True,,,pending,pending
+propagate_mount_unlock,True,,,pending,pending
+propagate_umount,True,,,pending,pending
+umount_one,True,,,pending,pending
+vfs_splice_read,True,,,pending,pending
+do_splice_read,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+copy_splice_read,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,pending,pending
+splice_to_pipe,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+splice_file_range,True,,,pending,pending
+splice_file_range_actor,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+do_splice_direct_actor,True,,,pending,pending
+direct_file_splice_eof,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+splice_direct_to_actor,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+iter_file_splice_write,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+splice_from_pipe_next,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wakeup_pipe_writers,True,,,pending,pending
+do_splice_direct,True,,,pending,pending
+direct_splice_actor,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+add_to_pipe,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__splice_from_pipe,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+splice_grow_spd,True,,,pending,pending
+splice_shrink_spd,True,,,pending,pending
+splice_from_pipe,True,,,pending,pending
+splice_file_to_pipe,True,,,pending,pending
+wait_for_space,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+wakeup_pipe_readers,True,,,pending,pending
+do_splice,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ipipe_prep,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+opipe_prep,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_vmsplice,False,codegen: unsupported argument ABI,V,pending,pending
+pipe_clear_nowait,True,,,pending,pending
+pipe_to_user,True,,,pending,pending
+page_cache_pipe_buf_release,True,,,pending,pending
+user_page_pipe_buf_try_steal,True,,,pending,pending
+__x64_sys_splice,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+do_tee,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_tee,True,,,pending,pending
+page_cache_pipe_buf_confirm,True,,,pending,pending
+page_cache_pipe_buf_try_steal,True,,,pending,pending
+vfs_fsync_range,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_fsync,True,,,pending,pending
+sync_filesystem,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+ksys_sync,True,,,pending,pending
+sync_inodes_one_sb,True,,,pending,pending
+sync_fs_one_sb,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__x64_sys_sync,True,,,pending,pending
+emergency_sync,True,,,pending,pending
+do_sync_work,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_syncfs,True,,,pending,pending
+__x64_sys_fsync,True,,,pending,pending
+do_fsync,True,,,pending,pending
+__x64_sys_fdatasync,True,,,pending,pending
+sync_file_range,True,,,pending,pending
+ksys_sync_file_range,True,,,pending,pending
+__x64_sys_sync_file_range,True,,,pending,pending
+__x64_sys_sync_file_range2,True,,,pending,pending
+vfs_utimes,True,,,pending,pending
+do_utimes,True,,,pending,pending
+__x64_sys_utimensat,True,,,pending,pending
+__x64_sys_futimesat,True,,,pending,pending
+do_futimesat,True,,,pending,pending
+__x64_sys_utimes,True,,,pending,pending
+__x64_sys_utime,True,,,pending,pending
+dentry_path_raw,True,,,pending,pending
+__dentry_path,True,,,pending,pending
+prepend_name,True,,,pending,pending
+prepend,True,,,pending,pending
+d_path,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+prepend_path,True,,,pending,pending
+__d_path,True,,,pending,pending
+d_absolute_path,True,,,pending,pending
+simple_dname,True,,,pending,pending
+dentry_path,True,,,pending,pending
+__x64_sys_getcwd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fsstack_copy_inode_size,True,,,pending,pending
+fsstack_copy_attr_all,True,,,pending,pending
+unshare_fs_struct,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+copy_fs_struct,True,,,pending,pending
+free_fs_struct,True,,,pending,pending
+set_fs_root,True,,,pending,pending
+set_fs_pwd,True,,,pending,pending
+chroot_fs_refs,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+exit_fs,True,,,pending,pending
+vfs_statfs,True,,,pending,pending
+statfs_by_dentry,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_get_fsid,True,,,pending,pending
+user_statfs,True,,,pending,pending
+fd_statfs,True,,,pending,pending
+__x64_sys_statfs,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_statfs64,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_fstatfs,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_fstatfs64,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_ustat,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pin_remove,True,,,pending,pending
+pin_insert,True,,,pending,pending
+pin_kill,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+mnt_pin_kill,True,,,pending,pending
+group_pin_kill,True,,,pending,pending
+open_related_ns,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+open_namespace,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+nsfs_get_root,True,,,pending,pending
+ns_get_path_cb,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+ns_get_path,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+open_namespace_file,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ns_get_name,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+proc_ns_file,True,,,pending,pending
+ns_ioctl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+class_fd_prepare_destructor.15166,True,,,pending,pending
+ns_match,True,,,pending,pending
+is_current_namespace,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+nsfs_init,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+nsfs_init_fs_context,True,,,pending,pending
+nsfs_put_data,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+nsfs_init_inode,True,,,pending,pending
+ns_dname,True,,,pending,pending
+nsfs_encode_fh,True,,,pending,pending
+nsfs_fh_to_dentry,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+nsfs_export_permission,True,,,pending,pending
+nsfs_export_open,True,,,pending,pending
+refcount_inc_not_zero.15179,True,,,pending,pending
+nsfs_evict,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+nsfs_show_path,True,,,pending,pending
+nsproxy_ns_active_get,True,,,pending,pending
+nsproxy_ns_active_put,True,,,pending,pending
+fs_umode_to_ftype,True,,,pending,pending
+fs_umode_to_dtype,True,,,pending,pending
+fs_ftype_to_dtype,True,,,pending,pending
+vfs_parse_monolithic_sep,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_parse_fs_qstr,True,,,pending,pending
+vfs_parse_fs_param,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+logfc,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_parse_fs_param_source,True,,,pending,pending
+vfs_dup_fs_context,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+put_fs_context,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+generic_parse_monolithic,True,,,pending,pending
+vfs_parse_comma_sep,True,,,pending,pending
+fs_context_for_submount,True,,,pending,pending
+alloc_fs_context,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fs_context_for_mount,True,,,pending,pending
+fs_context_for_reconfigure,True,,,pending,pending
+fc_drop_locked,True,,,pending,pending
+parse_monolithic_mount_data,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+vfs_clean_context,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+finish_clean_context,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+lookup_constant,True,,,pending,pending
+fs_param_is_uid,True,,,pending,pending
+fs_param_is_u32,True,,,pending,pending
+fs_param_is_u64,True,,,pending,pending
+fs_param_is_string,True,,,pending,pending
+fs_param_is_s32,True,,,pending,pending
+fs_param_is_gid,True,,,pending,pending
+fs_param_is_file_or_string,True,,,pending,pending
+fs_param_is_fd,True,,,pending,pending
+fs_param_is_enum,True,,,pending,pending
+fs_param_is_bool,True,,,pending,pending
+fs_param_is_blockdev,True,,,pending,pending
+fs_lookup_param,True,,,pending,pending
+__fs_parse,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__x64_sys_fsopen,True,,,pending,pending
+fscontext_alloc_log,True,,,pending,pending
+fscontext_create_fd,True,,,pending,pending
+fscontext_read,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fscontext_release,True,,,pending,pending
+__x64_sys_fspick,True,,,pending,pending
+__x64_sys_fsconfig,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_fsconfig_locked,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_cmd_create,True,,,pending,pending
+init_pivot_root,True,,,pending,pending
+init_mount,True,,,pending,pending
+init_umount,True,,,pending,pending
+init_chdir,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+init_chroot,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+init_chown,True,,,pending,pending
+init_chmod,True,,,pending,pending
+init_eaccess,True,,,pending,pending
+init_stat,True,,,pending,pending
+init_mknod,True,,,pending,pending
+init_link,True,,,pending,pending
+init_symlink,True,,,pending,pending
+init_unlink,True,,,pending,pending
+init_mkdir,True,,,pending,pending
+init_rmdir,True,,,pending,pending
+init_utimes,True,,,pending,pending
+init_dup,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+kernel_read_file_from_path_initns,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+kernel_read_file,True,,,pending,pending
+kernel_read_file_from_path,True,,,pending,pending
+kernel_read_file_from_fd,True,,,pending,pending
+vfsgid_in_group_p,True,,,pending,pending
+mnt_idmap_put,True,,,pending,pending
+free_mnt_idmap,True,,,pending,pending
+mnt_idmap_get,True,,,pending,pending
+make_vfsuid,True,,,pending,pending
+make_vfsgid,True,,,pending,pending
+from_vfsuid,True,,,pending,pending
+from_vfsgid,True,,,pending,pending
+alloc_mnt_idmap,True,,,pending,pending
+copy_mnt_idmap,True,,,pending,pending
+statmount_mnt_idmap,True,,,pending,pending
+vfs_dedupe_file_range_one,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_dedupe_file_range,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_clone_file_range,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+remap_verify_area,True,,,pending,pending
+generic_remap_file_range_prep,True,,,pending,pending
+__generic_remap_file_range_prep,True,,,pending,pending
+vfs_dedupe_file_range_compare,True,,,pending,pending
+generic_remap_check_len,True,,,pending,pending
+pidfs_get_root,True,,,pending,pending
+pidfs_prepare_pid,True,,,pending,pending
+pidfs_add_pid,True,,,pending,pending
+rht_unlock.15334,True,,,pending,pending
+pidfs_remove_pid,True,,,pending,pending
+pidfs_free_pid,True,,,pending,pending
+llist_add.15339,True,,,pending,pending
+pidfs_free_attr_work,True,,,pending,pending
+pidfd_pid,True,,,pending,pending
+pidfd_poll,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+pidfd_ioctl,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pidfs_file_release,True,,,pending,pending
+pidfd_show_fdinfo,True,,,pending,pending
+refcount_inc_not_zero.15343,True,,,pending,pending
+pidfs_exit,True,,,pending,pending
+pidfs_register_pid,True,,,pending,pending
+pidfs_alloc_file,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pidfs_init,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pidfs_init_fs_context,True,,,pending,pending
+pidfs_stash_dentry,True,,,pending,pending
+pidfs_put_data,True,,,pending,pending
+pidfs_init_inode,True,,,pending,pending
+pidfs_setattr,True,,,pending,pending
+pidfs_getattr,True,,,pending,pending
+pidfs_listxattr,True,,,pending,pending
+pidfs_xattr_get,True,,,pending,pending
+pidfs_xattr_set,True,,,pending,pending
+pidfs_dname,True,,,pending,pending
+pidfs_encode_fh,True,,,pending,pending
+pidfs_fh_to_dentry,True,,,pending,pending
+pidfs_export_permission,True,,,pending,pending
+pidfs_export_open,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+pidfs_evict_inode,True,,,pending,pending
+vfs_fileattr_set,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+vfs_fileattr_get,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+fileattr_fill_xflags,True,,,pending,pending
+fileattr_fill_flags,True,,,pending,pending
+copy_fsxattr_to_user,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ioctl_getflags,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+ioctl_setflags,True,,,pending,pending
+ioctl_fsgetxattr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+ioctl_fssetxattr,True,,,pending,pending
+__x64_sys_file_getattr,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__x64_sys_file_setattr,True,,,pending,pending
+getname_maybe_null,True,,,pending,pending
+fserror_report,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fserror_worker,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+__initstub__kmod_fserror__354_194_fserror_init5,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+fserror_mount,True,,,pending,pending
+fserror_unmount,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+nullfs_init_fs_context,True,,,pending,pending
+nullfs_fs_get_tree,True,,,pending,pending
+nullfs_fs_fill_super,True,,,pending,pending
+mounts_poll,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+mounts_open,True,,,pending,pending
+mounts_release,True,,,pending,pending
+show_vfsmnt,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+mounts_open_common,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+show_type,True,,,pending,pending
+show_sb_opts,True,,,pending,pending
+show_vfsmnt_opts,True,,,pending,pending
+mountinfo_open,True,,,pending,pending
+show_mountinfo,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+mountstats_open,True,,,pending,pending
+show_vfsstat,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,pending,pending
+anon_inode_make_secure_inode,True,,,pending,pending
+anon_inode_setattr,True,,,pending,pending
+anon_inode_getattr,True,,,pending,pending
+anon_inode_getfile_fmode,True,,,pending,pending
+__anon_inode_getfile,True,,,pending,pending
+anon_inode_getfile,True,,,pending,pending
+anon_inode_getfd,True,,,pending,pending
+__anon_inode_getfd,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+anon_inode_create_getfile,True,,,pending,pending
+__initstub__kmod_anon_inodes__419_359_anon_inode_init5,True,,,pending,pending
+anon_inode_init,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+anon_inodefs_init_fs_context,True,,,pending,pending
+anon_inodefs_dname,True,,,pending,pending
+anon_inode_create_getfd,True,,,pending,pending
+exit_script_binfmt,True,,,pending,pending
+load_script,True,,,pending,pending
+__initstub__kmod_binfmt_script__300_156_init_script_binfmt1,True,,,pending,pending
+exit_elf_binfmt,True,,,pending,pending
+load_elf_binary,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+load_elf_phdrs,True,,,pending,pending
+total_mapping_size,True,,,pending,pending
+maximum_alignment,True,,,pending,pending
+elf_load,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+load_elf_interp,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+create_elf_tables,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1,True,,,pending,pending
+__initstub__kmod_drop_caches__421_98_init_vm_drop_caches_sysctls5,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+drop_caches_sysctl_handler,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+drop_pagecache_sb,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+__initstub__kmod_sysctls__82_37_init_fs_sysctlsearly,False,native-boundary: outside module function lacks a checked native binding,V,pending,pending
+dynamic_dname,True,,,pending,pending

@@ -1,0 +1,9 @@
+cause,functions,phase,mechanism,owner
+native-boundary: outside module function lacks a checked native binding,374,compiler checkpoint,ABI adapters,V
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,156,compiler checkpoint,checked indirect dispatch,SC
+codegen: unsupported argument ABI,9,compiler checkpoint,ABI adapters,V
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,2,compiler checkpoint,typed globals / checked argument transport,V
+native-boundary: source ABI differs from matching-image FUNC_PROTO,2,compiler checkpoint,ABI adapters,P
+assembly: inline asm,0,compiler checkpoint,hardware leaf boundary / ABI adapters,P
+codegen: unimplemented opcode,0,compiler checkpoint,generic opcode lowering,U
+dependency not compiled,,load/closure pending,real internal callee bodies required,P/U/V/SC (callees)

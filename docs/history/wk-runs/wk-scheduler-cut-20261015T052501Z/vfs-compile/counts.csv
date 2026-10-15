@@ -1,0 +1,8 @@
+metric,value
+functions,1684
+compiled,1141
+compiler_failures,543
+own_body_admitted,pending
+closure_complete,pending
+new_compiler_calls_by_extractor,0
+new_kvm_calls_by_extractor,0
