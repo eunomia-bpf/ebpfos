@@ -2,7 +2,7 @@
 #ifndef RT_NATIVE_MANAGER_H
 #define RT_NATIVE_MANAGER_H
 #include "../../../runtime/compiled/tracing_set.h"
-#if defined(RT_PREPARE_TEST) || defined(RT_BUSYBOX_RANDOM) || defined(RT_BUSYBOX_OWNER)
+#if defined(RT_PREPARE_TEST) || defined(RT_BUSYBOX_RANDOM) || defined(RT_BUSYBOX_OWNER) || defined(RT_BUSYBOX_PENDING)
 #include "../../../runtime/compiled/program_batch.h"
 #endif
 #ifdef RT_BUSYBOX_MERGE

@@ -1,0 +1,3 @@
+function,btf_id,offset,size,object
+recalc_sigpending_tsk,59662,0,1,component17.o
+recalc_sigpending_tsk,59662,0,1,component18.o

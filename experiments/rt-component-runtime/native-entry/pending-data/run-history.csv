@@ -1,0 +1,10 @@
+run,native_completed,compiled_completed,new_native_bindings,outcome
+results/rt-busybox-pending-20261015-01,0,0,0,early source lowering omits existing binding pass; unlifted atomic before guests
+results/rt-busybox-pending-20261015-02,0,0,0,binding succeeds; closed ABI tool refuses emitted instruction before guests
+results/rt-busybox-pending-20261015-03,0,0,0,contract follows result extractvalue as well as call; refuses before guests
+results/rt-busybox-pending-20261015-04,0,0,0,contract succeeds; provider/adapter target mismatch refuses before guests
+results/rt-busybox-pending-20261015-05,1,0,0,native completes; actual replacement refuses operation context at0 instructions; no candidate publication
+results/rt-busybox-pending-20261015-06,1,0,0,native completes; incorrect copied target name refuses before candidate submission
+results/rt-busybox-pending-20261015-07,1,1,0,both guests complete; report rejects absent true source outcomes
+results/rt-busybox-pending-20261015-08,1,1,0,both guests complete; two-signal delivery covers true predicate; final reports pass
+results/rt-pending-member-regression-20261015-01,1,1,0,fresh preceding eight-group/member KVM and all prior reports pass

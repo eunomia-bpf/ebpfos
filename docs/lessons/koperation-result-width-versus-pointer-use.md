@@ -35,3 +35,7 @@ shape preserves the actual result and passes the existing compiler controls.
 Raw `results/sc-cpu-read-effects-20261011.tar.gz` retains the failed and
 corrected sources/logs. This is a host assertion and toolchain fact, with no
 pointer authority, native Linux execution or admission claim.
+
+## A source contract needs the memory effect, not the result producer, October 15
+
+The [pending-signal preparation/CSVs](../../experiments/rt-component-runtime/native-entry/pending-analysis.md) retains an original locked byte OR inside a Boolean Linux function. Early assembly lowering emits an aggregate register result with a 32-bit scalar result, but its memory footprint remains one byte. The closed-source ABI tool previously rejected that emitted instruction. It now reuses the existing decoded locked AND/OR/XOR footprint and declares only a span within one scalar BTF leaf; partial pointers, padding, unions and unknown operations refuse. The first implementation also visits an extractvalue because the result classifier intentionally follows it to its producer; require an actual call when recording the memory effect. Four focused controls preserve instruction text and reject pointer/unknown effects; ordinary source-write and global-write regressions remain separate. This declaration grants no pointer trust or lifetime and does not change the actual operation proof.

@@ -10,6 +10,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "aggregate_returns.h"
+#include "locked_bits_footprint.h"
 #include "bitfield_writes.h"
 #include "debug_parameters.h"
 #include "../../ownership/btf_c_enums.h"
@@ -352,6 +353,36 @@ static std::optional<Footprint> footprint(Value *pointer, Value *base,
     return std::nullopt;
   return Footprint{*start,*step,*trips+1,width};
 }
+// A decoded subword atomic can touch part of one scalar leaf. This does not
+// permit partial pointer representations, unions, padding or adjacent fields.
+static std::optional<Field> lockedScalarField(const btf *image,unsigned id,
+                                             uint64_t offset,uint64_t bytes) {
+  auto *type=btf__type_by_id(image,strip(image,id));
+  auto size=type?btf__resolve_size(image,id):-1;
+  if (!type || size<=0 || offset>=uint64_t(size) || bytes>uint64_t(size)-offset)return {};
+  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))return Field{"",offset,bytes};
+  if (btf_is_array(type)) {
+    auto *array=btf_array(type);auto width=btf__resolve_size(image,array->type);
+    if (width<=0 || bytes>uint64_t(width)-offset%width)return {};
+    auto field=lockedScalarField(image,array->type,offset%width,bytes);if (!field)return {};
+    field->name="["+std::to_string(offset/width)+"]"+(field->name.empty()?"":".")+field->name;
+    field->offset+=offset/width*width;return field;
+  }
+  if (!btf_is_struct(type))return {};
+  for (unsigned i=0;i<btf_vlen(type);++i) {
+    const auto &member=btf_members(type)[i];auto start=btf_member_bit_offset(type,i)/8;
+    auto width=btf__resolve_size(image,member.type);
+    if (width<=0 || offset<start || offset-start>=uint64_t(width))continue;
+    if (btf_member_bitfield_size(type,i) || btf_member_bit_offset(type,i)%8 ||
+        bytes>uint64_t(width)-(offset-start))return {};
+    auto field=lockedScalarField(image,member.type,offset-start,bytes);if (!field)return {};
+    std::string name=btf__name_by_offset(image,member.name_off);
+    field->name=name+(field->name.empty() || field->name.front()=='['?"":".")+field->name;
+    field->offset+=start;return field;
+  }
+  return {};
+}
+
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
   LLVMContext context; SMDiagnostic diagnostic;
@@ -407,6 +438,7 @@ int main(int argc,char **argv) {
   FunctionAnalysisManager analyses;
   PassBuilder builder;
   builder.registerFunctionAnalyses(analyses);
+  std::unique_ptr<ebpfos::BTF> operationImage;
   std::map<std::string,std::set<unsigned>> accessedTypes;
   std::map<std::string,std::set<unsigned>> parameterTypes;
   for (Function &function:*module) {
@@ -467,6 +499,32 @@ int main(int argc,char **argv) {
       }
     }
     for (Instruction &instruction:instructions(function)) {
+      // Preserve already-lowered, exact-width locked scalar instructions.
+      // Reuse their decoded footprint; unrecognized assembly still refuses.
+      if (!AuditOnly && !OracleABI && isa<CallInst>(instruction) && ebpfos::koperationFunction(instruction)) {
+        if (!operationImage)operationImage=std::make_unique<ebpfos::BTF>(Image.c_str());
+        auto effect=ebpfos::lockedBitsFootprint(instruction,*operationImage);
+        auto location=effect?borrow(effect->address,module->getDataLayout()):std::nullopt;
+        auto *parameter=location?sourceParameter(location->argument->getArgNo()):nullptr;
+        auto field=parameter && btf_is_ptr(parameter)?lockedScalarField(image,parameter->type,
+            location->offset,effect->bytes):std::nullopt;
+        if (!field || !location || location->argument->getParent()!=&function)
+          report_fatal_error(Twine("locked instruction has no exact scalar argument field: effect=")+Twine(bool(effect))+" argument="+Twine(bool(location))+" prototype="+Twine(bool(parameter))+" kind="+Twine(parameter?btf_kind(parameter):0));
+        unsigned typeId=strip(image,parameter->type);
+        auto *record=btf__type_by_id(image,typeId);
+        if (!record || !btf_is_struct(record))
+          report_fatal_error("locked instruction needs a typed record argument");
+        std::string type=btf__name_by_offset(image,record->name_off);
+        if (type.empty())report_fatal_error("locked instruction needs a named source record");
+        auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
+        authority.push_back(MDNode::get(context,{number(location->argument->getArgNo()),
+            MDString::get(context,type),MDString::get(context,field->name),number(field->offset),
+            number(field->bytes),number(0),number(uint64_t(-1))}));
+        accessedTypes[type].insert(typeId);
+        report<<function.getName().str()<<'\t'<<location->argument->getArgNo()<<'\t'<<type<<'\t'
+              <<field->name<<'\t'<<field->offset<<'\t'<<field->bytes<<"\t0\t1\t0\t1\t0\t-1";
+        rowEnd();++writes;continue;
+      }
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if (call->isInlineAsm()) {
           // Empty templates retain operand/clobber semantics in LLVM/BPF.

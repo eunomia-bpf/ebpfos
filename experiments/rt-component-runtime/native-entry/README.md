@@ -130,3 +130,5 @@ compiled publication. Native Linux matches64 fork/remap cases with full mapping
 topology, page permissions and contents. Seventeen published entries remain;
 one additional original member gains explicit execution evidence, not a new
 native binding or WK admission.
+
+The [pending-signal source contract and preparation](pending-README.md) retain an original byte-sized atomic, its exact source field authority and the actual replacement-context refusal. The compiled preparation journal reverses unpublished candidates while the existing BusyBox groups remain live; private admission is not entry execution or replacement credit.

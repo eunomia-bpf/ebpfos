@@ -1,0 +1,2 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+eight_entry_switch_with_nested_old_member,compiled,8,3600350180,3612907355.0,3628685170

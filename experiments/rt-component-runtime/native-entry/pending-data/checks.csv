@@ -1,0 +1,110 @@
+check,passed
+native controller completes,1
+native 32 original native signal queue cases,1
+"native coalescing, realtime multiplicity, empty queue and masks 0",1
+native two blocked signals delivered exactly once 0,1
+native 16 real BusyBox signal handlers 0,1
+"native coalescing, realtime multiplicity, empty queue and masks 1",1
+native two blocked signals delivered exactly once 1,1
+native 16 real BusyBox signal handlers 1,1
+"native coalescing, realtime multiplicity, empty queue and masks 2",1
+native two blocked signals delivered exactly once 2,1
+native 16 real BusyBox signal handlers 2,1
+"native coalescing, realtime multiplicity, empty queue and masks 3",1
+native two blocked signals delivered exactly once 3,1
+native 16 real BusyBox signal handlers 3,1
+"native coalescing, realtime multiplicity, empty queue and masks 4",1
+native two blocked signals delivered exactly once 4,1
+native 16 real BusyBox signal handlers 4,1
+"native coalescing, realtime multiplicity, empty queue and masks 5",1
+native two blocked signals delivered exactly once 5,1
+native 16 real BusyBox signal handlers 5,1
+"native coalescing, realtime multiplicity, empty queue and masks 6",1
+native two blocked signals delivered exactly once 6,1
+native 16 real BusyBox signal handlers 6,1
+"native coalescing, realtime multiplicity, empty queue and masks 7",1
+native two blocked signals delivered exactly once 7,1
+native 16 real BusyBox signal handlers 7,1
+native observer remains labeled original native,1
+native original pending predicate executes both outcomes and BusyBox,1
+compiled controller completes,1
+compiled 32 original native signal queue cases,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 0",1
+compiled two blocked signals delivered exactly once 0,1
+compiled 16 real BusyBox signal handlers 0,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 1",1
+compiled two blocked signals delivered exactly once 1,1
+compiled 16 real BusyBox signal handlers 1,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 2",1
+compiled two blocked signals delivered exactly once 2,1
+compiled 16 real BusyBox signal handlers 2,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 3",1
+compiled two blocked signals delivered exactly once 3,1
+compiled 16 real BusyBox signal handlers 3,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 4",1
+compiled two blocked signals delivered exactly once 4,1
+compiled 16 real BusyBox signal handlers 4,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 5",1
+compiled two blocked signals delivered exactly once 5,1
+compiled 16 real BusyBox signal handlers 5,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 6",1
+compiled two blocked signals delivered exactly once 6,1
+compiled 16 real BusyBox signal handlers 6,1
+"compiled coalescing, realtime multiplicity, empty queue and masks 7",1
+compiled two blocked signals delivered exactly once 7,1
+compiled 16 real BusyBox signal handlers 7,1
+compiled observer remains labeled original native,1
+compiled original pending predicate executes both outcomes and BusyBox,1
+native Linux exact signal queue results agree,1
+BusyBox handler output agrees 0,1
+BusyBox handler output agrees 1,1
+BusyBox handler output agrees 2,1
+BusyBox handler output agrees 3,1
+BusyBox handler output agrees 4,1
+BusyBox handler output agrees 5,1
+BusyBox handler output agrees 6,1
+BusyBox handler output agrees 7,1
+eight preparation transitions retain every active journal,1
+prepared descriptor ownership empty-refusal,1
+prepared descriptor ownership prefix-v1,1
+prepared descriptor ownership prefix-v2,1
+prepared descriptor ownership stale-prefix-release,1
+prepared descriptor ownership prefix-refusal,1
+prepared descriptor ownership later-prefix,1
+prepared descriptor ownership stale-later-release,1
+prepared descriptor ownership later-release,1
+only unpublished syscall entries admitted,1
+exact source byte authority 17,1
+exact source byte authority 18,1
+native pending-native-verifier actual verdict and unchanged budget,1
+compiled pending-native-verifier actual verdict and unchanged budget,1
+compiled manager-verifier actual verdict and unchanged budget,1
+compiled pending-entry-v1-refused actual verdict and unchanged budget,1
+compiled pending-entry-v2-refused actual verdict and unchanged budget,1
+compiled pending-prefix-v1 actual verdict and unchanged budget,1
+compiled pending-prefix-v2 actual verdict and unchanged budget,1
+compiled pending-later-prefix actual verdict and unchanged budget,1
+source.bc preceding source/authority unchanged,1
+secondary-source.bc preceding source/authority unchanged,1
+allocator-source.bc preceding source/authority unchanged,1
+wait-source.bc preceding source/authority unchanged,1
+fault-source.bc preceding source/authority unchanged,1
+sigabi-source.bc preceding source/authority unchanged,1
+tracefs-source.bc preceding source/authority unchanged,1
+timestamp-source.bc preceding source/authority unchanged,1
+fields1.tsv preceding source/authority unchanged,1
+fields2.tsv preceding source/authority unchanged,1
+fields3.tsv preceding source/authority unchanged,1
+fields4.tsv preceding source/authority unchanged,1
+fields5.tsv preceding source/authority unchanged,1
+fields6.tsv preceding source/authority unchanged,1
+fields7.tsv preceding source/authority unchanged,1
+fields8.tsv preceding source/authority unchanged,1
+fields9.tsv preceding source/authority unchanged,1
+fields10.tsv preceding source/authority unchanged,1
+fields11.tsv preceding source/authority unchanged,1
+fields12.tsv preceding source/authority unchanged,1
+fields13.tsv preceding source/authority unchanged,1
+fields14.tsv preceding source/authority unchanged,1
+fields15.tsv preceding source/authority unchanged,1
+fields16.tsv preceding source/authority unchanged,1

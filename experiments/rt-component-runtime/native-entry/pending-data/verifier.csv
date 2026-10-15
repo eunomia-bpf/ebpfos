@@ -1,0 +1,9 @@
+implementation,program,processed,limit,admitted
+native,pending-native-verifier,105,1000000,1
+compiled,pending-native-verifier,105,1000000,1
+compiled,manager-verifier,3986,1000000,1
+compiled,pending-entry-v1-refused,0,1000000,0
+compiled,pending-entry-v2-refused,0,1000000,0
+compiled,pending-prefix-v1,48,1000000,1
+compiled,pending-prefix-v2,48,1000000,1
+compiled,pending-later-prefix,48,1000000,1

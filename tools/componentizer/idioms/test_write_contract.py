@@ -63,6 +63,7 @@ def main():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
+    parser.add_argument('--libbpf', type=Path, default=None)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='write-contract-') as directory:
         build = Path(directory)
@@ -347,7 +348,7 @@ def main():
         root=Path(__file__).resolve().parents[3]
         subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-I',root/'kernel/tools/lib',
             root/'tools/componentizer/idioms/test_write_fixture_types.c',
-            root/'.build/libbpf-syscall-probe/build/libbpf.a','-lelf','-lz','-lzstd',
+            args.libbpf or root/'.build/libbpf-syscall-probe/build/libbpf.a','-lelf','-lz','-lzstd',
             '-o',build/'fixture-types'],check=True)
         subprocess.run([build/'fixture-types',build/'duplicate.btf'],check=True)
         for name,error in (('parent',None),('mixed','conflicting source member BTF layouts: record')):

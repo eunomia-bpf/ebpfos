@@ -71,3 +71,7 @@ KVM; three earlier failures remain raw. This does not credit a WK compiler
 admission gain for a body WK already admits.
 
 The October 15 [timestamp runtime step/CSVs](../../experiments/rt-component-runtime/native-entry/timestamp-analysis.md) repeats the provider/adapter mismatch. Run01 lowers the original function's empty inline assembly, selecting BPF, but leaves its adapter native; checked linking refuses `incompatible compiled target` before KVM. Apply the existing instruction/target stage to the adapter as well, as in the address-fault recipe. No target/prototype guard is removed. Both actual timestamp roots then admit at 5,683/5,681 instructions; later workload failures are separate from admission. Raw `results/rt-busybox-timestamp-20261015-{01,03}/` retains both stages.
+
+## An emitted instruction retargeted only the provider, October 15
+
+The [pending-signal preparation/CSVs](../../experiments/rt-component-runtime/native-entry/pending-analysis.md) reaches incompatible compiled target after preserving the original byte atomic. The provider has taken the existing BPF instruction lowering while its adapter still has an x86 target. Apply the existing adapter lowering before import binding, retaining the target compatibility check. Both target descriptions and the failed preparation remain raw; no ABI mismatch is ignored.

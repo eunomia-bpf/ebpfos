@@ -23,6 +23,9 @@ struct ebpfos_tracing_set rt_tracefs_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #ifdef RT_BUSYBOX_TIMESTAMP
 struct ebpfos_tracing_set rt_timestamp_set=EBPFOS_TRACING_SET_INITIALIZER(1);
 #endif
+#ifdef RT_BUSYBOX_PENDING
+struct ebpfos_program_batch rt_pending_candidates;
+#endif
 #ifdef RT_BUSYBOX_OWNER
 struct ebpfos_program_batch rt_owner_candidates;
 #endif
@@ -74,6 +77,10 @@ __attribute__((section("syscall"),used)) int rt_native_manager(struct rt_native_
  if(s->description.instructions>2048 || s->description.functions>64 || s->count>128)return -22;
  struct ebpfos_tracing_binding *b=&set->bindings[r->index];
  switch(r->operation){
+#ifdef RT_BUSYBOX_PENDING
+ case 20:r->result=ebpfos_program_batch_load(&rt_pending_candidates,r->epoch,&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
+ case 21:r->result=ebpfos_program_batch_release(&rt_pending_candidates,r->epoch);break;
+#endif
 #ifdef RT_BUSYBOX_RANDOM
  case 20:r->result=ebpfos_program_batch_load(&rt_boundary_candidates,r->epoch,&s->description,s->instructions,s->functions,&s->attachment,s->count?s->fields:0,s->count);break;
  case 21:r->result=ebpfos_program_batch_release(&rt_boundary_candidates,r->epoch);break;

@@ -41,3 +41,7 @@ Run the same oracle with no provider and require the compiled-path check to fail
 ## Related lessons
 
 [native imports](native-imports.md), [source less admissions](source-less-admissions.md), [typed memory model](typed-memory-model.md).
+
+## A registered instruction still has an execution-context contract, October 15
+
+The [pending-signal candidate/CSVs](../../experiments/rt-component-runtime/native-entry/pending-analysis.md) selects WK-admitted recalc_sigpending_tsk. Its existing locked byte OR descriptor is present in L1 BTF, but actual TRACING replacement refuses before instruction verification. A BTF descriptor name is not permission to call it in a different context. Private SYSCALL preparation is distinct from publishing or executing the Linux entry; this source also needs its original signal lock, so the diagnostic never invokes the private entry. Native observations in both guests receive no compiled-source credit. The retained link archive additionally has39 missing inputs, including adjusted native interfaces; no original object is guessed or substituted, and the recorded filter stays unchanged.

@@ -1,0 +1,2 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner,wk_run,native_btf_id,native_proto,source,reason
+recalc_sigpending_tsk,True,True,True,admitted,admitted,,,,,20261014T221552Z,56423,17821,/var/tmp/sc-native-inline-cr4-20261012/image/kernel/signal.o,admitted BusyBox system logic with a real scalar state write and already-landed byte atomic; no new operation or native dependency
