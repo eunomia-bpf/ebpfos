@@ -52,13 +52,15 @@ class HubBoard(unittest.TestCase):
                  'Active BusyBox `current`: compilation pending.\n\n'
                  'Scoped open boundary BusyBox: measured 78/1012.\n\n'
                  'Pending scoped BusyBox: next image running.\n\n'
-                 'BusyBox worklist: full union and owner counts.\n')
+                 'BusyBox worklist: full union and owner counts.\n\n'
+                 'Cache bound: measured allocation below limit.\n')
         result = merge(text, board)
         lines = result.splitlines()
         self.assertTrue(any(line.startswith('Active BusyBox ') for line in lines))
         self.assertTrue(any(line.startswith('Scoped open boundary BusyBox:') for line in lines))
         self.assertTrue(any(line.startswith('Pending scoped BusyBox:') for line in lines))
         self.assertTrue(any(line.startswith('BusyBox worklist:') for line in lines))
+        self.assertTrue(any(line.startswith('Cache bound:') for line in lines))
         self.assertNotIn('Frozen checkpoint remains pending. Scoped open', result)
         self.assertEqual(result.count(START), 1)
 

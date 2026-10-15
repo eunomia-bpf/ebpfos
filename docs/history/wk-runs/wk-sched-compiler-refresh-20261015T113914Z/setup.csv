@@ -9,3 +9,8 @@ compiled,pending
 own_body,pending
 closure,pending
 canonical_inputs_copied,0
+queued_compiler_requested_revision,08559f17c85ba5cf4a49a2af46b737d63abf2487
+queued_compiler_waiter_pid,3211583
+queued_same_typed_storage_image,True
+queued_additional_compiler_runs_started,0
+queued_additional_KVM_runs_started,0
