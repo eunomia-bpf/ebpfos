@@ -52,3 +52,7 @@ remain in `results/u-percpu-arithmetic-20261011/`. Inventory IDs identify a
 particular prepared module, while names permit the intended cross-stage
 join. Selected preparation is diagnostic; WK still owns containing-image
 facts and its all-writer analysis.
+
+## Dependency rows are not module members, October15
+
+The [V typed-input comparison/CSVs](../../experiments/v-verifier/TYPED-INPUT-ALLOCATION-20261015.md) initially excluded all6935 rows of WK's raw scheduler dependency table from its native boundary. That incorrectly excluded outside callees such as bpf_trace_run1 and kfree;122 paired diagnostic loads consequently encountered missing bindings. The corrected boundary excludes the827 originals selected by the module manifest, retaining all actual outside native contracts. Its122 paired loads show advanced0/admitted0/lost0; one additional original has a common assembly refusal. Dependency/support rows remain evidence, but cannot define original module membership. The first guest remains diagnostic; raw: results/v-typed-input-allocation-20261015/kvm/1.tar.gz and2.tar.gz.

@@ -1,0 +1,225 @@
+id,function,candidate_verdict,stop,called_native,last_R1_state,evidence,tail
+4367,dup_user_cpus_ptr,not_checked,arg#0 fixed memory cannot erase typed write authority,0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct(),trusted_ptr_task_struct(),results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904367.verifier,"......678. (bf) r9 = r6
+     30: ......6789 (07) r9 += 1636
+     31: ......6789 (bf) r1 = r9
+     32: .1....6789 (85) call _raw_spin_lock_irqsave#28647
+     33: 0.....6789 (79) r1 = *(u64 *)(r6 +800)
+     34: 01....6789 (55) if r1 != 0x0 goto pc+4
+     35: 0.......89 (bf) r1 = r9
+     36: 01......8. (bf) r2 = r0
+     37: .12.....8. (85) call _raw_spin_unlock_irqrestore#28654
+     38: ........8. (05) goto pc+14
+     39: 0.....6789 (79) r1 = *(u64 *)(r7 +800)
+     40: 01....6789 (7b) *(u64 *)(r10 -8) = r1
+     41: 0.....6789 (7b) *(u64 *)(r7 +800) = r8
+     42: 0.....6.89 (79) r1 = *(u64 *)(r6 +800)
+     43: 01......89 (55) if r1 != 0x0 goto pc+1
+     44: .......... (b7) r0 = 6
+     45: 01......89 (79) r1 = *(u64 *)(r1 +0)
+     46: 01......89 (7b) *(u64 *)(r8 +0) = r1
+     47: 0........9 (bf) r1 = r9
+     48: 01........ (bf) r2 = r0
+     49: .12....... (85) call _raw_spin_unlock_irqrestore#28654
+     50: .......... (b4) w0 = 0
+     51: 0......... (79) r8 = *(u64 *)(r10 -8)
+     52: 0.......8. (15) if r8 == 0x0 goto pc+5
+     53: ........8. (55) if r8 != 0x0 goto pc+1
+     54: .......... (b7) r0 = 6
+     55: ........8. (bf) r1 = r8
+     56: .1........ (85) call kfree#51712
+     57: .......... (b4) w0 = 0
+     58: 0......... (95) exit
+0: R1=ctx() R10=fp0
+;  @ whole-image-load-test:1
+0: (85) call bpf_get_current_task_btf#158     ; R0=trusted_ptr_task_struct()
+1: (18) r1 = 0xffff888100327150       ; R1=map_value(ks=4,vs=4)
+3: (61) r3 = *(u32 *)(r1 +0)          ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (55) if r0 != 0x0 goto pc+2        ; R0=trusted_ptr_task_struct()
+7: (bf) r1 = r0                       ; R0=trusted_ptr_task_struct() R1=trusted_ptr_task_struct()
+8: (bf) r2 = r0                       ; R2=trusted_ptr_task_struct()
+9: (85) call pc+1"
+4368,release_user_cpus_ptr,rejected,kernel function kfree args#0 pointer type UNKNOWN  is not supported,14: (85) call kfree#51712,untrusted_ptr_cpumask() R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904368.verifier,"__wk_btf_72656c656173655f757365725f637075735f707472() func#1...
+8: R1=trusted_ptr_task_struct(id=1) R10=fp0
+;  @ core.c:2838
+8: (bf) r2 = r1                       ; R1=trusted_ptr_task_struct(id=1) R2=trusted_ptr_task_struct(id=1)
+;  @ core.c:2833
+9: (79) r1 = *(u64 *)(r2 +800)        ; R1=untrusted_ptr_or_null_cpumask(id=2) R2=trusted_ptr_task_struct(id=1)
+10: (b7) r3 = 0                       ; R3=0
+11: (7b) *(u64 *)(r2 +800) = r3       ;
+;  @ core.c:2840
+12: (55) if r1 != 0x0 goto pc+1       ; R1=0
+13: (b7) r0 = 6
+
+from 12 to 14: R1=untrusted_ptr_cpumask() R10=fp0
+14: R1=untrusted_ptr_cpumask() R10=fp0
+14: (85) call kfree#51712"
+4886,cpupri_cleanup,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",11: (85) call kfree#51712,rdonly_untrusted_mem(sz=0) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904886.verifier,"__wk_btf_6370757072695f636c65616e7570() func#1...
+6: R1=untrusted_ptr_cpupri(id=1) R10=fp0
+;  @ cpupri.c:314
+6: (55) if r1 != 0x0 goto pc+1        ; R1=untrusted_ptr_cpupri(id=1)
+7: (b7) r0 = 6
+
+from 6 to 8: R1=untrusted_ptr_cpupri(id=1) R10=fp0
+8: R1=untrusted_ptr_cpupri(id=1) R10=fp0
+8: (79) r1 = *(u64 *)(r1 +1616)       ; R1=rdonly_untrusted_mem(sz=0)
+9: (55) if r1 != 0x0 goto pc+1        ; R1=rdonly_untrusted_mem(sz=0)
+10: (b7) r0 = 6
+
+from 9 to 11: R1=rdonly_untrusted_mem(sz=0) R10=fp0
+11: R1=rdonly_untrusted_mem(sz=0) R10=fp0
+11: (85) call kfree#51712"
+4917,housekeeping_update,rejected,"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar",16: (85) call __kmalloc_cache_noprof#25773,scalar(umin=1) R6=untrusted_ptr_cpumask(id=1) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904917.verifier,"__wk_btf_686f7573656b656570696e675f757064617465() func#1...
+8: R1=untrusted_ptr_cpumask(id=1) R10=fp0
+;  @ isolation.c:121
+8: (bf) r6 = r1                       ; R1=untrusted_ptr_cpumask(id=1) R6=untrusted_ptr_cpumask(id=1)
+;  @ slab.h:966
+9: (18) r1 = 0xffff88810005d950       ; R1=map_value(ks=4,vs=184)
+11: (79) r1 = *(u64 *)(r1 +24)        ; R1=scalar()
+;  @ slab.h:965
+12: (55) if r1 != 0x0 goto pc+1       ; R1=0
+13: (b7) r0 = 6
+
+from 12 to 14: R1=scalar(umin=1) R6=untrusted_ptr_cpumask(id=1) R10=fp0
+14: R1=scalar(umin=1) R6=untrusted_ptr_cpumask(id=1) R10=fp0
+14: (b4) w2 = 3264                    ; R2=3264
+15: (b7) r3 = 8                       ; R3=8
+16: (85) call __kmalloc_cache_noprof#25773"
+4251,__bpf_trace_sched_wake_idle_without_ipi,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",11: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904251.verifier,"__wk_btf_5f5f6270665f74726163655f73636865645f77616b655f69646c655f776974686f75745f697069() func#1...
+8: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+;  @ sched.h:812
+8: (55) if r1 != 0x0 goto pc+1        ; R1=rdonly_untrusted_mem(sz=0)
+9: (b7) r0 = 6
+
+from 8 to 10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: (bc) w2 = w2                      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+11: (85) call bpf_trace_run1#40736"
+4253,__bpf_trace_sched_util_est_se_tp,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",18: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904253.verifier,"__wk_btf_5f5f6270665f74726163655f73636865645f7574696c5f6573745f73655f7470() func#1...
+13: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ sched.h:869
+13: (55) if r2 != 0x0 goto pc+1       ; R2=rdonly_untrusted_mem(sz=0)
+14: (95) exit
+
+from 13 to 15: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+15: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+15: (55) if r1 != 0x0 goto pc+1       ; R1=rdonly_untrusted_mem(sz=0)
+16: (b7) r0 = 6
+
+from 15 to 17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: (79) r2 = *(u64 *)(r2 +0)         ; R2=scalar()
+18: (85) call bpf_trace_run1#40736"
+4254,__bpf_trace_sched_util_est_cfs_tp,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",20: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904254.verifier,"__wk_btf_5f5f6270665f74726163655f73636865645f7574696c5f6573745f6366735f7470() func#1...
+15: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ sched.h:865
+15: (55) if r2 != 0x0 goto pc+1       ; R2=rdonly_untrusted_mem(sz=0)
+16: (95) exit
+
+from 15 to 17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: (55) if r1 != 0x0 goto pc+1       ; R1=rdonly_untrusted_mem(sz=0)
+18: (b7) r0 = 6
+
+from 17 to 19: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+19: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+19: (79) r2 = *(u64 *)(r2 +0)         ; R2=scalar()
+20: (85) call bpf_trace_run1#40736"
+4270,__bpf_trace_sched_kthread_stop_ret,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",11: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904270.verifier,"__wk_btf_5f5f6270665f74726163655f73636865645f6b7468726561645f73746f705f726574() func#1...
+8: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+;  @ sched.h:38
+8: (55) if r1 != 0x0 goto pc+1        ; R1=rdonly_untrusted_mem(sz=0)
+9: (b7) r0 = 6
+
+from 8 to 10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: (bc) w2 = w2                      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+11: (85) call bpf_trace_run1#40736"
+4272,__bpf_trace_sched_exit_tp,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",11: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904272.verifier,"__wk_btf_5f5f6270665f74726163655f73636865645f657869745f7470() func#1...
+8: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+;  @ sched.h:886
+8: (55) if r1 != 0x0 goto pc+1        ; R1=rdonly_untrusted_mem(sz=0)
+9: (b7) r0 = 6
+
+from 8 to 10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: (57) r2 &= 1                      ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+11: (85) call bpf_trace_run1#40736"
+4273,__bpf_trace_sched_entry_tp,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",11: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904273.verifier,"__wk_btf_5f5f6270665f74726163655f73636865645f656e7472795f7470() func#1...
+8: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+;  @ sched.h:882
+8: (55) if r1 != 0x0 goto pc+1        ; R1=rdonly_untrusted_mem(sz=0)
+9: (b7) r0 = 6
+
+from 8 to 10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R10=fp0
+10: (57) r2 &= 1                      ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+11: (85) call bpf_trace_run1#40736"
+4281,__bpf_trace_pelt_se_tp,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",18: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904281.verifier,"__wk_btf_5f5f6270665f74726163655f70656c745f73655f7470() func#1...
+13: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ sched.h:853
+13: (55) if r2 != 0x0 goto pc+1       ; R2=rdonly_untrusted_mem(sz=0)
+14: (95) exit
+
+from 13 to 15: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+15: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+15: (55) if r1 != 0x0 goto pc+1       ; R1=rdonly_untrusted_mem(sz=0)
+16: (b7) r0 = 6
+
+from 15 to 17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: (79) r2 = *(u64 *)(r2 +0)         ; R2=scalar()
+18: (85) call bpf_trace_run1#40736"
+4286,__bpf_trace_pelt_cfs_tp,rejected,"arg#0 pointer type STRUCT bpf_raw_tp_link must point to scalar, or struct with scalar",20: (85) call bpf_trace_run1#40736,rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904286.verifier,"__wk_btf_5f5f6270665f74726163655f70656c745f6366735f7470() func#1...
+15: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ sched.h:833
+15: (55) if r2 != 0x0 goto pc+1       ; R2=rdonly_untrusted_mem(sz=0)
+16: (95) exit
+
+from 15 to 17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+17: (55) if r1 != 0x0 goto pc+1       ; R1=rdonly_untrusted_mem(sz=0)
+18: (b7) r0 = 6
+
+from 17 to 19: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+19: R1=rdonly_untrusted_mem(sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0
+19: (79) r2 = *(u64 *)(r2 +0)         ; R2=scalar()
+20: (85) call bpf_trace_run1#40736"
+4906,free_sched_domains,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",11: (85) call kfree#51712,mem(sz=8) R10=fp0,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904906.verifier,"__wk_btf_667265655f73636865645f646f6d61696e73() func#1...
+9: R1=mem_or_null(id=1,sz=8) R10=fp0
+;  @ topology.c:2823
+9: (55) if r1 != 0x0 goto pc+1        ; R1=0
+10: (b7) r0 = 6
+
+from 9 to 11: R1=mem(sz=8) R10=fp0
+11: R1=mem(sz=8) R10=fp0
+11: (85) call kfree#51712"
+4916,dattrs_equal,rejected,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",76: (85) call bcmp#32600,scalar(umin=1) R2=scalar(umin=1) R10=fp0 fp-8=mmmmpppp,results/v-typed-input-allocation-20261015/kvm/2.tar.gz:./7904916.verifier,"ise: frame0: regs=r0 stack= before 63: (c7) r3 s>>= 32
+mark_precise: frame0: regs=r0 stack= before 62: (67) r3 <<= 32
+mark_precise: frame0: regs=r0 stack= before 61: (bc) w3 = w6
+mark_precise: frame0: parent state regs=r0 stack=:  R0=Pscalar(umin=1) R1=scalar() R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mmmmpppp
+mark_precise: frame0: last_idx 59 first_idx 49 subseq_idx 61
+mark_precise: frame0: regs=r0 stack= before 59: (55) if r0 != 0x0 goto pc+1
+mark_precise: frame0: regs=r0 stack= before 57: (55) if r8 != 0x0 goto pc+1
+mark_precise: frame0: regs=r0 stack= before 56: (07) r2 += -4
+mark_precise: frame0: regs=r0 stack= before 55: (bf) r2 = r10
+mark_precise: frame0: regs=r0 stack= before 54: (0f) r1 += r2
+mark_precise: frame0: regs=r0 stack= before 53: (bf) r1 = r8
+mark_precise: frame0: regs=r0 stack= before 52: (67) r2 <<= 2
+mark_precise: frame0: regs=r0 stack= before 51: (c7) r2 s>>= 32
+mark_precise: frame0: regs=r0 stack= before 50: (67) r2 <<= 32
+mark_precise: frame0: regs=r0 stack= before 49: (bc) w2 = w7
+mark_precise: frame0: parent state regs= stack=:  R0=Pscalar(umin=1) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=Pscalar(umin=1) R10=fp0 fp-8=mmmmpppp
+69: R0=scalar(id=7,umin=1)
+;  @ topology.c:2883
+71: (55) if r1 != 0x0 goto pc+1       ; R1=0
+72: (b7) r0 = 6
+
+from 71 to 73: R1=scalar(umin=1) R2=scalar() R10=fp0 fp-8=mmmmpppp
+73: R1=scalar(umin=1) R2=scalar() R10=fp0 fp-8=mmmmpppp
+73: (55) if r2 != 0x0 goto pc+1       ; R2=0
+74: (b7) r0 = 6
+
+from 73 to 75: R1=scalar(umin=1) R2=scalar(umin=1) R10=fp0 fp-8=mmmmpppp
+75: R1=scalar(umin=1) R2=scalar(umin=1) R10=fp0 fp-8=mmmmpppp
+75: (b7) r3 = 4                       ; R3=4
+76: (85) call bcmp#32600"
