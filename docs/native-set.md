@@ -937,3 +937,13 @@ typed arbitrary kernel call. P can consume `busybox-projected-types-20261015.req
 with the same typed-register/status ABI and guard. Stock `bpf_throw` remains the
 BPF failure exit. These are requests only; scheduler provider registration,
 source admission and published eBPF target lifetimes remain pending.
+
+
+The [declared callback type rule/CSVs](../experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015.md)
+requests eight more prototypes through the existing checked-status dispatcher.
+[Each stock/native choice](../experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015-entries.csv)
+retains typed object registers and the BPF-visible failure exit; `bpf_loop` and
+`bpf_tail_call` do not supply these returning arbitrary kernel calls. P input:
+`busybox-declared-types-20261015.requests.json`. No native function body or
+KOperation is added. Raw JIT targets still refuse without safe publication;
+provider registration and WK source admission remain pending.

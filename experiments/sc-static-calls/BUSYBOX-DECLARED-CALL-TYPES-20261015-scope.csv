@@ -1,0 +1,4 @@
+scope,functions,note
+frozen greedy_80 SC plus 035022Z current SC,1006,whole paired source check; all original bodies verify
+085237Z new SC name: __vmalloc_node_range_noprof,1,source available; paired supplemental scan finds no original-IR call/reference sites; no repair credit
+historical generated or absent names,243,availability retained in preceding projected-types report; not original body repairs

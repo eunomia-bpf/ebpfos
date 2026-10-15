@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "checked_debug_projections.h"
 // Source type descriptions for CHECKED calls only. These facts select an ABI
 // witness; they never select producers, close a target set, type a memory
 // access or grant an erased receiver pointer bounds/trust/write authority.
 struct CheckedPrototypeValues {
   Analysis &source;
+  CheckedDebugPointers debugPointers;
   std::map<Value *,SmallVector<DbgValueInst *,2>> declarations;
   std::map<DIType *,std::set<unsigned>> described;
-  explicit CheckedPrototypeValues(Analysis &source):source(source) {
+  explicit CheckedPrototypeValues(Analysis &source):source(source),debugPointers(source) {
     for(auto &f:source.m)for(auto &i:instructions(f))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
       if(dbg->getNumVariableLocationOps()==1 && !dbg->isKillLocation() &&
          !dbg->getExpression()->getNumElements()) {
@@ -116,6 +118,15 @@ struct CheckedPrototypeValues {
     auto candidates=objects(call->getCalledOperand(),call);
     auto projected=objects(call->getCalledOperand(),call,0,true);
     candidates.insert(projected.begin(),projected.end());
+    // Match the declared field's complete callback graph independently of
+    // unrelated enclosing-record fields. Unknown or competing declared
+    // callback signatures must not silently select a different witness.
+    for(auto *type:debugPointers.get(call->getCalledOperand(),call)) {
+      auto *pointer=debugPointers.pointer(type);
+      if(!pointer || !isa_and_nonnull<DISubroutineType>(CheckedDebugPointers::unqualified(pointer->getBaseType())))continue;
+      const auto &ids=description(pointer);if(ids.empty())return 0;
+      candidates.insert(ids.begin(),ids.end());
+    }
     unsigned selected=0;
     for(unsigned id:candidates) {
       auto *p=source.btf.type(id);

@@ -1,0 +1,13 @@
+command,exit_code,scope,note
+before-class.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+build-before-poc.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+build-declared-controls.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+build-declared-projection.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+build-final-controls.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+current-extra-after.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+current-extra-before.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+declared-class.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+declared-controls.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+dispatch-status-differential.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+final-controls.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit
+scheduler-matching-image.json.gz,0,host LLVM/source diagnostic,passing; no source admission or execution credit

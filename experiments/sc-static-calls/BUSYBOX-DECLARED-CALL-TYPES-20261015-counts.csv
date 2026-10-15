@@ -1,0 +1,28 @@
+metric,value,scope
+source_class_functions,1006,paired source check; whole affected group
+largest_group_loads,72,61 functions; complete remaining callback-load group
+advanced_load_calls,15,14 functions
+advanced_argument_calls,1,one source callback typedef
+advanced_merge_value_calls,3,"one function; retained declaration, no inferred target set"
+advanced_call_instances,19,16 functions
+before_checked_calls,1313,1313 prior calls
+after_checked_calls,1332,1332 calls emitted
+remaining_call_refusals,89,57 loads; 7 phis; 25 unsupported ABI
+reference_uses_preserved,159,158 emitted; one prior refusal
+source_lowering_losses,0,all previously supported calls retained
+llvm_valid_functions,1006,source LLVM validity only
+scheduler_checked_calls,152,exact prior pipeline report equality
+scheduler_checked_addresses,52,exact prior pipeline report equality
+source_type_controls,1462,all 19 new sites
+conflicting_signatures_refused,19,17 have the same register ABI
+same_register_abi_conflicts_refused,17,complete signature graphs differ
+fragment_groups_refused,19,all 19 need retained declarations
+late_declaration_groups_ignored,19,declarations moved after use
+shifted_declaration_groups_ignored,19,INT64_MAX location adjustment
+empty_debug_locations_ignored,582,restored kill-location controls
+host_dispatch_controls,208,ten prototype status class
+host_native_checked_matches,640,host diagnostic; no source-function execution
+host_status_refusals,11,invalid target or packet length
+new_provider_signatures,8,requests; not registrations
+new_source_admissions,unmeasured,P and WK pending
+new_kvm_runs,0,none

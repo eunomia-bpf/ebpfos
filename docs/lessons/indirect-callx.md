@@ -516,3 +516,17 @@ must cover affine declarations too and compare against killed declarations;
 independent source BTF can legitimately preserve one signature. Final: all
 1,006 source bodies valid, zero losses, 2,390 controls; no new KVM/admission.
 Intermediate failures remain in `results/sc-busybox-class-20261015/`.
+
+
+The [declared callback type group/CSVs](../../experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015.md)
+finds that requiring a complete enclosing-record BTF match can discard a complete
+callback field signature. For checked-call witnesses only, project the retained
+C declaration through constant offsets, bounded source record/array cells and
+intermediate loads, then match the final full callback graph to BTF. Unwrap
+outer callback typedefs without discarding pointee qualifiers or tags. This is
+not a receiver layout, allocation, producer or write proof. All competing call
+signatures still agree or refuse. The complete remaining 72-load group advances
+15 calls; three retained merge-value callbacks and one callback argument advance too. All 19 sites pass 1,462 controls,
+including shifted and post-use declarations; all 1,006 source bodies verify with
+zero lowering losses. Native/eBPF publication and WK admission remain separate.
+Raw: `results/sc-declared-call-types-20261015/`.

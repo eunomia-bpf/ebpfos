@@ -37,7 +37,7 @@ int main(int argc,char **argv) {
       }
   }
   if(!selected.empty())return 2;
-  unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0;json::Array rows;
+  unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0;json::Array rows;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -111,6 +111,23 @@ int main(int argc,char **argv) {
     CheckedPrototypeValues noDeclarations(source);require(noDeclarations.get(call)==fragmentProto);
     for(auto &[dbg,location]:locations)dbg->setRawLocation(location);
     for(auto &[dbg,expression]:expressions)dbg->setExpression(expression);
+    // A large pure offset is a syntactically valid location expression, but
+    // cannot project the original callback cell. Arithmetic overflow and
+    // cells outside the declared record must supply no extra signature.
+    stage="shifted declarations";
+    for(auto &[dbg,expression]:expressions)
+      dbg->setExpression(DIExpression::get(c,{dwarf::DW_OP_plus_uconst,uint64_t(INT64_MAX)}));
+    CheckedPrototypeValues shifted(source);require(shifted.get(call)==fragmentProto);++shiftedControls;
+    for(auto &[dbg,expression]:expressions)dbg->setExpression(expression);
+    // Declarations after the use cannot justify that earlier load/call.
+    // Moving all pointer declarations tests dominance independently of the
+    // fragment/empty-expression screen, while native source facts survive.
+    stage="late declarations";
+    SmallVector<std::pair<DbgValueInst *,Instruction *>> positions;
+    for(auto &[dbg,expression]:expressions)positions.push_back({dbg,dbg->getNextNode()});
+    for(auto &[dbg,next]:positions)dbg->moveAfter(call);
+    CheckedPrototypeValues late(source);require(late.get(call)==fragmentProto);++lateControls;
+    for(auto item:llvm::reverse(positions))item.first->moveBefore(item.second);
     // A removed debug value is a valid empty metadata location. It has a
     // reported operand count of one and a null getValue(), not a pointer.
     stage="killed declaration";
@@ -130,6 +147,8 @@ int main(int argc,char **argv) {
     {"recovered",recovered},{"controls",controls},{"conflicting_signatures_refused",conflicts},
     {"same_register_abi_conflicts_refused",sameABIConflicts},
     {"empty_debug_locations_ignored",killedControls},
+    {"late_declaration_groups_ignored",lateControls},
+    {"shifted_declaration_groups_ignored",shiftedControls},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));
