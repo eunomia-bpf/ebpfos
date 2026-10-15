@@ -14,6 +14,7 @@ def main():
         p.add_argument('--'+name.replace('_','-'),type=Path,required=True)
     for name in ['driver','elf_plugin','field_tool']:
         p.add_argument('--'+name.replace('_','-'),type=Path)
+    p.add_argument('--publication-pass',type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
     w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
     rows=json.loads(gzip.decompress(a.manifest.read_bytes()))
@@ -42,13 +43,18 @@ def main():
         command('storage-'+str(row['id']),['opt-18','-load-pass-plugin='+str(a.storage_pass.resolve()),'-passes=ebpfos-native-kernel-globals,globaldce,verify',source,'-o',target])
         units.append(target)
     command('link',['llvm-link-18',*units,'-o',w/'component.bc'])
-    command('bindings',[a.audit_tool.resolve(),w/'component.bc',a.btf.resolve()])
-    command('verify',['opt-18','-passes=verify',w/'component.bc','-disable-output'])
+    library=w/'component.bc'
+    if a.publication_pass:
+        library=w/'component-contracts.bc'
+        command('publication-contracts',['opt-18','-load-pass-plugin='+str(a.publication_pass.resolve()),
+            '-passes=ebpfos-btf-publication-arguments,verify',w/'component.bc','-o',library])
+    command('bindings',[a.audit_tool.resolve(),library,a.btf.resolve()])
+    command('verify',['opt-18','-passes=verify',library,'-disable-output'])
     if any([a.driver,a.elf_plugin,a.field_tool]):
         if not all([a.driver,a.elf_plugin,a.field_tool]):
             p.error('driver, elf-plugin and field-tool are required together')
         entries=w/'entries';entries.write_text(''.join(r['function']+'\n' for r in rows))
-        command('driver',[a.driver.resolve(),'--input',w/'component.bc','--entry-list',entries,'--btf',a.btf.resolve(),'--out',w/'load-component.bc'])
+        command('driver',[a.driver.resolve(),'--input',library,'--entry-list',entries,'--btf',a.btf.resolve(),'--out',w/'load-component.bc'])
         command('elf-prepare',['opt-18','-mtriple=bpf','-load-pass-plugin='+str(a.elf_plugin.resolve()),'-passes=ebpfos-component-elf,verify',w/'load-component.bc','-o',w/'component-final.bc'])
         command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',w/'component-final.bc','-o',w/'component.o'])
         command('fields',[a.field_tool.resolve(),'--input',w/'component-final.bc','--btf',a.btf.resolve(),'--table',w/'scalar.tsv','--report',w/'writes.tsv','--load-table',w/'fields.tsv'])

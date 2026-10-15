@@ -1,0 +1,3 @@
+section,bytes_before,bytes_after,identical
+.text,21376,21376,True
+syscall,7128,7128,False

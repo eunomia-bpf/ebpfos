@@ -1,0 +1,4 @@
+attempt,stage,load_rc,original_bodies_checked,nonselected_bodies_checked,last_body,processed_instructions,diagnostic,clock_before,clock_after,log_full,functions_active_together
+baseline,load,-13,113,14,set_sched_topology,13243,pointer store: stored value is untrusted or expired,tsc,tsc,False,0
+publication,load,-13,132,14,wait_bit_init,13724,pointer store: field authority missing for func#150 type=67650 off=0 size=4,tsc,tsc,False,0
+full_authority_table,load,-7,0,0,,0,,tsc,tsc,False,0

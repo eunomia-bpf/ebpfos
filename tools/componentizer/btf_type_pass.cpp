@@ -58,6 +58,7 @@
 #include "native_set/object_arguments.h"
 #include "native_set/global_object_uses.h"
 #include "native_set/global_identities.h"
+#include "native_set/global_storage_views.h"
 #include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/ADT/DenseMap.h"
@@ -1183,9 +1184,35 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
           if (!description || !pointee(load,*field,description))return false;
         } else if (load->getType()->isPointerTy())return false;
       } else if (auto *store=dyn_cast<StoreInst>(instruction)) {
+        if (store->getValueOperand()==state.value) {
+          // Publishing this input into a matching native pointer cell imposes
+          // a caller requirement. It supplies no stored-value/lifetime fact:
+          // the independently checked global call and actual store still
+          // reject untrusted, expired, wrongly typed or qualified pointers.
+          if(state.value!=&argument || state.offset || store->isAtomic() ||
+              types.layout.getPointerSizeInBits(0)!=64 ||
+              store->getPointerOperand()->getType()->getPointerAddressSpace())return false;
+          int64_t offset=0;
+          auto *global=dyn_cast<GlobalVariable>(GetPointerBaseWithConstantOffset(
+              store->getPointerOperand(),offset,types.layout));
+          if(!global || global->isConstant() || global->isThreadLocal() ||
+              global->getAddressSpace() || global->isExternallyInitialized() || offset<0)return false;
+          auto ids=types.image.find(BTF_KIND_VAR,global->getName());
+          if(ids.size()!=1 || types.declarationTags.count(ids[0]))return false;
+          auto *variable=types.image.type(ids[0]);
+          if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN ||
+              !ebpfos::native_set::persistentGlobalVariables(types).contains(variable))return false;
+          unsigned storage=variable->type;
+          auto field=types.field(storage,offset,8);
+          auto *target=field ? types.image.type(types.image.strip(*field,false)):nullptr;
+          if(!target || !btf_is_ptr(target) ||
+              !types.equivalent(types.image.strip(*field,false),types.image.strip(pointer,false)))return false;
+          publication=true;
+          continue;
+        }
         // A native object's exact destination keeps its checked type. This
         // adds a caller obligation, never field authority or a stored-value
-        // lifetime proof. Publication into another allocation stays excluded.
+        // lifetime proof.
         if (store->getPointerOperand()!=state.value || store->isAtomic())return false;
         auto width=types.layout.getTypeStoreSize(store->getValueOperand()->getType());
         if (width.isScalable())return false;
@@ -1250,7 +1277,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
 // interface. Every caller must supply that object; generic scalar/byte buffers
 // keep their bounded-memory ABI. The verifier still checks each actual store.
 // These tags do not establish field non-nullness, ownership or live phase.
-static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
+static unsigned typedObjectParameters(Module &module, ImageTypes &types,bool publicationOnly=false) {
   unsigned count=0;
   auto &context=module.getContext();
   std::map<std::string,unsigned> names;
@@ -1279,9 +1306,21 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
     for (DINode *node:scope->getRetainedNodes()) {
       auto *variable=dyn_cast<DILocalVariable>(node);
       unsigned index=variable ? variable->getArg() : 0;
-      if (!index || index>function.arg_size() || variable->getScope()!=scope ||
-          !variable->getAnnotations().empty()) {retained.push_back(node);continue;}
+      if (!index || index>function.arg_size() || variable->getScope()!=scope) {retained.push_back(node);continue;}
       auto *argument=function.getArg(index-1);
+      // At component link time a compiled publisher may need a stricter input
+      // than a read-only interface. Strengthen the exact ordinary profile;
+      // qualified, size, context and other contracts remain untouched. This
+      // adds checks at every BPF caller; it cannot promote that caller's value
+      // or establish a native caller's compatibility with the stronger entry.
+      bool readProfile=publicationOnly && variable->getAnnotations().size()==1;
+      if(readProfile) {
+        auto *tuple=dyn_cast<MDTuple>(variable->getAnnotations()->getOperand(0));
+        auto *kind=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(0)):nullptr;
+        auto *value=tuple && tuple->getNumOperands()==2 ? dyn_cast<MDString>(tuple->getOperand(1)):nullptr;
+        readProfile=kind && value && kind->getString()=="btf_decl_tag" && value->getString()=="arg:untrusted";
+      }
+      if(!variable->getAnnotations().empty() && !readProfile) {retained.push_back(node);continue;}
       // An unobserved input needs no object contract. Keep its source pointer
       // description available to the existing zero-word argument lowering;
       // a declaration tag here would pin an otherwise unused memory input to
@@ -1321,6 +1360,7 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
       }
       if(!closed)publication=false;
       writer |= nativeWriter;
+      if(publicationOnly && !publication) {retained.push_back(node);continue;}
       // The stock resolver requires an unambiguous kernel record name.
       std::string wanted=types.image.name(target);
       if (names[StringRef(wanted).split("___").first.str()]!=1) {retained.push_back(node);continue;}
@@ -2536,6 +2576,20 @@ struct ReadChains : PassInfoMixin<ReadChains> {
   }
 };
 
+// Metadata-only compatibility for retained units compiled before publication
+// was part of the checked argument classifier. No bodies/checks are rewritten.
+struct PublicationArguments : PassInfoMixin<PublicationArguments> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if(!path)report_fatal_error("publication arguments require EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    unsigned count=typedObjectParameters(module,types,true);
+    if(verifyModule(module,&errs()))report_fatal_error("invalid publication arguments");
+    outs()<<json::Value(json::Object{{"publication_arguments",count}})<<'\n';
+    return count ? PreservedAnalyses::none():PreservedAnalyses::all();
+  }
+};
+
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-btf-types",LLVM_VERSION_STRING,
@@ -2549,6 +2603,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
+        else if (name=="ebpfos-btf-publication-arguments")passes.addPass(PublicationArguments());
         else if (name=="ebpfos-btf-read-chains")passes.addPass(ReadChains());
         else return false;
         return true;

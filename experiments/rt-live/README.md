@@ -84,3 +84,12 @@ image and source artifacts needed to reproduce this particular measurement.
 This step updates code with unchanged layouts. It runs one replacement at a
 time. Joint direct linking/publication of several components, source effect
 ledgers and all-user layout migration remain separate runtime obligations.
+
+The [linked scheduler route](publication-analysis.md) prepares all 135 retained
+members as one library through `component.py`. Its `--publication-pass` input
+selects the common BTF publication-argument stage before constructing the one
+load-only root. Linux globals use their actual native storage, and source
+write declarations survive physical ABI lowering. The complete library has
+zero active entries: its complete 842-row authority table exceeds the current
+256-record L1 transport cap. The checked body prefix, whole-set refusals,
+caller controls and unavailable timings remain separate in the linked report.

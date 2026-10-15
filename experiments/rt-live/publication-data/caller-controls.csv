@@ -1,0 +1,3 @@
+attempt,stage,load_rc,original_bodies_checked,nonselected_bodies_checked,last_body,processed_instructions,diagnostic,clock_before,clock_after,log_full,functions_active_together
+trusted,load,0,1,1,set_sched_topology,13,,tsc,tsc,False,0
+untrusted,load,-13,0,0,publication_caller,10,Caller passes invalid args into func#2 ('set_sched_topology'),tsc,tsc,False,0

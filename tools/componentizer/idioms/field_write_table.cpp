@@ -546,6 +546,25 @@ static bool nativeArrayAt(const ebpfos::BTF &image,unsigned id,uint64_t offset,
 
 // A source index into a fixed array may write any of that array's fields.
 // Enumerate destinations only; keep the original index and instructions.
+// LLVM may use an element-typed first GEP directly on a lowered native VAR.
+// Recover the explicit array from that VAR's complete LLVM storage shape,
+// following embedded records only. A scalar pointer/width is not an array.
+static ArrayType *sourceArrayAt(Type *shape,uint64_t offset,Type *element,
+                               const DataLayout &layout) {
+  if(auto *array=dyn_cast<ArrayType>(shape)) {
+    if(!offset && array->getElementType()==element && array->getNumElements())return array;
+    auto size=layout.getTypeAllocSize(array->getElementType());
+    if(size.isScalable() || !size.getFixedValue() || offset/size.getFixedValue()>=array->getNumElements())return nullptr;
+    return sourceArrayAt(array->getElementType(),offset%size.getFixedValue(),element,layout);
+  }
+  if(auto *record=dyn_cast<StructType>(shape);record && !record->isOpaque()) {
+    auto *description=layout.getStructLayout(record);
+    if(offset>=description->getSizeInBytes())return nullptr;
+    unsigned member=description->getElementContainingOffset(offset);
+    return sourceArrayAt(record->getElementType(member),offset-description->getElementOffset(member),element,layout);
+  }
+  return nullptr;
+}
 // L1 still proves the runtime bounds and checks each actual store. Unknown
 // extents and unknown scalar stepping grant nothing. Optimized scalar GEPs
 // may also join explicit source constants in a PHI/select; retain that set.
@@ -671,6 +690,9 @@ static std::vector<Binding> loadingBindings(Value *destination, Function &functi
       // agreeing with native storage; keep the original executable index.
       auto *address=dyn_cast<GEPOperator>(gep->getPointerOperand());
       auto *array=address ? dyn_cast<ArrayType>(address->getResultElementType()):nullptr;
+      if(!array && base.origin=="source_global_storage")
+        if(auto *global=dyn_cast<GlobalVariable>(gep->getPointerOperand()))
+          array=sourceArrayAt(global->getValueType(),base.offset,type,layout);
       auto matchesArray=[&](unsigned id) {return x86_effects::matchesStorage(*StorageTypes,array,id);};
       std::set<unsigned> arrayPath;
       if(!bounded && !constant && array && array->getElementType()==type && array->getNumElements() &&

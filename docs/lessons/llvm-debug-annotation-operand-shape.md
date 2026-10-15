@@ -36,3 +36,12 @@ Exercise real compiler-produced annotations and repeat the pass on its own outpu
 The October 12 [buffer suffix control/CSV](../../experiments/v-verifier/BUFFER-SUFFIX-20261012.md) repeats the typed-array assertion while reading compiler-produced `arg:sz` tuples. Its corrected reader validates raw `MDOperand` nodes and both strings; positive, excluded, descriptor-absent and repeat controls pass. The failed `host/bound.log` is retained under `results/v-buffer-stos-20261012/`.
 
 The October15 [NULL-use scope/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) repeats the typed-array assertion when reading actual trusted/nullable argument tags. The corrected pass validates raw two-string MDOperand tuples. Its real-program repeat controls also require one zero-offset pointer identity for emitting/reusing checks and skip constant-false checks and impossible continuations. Failed sources/IR survive in the frozen checks archive under results/v-null-use-poc-20261015/.
+
+RT's [scheduler publication follow-up](../../experiments/rt-live/publication-analysis.md)
+repeats the same assertion when indexing `getAnnotations()[0]`: the typed
+`DINodeArray` accessor casts a raw annotation tuple to `DINode`. Reading
+`getAnnotations()->getOperand(0)` and checking the two-string tuple repairs
+the host failure. The original assertion and corrected ordinary/explicit tag
+and repeat controls are retained under
+`results/rt-scheduler-publication-20261015-02/`. This is a metadata traversal
+repair, with no verifier or source execution claim.
