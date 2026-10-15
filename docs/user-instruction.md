@@ -329,3 +329,9 @@ Coordinator plan:
   - PX2 measures and attributes the remaining cost.
 
 Coordinator (2026-10-15): add two columns to the target-module and BusyBox lines in STATUS, taken from RT's and PX2's results: "running at real entry" (functions actually executing as eBPF in place of the native function) and "per-call cost against native". Admission alone is no longer the headline.
+
+> 启用和切换框架 要类似 dyn link / static 的形态, 几乎没有开销; 不应该这么慢; 另外你要确保替换的多很多
+
+Coordinator plan:
+- Activation works like linking. At switch time the framework resolves each function once and updates its call sites (or a single call slot), the way a linker or the kernel's static_call does. Calls then go straight to the compiled code, with nothing added on the per-call path. Quiescence and version checks happen only at switch time.
+- Scale: every admitted function is put in place automatically by that framework, first all admitted kernel/sched and BusyBox functions, then every admitted function in the image. The in-place count must grow by orders of magnitude, not one function at a time.
