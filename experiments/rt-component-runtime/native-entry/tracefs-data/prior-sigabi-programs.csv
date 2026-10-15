@@ -1,0 +1,3 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,sigaction_compat_abi,45,58284,271,4,1387,compiled
+2,sigaction_compat_abi,47,58284,273,4,1397,compiled

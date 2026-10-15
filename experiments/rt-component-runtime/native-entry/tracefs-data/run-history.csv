@@ -1,0 +1,3 @@
+run,scope,outcome
+results/rt-busybox-tracefs-20261014-01,separate native/compiled KVM pair,"first build and both guests complete; real callback switches, path/file differential and both data contexts pass"
+results/rt-tracefs-sigabi-regression-20261014-01,fresh preceding six-component KVM pair,all 352 checks pass

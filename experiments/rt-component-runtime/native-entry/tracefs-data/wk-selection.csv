@@ -1,0 +1,2 @@
+function,compiled,own_body_admitted,closure_complete,own_body_verdict,verification,cause,owner,closure_obligation,closure_owner,wk_run,native_btf_id,native_proto,args,source,unit,reason
+tracefs_d_revalidate,True,True,True,admitted,admitted,,,,,20261014T200028Z,61817,24379,4,fs/tracefs/inode.c,/var/tmp/sc-native-inline-cr4-20261012/image/fs/tracefs/inode.o,actual tracefs dentry operations callback; retained four-argument BTF entry; no external callee; checked read-only source ABI

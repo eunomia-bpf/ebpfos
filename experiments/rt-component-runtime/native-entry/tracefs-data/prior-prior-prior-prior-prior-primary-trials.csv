@@ -1,0 +1,17 @@
+trial,old_version,new_version,held_in_flight,update_result,update_ns,epoch,state,rollback_result,rollback_epoch,rollback_applied,held_first,held_last,implementation
+0,1,2,0,0,70,0,0,0,0,0,0,0,native
+1,2,1,0,0,70,0,0,0,0,0,0,0,native
+2,1,2,0,0,60,0,0,0,0,0,0,0,native
+3,2,1,0,0,60,0,0,0,0,0,0,0,native
+4,1,2,0,0,60,0,0,0,0,0,0,0,native
+5,2,1,0,0,50,0,0,0,0,0,0,0,native
+6,1,2,0,0,19350,0,0,0,0,0,0,0,native
+7,2,1,0,0,20830,0,0,0,0,0,0,0,native
+0,1,2,1,0,3632174133,2,0,-22,1,0,1,1,compiled
+1,2,1,1,0,3627678110,3,0,-22,2,0,2,2,compiled
+2,1,2,1,0,3665052660,4,0,-22,3,0,1,1,compiled
+3,2,1,1,0,3605437250,5,0,-22,4,0,2,2,compiled
+4,1,2,1,0,3657016120,6,0,-22,5,0,1,1,compiled
+5,2,1,1,0,3564131070,7,0,-22,6,0,2,2,compiled
+6,1,2,1,0,3657139130,8,0,-22,7,0,1,1,compiled
+7,2,1,1,0,3641307820,9,0,-22,8,0,2,2,compiled

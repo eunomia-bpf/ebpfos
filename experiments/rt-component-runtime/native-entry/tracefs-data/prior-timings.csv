@@ -1,0 +1,5 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+signal_hook_switch,compiled,8,248929260,504856975.0,525799680
+signal_hook_removal,compiled,1,262102640,262102640,262102640
+four_signal_action_cases,native,8,13521,22051.0,196624
+four_signal_action_cases,compiled,8,48390,49275.0,142270

@@ -1,0 +1,62 @@
+check,passed
+native full controller completed,1
+native eight publication workload histories,1
+native 96 actual user faults,1
+native 256 ordinary mapped page values retained,1
+compiled full controller completed,1
+compiled eight publication workload histories,1
+compiled 96 actual user faults,1
+compiled 256 ordinary mapped page values retained,1
+96 original Linux classifier and SIGSEGV results match,1
+native results cover selected task limit and vsyscall exception,1
+native observes the declared Boolean return byte,1
+compiled observes the declared Boolean return byte,1
+native full-word observer error is exposed on 32 false returns,1
+BusyBox output through fault version 0,1
+BusyBox output through fault version 1,1
+BusyBox output through fault version 2,1
+BusyBox output through fault version 3,1
+BusyBox output through fault version 4,1
+BusyBox output through fault version 5,1
+BusyBox output through fault version 6,1
+BusyBox output through fault version 7,1
+BusyBox output after fault removal,1
+old whole fault call and publication 0,1
+old whole fault call and publication 1,1
+old whole fault call and publication 2,1
+old whole fault call and publication 3,1
+old whole fault call and publication 4,1
+old whole fault call and publication 5,1
+old whole fault call and publication 6,1
+old whole fault call and publication 7,1
+all eight held calls explicitly released without expiry,1
+18 classifier observations,1
+both classifier versions execute actual BusyBox faults,1
+both classifier branches execute in both versions,1
+classifier calls conserved after removal,1
+eight old classifier calls complete,1
+two actual typed classifier loads,1
+initial classifier publication is compiled,1
+eight compiled classifier updates,1
+one compiled classifier inverse,1
+classifier absent at ten preserves four journals,1
+source.bc unchanged in original four components,1
+secondary-source.bc unchanged in original four components,1
+allocator-original.bc unchanged in original four components,1
+allocator-source.bc unchanged in original four components,1
+wait-original.bc unchanged in original four components,1
+wait-source.bc unchanged in original four components,1
+fields1.tsv unchanged in original four components,1
+fields2.tsv unchanged in original four components,1
+fields3.tsv unchanged in original four components,1
+fields4.tsv unchanged in original four components,1
+fields5.tsv unchanged in original four components,1
+fields6.tsv unchanged in original four components,1
+fields7.tsv unchanged in original four components,1
+fields8.tsv unchanged in original four components,1
+classifier empty kernel write set 9,1
+classifier empty kernel write set 10,1
+native fault-native-verifier admitted unchanged budget,1
+compiled manager-verifier admitted unchanged budget,1
+compiled fault-v1-verifier admitted unchanged budget,1
+compiled fault-v2-verifier admitted unchanged budget,1

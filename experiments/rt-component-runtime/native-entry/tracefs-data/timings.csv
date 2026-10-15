@@ -1,0 +1,5 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+tracefs_callback_switch,compiled,8,277470650,529429070.0,542342680
+tracefs_callback_removal,compiled,1,321253870,321253870,321253870
+four_tracefs_lookup_cases,native,8,34521,41401.0,381039
+four_tracefs_lookup_cases,compiled,8,66320,79235.0,222500

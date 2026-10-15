@@ -1,0 +1,69 @@
+check,passed
+native controller completed,1
+native eight publication histories,1
+native 32 real tracefs path and retained-file cases,1
+native actual ordinary and eventfs contexts,1
+compiled controller completed,1
+compiled eight publication histories,1
+compiled 32 real tracefs path and retained-file cases,1
+compiled actual ordinary and eventfs contexts,1
+"32 native Linux path, file identity, value and error results agree",1
+BusyBox output through tracefs version 0,1
+BusyBox output through tracefs version 1,1
+BusyBox output through tracefs version 2,1
+BusyBox output through tracefs version 3,1
+BusyBox output through tracefs version 4,1
+BusyBox output through tracefs version 5,1
+BusyBox output through tracefs version 6,1
+BusyBox output through tracefs version 7,1
+BusyBox output after tracefs removal,1
+whole old tracefs call 0,1
+whole old tracefs call 1,1
+whole old tracefs call 2,1
+whole old tracefs call 3,1
+whole old tracefs call 4,1
+whole old tracefs call 5,1
+whole old tracefs call 6,1
+whole old tracefs call 7,1
+all eight old calls explicitly released without expiry,1
+18 callback observations,1
+both versions execute real BusyBox tracefs calls,1
+callback calls conserved after removal,1
+eight old callback calls complete,1
+native/compiled callback result and multiplicity prefix 0,1
+native/compiled callback result and multiplicity prefix 1,1
+native/compiled callback result and multiplicity prefix 2,1
+native/compiled callback result and multiplicity prefix 3,1
+native/compiled callback result and multiplicity prefix 4,1
+native/compiled callback result and multiplicity prefix 5,1
+native/compiled callback result and multiplicity prefix 6,1
+native/compiled callback result and multiplicity prefix 7,1
+two actual typed directory callback loads,1
+compiled policy operation 12,1
+compiled policy operation 6,1
+compiled policy operation 11,1
+hook absent at epoch ten preserves six other journals,1
+source.bc unchanged in original six groups,1
+secondary-source.bc unchanged in original six groups,1
+allocator-source.bc unchanged in original six groups,1
+wait-source.bc unchanged in original six groups,1
+fault-source.bc unchanged in original six groups,1
+sigabi-source.bc unchanged in original six groups,1
+fields1.tsv unchanged in original six groups,1
+fields2.tsv unchanged in original six groups,1
+fields3.tsv unchanged in original six groups,1
+fields4.tsv unchanged in original six groups,1
+fields5.tsv unchanged in original six groups,1
+fields6.tsv unchanged in original six groups,1
+fields7.tsv unchanged in original six groups,1
+fields8.tsv unchanged in original six groups,1
+fields9.tsv unchanged in original six groups,1
+fields10.tsv unchanged in original six groups,1
+fields11.tsv unchanged in original six groups,1
+fields12.tsv unchanged in original six groups,1
+callback has empty kernel write set 13,1
+callback has empty kernel write set 14,1
+native tracefs-native-verifier admitted unchanged budget,1
+compiled manager-verifier admitted unchanged budget,1
+compiled tracefs-v1-verifier admitted unchanged budget,1
+compiled tracefs-v2-verifier admitted unchanged budget,1

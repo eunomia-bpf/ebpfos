@@ -1,0 +1,11 @@
+input,byte_equal,previous
+source.bc,1,results/rt-busybox-allocator-20261014-04
+secondary-source.bc,1,results/rt-busybox-allocator-20261014-04
+allocator-original.bc,1,results/rt-busybox-allocator-20261014-04
+allocator-source.bc,1,results/rt-busybox-allocator-20261014-04
+fields1.tsv,1,results/rt-busybox-allocator-20261014-04
+fields2.tsv,1,results/rt-busybox-allocator-20261014-04
+fields3.tsv,1,results/rt-busybox-allocator-20261014-04
+fields4.tsv,1,results/rt-busybox-allocator-20261014-04
+fields5.tsv,1,results/rt-busybox-allocator-20261014-04
+fields6.tsv,1,results/rt-busybox-allocator-20261014-04

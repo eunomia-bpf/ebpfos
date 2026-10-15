@@ -1,0 +1,8 @@
+component,entries,objects,source,originals
+vma_scheduler,8,component1.o;component2.o,source.bc.gz,d_op_flags;bprm_stack_limits;vm_stat_account;avg_vruntime;vruntime_eligible;__accumulate_pelt_segments;can_vma_merge_left;can_vma_merge_right
+filesystem,3,component3.o;component4.o,secondary-source.bc.gz,inode_just_drop;pid_delete_dentry;shmem_file_open
+allocator,1,component5.o;component6.o,allocator-source.bc.gz,pcpu_block_update
+process_wait,1,component7.o;component8.o,wait-source.bc.gz,pid_child_should_wake
+address_fault,1,component9.o;component10.o,fault-source.bc.gz,fault_in_kernel_space
+signal_compatibility,1,component11.o;component12.o,sigabi-source.bc.gz,sigaction_compat_abi
+tracefs_lookup,1,component13.o;component14.o,tracefs-source.bc.gz,tracefs_d_revalidate

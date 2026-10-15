@@ -1,0 +1,3 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,tracefs_d_revalidate,49,61817,302,6,1672,compiled
+2,tracefs_d_revalidate,51,61817,304,6,1682,compiled

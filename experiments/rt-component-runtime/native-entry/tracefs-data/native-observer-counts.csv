@@ -1,0 +1,10 @@
+trial,version,entered,completed,zero,nonzero,busybox,held_entered,held_completed,first,last,work,bad,implementation
+0,0,158,158,0,158,141,0,0,0,0,0,0,native
+1,0,319,319,0,319,285,0,0,0,0,0,0,native
+2,0,480,480,0,480,429,0,0,0,0,0,0,native
+3,0,641,641,0,641,573,0,0,0,0,0,0,native
+4,0,802,802,0,802,717,0,0,0,0,0,0,native
+5,0,963,963,0,963,861,0,0,0,0,0,0,native
+6,0,1124,1124,0,1124,1005,0,0,0,0,0,0,native
+7,0,1285,1285,0,1285,1149,0,0,0,0,0,0,native
+8,0,1429,1429,0,1429,1293,0,0,0,0,0,0,native
