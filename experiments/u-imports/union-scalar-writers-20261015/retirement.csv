@@ -1,0 +1,2 @@
+result_commit,archive,archive_sha256,all_archive_members_verified,live_build_members_verified,deleted_regular_bytes,retained_phase_bytes,borrowed_files_deleted,raw_evidence_deleted,retained_u_image_trees
+e8d22bba4,results/u-writer-origins-20261015/build.tar.gz,2a3aea3a1bcd29efabc04b3f163808550d4c656c7d6b1de572df518201fb2af8,3647,3645,153840726,0,0,0,2

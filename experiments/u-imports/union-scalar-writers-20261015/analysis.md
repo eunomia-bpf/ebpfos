@@ -19,3 +19,5 @@ The preceding scheduler `preempt_model_str` now stops at `seq_buf_vprintf`'s sca
 Raw `results/u-writer-origins-20261015/` retains initial/final host/preparation logs, complete compiler snapshots, exact scoped inputs and authority/fact outputs, both actual images, all17 KVM verifier/load results, commands and serial output, plus the15 existing scheduler failure logs. The phase is below2GB and will be removed after the checked archive and this result are pushed.
 
 The complete phase and the borrowed BusyBox image/boot are compressed in `results/u-writer-origins-20261015/build.tar.gz`, SHA256 `2a3aea3a1bcd29efabc04b3f163808550d4c656c7d6b1de572df518201fb2af8`. All3647 members were reopened and checked against their content/symlink manifest. The owned phase contains153840726 regular bytes. [Archive receipt](archive.csv).
+
+After result `e8d22bba4` was pushed, all3647 archive members and3645 live build members were verified again. The complete phase directory is deleted (153840726 regular bytes); both retained images pass their unchanged hash checks before and after deletion. Raw evidence and borrowed files remain untouched. [Retirement receipt](retirement.csv).
