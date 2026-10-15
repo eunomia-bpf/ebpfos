@@ -1,0 +1,4 @@
+site,source,typed_entry,witness,result
+0,vfs_read: file.f_op.read,"s64 proto_read(file*,char* nullable,size_t,loff_t*,u64 target)",generic_read_dir,original ssize_t bits
+1,vfs_llseek: file.f_op.llseek,"s64 proto_seek(file*,s64 offset,int whence,u64 target)",dcache_dir_lseek,original loff_t bits
+2,vfs_fsync_range: file.f_op.fsync,"s64 proto_sync(file*,s64 start,s64 end,int datasync,u64 target)",noop_fsync,original i32 sign-extended for observation

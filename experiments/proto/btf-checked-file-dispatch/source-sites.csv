@@ -1,0 +1,4 @@
+caller,block,instruction,calling_convention,return_bits,parameters,called_value,field_address
+vfs_read,6,0,0,64,ptr;ptr;i64;ptr,"  %31 = load ptr, ptr %30, align 8, !dbg !2839165","  %30 = getelementptr inbounds %struct.file_operations, ptr %29, i64 0, i32 3, !dbg !2839165"
+vfs_llseek,1,4,0,64,ptr;i64;i32,"  %12 = load ptr, ptr %11, align 8, !dbg !2839124","  %11 = getelementptr inbounds %struct.file_operations, ptr %10, i64 0, i32 2, !dbg !2839124"
+vfs_fsync_range,3,1,0,32,ptr;i64;i64;i32,"  %21 = phi ptr [ %19, %15 ], [ %11, %13 ], !dbg !2839133",

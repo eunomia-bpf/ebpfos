@@ -1,0 +1,11 @@
+attempt,raw,outcome
+1,results/proto-btf-file-dispatch-20261015-01,Host module name/initcall collisions; no KVM
+2,results/proto-btf-file-dispatch-20261015-02,Removed KF_TRUSTED_ARGS flag; assembler failure
+3,results/proto-btf-file-dispatch-20261015-03,Registration refused; no compiled body executed
+4,results/proto-btf-file-dispatch-20261015-04,Explicit ramfs; missing BTF_KFUNCS set flag still refuses registration
+5,results/proto-btf-file-dispatch-20261015-05,Native96 pass; libbpf refuses opaque FWD against native STRUCT
+6,results/proto-btf-file-dispatch-20261015-06,Typed STRUCT handle loads; callable catalog absent so96 positive guards refuse
+7,results/proto-btf-file-dispatch-20261015-07,Guard diagnosis: source types match; callable catalog still absent
+8,results/proto-btf-file-dispatch-20261015-08,Per-parameter diagnosis confirms source prototypes; no guard bypass
+9,results/proto-btf-file-dispatch-20261015-09,Three C-ABI callable exports supplied;96 matches and288 correct refusals
+10,results/proto-btf-file-dispatch-20261015-10,Source-call inspection included in replay; fresh96 matches and288 refusals
