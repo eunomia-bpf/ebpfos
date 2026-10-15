@@ -10,6 +10,7 @@
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
 #include "../idioms/container_argument_contracts.h"
+#include "../idioms/object_writes.h"
 #include "../native_set/forwarded_trusted_arguments.h"
 #include <linux/bpf.h>
 #include <cstdlib>
@@ -299,6 +300,11 @@ int main(int argc, char **argv) {
         observed=pointee && btf_is_struct(pointee) &&
             ebpfos::objectParameterLayout(image,target,record);
         trusted=observed;
+        // Predict only the nominal writer's optional contract, using the same
+        // source-effect classifier as type lowering. The later emitted BTF
+        // interface and every actual caller still undergo normal checking.
+        if(observed && hasPointers && ebpfos::writesThroughObject(argument) &&
+            !ebpfos::provenNonnullObjectInput(argument))nullable=true;
       }
       if(!observed)return std::nullopt;
       if(trusted && !untrusted) {

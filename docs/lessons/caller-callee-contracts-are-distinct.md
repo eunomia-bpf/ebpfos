@@ -31,3 +31,6 @@ Use a caller that computes an operand, passes a constant of another declared wid
 ## Related lessons
 
 [BPF call ABI](bpf-call-abi.md), [retaining producer effects](dropped-out-parameter-effects.md), [call contract lost in later passes](component-call-contract-loss.md), [live resources across continuations](continuation-live-resource-transport.md).
+
+
+The October15 [optional nominal input comparison/CSVs](../../experiments/v-verifier/OPTIONAL-NOMINAL-INPUTS-20261015.md) distinguishes mandatory source dereferences from caller non-NULL facts. The former can demand memory but cannot seed proof. Preserve checked source annotations and both existing ebpfos.inferred.nonnull and ebpfos.closed.image.nonnull facts; otherwise the ordinary nullable interface requires a checked failure path. A host control caught overlooking the first attribute. Guarded/proven inputs add0 checks; the unknown input adds1. Its terminal needs the actual matching-image KOperation bindings before checked-use lowering; no new operation is introduced. Raw results/v-optional-object-inputs-20261015/ retains failed/final controls.

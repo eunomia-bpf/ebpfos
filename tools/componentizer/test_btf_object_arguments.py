@@ -51,6 +51,10 @@ word flavour(struct node___other *p) { return p->value; }
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True)
     p.add_argument('--packet-plugin',type=Path)
+    p.add_argument('--units',type=Path)
+    p.add_argument('--null-plugin',type=Path)
+    p.add_argument('--trap-btf',type=Path)
+    p.add_argument('--bindings-plugin',type=Path)
     p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     commands=[]
     def run(label,argv,env=None):
@@ -86,7 +90,7 @@ def main():
                             ('context_release_write','context_release:lock'),
                             ('context_try_write','context_try_acquire:1:lock')]:
         assert (name,'arg:trusted',0) in found,name
-        assert (name,'arg:nullable',0) not in found,name
+        assert (name,'arg:nullable',0) in found,name
         assert (name,annotation,-1) in found,name
     for name in ('context_unknown_write','context_parameter_write'):
         assert (name,'arg:nonnull',0) not in found,name
@@ -112,7 +116,7 @@ def main():
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' in definition,n
     assert ('write','arg:nullable',0) in found
-    assert ('required','arg:nullable',0) not in found
+    assert ('required','arg:nullable',0) in found
     for n in ('unused','user','union_read','explicit','follow','stack_reload','scalar_record_write'):
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
@@ -234,7 +238,46 @@ void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].
         definition=next(line for line in packed.splitlines() if line.startswith('define ') and '@unused_wide(' in line)
         assert definition.count('ptr ')==1 and definition.count(',')==4,definition
         assert 'ebpfos.source.value-abi' in definition,definition
-    print(json.dumps(dict(controls=37,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
+    proof_controls=0
+    if a.units and a.null_plugin:
+        proof_source="""typedef unsigned long word;
+struct node {struct node *next;word value;};
+__attribute__((noinline)) void proven(struct node *p) {p->value++;}
+void unknown(struct node *p) {p->value++;}
+void guarded(struct node *p) {if(p)p->value++;}
+void caller(struct node *p) {if(p)proven(p);}
+"""
+        source=a.out/'proof.c';source.write_text(proof_source)
+        run('proof-cc',['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',
+            '-emit-llvm','-c',source,'-o',a.out/'proof.bc'])
+        run('proof-image',['clang-18','-target','bpf','-O2','-g','-c',source,'-o',a.out/'proof.o'])
+        run('proof-prepare',[a.units.resolve(),'--prepare','--input',a.out/'proof.bc','--out',a.out/'proof-prepared'])
+        prepared=a.out/'proof-prepared/linked.bc'
+        ir=run('proof-source',['llvm-dis-18',prepared,'-o','-'])
+        definition=next(l for l in ir.splitlines()if l.startswith('define ')and '@proven('in l)
+        assert 'ebpfos.inferred.nonnull'in definition,definition
+        env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'proof.o').resolve())}
+        run('proof-types',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+            '-passes=ebpfos-btf-native-object-arguments,verify',prepared,'-o',a.out/'proof-typed.bc'],env)
+        run('proof-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'proof-typed.bc','-o',a.out/'proof-typed.o'])
+        found_proof=tags(a.out/'proof-typed.o')
+        assert ('proven','arg:trusted',0)in found_proof
+        assert ('proven','arg:nullable',0)not in found_proof
+        for name in ('unknown','guarded'):
+            assert (name,'arg:trusted',0)in found_proof
+            assert (name,'arg:nullable',0)in found_proof
+        null_env={**env,'EBPFOS_TYPE_BTF':str(a.trap_btf.resolve())}if a.trap_btf else env
+        null_input=a.out/'proof-typed.bc'
+        if a.bindings_plugin:
+            run('proof-bindings',['opt-18','-load-pass-plugin='+str(a.bindings_plugin.resolve()),
+                '-passes=ebpfos-koperation-bindings,verify',null_input,'-o',a.out/'proof-bound.bc'],null_env)
+            null_input=a.out/'proof-bound.bc'
+        check=json.loads(run('proof-null',['opt-18','-load-pass-plugin='+str(a.null_plugin.resolve()),
+            '-passes=ebpfos-checked-null-uses,verify',null_input,'-o',a.out/'proof-checked.bc'],null_env))
+        checks={row['function']:row['inserted_checks']for row in check['functions']}
+        assert checks['proven']==0 and checks['guarded']==0 and checks['unknown']==1,checks
+        proof_controls=3
+    print(json.dumps(dict(controls=37+proof_controls,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()

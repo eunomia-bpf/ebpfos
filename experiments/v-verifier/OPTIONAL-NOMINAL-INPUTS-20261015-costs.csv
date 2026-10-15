@@ -1,0 +1,143 @@
+original,function,arm,inserted_null_checks,guard_delta_slots,slots,call_sites,runtime_cycles,extra_checks_vs_baseline,slot_delta_vs_baseline
+trace_raw_output_sched_switch,trace_raw_output_sched_switch,baseline,1,3,304,23,unmeasured,0,0
+trace_raw_output_sched_switch,__wk_load_test,baseline,0,0,11,1,unmeasured,0,0
+trace_raw_output_sched_switch,trace_raw_output_sched_switch,candidate,1,3,304,23,unmeasured,0,0
+trace_raw_output_sched_switch,__wk_load_test,candidate,0,0,10,1,unmeasured,0,-1
+set_cpus_allowed_common,set_cpus_allowed_common,baseline,2,6,48,2,unmeasured,0,0
+set_cpus_allowed_common,__wk_load_test,baseline,1,4,11,3,unmeasured,0,0
+set_cpus_allowed_common,set_cpus_allowed_common,candidate,5,15,57,5,unmeasured,3,9
+set_cpus_allowed_common,__wk_load_test,candidate,0,0,6,2,unmeasured,-1,-5
+init_cfs_rq,init_cfs_rq,baseline,0,0,8,0,unmeasured,0,0
+init_cfs_rq,__wk_load_test,baseline,1,4,12,3,unmeasured,0,0
+init_cfs_rq,init_cfs_rq,candidate,1,3,11,1,unmeasured,1,3
+init_cfs_rq,__wk_load_test,candidate,1,4,12,3,unmeasured,0,0
+init_dl_rq_bw_ratio,init_dl_rq_bw_ratio,baseline,0,0,40,0,unmeasured,0,0
+init_dl_rq_bw_ratio,__wk_load_test,baseline,1,4,12,3,unmeasured,0,0
+init_dl_rq_bw_ratio,init_dl_rq_bw_ratio,candidate,3,9,49,3,unmeasured,3,9
+init_dl_rq_bw_ratio,__wk_load_test,candidate,1,4,12,3,unmeasured,0,0
+init_rt_rq,init_rt_rq,baseline,0,0,37,2,unmeasured,0,0
+init_rt_rq,__wk_load_test,baseline,1,4,12,3,unmeasured,0,0
+init_rt_rq,init_rt_rq,candidate,1,3,40,3,unmeasured,1,3
+init_rt_rq,__wk_load_test,candidate,1,4,12,3,unmeasured,0,0
+remove_wait_queue,remove_wait_queue,baseline,2,6,23,4,unmeasured,0,0
+remove_wait_queue,__wk_load_test,baseline,0,0,7,1,unmeasured,0,0
+remove_wait_queue,remove_wait_queue,candidate,3,9,26,5,unmeasured,1,3
+remove_wait_queue,__wk_load_test,candidate,0,0,6,1,unmeasured,0,-1
+add_wait_queue_priority_exclusive,add_wait_queue_priority_exclusive,baseline,2,6,34,4,unmeasured,0,0
+add_wait_queue_priority_exclusive,__wk_load_test,baseline,0,0,6,1,unmeasured,0,0
+add_wait_queue_priority_exclusive,add_wait_queue_priority_exclusive,candidate,3,9,37,5,unmeasured,1,3
+add_wait_queue_priority_exclusive,__wk_load_test,candidate,0,0,5,1,unmeasured,0,-1
+add_wait_queue_priority,add_wait_queue_priority,baseline,3,9,37,5,unmeasured,0,0
+add_wait_queue_priority,__wk_load_test,baseline,0,0,7,1,unmeasured,0,0
+add_wait_queue_priority,add_wait_queue_priority,candidate,4,12,40,6,unmeasured,1,3
+add_wait_queue_priority,__wk_load_test,candidate,0,0,6,1,unmeasured,0,-1
+add_wait_queue_exclusive,add_wait_queue_exclusive,baseline,1,3,23,3,unmeasured,0,0
+add_wait_queue_exclusive,__wk_load_test,baseline,0,0,7,1,unmeasured,0,0
+add_wait_queue_exclusive,add_wait_queue_exclusive,candidate,2,6,26,4,unmeasured,1,3
+add_wait_queue_exclusive,__wk_load_test,candidate,0,0,6,1,unmeasured,0,-1
+add_wait_queue,add_wait_queue,baseline,3,9,37,5,unmeasured,0,0
+add_wait_queue,__wk_load_test,baseline,0,0,7,1,unmeasured,0,0
+add_wait_queue,add_wait_queue,candidate,4,12,40,6,unmeasured,1,3
+add_wait_queue,__wk_load_test,candidate,0,0,6,1,unmeasured,0,-1
+sugov_should_update_freq,sugov_should_update_freq,baseline,2,8,75,4,unmeasured,0,0
+sugov_should_update_freq,__wk_load_test,baseline,0,0,7,1,unmeasured,0,0
+sugov_should_update_freq,sugov_should_update_freq,candidate,3,11,78,5,unmeasured,1,3
+sugov_should_update_freq,__wk_load_test,candidate,0,0,6,1,unmeasured,0,-1
+get_next_freq,get_next_freq,baseline,3,9,38,4,unmeasured,0,0
+get_next_freq,__wk_load_test,baseline,0,0,10,1,unmeasured,0,0
+get_next_freq,get_next_freq,candidate,4,12,41,5,unmeasured,1,3
+get_next_freq,__wk_load_test,candidate,0,0,9,1,unmeasured,0,-1
+trace_raw_output_sched_wakeup_template,trace_raw_output_sched_wakeup_template,baseline,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_wakeup_template,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_wakeup_template,trace_raw_output_sched_wakeup_template,candidate,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_wakeup_template,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_wake_idle_without_ipi,trace_raw_output_sched_wake_idle_without_ipi,baseline,1,unmeasured; identical ELF,46,5,unmeasured,0,0
+trace_raw_output_sched_wake_idle_without_ipi,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_wake_idle_without_ipi,trace_raw_output_sched_wake_idle_without_ipi,candidate,1,unmeasured; identical ELF,46,5,unmeasured,0,0
+trace_raw_output_sched_wake_idle_without_ipi,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_template,trace_raw_output_sched_process_template,baseline,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_process_template,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_template,trace_raw_output_sched_process_template,candidate,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_process_template,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_stat_runtime,trace_raw_output_sched_stat_runtime,baseline,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_stat_runtime,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_stat_runtime,trace_raw_output_sched_stat_runtime,candidate,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_stat_runtime,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_wait,trace_raw_output_sched_process_wait,baseline,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_process_wait,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_wait,trace_raw_output_sched_process_wait,candidate,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_process_wait,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_fork,trace_raw_output_sched_process_fork,baseline,1,unmeasured; identical ELF,57,5,unmeasured,0,0
+trace_raw_output_sched_process_fork,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_fork,trace_raw_output_sched_process_fork,candidate,1,unmeasured; identical ELF,57,5,unmeasured,0,0
+trace_raw_output_sched_process_fork,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_exit,trace_raw_output_sched_process_exit,baseline,1,unmeasured; identical ELF,57,5,unmeasured,0,0
+trace_raw_output_sched_process_exit,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_exit,trace_raw_output_sched_process_exit,candidate,1,unmeasured; identical ELF,57,5,unmeasured,0,0
+trace_raw_output_sched_process_exit,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_exec,trace_raw_output_sched_process_exec,baseline,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_process_exec,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_process_exec,trace_raw_output_sched_process_exec,candidate,1,unmeasured; identical ELF,52,5,unmeasured,0,0
+trace_raw_output_sched_process_exec,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_prepare_exec,trace_raw_output_sched_prepare_exec,baseline,1,unmeasured; identical ELF,60,5,unmeasured,0,0
+trace_raw_output_sched_prepare_exec,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_prepare_exec,trace_raw_output_sched_prepare_exec,candidate,1,unmeasured; identical ELF,60,5,unmeasured,0,0
+trace_raw_output_sched_prepare_exec,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_pi_setprio,trace_raw_output_sched_pi_setprio,baseline,1,unmeasured; identical ELF,54,5,unmeasured,0,0
+trace_raw_output_sched_pi_setprio,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_pi_setprio,trace_raw_output_sched_pi_setprio,candidate,1,unmeasured; identical ELF,54,5,unmeasured,0,0
+trace_raw_output_sched_pi_setprio,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_migrate_task,trace_raw_output_sched_migrate_task,baseline,1,unmeasured; identical ELF,56,5,unmeasured,0,0
+trace_raw_output_sched_migrate_task,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_migrate_task,trace_raw_output_sched_migrate_task,candidate,1,unmeasured; identical ELF,56,5,unmeasured,0,0
+trace_raw_output_sched_migrate_task,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_work_queue_work,trace_raw_output_sched_kthread_work_queue_work,baseline,1,unmeasured; identical ELF,50,5,unmeasured,0,0
+trace_raw_output_sched_kthread_work_queue_work,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_work_queue_work,trace_raw_output_sched_kthread_work_queue_work,candidate,1,unmeasured; identical ELF,50,5,unmeasured,0,0
+trace_raw_output_sched_kthread_work_queue_work,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_start,trace_raw_output_sched_kthread_work_execute_start,baseline,1,unmeasured; identical ELF,48,5,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_start,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_start,trace_raw_output_sched_kthread_work_execute_start,candidate,1,unmeasured; identical ELF,48,5,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_start,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_end,trace_raw_output_sched_kthread_work_execute_end,baseline,1,unmeasured; identical ELF,48,5,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_end,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_end,trace_raw_output_sched_kthread_work_execute_end,candidate,1,unmeasured; identical ELF,48,5,unmeasured,0,0
+trace_raw_output_sched_kthread_work_execute_end,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_stop_ret,trace_raw_output_sched_kthread_stop_ret,baseline,1,unmeasured; identical ELF,46,5,unmeasured,0,0
+trace_raw_output_sched_kthread_stop_ret,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_stop_ret,trace_raw_output_sched_kthread_stop_ret,candidate,1,unmeasured; identical ELF,46,5,unmeasured,0,0
+trace_raw_output_sched_kthread_stop_ret,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_stop,trace_raw_output_sched_kthread_stop,baseline,1,unmeasured; identical ELF,50,5,unmeasured,0,0
+trace_raw_output_sched_kthread_stop,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_sched_kthread_stop,trace_raw_output_sched_kthread_stop,candidate,1,unmeasured; identical ELF,50,5,unmeasured,0,0
+trace_raw_output_sched_kthread_stop,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_ipi_send_cpumask,trace_raw_output_ipi_send_cpumask,baseline,1,unmeasured; identical ELF,57,6,unmeasured,0,0
+trace_raw_output_ipi_send_cpumask,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_ipi_send_cpumask,trace_raw_output_ipi_send_cpumask,candidate,1,unmeasured; identical ELF,57,6,unmeasured,0,0
+trace_raw_output_ipi_send_cpumask,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_ipi_send_cpu,trace_raw_output_ipi_send_cpu,baseline,1,unmeasured; identical ELF,50,5,unmeasured,0,0
+trace_raw_output_ipi_send_cpu,__wk_load_test,baseline,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+trace_raw_output_ipi_send_cpu,trace_raw_output_ipi_send_cpu,candidate,1,unmeasured; identical ELF,50,5,unmeasured,0,0
+trace_raw_output_ipi_send_cpu,__wk_load_test,candidate,0,unmeasured; identical ELF,11,1,unmeasured,0,0
+min_vruntime_cb_rotate,min_vruntime_cb_rotate,baseline,0,unmeasured; identical ELF,95,8,unmeasured,0,0
+min_vruntime_cb_rotate,__ebpfos_read_64_a8,baseline,1,unmeasured; identical ELF,5,1,unmeasured,0,0
+min_vruntime_cb_rotate,__ebpfos_read_64_a16,baseline,1,unmeasured; identical ELF,5,1,unmeasured,0,0
+min_vruntime_cb_rotate,__ebpfos_read_64_a64,baseline,1,unmeasured; identical ELF,5,1,unmeasured,0,0
+min_vruntime_cb_rotate,__wk_load_test,baseline,0,unmeasured; identical ELF,7,1,unmeasured,0,0
+min_vruntime_cb_rotate,min_vruntime_cb_rotate,candidate,0,unmeasured; identical ELF,95,8,unmeasured,0,0
+min_vruntime_cb_rotate,__ebpfos_read_64_a8,candidate,1,unmeasured; identical ELF,5,1,unmeasured,0,0
+min_vruntime_cb_rotate,__ebpfos_read_64_a16,candidate,1,unmeasured; identical ELF,5,1,unmeasured,0,0
+min_vruntime_cb_rotate,__ebpfos_read_64_a64,candidate,1,unmeasured; identical ELF,5,1,unmeasured,0,0
+min_vruntime_cb_rotate,__wk_load_test,candidate,0,unmeasured; identical ELF,7,1,unmeasured,0,0
+sugov_kthread_stop,sugov_kthread_stop,baseline,2,unmeasured; identical ELF,16,4,unmeasured,0,0
+sugov_kthread_stop,__wk_load_test,baseline,0,unmeasured; identical ELF,5,1,unmeasured,0,0
+sugov_kthread_stop,sugov_kthread_stop,candidate,2,unmeasured; identical ELF,16,4,unmeasured,0,0
+sugov_kthread_stop,__wk_load_test,candidate,0,unmeasured; identical ELF,5,1,unmeasured,0,0
+rate_limit_us_store,__wk_load_test,baseline,0,unmeasured; identical ELF,12,1,unmeasured,0,0
+rate_limit_us_store,rate_limit_us_store,baseline,3,unmeasured; identical ELF,36,4,unmeasured,0,0
+rate_limit_us_store,__wk_load_test,candidate,0,unmeasured; identical ELF,12,1,unmeasured,0,0
+rate_limit_us_store,rate_limit_us_store,candidate,3,unmeasured; identical ELF,36,4,unmeasured,0,0
+destroy_sched_domain,destroy_sched_domain,baseline,3,unmeasured; identical ELF,44,9,unmeasured,0,0
+destroy_sched_domain,__wk_load_test,baseline,0,unmeasured; identical ELF,5,1,unmeasured,0,0
+destroy_sched_domain,destroy_sched_domain,candidate,3,unmeasured; identical ELF,44,9,unmeasured,0,0
+destroy_sched_domain,__wk_load_test,candidate,0,unmeasured; identical ELF,5,1,unmeasured,0,0

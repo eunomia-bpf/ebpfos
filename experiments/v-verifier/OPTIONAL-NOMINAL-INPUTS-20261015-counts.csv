@@ -1,0 +1,2 @@
+group_size,controls,final_group_loads,prototype_poc_loads,advanced,admitted,lost,retained_admissions,map_entry_stops_before,map_entry_stops_after,extra_root_null_checks,extra_root_bpf_slots,host_object_controls,host_forward_controls,differential,exact_WK_inputs,recovered_WK093420_inputs
+32,2,68,16,8,0,0,3,30,22,15,45,40,76,deferred until group admits,15,19

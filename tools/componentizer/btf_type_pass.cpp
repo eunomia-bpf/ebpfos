@@ -24,6 +24,7 @@
 #include "idioms/typed_scalar_store_widths.h"
 #include "idioms/percpu_store_footprint.h"
 #include "idioms/optional_record_writers.h"
+#include "idioms/object_writes.h"
 #include "idioms/writable_scalar_arguments.h"
 #include "idioms/inlined_scalar_outputs.h"
 #include "idioms/buffer_size_arguments.h"
@@ -1240,33 +1241,6 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
 // cannot close the offset walk above. Pointer loads are followed as pointers;
 // integer decoding and unrelated call results supply no object identity here.
 // The verifier still checks every bound, loaded pointer, store and lifetime.
-static bool writesThroughObject(Argument &argument) {
-  SmallVector<Value *,16> pending{&argument};SmallPtrSet<Value *,32> seen;
-  while(!pending.empty()) {
-    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-    for(User *user:value->users()) {
-      if(auto *store=dyn_cast<StoreInst>(user)) {
-        if(store->getPointerOperand()==value)return true;
-      } else if(auto *exchange=dyn_cast<AtomicCmpXchgInst>(user)) {
-        if(exchange->getPointerOperand()==value)return true;
-      } else if(auto *update=dyn_cast<AtomicRMWInst>(user)) {
-        if(update->getPointerOperand()==value)return true;
-      } else if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
-        if(memory->getRawDest()==value)return true;
-      } else if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
-        if(gep->getPointerOperand()==value && !gep->getPointerAddressSpace())pending.push_back(gep);
-      } else if(auto *load=dyn_cast<LoadInst>(user)) {
-        if(load->getPointerOperand()==value && load->getType()->isPointerTy() &&
-            !load->getType()->getPointerAddressSpace())pending.push_back(load);
-      } else if(auto *step=dyn_cast<Instruction>(user)) {
-        if(step->getType()->isPointerTy() && !step->getType()->getPointerAddressSpace() &&
-            (isa<BitCastInst>(step) || isa<FreezeInst>(step) ||
-             isa<PHINode>(step) || isa<SelectInst>(step)))pending.push_back(step);
-      }
-    }
-  }
-  return false;
-}
 
 // Read-only kernel object arguments use existing untrusted BTF contracts,
 // including functions that write through other arguments or global storage.
@@ -1339,7 +1313,7 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
         retained.push_back(node);continue;
       }
       bool nativeWriter=proto && ebpfos::native_set::nativeStorageHasPointer(types,target) &&
-          objectParameterLayout(types,id,source) && writesThroughObject(*argument);
+          objectParameterLayout(types,id,source) && ebpfos::writesThroughObject(*argument);
       bool closed=scalarResult && !pointerCalls && objectParameterUses(types,*argument,id,source,publication,writer);
       if((!closed && !nativeWriter) ||
           (writer && (!proto || !ebpfos::native_set::nativeStorageHasPointer(types,target)))) {
@@ -1354,8 +1328,13 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
       auto tag=[&](StringRef name) {annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,name)}));};
       tag(publication || writer ? "arg:trusted" : "arg:untrusted");
+      // A mandatory source access demands an object, but does not prove all
+      // callers non-NULL. Keep unknown entry nullability explicit so the
+      // checked-use pass guards its first use. Existing checked source facts
+      // retain the stronger interface without a runtime NULL check.
+      bool provenNonnull=ebpfos::provenNonnullObjectInput(*argument);
       bool required=writer && ebpfos::requiresIncomingMemoryObject(*argument,record->size);
-      if(publication || (writer && !required))tag("arg:nullable");
+      if(publication || (writer && (!required || !provenNonnull)))tag("arg:nullable");
       auto *next=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
           variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
           MDTuple::get(context,annotations));
