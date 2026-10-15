@@ -1,0 +1,27 @@
+metric,value,scope
+paired_source_functions,1006,entire frozen SC scope
+missing_prototype_group,55,complete remaining type group; includes non-join cases that stay refused
+advanced_call_instances,18,17 functions
+advanced_core_functions,3,kmsg_dump_desc; nbcon_emit_next_record; perf_event_aux_pause
+advanced_current_busybox_sc_functions,2,kobj_lookup; do_dentry_open
+before_checked_calls,1341,all prior statuses and source IDs retained
+after_checked_calls,1359,whole scope
+remaining_call_refusals,62,31 loads; 6 phis; 25 unsupported ABI
+reference_uses_retained,159,158 emitted; one prior refusal
+source_lowering_losses,0,all bodies LLVM-valid
+prior_call_id_changes,0,every previously emitted call keeps its prototype and entry
+intermediate_alias_drift_calls,3,diagnostic; fixed before publication
+intermediate_alias_drift_signatures,3,three equivalent new provider IDs avoided
+joined_source_controls,1635,all 18 new sites
+opaque_merge_input_refusals,40,FreezeInst(poison); unknown defined pointer
+merge_proof_groups,18,all 18 have at least one required incoming proof
+same_register_abi_conflicts_refused,17,17; one other incompatible signature control
+prior_source_controls,4592,43 prior recovery sites
+scheduler_checked_calls,152,exact prior report equality
+scheduler_checked_addresses,52,exact prior report equality; nine conflicts unchanged
+host_dispatch_controls,220,frozen shared status suite; includes P catalog checks
+host_native_checked_matches,640,host diagnostic; no source execution
+host_status_refusals,11,invalid targets/lengths
+additional_provider_signatures,7,requests; not registration
+new_source_admissions,unmeasured,P and WK pending
+new_kvm_runs,0,none

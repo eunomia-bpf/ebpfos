@@ -1,0 +1,3 @@
+group,instances,functions,core_functions,current_busybox_sc_functions,advanced_calls,advanced_functions,advanced_core_functions,lost,admission
+missing_source_prototype,55,49,3,4,18,17,3,0,unmeasured
+unsupported_abi,25,20,4,3,0,0,0,0,unmeasured

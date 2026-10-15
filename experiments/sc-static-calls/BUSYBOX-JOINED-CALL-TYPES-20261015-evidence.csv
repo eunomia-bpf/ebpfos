@@ -1,0 +1,5 @@
+artifact,bytes,sha256,role
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,borrowed canonical IR
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,borrowed canonical BTF
+/workspaces/repository/.build/sc-joined-call-types-20261015/finalized-native.btf,2563923,63a7c488af88f4d116386644d4d5047b420f40e0e0f83bc8f653b61dbb32ea65,borrowed from results/sc-dispatch-btf-dedup-20261015/evidence.tar.gz::sc-dispatch-btf-dedup-20261015/finalized-native.btf
+/workspaces/repository/results/sc-joined-call-types-20261015/evidence.tar.gz,3451790,219d8b8e4a264fd20b8ffe1821ff4c3e5f9977178396a2eb3a0bf519913c8617,compressed scoped evidence with frozen tools

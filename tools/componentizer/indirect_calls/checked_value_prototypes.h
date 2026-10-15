@@ -148,6 +148,13 @@ struct CheckedPrototypeValues {
       if(compatible.empty())return 0;
       fields=std::move(compatible);
     }
+    // Additional flow facts can expose equivalent BTF encodings. Preserve
+    // an existing export's source ID, but only after validating every current
+    // candidate below; this is never an alternate path around a refusal.
+    auto preferred=candidates;preferred.insert(whole.begin(),whole.end());
+    std::set<unsigned> priorFields;
+    if(collect(debugPointers.get(call->getCalledOperand(),call,0,false,true,false),priorFields))
+      preferred.insert(priorFields.begin(),priorFields.end());
     candidates.insert(whole.begin(),whole.end());
     candidates.insert(fields.begin(),fields.end());
     unsigned selected=0;
@@ -167,6 +174,7 @@ struct CheckedPrototypeValues {
         }
       } else selected=id;
     }
+    for(unsigned id:preferred)if(candidates.count(id))return id;
     return selected;
   }
 };

@@ -5,6 +5,8 @@
 // These projections supply only checked-call types, never memory capabilities.
 struct CheckedDebugPointers {
   Analysis &source;
+  SmallPtrSet<Value *,32> activeValues;
+  std::map<DIType *,std::set<unsigned>> nativeShapes;
   struct Declaration {DbgValueInst *debug;int64_t offset;};
   std::map<Value *,SmallVector<Declaration,2>> declarations;
   explicit CheckedDebugPointers(Analysis &source):source(source) {
@@ -40,6 +42,35 @@ struct CheckedDebugPointers {
     return p && p->getTag()==dwarf::DW_TAG_pointer_type &&
       p->getSizeInBits()==source.m.getDataLayout().getPointerSizeInBits(0) ? p : nullptr;
   }
+  DIDerivedType *addressOf(DIType *type) {
+    return DIDerivedType::get(source.m.getContext(),dwarf::DW_TAG_pointer_type,
+      "",nullptr,0,nullptr,type,source.m.getDataLayout().getPointerSizeInBits(0),
+      0,0,std::nullopt,DINode::FlagZero);
+  }
+  bool samePointer(DIType *left,DIType *right) {
+    auto *a=pointer(left),*b=pointer(right);if(!a || !b)return false;
+    if(a==b)return true;
+    if(!source.sourceTypes)source.sourceTypes=std::make_unique<ImageTypes>(source.btfPath.c_str(),source.m.getDataLayout());
+    auto &types=*source.sourceTypes;
+    auto shapes=[&](DIType *type)->const std::set<unsigned> & {
+      auto found=nativeShapes.find(type);if(found!=nativeShapes.end())return found->second;
+      std::set<unsigned> ids;
+      for(unsigned id:types.pointers) {
+        std::set<std::pair<unsigned,DIType *>> seen;
+        if(types.describes(id,type,seen,true,true))ids.insert(id);
+      }
+      return nativeShapes.emplace(type,std::move(ids)).first->second;
+    };
+    auto &x=shapes(a),&y=shapes(b);if(x.empty() || y.empty())return false;
+    // A partial description must not select one of several incompatible
+    // native graphs. Keep all qualifiers/tags and require one shared graph.
+    unsigned first=*x.begin();
+    for(auto *ids:{&x,&y})for(unsigned id:*ids) {
+      std::set<std::pair<unsigned,unsigned>> seen;
+      if(!types.image.sameGraph(first,id,seen))return false;
+    }
+    return true;
+  }
   void fields(DIType *type,uint64_t at,std::set<DIType *> &result,unsigned depth=0) {
     if(depth>16)return;
     auto *plain=unqualified(type);if(!plain)return;
@@ -68,7 +99,7 @@ struct CheckedDebugPointers {
     }
   }
   std::set<DIType *> get(Value *value,Instruction *use,unsigned depth=0,
-                         bool whole=true,bool loads=true) {
+                         bool whole=true,bool loads=true,bool flow=true) {
     std::set<DIType *> result;
     if(depth>16 || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return result;
     value=value->stripPointerCastsAndAliases();
@@ -83,6 +114,45 @@ struct CheckedDebugPointers {
       }
     };
     if(whole)active(valueBase,use,[&](DIType *type,int64_t at) {if(at==valueAt && pointer(type))result.insert(type);});
+    // Re-entering a loop contributes only an independent declaration at
+    // that edge. A cyclic SSA equation alone supplies no type.
+    if(!activeValues.insert(value).second)return result;
+    auto leave=make_scope_exit([&]{activeValues.erase(value);});
+    if(loads && flow) {
+      if(auto *target=dyn_cast<Function>(value))
+        if(auto *description=target->getSubprogram();description && description->getType())
+          result.insert(addressOf(description->getType()));
+      SmallVector<std::pair<Value *,Instruction *>,4> incoming;
+      if(auto *phi=dyn_cast<PHINode>(value))
+        for(unsigned i=0;i<phi->getNumIncomingValues();++i)
+          incoming.push_back({phi->getIncomingValue(i),phi->getIncomingBlock(i)->getTerminator()});
+      if(auto *select=dyn_cast<SelectInst>(value)) {
+        incoming.push_back({select->getTrueValue(),select});
+        incoming.push_back({select->getFalseValue(),select});
+      }
+      std::set<DIType *> shared;bool complete=!incoming.empty(),first=true;
+      for(auto &[input,edge]:incoming) {
+        auto types=get(input,edge,depth+1,true,true,flow);if(types.empty()){complete=false;break;}
+        if(first){shared=std::move(types);first=false;continue;}
+        std::set<DIType *> common;
+        for(auto *left:shared)for(auto *right:types)if(samePointer(left,right))common.insert(left);
+        shared=std::move(common);if(shared.empty()){complete=false;break;}
+      }
+      if(complete)result.insert(shared.begin(),shared.end());
+      // An address of a declared field carries pointer-to-field type. This
+      // lets a later load retain the type across selected/merged addresses;
+      // it provides no storage extent or access permission to the verifier.
+      if(isa<GEPOperator>(value) && valueBase!=value) {
+        auto project=[&](DIType *type,int64_t viewAt) {
+          auto *p=pointer(type);int64_t relative=0;
+          if(!p || __builtin_sub_overflow(valueAt,viewAt,&relative) || relative<0 || uint64_t(relative)>UINT64_MAX/8)return;
+          std::set<DIType *> cells;fields(p->getBaseType(),uint64_t(relative)*8,cells);
+          for(auto *cell:cells)result.insert(addressOf(cell));
+        };
+        active(valueBase,use,project);
+        for(auto *type:get(valueBase,use,depth+1,true,true,flow))project(type,0);
+      }
+    }
     if(auto *load=dyn_cast<LoadInst>(value);load && loads) {
       int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,source.m.getDataLayout());
       auto project=[&](DIType *type,int64_t viewAt) {
@@ -91,7 +161,7 @@ struct CheckedDebugPointers {
         fields(p->getBaseType(),uint64_t(relative)*8,result);
       };
       active(base,load,project);
-      for(auto *type:get(base,load,depth+1))project(type,0);
+      for(auto *type:get(base,load,depth+1,true,true,flow))project(type,0);
     }
     return result;
   }

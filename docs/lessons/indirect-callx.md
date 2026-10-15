@@ -547,3 +547,19 @@ control disables checked-value declarations in the same moved IR and compares
 native source anchors, retaining ordinary dominance checks. All 43 new/prior
 sites pass; source lowerings lose 0. Raw includes the initial failed test:
 `results/sc-call-type-groups-20261015/`.
+
+
+The [SSA call-type group/CSVs](../../experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015.md)
+checks source types on each PHI predecessor edge and before each select, rather
+than requiring incoming declarations to dominate the later use. Keep a common
+complete pointer graph on every edge, including qualifiers/tags; a cycle adds
+only an independent declaration at that edge. Typed addresses preserve a field's
+callable type across selected addresses, without granting bounds or authority.
+All 18 new sites pass 1635 controls, including 40 opaque incoming-pointer
+refusals; three CORE functions advance. The PoC must snapshot prototypes before
+reference getters erase original symbol operands, as the product already does;
+its reordered baseline equals the previous report. Extra flow facts also expose
+three equivalent source prototype IDs. Validate all current candidates first,
+then prefer an existing source ID: every old export and request stays unchanged,
+with seven genuinely additional requests. Initial alias drift and all checks
+remain in `results/sc-joined-call-types-20261015/`. No new admission/execution.

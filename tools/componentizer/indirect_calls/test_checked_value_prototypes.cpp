@@ -9,7 +9,8 @@
 int main(int argc,char **argv) {
   if(argc!=4 && argc!=5 && argc!=6)return 2;
   bool requireWhole=argc==6 && StringRef(argv[5])=="require-whole";
-  if(argc==6 && !requireWhole)return 2;
+  bool requireMerge=argc==6 && StringRef(argv[5])=="require-merge";
+  if(argc==6 && !requireWhole && !requireMerge)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -39,7 +40,7 @@ int main(int argc,char **argv) {
       }
   }
   if(!selected.empty())return 2;
-  unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0;json::Array rows;
+  unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0,unknownEdges=0,mergeGroups=0;json::Array rows;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -71,6 +72,37 @@ int main(int argc,char **argv) {
       for(auto &[debug,location]:locations)debug->setRawLocation(MDNode::get(c,{}));
       CheckedPrototypeValues unconstrained(source);require(!unconstrained.get(call));++wholeConstraints;
       for(auto &[debug,location]:locations)debug->setRawLocation(location);
+    }
+    if(requireMerge) {
+      stage="unknown merge input";
+      SmallPtrSet<Value *,32> seen;SmallVector<Instruction *,4> merges;
+      std::function<void(Value *)> walk=[&](Value *value) {
+        value=value->stripPointerCastsAndAliases();if(!seen.insert(value).second)return;
+        if(auto *phi=dyn_cast<PHINode>(value)) {
+          merges.push_back(phi);for(auto &input:phi->incoming_values())walk(input);return;
+        }
+        if(auto *select=dyn_cast<SelectInst>(value)) {
+          merges.push_back(select);walk(select->getTrueValue());walk(select->getFalseValue());return;
+        }
+        if(auto *load=dyn_cast<LoadInst>(value))walk(load->getPointerOperand());
+        if(auto *gep=dyn_cast<GEPOperator>(value))walk(gep->getPointerOperand());
+      };
+      walk(call->getCalledOperand());require(!merges.empty());unsigned refusals=0;
+      for(auto *merge:merges) {
+        unsigned begin=isa<SelectInst>(merge) ? 1 : 0;
+        for(unsigned i=begin;i<merge->getNumOperands();++i) {
+          auto *original=merge->getOperand(i);if(!original->getType()->isPointerTy())continue;
+          Instruction *edge=merge;
+          if(auto *phi=dyn_cast<PHINode>(merge))edge=phi->getIncomingBlock(i)->getTerminator();
+          auto *unknown=new FreezeInst(PoisonValue::get(original->getType()),"unknown.callback.input",edge);
+          merge->setOperand(i,unknown);
+          if(!values.get(call)){++unknownEdges;++refusals;}
+          merge->setOperand(i,original);unknown->eraseFromParent();
+        }
+      }
+      // Some redundant merges have independent declarations. At least one
+      // merge must be needed by this newly recovered type-proof path.
+      require(refusals);++mergeGroups;
     }
     stage="poison target";
     Value *target=call->getCalledOperand();
@@ -177,6 +209,7 @@ int main(int argc,char **argv) {
     {"late_declaration_groups_ignored",lateControls},
     {"shifted_declaration_groups_ignored",shiftedControls},
     {"whole_value_constraint_required",wholeConstraints},
+    {"unknown_merge_inputs_refused",unknownEdges},{"merge_proof_groups",mergeGroups},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));

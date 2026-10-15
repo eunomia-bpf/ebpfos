@@ -1,0 +1,19 @@
+command,exit_code,scope,note
+before-class.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+build-before-poc.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+build-final-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+build-joined-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+build-joined-poc.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+build-stable-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+build-stable-joined-poc.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+dispatch-status-differential.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+final-joined-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+joined-class.json.gz,0,host LLVM/source diagnostic,intermediate IDs drifted; final version preserves all prior IDs
+joined-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+prior-source-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+scheduler-matching-image.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+stable-dispatch-status-differential.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+stable-joined-class.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+stable-joined-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+stable-prior-controls.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit
+stable-scheduler-matching-image.json.gz,0,host LLVM/source diagnostic,no source admission or execution credit

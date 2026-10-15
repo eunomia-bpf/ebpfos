@@ -956,3 +956,12 @@ retain typed pointer registers and stock `bpf_throw` on the BPF failure path;
 stock loop/tail-call interfaces do not supply these returning kernel calls.
 These are not native body additions or registrations. P integration, safe
 eBPF publication and WK source admission remain pending.
+
+
+The [SSA call-type rule/CSVs](../experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015.md)
+adds seven signature requests via `busybox-joined-types-20261015.requests.json`.
+[Each existing-interface comparison](../experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015-entries.csv)
+keeps typed pointer registers and the checked-status/BPF-exception protocol;
+loop/tail-call helpers do not supply these returning arbitrary kernel calls.
+All previous provider requests and source IDs stay. No native body or KOperation
+is added. P registration, safe eBPF publication and WK admission remain pending.
