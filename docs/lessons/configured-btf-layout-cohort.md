@@ -106,3 +106,9 @@ count controls refuse; this capacity contract establishes no online-CPU or
 IRQ protocol and the load controls execute no hardware call.
 
 The [V group screen/CSV](../../experiments/v-verifier/OBJECT-USE-SCREEN-20261014.md) finds actual source-patch drift: canonical `file` is 168 bytes with trailing `f_ebpfos_route`, while WK's checked native image has 160 bytes and no such member. Direct libbpf reads confirm both layouts; record names and matching prefix offsets cannot justify declaring whole records identical. The private pointer-call candidate changes 0/69 native-pointee objects and 1/65 scalar objects, while the latter's actual first failure is the unchanged `unmap_desc.first` load/dereference; only its separate `mmu_gather` input changes. It is withheld before KVM; no new admission is measured. The default pahole again warns about kind 17; an initial unnamed-record census is retained separately from the named-layout extract.
+
+The [native-BTF finalizer controls/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+initially invoke default pahole 1.25, which exits 64 on `--btf_features` before
+metadata generation. The recorded 1.31 encoder passes the unchanged global-storage
+suite through the new finalizer. Both attempts remain compressed; no kernel
+layout, pointer contract or admission is inferred from the failed encoder.

@@ -891,3 +891,12 @@ new `checked_dispatch_index.h` together when producing the matching image.
 P’s [native checked-provider class](../experiments/p-asm-files/native-checked-class-20261015.md) applies all93 scheduler requests before native optimization:61 dispatch and23 reference exports register,9 reference prototypes refuse. The272-ID diagnostic image exercises ordinary registration beyond256; it is not a replacement for WK’s5,807-entry image. The coherent159-function source replay advances149 functions, all152 calls and52 addresses, with no LLVM verification failures. Actual loaded JIT matching-ABI calls go directly to the original native symbol. The pinned linear guard cost is measured separately from SC’s newer indexed guard; common-image integration, scheduler admission and in-place execution remain pending.
 
 P’s [indexed native-provider replay](../experiments/p-asm-files/native-indexed-class-20261015.md) builds the complete SC5b36c7cb7 guard through the generic relinker, replacing any retained guard member. All84 class exports/272 registered prototypes remain;256 KVM comparisons and7 guard predicates pass. Checked int_sqrt costs126.25ns/call in two copies, including body; matching ABI stays a direct original call at38.75–40ns. This is the272-ID class image, not WK’s5,807-entry image; provider composition, module admission and in-place execution remain pending.
+
+SC [native-BTF finalization/CSVs](../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+lands ordinary libbpf deduplication in the C++ native-image preparer, after all
+generated descriptions and before ID resolution. The real provider's nine
+measured type-pair failures clear with the unchanged L1 comparator; all 1,939
+incompatible pairs still refuse. P must rebuild the matching image/IDs and
+retain `finalize_btf.h` with the preparer; WK owns source admission. The separate
+nine source-export refusals, indexed-guard integration and safe failure/entry
+lifetimes remain open. No entry, helper substitution or verifier policy changes.

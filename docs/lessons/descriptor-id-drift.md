@@ -125,3 +125,11 @@ have different roles even when the underlying C records agree.
 ## Prepared IR already contains encoded IDs, October15
 
 The [indexed writer comparison/CSVs](../../experiments/v-verifier/INDEXED-NOMINAL-WRITERS-20261015.md) first reused WK prepared IR with U's storage image. Even after binding/lowering ran again, inherited BPF assembly retained old numeric IDs; account_user_time stopped at unregistered33148. Fresh extraction of only the71 selected canonical functions and binding against the actual image restores the intended operations and four retained admissions. Saved132-load guest1 is diagnostic; final126-load guest3 supplies the landed candidate's comparison. Neither bytecode patching nor a new identity gate repairs a source-stage mismatch.
+
+The [scheduler BTF finalization check/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+first mutates libbpf BTF while retaining its old name-to-ID index. All 13 queried
+pairs appear to refuse because old FUNC numbers now select unrelated types.
+Rebuilding the view after finalization gives 13 matches and 1,939 correct
+incompatible refusals. The product finalizes before `resolve_btfids`, not in a
+live indexed view. Both diagnostic outputs remain compressed under
+`results/sc-dispatch-btf-dedup-20261015/`; no stale-ID result receives gain credit.

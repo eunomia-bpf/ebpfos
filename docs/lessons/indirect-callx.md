@@ -453,3 +453,13 @@ Three refused pairs already have getters. Preserve those refusals: an exported
 entry and successful LLVM rewriting do not establish native prototype identity,
 callable membership or source admission. The census reuses the kernel comparator
 and actual BTF; it is a host diagnostic, not an execution or target-set proof.
+
+The [native-BTF finalization rule/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+repairs the preceding nine compatibility refusals without changing L1 equality:
+ordinary libbpf deduplication removes 104 duplicate native encodings before ID
+resolution. All 13 compatible request pairs then match; all 1,939 incompatible
+pairs still refuse. The 79 metadata controls preserve distinct names/layouts,
+qualifiers, pointer tags, contract names, special-function tags and conflicting
+same-name prototypes. This does not repair the separate nine source-export
+refusals, establish source admission or execute a callback. Finalize before
+resolving IDs; do not substitute structural matching in the runtime guard.

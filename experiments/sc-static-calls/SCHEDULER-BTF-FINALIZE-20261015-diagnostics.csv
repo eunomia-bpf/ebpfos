@@ -1,0 +1,5 @@
+diagnostic,observed,included_in_gain
+mutated BTF with stale name index,13 spurious refusals; rebuild view after normalization,0
+exact duplicate same-name FUNC control,libbpf also coalesces identical FUNC metadata; conflicting prototypes remain distinct,0
+default pahole1.25,exit64 on unsupported btf_features;1.31 test passes,0
+preparer replay on finished ELF,outside supported pre-ID stage;2646 allocation descriptions removed; not used by source replay,0

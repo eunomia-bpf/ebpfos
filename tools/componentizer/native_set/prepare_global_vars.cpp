@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 #include "global_storage_views.h"
+#include "finalize_btf.h"
 
 struct Allocation { std::string name,section; uint64_t offset,size; };
 int main(int argc,char **argv) {
@@ -101,9 +102,13 @@ int main(int argc,char **argv) {
     if(views<0)return 7;
     std::printf("described %d original global storage views\n",views);
   }
+  unsigned before=btf__type_cnt(output);
+  if(ebpfos::native_set::finalizeBtf(output))return 7;
+  std::printf("finalized native BTF: %u -> %u types before ID resolution\n",
+      before,btf__type_cnt(output));
   unsigned size;const void *bytes=btf__raw_data(output,&size);
   FILE *file=fopen(argv[2],"wb");if(!bytes || !file)return 8;
   bool written=fwrite(bytes,1,size,file)==size && fclose(file)==0;
-  std::printf("kept %u types; removed %zu invalid allocation descriptions\n",next-1,remove.size());
+  std::printf("kept %u types; removed %zu invalid allocation descriptions\n",btf__type_cnt(output)-1,remove.size());
   btf__free(output);btf__free(input);elf_end(elf);close(fd);return written ? 0 : 8;
 }

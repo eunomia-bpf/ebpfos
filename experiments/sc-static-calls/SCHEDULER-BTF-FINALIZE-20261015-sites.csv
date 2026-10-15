@@ -1,0 +1,16 @@
+function,instruction,prototype,entry,status
+__schedule,663,4965,__ebpfos_checked_p4965,checked_dispatch
+finish_task_switch,156,4965,__ebpfos_checked_p4965,checked_dispatch
+__balance_callbacks,37,4965,__ebpfos_checked_p4965,checked_dispatch
+__balance_callbacks,71,4965,__ebpfos_checked_p4965,checked_dispatch
+balance_callbacks,22,4965,__ebpfos_checked_p4965,checked_dispatch
+task_sched_runtime,55,4965,__ebpfos_checked_p4965,checked_dispatch
+rt_mutex_setprio,215,4965,__ebpfos_checked_p4965,checked_dispatch
+set_rq_online,40,4965,__ebpfos_checked_p4965,checked_dispatch
+set_rq_offline,16,4965,__ebpfos_checked_p4965,checked_dispatch
+do_sched_yield,51,4965,__ebpfos_checked_p4965,checked_dispatch
+pick_task_dl,30,278,__ebpfos_checked_p278,checked_dispatch
+dl_server_start,24,4965,__ebpfos_checked_p4965,checked_dispatch
+dl_task_timer,83,4965,__ebpfos_checked_p4965,checked_dispatch
+__wake_up_common,28,1271,__ebpfos_checked_p1271,checked_dispatch
+cpupri_find_fitness,107,5299,__ebpfos_checked_p5299,checked_dispatch

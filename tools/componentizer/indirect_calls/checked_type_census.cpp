@@ -23,8 +23,9 @@ static void csv(StringRef value) {
   outs()<<'"';for(char c:value) {if(c=='"')outs()<<'"';outs()<<c;}outs()<<'"';
 }
 int main(int argc,char **argv) {
-  if(argc!=4) {
-    errs()<<"usage: checked-type-census SOURCE_BTF IMAGE_BTF REQUESTS_JSON\n";return 2;
+  bool allPairs=argc==5 && StringRef(argv[4])=="--all-pairs";
+  if(argc!=4 && !allPairs) {
+    errs()<<"usage: checked-type-census SOURCE_BTF IMAGE_BTF REQUESTS_JSON [--all-pairs]\n";return 2;
   }
   ebpfos::BTF source(argv[1]),image(argv[2]);
   if(!source.data || !image.data) {errs()<<source.error<<image.error<<'\n';return 1;}
@@ -34,7 +35,8 @@ int main(int argc,char **argv) {
   auto *calls=request->getArray("dispatch"),*references=request->getArray("references");
   if(!calls || !references)return 1;
   ebpfos_checked_types original{source.data,getType,getName},actual{image.data,getType,getName};
-  outs()<<"call_prototype,symbol,reference_prototype,image_target_prototype,image_witness_prototype,getter_present,status\n";
+  outs()<<"call_prototype,symbol,reference_prototype,image_target_prototype,image_witness_prototype,getter_present,status";
+  if(allPairs)outs()<<",source_compatible";outs()<<'\n';
   for(auto &value:*references) {
     auto *reference=value.getAsObject();if(!reference)return 1;
     auto symbol=reference->getString("symbol");auto prototype=reference->getInteger("prototype");
@@ -42,13 +44,15 @@ int main(int argc,char **argv) {
     for(auto &value:*calls) {
       auto *call=value.getAsObject();auto id=call ? call->getInteger("prototype") : std::nullopt;
       if(!id || *id<=0 || uint64_t(*id)>UINT32_MAX)return 1;
-      if(!ebpfos_checked_type_equal(&original,unsigned(*id),unsigned(*prototype),0))continue;
+      bool compatible=ebpfos_checked_type_equal(&original,unsigned(*id),unsigned(*prototype),0);
+      if(!compatible && !allPairs)continue;
       auto target=functionPrototype(image,*symbol);
       auto witness=functionPrototype(image,"__ebpfos_checked_p"+std::to_string(*id)+"_type");
       auto getter=functionPrototype(image,"__ebpfos_function_ref_"+symbol->str());
       const char *status=!target ? "target_missing_or_ambiguous" : !witness ? "witness_missing_or_ambiguous" :
         ebpfos_checked_type_equal(&actual,target,witness,0) ? "types_match" : "types_refuse";
-      outs()<<*id<<',';csv(*symbol);outs()<<','<<*prototype<<','<<target<<','<<witness<<','<<bool(getter)<<','<<status<<'\n';
+      outs()<<*id<<',';csv(*symbol);outs()<<','<<*prototype<<','<<target<<','<<witness<<','<<bool(getter)<<','<<status;
+      if(allPairs)outs()<<','<<compatible;outs()<<'\n';
     }
   }
 }
