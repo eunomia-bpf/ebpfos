@@ -37,6 +37,7 @@ def classify(text):
         return 'koperation_registration'
     for pattern, category in [
         ('map is exclusively owned by another BPF program', 'map_ownership'),
+        ('write into map forbidden', 'memory_write_authority'),
         (r'\bR\d+ !read_ok\b', 'register_initialization'),
         ('dereference of modified percpu_ptr_|invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited|Possibly NULL pointer passed to trusted arg\\d+|nonzero byte count requires a non-NULL buffer', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
@@ -72,7 +73,7 @@ def verifier_failure(text):
         r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
-        r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|"
+        r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|"
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"

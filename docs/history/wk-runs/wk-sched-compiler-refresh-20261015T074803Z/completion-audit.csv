@@ -1,0 +1,3 @@
+check,count,compiler_calls,kvm_calls
+retained typed input contents match source extract,135,0,0
+host batch diagnostic controls passed,69,0,0

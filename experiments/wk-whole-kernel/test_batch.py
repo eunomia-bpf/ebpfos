@@ -424,6 +424,23 @@ processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1
             self.assertEqual(verifier_failure(raw),(text,4))
             self.assertEqual(classify(text),category)
 
+    def test_native_call_readonly_map_write_has_a_terminal_diagnostic(self):
+        # Actual scheduler receipts: rate_limit_us_show at 49 and
+        # update_sched_domain_debugfs at 64, both calling vsnprintf.
+        for pc, size in [(49, 4), (64, 15)]:
+            message = f'write into map forbidden, value_size={size} off=0 size=1'
+            raw = (f'Validating source() func#1...\n{pc}: (85) call vsnprintf#66165\n'
+                   + message + '\nprocessed 45 insns (limit 1000000)\n')
+            self.assertEqual(verifier_failure(raw), (message, pc))
+            self.assertEqual(classify(message), 'memory_write_authority')
+            row = dict(function='source', id=0, compiled=True)
+            apply_verdict(row, dict(rc=-13), raw, '')
+            self.assertEqual(row['own_body_verdict'], 'rejected')
+            self.assertEqual(row['verifier_message'], message)
+            self.assertEqual(row['verifier_class'], 'memory_write_authority')
+            continued = raw + f'{pc+1}: (95) exit\n'
+            self.assertEqual(classify(verifier_failure(continued)[0]), 'no_diagnostic')
+
     def test_nullable_trusted_argument_has_a_terminal_diagnostic(self):
         # Retained real nofault receipt: wk-hubs-20261012T121333212466Z,
         # load 11038, instruction 36. Its message follows the kfunc call.
