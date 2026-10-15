@@ -1,0 +1,9 @@
+arm,clock,observer,position,observed
+attribute,tsc,0,before,tsc
+attribute,tsc,0,after,tsc
+attribute,tsc,1,before,tsc
+attribute,tsc,1,after,tsc
+attribute,hpet,0,before,hpet
+attribute,hpet,0,after,hpet
+attribute,hpet,1,before,hpet
+attribute,hpet,1,after,hpet

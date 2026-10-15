@@ -1,0 +1,31 @@
+attempt,status,detail
+01-build,failed,
+02-build,failed,
+03-build,failed,
+04-build,complete,
+05-attribute,failed,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/.build/rt-live-20261015-01/image/arch/x86/boot/bzImage'
+06-attribute,failed,RuntimeError: guest control failed
+07-build,complete,
+08-attribute,failed,RuntimeError: guest control failed
+09-activation-build,failed,
+10-activation-build,complete,
+11-build,complete,
+12-native,complete,
+13-attribute,failed,RuntimeError: guest control failed
+14-compiled,failed,RuntimeError: unload guest failure
+15-build,failed,
+16-build,complete,
+17-attribute,failed,RuntimeError: guest control failed
+18-activation-build,complete,
+19-native,complete,
+20-compiled,complete,
+21-build,complete,
+22-attribute,complete,
+23-activation-build,complete,
+24-native,complete,
+25-compiled,complete,
+26-build,complete,
+27-oracle,failed,RuntimeError: guest control failed
+28-attribute,complete,
+29-build,complete,
+30-oracle,interrupted_or_running,
