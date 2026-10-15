@@ -1,10 +1,13 @@
 """Replay published module rows through the paired reporter without execution."""
 import csv
+import gzip
 import importlib.util
+import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('module_cut',Path(__file__).with_name('run.py'))
@@ -27,6 +30,22 @@ def baseline_rows():
 
 
 class ModuleDelta(unittest.TestCase):
+    def test_fresh_child_publishes_complete_compile_snapshot_before_exit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            arm=Path(directory)
+            rows=baseline_rows()
+            (arm/'per-function.jsonl.gz').write_bytes(gzip.compress(
+                '\n'.join(json.dumps(row) for row in rows).encode()))
+            child=Mock();child.poll.side_effect=[None,0];child.wait.return_value=0
+            with patch.object(module.time,'sleep'):
+                result=module.wait_with_checkpoints(child,lambda:module.capture_compile_checkpoint(
+                    arm,ROOT/'experiments/wk-module-cut/large-members.csv','kernel/sched'))
+            snapshot=json.loads(gzip.decompress((arm/'root-compile-checkpoint.json.gz').read_bytes()))
+            self.assertEqual(result,0)
+            self.assertEqual((snapshot['denominator'],snapshot['compiled']),(827,518))
+            self.assertEqual((snapshot['compiler_calls'],snapshot['kvm_calls']),(0,0))
+            child.wait.assert_called_once()
+
     def test_complete_busybox_followup_preserves_original_145_and_refuses_omission(self):
         from regression_followup import publish_busybox
         source=BASE.parent/'wk-busybox-open-scope-20261015T035022Z-result'

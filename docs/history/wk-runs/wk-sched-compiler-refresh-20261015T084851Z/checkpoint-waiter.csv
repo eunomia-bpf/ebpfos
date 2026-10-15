@@ -1,0 +1,6 @@
+check,value
+complete root rows existed before reporter repair,827
+compiled original roots before/after checkpoint,560
+module controls passed,11
+compiler/preparation child restarted,0
+additional compiler/KVM calls from reporting repair,0

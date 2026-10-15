@@ -1,0 +1,9 @@
+# Observe compiler checkpoints for fresh module children
+
+The current827-function scheduler refresh had already joined all root compiler rows and entered load preparation, but its compiler-only report was absent. The observer calls its checkpoint hook while adopting an existing child; the fresh-launch branch used blocking `p.wait()` and skipped that hook. The captured before-state has827 originals,560 compiled and no checkpoint file. This is delayed reporting, not missing compilation or a verifier failure.
+
+Fresh children now use the same periodic checkpoint observation while they run. Eleven module controls pass, including a live-child-state control that emits the complete saved827-row compile snapshot before process exit and preserves pending verifier counts. Existing incomplete-cohort, compiler comparison, first-stop and original145 regression controls remain. [Key readback/controls](checkpoint-waiter.csv).
+
+Only the reporting parent was reloaded; compiler/preparation child3004685 and its frozen compiler142aebf1e/image88c947901ce9 stayed running. The complete checkpoint now reports **560/827 compiled, zero compile gains/losses** versus the previous cut. [Compiler counts and failure classes](sched-compile/analysis.md) keep own-body admission and closure pending until actual KVM results join. Terminal compile-row restores are zero; this is not a count of all intermediate-stage cache hits or a claim that nothing was reused.
+
+Raw: `results/wk-sched-compiler-refresh-20261015T084851Z/checkpoint-waiter-before.json.gz`, `checkpoint-waiter-controls.log.gz`, `module-reporter-before.py.gz`, `module-reporter.py.gz` and `compiler-checkpoint-reporter-reload.json.gz`. The readback/reload adds no source compilation, KVM load, admission or execution. All running whole-image/BusyBox controllers and the queued5808-image follow-up remain independent.

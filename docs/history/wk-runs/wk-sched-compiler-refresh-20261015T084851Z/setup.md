@@ -7,3 +7,5 @@ This follow-up starts only after that result's analysis/CSV push and generated-u
 Raw: `results/wk-sched-compiler-refresh-20261015T084851Z/`. Native registry metadata references P's already measured bootstrap; no fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.
 
 The later committed checked-loop and argument-transport compiler changes are queued as one coalesced follow-up, after this run completes its audited analysis/CSV push and generated-unit retirement. The current compiler/image/configuration stays frozen; the concurrent1,012-root BusyBox check is separate and creates no whole-image batch. Raw queue receipt: `queued-followup.json.gz`.
+
+P’s complete5,808-ID context-switch assembly image is queued for the following run ([inputs and limits](context-boundary.md), [CSV](context-boundary.csv)). The current image remains unchanged; no admission or execution credit follows from registration.

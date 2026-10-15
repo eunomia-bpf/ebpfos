@@ -91,6 +91,14 @@ def capture_compile_checkpoint(arm, members, module, output=None, previous=None,
         emit(arm,output,members,module,previous,publish=True,update_status=update_status)
 
 
+def wait_with_checkpoints(process, checkpoint):
+    """Observe fresh children as well as adopted ones while KVM is pending."""
+    while process.poll() is None:
+        checkpoint()
+        time.sleep(2)
+    return process.wait()
+
+
 def publish_delta(previous,rows,out):
     old={}
     for part in sorted(previous.glob('functions-*.csv')):
@@ -320,7 +328,10 @@ def main():
                 if a.inventory_reader:argv += ['--inventory-reader',str(a.inventory_reader)]
                 packed(arm/'command.json.gz',dict(argv=argv))
                 with (work/'controller.log').open('ab') as log:p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
-                packed(arm/'process.json.gz',dict(pid=p.pid,argv=argv));rc=p.wait()
+                packed(arm/'process.json.gz',dict(pid=p.pid,argv=argv))
+                rc=wait_with_checkpoints(p,lambda: capture_compile_checkpoint(
+                    arm,a.members,module,a.output/(label+'-compile'),
+                    a.previous_output,update_status=label=='sched' and not a.keep_target_status))
                 if rc:
                     packed(arm/'controller-failure.json.gz',dict(rc=rc,log=str(work/'controller.log')))
                     raise RuntimeError(module+' controller failed; retained diagnostics: '+str(work/'controller.log'))
