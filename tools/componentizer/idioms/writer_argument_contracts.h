@@ -34,7 +34,11 @@ inline unsigned describeByteMemoryParameters(llvm::Function &function,
     if(instructionReaders) {
       auto existing=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.instruction.reader.extent");
       if(existing.isStringAttribute() && existing.getValueAsString()==std::to_string(extent))continue;
-      // Original declaration roles/qualifiers are independent obligations.
+    }
+    {
+      // Existing object/size/context roles cannot become a byte-array ABI:
+      // that could erase typed write authority at callers. Preserve the role
+      // for its normal checker; it grants no new stored-value/lifetime fact.
       bool annotated=false;
       auto inspect=[&](DILocalVariable *variable) {
         if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1 &&

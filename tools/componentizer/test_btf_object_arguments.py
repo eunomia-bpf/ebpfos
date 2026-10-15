@@ -14,6 +14,7 @@ struct node { struct node *next; word value; };
 struct leaf { word value; };
 struct branch { struct leaf *child; };
 word leaf_read(const struct leaf *p) { return p->value; }
+void scalar_record_write(struct leaf *p,word value) { p->value=value; }
 __attribute__((btf_decl_tag("context_acquire:lock")))
 void context_acquire_write(struct node *p,word value) { p->value=value; }
 __attribute__((btf_decl_tag("context_release:lock")))
@@ -83,17 +84,35 @@ def main():
     for name,annotation in [('context_acquire_write','context_acquire:lock'),
                             ('context_release_write','context_release:lock'),
                             ('context_try_write','context_try_acquire:1:lock')]:
-        assert (name,'arg:nonnull',0) in found,name
+        assert (name,'arg:trusted',0) in found,name
+        assert (name,'arg:nullable',0) not in found,name
         assert (name,annotation,-1) in found,name
     for name in ('context_unknown_write','context_parameter_write'):
         assert (name,'arg:nonnull',0) not in found,name
     assert ('context_unknown_write','unknown_contract',-1) in found
     assert ('context_parameter_write','arg:untrusted',0) in found
+    def parameter_record(path,name,index=0):
+        kinds=btf_types(path)
+        function=next(t for t in kinds.values() if t['kind']==12 and t['name']==name)
+        proto=kinds[function['target']]
+        ident=struct.unpack_from('<II',proto['payload'],index*8)[1]
+        assert kinds[ident]['kind']==2,(name,kinds[ident])
+        return kinds[kinds[ident]['target']]
+    # A writer's existing checked role keeps the original record, even when
+    # its body cannot satisfy that role. Never erase it into writable bytes.
+    record=parameter_record(a.out/'positive.o','context_parameter_write')
+    assert record['kind']==4 and record['name']=='node',record
     for n in ('chain','checked','caller','nested','leaf_read','read_output'):
         assert (n,'arg:untrusted',0) in found,n
         assert 'ebpfos.typed.object' in next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line),n
     assert ('explicit','arg:untrusted',0) in found
-    for n in ('unused','user','union_read','explicit','write','required','follow','stack_reload'):
+    for n in ('write','required'):
+        assert (n,'arg:trusted',0) in found,n
+        definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
+        assert 'ebpfos.typed.object' in definition,n
+    assert ('write','arg:nullable',0) in found
+    assert ('required','arg:nullable',0) not in found
+    for n in ('unused','user','union_read','explicit','follow','stack_reload','scalar_record_write'):
         definition=next(line for line in after.splitlines() if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
     assert any(t['kind']==18 and t['name']=='user' for t in btf_types(a.out/'positive.o').values())
@@ -106,8 +125,8 @@ def main():
     for n in ('chain','checked','write','required','caller','nested','leaf_read','read_output'):assert body(before,n)==body(after,n),n
     assert 'call i64 @__ebpfos_read_' not in '\n'.join(body(after,'chain'))
     # The early stage must retain these same checked nominal interfaces before
-    # read outlining hides the original field loads. Writers keep their existing
-    # contracts; ordering supplies no new trust, non-null or store authority.
+    # read outlining hides the original field loads. Native record writers
+    # impose checked typed-input requirements, without granting store authority.
     env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}
     early=json.loads(run('early-objects',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
         '-passes=ebpfos-btf-native-object-arguments,verify',a.out/'positive.bc',
@@ -119,7 +138,12 @@ def main():
     early_ir=run('early-ir',['llvm-dis-18',a.out/'early-reads.bc','-o','-'])
     for n in ('chain','checked','caller','nested','leaf_read','read_output'):
         assert body(before,n)==body(early_ir,n),n
-    for n in ('write','required','follow','stack_reload','user','union_read'):
+    for n in ('write','required'):
+        definition=next(line for line in early_ir.splitlines()
+            if line.startswith('define ') and '@'+n+'(' in line)
+        assert 'ebpfos.typed.object' in definition,n
+        assert body(before,n)==body(early_ir,n),n
+    for n in ('follow','stack_reload','user','union_read'):
         definition=next(line for line in early_ir.splitlines()
             if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
@@ -131,7 +155,7 @@ def main():
     wrong,_,_,_=lower('layout-mismatch',bad,a.out/'native.o');assert wrong['typed_object_parameters']==0,wrong
     nested=positive.replace('struct leaf { word value; };','struct leaf { unsigned value; unsigned padding; };')
     wrong_nested,_,_,_=lower('nested-layout-mismatch',nested,a.out/'native.o')
-    assert wrong_nested['typed_object_parameters']==3,wrong_nested
+    assert wrong_nested['typed_object_parameters']==9,wrong_nested
     (a.out/'flavour.c').write_text(SOURCE)
     run('flavour-native',['clang-18','-O2','-g','-target','bpf','-c',a.out/'flavour.c','-o',a.out/'flavour-native.o'])
     ambiguous,_,_,_=lower('ambiguous',positive,a.out/'flavour-native.o');assert ambiguous['typed_object_parameters']==3,ambiguous
@@ -146,6 +170,17 @@ def main():
     _,_,_,bad_fresh_ir=lower('new-interface-layout-mismatch',bad_fresh,a.out/'native.o')
     assert 'ebpfos.typed.object' not in next(line for line in bad_fresh_ir.splitlines() if '@new_read_output(' in line and line.startswith('define '))
     if a.packet_plugin:
+        run('writer-role-pack',['opt-18','-load-pass-plugin='+str(a.packet_plugin.resolve()),
+            '-passes=ebpfos-scalar-arg-packets,verify',a.out/'positive.typed.bc',
+            '-o',a.out/'writer-role.packed.bc'])
+        run('writer-role-codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+            a.out/'writer-role.packed.bc','-o',a.out/'writer-role.o'])
+        writer_names={'write','required','context_parameter_write','context_acquire_write',
+                      'context_release_write','context_try_write','context_unknown_write'}
+        assert {tag for tag in tags(a.out/'writer-role.o') if tag[0] in writer_names}=={
+            tag for tag in found if tag[0] in writer_names}
+        for name in ('write','required','context_parameter_write'):
+            assert parameter_record(a.out/'writer-role.o',name)==parameter_record(a.out/'positive.o',name),name
         # The object pass runs before packet lowering in the actual pipeline.
         # Five ignored record pointers must not pin six inputs to BPF registers.
         wide=positive+'''\nword unused_wide(const struct node *a,const struct node *b,
@@ -158,7 +193,7 @@ def main():
         definition=next(line for line in packed.splitlines() if line.startswith('define ') and '@unused_wide(' in line)
         assert definition.count('ptr ')==1 and definition.count(',')==4,definition
         assert 'ebpfos.source.value-abi' in definition,definition
-    print(json.dumps(dict(controls=25,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
+    print(json.dumps(dict(controls=27,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()

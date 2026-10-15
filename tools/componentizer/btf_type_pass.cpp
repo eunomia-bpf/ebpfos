@@ -1122,7 +1122,7 @@ static DIType *objectFieldSource(DIType *source,int64_t offset,uint64_t bytes) {
 // existing lowering. Every loaded pointer must have a matching complete object
 // layout before its offsets can reach ordinary BTF reads or writes.
 static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned pointer,DIType *source,
-                                bool &publication) {
+                                bool &publication,bool &writer) {
   struct State {Value *value;unsigned object;DIType *source;int64_t offset;};
   SmallVector<State,16> work;
   DenseMap<Value *,std::tuple<unsigned,DIType *,int64_t>> seen;
@@ -1169,10 +1169,17 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
           auto *description=objectFieldSource(state.source,state.offset,width.getFixedValue());
           if (!description || !pointee(load,*field,description))return false;
         } else if (load->getType()->isPointerTy())return false;
-      } else if (isa<StoreInst>(instruction)) {
-        // Even local publication can hide a later reload from this use walk.
-        // Leave such functions on their current lowering.
-        return false;
+      } else if (auto *store=dyn_cast<StoreInst>(instruction)) {
+        // A native object's exact destination keeps its checked type. This
+        // adds a caller obligation, never field authority or a stored-value
+        // lifetime proof. Publication into another allocation stays excluded.
+        if (store->getPointerOperand()!=state.value || store->isAtomic())return false;
+        auto width=types.layout.getTypeStoreSize(store->getValueOperand()->getType());
+        if (width.isScalable())return false;
+        auto field=types.field(state.object,state.offset,width.getFixedValue());
+        auto *native=field ? types.image.type(types.image.strip(*field,false)) : nullptr;
+        if (!native || btf_is_ptr(native)!=store->getValueOperand()->getType()->isPointerTy())return false;
+        writer=true;
       } else if (isa<ICmpInst>(instruction) || isa<ReturnInst>(instruction)) {
         // Comparisons add no source object offsets.
       } else if (auto *call=dyn_cast<CallBase>(instruction)) {
@@ -1220,7 +1227,9 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
 // including functions that write through other arguments or global storage.
 // A value published into a typed pointer slot instead requires the checked
 // trusted-or-NULL contract: an untrusted entry would fail the stored-value rule.
-// Writers still need typed caller producers before their contract can change.
+// Original pointer-bearing kernel-record writers retain a nominal trusted
+// interface. Every caller must supply that object; generic scalar/byte buffers
+// keep their bounded-memory ABI. The verifier still checks each actual store.
 // These tags do not establish field non-nullness, ownership or live phase.
 static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
   unsigned count=0;
@@ -1268,19 +1277,23 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
       auto *pointer=types.image.type(id);
       unsigned target=pointer && btf_is_ptr(pointer) ? types.image.strip(pointer->type,false) : 0;
       auto *record=types.image.type(target);
-      bool publication=false;
+      bool publication=false,writer=false;
       if (!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
           argument->hasByValAttr() || variable->getType()!=source || !record ||
           !btf_is_struct(record) || !record->size || types.image.name(target).empty() ||
-          !objectParameterUses(types,*argument,id,source,publication)) {retained.push_back(node);continue;}
+          !objectParameterUses(types,*argument,id,source,publication,writer) ||
+          (writer && (!proto || !ebpfos::native_set::nativeStorageHasPointer(types,target)))) {
+        retained.push_back(node);continue;
+      }
       // The stock resolver requires an unambiguous kernel record name.
       std::string wanted=types.image.name(target);
       if (names[StringRef(wanted).split("___").first.str()]!=1) {retained.push_back(node);continue;}
       SmallVector<Metadata *,1> annotations;
       auto tag=[&](StringRef name) {annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),MDString::get(context,name)}));};
-      tag(publication ? "arg:trusted" : "arg:untrusted");
-      if(publication)tag("arg:nullable");
+      tag(publication || writer ? "arg:trusted" : "arg:untrusted");
+      bool required=writer && ebpfos::requiresIncomingMemoryObject(*argument,record->size);
+      if(publication || (writer && !required))tag("arg:nullable");
       auto *next=DILocalVariable::get(context,scope,variable->getName(),variable->getFile(),
           variable->getLine(),source,index,variable->getFlags(),variable->getAlignInBits(),
           MDTuple::get(context,annotations));
