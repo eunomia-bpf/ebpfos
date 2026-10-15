@@ -2,16 +2,16 @@
 """Report actual timestamp state writes and compatible entry switching."""
 import argparse,csv,gzip,json,re,statistics,subprocess,sys,tempfile
 from pathlib import Path
-from extract import raw,rows
+from extract import raw,rows,target_id
 HERE=Path(__file__).resolve().parent
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  checks=[];tables={}
  def check(name,result):
   assert result,name
   checks.append(dict(check=name,passed=1))
  with tempfile.TemporaryDirectory(prefix='rt-timestamp-prior-') as d:
-  subprocess.run([sys.executable,str(HERE/'extract_tracefs_lifecycle.py'),'--run',str(a.run),'--regression',str(a.regression),'--out',d],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_tracefs_lifecycle.py'),'--run',str(a.run),'--regression',str(a.regression),'--out',d,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for n in ['checks','preceding-checks','eventfs-lifecycle','false-results','callback-prefixes']:
    tables['preceding-'+n]=list(csv.DictReader((Path(d)/(n+'.csv')).open()))
  for mode in ['native','compiled']:
@@ -39,7 +39,7 @@ def main():
  check('eight old timestamp calls explicitly released',len(gates)==8 and all(r['seen']=='1' and r['bad']=='0' and r['cpu']=='1' and 0<int(r['progress'])<8388608 and int(r['pending'])&int(r['mask'])==int(r['mask']) for r in gates))
  final=[r for r in rows(a.run/'compiled','timestamp-counts') if r['trial']=='8'];check('both versions execute BusyBox and held calls',len(final)==2 and all(int(r['busybox'])>0 and r['held_entered']==r['held_completed']=='4' for r in final))
  tables['native-observer-counts']=[dict(r,version=0) for r in rows(a.run/'native','timestamp-counts') if r['version']=='1']
- programs=rows(a.run/'compiled','timestamp-programs');check('two actual typed timestamp entries',len(programs)==2 and all(r['entry']=='set_normalized_timespec64' and r['btf_target']=='57783' and int(r['jit_bytes'])>0 for r in programs))
+ programs=rows(a.run/'compiled','timestamp-programs');check('two actual typed timestamp entries',len(programs)==2 and all(r['entry']=='set_normalized_timespec64' and r['btf_target']==target_id(a.run,'set_normalized_timespec64','57783') and int(r['jit_bytes'])>0 for r in programs))
  operations=rows(a.run/'compiled','timestamp-operations')
  for op,count in [(12,1),(6,8),(11,1)]:check('compiled timestamp policy operation '+str(op),len([r for r in operations if r['operation']==str(op) and r['result']=='0'])==count)
  removal=rows(a.run/'compiled','timestamp-removal')[0];check('timestamp inverse preserves seven journals',removal['state']=='4' and removal['epoch']=='10' and removal['other_journals_unchanged']==removal['retained_timestamps']=='1')

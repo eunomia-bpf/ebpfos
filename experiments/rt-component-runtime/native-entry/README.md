@@ -132,3 +132,8 @@ one additional original member gains explicit execution evidence, not a new
 native binding or WK admission.
 
 The [pending-signal source contract and preparation](pending-README.md) retain an original byte-sized atomic, its exact source field authority and the actual replacement-context refusal. The compiled preparation journal reverses unpublished candidates while the existing BusyBox groups remain live; private admission is not entry execution or replacement credit.
+
+[Pending-signal entry switching](pending-link-README.md) adds the original
+`recalc_sigpending_tsk` writer as a ninth group, with actual byte-field
+permission checks, eight held switches and separate native signal/BusyBox
+results. See its [analysis and CSVs](pending-link-analysis.md).

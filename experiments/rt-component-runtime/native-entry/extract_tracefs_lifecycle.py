@@ -5,14 +5,14 @@ from pathlib import Path
 from extract import raw,rows
 HERE=Path(__file__).resolve().parent
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  checks=[];tables={}
  def check(name,result):
   assert result,name
   checks.append(dict(check=name,passed=1))
  for run,label in [(a.run,'current'),(a.regression,'fresh_preceding')]:
   with tempfile.TemporaryDirectory(prefix='rt-eventfs-') as d:
-   subprocess.run([sys.executable,str(HERE/'extract_tracefs.py'),'--run',str(run),'--out',d],check=True)
+   subprocess.run([sys.executable,str(HERE/'extract_tracefs.py'),'--run',str(run),'--out',d,*(['--authority-baseline',str(a.run if run==a.regression else a.authority_baseline)] if a.authority_baseline else [])],check=True)
    scopes=[]
    for f in Path(d).glob('*checks.csv'):
     if 'regression-' in f.name:continue

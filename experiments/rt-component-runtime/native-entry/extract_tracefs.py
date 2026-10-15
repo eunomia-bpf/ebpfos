@@ -2,12 +2,12 @@
 """Report real tracefs callback switching with separate native Linux."""
 import argparse,csv,gzip,json,re,statistics,subprocess,sys,tempfile
 from pathlib import Path
-from extract import raw,rows
+from extract import raw,rows,target_id
 HERE=Path(__file__).resolve().parent
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='rt-tracefs-prior-') as d:
-  subprocess.run([sys.executable,str(HERE/'extract_sigabi.py'),'--run',str(a.run),'--out',d],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_sigabi.py'),'--run',str(a.run),'--out',d,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for f in Path(d).glob('*.csv'):(a.out/('prior-'+f.name)).write_bytes(f.read_bytes())
  checks=[];tables={}
  def check(name,result):
@@ -39,13 +39,13 @@ def main():
   check('native/compiled callback result and multiplicity prefix '+str(i),equal)
   tables['callback-prefixes'].append(dict(trial=i,native_entered=native['entered'],compiled_entered=totals['entered'],native_nonzero=native['nonzero'],compiled_nonzero=totals['nonzero'],native_busybox=native['busybox'],compiled_busybox=totals['busybox'],equal=int(equal)))
 
- programs=rows(a.run/'compiled','tracefs-programs');check('two actual typed directory callback loads',len(programs)==2 and all(r['entry']=='tracefs_d_revalidate' and r['btf_target']=='61817' and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
+ programs=rows(a.run/'compiled','tracefs-programs');check('two actual typed directory callback loads',len(programs)==2 and all(r['entry']=='tracefs_d_revalidate' and r['btf_target']==target_id(a.run,'tracefs_d_revalidate','61817') and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
  ops=rows(a.run/'compiled','tracefs-operations')
  for op,count in [(12,1),(6,8),(11,1)]:check('compiled policy operation '+str(op),len([r for r in ops if r['operation']==str(op) and r['result']=='0'])==count)
  removal=rows(a.run/'compiled','tracefs-removal')[0];check('hook absent at epoch ten preserves six other journals',removal['state']=='4' and removal['epoch']=='10' and removal['other_journals_unchanged']=='1')
  tables['source-regression']=[]
  for name in ['source.bc','secondary-source.bc','allocator-source.bc','wait-source.bc','fault-source.bc','sigabi-source.bc',*['fields'+str(i)+'.tsv' for i in range(1,13)]]:
-  previous=Path('results/rt-busybox-sigabi-20261014-02');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress((previous/(name+'.gz')).read_bytes());check(name+' unchanged in original six groups',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(previous)))
+  previous=a.authority_baseline or Path('results/rt-busybox-sigabi-20261014-02');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress((previous/(name+'.gz')).read_bytes());check(name+' unchanged in original six groups',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(previous)))
  for i in [13,14]:check('callback has empty kernel write set '+str(i),raw(a.run,'fields'+str(i)+'.tsv').splitlines()==['function\tbtf_id\toffset\tsize'])
  tables['verifier']=[]
  for mode,names in [('native',['tracefs-native-verifier']),('compiled',['manager-verifier','tracefs-v1-verifier','tracefs-v2-verifier'])]:

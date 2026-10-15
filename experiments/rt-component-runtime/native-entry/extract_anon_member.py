@@ -6,13 +6,13 @@ from extract import raw,rows
 HERE=Path(__file__).resolve().parent
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  checks=[];tables={}
  def check(name,value):
   assert value,name
   checks.append(dict(check=name,passed=1))
  with tempfile.TemporaryDirectory(prefix='rt-anon-prior-') as d:
-  subprocess.run([sys.executable,str(HERE/'extract_timestamp.py'),'--run',str(a.run),'--regression',str(a.regression),'--out',d],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_timestamp.py'),'--run',str(a.run),'--regression',str(a.regression),'--out',d,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for n in ['checks','preceding-checks','preceding-preceding-checks']:tables['preceding-'+n]=list(csv.DictReader((Path(d)/(n+'.csv')).open()))
  for mode in ['native','compiled']:
   root=a.run/mode;check(mode+' controller completed',raw(root,'control.rc').strip()=='0')

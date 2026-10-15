@@ -18,6 +18,16 @@ def raw(root, name):
 def rows(root, name):
     return list(csv.DictReader(raw(root, name + '.csv').splitlines()))
 
+def target_id(run, name, historical):
+    """BTF IDs belong to an image; old runs retain their measured IDs."""
+    path = run / 'native-entry-types.csv.gz'
+    if not path.exists():
+        return historical
+    matches = [r for r in rows(run, 'native-entry-types') if r['function'] == name]
+    assert len(matches) == 1 and int(matches[0]['btf_id']) > 0, name
+    return matches[0]['btf_id']
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--run', type=Path, required=True)

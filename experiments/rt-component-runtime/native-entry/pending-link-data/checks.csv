@@ -1,0 +1,104 @@
+check,passed
+native controller completes,1
+native 32 queue cases,1
+native exact queue multiplicity and mask 0,1
+native two accepted deliveries 0,1
+native BusyBox handler output 0,1
+native exact queue multiplicity and mask 1,1
+native two accepted deliveries 1,1
+native BusyBox handler output 1,1
+native exact queue multiplicity and mask 2,1
+native two accepted deliveries 2,1
+native BusyBox handler output 2,1
+native exact queue multiplicity and mask 3,1
+native two accepted deliveries 3,1
+native BusyBox handler output 3,1
+native exact queue multiplicity and mask 4,1
+native two accepted deliveries 4,1
+native BusyBox handler output 4,1
+native exact queue multiplicity and mask 5,1
+native two accepted deliveries 5,1
+native BusyBox handler output 5,1
+native exact queue multiplicity and mask 6,1
+native two accepted deliveries 6,1
+native BusyBox handler output 6,1
+native exact queue multiplicity and mask 7,1
+native two accepted deliveries 7,1
+native BusyBox handler output 7,1
+native complete call accounting,1
+native both outcomes and BusyBox execution,1
+native actual true result checks byte flag,1
+native true-result checks conserve calls,1
+compiled controller completes,1
+compiled 32 queue cases,1
+compiled exact queue multiplicity and mask 0,1
+compiled two accepted deliveries 0,1
+compiled BusyBox handler output 0,1
+compiled exact queue multiplicity and mask 1,1
+compiled two accepted deliveries 1,1
+compiled BusyBox handler output 1,1
+compiled exact queue multiplicity and mask 2,1
+compiled two accepted deliveries 2,1
+compiled BusyBox handler output 2,1
+compiled exact queue multiplicity and mask 3,1
+compiled two accepted deliveries 3,1
+compiled BusyBox handler output 3,1
+compiled exact queue multiplicity and mask 4,1
+compiled two accepted deliveries 4,1
+compiled BusyBox handler output 4,1
+compiled exact queue multiplicity and mask 5,1
+compiled two accepted deliveries 5,1
+compiled BusyBox handler output 5,1
+compiled exact queue multiplicity and mask 6,1
+compiled two accepted deliveries 6,1
+compiled BusyBox handler output 6,1
+compiled exact queue multiplicity and mask 7,1
+compiled two accepted deliveries 7,1
+compiled BusyBox handler output 7,1
+compiled complete call accounting,1
+compiled both outcomes and BusyBox execution,1
+compiled actual true result checks byte flag,1
+compiled true-result checks conserve calls,1
+separate native queue results agree,1
+BusyBox output differential 0,1
+BusyBox output differential 1,1
+BusyBox output differential 2,1
+BusyBox output differential 3,1
+BusyBox output differential 4,1
+BusyBox output differential 5,1
+BusyBox output differential 6,1
+BusyBox output differential 7,1
+eight held signal publications,1
+whole call keeps one version 0,1
+explicit release before loop expiry 0,1
+whole call keeps one version 1,1
+explicit release before loop expiry 1,1
+whole call keeps one version 2,1
+explicit release before loop expiry 2,1
+whole call keeps one version 3,1
+explicit release before loop expiry 3,1
+whole call keeps one version 4,1
+explicit release before loop expiry 4,1
+whole call keeps one version 5,1
+explicit release before loop expiry 5,1
+whole call keeps one version 6,1
+explicit release before loop expiry 6,1
+whole call keeps one version 7,1
+explicit release before loop expiry 7,1
+entry inverse reaches absent epoch ten independently,1
+two real signal entries admitted,1
+missing authority and ordinary observers refuse without execution,1
+byte proof checks the active function authority,1
+ordinary observers retain the operation context refusal,1
+native unchanged verifier budget pending-link-native-verifier,1
+native real processed instructions pending-link-native-verifier,1
+compiled unchanged verifier budget manager-verifier,1
+compiled real processed instructions manager-verifier,1
+compiled unchanged verifier budget pending-link-v1-verifier,1
+compiled real processed instructions pending-link-v1-verifier,1
+compiled unchanged verifier budget pending-link-v2-verifier,1
+compiled real processed instructions pending-link-v2-verifier,1
+compiled unchanged verifier budget pending-link-no-authority-verifier,1
+compiled unchanged verifier budget pending-link-observer-refused-verifier,1
+exact source byte field 17,1
+exact source byte field 18,1

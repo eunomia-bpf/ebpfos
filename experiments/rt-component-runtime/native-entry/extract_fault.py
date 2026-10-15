@@ -2,12 +2,12 @@
 """Extract actual address faults and five independently published components."""
 import argparse,csv,gzip,json,re,statistics,subprocess,sys,tempfile
 from pathlib import Path
-from extract import raw,rows
+from extract import raw,rows,target_id
 HERE=Path(__file__).resolve().parent
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='rt-fault-prior-') as d:
-  subprocess.run([sys.executable,str(HERE/'extract_wait.py'),'--run',str(a.run),'--out',d],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_wait.py'),'--run',str(a.run),'--out',d,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for f in Path(d).glob('*.csv'):(a.out/('prior-'+f.name)).write_bytes(f.read_bytes())
  checks=[];tables={}
  def check(name,result):
@@ -37,14 +37,14 @@ def main():
  check('both classifier branches execute in both versions',all(int(r['zero'])>0 and int(r['nonzero'])>0 for r in final))
  check('classifier calls conserved after removal',all(r['entered']==r['completed'] and int(r['entered'])==int(r['zero'])+int(r['nonzero']) and r['bad']=='0' for r in final))
  check('eight old classifier calls complete',sum(int(r['held_entered']) for r in final)==sum(int(r['held_completed']) for r in final)==8)
- programs=rows(a.run/'compiled','fault-programs');check('two actual typed classifier loads',len(programs)==2 and all(r['entry']=='fault_in_kernel_space' and r['btf_target']=='44921' and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
+ programs=rows(a.run/'compiled','fault-programs');check('two actual typed classifier loads',len(programs)==2 and all(r['entry']=='fault_in_kernel_space' and r['btf_target']==target_id(a.run,'fault_in_kernel_space','44921') and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
  ops=rows(a.run/'compiled','fault-operations');check('initial classifier publication is compiled',len([r for r in ops if r['operation']=='12' and r['result']=='0'])==1)
  check('eight compiled classifier updates',len([r for r in ops if r['operation']=='6' and r['result']=='0'])==8)
  check('one compiled classifier inverse',len([r for r in ops if r['operation']=='11' and r['result']=='0'])==1)
  removal=rows(a.run/'compiled','fault-removal')[0];check('classifier absent at ten preserves four journals',removal['state']=='4' and removal['epoch']=='10' and removal['other_journals_unchanged']=='1')
  tables['source-regression']=[]
  for name in ['source.bc','secondary-source.bc','allocator-original.bc','allocator-source.bc','wait-original.bc','wait-source.bc',*['fields'+str(i)+'.tsv' for i in range(1,9)]]:
-  old=Path('results/rt-recovery-steps-20261014-02')/(name+'.gz');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress(old.read_bytes());check(name+' unchanged in original four components',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(old.parent)))
+  old=(a.authority_baseline or Path('results/rt-recovery-steps-20261014-02'))/(name+'.gz');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress(old.read_bytes());check(name+' unchanged in original four components',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(old.parent)))
  for i in [9,10]:check('classifier empty kernel write set '+str(i),raw(a.run,'fields'+str(i)+'.tsv').splitlines()==['function\tbtf_id\toffset\tsize'])
  tables['verifier']=[]
  for mode,names in [('native',['fault-native-verifier']),('compiled',['manager-verifier','fault-v1-verifier','fault-v2-verifier'])]:

@@ -1,0 +1,8 @@
+implementation,program,processed,limit
+native,rt_anon_native_enter-verifier,41,1000000
+native,rt_anon_native_exit-verifier,59,1000000
+compiled,manager-verifier,4113,1000000
+compiled,v1-can_vma_merge_left-verifier,6121,1000000
+compiled,v1-can_vma_merge_right-verifier,804,1000000
+compiled,v2-can_vma_merge_left-verifier,6132,1000000
+compiled,v2-can_vma_merge_right-verifier,804,1000000

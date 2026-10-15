@@ -7,9 +7,9 @@ sys.path.insert(0,str(HERE))
 from extract import raw,rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--prepare',action='store_true');a=p.parse_args();a.wheel=a.prepare;count=3;a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--prepare',action='store_true');p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.wheel=a.prepare;count=3;a.out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='rt-multi-primary-') as directory:
-  subprocess.run([sys.executable,str(HERE/'extract_setup.py'),'--merge','--run',str(a.run),'--regression','results/rt-bootstrap-filesystem-regression-20261014-01','--saved-regression',str(HERE/'multi-data'),'--out',directory],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_setup.py'),'--merge','--run',str(a.run),'--regression','results/rt-bootstrap-filesystem-regression-20261014-01','--saved-regression',str(HERE/'multi-data'),'--out',directory,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for file in Path(directory).glob('*.csv'):(a.out/('primary-'+file.name)).write_bytes(file.read_bytes())
  checks=[];tables={}
  def check(name,condition):
@@ -39,7 +39,7 @@ def main():
  tables['source-regression']=[]
  for actual,old,name in [('source.bc','results/rt-busybox-vma-20261014-04','source.bc'),('fields1.tsv','results/rt-busybox-vma-20261014-04','fields1.tsv'),('fields2.tsv','results/rt-busybox-vma-20261014-04','fields2.tsv'),('secondary-source.bc','results/rt-native-entry-lifecycle-20261014-02','source.bc'),('fields3.tsv','results/rt-native-entry-lifecycle-20261014-02','fields1.tsv'),('fields4.tsv','results/rt-native-entry-lifecycle-20261014-02','fields2.tsv')]:
   if a.wheel and actual=='secondary-source.bc':continue
-  equal=gzip.decompress((a.run/(actual+'.gz')).read_bytes())==gzip.decompress((Path(old)/(name+'.gz')).read_bytes());check(actual+' retains preceding original source/authority',equal);tables['source-regression'].append(dict(input=actual,byte_equal=int(equal),previous=old))
+  previous=a.authority_baseline/(actual+'.gz') if a.authority_baseline else Path(old)/(name+'.gz');equal=gzip.decompress((a.run/(actual+'.gz')).read_bytes())==gzip.decompress(previous.read_bytes());check(actual+' retains preceding original source/authority',equal);tables['source-regression'].append(dict(input=actual,byte_equal=int(equal),previous=str(previous.parent)))
  if a.wheel:
   terminal={}
   for mode in ['native','compiled']:

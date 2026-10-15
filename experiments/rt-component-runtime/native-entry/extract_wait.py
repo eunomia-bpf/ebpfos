@@ -2,13 +2,13 @@
 """Extract four actual BusyBox component histories and native wait results."""
 import argparse,csv,gzip,json,statistics,subprocess,sys,tempfile
 from pathlib import Path
-from extract import raw,rows
+from extract import raw,rows,target_id
 HERE=Path(__file__).resolve().parent
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='rt-wait-prior-') as d:
-  subprocess.run([sys.executable,str(HERE/'extract_allocator.py'),'--run',str(a.run),'--out',d],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_allocator.py'),'--run',str(a.run),'--out',d,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for f in Path(d).glob('*.csv'):(a.out/('prior-'+f.name)).write_bytes(f.read_bytes())
  def joined(mode,name):
   return sum([rows(a.run/mode,name+'-'+str(i)) for i in range(8)],[])
@@ -34,7 +34,7 @@ def main():
  check('both versions reject unselected child wakeups',all(int(r['zero'])>0 and int(r['nonzero'])>0 for r in final))
  check('wait calls conserved after removal',all(r['entered']==r['completed'] and int(r['entered'])==int(r['zero'])+int(r['nonzero']) and r['bad']=='0' for r in final))
  check('eight old wait calls complete',sum(int(r['held_entered']) for r in final)==sum(int(r['held_completed']) for r in final)==8)
- programs=rows(a.run/'compiled','wait-programs');check('two actual typed wait program loads',len(programs)==2 and all(r['entry']=='pid_child_should_wake' and r['btf_target']=='53902' and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
+ programs=rows(a.run/'compiled','wait-programs');check('two actual typed wait program loads',len(programs)==2 and all(r['entry']=='pid_child_should_wake' and r['btf_target']==target_id(a.run,'pid_child_should_wake','53902') and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
  mapcontrol=rows(a.run/'compiled','wait-map-control');tables['wait-map-control']=mapcontrol;check('both owned wait maps refuse external writes',len(mapcontrol)==2 and all(r['result']=='-1' and r['errno']=='1' and r['unchanged']=='1' for r in mapcontrol))
  ops=rows(a.run/'compiled','wait-operations');check('initial wait bind is compiled',len([r for r in ops if r['operation']=='12' and r['result']=='0'])==1)
  check('eight compiled wait updates',len([r for r in ops if r['operation']=='6' and r['result']=='0'])==8)
@@ -45,7 +45,7 @@ def main():
  check('wait observations retain status until consumption',all(r['waitid_result']=='0' and r['code']=='1' and int(r['observed_status'])==int(r['exit_code']) and int(r['wait_status'])==int(r['exit_code'])*256 and r['consumed']=='1' and r['again_result']=='-1' and r['again_errno']=='10' for r in cases))
  tables['source-regression']=[]
  for name in ['source.bc','secondary-source.bc','allocator-original.bc','allocator-source.bc',*['fields'+str(i)+'.tsv' for i in range(1,7)]]:
-  old=Path('results/rt-busybox-allocator-20261014-04')/(name+'.gz');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress(old.read_bytes());check(name+' unchanged in old three components',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(old.parent)))
+  old=(a.authority_baseline or Path('results/rt-busybox-allocator-20261014-04'))/(name+'.gz');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress(old.read_bytes());check(name+' unchanged in old three components',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(old.parent)))
  times=[int(r['elapsed_ns']) for r in trials];tables['timings']=[dict(metric='wait_switch',implementation='compiled',samples=8,minimum_ns=min(times),median_ns=statistics.median(times),maximum_ns=max(times)),dict(metric='wait_removal',implementation='compiled',samples=1,minimum_ns=removal['elapsed_ns'],median_ns=removal['elapsed_ns'],maximum_ns=removal['elapsed_ns'])]
  for mode in ['native','compiled']:
   times=[int(r['elapsed_ns']) for r in joined(mode,'wait-times')];tables['timings'].append(dict(metric='fork_exec_observe_reap',implementation=mode,samples=len(times),minimum_ns=min(times),median_ns=statistics.median(times),maximum_ns=max(times)))

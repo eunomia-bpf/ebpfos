@@ -7,7 +7,7 @@ sys.path.insert(0,str(HERE))
 from extract import raw,rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--saved-regression',type=Path);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');p.add_argument('--merge',action='store_true');a=p.parse_args();a.load=a.load or a.bootstrap or a.merge;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=8 if a.merge else 6 if a.load else 5 if a.sched else 3 if a.exec else 2
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--saved-regression',type=Path);p.add_argument('--exec',action='store_true');p.add_argument('--sched',action='store_true');p.add_argument('--load',action='store_true');p.add_argument('--bootstrap',action='store_true');p.add_argument('--merge',action='store_true');p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.load=a.load or a.bootstrap or a.merge;a.sched=a.sched or a.load;a.exec=a.exec or a.sched;a.out.mkdir(parents=True,exist_ok=True);checks=[];tables={};entries=8 if a.merge else 6 if a.load else 5 if a.sched else 3 if a.exec else 2
  def check(name,condition):
   assert condition,name
   checks.append(dict(check=name,passed=1))
@@ -80,7 +80,7 @@ def main():
   check('both VMA roots retain their compiled shared helper',len(edges)==2 and {x['caller'] for x in edges}=={'can_vma_merge_left','can_vma_merge_right'} and all(x['callee']=='is_mergeable_anon_vma' and x['kind']=='compiled_direct' for x in edges))
   tables['source-regression']=[]
   for name in ['fields1.tsv','fields2.tsv']:
-   previous=Path('results/rt-bootstrap-ledger-20261014-02')/(name+'.gz')
+   previous=(a.authority_baseline or Path('results/rt-bootstrap-ledger-20261014-02'))/(name+'.gz')
    equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress(previous.read_bytes())
    check(name+' keeps preceding source write authority',equal)
    tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(previous.parent)))

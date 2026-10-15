@@ -58,6 +58,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "timestamp_control.h"
 #ifdef RT_BUSYBOX_PENDING
 #include "pending_control.h"
+#ifdef RT_PENDING_LINK
+#include "pending_link_control.h"
+#endif
 #endif
 #ifdef RT_ANON_MEMBER
 #include "anon_control.h"
@@ -145,7 +148,11 @@ int main(int argc,char **argv){
 #ifdef RT_BUSYBOX_TIMESTAMP
  TimestampGroup timestamp_group(compiled);
 #ifdef RT_BUSYBOX_PENDING
+#ifdef RT_PENDING_LINK
+ PendingLinkGroup pending_group(compiled);
+#else
  PendingCandidate pending_group(compiled);
+#endif
 #endif
 #ifdef RT_ANON_MEMBER
  AnonMember anon_member(compiled);
@@ -319,7 +326,13 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_BUSYBOX_TIMESTAMP
  timestamp_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,7);timestamp_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';timestamp_group.operations.flush();return result;});
 #ifdef RT_BUSYBOX_PENDING
- pending_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,0);pending_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';pending_group.operations.flush();return result;});
+ pending_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,
+#ifdef RT_PENDING_LINK
+8
+#else
+0
+#endif
+);pending_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';pending_group.operations.flush();return result;});
 #endif
 #ifdef RT_BUSYBOX_OWNER
  owner_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,0);owner_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';owner_group.operations.flush();return result;});
@@ -387,7 +400,11 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_BUSYBOX_TIMESTAMP
   timestamp_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal);
 #ifdef RT_BUSYBOX_PENDING
+#ifdef RT_PENDING_LINK
+  pending_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal,timestamp_group.journal);
+#else
   pending_group.cases(trial);pending_group.delivery(trial);pending_group.workload(trial);pending_group.snapshot(trial);
+#endif
 #endif
 #ifdef RT_BUSYBOX_OWNER
   owner_group.cases(trial);owner_group.workload(trial);owner_group.snapshot(trial);
@@ -551,7 +568,11 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
  owner_group.finish();
 #endif
 #ifdef RT_BUSYBOX_PENDING
+#ifdef RT_PENDING_LINK
+ pending_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal,timestamp_group.journal);
+#else
  pending_group.finish();
+#endif
 #endif
  timestamp_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal);
 #endif

@@ -2,12 +2,12 @@
 """Report real signal-hook switching with separate native Linux signal actions."""
 import argparse,csv,gzip,json,re,statistics,subprocess,sys,tempfile
 from pathlib import Path
-from extract import raw,rows
+from extract import raw,rows,target_id
 HERE=Path(__file__).resolve().parent
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--authority-baseline',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='rt-sigabi-prior-') as d:
-  subprocess.run([sys.executable,str(HERE/'extract_fault.py'),'--run',str(a.run),'--out',d],check=True)
+  subprocess.run([sys.executable,str(HERE/'extract_fault.py'),'--run',str(a.run),'--out',d,*(['--authority-baseline',str(a.authority_baseline)] if a.authority_baseline else [])],check=True)
   for f in Path(d).glob('*.csv'):(a.out/('prior-'+f.name)).write_bytes(f.read_bytes())
  checks=[];tables={}
  def check(name,result):
@@ -30,13 +30,13 @@ def main():
  check('both versions execute real BusyBox signal calls',len(final)==2 and all(int(r['entered'])>0 and int(r['busybox'])>0 for r in final))
  check('configured void hook conserves calls after removal',all(r['entered']==r['completed']==r['zero'] and r['nonzero']==r['bad']=='0' for r in final))
  check('eight old hook calls complete',sum(int(r['held_entered']) for r in final)==sum(int(r['held_completed']) for r in final)==8)
- programs=rows(a.run/'compiled','sigabi-programs');check('two actual typed void entry loads',len(programs)==2 and all(r['entry']=='sigaction_compat_abi' and r['btf_target']=='58284' and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
+ programs=rows(a.run/'compiled','sigabi-programs');check('two actual typed void entry loads',len(programs)==2 and all(r['entry']=='sigaction_compat_abi' and r['btf_target']==target_id(a.run,'sigaction_compat_abi','58284') and int(r['id'])>0 and int(r['jit_bytes'])>0 for r in programs))
  ops=rows(a.run/'compiled','sigabi-operations')
  for op,count in [(12,1),(6,8),(11,1)]:check('compiled policy operation '+str(op),len([r for r in ops if r['operation']==str(op) and r['result']=='0'])==count)
  removal=rows(a.run/'compiled','sigabi-removal')[0];check('hook absent at epoch ten preserves five other journals',removal['state']=='4' and removal['epoch']=='10' and removal['other_journals_unchanged']=='1')
  tables['source-regression']=[]
  for name in ['source.bc','secondary-source.bc','allocator-source.bc','wait-source.bc','fault-source.bc',*['fields'+str(i)+'.tsv' for i in range(1,11)]]:
-  previous=Path('results/rt-busybox-random-20261014-07');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress((previous/(name+'.gz')).read_bytes());check(name+' unchanged in original five groups',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(previous)))
+  previous=a.authority_baseline or Path('results/rt-busybox-random-20261014-07');equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress((previous/(name+'.gz')).read_bytes());check(name+' unchanged in original five groups',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal),previous=str(previous)))
  for i in [11,12]:check('configured hook has empty kernel write set '+str(i),raw(a.run,'fields'+str(i)+'.tsv').splitlines()==['function\tbtf_id\toffset\tsize'])
  tables['verifier']=[]
  for mode,names in [('native',['sigabi-native-verifier']),('compiled',['manager-verifier','sigabi-v1-verifier','sigabi-v2-verifier'])]:
