@@ -35,8 +35,8 @@ def main():
                         help="Additional original header declarations retained without inline bodies")
     parser.add_argument("--prototype-header", action="append", default=[],
                         help="Original header for prototype retention; repeat in include order")
-    parser.add_argument("--typed-globals", action="store_true",
-                        help="Describe non-struct VAR storage as a typed field at offset zero")
+    parser.add_argument("--typed-globals", action=argparse.BooleanOptionalAction, default=True,
+                        help="Describe non-struct VAR storage as a typed field at offset zero (default; --no-typed-globals reproduces legacy images)")
     args = parser.parse_args()
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
