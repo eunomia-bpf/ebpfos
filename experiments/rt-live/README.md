@@ -191,3 +191,13 @@ prepared and terminal source authority together, and rejects incompatible
 internal physical call interfaces before emission. Eight functions execute in
 both copies; per-call windows and the 115 missing function differentials remain
 explicit. Build the host tools together when updating this frontend.
+
+The [timed-loop group](timed-group-analysis.md) adopts P's cold support and
+retains all 116 entries while adding two: **118 active together**, with
+15 compiled functions observed. `entry_run.py --cpu-hotplug` adds ordinary
+BusyBox CPU offline/online writes. Optional `--scheduler-load BINARY` runs
+generic RR workers built with
+`clang-18 -O2 -static experiments/rt-live/scheduler_load.c -o BINARY`.
+Both sides use the same workload; no function address or test entry is called.
+The report retains configuration-unreachable entries, missing per-call costs,
+bounded timing tails and 116 missing function-level differentials.

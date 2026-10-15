@@ -1,6 +1,16 @@
 #!/bin/busybox sh
 # One deterministic OS workload for every selected function, with real callers.
 set -e
+if [ "${RT_CPU_HOTPLUG:-0}" = 1 ]; then
+ online=/sys/devices/system/cpu/cpu3/online
+ test -w "$online"
+ printf '0\n' > "$online"
+ test "$(cat "$online")" = 0
+ printf '1\n' > "$online"
+ test "$(cat "$online")" = 1
+ printf 'cpu-online 3 0 1\n'
+fi
+if [ -x /scheduler-load ]; then /scheduler-load; fi
 mkdir -p /tmp/live-work
 i=0
 while [ "$i" -lt 16 ]; do

@@ -1,0 +1,5 @@
+workload,arm,group_opens,single_entry_preparations,descriptor,active_together,closed
+paired,compiled,1,0,22,118,True
+paired,failure,1,0,22,118,True
+paired-scheduler,compiled,1,0,22,118,True
+paired-scheduler,failure,1,0,22,118,True

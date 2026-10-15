@@ -11,15 +11,18 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--arm',choices=['all','native','compiled','failure'],default='all')
  p.add_argument('--jobs',type=int,default=2)
+ p.add_argument('--cpu-hotplug',action='store_true',help='exercise an offline/online CPU cycle in every BusyBox block')
+ p.add_argument('--scheduler-load',type=Path,help='run ordinary RR workers as part of every BusyBox block')
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  files={'component.o':a.object.resolve(),'fields.tsv':a.fields.resolve(),'entries.json':a.sites.resolve(),
         'controller':a.controller.resolve(),'manager.o':a.manager.resolve(),'observer.o':a.observer.resolve(),
         'workload':HERE/'workload.sh'}
+ if a.scheduler_load:files['scheduler-load']=a.scheduler_load.resolve()
  def run(arm):
   output=o/arm
   try:
    guest(w/arm,output,a.image.resolve(),files,
-    '/bin/busybox taskset -c 0 /controller /component.o /fields.tsv /entries.json /manager.o /observer.o '+arm+
+    'RT_CPU_HOTPLUG='+('1'if a.cpu_hotplug else'0')+' /bin/busybox taskset -c 0 /controller /component.o /fields.tsv /entries.json /manager.o /observer.o '+arm+
     ' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n',arm)
    summary=json.loads(gzip.decompress((output/arm/'summary.json.gz').read_bytes()))
    rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()))

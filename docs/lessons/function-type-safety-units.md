@@ -84,3 +84,11 @@ The refreshed scheduler's `entity_eligible` passes `(scalar, pointer)` to a
 `vruntime_eligible` definition expecting `(pointer, scalar)`. Audit physical
 call types and conventions before emission and propagate that caller refusal;
 source names and a valid individual body do not establish a static-library ABI.
+
+The [118-entry runtime group](../../experiments/rt-live/timed-group-analysis.md)
+also separates installed entries from executed functions. CPU hotplug and RR
+workers observe 15 compiled functions, but the two new timed-loop entries get
+no calls: this image omits cgroups and defaults RT_PUSH_IPI off without debugfs
+control. Retaining a native export and matching its prototype does not create
+a caller under that configuration. Keep their cost cells empty rather than
+substituting a synthetic entry or counting workload completion as execution.
