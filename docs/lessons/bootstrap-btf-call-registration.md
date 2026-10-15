@@ -171,3 +171,5 @@ comparison is rerun on that same image instead of reusing older numeric IDs.
 Raw `results/rt-random-filter-diagnostic-20261015-02/`,
 `results/rt-busybox-random-link-20261015-02/` and
 `results/rt-random-filter-contexts-20261015-02/` retain the separate observations.
+
+The [WK common-native handoff/CSV](../history/wk-runs/wk-common-native-handoff-20261015T1530Z.md) initially finds zero registration rows in P's retained serial console, which booted with `loglevel=3`. The same actual guest's captured kernel log contains one successful5,895-ID registration. Read the recorded dmesg/kernel-log output before inferring registration failure from a quiet console; retain both observations and the actual boot/BTF identities. This is a host readback and queued matching-image transition, not another bootstrap or source admission.
