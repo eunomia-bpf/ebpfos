@@ -1253,3 +1253,5 @@ hash. Source-only `strstr` inspection repeats the prior `strnstr` question and
 is not compiled. First builds/guests pass. No state refinement, cap, new
 KOperation, product edit, full run or admission gain; live pointer bounds,
 namespace lifetime, typed saved pointers and compiled re-entry remain open.
+
+RT native-call preflight: [analysis/CSVs](../experiments/rt-live/native-context-analysis.md). **Functions active together0**. The unchanged135-original object fails non-sleepable replacement-context KVM loading before verification because existing terminal UD2 is unavailable there. A read-only logical/physical ABI audit finds120 compatible originals and15 refusals; native BTF/ELF discovers20 typed call-cell candidates (18 scheduler-class,2 syscall-table), with no binding or execution credit. A pointer-formal rewrite that lost a constructor contract is withdrawn and retained with its13-instruction rejection. No source differential or real-call cost is claimed; the kernel switch/context drafts remain unverified.
