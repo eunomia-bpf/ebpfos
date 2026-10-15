@@ -819,3 +819,14 @@ C function reference in every task/context. The configured definitions in
 return/error distinctions; no exact stock interface replaces these entries.
 P supplies the real image/registration and published eBPF ABI entries; WK
 supplies class disappearance and closure counts. The full class is not yet removed.
+
+
+The [complete scheduler class check/CSVs](../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+requests 30 typed dispatch entries and 32 exact symbol-reference accessors.
+[Each entry and its existing-interface choice](../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv)
+is recorded separately; the stock-helper semantics comparison above applies.
+The C++ provider consumes the requests in the original native module, retaining
+private definitions and refusing missing/incompatible originals. These 62
+requests are not registrations. P must supply the matching linked image before
+WK enables the lowering; scheduler admission and published eBPF target leases
+remain pending.

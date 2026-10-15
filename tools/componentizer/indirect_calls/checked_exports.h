@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "checked_dispatch.h"
+
+namespace ebpfos {
+// Apply class requests in the ORIGINAL native module, before final native
+// optimization. A separate module cannot refer to an original private body.
+// Missing/mismatched symbols stay refused; never synthesize their bodies or
+// an external declaration as a substitute for a private definition.
+inline json::Object checkedExports(Module &native,ImageTypes &source,const json::Object &requests,
+                                   raw_ostream &definitions) {
+  auto *calls=requests.getArray("dispatch"),*symbols=requests.getArray("references");
+  if(!calls || !symbols)report_fatal_error("checked export requests need dispatch and references arrays");
+  auto type=[&](StringRef name,bool result)->Type * {
+    auto &c=native.getContext();
+    if(result && name=="void")return Type::getVoidTy(c);
+    if(name=="ptr")return PointerType::getUnqual(c);
+    unsigned width=0;
+    if(!name.consume_front("i") || name.getAsInteger(10,width) || !width || width>64)return nullptr;
+    return IntegerType::get(c,width);
+  };
+  auto shape=[&](const json::Object &row)->FunctionType * {
+    auto result=row.getString("result");auto *parameters=row.getArray("parameters");
+    auto *ret=result ? type(*result,true) : nullptr;if(!ret || !parameters)return nullptr;
+    SmallVector<Type *> args;
+    for(auto &p:*parameters) {
+      auto name=p.getAsString();auto *arg=name ? type(*name,false) : nullptr;
+      if(!arg)return nullptr;args.push_back(arg);
+    }
+    return FunctionType::get(ret,args,false);
+  };
+  json::Array rows;unsigned entries=0,references=0;
+  CheckedDispatch dispatch(native,source);
+  for(auto &value:*calls) {
+    auto *row=value.getAsObject();if(!row)report_fatal_error("malformed checked dispatch request");
+    auto id=row->getInteger("prototype");auto *physical=shape(*row);
+    if(!id || *id<=0 || uint64_t(*id)>UINT32_MAX || !physical)
+      report_fatal_error("malformed checked dispatch register ABI");
+    auto *entry=dispatch.entry(physical,unsigned(*id));
+    json::Object result{{"prototype",*id},{"kind","dispatch"}};
+    if(entry) {
+      result["entry"]=entry->getName();result["status"]="emitted";++entries;
+    } else result["status"]="refused";
+    rows.push_back(std::move(result));
+  }
+  for(auto &value:*symbols) {
+    auto *row=value.getAsObject();if(!row)report_fatal_error("malformed checked reference request");
+    auto id=row->getInteger("prototype");auto name=row->getString("symbol");auto *physical=shape(*row);
+    if(!id || *id<=0 || uint64_t(*id)>UINT32_MAX || !name || !physical)
+      report_fatal_error("malformed checked reference register ABI");
+    auto *target=native.getFunction(*name);auto *scope=target ? target->getSubprogram() : nullptr;
+    std::set<std::pair<unsigned,DIType *>> matched;
+    bool original=target && !target->isDeclaration() && !target->isWeakForLinker() &&
+      !target->hasAvailableExternallyLinkage() && !target->hasFnAttribute(Attribute::Naked) &&
+      target->getFunctionType()==physical && scope && scope->getType() &&
+      source.describes(unsigned(*id),scope->getType(),matched,true,true);
+    auto *entry=original ? dispatch.reference(*target,unsigned(*id)) : nullptr;
+    json::Object result{{"prototype",*id},{"kind","reference"},{"symbol",name->str()}};
+    if(entry) {
+      result["entry"]=entry->getName();result["status"]="emitted";++references;
+    } else result["status"]="missing_or_incompatible_original_definition";
+    rows.push_back(std::move(result));
+  }
+  for(auto &[id,entry]:dispatch.entries)
+    definitions<<"NATIVE_FUNCTION("<<entry->getName()<<", "<<entry->getName()<<", "
+      <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
+  for(auto &[name,entry]:dispatch.references)
+    definitions<<"NATIVE_FUNCTION("<<entry->getName()<<", "<<entry->getName()<<", 0)\n";
+  return json::Object{{"dispatch_entries",entries},{"reference_entries",references},{"entries",std::move(rows)}};
+}
+} // namespace ebpfos

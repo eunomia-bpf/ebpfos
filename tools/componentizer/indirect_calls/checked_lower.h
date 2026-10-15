@@ -59,9 +59,9 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       auto row=source.site(instruction);row["prototype"]=prototype;row["symbol"]=target->getName();
       auto name="__ebpfos_function_ref_"+target->getName().str();
       auto *getter=prototype ? import(name,FunctionType::get(Type::getInt64Ty(module.getContext()),false),referenceSignature) : nullptr;
-      if(getter && target->getCallingConv()==CallingConv::C) {
-        IRBuilder<> builder(instruction);auto *value=builder.CreateCall(getter);
-        *use=builder.CreateIntToPtr(value,use->get()->getType());++addresses;
+      if(getter && target->getCallingConv()==CallingConv::C &&
+         ebpfos::CheckedDispatch::replaceReference(*use,*getter)) {
+        ++addresses;
         row["status"]="typed_function_reference";row["entry"]=getter->getName();
       } else row["status"]="unchanged";
       referenceRows.push_back(std::move(row));

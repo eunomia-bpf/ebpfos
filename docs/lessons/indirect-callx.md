@@ -388,3 +388,13 @@ retain eliminated formals: the native catalog checks actual definitions and
 refuses both controls, weak bodies and flagged original kfuncs. Kernel object
 builds are not KVM proof; registration, published eBPF ABI leases and WK
 acceptance remain pending. Raw sources and failures are in the cited archive.
+
+The [scheduler class check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+materializes all 827 selected scheduler functions. Its first function-reference
+rewrite inserts a getter before a PHI and fails LLVM verification. Materialize
+each reference in its incoming predecessor instead; the getter only returns
+the linked symbol address, so execution on a critical edge's other successor
+adds no source-visible effect. The repaired complete scope and a critical-edge
+control verify. Native export generation also runs in the original module:
+private definitions retain their linkage/body, while missing or incompatible
+definitions refuse. Source lowering is not L1 registration or KVM admission.

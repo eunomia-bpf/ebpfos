@@ -46,10 +46,10 @@ int main(int argc,char **argv) {
         if(entry) {
           auto *import=module->getFunction(entry->getName());
           if(!import)import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),*module);
-          import->setSection(".ksyms");IRBuilder<> builder(&instruction);
-          auto *value=builder.CreateCall(import);
-          operand=builder.CreateIntToPtr(value,operand->getType());
-          row["entry"]=entry->getName();row["status"]="typed_reference_emitted";
+          import->setSection(".ksyms");
+          if(ebpfos::CheckedDispatch::replaceReference(operand,*import)) {
+            row["entry"]=entry->getName();row["status"]="typed_reference_emitted";
+          } else row["status"]="refused";
         } else row["status"]="refused";
         references.push_back(std::move(row));
       }
@@ -78,6 +78,9 @@ int main(int argc,char **argv) {
         <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
     for(auto &[name,entry]:dispatch.references)
       definitions<<"NATIVE_FUNCTION("<<entry->getName().str()<<", "<<entry->getName().str()<<", 0)\n";
+    std::error_code ec;raw_fd_ostream requests(std::string(argv[4])+".requests.json",ec);
+    if(ec)return 1;
+    requests<<formatv("{0:2}\n",json::Value(dispatch.requests()));
   }
   for(auto &name:group)if(verifyFunction(*module->getFunction(name),&errs()))return 1;
   if(verifyModule(native,&errs()))return 1;

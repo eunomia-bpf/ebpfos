@@ -1,0 +1,16 @@
+metric,count,scope
+scheduler_functions,827,scoped compiler/host; admission unmeasured
+source_calls,152,scoped compiler/host; admission unmeasured
+advanced_calls,105,scoped compiler/host; admission unmeasured
+remaining_source_prototypes,47,scoped compiler/host; admission unmeasured
+trace_probe_missing_prototypes,43,scoped compiler/host; admission unmeasured
+advanced_address_uses,66,scoped compiler/host; admission unmeasured
+advanced_functions_union,114,scoped compiler/host; admission unmeasured
+llvm_validity_losses,0,scoped compiler/host; admission unmeasured
+requested_dispatch_entries,30,scoped compiler/host; admission unmeasured
+requested_reference_entries,32,scoped compiler/host; admission unmeasured
+host_compiler_controls,94,scoped compiler/host; admission unmeasured
+host_signatures,8,scoped compiler/host; admission unmeasured
+host_inputs_per_signature,64,scoped compiler/host; admission unmeasured
+invalid_targets_trapped,5,scoped compiler/host; admission unmeasured
+kvm_runs,0,scoped compiler/host; admission unmeasured

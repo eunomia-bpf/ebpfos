@@ -4,6 +4,7 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Intrinsics.h"
+#include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 
 namespace ebpfos {
@@ -27,6 +28,47 @@ struct CheckedDispatch {
       native.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
   }
   ~CheckedDispatch() { debug.finalize(); }
+  // A PHI's value is evaluated on its incoming edge, not before the PHI.
+  // These no-argument symbol getters have no source-visible effects; placing
+  // one before the incoming terminator also works for a critical edge.
+  static CallInst *replaceReference(Use &use,Function &getter) {
+    auto *instruction=dyn_cast<Instruction>(use.getUser());
+    if(!instruction || !use->getType()->isPointerTy() || !getter.arg_empty() ||
+       !getter.getReturnType()->isIntegerTy(64))return nullptr;
+    Instruction *point=instruction;
+    if(auto *phi=dyn_cast<PHINode>(instruction))
+      point=phi->getIncomingBlock(use.getOperandNo())->getTerminator();
+    if(!point || point->isEHPad())return nullptr;
+    IRBuilder<> builder(point);auto *value=builder.CreateCall(&getter);
+    value->setDebugLoc(instruction->getDebugLoc());
+    use=builder.CreateIntToPtr(value,use->getType());return value;
+  }
+  // Requests carry the actual LLVM register ABI as well as the source BTF
+  // prototype. BTF alone does not distinguish bool/i1 or optimized formals.
+  json::Object requests() const {
+    auto shape=[](FunctionType *type) {
+      auto word=[](Type *t)->std::string {
+        if(t->isVoidTy())return "void";
+        if(t->isPointerTy() && !t->getPointerAddressSpace())return "ptr";
+        if(t->isIntegerTy())return "i"+std::to_string(t->getIntegerBitWidth());
+        report_fatal_error("unsupported checked export request ABI");
+      };
+      json::Array parameters;for(auto *p:type->params())parameters.push_back(word(p));
+      return json::Object{{"result",word(type->getReturnType())},{"parameters",std::move(parameters)}};
+    };
+    json::Array calls,symbols;
+    for(auto &[prototype,entry]:entries) {
+      auto parameters=entry->getFunctionType()->params().drop_back();
+      auto row=shape(FunctionType::get(entry->getReturnType(),parameters,false));
+      row["prototype"]=prototype;calls.push_back(std::move(row));
+    }
+    for(auto &[name,entry]:references) {
+      auto row=shape(native.getFunction(name)->getFunctionType());
+      row["prototype"]=referencePrototypes.at(name);row["symbol"]=name;
+      symbols.push_back(std::move(row));
+    }
+    return json::Object{{"dispatch",std::move(calls)},{"references",std::move(symbols)}};
+  }
   Function *reference(Function &symbol,unsigned prototype) {
     if(symbol.getCallingConv()!=CallingConv::C || !supported(symbol.getFunctionType(),prototype,false))return nullptr;
     types.supported=true;

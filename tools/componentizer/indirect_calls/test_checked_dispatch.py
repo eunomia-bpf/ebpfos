@@ -42,8 +42,23 @@ def main():
         here / 'checked_dispatch_cases.c', '-o', out / 'originals.bc'])
     catalog = json.loads(run('catalog', [out / 'catalog', out / 'originals.bc', out / 'source.btf', out / 'catalog.bc']))
     assert catalog == {'callable': 8, 'refused': 1}, catalog
+    exports = json.loads(run('export-originals', [out / 'catalog', out / 'originals.bc', out / 'source.btf',
+        out / 'exported-originals.bc', out / 'dispatch.bc.requests.json', out / 'exported.def']))
+    assert exports['callable'] == 8 and exports['refused'] == 1
+    assert exports['exports']['dispatch_entries'] == 8 and exports['exports']['reference_entries'] == 1, exports
+    # Same physical pointer ABI, different nominal source record; an absent
+    # original also cannot become a fabricated external declaration.
+    requests = json.loads((out / 'dispatch.bc.requests.json').read_text())
+    requests['references'].extend(json.loads((out / 'dispatch.bc.negative-references.json').read_text()))
+    requests['references'].append(dict(requests['references'][0], symbol='absent_original'))
+    (out / 'negative-requests.json').write_text(json.dumps(requests))
+    refused = json.loads(run('refuse-exports', [out / 'catalog', out / 'originals.bc', out / 'source.btf',
+        out / 'refused-originals.bc', out / 'negative-requests.json', out / 'refused.def']))
+    assert refused['exports']['reference_entries'] == 1
+    assert sum(row['status'] == 'missing_or_incompatible_original_definition'
+               for row in refused['exports']['entries']) == 2
     run('build-differential', ['clang++', '-O0', '-rdynamic', here / 'test_checked_dispatch_native.cpp',
-        out / 'dispatch.bc', out / 'catalog.bc', '-o', out / 'differential',
+        out / 'exported-originals.bc', '-o', out / 'differential',
         '-I' + str(root / 'kernel/tools/lib'), '-l:libbpf.so.1', '-ldl'])
     # The original C and compiler-generated C debug units carry BTF. C++
     # orchestration types are deliberately absent from pahole's input.
@@ -56,6 +71,7 @@ def main():
     summary = {'host_controls': controls.strip(), 'cases': 8, 'inputs': 64,
                'negative_targets_trapped': 5, 'function_reference_matches': True,
                'native_catalog': catalog, 'kvm': False, 'admitted': 0}
+    summary['original_module_exports'] = exports
     if any([args.source_ir, args.source_btf, args.scope]):
         assert all([args.source_ir, args.source_btf, args.scope])
         run('build-poc', ['clang++', '-O0', here / 'checked_dispatch_poc.cpp', '-o', out / 'poc',

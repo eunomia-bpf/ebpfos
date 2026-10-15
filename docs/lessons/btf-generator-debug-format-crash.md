@@ -82,3 +82,11 @@ original C functions and generated C entries, while building the C++ host
 orchestrator without debug, permits BTF generation. The final eight-signature
 host comparison passes; neither attempt runs KVM. The archive retains
 `native-btf.json`, `native-btf-2.json` and the final commands/streams.
+
+The [scheduler dispatch check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+finds a different invalid description in the same toolchain: an enum's unnamed
+DWARF integer base makes pahole emit `INT (anon) Error emitting BTF type`.
+Give that base its ordinary signed/unsigned C spelling at the original width;
+the enumeration retains its own name, values and nominal identity. The actual
+scheduler entry object then encodes successfully. The failed object/streams,
+repaired DWARF/BTF and enum control remain in the report's raw archive.

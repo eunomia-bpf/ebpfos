@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // A single class PoC: ops tables, callback registration, tracepoint probes,
 // scalar/void/pointer results. Host controls, not stock admission evidence.
-#include "checked_dispatch.h"
+#include "checked_exports.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/FileSystem.h"
@@ -21,6 +21,8 @@ int main(int argc,char **argv) {
   int file=btf__add_struct(b,"file",8);assert(!btf__add_field(b,"value",word,0,0));
   int other=btf__add_struct(b,"other",8);assert(!btf__add_field(b,"value",word,0,0));
   int filePointer=btf__add_ptr(b,file),otherPointer=btf__add_ptr(b,other),wordPointer=btf__add_ptr(b,word);
+  int enumeration=btf__add_enum(b,"dispatch_enum",4);assert(enumeration>0);
+  assert(!btf__add_enum_value(b,"DISPATCH_ZERO",0));
   auto proto=[&](unsigned ret,std::initializer_list<int> args)->unsigned {
     int id=btf__add_func_proto(b,ret);assert(id>0);unsigned i=0;
     for(auto type:args)assert(!btf__add_func_param(b,("argument"+std::to_string(i++)).c_str(),type));return id;
@@ -60,6 +62,15 @@ int main(int argc,char **argv) {
   native.setTargetTriple("x86_64-pc-linux-gnu");native.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
   caller.setDataLayout(native.getDataLayout());
   ebpfos::ImageTypes source(argv[1],native.getDataLayout());
+  {
+    Module enums("enum-description",c);DIBuilder debug(enums);auto *file=debug.createFile("enum.c","test");
+    ebpfos::DebugTypes types(source,debug,file,true);
+    auto *description=dyn_cast<DICompositeType>(types.get(enumeration));
+    auto *underlying=description ? dyn_cast_or_null<DIBasicType>(description->getBaseType()) : nullptr;
+    require(underlying && !underlying->getName().empty() && underlying->getSizeInBits()==32);
+    require(description && description->getName()=="dispatch_enum" && description->getSizeInBits()==32);
+    debug.finalize();
+  }
   auto *ptr=PointerType::getUnqual(c);auto *i32=Type::getInt32Ty(c),*i64=Type::getInt64Ty(c);
   std::vector<FunctionType *> physical={FunctionType::get(i64,{ptr,ptr,i64,ptr},false),
     FunctionType::get(i64,{ptr,ptr,i64,ptr},false),FunctionType::get(i32,{ptr},false),
@@ -92,6 +103,11 @@ int main(int argc,char **argv) {
     auto *reference=dispatch.reference(*symbol,prototypes[5]);require(reference);
     require(reference==dispatch.reference(*symbol,prototypes[5]));
     require(!dispatch.reference(*symbol,returnWrong));
+    std::error_code error;raw_fd_ostream requests(std::string(argv[2])+".requests.json",error);assert(!error);
+    requests<<formatv("{0:2}\n",json::Value(dispatch.requests()));
+    raw_fd_ostream negative(std::string(argv[2])+".negative-references.json",error);assert(!error);
+    negative<<formatv("{0:2}\n",json::Value(json::Array{json::Object{{"prototype",pointerWrong},
+      {"symbol","read_case"},{"result","i64"},{"parameters",json::Array{"ptr","ptr","i64","ptr"}}}}));
   }
   {
     Module catalog("native-originals",c);catalog.setDataLayout(native.getDataLayout());
@@ -120,6 +136,42 @@ int main(int argc,char **argv) {
       require(actual.getFunction("scalar_case")==target && target->hasInternalLinkage() && target->size()==1);
     }
     require(!verifyModule(actual,&errs()));
+    // The export consumer runs in the original module, including a private
+    // target with its original source signature and body.
+    Module original("private-export",c);original.setDataLayout(native.getDataLayout());
+    auto *privateTarget=Function::Create(physical[5],GlobalValue::InternalLinkage,"scalar_case",original);
+    IRBuilder<> body(BasicBlock::Create(c,"entry",privateTarget));auto *ret=body.CreateRet(privateTarget->getArg(0));
+    {
+      DIBuilder debug(original);auto *file=debug.createFile("original.c","test");
+      debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+      original.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+      ebpfos::DebugTypes types(source,debug,file,true);
+      privateTarget->setSubprogram(debug.createFunction(file,"scalar_case","scalar_case",file,1,
+        cast<DISubroutineType>(types.get(prototypes[5])),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition));
+      debug.finalize();
+    }
+    json::Object requests{{"dispatch",json::Array{}},{"references",json::Array{json::Object{
+      {"prototype",prototypes[5]},{"symbol","scalar_case"},{"result","i64"},{"parameters",json::Array{"i64"}}}}}};
+    std::string definitions;raw_string_ostream output(definitions);
+    auto exports=ebpfos::checkedExports(original,source,requests,output);
+    require(exports.getInteger("reference_entries")==1);
+    require(privateTarget->hasInternalLinkage() && privateTarget->getEntryBlock().size()==1 &&
+      privateTarget->getEntryBlock().getTerminator()==ret && ret->getReturnValue()==privateTarget->getArg(0));
+    require(!verifyModule(original,&errs()));
+  }
+  {
+    Module phis("symbol-reference-phi",c);phis.setDataLayout(native.getDataLayout());
+    auto *target=Function::Create(physical[5],GlobalValue::ExternalLinkage,"scalar_case",phis);
+    auto *getter=Function::Create(FunctionType::get(i64,false),GlobalValue::ExternalLinkage,"getter",phis);
+    auto *f=Function::Create(FunctionType::get(ptr,{Type::getInt1Ty(c)},false),GlobalValue::ExternalLinkage,"phi_case",phis);
+    auto *start=BasicBlock::Create(c,"start",f),*side=BasicBlock::Create(c,"side",f),*end=BasicBlock::Create(c,"end",f);
+    IRBuilder<> b(start);b.CreateCondBr(f->getArg(0),end,side);b.SetInsertPoint(side);b.CreateBr(end);
+    b.SetInsertPoint(end);auto *phi=b.CreatePHI(ptr,2);phi->addIncoming(target,start);phi->addIncoming(target,side);b.CreateRet(phi);
+    for(unsigned i=0;i<2;++i) {
+      auto *call=ebpfos::CheckedDispatch::replaceReference(phi->getOperandUse(i),*getter);
+      require(call && call->getParent()==phi->getIncomingBlock(i));
+    }
+    require(&end->front()==phi && !verifyModule(phis,&errs()));
   }
   require(!verifyModule(native,&errs()));require(!verifyModule(caller,&errs()));
   std::error_code error;raw_fd_ostream output(argv[2],error);assert(!error);WriteBitcodeToFile(native,output);

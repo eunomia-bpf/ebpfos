@@ -158,7 +158,15 @@ public:
         auto offset=kind==BTF_KIND_ENUM ? btf_enum(type)[i].name_off : btf_enum64(type)[i].name_off;
         values.push_back(debug.createEnumerator(btf__name_by_offset(types.image.data,offset),number,!btf_kflag(type)));
       }
-      auto *underlying=debug.createBasicType("",type->size*8,btf_kflag(type) ? dwarf::DW_ATE_signed : dwarf::DW_ATE_unsigned);
+      // DWARF permits an unnamed base type, but pahole then emits an invalid
+      // anonymous BTF INT. Enum identity still belongs to the enumeration;
+      // give its integer representation an ordinary C spelling and width.
+      const char *signedName=type->size==1 ? "signed char" : type->size==2 ? "short" :
+        type->size==4 ? "int" : "long long";
+      const char *unsignedName=type->size==1 ? "unsigned char" : type->size==2 ? "unsigned short" :
+        type->size==4 ? "unsigned int" : "unsigned long long";
+      auto *underlying=debug.createBasicType(btf_kflag(type) ? signedName : unsignedName,
+        type->size*8,btf_kflag(type) ? dwarf::DW_ATE_signed : dwarf::DW_ATE_unsigned);
       result=debug.createEnumerationType(file,name,file,0,type->size*8,0,debug.getOrCreateArray(values),underlying);
     } else fail();
     visiting.erase(id);cache[id]=TrackingMDRef(result);return result;
