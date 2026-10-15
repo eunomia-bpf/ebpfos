@@ -76,3 +76,4 @@ host,native_global_objects_and_padding,,,,,,,,,,,,,31,,0
 WK_regression,legitimize_links,,2,,,0,,rejected,,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",,,,,,
 WK_regression,terminate_walk,,2,,,0,,rejected,,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",,,,,,
 host,field_write_suite_baseline_and_candidate,,,,,,,,,,,,,44,,0
+publication,unpublished_foreign_row_repaired,,,,,,,,,cd66e383e corrected to 4b5072945 before push; RT worktree row preserved,,,,1,,0
