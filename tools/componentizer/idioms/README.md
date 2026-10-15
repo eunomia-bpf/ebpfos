@@ -27,6 +27,16 @@ source reference or object is released by inference. Identical live sets
 share one failure block. The [iterator-exit regression and controls](../../../experiments/u-imports/loop-iterator-exits-20261015/analysis.md)
 retain the before/after verifier checks; normal source exits stay unchanged.
 
+## Anonymous constant storage
+
+The kernel-storage publication check accepts anonymous immutable byte arrays
+in either LLVM data-array or zero-aggregate form. Global unnamed-address and
+anonymous source descriptions are required; externally initialized data and
+named source variables retain their real-storage obligation. The [scheduler
+storage comparison](../../../experiments/u-imports/anonymous-zero-storage-20261015/analysis.md)
+records five removed error instances and the remaining argument/dependency
+checks. No pointer or field fact comes from this constant representation.
+
 ## Typed field authority
 
 `field_write_table.cpp` emits named source write sets and conservative

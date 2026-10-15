@@ -18,11 +18,13 @@ namespace ebpfos::native_set {
 // Named variables, mutable data and instruction-capture cells do not qualify.
 inline bool anonymousKernelConstant(llvm::GlobalVariable &global) {
   using namespace llvm;
-  if(!global.isConstant() || !global.hasGlobalUnnamedAddr() ||
+  if(!global.isConstant() || global.isExternallyInitialized() ||
+      !global.hasGlobalUnnamedAddr() ||
       !global.hasInitializer())return false;
   auto *array=dyn_cast<ArrayType>(global.getValueType());
   if(!array || !array->getElementType()->isIntegerTy(8) ||
-      !isa<ConstantDataArray>(global.getInitializer()))return false;
+      (!isa<ConstantDataArray>(global.getInitializer()) &&
+       !isa<ConstantAggregateZero>(global.getInitializer())))return false;
   SmallVector<DIGlobalVariableExpression *,2> source;
   ebpfos::sourceGlobalDebug(global,source);
   return llvm::all_of(source,[](auto *description) {

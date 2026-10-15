@@ -1,0 +1,9 @@
+function,id,arm,control,rc,stage,admitted,load_instructions,processed
+nr_running,4397,before,True,0,load,True,85,279
+nr_running,4397,after,True,0,load,True,85,279
+init_rt_rq,4565,before,True,0,load,True,48,3042
+init_rt_rq,4565,after,True,0,load,True,48,3042
+init_sched_rt_class,4607,before,True,0,load,True,81,266
+init_sched_rt_class,4607,after,True,0,load,True,81,266
+dequeue_task_idle,4735,after,False,-13,load,False,58,33
+cpu_attach_domain,4910,after,False,-2,open,False,0,0

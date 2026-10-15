@@ -1,0 +1,5 @@
+function,id,compiled,compiler_stage,normalized_cause,owner,own_body_verdict
+rq_attach_root,4889,True,compiled,unresolved_symbol: unresolved extern or call binding,P,not_checked
+sd_degenerate,4911,True,compiled,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,not_checked
+destroy_sched_domain,4912,True,compiled,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,not_checked
+destroy_sched_domains_rcu,4913,True,compiled,unresolved_symbol: unresolved extern or call binding,P,not_checked

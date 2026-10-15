@@ -1,0 +1,16 @@
+function,id,anonymous_zero_member,removed_error_instances,before_storage_errors,after_storage_errors,native_binding_records_unchanged,advanced_past_storage,after_stage,after_diagnostic,own_body_checked,newly_admitted,lost
+trace_raw_output_sched_switch,4108,True,1,.str.42.25288;trace_raw_output_sched_switch.__flags,trace_raw_output_sched_switch.__flags,True,False,kernel-globals,trace_raw_output_sched_switch.__flags,False,False,False
+__schedule,4320,False,0,__sched_class_highest;__sched_class_lowest;cpu_bit_bitmap;init_mm;init_top_pgt,__sched_class_highest;__sched_class_lowest;cpu_bit_bitmap;init_mm;init_top_pgt,True,False,kernel-globals,__sched_class_highest;__sched_class_lowest;cpu_bit_bitmap;init_mm;init_top_pgt,False,False,False
+sched_show_task,4329,False,0,task_index_to_char.state_char.7835,task_index_to_char.state_char.7835,True,False,kernel-globals,task_index_to_char.state_char.7835,False,False,False
+preempt_model_str,4415,True,1,.str.42.25288;preempt_model_str.buf,preempt_model_str.buf,True,False,kernel-globals,preempt_model_str.buf,False,False,False
+init_idle,4419,False,0,cpu_bit_bitmap,cpu_bit_bitmap,True,False,kernel-globals,cpu_bit_bitmap,False,False,False
+set_rq_online,4422,False,0,__sched_class_highest;__sched_class_lowest,__sched_class_highest;__sched_class_lowest,True,False,kernel-globals,__sched_class_highest;__sched_class_lowest,False,False,False
+set_rq_offline,4423,False,0,__sched_class_highest;__sched_class_lowest,__sched_class_highest;__sched_class_lowest,True,False,kernel-globals,__sched_class_highest;__sched_class_lowest,False,False,False
+in_sched_functions,4431,False,0,__lock_text_end;__lock_text_start;__sched_text_end;__sched_text_start,__lock_text_end;__lock_text_start;__sched_text_end;__sched_text_start,True,False,kernel-globals,__lock_text_end;__lock_text_start;__sched_text_end;__sched_text_start,False,False,False
+cpu_in_idle,4562,False,0,__cpuidle_text_end;__cpuidle_text_start,__cpuidle_text_end;__cpuidle_text_start,True,False,kernel-globals,__cpuidle_text_end;__cpuidle_text_start,False,False,False
+replenish_dl_entity,4667,False,0,replenish_dl_entity.__already_done,replenish_dl_entity.__already_done,True,False,kernel-globals,replenish_dl_entity.__already_done,False,False,False
+dequeue_task_idle,4735,True,1,.str.42.25288,,True,True,own_body,Possibly NULL pointer passed to trusted arg2 at vprintk_emit,True,False,False
+sched_clock_init_late,4849,False,0,__sched_clock_stable_early,__sched_clock_stable_early,True,False,kernel-globals,__sched_clock_stable_early,False,False,False
+clear_sched_clock_stable,4853,False,0,__sched_clock_stable_early,__sched_clock_stable_early,True,False,kernel-globals,__sched_clock_stable_early,False,False,False
+resched_latency_warn,4870,True,1,.str.42.25288;resched_latency_warn.latency_check_ratelimit,resched_latency_warn.latency_check_ratelimit,True,False,kernel-globals,resched_latency_warn.latency_check_ratelimit,False,False,False
+cpu_attach_domain,4910,True,1,.str.42.25288,,True,True,load_dependency,failed to find BTF for extern 'sd_degenerate',False,False,False
