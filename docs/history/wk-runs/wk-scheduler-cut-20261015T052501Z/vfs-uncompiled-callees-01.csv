@@ -1,0 +1,390 @@
+module,callee,functions,examples,state,compiler_cause,owner
+fs/*.c,__d_alloc,976,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,free_pipe_info,973,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,simple_read_from_buffer,973,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__bpf_trace_balance_dirty_pages,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,__check_sticky,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__d_lookup_rcu_op_compare,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__d_unalias,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__dentry_kill,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__do_loopback,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_ctime_ns_xchg,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_ctime_xchg_skip,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_fill_mg_cmtime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_inode_set_ctime_to_ts,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_sched_process_exec,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_task_rename,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_dirty_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_dirty_inode_enqueue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_dirty_inode_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_lazytime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_mark_inode_dirty,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_pages_written,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_queue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_queue_io,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_sb_inodes_requeue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_single_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_single_inode_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_wait,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_wake_background,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_write_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_write_inode_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_writeback_written,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__f_setown,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__filename_parentat,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__follow_mount_rcu,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__fput,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__fput_deferred,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__fs_parse,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__is_local_mountpoint,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__kernel_read,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__kernel_write_iter,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__lookup_slow,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__mark_inode_dirty,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__set_task_comm,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__traceiter_balance_dirty_pages,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_bdi_dirty_ratelimit,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_ctime_ns_xchg,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_ctime_xchg_skip,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_fill_mg_cmtime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_folio_wait_writeback,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_global_dirty_state,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_inode_set_ctime_to_ts,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_dirty_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_dirty_inode_enqueue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_dirty_inode_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_exec,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_lazytime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_mark_inode_dirty,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_pages_written,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_queue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_queue_io,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_sb_inodes_requeue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_single_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_single_inode_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_wait,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_wake_background,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_write_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_write_inode_start,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_writeback_written,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traverse_mounts,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__vfs_getxattr,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__vfs_removexattr,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__wait_on_freeing_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__writeback_single_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,acct_arg_size,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_bprm,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_fd,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_fs_context,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,alloc_mnt_ns,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P
+fs/*.c,alloc_pipe_info,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_super,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,anon_pipe_read,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,anon_pipe_write,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,atomic_open,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,attach_recursive_mnt,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,bprm_execve,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,can_move_mount_beneath,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,chrdev_open,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,chroot_fs_refs,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,complete_walk,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,copy_splice_read,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: source ABI differs from matching-image FUNC_PROTO,P
+fs/*.c,copy_strings_kernel,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,count_strings_kernel,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,d_alloc_parallel,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,d_mark_tmpfile,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,d_path,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,d_same_name,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,d_splice_alias_ops,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,deactivate_locked_super,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,dentry_unlink_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,destroy_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_add_mount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_change_type,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_dentry_open,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_file_open,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_file_open_root,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_move_mount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_new_mount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_sync_work,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,drop_links,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,dump_mapping,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,empty_dir_readdir,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,evict,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,evict_inodes,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,expand_files,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,fast_dput,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,fd_install,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,fd_install_slowpath,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,fdget_raw,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,fifo_open,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,file_update_time_flags,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,filename_lookup,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,filename_mknodat,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,filp_flush,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,finish_dput,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,free_bprm,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,fserror_unmount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,generic_permission,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,generic_shutdown_super,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,generic_write_check_limits,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,get_arg_page,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,get_close_on_exec,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,i_callback,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,init_chdir,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,init_chroot,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,init_dup,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_init_owner,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_lru_isolate,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_newsize_ok,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_owner_or_capable,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_permission,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,inode_sleep_on_writeback,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_wait_for_writeback,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,iput,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,iter_file_splice_write,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,kernel_execve,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,link_path_walk,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,list_bdev_fs_names,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,lookup_dcache,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,lookup_fast,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,lookup_noperm_common,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,lookup_one_qstr_excl,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,lookup_open,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,m_show,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,may_create_dentry,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,may_o_create,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,may_use_mount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mnt_ns_loop,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mnt_warn_timestamp_expiry,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mntns_install,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mntput_no_expire_slowpath,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mount_capable,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mount_too_revealing,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mounts_open_common,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mounts_poll,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,nd_jump_link,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,notify_change,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,ns_get_name,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,offset_dir_lookup,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,offset_readdir,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,path_from_stashed,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,path_init,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,path_mount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,path_openat,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,path_pivot_root,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,path_umount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_balance_dirty_pages,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_bdi_dirty_ratelimit,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_ctime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_ctime_ns_xchg,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_fill_mg_cmtime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_global_dirty_state,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_wbc_class,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_bdi_register,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_class,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_dirty_inode_template,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_folio_template,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_inode_template,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_pages_written,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_queue_io,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_sb_inodes_requeue,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_single_inode_template,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_work_class,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,perf_trace_writeback_write_inode_template,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pick_link,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pidfs_alloc_file,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pin_kill,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_fasync,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_ioctl,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_is_unprivileged_user,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_lock,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_poll,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,pipe_release,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_unlock,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_wait_readable,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,prune_dcache_sb,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,prune_icache_sb,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,put_fs_context,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,put_link,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,put_unused_fd,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,readlink_copy,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,reconfigure_super,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,restore_nameidata,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,select_collect,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,select_collect2,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,seq_escape_mem,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,seq_lseek,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,seq_read,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,seq_read_iter,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,set_root.14227,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,setattr_prepare,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,setattr_should_drop_suidgid,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,show_mountinfo,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,show_vfsmnt,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,show_vfsstat,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,shrink_dcache_sb,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,simple_offset_rename,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,simple_offset_rename_exchange,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,splice_from_pipe_next,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,stash_dentry,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+fs/*.c,stashed_dentry_prune,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V
+fs/*.c,super_cache_count,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,super_cache_scan,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,super_lock,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,sync_filesystem,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,sync_fs_one_sb,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,sync_inodes_sb,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,sync_lazytime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,touch_atime,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,trace_event_raw_event_balance_dirty_pages,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,traverse,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_create,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_get_tree,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_kern_mount,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_mkdir,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_mknod,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_parse_fs_param,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_rmdir,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_tmpfile,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_unlink,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,wait_for_partner,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,wait_on_new_inode,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,wakeup_flusher_threads,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,warn_unsupported,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,wb_wait_for_completion,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,wb_workfn,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,writeback_sb_inodes,972,"['____fput', '___d_drop', '__anon_inode_getfile']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,fdget,63,"['__x64_sys_fallocate', '__x64_sys_fchmod', '__x64_sys_fchown']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,xattr_permission,26,"['__vfs_removexattr_locked', '__vfs_setxattr_locked', '__x64_sys_fgetxattr']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_file,16,"['__anon_inode_getfile', '__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', '__x64_sys_fsopen']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_getattr_nosec,16,"['__x64_sys_fstat', '__x64_sys_lstat', '__x64_sys_newfstat']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,grab_super,15,"['__initstub__kmod_anon_inodes__419_359_anon_inode_init5', '__initstub__kmod_pipe__467_1552_init_pipe_fs5', 'anon_inodefs_init_fs_context']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,alloc_anon_inode,11,"['__anon_inode_getfile', '__initstub__kmod_anon_inodes__419_359_anon_inode_init5', '__x64_sys_fsopen']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__vfs_setxattr_noperm,10,"['__vfs_setxattr_locked', '__x64_sys_fsetxattr', '__x64_sys_lsetxattr']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_iter_readv_writev,8,"['__x64_sys_preadv', '__x64_sys_preadv2', '__x64_sys_pwritev']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,open_namespace,8,"['__x64_sys_mount_setattr', 'nsfs_init_fs_context', 'nsfs_init_inode']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,unlock_rename,8,"['__x64_sys_rename', '__x64_sys_renameat', '__x64_sys_renameat2']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_getxattr,7,"['__x64_sys_fgetxattr', '__x64_sys_getxattr', '__x64_sys_getxattrat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_splice_read,7,"['__x64_sys_sendfile', '__x64_sys_sendfile64', 'do_splice_direct']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_loop_readv_writev,6,"['__x64_sys_preadv', '__x64_sys_preadv2', '__x64_sys_pwritev']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,fdget_pos,6,"['__x64_sys_preadv2', '__x64_sys_pwritev2', '__x64_sys_read']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__anon_inode_getfd,5,"['__x64_sys_fsopen', '__x64_sys_fspick', 'anon_inode_create_getfd']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__start_renaming,5,"['__x64_sys_rename', '__x64_sys_renameat', '__x64_sys_renameat2']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,direct_file_splice_eof,5,"['__x64_sys_sendfile', '__x64_sys_sendfile64', 'do_splice_direct']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_sys_openat2,5,"['__x64_sys_creat', '__x64_sys_open', '__x64_sys_openat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,find_inode,5,"['iget5_locked', 'iget5_locked_rcu', 'ilookup5']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,listxattr,5,"['__x64_sys_flistxattr', '__x64_sys_listxattr', '__x64_sys_listxattrat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_fsync_range,5,"['__x64_sys_fdatasync', '__x64_sys_fsync', 'do_fsync']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,cp_new_stat,4,"['__x64_sys_newfstat', '__x64_sys_newfstatat', '__x64_sys_newlstat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,get_sequential_mnt_ns,4,"['__x64_sys_mount_setattr', 'nsfs_init_fs_context', 'nsfs_init_inode']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,ns_ioctl,4,"['__x64_sys_mount_setattr', 'nsfs_init_fs_context', 'nsfs_init_inode']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pidfd_ioctl,4,"['pidfd_pid', 'pidfd_show_fdinfo', 'pidfs_init_fs_context']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pidfd_poll,4,"['pidfd_pid', 'pidfd_show_fdinfo', 'pidfs_init_fs_context']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,pipe_wait_writable,4,"['__x64_sys_sendfile', '__x64_sys_sendfile64', '__x64_sys_tee']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,poll_schedule_timeout,4,"['__x64_sys_ppoll', '__x64_sys_pselect6', '__x64_sys_select']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,select_estimate_accuracy,4,"['__x64_sys_ppoll', '__x64_sys_pselect6', '__x64_sys_select']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,simple_xattr_list,4,"['pidfs_init_fs_context', 'pidfs_init_inode', 'pidfs_listxattr']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,statfs_by_dentry,4,"['fd_statfs', 'user_statfs', 'vfs_get_fsid']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,thaw_super_locked,4,"['do_thaw_all_callback', 'emergency_thaw_all', 'filesystems_thaw']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_link,4,"['__x64_sys_link', '__x64_sys_linkat', 'filename_linkat']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_rename,4,"['__x64_sys_rename', '__x64_sys_renameat', '__x64_sys_renameat2']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__do_pipe_flags,3,"['__x64_sys_pipe', '__x64_sys_pipe2', 'do_pipe_flags']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__simple_recursive_removal,3,"['locked_recursive_removal', 'simple_recursive_removal', 'simple_remove_by_name']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__unregister_chrdev_region,3,"['__unregister_chrdev', 'register_chrdev_region', 'unregister_chrdev_region']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,cp_old_stat,3,"['__x64_sys_fstat', '__x64_sys_lstat', '__x64_sys_stat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,cp_statx,3,"['__x64_sys_statx', 'do_statx', 'do_statx_fd']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,create_pipe_files,3,"['__x64_sys_pipe', '__x64_sys_pipe2', 'do_pipe_flags']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,direct_splice_actor,3,"['__x64_sys_sendfile', '__x64_sys_sendfile64', 'do_splice_direct']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_faccessat,3,"['__x64_sys_access', '__x64_sys_faccessat', '__x64_sys_faccessat2']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,filename_mkdirat,3,"['__x64_sys_mkdir', '__x64_sys_mkdirat', 'init_mkdir']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,filename_symlinkat,3,"['__x64_sys_symlink', '__x64_sys_symlinkat', 'init_symlink']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,fscontext_read,3,"['__x64_sys_fsopen', '__x64_sys_fspick', 'fscontext_create_fd']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_insert5,3,"['iget5_locked', 'iget5_locked_rcu', 'insert_inode_locked4']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,poll_select_finish,3,"['__x64_sys_ppoll', '__x64_sys_pselect6', '__x64_sys_select']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_fallocate,3,"['__x64_sys_fallocate', 'ioctl_preallocate', 'ksys_fallocate']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_fileattr_set,3,"['__x64_sys_file_setattr', 'ioctl_fssetxattr', 'ioctl_setflags']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_read,3,"['__x64_sys_pread64', '__x64_sys_read', 'ksys_pread64']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_readlink,3,"['__x64_sys_readlink', '__x64_sys_readlinkat', 'do_readlinkat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_readv,3,"['__x64_sys_preadv', '__x64_sys_preadv2', '__x64_sys_readv']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,vfs_write,3,"['__x64_sys_pwrite64', '__x64_sys_write', 'ksys_pwrite64']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_writev,3,"['__x64_sys_pwritev', '__x64_sys_pwritev2', '__x64_sys_writev']",not compiled,codegen: unsupported argument ABI,V
+fs/*.c,wait_for_space,3,"['__x64_sys_sendfile', '__x64_sys_sendfile64', 'splice_file_to_pipe']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_sched_prepare_exec,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__register_chrdev_region,2,"['alloc_chrdev_region', 'register_chrdev_region']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,begin_new_exec,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,copy_strings,2,"['__x64_sys_execve', '__x64_sys_execveat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,core_sys_select,2,"['__x64_sys_pselect6', '__x64_sys_select']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,count,2,"['__x64_sys_execve', '__x64_sys_execveat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,create_elf_tables,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,d_hash_and_lookup,2,"['d_add_ci', 'path_pts']",not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_execveat_common,2,"['__x64_sys_execve', '__x64_sys_execveat']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_pipe2,2,"['__x64_sys_pipe', '__x64_sys_pipe2']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_preadv,2,"['__x64_sys_preadv', '__x64_sys_preadv2']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_pwritev,2,"['__x64_sys_pwritev', '__x64_sys_pwritev2']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_readv,2,"['__x64_sys_preadv2', '__x64_sys_readv']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_select,2,"['__x64_sys_pselect6', '__x64_sys_select']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_sendfile,2,"['__x64_sys_sendfile', '__x64_sys_sendfile64']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_sys_poll,2,"['__x64_sys_ppoll', 'do_restart_poll']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_writev,2,"['__x64_sys_pwritev2', '__x64_sys_writev']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,elf_load,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,exec_mmap,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,finalize_exec,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_dio_wait,2,"['__generic_remap_file_range_prep', 'generic_remap_file_range_prep']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,load_elf_binary,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,load_elf_interp,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,lock_rename_child,2,"['start_renaming_dentry', 'start_renaming_two_dentries']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,may_mount,2,"['__x64_sys_fsopen', '__x64_sys_fspick']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,scan_positives,2,"['dcache_dir_lseek', 'vfs_caches_init']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,setup_arg_pages,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,setup_new_exec,2,"['__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1', 'exit_elf_binfmt']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,simple_attr_write_xsigned,2,"['simple_attr_write', 'simple_attr_write_signed']",not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_sb_clear_inode_writeback,1,['sb_clear_inode_writeback'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__do_trace_sb_mark_inode_writeback,1,['sb_mark_inode_writeback'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,__iterate_supers,1,['iterate_supers'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__splice_from_pipe,1,['splice_from_pipe'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_sb_clear_inode_writeback,1,['sb_clear_inode_writeback'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,__traceiter_sb_mark_inode_writeback,1,['sb_mark_inode_writeback'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,anon_inode_init,1,['__initstub__kmod_anon_inodes__419_359_anon_inode_init5'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,cdev_add,1,['cdev_device_add'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,close_fd,1,['receive_fd_replace'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,dcache_init_early,1,['vfs_caches_init_early'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,dcache_readdir,1,['vfs_caches_init'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,dirtytime_interval_handler,1,['__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_emergency_remount,1,['emergency_remount'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_emergency_remount_callback,1,['emergency_remount'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,do_mount_setattr,1,['__x64_sys_mount_setattr'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_tee,1,['__x64_sys_tee'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,do_thaw_all,1,['emergency_thaw_all'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,filesystems_freeze_callback,1,['filesystems_freeze'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,filesystems_thaw_callback,1,['filesystems_thaw'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,freeze_super,1,['filesystems_freeze'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,init_fs_dcache_sysctls,1,['__initstub__kmod_dcache__425_246_init_fs_dcache_sysctls5'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,init_mount_tree,1,['vfs_caches_init'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,init_pipe_fs,1,['__initstub__kmod_pipe__467_1552_init_pipe_fs5'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,inode_init_early,1,['vfs_caches_init_early'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,ipipe_prep,1,['__x64_sys_tee'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,ksys_dup3,1,['__x64_sys_dup3'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,ksys_read,1,['__x64_sys_read'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,ksys_write,1,['__x64_sys_write'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,mnt_init,1,['vfs_caches_init'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,nsfs_evict,1,['nsfs_init_fs_context'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,nsfs_fh_to_dentry,1,['nsfs_init_fs_context'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,nsfs_put_data,1,['nsfs_init_fs_context'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,opipe_prep,1,['__x64_sys_tee'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,page_symlink,1,['vfs_caches_init'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pidfs_export_open,1,['pidfs_init_fs_context'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,pipe_double_lock,1,['__x64_sys_tee'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,proc_dopipe_max_size,1,['__initstub__kmod_pipe__467_1552_init_pipe_fs5'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,proc_nr_dentry,1,['__initstub__kmod_dcache__425_246_init_fs_dcache_sysctls5'],not compiled,codegen: unsupported argument ABI,V
+fs/*.c,replace_fd,1,['receive_fd_replace'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,splice_direct_to_actor,1,['do_splice_direct_actor'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,splice_file_range_actor,1,['splice_file_range'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,start_dirtytime_writeback,1,['__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,vfs_clone_file_range,1,['ioctl_file_clone'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,vfs_get_super,1,['get_tree_nodev'],not compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC
+fs/*.c,wakeup_dirtytime_writeback,1,['__initstub__kmod_fs_writeback__740_2581_start_dirtytime_writeback6'],not compiled,native-boundary: outside module function lacks a checked native binding,V
+fs/*.c,wants_mount_setattr,1,['__x64_sys_mount_setattr'],not compiled,native-boundary: outside module function lacks a checked native binding,V

@@ -16,6 +16,7 @@ def baseline_rows():
     for part in sorted(BASE.glob('functions-*.csv')):
         with part.open() as stream:
             for row in csv.DictReader(stream):
+                if row['module']!='kernel/sched':continue
                 rows.append(dict(function=row['function'],compiled=row['compiled']=='True',
                     admitted=row['own_body_admitted']=='True',closure_complete=row['closure_complete']=='True',
                     own_body_verdict=row['own_body_verdict'],normalized_cause=row['cause'],

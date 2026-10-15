@@ -1,0 +1,4 @@
+previous_phase,previous_cause,functions
+compiler,native-boundary: outside module function lacks a checked native binding,19
+compiler,native-boundary: source ABI differs from matching-image FUNC_PROTO,3
+compiler,codegen: BPF stack limit exceeded,1

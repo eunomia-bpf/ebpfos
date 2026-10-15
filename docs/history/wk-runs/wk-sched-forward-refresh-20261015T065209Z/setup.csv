@@ -18,5 +18,9 @@ canonical_inputs_copied,0
 controller_pid,2882454
 provider_config_exists,False
 provider_libbpf_exists,False
-queued_compiler,02b249cd5
+queued_compiler,6a6220e304fedd7303f58641519b7e4e2f42e0ef
 queued_trigger,predecessor audited and analysis/CSVs pushed
+queued_image_sha256,88c947901ce935adf098c32dd67b4e0b2f740fb73ee4da4cf1b42a66bdfa37a5
+queued_native_ids,5807
+queued_registration_groups,13
+coalesce_compiler_once_at_launch,True

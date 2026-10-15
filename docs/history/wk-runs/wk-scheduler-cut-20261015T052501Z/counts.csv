@@ -1,3 +1,3 @@
 module,functions,compiled,own_body_admitted,closure_complete,loads
 kernel/sched,827,518,139,92,482
-fs/*.c,1684,pending,pending,pending,pending
+fs/*.c,1684,1141,184,121,1058

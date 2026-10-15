@@ -95,6 +95,6 @@ def execution_columns(text):
         '|---|---|---|']
     for row in rows:
         lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
-    lines += ['', 'RT execution is a separate image/cohort from WK admission; 791 more BusyBox entry replacements reach 80%. PX2: 21 private body fixtures, zero real-entry credit; hot `strlen` 884.4 ns BPF /23.8 ns native. [Execution names/cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
+    lines += ['', 'RT common-framework execution uses a separate image/cohort: isolated replacements, not a jointly replaced module. Earlier RT groups remain separate. PX2: 21 private body fixtures, zero real-entry credit; hot `strlen` 884.4 ns BPF /23.8 ns native. [Execution names/cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
     first,rest=text.split('\n',1)
     return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()

@@ -10,6 +10,14 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class FollowupPublication(unittest.TestCase):
+    def test_doc_only_updates_do_not_trigger_a_different_compiler_snapshot(self):
+        with patch.object(module.subprocess,'check_output',side_effect=['new-head\n','docs/implementation.md\ntools/componentizer/test_driver.cpp\n']):
+            self.assertEqual(module.coalesced_revision('requested'),'requested')
+
+    def test_waiting_request_coalesces_later_committed_compiler_changes(self):
+        with patch.object(module.subprocess,'check_output',side_effect=['new-head\n','tools/componentizer/idioms/writer_argument_contracts.h\n']):
+            self.assertEqual(module.coalesced_revision('requested'),'new-head')
+
     def test_audited_result_waits_for_actual_analysis_publication(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);raw=root/'results/run';output=root/'docs/run'

@@ -6485,3 +6485,677 @@ kernel/sched,housekeeping_setup,1,False,native-boundary: outside module function
 kernel/sched,sched_clock_init_late,1,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
 kernel/sched,sched_init_debug,1,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
 kernel/sched,sched_setaffinity,1,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__d_alloc,976,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,checked indirect dispatch,SC
+fs/*.c,free_pipe_info,973,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,checked indirect dispatch,SC
+fs/*.c,rep_movs_alternative,973,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,simple_read_from_buffer,973,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,MP_bus_info,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,MP_ioapic_info,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,MP_lintsrc_info,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,MP_processor_info,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,SEQ_printf,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__SCT__apic_call_eoi,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_icr_read,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_icr_write,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_native_eoi,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_read,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_send_IPI,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_send_IPI_all,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_send_IPI_allbutself,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_send_IPI_mask_allbutself,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_wait_icr_idle,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__SCT__apic_call_write,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__WARN_trap,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,___free_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,___kmalloc_large_node,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,___migrate_enable,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,___perf_sw_event,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,___ratelimit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,___slab_alloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,___task_rq_lock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__access_remote_vm,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__accumulate_pelt_segments,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_acquire_global_lock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_device_modalias,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_device_uevent_modalias,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_get_override_irq,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_match_device,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_power_on,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__acpi_release_global_lock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__alloc_frozen_pages_noprof,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__alloc_pages_cpuset_fallback,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__alloc_pages_slowpath,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__anon_vma_interval_tree_augment_rotate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__anon_vma_prepare,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__apic_intr_mode_select,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__apply_microcode,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__apply_microcode_amd,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__apply_relocation,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__async_schedule_node_domain,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__balance_push_cpu_stop,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bitmap_clear,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bitmap_set,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bitmap_weight,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__blocking_notifier_chain_register,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_free_used_maps,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_obj_drop_impl,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_prog_array_free_sleepable_cb,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_prog_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_prog_put_noref,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_prog_put_rcu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_prog_ret0_warn,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_prog_ret1,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_stream_push_str,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_alarm_class,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_alloc_vmap_area,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_amd_pstate_cppc_req2,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_amd_pstate_epp_perf,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_amd_pstate_perf,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_balance_dirty_pages,972,False,codegen: unsupported argument ABI,ABI adapters,P / V
+fs/*.c,__bpf_trace_bpf_trace_printk,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_bpf_xdp_link_attach_failed,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cap_capable,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cdev_update,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_console,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_contention_begin,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_contention_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpu_frequency_limits,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpu_idle_miss,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpu_latency_qos_request,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpuhp_enter,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpuhp_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_cpuhp_multi_enter,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_csd_function,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_csd_queue_cpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dev_pm_qos_request,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_devres,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_alloc_class,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_alloc_sgt,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_free_class,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_free_sgt,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_map,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_map_sg,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_map_sg_err,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_sync_sg,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_sync_single,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_unmap,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_dma_unmap_sg,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_emulate_vsyscall,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_error_report_template,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_exceptions,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_exit_mmap,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_file_check_and_advance_wb_err,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_filemap_set_wb_err,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_finish_task_reaping,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_free_vmap_area_noflush,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_guest_halt_poll_ns,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_hrtimer_class,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_hrtimer_expire_entry,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_hrtimer_rearm,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_hrtimer_setup,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_hrtimer_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_initcall_finish,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_initcall_level,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_initcall_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_ipi_send_cpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_ipi_send_cpumask,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_irq_handler_entry,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_irq_handler_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_irq_matrix_cpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_irq_matrix_global,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_irq_matrix_global_update,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_itimer_expire,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_itimer_state,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_kfree,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_kmalloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_kmem_cache_alloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_kmem_cache_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_ma_op,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_ma_read,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_ma_write,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mark_victim,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mem_connect,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mem_disconnect,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_migration_pte,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_calculate_totalreserve_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_filemap_fault,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_filemap_op_page_cache,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_filemap_op_page_cache_range,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_lru_activate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_lru_insertion,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_migrate_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_migrate_pages_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_page,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_page_alloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_page_alloc_extfrag,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_page_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_page_free_batched,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_page_pcpu_drain,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_setup_per_zone_lowmem_reserve,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_setup_per_zone_wmarks,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_shrink_slab_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_shrink_slab_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_direct_reclaim_begin_template,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_direct_reclaim_end_template,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_kswapd_clear_hopeless,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_kswapd_reclaim_fail,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_kswapd_sleep,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_kswapd_wake,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_lru_isolate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_lru_shrink_active,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_lru_shrink_inactive,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_node_reclaim_begin,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_reclaim_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_throttled,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_wakeup_kswapd,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mm_vmscan_write_folio,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mmap_lock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_mmap_lock_acquire_returned,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_msr_trace_class,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_nmi_handler,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_notifier_info,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_oom_score_adj_update,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_page_cache_ra_op,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_page_cache_ra_order,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_page_cache_ra_unbounded,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pci_hp_event,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pcie_link_event,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pcie_ltssm_state_transition,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pelt_cfs_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pelt_dl_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pelt_hw_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pelt_irq_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pelt_rt_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pelt_se_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_percpu_alloc_percpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_percpu_alloc_percpu_fail,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_percpu_create_chunk,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_percpu_destroy_chunk,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_percpu_free_percpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pm_qos_update,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_pstate_sample,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_purge_vmap_area_lazy,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_rcu_stall_warning,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_rcu_utilization,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_reclaim_retry_zone,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_rss_stat,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_compute_energy_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_cpu_capacity_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_dl_replenish_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_dl_server_start_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_dl_server_stop_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_dl_throttle_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_dl_update_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_entry_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_exit_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_kthread_stop,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_kthread_stop_ret,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_kthread_work_execute_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_kthread_work_execute_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_kthread_work_queue_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_migrate_task,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_overutilized_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_pi_setprio,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_prepare_exec,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_process_exec,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_process_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_process_fork,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_process_template,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_process_wait,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_set_need_resched_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_stat_runtime,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_switch,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_update_nr_running_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_util_est_cfs_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_util_est_se_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_wake_idle_without_ipi,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sched_wakeup_template,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_signal_deliver,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_signal_generate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_skip_task_reaping,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_softirq,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_start_task_reaping,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_suspend_resume,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_swiotlb_bounced,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sys_enter,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_sys_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_task_newtask,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_task_prctl_unknown,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_task_rename,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_tasklet,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_thermal_temperature,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_thermal_zone_trip,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_timer_base_idle,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_timer_class,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_timer_expire_entry,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_timer_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_tlb_flush,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_activate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_alloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_alloc_managed,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_config,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_free_moved,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_mod,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_reserve,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_setup,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vector_teardown,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_vm_unmapped_area,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_wake_reaper,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_wakeup_source,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_workqueue_activate_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_workqueue_execute_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_workqueue_execute_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_workqueue_queue_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_x86_fpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_x86_irq_vector,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_xdp_bulk_tx,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_xdp_cpumap_enqueue,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_xdp_cpumap_kthread,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_xdp_devmap_xmit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_xdp_exception,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__bpf_trace_xdp_redirect_template,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__build_id_parse,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cancel_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cancel_work_sync,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__change_page_attr_set_clr,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__check_sticky,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__checkparam_dl,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cleanup_sighand,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__clocksource_register_scale,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__clocksource_select,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__clocksource_suspend_select,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__clocksource_unstable,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__clocksource_update_freq_scale,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__clocksource_watchdog_kthread,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__console_rewind_all,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__console_unlock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__const_udelay,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpa_addr,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpa_flush_all,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpa_flush_tlb,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpa_process_fault,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpuhp_invoke_callback_range,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpuhp_kick_ap,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__cpuhp_setup_state_cpuslocked,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__create_xol_area,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__d_lookup_rcu_op_compare,972,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,checked indirect dispatch,SC
+fs/*.c,__d_unalias,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__dec_node_state,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__default_send_IPI_dest_field,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__default_send_IPI_shortcut,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__dentry_kill,972,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,checked indirect dispatch,SC
+fs/*.c,__dequeue_entity,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__dequeue_signal,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__detach_global_ctx_data,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__dev_printk,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__dev_probe_failed,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_attach,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_attach_async_helper,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_attach_driver,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_driver_lock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_driver_unlock,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_link_del,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_links_no_driver,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_links_queue_sync_state,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_links_supplier_defer_sync,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__device_set_driver_override,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__die_body,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__die_header,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__disable_irq_nosync,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__dl_server_attach_root,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_fault,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_loopback,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_once_done,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_once_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_softirq,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_alloc_vmap_area,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_balance_dirty_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_bdi_dirty_ratelimit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cap_capable,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_console,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin.10967,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin.5427,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin.5440,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin.5457,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin.5500,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_begin.5522,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end.10968,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end.5428,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end.5441,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end.5458,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end.5501,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_contention_end.5523,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cpu_idle,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cpu_idle.24438,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cpu_idle_miss,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cpuhp_enter,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cpuhp_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_cpuhp_multi_enter,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_csd_function_entry,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_csd_function_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_csd_queue_cpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_ctime_ns_xchg,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_ctime_xchg_skip,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_devres_log,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_exit_mmap,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_fill_mg_cmtime,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_folio_wait_writeback,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_free_vmap_area_noflush,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_global_dirty_state,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_hrtimer_cancel,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_hrtimer_setup,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_hrtimer_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_initcall_finish,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_initcall_level,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_initcall_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_inode_set_ctime_to_ts,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_ipi_send_cpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_ipi_send_cpu.7212,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_ipi_send_cpumask,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_handler_entry,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_handler_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_matrix_assign,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_matrix_assign_system,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_matrix_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_matrix_offline,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_irq_matrix_online,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_kfree,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_kmalloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_kmem_cache_alloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_kmem_cache_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_ma_op,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_ma_read,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_ma_write,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mark_victim,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_calculate_totalreserve_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_filemap_add_to_page_cache,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_filemap_delete_from_page_cache,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_filemap_map_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_lru_activate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_lru_insertion,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_page_alloc,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_page_alloc_extfrag,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_page_alloc_zone_locked,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_page_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_page_free_batched,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_setup_per_zone_wmarks,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_shrink_slab_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_shrink_slab_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_direct_reclaim_begin,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_direct_reclaim_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_kswapd_clear_hopeless,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_lru_isolate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_throttled,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_wakeup_kswapd,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mm_vmscan_write_folio,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mmap_lock_acquire_returned,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mmap_lock_released,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_mmap_lock_start_locking,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_notifier_register,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_notifier_run,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_notifier_unregister,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_oom_score_adj_update,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_pelt_cfs_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_pelt_cfs_tp.4967,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_pelt_dl_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_pelt_rt_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_pelt_se_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_percpu_alloc_percpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_percpu_alloc_percpu_fail,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_percpu_create_chunk,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_percpu_destroy_chunk,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_percpu_free_percpu,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_purge_vmap_area_lazy,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_rcu_stall_warning,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_rcu_utilization,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_read_msr,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_reclaim_retry_zone,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_rss_stat,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_cpu_capacity_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_dl_replenish_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_dl_server_start_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_dl_server_stop_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_dl_throttle_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_dl_update_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_entry_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_exit_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_kthread_stop,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_kthread_stop_ret,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_kthread_work_execute_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_kthread_work_execute_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_kthread_work_queue_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_migrate_task,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_pi_setprio,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_process_exec,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_sched_process_exit,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_process_fork,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_process_free,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_process_wait,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_set_need_resched_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_set_state_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_stat_runtime,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_switch,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_update_nr_running_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_util_est_cfs_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_util_est_se_tp,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_wait_task,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_wake_idle_without_ipi,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_wakeup,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_wakeup_new,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_sched_waking,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_signal_deliver,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_signal_generate,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_softirq_raise,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_task_newtask,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_task_rename,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_timer_cancel,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_timer_init,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_timer_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_tlb_flush,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_vector_free_moved,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_vm_unmapped_area,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_wake_reaper,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_workqueue_activate_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_workqueue_execute_end,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_workqueue_execute_start,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_workqueue_queue_work,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_write_msr,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_writeback_dirty_inode,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_dirty_inode_enqueue,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_dirty_inode_start,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_lazytime,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_mark_inode_dirty,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_pages_written,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_queue,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_queue_io,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_sb_inodes_requeue,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_single_inode,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_single_inode_start,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_start,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_wait,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_wake_background,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_write_inode,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_write_inode_start,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_writeback_written,972,False,native-boundary: outside module function lacks a checked native binding,ABI adapters,P / V
+fs/*.c,__do_trace_x86_fpu_copy_dst,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_x86_fpu_dropped,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_x86_fpu_regs_activated,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_x86_fpu_regs_activated.1377,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_trace_x86_fpu_regs_deactivated.1364,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__do_wait,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__down,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__down_common,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__down_timeout,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__down_trylock_console_sem,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__drain_all_pages,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__driver_attach,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__driver_attach_async_helper,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__driver_probe_device,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__e820__range_add,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__early_ioremap,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__early_set_fixmap,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role___get_user_4_u_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role___get_user_8_u_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role___get_user_nocheck_8_u_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role___put_user_4_u_s_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role___put_user_nocheck_4_u_s_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role_rep_movs_alternative_s_kw0_u_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_asm_role_rep_stos_alternative_s_s_u_,972,False,dependency not compiled,callee repair (see blocking-callees.csv),P / U / V / SC
+fs/*.c,__ebpfos_bound_apic_call_send_IPI_mask,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_apic_call_send_IPI_self,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_apic_call_wakeup_secondary_cpu,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_apic_call_wakeup_secondary_cpu_64,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_sha256_blocks_x86,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_alloc_vmap_area,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_balance_dirty_pages,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_bdi_dirty_ratelimit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_cap_capable,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_console,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_contention_begin,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_contention_end,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_cpu_idle,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_cpu_idle_miss,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_cpuhp_enter,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_cpuhp_exit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_cpuhp_multi_enter,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_csd_function_entry,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_csd_function_exit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_csd_queue_cpu,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ctime_ns_xchg,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ctime_xchg_skip,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_devres_log,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_exit_mmap,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_fill_mg_cmtime,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_folio_wait_writeback,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_free_vmap_area_noflush,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_global_dirty_state,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_hrtimer_cancel,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_hrtimer_expire_entry,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_hrtimer_expire_exit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_hrtimer_setup,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_hrtimer_start,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_initcall_finish,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_initcall_level,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_initcall_start,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_inode_set_ctime_to_ts,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ipi_send_cpu,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ipi_send_cpumask,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_handler_entry,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_handler_exit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_matrix_assign,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_matrix_assign_system,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_matrix_free,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_matrix_offline,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_irq_matrix_online,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_kfree,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_kmalloc,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_kmem_cache_alloc,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_kmem_cache_free,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ma_op,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ma_read,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_ma_write,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mark_victim,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_calculate_totalreserve_pages,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_filemap_add_to_page_cache,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_filemap_delete_from_page_cache,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_filemap_map_pages,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_lru_activate,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_lru_insertion,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_page_alloc,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_page_alloc_extfrag,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_page_alloc_zone_locked,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_page_free,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_page_free_batched,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_page_pcpu_drain,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_setup_per_zone_lowmem_reserve,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_setup_per_zone_wmarks,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_shrink_slab_end,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_shrink_slab_start,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_direct_reclaim_begin,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_direct_reclaim_end,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_kswapd_clear_hopeless,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_lru_isolate,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_lru_shrink_active,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_lru_shrink_inactive,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_throttled,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_wakeup_kswapd,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mm_vmscan_write_folio,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mmap_lock_acquire_returned,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mmap_lock_released,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_mmap_lock_start_locking,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_notifier_register,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_notifier_run,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_notifier_unregister,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_oom_score_adj_update,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_pelt_cfs_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_pelt_dl_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_pelt_rt_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_pelt_se_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_percpu_alloc_percpu,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_percpu_alloc_percpu_fail,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_percpu_create_chunk,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_percpu_destroy_chunk,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_percpu_free_percpu,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_purge_vmap_area_lazy,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_rcu_stall_warning,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_rcu_utilization,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_read_msr,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_reclaim_retry_zone,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_rss_stat,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_cpu_capacity_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_dl_replenish_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_dl_server_start_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_dl_server_stop_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_dl_throttle_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_dl_update_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_entry_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_exit_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_kthread_stop,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_kthread_stop_ret,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_kthread_work_execute_end,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_kthread_work_execute_start,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_kthread_work_queue_work,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_migrate_task,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_pi_setprio,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_process_exec,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_process_exit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_process_fork,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_process_free,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_process_wait,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_set_need_resched_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_set_state_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_stat_runtime,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_switch,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_update_nr_running_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_util_est_cfs_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_util_est_se_tp,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_wait_task,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_wake_idle_without_ipi,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_wakeup,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_wakeup_new,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_sched_waking,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_signal_deliver,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_signal_generate,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_softirq_entry,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_softirq_exit,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_softirq_raise,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_task_newtask,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_task_rename,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_timer_cancel,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_timer_init,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_timer_start,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_tlb_flush,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_vector_free_moved,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_vm_unmapped_area,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_wake_reaper,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_workqueue_activate_work,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_workqueue_execute_end,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_workqueue_execute_start,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_workqueue_queue_work,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_write_msr,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_writeback_dirty_inode,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC
+fs/*.c,__ebpfos_bound_tp_func_writeback_dirty_inode_enqueue,972,False,unavailable checked binding,checked native boundary / ABI adapters,P / SC

@@ -104,3 +104,342 @@ kernel/sched,sugov_update_shared,1,internal BPF linkage,True,dependency not comp
 kernel/sched,thread_group_cputime,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,thread_group_cputime_adjusted
 kernel/sched,update_load_avg,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,switched_to_fair
 kernel/sched,yield_task_fair,1,internal BPF linkage,True,dependency not compiled,yield_to_task_fair
+fs/*.c,do_getname,30,internal BPF linkage,True,dependency not compiled,__getname_maybe_null;__x64_sys_execve;__x64_sys_execveat;__x64_sys_link;__x64_sys_linkat
+fs/*.c,do_getname_kernel,12,internal BPF linkage,True,other: # type=scalar expected=fp,filp_open;fs_lookup_param;getname_kernel;init_link;init_rmdir
+fs/*.c,dput,8,internal BPF linkage,True,dependency not compiled,backing_file_free;dcache_dir_close;dget_parent;end_dirop;fc_drop_locked
+fs/*.c,__ebpfos_direct_varargs_logfc,7,outside checked native binding,False,"native-boundary: {""native_entries"":#,""native_bodies"":#,""native_calls"":#,""forwarded_user_addresses"":#,""forwa",fs_param_is_enum;fs_param_is_fd;fs_param_is_s32;fs_param_is_string;fs_param_is_u32
+fs/*.c,__lookup_mnt,7,internal BPF linkage,True,loop_bound: infinite loop detected at insn #,do_lock_mount;lock_mount_exact;lookup_mnt;path_check_mount;path_is_mountpoint
+fs/*.c,fdget,7,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_fchmod;__x64_sys_syncfs;__x64_sys_tee;do_utimes;kernel_read_file_from_fd
+fs/*.c,lookup_one_common,7,internal BPF linkage,True,dependency not compiled,lookup_one;lookup_one_positive_killable;start_creating;start_creating_killable;start_removing
+fs/*.c,mntput_no_expire,6,internal BPF linkage,True,dependency not compiled,finish_automount;follow_down;kern_unmount;kern_unmount_array;mntput
+fs/*.c,__filename_parentat,5,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__start_removing_path;filename_create;filename_renameat2;filename_rmdir;filename_unlinkat
+fs/*.c,fput,5,internal BPF linkage,True,dependency not compiled,__fget_files;__fget_files_rcu;__get_file_rcu;fget_task_next;poll_freewait
+fs/*.c,generic_file_llseek_size,5,internal BPF linkage,True,admitted,empty_dir_llseek;fixed_size_llseek;generic_file_llseek;no_seek_end_llseek;no_seek_end_llseek_size
+fs/*.c,inode_permission,5,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,may_delete_dentry;may_linkat;may_open;vfs_truncate;would_dump
+fs/*.c,inode_set_ctime_current,5,internal BPF linkage,True,dependency not compiled,__simple_unlink;setattr_copy;simple_inode_init_ts;simple_link;simple_rename_timestamp
+fs/*.c,is_subdir,5,internal BPF linkage,True,verifier_limit: The sequence of # jumps is too complex.,__has_locked_children;get_dominating_id;is_path_reachable;path_is_under;propagate_mnt
+fs/*.c,kern_path,5,internal BPF linkage,True,dependency not compiled,do_move_mount_old;init_chmod;init_chown;init_eaccess;init_utimes
+fs/*.c,vfs_fstatat,5,internal BPF linkage,True,dependency not compiled,__x64_sys_lstat;__x64_sys_newfstatat;__x64_sys_newlstat;__x64_sys_newstat;__x64_sys_stat
+fs/*.c,___d_drop,4,internal BPF linkage,True,memory_alignment: misaligned access off (#; #)+# size #,__d_drop;d_delete;d_drop;d_invalidate
+fs/*.c,__file_ref_put,4,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,__fput_sync;fput;fput_close;fput_close_sync
+fs/*.c,dynamic_dname,4,internal BPF linkage,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",anon_inodefs_dname;ns_dname;pidfs_dname;pipefs_dname
+fs/*.c,init_pseudo,4,internal BPF linkage,True,dependency not compiled,anon_inodefs_init_fs_context;nsfs_init_fs_context;pidfs_init_fs_context;pipefs_init_fs_context
+fs/*.c,path_getxattrat,4,internal BPF linkage,True,dependency not compiled,__x64_sys_fgetxattr;__x64_sys_getxattr;__x64_sys_getxattrat;__x64_sys_lgetxattr
+fs/*.c,path_listxattrat,4,internal BPF linkage,True,dependency not compiled,__x64_sys_flistxattr;__x64_sys_listxattr;__x64_sys_listxattrat;__x64_sys_llistxattr
+fs/*.c,path_put,4,internal BPF linkage,True,dependency not compiled,__x64_sys_file_setattr;drop_collected_paths;free_fs_struct;mounts_release
+fs/*.c,path_removexattrat,4,internal BPF linkage,True,dependency not compiled,__x64_sys_fremovexattr;__x64_sys_lremovexattr;__x64_sys_removexattr;__x64_sys_removexattrat
+fs/*.c,path_setxattrat,4,internal BPF linkage,True,dependency not compiled,__x64_sys_fsetxattr;__x64_sys_lsetxattr;__x64_sys_setxattr;__x64_sys_setxattrat
+fs/*.c,sx_hashfn,4,internal BPF linkage,True,dependency not compiled,simple_xattr_get;simple_xattr_hashfn;simple_xattr_obj_hashfn;simple_xattrs_free
+fs/*.c,wb_io_lists_depopulated,4,internal BPF linkage,True,memory_alignment: misaligned access off (#; #)+# size #,inode_cgwb_move_to_attached;inode_io_list_del;inode_io_list_move_locked;redirty_tail_locked
+fs/*.c,__anon_inode_getfile,3,internal BPF linkage,True,dependency not compiled,anon_inode_create_getfile;anon_inode_getfile;anon_inode_getfile_fmode
+fs/*.c,__d_alloc,3,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,alloc_file_pseudo;d_alloc;d_alloc_cursor
+fs/*.c,__d_instantiate,3,internal BPF linkage,True,dependency not compiled,d_instantiate;d_instantiate_new;d_make_persistent
+fs/*.c,__d_lookup_unhash,3,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',__d_add;__d_lookup_unhash_wake;__d_move
+fs/*.c,__ebpfos_direct_varargs_seq_printf,3,outside checked native binding,True,pending,filesystems_proc_show;nsfs_show_path;statmount_mnt_idmap
+fs/*.c,__put_super,3,internal BPF linkage,True,dependency not compiled,drop_super;drop_super_exclusive;put_super
+fs/*.c,bad_inode_lookup,3,internal BPF linkage,True,admitted,is_bad_inode;xattr_resolve_name;xattr_supports_user_prefix
+fs/*.c,do_faccessat,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_access;__x64_sys_faccessat;__x64_sys_faccessat2
+fs/*.c,do_fchmodat,3,internal BPF linkage,True,dependency not compiled,__x64_sys_chmod;__x64_sys_fchmodat;__x64_sys_fchmodat2
+fs/*.c,do_fchownat,3,internal BPF linkage,True,dependency not compiled,__x64_sys_chown;__x64_sys_fchownat;__x64_sys_lchown
+fs/*.c,do_utimes,3,internal BPF linkage,True,dependency not compiled,__x64_sys_utime;__x64_sys_utimensat;do_futimesat
+fs/*.c,drop_links,3,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,terminate_walk;try_to_unlazy;try_to_unlazy_next
+fs/*.c,fdget_raw,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,do_statx_fd;fd_statfs;vfs_fstat
+fs/*.c,filename_lookup,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,filename_getxattr;filename_linkat;filename_setxattr
+fs/*.c,generic_fillattr,3,internal BPF linkage,True,dependency not compiled,anon_inode_getattr;pidfs_getattr;simple_getattr
+fs/*.c,init_file,3,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,alloc_empty_backing_file;alloc_empty_file;alloc_empty_file_noaccount
+fs/*.c,lookup_noperm_common,3,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,lookup_noperm;lookup_one_common;simple_start_creating
+fs/*.c,mnt_put_write_access,3,internal BPF linkage,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",mnt_drop_write;mnt_drop_write_file;mnt_put_write_access_file
+fs/*.c,mnt_want_write_file,3,internal BPF linkage,True,dependency not compiled,file_setxattr;ioctl_setflags;vfs_fchown
+fs/*.c,path_get,3,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,copy_fs_struct;set_fs_pwd;set_fs_root
+fs/*.c,poll_select_set_timeout,3,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,__x64_sys_ppoll;__x64_sys_pselect6;__x64_sys_select
+fs/*.c,prepend,3,internal BPF linkage,True,offset_bounds: value -# makes mem pointer be out of bounds,dentry_path;prepend_name;simple_dname
+fs/*.c,rw_verify_area,3,internal BPF linkage,True,admitted,kernel_write;vfs_iter_read;vfs_iter_write
+fs/*.c,timestamp_truncate,3,internal BPF linkage,True,admitted,current_time;inode_set_ctime_current;inode_set_ctime_deleg
+fs/*.c,writeback_single_inode,3,internal BPF linkage,True,dependency not compiled,simple_fsync_noflush;sync_inode_metadata;write_inode_now
+fs/*.c,xattr_permission,3,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__vfs_removexattr_locked;__vfs_setxattr_locked;vfs_getxattr
+fs/*.c,__d_move,2,internal BPF linkage,True,dependency not compiled,d_exchange;d_move
+fs/*.c,__d_obtain_alias,2,internal BPF linkage,True,dependency not compiled,d_obtain_alias;d_obtain_root
+fs/*.c,__fput,2,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,____fput;delayed_fput
+fs/*.c,__get_file_rcu,2,internal BPF linkage,True,dependency not compiled,get_file_active;get_file_rcu
+fs/*.c,__inode_lru_list_add,2,internal BPF linkage,True,admitted,inode_lru_list_add;inode_sync_complete
+fs/*.c,__legitimize_path,2,internal BPF linkage,True,dependency not compiled,legitimize_links;legitimize_root
+fs/*.c,__page_get_link,2,internal BPF linkage,True,dependency not compiled,page_get_link;page_get_link_raw
+fs/*.c,__put_unused_fd,2,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',do_close_on_exec;file_close_fd_locked
+fs/*.c,__register_chrdev_region,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,alloc_chrdev_region;register_chrdev_region
+fs/*.c,__simple_unlink,2,internal BPF linkage,True,dependency not compiled,__simple_rmdir;simple_unlink
+fs/*.c,__unregister_chrdev_region,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__unregister_chrdev;unregister_chrdev_region
+fs/*.c,__wait_on_freeing_inode,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,find_inode_fast;insert_inode_locked
+fs/*.c,alloc_anon_inode,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__anon_inode_getfile;anon_inode_make_secure_inode
+fs/*.c,alloc_empty_file,2,internal BPF linkage,True,dependency not compiled,dentry_open;dentry_open_nonotify
+fs/*.c,alloc_mnt_ns,2,internal BPF linkage,False,native-boundary: source ABI differs from matching-image FUNC_PROTO,copy_mnt_ns;mount_subtree
+fs/*.c,alloc_vfsmnt,2,internal BPF linkage,True,dependency not compiled,clone_mnt;vfs_create_mount
+fs/*.c,cdev_purge,2,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',cdev_default_release;cdev_dynamic_release
+fs/*.c,cleanup_mnt,2,internal BPF linkage,True,dependency not compiled,__cleanup_mnt;delayed_mntput
+fs/*.c,clone_mnt,2,internal BPF linkage,True,dependency not compiled,copy_tree;mnt_clone_internal
+fs/*.c,current_time,2,internal BPF linkage,True,dependency not compiled,atime_needs_update;inode_update_time
+fs/*.c,d_path,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,file_path;seq_path
+fs/*.c,dentry_needs_remove_privs,2,internal BPF linkage,True,dependency not compiled,do_truncate;file_remove_privs_flags
+fs/*.c,destroy_super_work,2,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),destroy_super_rcu;destroy_unused_super
+fs/*.c,do_dentry_open,2,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,finish_open;vfs_open
+fs/*.c,do_fsync,2,internal BPF linkage,True,dependency not compiled,__x64_sys_fdatasync;__x64_sys_fsync
+fs/*.c,do_futimesat,2,internal BPF linkage,True,dependency not compiled,__x64_sys_futimesat;__x64_sys_utimes
+fs/*.c,do_pipe2,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_pipe;__x64_sys_pipe2
+fs/*.c,do_readlinkat,2,internal BPF linkage,True,dependency not compiled,__x64_sys_readlink;__x64_sys_readlinkat
+fs/*.c,do_readv,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_preadv2;__x64_sys_readv
+fs/*.c,do_sendfile,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_sendfile;__x64_sys_sendfile64
+fs/*.c,do_sys_open,2,internal BPF linkage,True,dependency not compiled,__x64_sys_open;__x64_sys_openat
+fs/*.c,do_sys_openat2,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_creat;__x64_sys_openat2
+fs/*.c,do_writev,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_pwritev2;__x64_sys_writev
+fs/*.c,end_dirop,2,internal BPF linkage,True,dependency not compiled,end_creating_path;simple_done_creating
+fs/*.c,fast_dput,2,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,dput;dput_to_list
+fs/*.c,file_modified_flags,2,internal BPF linkage,True,dependency not compiled,file_modified;kiocb_modified
+fs/*.c,filp_flush,2,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,do_dup2;put_files_struct
+fs/*.c,find_filesystem,2,internal BPF linkage,True,other: # type=scalar expected=fp,get_fs_type;register_filesystem
+fs/*.c,find_inode,2,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,iget5_locked_rcu;ilookup5_nowait
+fs/*.c,find_inode_fast,2,internal BPF linkage,True,dependency not compiled,iget_locked;ilookup
+fs/*.c,fs_param_is_u32,2,internal BPF linkage,True,dependency not compiled,fs_param_is_gid;fs_param_is_uid
+fs/*.c,generic_write_check_limits,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__generic_remap_file_range_prep;generic_write_checks_count
+fs/*.c,get_arg_page,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,copy_string_kernel;remove_arg_zero
+fs/*.c,get_nr_dirty_inodes,2,internal BPF linkage,True,dependency not compiled,try_to_writeback_inodes_sb;writeback_inodes_sb
+fs/*.c,kernel_read,2,internal BPF linkage,True,dependency not compiled,kernel_read_file;load_elf_phdrs
+fs/*.c,kill_fasync,2,internal BPF linkage,True,dependency not compiled,wakeup_pipe_readers;wakeup_pipe_writers
+fs/*.c,ksys_sync_file_range,2,internal BPF linkage,True,dependency not compiled,__x64_sys_sync_file_range;__x64_sys_sync_file_range2
+fs/*.c,ksys_umount,2,internal BPF linkage,True,dependency not compiled,__x64_sys_oldumount;__x64_sys_umount
+fs/*.c,load_elf_binary,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__initstub__kmod_binfmt_elf__449_2142_init_elf_binfmt1;exit_elf_binfmt
+fs/*.c,load_script,2,internal BPF linkage,True,dependency not compiled,__initstub__kmod_binfmt_script__300_156_init_script_binfmt1;exit_script_binfmt
+fs/*.c,lookup_mountpoint,2,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',__detach_mounts;get_mountpoint
+fs/*.c,make_visible,2,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',attach_mnt;mnt_change_mountpoint
+fs/*.c,may_mount,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_fsopen;__x64_sys_fspick
+fs/*.c,maybe_free_mountpoint,2,internal BPF linkage,True,dependency not compiled,__umount_mnt;__unlock_mount
+fs/*.c,mnt_get_count,2,internal BPF linkage,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,may_umount_tree;propagate_mount_busy
+fs/*.c,mnt_get_write_access,2,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),mnt_get_write_access_file;mnt_want_write
+fs/*.c,mnt_get_writers,2,internal BPF linkage,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,cleanup_mnt;sb_prepare_remount_readonly
+fs/*.c,mnt_want_write,2,internal BPF linkage,True,dependency not compiled,chmod_common;vfs_utimes
+fs/*.c,new_inode,2,internal BPF linkage,True,dependency not compiled,nullfs_fs_fill_super;pseudo_fs_fill_super
+fs/*.c,ns_ioctl,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,nsfs_init_inode;proc_ns_file
+fs/*.c,path_lookupat,2,internal BPF linkage,True,dependency not compiled,do_o_path;do_tmpfile
+fs/*.c,pin_kill,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,group_pin_kill;mnt_pin_kill
+fs/*.c,prepend_name,2,internal BPF linkage,True,dependency not compiled,__dentry_path;prepend_path
+fs/*.c,prepend_path,2,internal BPF linkage,True,dependency not compiled,__d_path;d_absolute_path
+fs/*.c,propagate_mount_busy,2,internal BPF linkage,True,dependency not compiled,mark_mounts_for_expiry;may_umount
+fs/*.c,set_root.14227,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,handle_dots;nd_jump_root
+fs/*.c,shrink_dcache_tree,2,internal BPF linkage,True,dependency not compiled,do_one_tree;shrink_dcache_parent
+fs/*.c,simple_xattr_set,2,internal BPF linkage,True,dependency not compiled,pidfs_xattr_set;simple_xattr_set_limited
+fs/*.c,simple_xattrs_lazy_alloc,2,internal BPF linkage,True,dependency not compiled,simple_xattr_add;simple_xattr_set
+fs/*.c,super_lock,2,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,do_thaw_all_callback;user_get_super
+fs/*.c,transfer_propagation,2,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',bulk_make_private;change_mnt_propagation
+fs/*.c,umount_tree,2,internal BPF linkage,True,dependency not compiled,dissolve_on_fput;put_mnt_ns
+fs/*.c,vfs_fstat,2,internal BPF linkage,True,dependency not compiled,__x64_sys_fstat;__x64_sys_newfstat
+fs/*.c,vfs_kern_mount,2,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,kern_mount;simple_pin_fs
+fs/*.c,__d_add,1,internal BPF linkage,True,dependency not compiled,d_add
+fs/*.c,__d_free_external,1,internal BPF linkage,True,other: # is ptr_callback_head invalid negative access: off=-#,dentry_free
+fs/*.c,__d_lookup,1,internal BPF linkage,True,dependency not compiled,d_lookup
+fs/*.c,__d_lookup_rcu_op_compare,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__d_lookup_rcu
+fs/*.c,__d_path,1,internal BPF linkage,True,dependency not compiled,seq_path_root
+fs/*.c,__d_rehash,1,internal BPF linkage,True,memory_alignment: misaligned access off (#; #)+# size #,d_rehash
+fs/*.c,__dentry_path,1,internal BPF linkage,True,dependency not compiled,dentry_path_raw
+fs/*.c,__do_pipe_flags,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,do_pipe_flags
+fs/*.c,__do_trace_fill_mg_cmtime,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,fill_mg_cmtime
+fs/*.c,__do_trace_inode_set_ctime_to_ts,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,inode_set_ctime_to_ts
+fs/*.c,__do_trace_sb_clear_inode_writeback,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,sb_clear_inode_writeback
+fs/*.c,__do_trace_sb_mark_inode_writeback,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,sb_mark_inode_writeback
+fs/*.c,__do_trace_writeback_queue,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,bdi_split_work_to_wbs
+fs/*.c,__do_trace_writeback_start,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,wb_writeback
+fs/*.c,__ebpfos_callback_160,1,outside checked native binding,True,pending,do_splice_direct
+fs/*.c,__ebpfos_callback_161,1,outside checked native binding,True,pending,sget_dev
+fs/*.c,__ebpfos_callback_164,1,outside checked native binding,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,get_tree_keyed
+fs/*.c,__ebpfos_callback_167,1,outside checked native binding,True,pending,filesystems_freeze
+fs/*.c,__ebpfos_callback_168,1,outside checked native binding,True,pending,filesystems_thaw
+fs/*.c,__ebpfos_callback_172,1,outside checked native binding,True,pending,path_has_submounts
+fs/*.c,__ebpfos_callback_175,1,outside checked native binding,True,pending,pseudo_fs_get_tree
+fs/*.c,__ebpfos_callback_176,1,outside checked native binding,True,pending,splice_file_range
+fs/*.c,__ebpfos_callback_180,1,outside checked native binding,True,pending,generic_parse_monolithic
+fs/*.c,__ebpfos_callback_181,1,outside checked native binding,True,pending,nullfs_fs_get_tree
+fs/*.c,__ebpfos_direct_varargs_super_setup_bdi_name,1,outside checked native binding,True,pending,super_setup_bdi
+fs/*.c,__fget_files,1,internal BPF linkage,True,dependency not compiled,fget_task
+fs/*.c,__follow_mount_rcu,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,step_into_slowpath
+fs/*.c,__free_fdtable,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,free_fdtable_rcu
+fs/*.c,__generic_remap_file_range_prep,1,internal BPF linkage,True,dependency not compiled,generic_remap_file_range_prep
+fs/*.c,__has_locked_children,1,internal BPF linkage,True,dependency not compiled,has_locked_children
+fs/*.c,__kernel_write_iter,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__kernel_write
+fs/*.c,__legitimize_mnt,1,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),__legitimize_path
+fs/*.c,__lookup_slow,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,lookup_slow
+fs/*.c,__mark_inode_dirty,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,d_tmpfile
+fs/*.c,__remove_inode_hash,1,internal BPF linkage,True,other: # cannot write into rdonly_untrusted_mem,make_bad_inode
+fs/*.c,__seq_open_private,1,internal BPF linkage,True,dependency not compiled,seq_open_private
+fs/*.c,__start_dirop,1,internal BPF linkage,True,dependency not compiled,start_dirop
+fs/*.c,__start_rodata,1,outside checked native binding,False,unavailable checked binding,alloc_vfsmnt
+fs/*.c,__vfs_removexattr_locked,1,internal BPF linkage,True,dependency not compiled,vfs_removexattr
+fs/*.c,__vfs_setxattr_locked,1,internal BPF linkage,True,dependency not compiled,vfs_setxattr
+fs/*.c,__wakeup_flusher_threads_bdi,1,internal BPF linkage,True,dependency not compiled,wakeup_flusher_threads_bdi
+fs/*.c,__writeback_inodes_sb_nr,1,internal BPF linkage,True,dependency not compiled,writeback_inodes_sb_nr
+fs/*.c,alloc_empty_file_noaccount,1,internal BPF linkage,True,dependency not compiled,kernel_file_open
+fs/*.c,alloc_file,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,alloc_file_clone
+fs/*.c,alloc_fs_context,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,fs_context_for_reconfigure
+fs/*.c,alloc_inode,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,new_inode
+fs/*.c,anon_pipe_put_page,1,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,anon_pipe_buf_release
+fs/*.c,anon_pipe_read,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,fifo_pipe_read
+fs/*.c,anon_pipe_write,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,fifo_pipe_write
+fs/*.c,attach_recursive_mnt,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,graft_tree
+fs/*.c,backing_file_free,1,internal BPF linkage,True,dependency not compiled,file_free
+fs/*.c,bdi_split_work_to_wbs,1,internal BPF linkage,True,dependency not compiled,__writeback_inodes_sb_nr
+fs/*.c,cdev_add,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,cdev_device_add
+fs/*.c,cdev_default_release,1,internal BPF linkage,True,dependency not compiled,cdev_init
+fs/*.c,cdev_dynamic_release,1,internal BPF linkage,True,dependency not compiled,cdev_alloc
+fs/*.c,chmod_common,1,internal BPF linkage,True,dependency not compiled,vfs_fchmod
+fs/*.c,choose_mountpoint_rcu,1,internal BPF linkage,True,loop_bound: infinite loop detected at insn #,choose_mountpoint
+fs/*.c,cleanup_group_ids,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,invent_group_ids
+fs/*.c,clear_inode,1,internal BPF linkage,True,admitted,pidfs_evict_inode
+fs/*.c,copy_mnt_idmap,1,internal BPF linkage,True,other: pointer store: destination is not writable,alloc_mnt_idmap
+fs/*.c,d_add,1,internal BPF linkage,True,dependency not compiled,simple_lookup
+fs/*.c,d_alloc_cursor,1,internal BPF linkage,True,dependency not compiled,dcache_dir_open
+fs/*.c,d_dispose_if_unused,1,internal BPF linkage,True,dependency not compiled,d_prune_aliases
+fs/*.c,d_find_any_alias,1,internal BPF linkage,True,ownership: # must be referenced or trusted,__d_obtain_alias
+fs/*.c,d_flags_for_inode,1,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,__d_instantiate
+fs/*.c,d_hash_and_lookup,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,d_add_ci
+fs/*.c,d_lru_del,1,internal BPF linkage,True,admitted,to_shrink_list
+fs/*.c,d_op_flags,1,internal BPF linkage,True,admitted,set_default_d_op
+fs/*.c,d_same_name,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__d_lookup
+fs/*.c,deactivate_locked_super,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,deactivate_super
+fs/*.c,dentry_path,1,internal BPF linkage,True,dependency not compiled,seq_dentry
+fs/*.c,destroy_super_rcu,1,internal BPF linkage,True,dependency not compiled,__put_super
+fs/*.c,dget_parent,1,internal BPF linkage,True,dependency not compiled,path_pts
+fs/*.c,direct_file_splice_eof,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,do_splice_direct_actor
+fs/*.c,do_emergency_remount,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,emergency_remount
+fs/*.c,do_file_open,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,do_open_execat
+fs/*.c,do_getxattr,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,file_getxattr
+fs/*.c,do_mount,1,internal BPF linkage,True,dependency not compiled,__x64_sys_mount
+fs/*.c,do_one_tree,1,internal BPF linkage,True,dependency not compiled,shrink_dcache_for_umount
+fs/*.c,do_preadv,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_preadv
+fs/*.c,do_pwritev,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_pwritev
+fs/*.c,do_sync_work,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,emergency_sync
+fs/*.c,do_thaw_all,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,emergency_thaw_all
+fs/*.c,do_truncate,1,internal BPF linkage,True,dependency not compiled,do_ftruncate
+fs/*.c,dput_to_list,1,internal BPF linkage,True,dependency not compiled,maybe_free_mountpoint
+fs/*.c,empty_dir_llseek,1,internal BPF linkage,True,dependency not compiled,is_empty_dir_inode
+fs/*.c,empty_dir_lookup,1,internal BPF linkage,True,admitted,make_empty_dir_inode
+fs/*.c,evict,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dispose_list
+fs/*.c,fasync_remove_entry,1,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',fasync_helper
+fs/*.c,fc_mount,1,internal BPF linkage,True,dependency not compiled,fc_mount_longterm
+fs/*.c,fifo_pipe_read,1,internal BPF linkage,True,dependency not compiled,get_pipe_info
+fs/*.c,file_f_owner_allocate,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,f_setown
+fs/*.c,file_open_root,1,internal BPF linkage,True,dependency not compiled,nsfs_export_open
+fs/*.c,file_remove_privs_flags,1,internal BPF linkage,True,dependency not compiled,file_remove_privs
+fs/*.c,fileattr_fill_xflags,1,internal BPF linkage,True,admitted,ioctl_fssetxattr
+fs/*.c,filename_init,1,internal BPF linkage,True,no_diagnostic,vfs_caches_init
+fs/*.c,filesystems_proc_show,1,internal BPF linkage,True,dependency not compiled,__initstub__kmod_filesystems__427_259_proc_filesystems_init6
+fs/*.c,fill_mg_cmtime,1,internal BPF linkage,True,dependency not compiled,generic_fillattr
+fs/*.c,finish_dput,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,d_make_discardable
+fs/*.c,free_fs_struct,1,internal BPF linkage,True,dependency not compiled,exit_fs
+fs/*.c,free_mnt_idmap,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,mnt_idmap_put
+fs/*.c,free_mnt_ns,1,internal BPF linkage,True,dependency not compiled,namespace_unlock
+fs/*.c,free_pipe_info,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,put_pipe_info
+fs/*.c,free_vfsmnt,1,internal BPF linkage,True,dependency not compiled,delayed_free_vfsmnt
+fs/*.c,fs_param_is_string,1,internal BPF linkage,True,dependency not compiled,fs_param_is_file_or_string
+fs/*.c,generic_pipe_buf_try_steal,1,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',user_page_pipe_buf_try_steal
+fs/*.c,generic_shutdown_super,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,kill_anon_super
+fs/*.c,generic_write_checks_count,1,internal BPF linkage,True,dependency not compiled,generic_write_checks
+fs/*.c,get_nr_inodes,1,internal BPF linkage,True,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,get_nr_dirty_inodes
+fs/*.c,getname_long,1,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),do_getname
+fs/*.c,hashlen_string,1,internal BPF linkage,True,pointer_provenance: Possibly NULL pointer passed to trusted arg0,d_alloc_name
+fs/*.c,ilookup5_nowait,1,internal BPF linkage,True,dependency not compiled,ilookup5
+fs/*.c,init_once,1,internal BPF linkage,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,inode_init
+fs/*.c,inode_owner_or_capable,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,may_setattr
+fs/*.c,inode_set_ctime_to_ts,1,internal BPF linkage,True,dependency not compiled,fsstack_copy_attr_all
+fs/*.c,inode_update_time,1,internal BPF linkage,True,dependency not compiled,generic_update_time
+fs/*.c,inode_wait_for_writeback,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,writeback_single_inode
+fs/*.c,iput,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,discard_new_inode
+fs/*.c,jhash.14808,1,internal BPF linkage,True,admitted,sx_hashfn
+fs/*.c,ksys_dup3,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_dup3
+fs/*.c,ksys_fallocate,1,internal BPF linkage,True,dependency not compiled,__x64_sys_fallocate
+fs/*.c,ksys_fchown,1,internal BPF linkage,True,dependency not compiled,__x64_sys_fchown
+fs/*.c,ksys_ftruncate,1,internal BPF linkage,True,dependency not compiled,__x64_sys_ftruncate
+fs/*.c,ksys_pread64,1,internal BPF linkage,True,dependency not compiled,__x64_sys_pread64
+fs/*.c,ksys_pwrite64,1,internal BPF linkage,True,dependency not compiled,__x64_sys_pwrite64
+fs/*.c,ksys_read,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_read
+fs/*.c,ksys_sync,1,internal BPF linkage,True,dependency not compiled,__x64_sys_sync
+fs/*.c,ksys_truncate,1,internal BPF linkage,True,dependency not compiled,__x64_sys_truncate
+fs/*.c,ksys_write,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_write
+fs/*.c,llist_add.15339,1,internal BPF linkage,True,verifier_limit: The sequence of # jumps is too complex.,pidfs_free_pid
+fs/*.c,lock_for_kill,1,internal BPF linkage,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",shrink_dentry_list
+fs/*.c,lock_rename_child,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,start_renaming_two_dentries
+fs/*.c,lookup_constant,1,internal BPF linkage,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",fs_param_is_bool
+fs/*.c,lookup_mnt,1,internal BPF linkage,True,dependency not compiled,follow_down_one
+fs/*.c,lookup_noperm_positive_unlocked,1,internal BPF linkage,True,dependency not compiled,simple_remove_by_name
+fs/*.c,lookup_noperm_unlocked,1,internal BPF linkage,True,dependency not compiled,lookup_noperm_positive_unlocked
+fs/*.c,lookup_one_qstr_excl,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,__start_dirop
+fs/*.c,lookup_one_unlocked,1,internal BPF linkage,True,dependency not compiled,lookup_one_positive_unlocked
+fs/*.c,mnt_get_write_access_file,1,internal BPF linkage,True,dependency not compiled,mnt_want_write_file
+fs/*.c,mnt_idmap_put,1,internal BPF linkage,True,dependency not compiled,free_vfsmnt
+fs/*.c,mnt_ns_loop,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,check_for_nsfs_mounts
+fs/*.c,mnt_ns_release,1,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,mnt_ns_release_rcu
+fs/*.c,mnt_ns_release_rcu,1,internal BPF linkage,True,dependency not compiled,free_mnt_ns
+fs/*.c,mntput_no_expire_slowpath,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,mntput_no_expire
+fs/*.c,mount_capable,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,vfs_cmd_create
+fs/*.c,move_expired_inodes,1,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',queue_io
+fs/*.c,no_open,1,internal BPF linkage,True,admitted,inode_init_always_gfp
+fs/*.c,noop_llseek,1,internal BPF linkage,True,admitted,init_special_inode
+fs/*.c,nullfs_fs_get_tree,1,internal BPF linkage,True,dependency not compiled,nullfs_init_fs_context
+fs/*.c,page_put_link,1,internal BPF linkage,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,__page_get_link
+fs/*.c,path_from_stashed,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,pidfs_fh_to_dentry
+fs/*.c,path_init,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,path_lookupat
+fs/*.c,pidfd_poll,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,pidfd_pid
+fs/*.c,pidfs_register_pid,1,internal BPF linkage,True,btf_prototype: arg## fixed memory cannot erase typed write authority,pidfs_stash_dentry
+fs/*.c,pidfs_setattr,1,internal BPF linkage,True,admitted,pidfs_init_inode
+fs/*.c,pipe_lock,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,splice_from_pipe
+fs/*.c,pollwake,1,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),__pollwait
+fs/*.c,propagate_mount_unlock,1,internal BPF linkage,True,dependency not compiled,umount_tree
+fs/*.c,pseudo_fs_free,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,init_pseudo
+fs/*.c,put_files_struct,1,internal BPF linkage,True,dependency not compiled,exit_files
+fs/*.c,put_mnt_ns,1,internal BPF linkage,True,dependency not compiled,mntns_put
+fs/*.c,putname,1,internal BPF linkage,True,other: pointer store: destination is not writable,dismiss_delayed_filename
+fs/*.c,queue_io,1,internal BPF linkage,True,dependency not compiled,writeback_inodes_wb
+fs/*.c,release_dentry_name_snapshot,1,internal BPF linkage,True,memory_alignment: misaligned access off (#; #)+# size #,take_dentry_name_snapshot
+fs/*.c,remove_arg_zero,1,internal BPF linkage,True,dependency not compiled,load_script
+fs/*.c,rht_unlock.15334,1,internal BPF linkage,True,admitted,pidfs_add_pid
+fs/*.c,sane_fdtable_size,1,internal BPF linkage,True,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",dup_fd
+fs/*.c,scan_positives,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dcache_dir_lseek
+fs/*.c,select_collect_umount,1,internal BPF linkage,True,dependency not compiled,shrink_dcache_tree
+fs/*.c,send_sigio,1,internal BPF linkage,True,dependency not compiled,kill_fasync
+fs/*.c,send_sigio_to_task,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,send_sigio
+fs/*.c,send_sigurg_to_task,1,internal BPF linkage,True,btf_prototype: Caller passes invalid args into func## ('<symbol>'),send_sigurg
+fs/*.c,seq_escape_mem,1,internal BPF linkage,False,codegen: unsupported argument ABI,show_type
+fs/*.c,seq_open,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__seq_open_private
+fs/*.c,seq_path,1,internal BPF linkage,True,dependency not compiled,seq_file_path
+fs/*.c,seq_put_decimal_ll,1,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',pidfd_show_fdinfo
+fs/*.c,seq_put_decimal_ull_width,1,internal BPF linkage,True,pointer_provenance: # invalid mem access 'scalar',seq_put_decimal_ull
+fs/*.c,seq_vprintf,1,internal BPF linkage,True,other: # type=scalar expected=fp,seq_printf
+fs/*.c,setattr_prepare,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,simple_setattr
+fs/*.c,setattr_should_drop_sgid,1,internal BPF linkage,True,ownership: # must be referenced or trusted,chown_common
+fs/*.c,setattr_should_drop_suidgid,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,dentry_needs_remove_privs
+fs/*.c,setxattr_copy,1,internal BPF linkage,True,other: # type=scalar expected=fp,path_setxattrat
+fs/*.c,show_mountinfo,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,mountinfo_open
+fs/*.c,show_vfsmnt,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,mounts_open
+fs/*.c,show_vfsstat,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,mountstats_open
+fs/*.c,simple_empty,1,internal BPF linkage,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",simple_rmdir
+fs/*.c,simple_fsync_noflush,1,internal BPF linkage,True,dependency not compiled,simple_fsync
+fs/*.c,simple_rename_exchange,1,internal BPF linkage,True,dependency not compiled,simple_rename
+fs/*.c,simple_rename_timestamp,1,internal BPF linkage,True,dependency not compiled,simple_rename_exchange
+fs/*.c,simple_xattr_free,1,internal BPF linkage,True,pointer_provenance: Possibly NULL pointer passed to trusted arg0,simple_xattr_rcu_free
+fs/*.c,simple_xattr_get,1,internal BPF linkage,True,dependency not compiled,pidfs_xattr_get
+fs/*.c,simple_xattr_hashfn,1,internal BPF linkage,True,dependency not compiled,simple_xattrs_lazy_alloc
+fs/*.c,simple_xattr_list,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,pidfs_listxattr
+fs/*.c,simple_xattr_rcu_free,1,internal BPF linkage,True,dependency not compiled,simple_xattr_free_rcu
+fs/*.c,simple_xattrs_free,1,internal BPF linkage,True,dependency not compiled,pidfs_free_attr_work
+fs/*.c,single_next,1,internal BPF linkage,True,admitted,single_open
+fs/*.c,single_open,1,internal BPF linkage,True,dependency not compiled,single_open_size
+fs/*.c,stashed_dentry_prune,1,internal BPF linkage,False,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,mnt_ns_from_dentry
+fs/*.c,statfs_by_dentry,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,vfs_statfs
+fs/*.c,step_into_slowpath,1,internal BPF linkage,True,dependency not compiled,handle_lookup_down
+fs/*.c,super_trylock_shared,1,internal BPF linkage,True,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",__writeback_inodes_wb
+fs/*.c,to_shrink_list,1,internal BPF linkage,True,dependency not compiled,d_dispose_if_unused
+fs/*.c,unlock_rename,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,end_renaming
+fs/*.c,user_path_at,1,internal BPF linkage,True,dependency not compiled,__x64_sys_pivot_root
+fs/*.c,vfs_fallocate,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,ioctl_preallocate
+fs/*.c,vfs_get_tree,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,fc_mount
+fs/*.c,vfs_getattr_nosec,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,vfs_statx_path
+fs/*.c,vfs_parse_fs_param,1,internal BPF linkage,False,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,vfs_parse_fs_qstr
+fs/*.c,vfs_removexattr,1,internal BPF linkage,True,dependency not compiled,removexattr
+fs/*.c,vfs_setxattr,1,internal BPF linkage,True,dependency not compiled,do_setxattr
+fs/*.c,wants_mount_setattr,1,internal BPF linkage,False,native-boundary: outside module function lacks a checked native binding,__x64_sys_mount_setattr
+fs/*.c,wb_wakeup,1,internal BPF linkage,True,btf_prototype: native argument pointee must be scalar or a scalar-only struct,__wakeup_flusher_threads_bdi
