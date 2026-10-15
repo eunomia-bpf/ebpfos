@@ -59,3 +59,5 @@ sysfs exposes BTF on the same frozen image; the next attempt reaches a real
 native-import prototype mismatch instead. Both attempts remain in
 `results/v-definition-parameters-20261012/raw.tar.gz`. The shared helper now
 mounts sysfs before loading.
+
+The October15 [NULL-use differential attempt/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) repeats this minimal-guest omission. Mounting sysfs restores discovery of the unchanged image BTF and the original object loads; its subsequent EPERM is the independent terminal-effect execution restriction, not another BTF refusal. Raw: results/v-null-use-poc-20261015/differential-missing-sysfs/.

@@ -132,3 +132,5 @@ channel. The native guest ran four original calls but reported three unexpected
 ordering results and exited 22; the intended hold was not established. The
 compiled guest was not launched. The corrected observer uses its actual channel;
 raw output retains the failed guest separately from the later counterexample.
+
+The October15 [NULL-use PoC/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) admits the actual generic_fillattr object, then BPF_PROG_TEST_RUN returns EPERM before invocation. This image explicitly excludes programs with prog->aux->kop_terminal_effect; an inserted UD2 failure edge sets that property even when the intended input is non-NULL. The separate native boot completes128 cases, but compiled executions remain0. Preserve the operation and refusal; use the permitted component-entry route for a future differential. Raw: results/v-null-use-poc-20261015/differential-bpf-*.gz.

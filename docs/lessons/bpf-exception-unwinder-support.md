@@ -21,3 +21,5 @@ A supported stock exception facility can express nonlocal failure cheaply, but d
 ## Notice it early
 
 Inspect final emitted control flow and test exception paths on the intended configured image. Record load, invocation, unwind and output separately; preserve the rejected original rather than claiming the alternate image executed it.
+
+The October15 [NULL-use PoC/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) repeats this configuration failure: all eight stock bpf_throw candidates reject because the actual c74a822dde65 image uses UNWINDER_GUESS. The compiler reuses the already registered terminal UD2 instruction instead, retaining Linux exception-entry dependencies. That permits scoped admission, not test-run execution; the terminal-effect refusal is recorded separately. Raw: results/v-null-use-poc-20261015/unsupported-stock-exit/.

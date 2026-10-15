@@ -58,3 +58,5 @@ branch explicitly: its earlier normalization fault could be reset before
 original-call error accounting. This observed check gap justifies a fresh
 separate native/compiled pair, all432/864 comparisons and55360 pending records
 passing. Both earlier refusals and completed pairs remain visible.
+
+The October15 [NULL-use scope/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) catches a stronger masking bug: guarding a source call's intentional constant-NULL native argument creates an always-taken trap and makes four bodies appear admitted without preserving their live operations. Those four gains are withdrawn. The generic pass preserves these call/checker conflicts instead; corrected96 paired loads give33 advances,3 admissions and0 scoped losses. Allocator's constant-NULL argument retains its exact original ELF. Raw withdrawn-known-null-traps/ is retained.

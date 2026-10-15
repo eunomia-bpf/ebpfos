@@ -16,6 +16,13 @@ class PipelineRecovery(unittest.TestCase):
                 with patch.object(run,'KERNEL_BUILD',kernel):
                     stage=next(s for s in run.stages(None,None,None) if s[0]=='types')
                     self.assertIn(expected,stage[2].split(','))
+                    self.assertEqual('ebpfos-checked-null-uses' in stage[2].split(','),kernel is not None)
+                    self.assertEqual('null-checks' in stage[1],kernel is not None)
+                    if kernel is not None:
+                        # Units saved for standalone load preparation are types.bc;
+                        # keeping the guard here covers that codegen path too.
+                        self.assertLess(stage[2].index('ebpfos-component-subprograms'),
+                                        stage[2].index('ebpfos-checked-null-uses'))
         frozen=[['types',[],'historical-btf']]
         with patch.object(run,'FROZEN_STAGES',frozen),patch.object(run,'KERNEL_BUILD',Path('/l1')):
             self.assertEqual(run.stages(None,None,None),frozen)

@@ -54,6 +54,7 @@ PLUGINS = [
     ('bounds', 'idioms/coupled_bounds.cpp', 'core analysis passes'),
     ('cttz', 'whole_kernel/lower_cttz.cpp', 'core passes'),
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
+    ('null-checks', 'idioms/checked_null_uses.cpp', 'core analysis passes transformutils'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
     ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
     ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
@@ -513,11 +514,13 @@ def stages(build, source, work):
     from pipeline import optimizer_stages
     early = ['loop-counts', 'sections', 'clamp', 'fences']
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
+    null_checks = ['null-checks'] if KERNEL_BUILD else []
+    checked_uses = 'ebpfos-checked-null-uses,' if KERNEL_BUILD else ''
     return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_UNITS else []) + [
         ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
-        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify'),
+        ('types', ['types', 'abi', 'arg-packets', 'subprograms', 'fences', 'wide-integers', *null_checks], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,'+checked_uses+'verify'),
         ('assembly-requirements', ['assembly'], 'p-x86-require-lowered,verify'),
     ]
 

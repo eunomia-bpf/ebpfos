@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "koperation_emitter.h"
+#include "llvm/Object/ObjectFile.h"
 
 namespace asm_lifter {
+using namespace llvm;
 // These records can change trap dispatch or supply a returning continuation.
 // Their binding is a separate rule; a no-return annotation cannot replace it.
 inline bool terminalTrapObject(const object::ObjectFile &object) {

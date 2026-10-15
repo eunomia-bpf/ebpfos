@@ -1,0 +1,75 @@
+function,id,cohort,baseline,candidate,checks,known_null_call_conflicts,class_disappeared,newly_admitted,lost,before,after
+__set_current_blocked,3154,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+__set_task_blocked,3155,nullable,rejected,unchecked,,,0,0,0,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+calculate_sigpending,3191,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+do_sigaction,3253,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+do_sigaltstack,3255,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+__x64_sys_getppid,3292,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+alloc_pid,3557,nullable,rejected,rejected,18,3,1,0,0,R7 invalid mem access 'mem_or_null',"arg#0 pointer type STRUCT kmem_cache must point to scalar, or struct with scalar"
+find_task_by_pid_ns,3565,nullable,rejected,rejected,1,2,0,0,0,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2
+exec_task_namespaces,3905,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+task_dead_fair,4467,nullable,rejected,admitted,3,0,1,1,0,Possibly NULL pointer passed to trusted arg0,
+dl_server_update_idle,4685,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+rcu_report_qs_rnp,5824,nullable,rejected,rejected,6,0,1,0,0,R6 invalid mem access 'mem_or_null',R1 type=scalar expected=fp
+rcu_qs,5827,nullable,rejected,rejected,2,0,1,0,0,Possibly NULL pointer passed to trusted arg0,R1 must be referenced or trusted
+exit_robust_list,6636,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on user_untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+perf_event_fork,10563,nullable,rejected,rejected,2,1,0,0,0,Possibly NULL pointer passed to trusted arg1,Possibly NULL pointer passed to trusted arg1
+unlock_page,11083,nullable,rejected,rejected,2,0,1,0,0,R6 invalid mem access 'mem_or_null',R1 invalid mem access 'scalar'
+truncate_pagecache,11176,nullable,rejected,rejected,3,0,1,0,0,Possibly NULL pointer passed to trusted arg0,R1 must be referenced or trusted
+shmem_get_unmapped_area,11365,nullable,rejected,rejected,2,0,1,0,0,Possibly NULL pointer passed to trusted arg0,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+memdup_user,11437,nullable,rejected,rejected,1,0,0,0,0,arg#0 nonzero byte count requires a non-NULL buffer,arg#0 nonzero byte count requires a non-NULL buffer
+pcpu_block_refresh_hint,11676,nullable,rejected,rejected,4,0,1,0,0,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first",math between mem pointer and register with unbounded min value is not allowed
+__pte_alloc,11932,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+set_pte_range,11971,nullable,rejected,rejected,9,0,1,0,0,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first",math between mem pointer and register with unbounded min value is not allowed
+mlock_future_ok,12055,nullable,rejected,rejected,8,0,1,0,0,Possibly NULL pointer passed to trusted arg0,R1 must be referenced or trusted
+ksys_mmap_pgoff,12057,nullable,rejected,rejected,3,1,1,0,0,Possibly NULL pointer passed to trusted arg0,R1 must be referenced or trusted
+__tlb_remove_folio_pages_size,12091,nullable,rejected,rejected,7,0,1,0,0,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first",R4 bitwise operator |= on pointer prohibited
+__tlb_gather_mmu,12102,nullable,rejected,rejected,2,0,1,0,0,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",misaligned access off (0x0; 0xffffffffffffffff)+0 size 4
+alloc_new_pud,12121,nullable,rejected,unchecked,,,0,0,0,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+folio_remove_rmap_ptes,12216,nullable,rejected,rejected,9,0,1,0,0,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","arg#0 pointer type STRUCT pglist_data must point to scalar, or struct with scalar"
+commit_merge,12350,nullable,rejected,rejected,17,0,1,0,0,R6 invalid mem access 'mem_or_null',R8 invalid mem access 'scalar'
+vma_link_file,12376,nullable,rejected,rejected,2,0,1,0,0,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",R1 must be referenced or trusted
+unmapped_area_topdown,12388,nullable,rejected,rejected,5,0,1,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first","arg#0 pointer type STRUCT ma_state must point to scalar, or struct with scalar"
+expand_downwards,12389,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+get_free_pages_noprof,12404,nullable,rejected,rejected,0,1,0,0,0,Possibly NULL pointer passed to trusted arg3,Possibly NULL pointer passed to trusted arg3
+kernel_init_pages,12428,nullable,rejected,rejected,2,0,1,0,0,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",math between mem pointer and register with unbounded min value is not allowed
+free_tail_page_prepare,12439,nullable,rejected,rejected,8,0,1,0,0,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",math between mem pointer and register with unbounded min value is not allowed
+__kvmalloc_node_noprof,12597,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+___slab_alloc,12612,nullable,rejected,rejected,13,0,1,0,0,"R5 pointer arithmetic on mem_or_null prohibited, null-check it first",R6 invalid mem access 'scalar'
+__kmalloc_node_track_caller_noprof,12615,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+__kmalloc_noprof,12634,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+__kmalloc_node_noprof,12635,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+kmem_cache_prefill_sheaf,12646,nullable,rejected,rejected,14,0,0,0,0,R7 invalid mem access 'mem_or_null',R6 invalid mem access 'scalar_or_null'
+__x64_sys_close,12798,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+__x64_sys_sendfile64,12855,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg2,WK retired exact scoped inputs
+alloc_file,12873,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg1,WK retired exact scoped inputs
+generic_fillattr,12968,nullable,rejected,admitted,6,0,1,1,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",
+finalize_exec,13011,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+anon_pipe_put_page,13067,nullable,rejected,rejected,4,0,1,0,0,R2 invalid mem access 'mem_or_null',R4 invalid mem access 'scalar'
+__d_rehash,13331,nullable,rejected,rejected,4,0,1,0,0,R7 invalid mem access 'mem_or_null',misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+d_lookup,13348,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+inode_newsize_ok,13502,nullable,rejected,rejected,9,1,0,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",Possibly NULL pointer passed to trusted arg1
+alloc_fd,13532,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+__get_file_rcu,13544,nullable,rejected,rejected,1,0,1,0,0,R7 invalid mem access 'mem_or_null',misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+file_close_fd,13561,nullable,rejected,unchecked,,,0,0,0,"R8 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+do_dup2,13571,nullable,rejected,rejected,22,0,1,0,0,R1 invalid mem access 'mem_or_null',R8 invalid mem access 'scalar'
+ksys_dup3,13574,nullable,rejected,rejected,8,0,1,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",R1 must be referenced or trusted
+f_dupfd,13578,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+get_fs_type,13582,nullable,rejected,rejected,3,0,1,0,0,Possibly NULL pointer passed to trusted arg0,R7 invalid mem access 'scalar'
+mnt_put_write_access,13631,nullable,rejected,rejected,1,0,1,0,0,R7 invalid mem access 'mem_or_null',"invalid access to memory, mem_size=32 off=56 size=8"
+prepend,14186,nullable,rejected,rejected,11,0,1,0,0,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first",value -2147483645 makes mem pointer be out of bounds
+vfs_parse_fs_qstr,14248,nullable,rejected,rejected,6,0,0,0,0,"R1 pointer arithmetic on scalar_or_null prohibited, null-check it first","R1 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+load_elf_phdrs,14411,nullable,rejected,rejected,6,0,1,0,0,Possibly NULL pointer passed to trusted arg0,"arg#0 pointer type STRUCT file must point to scalar, or struct with scalar"
+proc_exe_link,14522,nullable,rejected,rejected,1,0,0,0,0,R7 invalid mem access 'mem_or_null',R7 invalid mem access 'mem_or_null'
+kernfs_refresh_inode,14780,nullable,rejected,rejected,10,0,1,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",pointer store: destination is not writable
+cap_mmap_addr,15054,nullable,rejected,unchecked,,,0,0,0,Possibly NULL pointer passed to trusted arg0,WK retired exact scoped inputs
+disassociate_ctty,17793,nullable,rejected,unchecked,,,0,0,0,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",WK retired exact scoped inputs
+i8042_command,19176,nullable,rejected,admitted,1,0,1,1,0,Possibly NULL pointer passed to trusted arg0,
+__ps2_command,19218,nullable,rejected,rejected,9,0,1,0,0,R8 invalid mem access 'mem_or_null',R1 type=scalar expected=fp
+rcu_gp_kthread_wake,5801,walk-regression,rejected,rejected,1,0,0,0,0,"arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar","arg#0 pointer type STRUCT swait_queue_head must point to scalar, or struct with scalar"
+truncate_inode_pages_final,11182,admitted-control,admitted,admitted,1,0,0,0,0,,
+pcpu_next_md_free_region,11663,walk-regression,rejected,rejected,14,0,0,0,0,R0 invalid mem access 'scalar',R0 invalid mem access 'scalar'
+pcpu_next_fit_region,11677,walk-regression,rejected,rejected,14,0,0,0,0,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+terminate_walk,13101,walk-regression,rejected,rejected,7,0,0,0,0,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+legitimize_links,13104,walk-regression,rejected,rejected,4,0,0,0,0,"R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_","R1 type=mem expected=ptr_, trusted_ptr_, rcu_ptr_"
+name_to_int,14684,walk-regression,rejected,rejected,5,0,0,0,0,R3 invalid mem access 'scalar',R3 invalid mem access 'scalar'

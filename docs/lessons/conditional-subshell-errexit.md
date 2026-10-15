@@ -34,3 +34,5 @@ build before tests; corrected guards pass. Raw `results/p-formatted-bindings-202
 retains the failure and corrected host controls. No Linux entry ran in that attempt.
 
 The [unified native image report/CSV](../../experiments/p-asm-files/unified-native-20261014.md) publication repeats the dependent-command trap: CSV defaults emit CRLF, `git diff --check` returns2, but the multiline shell continues through commit/push. Raw `results/p-unified-native-20261014/csv-crlf-check.{json,log}.gz` reproduces that committed failure. CSVs now use LF; validation and mutation execute in separate calls with an inspected return. Image, BTF, KVM and37-caller outcomes are unchanged.
+
+The October15 [NULL-check scope/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) records a failed standalone trap-header build followed by preparation with the previous stock-throw plugin. No guest loads that stale arm. The corrected build deletes its owned old binary first and checks subprocess success before dependent preparation. Both attempts remain in results/v-null-use-poc-20261015/stale-object-preparation-after-failed-build/ and the frozen archive.

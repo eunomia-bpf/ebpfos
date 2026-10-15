@@ -1,0 +1,21 @@
+metric,value
+class_size,67
+checked_class,41
+unchecked_class,26
+advanced,33
+admitted,3
+lost,0
+paired_loads,96
+baseline_objects_exact_WK,48
+baseline_verdicts_exact_WK,48
+admitted_controls,1
+repeated_guard_additions,0
+stock_throw_poc_loads,16
+withdrawn_always_trap_loads,96
+initial_ud2_poc_loads,16
+differential_native_cases,128
+differential_compiled_invocations,0
+differential_blocker,EPERM: prog->aux->kop_terminal_effect excludes BPF_PROG_TEST_RUN
+new_koperations,0
+kernel_changes,0
+whole_image_runs,0
