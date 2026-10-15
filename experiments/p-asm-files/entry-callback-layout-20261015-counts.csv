@@ -1,0 +1,2 @@
+rule,selected,prepared_before,prepared_after,advanced,newly_admitted,lost,active_in_this_check,host_controls
+callback prototype layout,111,87,110,23,0,0,0,12

@@ -805,3 +805,15 @@ One real import advances; admission and whole-module execution remain pending.
 The retained KVM family compares8,192 complete result/store pairs, including
 5,461 aliased-global cases. Old prepared source cannot recreate erased witnesses;
 rebuild capture and preparation together. Raw: results/p-constant-packet-20261015/.
+
+## Callback-valued fields at native entry preparation, October15
+
+The [L1 callback-layout repair/CSVs](../../experiments/p-asm-files/entry-callback-layout-20261015.md)
+finds the cold record comparator rejecting matching function-pointer fields
+because FUNC_PROTO had no case. Compare return type, arity and each parameter
+with the existing recursive qualifier/layout rules. Twelve actual-comparator
+host controls preserve incompatible signatures; paired KVM preparation moves
+87→110 of111 with23 advances/0 losses. The scalar/array mismatch remains.
+No source entry executes and no hot-path check is added. The first image used
+a live VAR-alias transform and rejected before this boundary; its numeric IDs
+were unchanged. Freeze the metadata tools too. Raw: results/p-entry-callbacks-20261015/.

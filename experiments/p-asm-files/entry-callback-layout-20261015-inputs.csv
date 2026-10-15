@@ -1,0 +1,11 @@
+role,path,sha256
+linked_object,/workspaces/repository/.build/rt-scheduler-switch-20261015-05/entry-component/component.o,799d64bbf8a3188325fd2769d0ffa839dff9f6b53be63f4efc4c8ff914c04bf5
+field_authority,/workspaces/repository/.build/rt-scheduler-switch-20261015-05/entry-component/fields.tsv,4a8de5576a77e9400835889e98e2396b6d7c627ea466b44b63c7e60837b95867
+candidate_set,/workspaces/repository/.build/rt-scheduler-switch-20261015-05/entry-component/entries.json,c881273cebab0ba434b92859d7ebf176ac27607d4ea195157434f0ca21883635
+manager,/workspaces/repository/.build/rt-scheduler-switch-20261015-05/function_entries.bpf.o,e1071b9356b82d604fbd780385fa034654338301921d60ad0ae5ebe9a35caeb5
+before_image,/workspaces/repository/.build/rt-scheduler-switch-20261015-05/switch-image-03/arch/x86/boot/bzImage,e45dc6e9efbc219b5afebaa2833529ceecb3cbd7ad03b4b257ddfdc0fbc57397
+after_image,/workspaces/repository/.build/p-entry-callbacks-20261015/image-controlled/arch/x86/boot/bzImage,b9ba9ecd07741973925fb246e171e46b6e3fcb3e6a83a666d002679be8caa31c
+after_elf,/workspaces/repository/.build/p-entry-callbacks-20261015/image-controlled/vmlinux,2555c1cb1808f9b171900ea7a3c5cb70d7a4d0b466e3a135a2cacaf2b337c562
+controller,/tmp/p-entry-callbacks-20261015/preflight,ceb8f3a056365a7182858ace9de203044d8dd5e3dff3f7a150fcad0b046325e1
+pahole,/workspaces/repository/.build/p-entry-callbacks-20261015/pahole-build/pahole,d0ee6a9628dcbc753212f59d02c8424cbc251f64573ab06448eae3d45a15f7d4
+kernel_source,/workspaces/repository/kernel/kernel/ebpfos/function_entries.c,cea6aacae3863baf4b6fe02031798195044c8f7fe38a271fedc6ded87268910f
