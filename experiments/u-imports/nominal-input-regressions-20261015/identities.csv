@@ -1,0 +1,8 @@
+role,path,sha256,bytes
+measured image ELF,.build/p-native-binding-bulk-20261014/common-catalog/early-ready/vmlinux,3dd723a0fc83bb5561ceb1c4a461208c296ef89c0e4875da2f19198752d0a426,72055376
+measured image boot,.build/p-native-binding-bulk-20261014/common-catalog/early-ready/arch/x86/boot/bzImage,9e5b95be82c80dc6bbd92436404b936df0c78ce7fd054931af6f018d678516ad,3367936
+baseline driver,.build/u-storage-aliases-20261015/entry-regressions/driver-before,4bc5334df842b5da1a5ebe92cfeb14cc13e18318767ce145b570b153a3a7ae27,2563552
+candidate driver,.build/u-storage-aliases-20261015/entry-regressions/driver-after,3545cb4080cc8d24fcaffdf4501b7d7e250ebf85ac322fd7d08d959030cb24a3,2563552
+exact WK driver,.build/u-storage-aliases-20261015/entry-regressions/baseline-driver,7a402f4f1e135c5bd573776e20a3e1aa2d11bdf5ebd727dc32e6124b58a0a067,2162584
+exact WK typed linker,.build/u-storage-aliases-20261015/entry-regressions/baseline-linker,b4bbdc8c157f6d350fa1a5ebabeb5177439ef25a7848349acc998cbdb590d00e,2009888
+loader,.build/u-storage-aliases-20261015/entry-regressions/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07,3614512

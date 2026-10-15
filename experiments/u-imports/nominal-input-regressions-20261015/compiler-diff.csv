@@ -1,0 +1,2 @@
+path,before_sha256,after_sha256
+tools/componentizer/whole_kernel/batch_driver.cpp,5fe7678a1516cc8549d88d578b19498700138900740c01dc43e27ff97680c892,c667fbd23da58a97207c96e721eb68eeabbbc6041181e39812aca75d8170d28f

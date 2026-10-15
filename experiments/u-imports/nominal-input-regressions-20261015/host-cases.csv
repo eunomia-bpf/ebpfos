@@ -1,0 +1,6 @@
+case,caller_changed,original_body_equal,executed
+complete,False,True,False
+mixed,True,True,False
+enclosing-mixed,False,True,False
+wrong-complete,False,True,False
+wrong-mixed,False,True,False

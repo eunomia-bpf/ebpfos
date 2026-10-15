@@ -306,9 +306,13 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
       }
       return ebpfos::ContainerArgument{pointer,record,0};
     };
-    if(image.image.data && ebpfos::hasContainerArgumentContracts(image.image))
+    if(image.image.data)
       for(Argument &argument:root->args()) {
         auto view=ebpfos::containerArgument(argument);
+        // A nominal record uses the stock typed-pointer argument contract.
+        // Only an enclosing view needs the optional offset vocabulary; its
+        // absence must not withhold existing native object producers.
+        if(view && !ebpfos::hasContainerArgumentContracts(image.image))continue;
         // A plain typed formal has the same stock producer as an enclosing
         // view at offset zero. Its emitted contract and complete matching
         // layout remain obligations; no map becomes a kernel object.
