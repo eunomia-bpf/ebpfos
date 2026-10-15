@@ -70,7 +70,7 @@ Keeping everything expanded eases inspection but consumes capacity. Per-run cano
 
 ## Decision and rule location
 
-[Implementation disk policy](../implementation.md) owns no-copy/compression; The current operator instruction supersedes the historical two-raw-run window: retain consumed compressed cache/replay/comparison inputs after publication.
+[Implementation disk policy](../implementation.md) owns no-copy/compression; The October 15 operator instruction supersedes the historical two-raw-run window: after analysis and CSV push, retire published raw outputs and build scratch; keep inputs read by active runs.
 
 ## Notice it early
 
@@ -460,3 +460,10 @@ The [scheduler state-update prototype](../../experiments/proto/sched-state-updat
 The [18:03Z WK diagnostic retirement/CSVs](../history/wk-runs/wk-pushed-diagnostic-retirement-20261015T1803Z.md) refuses its initial plan because the persistent collector still holds stdout/stderr descriptors in an old, published diagnostic directory. No file is deleted by that stopped plan. Keep the active log directory and retire only the other five trees after archive/member checks. A completed experiment and old directory name do not establish that a process has released its output files; include ordinary output descriptors in the active-reference check.
 
 The [scheduler CPU-query prototype](../../experiments/proto/sched-cpu-query-cost/analysis.md) hits the active-consumer retirement trap again: RT's borrowed derived component/libbpf/native-image paths disappear during setup. Read back only the required derived members from its verified compressed archive; expose the original native image through an anonymous memory descriptor instead of a disk copy. Do not resolve that descriptor path to the kernel's synthetic deleted memfd name: the linker must open the live /proc/<owner>/fd/<n> spelling while its owner remains alive. Freeze the previously executed linker after the live helper changes, preserve both failed link attempts, and retain every original executable prefix/BTF byte in the final diagnostic. Final normal KVM admissions and source comparisons pass; no canonical input is copied or borrowed tree deleted. Own scratch is compressed/member-checked and retired only after pushed analysis/CSVs.
+
+
+P’s [October15 retirement receipt](../../experiments/p-asm-files/pointer-record-abi-20261015-retirement.csv)
+removes4,041,428,992 allocated bytes from766 paths after resolving raw citations
+and linked CSVs at pushed commit0a925fa2c. Open files and WK image symlinks retain
+their inputs. P’s active ABI diagnostic child remains; compressing the already
+compressed historical results again would not provide this space recovery.
