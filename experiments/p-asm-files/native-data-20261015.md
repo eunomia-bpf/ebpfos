@@ -13,3 +13,5 @@ KVM registers5,635 IDs, all return0. All previous full FUNC graphs and26,122 all
 WK image `.build/p-native-binding-bulk-20261014/native-data/image`, bzImage SHA256 `7141de957149affb54a1071848ef1160e231fe0b7cd0c900c186593b18fa3e28`; existing `native-field-projections-20261015.def`. New caller pass reads image BTF automatically. SC keeps code-value/indirect bindings; V/U keep caller/storage contracts.
 
 Compressed raw: `results/p-native-data-20261015/`, including withdrawn sidecar attempts, missing snapshot/header attempts, initial FENTRY codegen failure and the load harness’s misnamed result file (guest complete; loader JSON/verifier succeed). Family execution covers C linkage; original caller admission remains WK’s measurement.
+
+After push, retired 226 MiB of build intermediates; image inputs and complete machine object remain unchanged. Raw retained.

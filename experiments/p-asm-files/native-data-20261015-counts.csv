@@ -30,3 +30,8 @@ ranking_source,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-resul
 raw,results/p-native-data-20261015/
 published_main_plugin_build,0
 published_main_plugin_sha256,38f1d5cf2148cc33f8e96a92a09c6c8762f6c8d4bacdcf8f32c9c4c1c502cbab
+build_bytes_before,436481008
+build_bytes_after,199257292
+build_bytes_retired,237223716
+files_retired,44
+raw_deleted,False
