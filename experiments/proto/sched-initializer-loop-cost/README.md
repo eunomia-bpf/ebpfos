@@ -51,3 +51,6 @@ with one journal and BusyBox rollback. This diagnostic adds zero real entries.
 Historical controlled timings cover107/137 names;30 remain untimed, and132
 are not retimed here. None of these five was observed by RT's workload.
 Raw: `results/proto-sched-initializer-loop-cost-20261015-01/`.
+
+Finished raw output was removed after the measurement commit was pushed;
+[retirement record](cleanup.md) retains the path, byte count and reader check.

@@ -71,3 +71,6 @@ Coverage is now107 historically timed names in137,30 untimed/132 not retimed
 here. The new set adds further accounting/locking/task bodies. Returning
 accounting and native-lock paths are useful next fixtures; the three always
 trapping functions should not receive invented returning-call timings.
+
+Finished raw output was removed after the measurement commit was pushed;
+[retirement record](cleanup.md) retains the path, byte count and reader check.

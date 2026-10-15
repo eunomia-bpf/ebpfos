@@ -1,0 +1,2 @@
+path,analysis_commit,allocated_bytes,logical_bytes,regular_files,active_readers,canonical_inputs_removed,owned_build_trees_remaining
+results/proto-sched-initializer-loop-cost-20261015-01,d4d300b4a785c21dc3f7d6bc6db6d626fd95e3eb,1706225664,1721266081,987,0,0,0

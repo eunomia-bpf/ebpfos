@@ -133,3 +133,6 @@ initial host negative-control binary had a duplicate-main compile failure,
 fixed before tests; its first host log was overwritten by the rebuild. An
 early report invocation raced the context receipt, then read the completed
 receipt. Neither is a verifier/runtime failure or receives execution credit.
+
+Finished raw output was removed after the measurement commit was pushed;
+[retirement record](cleanup.md) retains the path, byte count and reader check.
