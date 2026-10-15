@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-cpu-query-cost-20261015-01/work-retained.tar.gz,188,20,1007372824,456408077,f339fe63a7a3f4ac4b46cbfdc2f2378b233b5f1a57fa64989c6eefdb52ca23e7,1,1

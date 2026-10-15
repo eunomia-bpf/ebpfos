@@ -116,3 +116,6 @@ Replay `run.py --out <raw> --stage build`, `image.py --out <raw>`, then stages
 `variants`, `native`, `compiled`, `clean`, `packet`, `paired`; run `context.py`,
 `report.py`, `audit.py`, `details.py` with the same `--out`, reports first.
 C++ implements transformations; Python only orchestrates and extracts.
+
+
+Retained artifacts: `results/proto-sched-cpu-query-cost-20261015-01/work-retained.tar.gz` preserves 188 regular files and 20 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore this work tree from its archive before reusing the diagnostic image; rebuild from current matching RT inputs when needed.
