@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-priority-callback-groups-20261015-01/work-retained.tar.gz,130,0,726216165,400591235,cc81739ad6e26a351c1e7bcf77a817fbd311f41ab7633aaf82fb9b99dfe56a2e,1,1

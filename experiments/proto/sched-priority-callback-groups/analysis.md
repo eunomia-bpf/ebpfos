@@ -171,3 +171,6 @@ Reproduce with `run.py --out results/NEW --stage build`, then stages `context`,
 and `audit.py --out results/NEW`. The original derived-artifact archive and P's
 matching image must still be available. Guest output, logs, code and compiler
 commands are compressed under the cited run.
+
+
+Retained artifacts: `results/proto-sched-priority-callback-groups-20261015-01/work-retained.tar.gz` preserves 130 regular files and 0 symbolic links. Every regular-file hash and symbolic-link target was read back before removing only the owned prototype scratch after its analysis and data extracts were pushed. [Retention sizes/hash](retention.csv). Compressed guest output, verifier logs, extracts and receipts remain. Borrowed RT/canonical inputs were not removed. Restore this work tree from its archive before reusing the diagnostic image; rebuild from current matching RT inputs when needed.
