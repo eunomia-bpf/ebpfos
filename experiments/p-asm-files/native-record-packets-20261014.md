@@ -11,3 +11,5 @@ The intermediate native C export permits16 parameters; only the final five-slot 
 WK image: `.build/p-native-binding-bulk-20261014/record-packets/image`; `native-record-packets-20261014.def`. V keeps caller/pointee typing; SC keeps code-value/indirect closure. No separate full run.
 
 Compressed raw: `results/p-native-record-packets-20261014/`. Adjacent [callers](native-record-packets-20261014-callers.csv), [interfaces](native-record-packets-20261014-interfaces.csv), [prototypes](native-record-packets-20261014-prototypes.csv), [counts](native-record-packets-20261014-counts.csv), [registrations](native-record-packets-20261014-registrations.csv).
+
+After push, retired 340 MiB of build intermediates; image inputs and complete machine object remain unchanged. Raw retained.
