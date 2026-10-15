@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import struct
 from pathlib import Path
 import subprocess
@@ -147,6 +148,46 @@ def main():
         definition=next(line for line in early_ir.splitlines()
             if line.startswith('define ') and '@'+n+'(' in line)
         assert 'ebpfos.typed.object' not in definition,n
+    # A nominal writer imposes an independently checked caller interface.
+    # Its indexed offsets, loaded pointers and allocation results still have
+    # to pass body verification; they cannot force this interface into bytes.
+    writers = r'''typedef unsigned long word;
+struct node { struct node *next; word value; };
+struct leaf { word value; };
+extern struct node *allocate_node(void);
+extern void observe_node(struct node *);
+void indexed_writer(struct node *p,unsigned index,word value) { p[index].value=value; }
+struct node *returning_writer(struct node *p,word value) { p->value=value; return p->next; }
+void loaded_indexed_writer(struct node *p,unsigned index,word value) { p->next[index].value=value; }
+void allocated_writer(struct node *p,word value) {
+ struct node *other=allocate_node(); observe_node(other); p->value=value;
+}
+word allocated_reader(const struct node *p) {
+ struct node *other=allocate_node(); observe_node(other); return p->value;
+}
+void scalar_indexed_writer(struct leaf *p,unsigned index,word value) { p[index].value=value; }
+'''
+    (a.out/'writer-native.c').write_text(writers)
+    run('writer-native',['clang-18','-O2','-g','-target','bpf','-c',
+        a.out/'writer-native.c','-o',a.out/'writer-native.o'])
+    _,writer_tags,writer_before,writer_after=lower('writer-inputs',writers,a.out/'writer-native.o')
+    for name in ('indexed_writer','loaded_indexed_writer','allocated_writer','returning_writer'):
+        assert (name,'arg:trusted',0) in writer_tags,name
+        def expanded(text):
+            groups=dict(re.findall(r'^attributes #(\d+) = (.*)$',text,re.M))
+            return [re.sub(r'#(\d+)',lambda m:groups[m[1]],line)
+                    for line in body(text,name)]
+        assert expanded(writer_before)==expanded(writer_after),name
+    for name in ('allocated_reader','scalar_indexed_writer'):
+        definition=next(line for line in writer_after.splitlines()
+            if line.startswith('define ') and '@'+name+'(' in line)
+        assert 'ebpfos.typed.object' not in definition,name
+    # Scalar-only buffers and mismatching source layouts retain their previous
+    # contracts, even when the use walk sees an indexed write.
+    mismatch=writers.replace('word value;', 'unsigned value; unsigned padding;')
+    _,bad_writer_tags,_,_=lower('writer-layout-mismatch',mismatch,a.out/'writer-native.o')
+    for name in ('indexed_writer','loaded_indexed_writer','allocated_writer','returning_writer'):
+        assert (name,'arg:trusted',0) not in bad_writer_tags,name
     second=json.loads(run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify',a.out/'positive.typed.bc','-o',a.out/'repeat.bc'],{**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}))
     assert second['typed_object_parameters']==0,second
     assert (a.out/'positive.typed.bc').read_bytes()==(a.out/'repeat.bc').read_bytes()
@@ -193,7 +234,7 @@ def main():
         definition=next(line for line in packed.splitlines() if line.startswith('define ') and '@unused_wide(' in line)
         assert definition.count('ptr ')==1 and definition.count(',')==4,definition
         assert 'ebpfos.source.value-abi' in definition,definition
-    print(json.dumps(dict(controls=27,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
+    print(json.dumps(dict(controls=37,typed_parameters=result['typed_object_parameters'],source_bodies_unchanged=13,
                          unused_inputs_untagged=True,wide_packet_checked=bool(a.packet_plugin))))
 
 if __name__=='__main__':main()

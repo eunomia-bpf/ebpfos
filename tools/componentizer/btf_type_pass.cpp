@@ -1223,6 +1223,39 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
   return true;
 }
 
+// This classifies an incoming interface requirement, not the validity of its
+// body. Preserve a matching native record writer even when an indexed use
+// cannot close the offset walk above. Pointer loads are followed as pointers;
+// integer decoding and unrelated call results supply no object identity here.
+// The verifier still checks every bound, loaded pointer, store and lifetime.
+static bool writesThroughObject(Argument &argument) {
+  SmallVector<Value *,16> pending{&argument};SmallPtrSet<Value *,32> seen;
+  while(!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(store->getPointerOperand()==value)return true;
+      } else if(auto *exchange=dyn_cast<AtomicCmpXchgInst>(user)) {
+        if(exchange->getPointerOperand()==value)return true;
+      } else if(auto *update=dyn_cast<AtomicRMWInst>(user)) {
+        if(update->getPointerOperand()==value)return true;
+      } else if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
+        if(memory->getRawDest()==value)return true;
+      } else if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+        if(gep->getPointerOperand()==value && !gep->getPointerAddressSpace())pending.push_back(gep);
+      } else if(auto *load=dyn_cast<LoadInst>(user)) {
+        if(load->getPointerOperand()==value && load->getType()->isPointerTy() &&
+            !load->getType()->getPointerAddressSpace())pending.push_back(load);
+      } else if(auto *step=dyn_cast<Instruction>(user)) {
+        if(step->getType()->isPointerTy() && !step->getType()->getPointerAddressSpace() &&
+            (isa<BitCastInst>(step) || isa<FreezeInst>(step) ||
+             isa<PHINode>(step) || isa<SelectInst>(step)))pending.push_back(step);
+      }
+    }
+  }
+  return false;
+}
+
 // Read-only kernel object arguments use existing untrusted BTF contracts,
 // including functions that write through other arguments or global storage.
 // A value published into a typed pointer slot instead requires the checked
@@ -1241,15 +1274,18 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
   for (Function &function:module) {
     auto *scope=function.getSubprogram();
     auto *proto=prototype(types,function);
-    // Ordinary BPF globals still return scalar registers. Pointer exports and
-    // pointer-producing calls need their own verified producer contracts.
+    // Ordinary BPF globals still need scalar return registers. A native
+    // writer's input requirement does not prove or change its return ABI;
+    // the verifier independently checks the actual result.
     auto *result=function.getReturnType();
+    bool scalarResult=result->isVoidTy() ||
+        (result->isIntegerTy() && result->getIntegerBitWidth()<=64);
     if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
-        !(result->isVoidTy() || (result->isIntegerTy() && result->getIntegerBitWidth()<=64)) ||
+        (!scalarResult && (!result->isPointerTy() || result->getPointerAddressSpace())) ||
         !scope->getType() || (proto && !matches(types,function,proto)))continue;
-    if (any_of(instructions(function),[](Instruction &value) {
+    bool pointerCalls=any_of(instructions(function),[](Instruction &value) {
           return isa<CallBase>(value) && value.getType()->isPointerTy();
-        }))continue;
+        });
     auto signature=scope->getType()->getTypeArray();
     if (signature.size()!=function.arg_size()+1)continue;
     SmallVector<Metadata *,8> retained;
@@ -1280,11 +1316,18 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
       bool publication=false,writer=false;
       if (!argument->getType()->isPointerTy() || argument->getType()->getPointerAddressSpace() ||
           argument->hasByValAttr() || variable->getType()!=source || !record ||
-          !btf_is_struct(record) || !record->size || types.image.name(target).empty() ||
-          !objectParameterUses(types,*argument,id,source,publication,writer) ||
+          !btf_is_struct(record) || !record->size || types.image.name(target).empty()) {
+        retained.push_back(node);continue;
+      }
+      bool nativeWriter=proto && ebpfos::native_set::nativeStorageHasPointer(types,target) &&
+          objectParameterLayout(types,id,source) && writesThroughObject(*argument);
+      bool closed=scalarResult && !pointerCalls && objectParameterUses(types,*argument,id,source,publication,writer);
+      if((!closed && !nativeWriter) ||
           (writer && (!proto || !ebpfos::native_set::nativeStorageHasPointer(types,target)))) {
         retained.push_back(node);continue;
       }
+      if(!closed)publication=false;
+      writer |= nativeWriter;
       // The stock resolver requires an unambiguous kernel record name.
       std::string wanted=types.image.name(target);
       if (names[StringRef(wanted).split("___").first.str()]!=1) {retained.push_back(node);continue;}

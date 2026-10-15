@@ -121,3 +121,7 @@ Both final guests match144 requests/432 direct calls/eight held-call switches,
 with full owned-state reconstruction. The three-row readback and rejected
 object/log remain compressed. Source layout BTF and execution descriptor BTF
 have different roles even when the underlying C records agree.
+
+## Prepared IR already contains encoded IDs, October15
+
+The [indexed writer comparison/CSVs](../../experiments/v-verifier/INDEXED-NOMINAL-WRITERS-20261015.md) first reused WK prepared IR with U's storage image. Even after binding/lowering ran again, inherited BPF assembly retained old numeric IDs; account_user_time stopped at unregistered33148. Fresh extraction of only the71 selected canonical functions and binding against the actual image restores the intended operations and four retained admissions. Saved132-load guest1 is diagnostic; final126-load guest3 supplies the landed candidate's comparison. Neither bytecode patching nor a new identity gate repairs a source-stage mismatch.
