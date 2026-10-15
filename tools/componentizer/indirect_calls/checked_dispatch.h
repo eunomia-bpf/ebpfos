@@ -7,6 +7,8 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "checked_dispatch_abi.h"
+#include "../plan/asm_terminal_trap.h"
+#include "../plan/koperation_binding.h"
 
 namespace ebpfos {
 // One native entry per source prototype, not per possible target. The entry
@@ -326,10 +328,12 @@ struct CheckedDispatch {
   // Call only after the native image has registered this exact typed entry.
   // No declaration is silently accepted as registration, and source argument
   // values, ABI extensions, evaluation order and volatile loads stay intact.
-  static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr) {
+  static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr,unsigned terminal=0) {
     bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
     auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical,status);
-    if(status && (!abort || !abort->isDeclaration() || abort->getSection()!=".ksyms" ||
+    if(terminal && (abort || !old.getModule()->getNamedMetadata("ebpfos.koperation.bindings") ||
+        koperation_data::descriptorId(*old.getModule(),"ud2_terminal")!=terminal))return nullptr;
+    if(status && !terminal && (!abort || !abort->isDeclaration() || abort->getSection()!=".ksyms" ||
        abort->getName()!="bpf_throw" || abort->getCallingConv()!=CallingConv::C || abort->getAddressSpace() ||
        abort->getFunctionType()!=FunctionType::get(
          Type::getVoidTy(old.getContext()),{Type::getInt64Ty(old.getContext())},false)))return nullptr;
@@ -374,15 +378,23 @@ struct CheckedDispatch {
       // The verifier sees the exceptional exit in BPF, including all live
       // references and locks. It may reject that path; do not conceal it in
       // a native trap or call bpf_throw from an unchecked native stack frame.
+      // The existing terminal instruction uses the same verifier exit checks.
       auto *owner=old.getFunction();owner->setMemoryEffects(MemoryEffects::unknown());
-      for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,Attribute::NoSync})owner->removeFnAttr(attr);
+      for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,Attribute::NoSync,Attribute::Speculatable,Attribute::NoReturn})owner->removeFnAttr(attr);
       auto *next=old.getParent()->splitBasicBlock(old.getIterator(),"dispatch.continue");
       auto *previous=call->getParent();previous->getTerminator()->eraseFromParent();
       auto *failure=BasicBlock::Create(old.getContext(),"dispatch.failure",old.getFunction(),next);
       b.SetInsertPoint(previous);
       auto *status=b.CreateLoad(b.getInt64Ty(),statusPointer,"dispatch.status");
       b.CreateCondBr(b.CreateICmpEQ(status,b.getInt64(0)),next,failure);
-      b.SetInsertPoint(failure);b.CreateCall(abort,{b.getInt64(uint64_t(-91))});b.CreateUnreachable();
+      b.SetInsertPoint(failure);
+      if(terminal)asm_lifter::emitTerminalTrap(b,terminal);
+      else b.CreateCall(abort,{b.getInt64(uint64_t(-91))});
+      // Stock exceptions still need a structural BPF epilogue. The verifier
+      // terminates either failure before it, checking live references/locks.
+      auto *result=owner->getReturnType();
+      if(result->isVoidTy())b.CreateRetVoid();
+      else b.CreateRet(Constant::getNullValue(result));
     }
     old.replaceAllUsesWith(call);old.eraseFromParent();return call;
   }

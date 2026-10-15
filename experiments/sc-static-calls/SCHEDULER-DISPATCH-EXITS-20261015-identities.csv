@@ -1,0 +1,20 @@
+kind,path,sha256,detail
+tested_product,tools/componentizer/component_link/exception_paths.h,b0a2db5313030b2595fbe29adc198c9c4a5b285952f252101135fed7c75e2ef5,exact frozen candidate copied to live
+tested_product,tools/componentizer/idioms/checked_null_uses.cpp,8b4dab27f7f17760419f1d6d8331ad628140f71c7634c16a49f12dc4d5f7b866,exact frozen candidate copied to live
+tested_product,tools/componentizer/indirect_calls/checked_dispatch.h,6170827df974286688ca7654e7b44ea69253785e921b1761c039f82c08451eb6,exact frozen candidate copied to live
+tested_product,tools/componentizer/indirect_calls/checked_lower.h,abae91c6fa8193128b5ecb2fd10c6588370798463b93106647e77a3b37d4b350,exact frozen candidate copied to live
+tested_product,tools/componentizer/indirect_calls/checked_value_prototypes.h,ca7ff4a6f55eeddcad41a232349ef21869ed9f81da66dbb486a0de8fc2b9b52b,exact frozen candidate copied to live
+tested_product,tools/componentizer/indirect_calls/test_checked_dispatch.cpp,ea4aff461952310f3021f49efccf5c22e25948a83941d63f1641160d1524eca7,exact frozen candidate copied to live
+tested_product,tools/componentizer/indirect_calls/test_checked_lower_shapes.cpp,8e6221c9f19201f4fd46e13eb21bdf1bd4b1e6ba3900c5ddb14f4d4292eefeea,exact frozen candidate copied to live
+kvm_input,stock.o,b1c5aa271178490eab7568bf604bab1daabe5fcd7ec33127037119257478b9ea,final regenerated object equals exact successful guest input bytes
+kvm_input,class.o,4ecb8c76ead59f74c84737aab2b2ec7b9cea85471f3975e21e17f2760beb532c,final regenerated object equals exact successful guest input bytes
+kvm_input,live.o,2b93aa91dae18d6f099c1607a8621ce5155b197d22426fe0f3336f2399159cfe,final regenerated object equals exact successful guest input bytes
+kvm_input,released.o,2e4d574f1931707d92632ddb2a45e7abd8a43139db4f6bd35ff8b2d43910da41,final regenerated object equals exact successful guest input bytes
+borrowed_input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,"borrowed in place, not copied into evidence; bytes=140173176"
+borrowed_input,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,"borrowed in place, not copied into evidence; bytes=2573062"
+borrowed_input,.build/p-native-binding-bulk-20261014/common-context/image/vmlinux,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941,"borrowed in place, not copied into evidence; bytes=72065664"
+borrowed_input,.build/p-native-binding-bulk-20261014/common-context/image/arch/x86/boot/bzImage,0f682802abb43148f2c4985c558b5670ad5d4bef002b8860f415f1b31ee833a2,"borrowed in place, not copied into evidence; bytes=3367936"
+borrowed_input,experiments/p-asm-files/native-common-catalog-20261015.def,fa0f3fc8a6a151ec552ca74ff5079a635c79690f98ca40c3c75cc0ade8d53eca,"borrowed in place, not copied into evidence; bytes=500467"
+guest_btf,/sys/kernel/btf/vmlinux,4160a29fbc283a1b76f4c7ce1db19231b5d8c4a43118370b4990f1838a301509,"Linux 7.1.8 #6; common-context KVM image; 4 CPUs, 1 GiB"
+source_snapshot,HEAD,,4e91120c34c2d0777193261166fc1e05bcbba6c5; LLVM/Clang 18.1.3; original snapshot versus frozen candidate
+evidence_archive,results/sc-dispatch-exits-20261015/evidence.tar.gz,9b9f144eb09450df9a49e7a66e84d49b29da421bf6c0062d8993a9eff63c1d5a,bytes=51690268; no canonical inputs or symlinks

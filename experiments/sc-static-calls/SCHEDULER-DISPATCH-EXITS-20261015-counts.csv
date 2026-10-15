@@ -1,0 +1,30 @@
+scope,metric,before,after,detail
+scheduler,selected_functions,159,159,lazy scoped reader only; not a whole-image compile/admission batch
+scheduler,source_call_sites,152,152,all source prototype IDs unchanged
+scheduler,actual_image_checked_calls,152,152,actual registered provider and full source/native type contracts required
+scheduler,actual_image_typed_addresses,52,52,all source reference rows byte-identical
+scheduler,lowering_losses,0,0,every old checked call entry retained
+scheduler,stock_exception_paths,152,0,new terminal paths reuse registered UD2 encoding and retain exception-entry dependencies
+scheduler,existing_operation_calls,101,253,includes prior operations; only delta belongs to this step
+scheduler,original_admissions,unmeasured,unmeasured,WK exclusively owns original compilation/admission and closure acceptance
+source_class,selected_functions,1006,1006,lazy scoped reader only; not a whole-image compile/admission batch
+source_class,source_call_sites,1421,1421,all source prototype IDs unchanged
+source_class,actual_image_checked_calls,178,182,actual registered provider and full source/native type contracts required
+source_class,actual_image_typed_addresses,35,35,all source reference rows byte-identical
+source_class,lowering_losses,0,0,every old checked call entry retained
+source_class,stock_exception_paths,178,0,new terminal paths reuse registered UD2 encoding and retain exception-entry dependencies
+source_class,existing_operation_calls,433,615,includes prior operations; only delta belongs to this step
+source_class,original_admissions,unmeasured,unmeasured,WK exclusively owns original compilation/admission and closure acceptance
+scheduler,failure_path_owners,117,117,117 functions receive 152 checked terminal paths; not 117 new admissions
+source_class,newly_lowered_trace_wrappers,0,4,advanced 4 call sites in 4 trace wrapper functions; admitted unmeasured; lost 0
+all,new_provider_requests,0,0,equivalent registered source graphs reused; no new KOperation or native registration
+host,terminal_shape_controls,,345,"exit-controls.json.gz; diagnostic, not KVM"
+host,stock_status_shape_controls,,301,"stock-shape-controls.json.gz; diagnostic, not KVM"
+host,retained_signature_controls,,19,"signature-controls-final.json.gz; diagnostic, not KVM"
+host,guess_unwinder_null_controls,,16,"null-compat-fixed.json.gz; diagnostic, not KVM"
+host,orc_unwinder_null_controls,,16,"null-orc-compat.json.gz; diagnostic, not KVM"
+host,full_graph_provider_contract_checks,,3,equivalent graph accepted; changed __sz contract and missing prototype refused; unchanged unknown wide/no-op controls
+host,native_result_matches,,704,11 representative shapes x 64 inputs; not KVM execution
+host,status_refusals,,13,invalid target/packet controls; no native trap counted
+KVM_PoC,paired_caller_admissions,0,1,stock -524 versus terminal 0; same checked typed dispatch provider; no original function admission
+KVM_PoC,executions,0,0,load only; UD2 not executed

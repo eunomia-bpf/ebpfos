@@ -7,6 +7,7 @@
 #include "llvm/Object/ObjectFile.h"
 #include "../plan/koperation_binding.h"
 #include "../plan/asm_terminal_trap.h"
+#include "../component_link/exception_paths.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -103,19 +104,7 @@ bool requiredCallArgument(CallBase &call,unsigned index,ebpfos::ImageTypes &type
 // x86 stock exceptions require the native ORC unwinder. BTF registration
 // alone does not establish JIT support. A raw BTF file or another architecture
 // retains the existing terminal exit; no host configuration is guessed.
-bool hasStockExceptionUnwinder(StringRef path) {
-  auto image=object::ObjectFile::createObjectFile(path);
-  if(!image) {consumeError(image.takeError());return false;}
-  if(image->getBinary()->getArch()!=Triple::x86_64)return false;
-  bool unwind=false,ips=false;
-  for(auto section:image->getBinary()->sections()) {
-    auto name=section.getName();
-    if(!name) {consumeError(name.takeError());return false;}
-    unwind |= *name==".orc_unwind" && section.getSize();
-    ips |= *name==".orc_unwind_ip" && section.getSize();
-  }
-  return unwind && ips;
-}
+using component_link::hasStockExceptionUnwinder;
 // The stock exception exit returns an error through the checked BPF entry.
 // Import only the image's actual stock prototype. A local definition or
 // incompatible declaration is never replaced, and absence retains the prior
@@ -158,9 +147,8 @@ unsigned failureExit(Module &module,ebpfos::ImageTypes &types) {
   // synthesize a descriptor or guess an ID on unsupported configurations.
   if (!module.getNamedMetadata("ebpfos.koperation.bindings"))
     report_fatal_error("checked NULL uses require matching-image KOperation bindings");
-  unsigned id=koperation_data::descriptorId(module,"ud2_terminal");
-  auto ids=types.image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
-  if (!id || ids.size()!=1 || ids.front()!=id)
+  unsigned id=component_link::terminalTrapDescriptor(module,types.image);
+  if (!id)
     report_fatal_error("checked NULL uses require the existing terminal UD2 descriptor");
   return id;
 }
@@ -173,18 +161,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
     // address-taken body may be a callback; retain the terminal exit in it
     // and every compiled callee it reaches. LLVM retention roots alone are
     // not callback uses. No function-name list or caller trust is introduced.
-    SmallPtrSet<Function *,16> callbackReachable;
-    SmallVector<Function *,16> pendingCallbacks;
-    for(Function &function:module)
-      if(!function.isDeclaration() && function.hasAddressTaken(nullptr,false,true,true)) {
-        callbackReachable.insert(&function);pendingCallbacks.push_back(&function);
-      }
-    while(!pendingCallbacks.empty())
-      for(Instruction &instruction:instructions(pendingCallbacks.pop_back_val()))
-        if(auto *call=dyn_cast<CallBase>(&instruction))
-          if(auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-              callee && !callee->isDeclaration() && callbackReachable.insert(callee).second)
-            pendingCallbacks.push_back(callee);
+    auto callbackReachable=component_link::exceptionCallbackClosure(module);
     SmallVector<std::pair<Instruction *,Value *>,32> uses;
     for (Function &function:module)for (Instruction &instruction:instructions(function)) {
       Value *pointer=nullptr;
@@ -264,21 +241,7 @@ struct CheckedNullUses : PassInfoMixin<CheckedNullUses> {
       // contracts intact; this changes no verifier resource obligation.
       SmallPtrSet<Function *,16> mayThrow;
       mayThrow.insert(exception);
-      bool changed=true;
-      while(changed) {
-        changed=false;
-        for(Function &function:module)for(Instruction &instruction:instructions(function)) {
-          auto *call=dyn_cast<CallBase>(&instruction);
-          if(!call || !mayThrow.contains(call->getCalledFunction()))continue;
-          call->setMemoryEffects(MemoryEffects::unknown());
-          function.setMemoryEffects(MemoryEffects::unknown());
-          for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,
-              Attribute::NoSync,Attribute::Speculatable}) {
-            call->removeFnAttr(attr);function.removeFnAttr(attr);
-          }
-          changed |= mayThrow.insert(&function).second;
-        }
-      }
+      component_link::invalidateFailureEffects(module,mayThrow);
     }
     if (verifyModule(module,&errs()))report_fatal_error("invalid checked NULL use lowering");
     json::Array functions;

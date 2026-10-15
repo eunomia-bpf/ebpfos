@@ -1,0 +1,5 @@
+arm,object,sha256,load_rc,processed_instructions,budget,executed,reason,raw
+heap-class-loads,stock.o,b1c5aa271178490eab7568bf604bab1daabe5fcd7ec33127037119257478b9ea,-524,15,1000000,0,JIT does not support calling kfunc bpf_throw,results/sc-dispatch-exits-20261015/heap-class-loads/load.0.verifier.gz
+heap-class-loads,class.o,4ecb8c76ead59f74c84737aab2b2ec7b9cea85471f3975e21e17f2760beb532c,0,17,1000000,0,admitted; verifier-visible checked terminal failure,results/sc-dispatch-exits-20261015/heap-class-loads/load.1.verifier.gz
+heap-class-loads,live.o,2b93aa91dae18d6f099c1607a8621ce5155b197d22426fe0f3336f2399159cfe,-22,20,1000000,0,terminal effect would lead to reference leak,results/sc-dispatch-exits-20261015/heap-class-loads/load.2.verifier.gz
+heap-class-loads,released.o,2e4d574f1931707d92632ddb2a45e7abd8a43139db4f6bd35ff8b2d43910da41,0,26,1000000,0,admitted after stock bpf_obj_drop_impl,results/sc-dispatch-exits-20261015/heap-class-loads/load.3.verifier.gz

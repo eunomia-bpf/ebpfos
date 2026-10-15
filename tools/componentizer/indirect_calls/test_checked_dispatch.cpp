@@ -2,6 +2,7 @@
 // A single class PoC: ops tables, callback registration, tracepoint probes,
 // scalar/void/pointer results. Host controls, not stock admission evidence.
 #include "checked_exports.h"
+#include "../component_link/exception_paths.h"
 #include "../native_set/native_boundary_addresses.h"
 #include "../native_set/native_private_symbols.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -18,7 +19,8 @@ static const btf_type *getType(const void *b,unsigned id) {return btf__type_by_i
 static const char *getName(const void *b,unsigned id) {return btf__name_by_offset((const btf *)b,id);}
 int main(int argc,char **argv) {
   if(argc!=4 && argc!=5)return 2;
-  bool status=argc==5 && StringRef(argv[4])=="status";if(argc==5 && !status)return 2;
+  bool terminal=argc==5 && StringRef(argv[4])=="terminal";
+  bool status=terminal || (argc==5 && StringRef(argv[4])=="status");if(argc==5 && !status)return 2;
   auto *b=btf__new_empty();assert(b);assert(!btf__set_pointer_size(b,8));
   int integer=btf__add_int(b,"int",4,BTF_INT_SIGNED),word=btf__add_int(b,"long",8,BTF_INT_SIGNED);
   int byte=btf__add_int(b,"char",1,BTF_INT_SIGNED),bytes=btf__add_ptr(b,byte),opaque=btf__add_ptr(b,0);
@@ -60,6 +62,7 @@ int main(int argc,char **argv) {
   assert(btf__add_func(b,"weak_case",BTF_FUNC_GLOBAL,prototypes[5])>0);
   int flagged=btf__add_func(b,"flagged_case",BTF_FUNC_GLOBAL,prototypes[5]);assert(flagged>0);
   assert(btf__add_decl_tag(b,"bpf_kfunc",flagged,-1)>0);
+  unsigned terminalId=btf__add_func(b,"bpf_ebpfos_kop_ud2_terminal",BTF_FUNC_GLOBAL,proto(0,{}));
   __u32 size=0;const void *data=btf__raw_data(b,&size);assert(data && size);
   {std::ofstream out(argv[1],std::ios::binary);out.write((const char *)data,size);assert(out);}
   ebpfos_checked_types checks{b,getType,getName};unsigned count=0;
@@ -76,6 +79,9 @@ int main(int argc,char **argv) {
   LLVMContext c;Module native("checked-control",c),caller("caller",c);
   native.setTargetTriple("x86_64-pc-linux-gnu");native.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
   caller.setDataLayout(native.getDataLayout());
+  auto *bindings=caller.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
+  auto *binding=MDNode::get(c,{MDString::get(c,"ud2_terminal"),ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(c),terminalId))});
+  bindings->addOperand(binding);
   ebpfos::ImageTypes source(argv[1],native.getDataLayout());
   {
     Module enums("enum-description",c);DIBuilder debug(enums);auto *file=debug.createFile("enum.c","test");
@@ -122,7 +128,14 @@ int main(int argc,char **argv) {
         abort->setCallingConv(CallingConv::C);
       }
       import->addFnAttr(Attribute::NoUnwind);import->setMemoryEffects(MemoryEffects::none());
-      auto *rewritten=ebpfos::CheckedDispatch::replace(*old,*import,abort);require(rewritten);
+      if(terminal) {
+        bindings->clearOperands();
+        require(!ebpfos::CheckedDispatch::replace(*old,*import,nullptr,terminalId));
+        bindings->addOperand(binding);
+        require(!ebpfos::CheckedDispatch::replace(*old,*import,nullptr,terminalId+1));
+        require(!ebpfos::CheckedDispatch::replace(*old,*import,abort,terminalId));
+      }
+      auto *rewritten=ebpfos::CheckedDispatch::replace(*old,*import,terminal ? nullptr : abort,terminal ? terminalId : 0);require(rewritten);
       require(!rewritten->hasFnAttr(Attribute::NoUnwind) && !rewritten->hasFnAttr(Attribute::WillReturn) && !rewritten->doesNotAccessMemory());
       require(!import->hasFnAttribute(Attribute::NoUnwind) && !import->doesNotAccessMemory());
       ebpfos::CheckedDispatchABI layout(physical[i],status);
@@ -150,8 +163,16 @@ int main(int argc,char **argv) {
       } else for(unsigned p=0;p<args.size();++p)require(rewritten->getArgOperand(p)==args[p]);
       if(status) {
         require(!f->hasFnAttribute(Attribute::WillReturn) && !f->hasFnAttribute(Attribute::NoUnwind) && !f->doesNotAccessMemory());
-        unsigned throws=0;for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))throws+=call->getCalledFunction()==abort;
-        require(throws==1);
+        unsigned throws=0,traps=0;
+        for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i)) {
+          throws+=call->getCalledFunction()==abort;
+          if(ebpfos::existingKoperationMetadata(*call,"ebpfos.koperation.func")) {
+            ++traps;auto *operation=dyn_cast<InlineAsm>(call->getCalledOperand());
+            require(operation && operation->getAsmString().find("asm_exc_invalid_op")!=std::string::npos);
+          }
+        }
+        require(throws==unsigned(!terminal));require(traps==unsigned(terminal));
+        for(auto &block:*f)require(!isa<UnreachableInst>(block.getTerminator()));
       }
     }
     require(!dispatch.entry(FunctionType::get(i64,{ptr},false),prototypes[5]));
@@ -168,6 +189,23 @@ int main(int argc,char **argv) {
     raw_fd_ostream negative(std::string(argv[2])+".negative-references.json",error);assert(!error);
     negative<<formatv("{0:2}\n",json::Value(json::Array{json::Object{{"prototype",pointerWrong},
       {"symbol","read_case"},{"result","i64"},{"parameters",json::Array{"ptr","ptr","i64","ptr"}}}}));
+  }
+  {
+    auto *leaf=caller.getFunction("caller0");
+    auto *outer=Function::Create(leaf->getFunctionType(),GlobalValue::ExternalLinkage,"outer",caller);
+    IRBuilder<> builder(BasicBlock::Create(c,"entry",outer));auto *call=builder.CreateCall(leaf,{outer->getArg(0)});builder.CreateRetVoid();
+    for(auto *function:{leaf,outer}) {
+      function->setMemoryEffects(MemoryEffects::none());function->addFnAttr(Attribute::Speculatable);
+      function->addFnAttr(Attribute::NoUnwind);function->addFnAttr(Attribute::WillReturn);
+      function->addParamAttr(0,Attribute::NonNull);
+    }
+    call->setMemoryEffects(MemoryEffects::none());call->addFnAttr(Attribute::NoUnwind);
+    SmallPtrSet<Function *,16> roots;roots.insert(leaf);component_link::invalidateFailureEffects(caller,roots);
+    require(roots.contains(outer));require(!call->doesNotAccessMemory() && !call->hasFnAttr(Attribute::NoUnwind));
+    for(auto *function:{leaf,outer})require(!function->doesNotAccessMemory() &&
+      !function->hasFnAttribute(Attribute::Speculatable) && !function->hasFnAttribute(Attribute::WillReturn) &&
+      !function->hasFnAttribute(Attribute::NoUnwind) && function->hasParamAttribute(0,Attribute::NonNull));
+    outer->eraseFromParent();
   }
   {
     Module catalog("native-originals",c);catalog.setDataLayout(native.getDataLayout());

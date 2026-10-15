@@ -9,6 +9,7 @@ struct CheckedPrototypeValues {
   CheckedDebugPointers debugPointers;
   std::map<Value *,SmallVector<DbgValueInst *,2>> declarations;
   std::map<DIType *,std::set<unsigned>> described;
+  bool completeSignatures=false;
   explicit CheckedPrototypeValues(Analysis &source):source(source),debugPointers(source) {
     for(auto &f:source.m)for(auto &i:instructions(f))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
       if(dbg->getNumVariableLocationOps()==1 && !dbg->isKillLocation() &&
@@ -33,6 +34,15 @@ struct CheckedPrototypeValues {
         unsigned pointee=source.btf.strip(source.btf.type(id)->type);
         if(pointee)result.insert(pointee);
       }
+    }
+    // A call-site C signature can outlive every pointer-to-FUNC_PROTO BTF
+    // record (for example a symbol formerly called only directly). Match the
+    // retained complete signature itself; never guess from register shape.
+    auto *pointer=debugPointers.pointer(debug);
+    auto *signature=pointer ? dyn_cast_or_null<DISubroutineType>(CheckedDebugPointers::unqualified(pointer->getBaseType())) : nullptr;
+    if(completeSignatures && result.empty() && signature)for(unsigned id:source.btf.find(BTF_KIND_FUNC_PROTO,"")) {
+      std::set<std::pair<unsigned,DIType *>> seen;
+      if(types().describes(id,signature,seen,true,true))result.insert(id);
     }
     return described.emplace(debug,std::move(result)).first->second;
   }
@@ -158,7 +168,7 @@ struct CheckedPrototypeValues {
     candidates.insert(fields.begin(),fields.end());
     return true;
   }
-  bool samePrototype(unsigned left,unsigned right) {
+  static bool samePrototype(Analysis &source,unsigned left,unsigned right) {
     auto *a=source.btf.type(left),*b=source.btf.type(right);
     if(!a || !b || !btf_is_func_proto(a) || !btf_is_func_proto(b) || btf_vlen(a)!=btf_vlen(b))return false;
     std::set<std::pair<unsigned,unsigned>> seen;
@@ -170,6 +180,7 @@ struct CheckedPrototypeValues {
     }
     return true;
   }
+  bool samePrototype(unsigned left,unsigned right) {return samePrototype(source,left,right);}
   // Symbol BTF survives lazy body loading. Join its complete source graph
   // directly with every incoming callback graph, without synthesizing debug
   // types or materializing a callee. Unknown edges and cycles prove nothing.
@@ -207,7 +218,7 @@ struct CheckedPrototypeValues {
     for(unsigned id:result)if(!samePrototype(*result.begin(),id))return {};
     return result;
   }
-  unsigned get(CallBase *call) {
+  unsigned resolve(CallBase *call) {
     if(call->isInlineAsm() || call->hasOperandBundles() || call->getFunctionType()->isVarArg())return 0;
     std::set<unsigned> candidates,preferred;
     if(!local(call->getCalledOperand(),call,candidates,preferred))return 0;
@@ -234,5 +245,14 @@ struct CheckedPrototypeValues {
     }
     for(unsigned id:preferred)if(candidates.count(id))return id;
     return selected;
+  }
+  unsigned get(CallBase *call) {
+    // A standalone prototype search is broader than a declared pointer-cell
+    // witness (it can contain several typedef encodings). Keep an existing
+    // complete proof; consult the broader source signatures only for gaps.
+    if(unsigned existing=resolve(call))return existing;
+    completeSignatures=true;described.clear();
+    unsigned result=resolve(call);
+    completeSignatures=false;described.clear();return result;
   }
 };

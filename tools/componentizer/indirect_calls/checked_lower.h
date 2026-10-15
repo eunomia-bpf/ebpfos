@@ -2,6 +2,7 @@
 // Included after Analysis. This pass requires P's matching-image definitions;
 // a prototype never supplies a closed target set or a memory capability.
 #include "checked_requests.h"
+#include "../component_link/exception_paths.h"
 
 // The image registry can retain both an original body and its ABI adapter.
 // Checked dispatch consumes only its own explicit source bindings; choosing
@@ -33,6 +34,9 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     DIBuilder debug(module,true);auto *file=debug.createFile("checked_dispatch","compiler");
     ebpfos::DebugTypes sourceDebug(sourceTypes,debug,file,true),imageDebug(image,debug,file,true);
     CheckedIndirectSites sites(source);auto &calls=sites.calls;auto &references=sites.references;
+    auto callbackReachable=component_link::exceptionCallbackClosure(module);
+    bool unwinder=component_link::hasStockExceptionUnwinder(imagePath);
+    unsigned terminal=component_link::terminalTrapDescriptor(module,image.image);
     // Registration metadata and native FUNC types are validated before any
     // rewrite. The standard native importer will validate them again when it
     // runs after this pass; it owns kfunc argument and result contracts.
@@ -110,6 +114,22 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     auto *integer=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
     auto *referenceSignature=debug.createSubroutineType(debug.getOrCreateTypeArray({integer}));
     unsigned advanced=0,addresses=0;json::Array callRows,referenceRows;
+    SmallPtrSet<Function *,16> failureOwners;
+    std::map<unsigned,std::vector<std::string>> compatibleEntries;
+    auto safeEntries=[&](unsigned prototype)->const std::vector<std::string> & {
+      auto found=compatibleEntries.find(prototype);if(found!=compatibleEntries.end())return found->second;
+      std::vector<std::string> names;std::string exact="__ebpfos_checked_status_p"+std::to_string(prototype);
+      auto original=list.sources.find(exact);
+      if(original!=list.sources.end() && original->second==exact && list.entries.count(exact))names.push_back(exact);
+      for(auto &[sourceName,nativeName]:list.sources) {
+        StringRef suffix=sourceName;unsigned other=0;
+        if(sourceName==exact || sourceName!=nativeName || !list.entries.count(nativeName) ||
+           !suffix.consume_front("__ebpfos_checked_status_p") || suffix.getAsInteger(10,other) ||
+           !CheckedPrototypeValues::samePrototype(source,prototype,other))continue;
+        names.push_back(sourceName);
+      }
+      return compatibleEntries.emplace(prototype,std::move(names)).first->second;
+    };
     for(auto &[use,target,prototype]:references) {
       auto *instruction=dyn_cast<Instruction>(use->getUser());if(!instruction)continue;
       auto row=source.site(instruction);row["prototype"]=prototype;row["symbol"]=target->getName();
@@ -125,9 +145,8 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     for(auto &[old,prototype]:calls) {
       auto row=source.site(old);row["prototype"]=prototype;
       Function *entry=nullptr;
-      auto safeName="__ebpfos_checked_status_p"+std::to_string(prototype);
-      auto safeEntry=list.sources.find(safeName);
-      bool status=safeEntry!=list.sources.end() && safeEntry->second==safeName && list.entries.count(safeName);
+      auto &safeNames=safeEntries(prototype);
+      bool status=!safeNames.empty();
       ebpfos::CheckedDispatchABI layout(old->getFunctionType(),status);
       bool scalarContracts=false;
       auto *sourcePrototype=source.btf.type(prototype);
@@ -139,15 +158,25 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
         sourceDebug.supported=true;
         auto *signature=dyn_cast_or_null<DISubroutineType>(sourceDebug.get(prototype));
         if(signature && sourceDebug.supported) {
-          auto name=status ? safeName : "__ebpfos_checked_p"+std::to_string(prototype);
-          entry=import(name,layout.nativeType(),layout.signature(signature,debug),prototype,&layout);
+          auto *expected=layout.signature(signature,debug);
+          if(status) {
+            // Equivalent source BTF IDs do not require duplicate providers.
+            // Full source graphs/contracts were checked above; every actual
+            // image signature and pointer/packet contract is still imported.
+            for(auto &name:safeNames)
+              if((entry=import(name,layout.nativeType(),expected,prototype,&layout)))break;
+          } else entry=import("__ebpfos_checked_p"+std::to_string(prototype),layout.nativeType(),expected,prototype,&layout);
         }
       }
-      if(entry && ebpfos::CheckedDispatch::replace(*old,*entry,status ? exception() : nullptr)) {
+      auto *owner=old->getFunction();
+      unsigned trap=status && terminal && (!unwinder || callbackReachable.contains(old->getFunction())) ? terminal : 0;
+      if(entry && ebpfos::CheckedDispatch::replace(*old,*entry,status && !trap ? exception() : nullptr,trap)) {
         ++advanced;row["status"]="checked_dispatch";row["entry"]=entry->getName();
+        if(status) {row["failure_exit"]=trap ? "terminal_instruction" : "stock_exception";failureOwners.insert(owner);}
       } else row["status"]="unchanged";
       callRows.push_back(std::move(row));
     }
+    component_link::invalidateFailureEffects(module,failureOwners);
     debug.finalize();
     return json::Object{{"advanced_calls",advanced},{"advanced_addresses",addresses},
       {"calls",std::move(callRows)},{"references",std::move(referenceRows)}};

@@ -34,6 +34,32 @@ int main(int argc,char **argv) {
   auto bytes=[&] {
     std::string bytes;raw_string_ostream out(bytes);WriteBitcodeToFile(module,out);return bytes;
   };
+  {
+    Analysis schema(module,argv[1],false);unsigned prototype=0;
+    for(unsigned id:schema.btf.find(BTF_KIND_FUNC_PROTO,"")) {
+      auto *type=schema.btf.type(id);
+      if(btf_vlen(type) && btf_params(type)[0].type && !schema.btf.storageDeclTags.count(id)) {prototype=id;break;}
+    }
+    if(!prototype)return 1;
+    auto *type=schema.btf.type(prototype);unsigned result=type->type;
+    SmallVector<struct btf_param,8> parameters(btf_params(type),btf_params(type)+btf_vlen(type));
+    SmallVector<std::string,8> names;
+    for(auto parameter:parameters)names.push_back(btf__name_by_offset(schema.btf.data,parameter.name_off));
+    auto clone=[&](bool contract) {
+      int id=btf__add_func_proto(schema.btf.data,result);if(id<1)return unsigned(0);
+      for(unsigned i=0;i<parameters.size();++i) {
+        auto name=contract && !i ? names[i]+"__sz" : names[i];
+        if(btf__add_func_param(schema.btf.data,name.c_str(),parameters[i].type))return unsigned(0);
+      }
+      return unsigned(id);
+    };
+    unsigned plain=clone(false),contract=clone(true);if(!plain || !contract)return 1;
+    std::set<std::pair<unsigned,unsigned>> seen;
+    if(!schema.btf.sameGraph(prototype,contract,seen) ||
+       !CheckedPrototypeValues::samePrototype(schema,prototype,plain) ||
+       CheckedPrototypeValues::samePrototype(schema,prototype,contract) ||
+       CheckedPrototypeValues::samePrototype(schema,prototype,0))return 1;
+  }
   auto before=bytes();ModuleAnalysisManager analyses;RegisteredCheckedIndirectLower automatic;
   unsetenv("EBPFOS_NATIVE_SET");
   if(!automatic.run(module,analyses).areAllPreserved() || bytes()!=before)return 1;
@@ -63,5 +89,5 @@ int main(int argc,char **argv) {
   CheckedIndirectLower pass;auto report=pass.lower(module,argv[1],argv[2],argv[3]);
   if(report.getInteger("advanced_calls")!=0 || report.getInteger("advanced_addresses")!=0 || verifyModule(module,&errs()))return 1;
   for(auto *call:sites)if(call->getCalledOperand()!=call->getFunction()->getArg(0))return 1;
-  outs()<<"unknown_wide_shapes=2 unchanged=2 automatic_noops=5 request_noops=1 byte_identical=1 llvm_valid=1\n";
+  outs()<<"unknown_wide_shapes=2 unchanged=2 automatic_noops=5 request_noops=1 byte_identical=1 llvm_valid=1 equivalent_source_graphs=1 contract_conflicts_refused=1 missing_prototypes_refused=1\n";
 }
