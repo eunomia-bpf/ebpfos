@@ -1,0 +1,2 @@
+function,source_scope,old_native_arguments,new_native_arguments,old_codegen_rc,new_codegen_rc,advanced,admitted,lost_compilations
+__bpf_trace_sched_compute_energy_tp,canonical source; same native importer and existing BPF argument-packet pass; codegen only,6,5,1,0,1,WK pending,0

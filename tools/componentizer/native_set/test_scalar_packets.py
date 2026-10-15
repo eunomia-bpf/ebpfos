@@ -13,6 +13,9 @@ __attribute__((noinline,used)) word packet_original(word seed,struct box *box,
  box->value=flip ? value+0x123456789abcdef0UL : value^0xfedcba9876543210UL;
  return box->value^(seed>>7)^((word)direction<<23);
 }
+__attribute__((noinline,used)) word direct_original(word seed,struct box *box) {
+ return seed^box->value;
+}
 '''
 
 
@@ -47,6 +50,28 @@ def main():
         return result
 
     check('valid', exported=True)
+    # Bulk selection covers physical overflow entries once, including when
+    # several source aliases share them. Already matching entries stay direct.
+    (a.out/'bulk.def').write_text(base+'NATIVE_ALIAS(packet_alias, packet_original)\n'
+                                'NATIVE_FUNCTION(direct_original, direct_original, 0)\n')
+    bulk=json.loads(run('bulk',[a.exporter,a.out/'source.bc',a.out/'bulk.def','--all',
+                               a.out/'bulk.bc',a.out/'bulk-export.def']))
+    assert bulk['exported']==1 and len(bulk['entries'])==1,bulk
+    assert bulk['entries'][0]['function']=='packet_original',bulk
+    run('bulk-direct-unchanged',['llvm-diff-18',a.out/'source.bc',a.out/'bulk.bc','direct_original'])
+    run('bulk-packet-unchanged',['llvm-diff-18',a.out/'source.bc',a.out/'bulk.bc','packet_original'])
+    exported_ir=run('bulk-ir',['llvm-dis-18',a.out/'bulk.bc','-o','-'])
+    assert '__ebpfos_native_packet_direct_original' not in exported_ir
+    (a.out/'bulk-next.def').write_text((a.out/'bulk-export.def').read_text()+
+                                      'NATIVE_FUNCTION(direct_original, direct_original, 0)\n')
+    repeated=json.loads(run('bulk-repeat',[a.exporter,a.out/'bulk.bc',a.out/'bulk-next.def','--all',
+                                          a.out/'bulk-repeat.bc',a.out/'bulk-repeat.def']))
+    assert repeated==dict(exported=0,entries=[]),repeated
+    assert not (a.out/'bulk-repeat.bc').exists()
+    check('static-call-effect', definition=
+          'NATIVE_STATIC_CALL(packet_original, packet_original, key, initial, KF_DESTRUCTIVE)\n',
+          exported=True)
+    assert (a.out/'static-call-effect.def').read_text().strip().endswith('KF_DESTRUCTIVE)')
     first = next(line for line in text.splitlines() if 'call void @llvm.dbg.value(metadata i64 %0,' in line)
     killed = first.replace('metadata i64 %0,', 'metadata !{},', 1)
     check('killed-source-location', ir=text.replace(first, killed, 1))
@@ -103,7 +128,8 @@ int main(void){for(unsigned i=0;i<4096;i++){
     run('host-addressed-build', ['clang-18', '-O2', '-static', a.out/'addressed.bc',
         a.out/'addressed-driver.c', '-o', a.out/'host-addressed'])
     run('host-addressed', [a.out/'host-addressed'])
-    summary = dict(controls=12, host_pairs=12288, original_body_unchanged=True, kvm_claim=False)
+    summary = dict(controls=13, bulk_controls=4, host_pairs=12288,
+                   original_body_unchanged=True, kvm_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2)); print(json.dumps(summary))
 
 

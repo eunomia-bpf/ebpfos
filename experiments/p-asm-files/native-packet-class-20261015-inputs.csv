@@ -1,0 +1,11 @@
+role,path,bytes,sha256
+native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/arch/x86/boot/bzImage,3359744,b2893972db36dc4b745cdcc32abcbaa793c48a6770f3a4061d5883b8db19eeba
+native ELF/BTF,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/vmlinux,71545792,ed05559246d73a54388fc91daef460656a9325456ad6fd5fe7af2aaca2b7d64a
+native IR,/tmp/p-native-packet-class-20261015/native.bc,135002416,5c4f57bed1a7a9c42e1052c3cbe5d33ecd8b7a6a831ec0dfa3b3b348939c238a
+original native IR,/tmp/p-checked-class-20261015/recursive-extended.bc,134896476,2e5c7a4a5044f4214eaf4ddbba96ca224216a33ed7658f4c94a32a5fa3a5878c
+exporter,/tmp/p-native-packet-class-20261015/exporter,118528,19db45c3fd54aea1b5169a62574f804ed41cdaf348fbba3329a89ca470612b58
+native importer,/tmp/p-native-coherent-20261015/abi-frontier/types.so,2060936,ecebd0d77be188326fe94549199bff8fb62b6bc119498ee7c3ac9ee74c9e3757
+root packet pass,/tmp/p-native-packet-class-20261015/scalar-packets.so,477184,b89ad902e7cd63d1c3a85f8c904ba07d543dd63abd792177afc061bec4c8f95a
+bulk selector source,/workspaces/repository/tools/componentizer/native_set/export_scalar_packets.cpp,11933,a70ed8513bd96bae25838fa5d5aa061677d41384c370f3829e51f6dc23d2c118
+family controls,/workspaces/repository/tools/componentizer/native_set/test_scalar_packets.py,9652,1a5b50cb704e49b3a5b1e9c5d7c49954565c242e969f917d27051460d5494a44
+real six-argument BPF representative,/workspaces/repository/experiments/p-asm-files/native-packet-class-20261015.bpf.c,1225,d2020915b7d4cdcdcff2a0cebf27db47dcf378f782271e27217be30421ef624d

@@ -1,0 +1,7 @@
+attempt,result
+native importer before image completion,BTF -2; discarded; final matching-image replay succeeds
+raw canonical codegen,six-formal root still needs existing source argument packing; callee overflow disappears
+argument pass before BPF retarget,pass intentionally skips x86 input; no compilation claim
+default timing clock,final clock HPET; per-load clock not recorded; samples retained separately
+TSC measurement receipt,direct copy0 spans tsc-early to tsc and is excluded; other five loads have tsc before/after
+matching images and BPF target,same root packing: old callee overflow; new codegen succeeds

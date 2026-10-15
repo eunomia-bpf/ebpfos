@@ -1,0 +1,189 @@
+function,status,reason,native_body,native_symbol,tail_words,argument_order
+__bpf_trace_alloc_vmap_area,exported,,__bpf_trace_alloc_vmap_area,__ebpfos_native_packet___bpf_trace_alloc_vmap_area,3,0;1;2;3;4;5;6
+__bpf_trace_amd_pstate_epp_perf,exported,,__bpf_trace_amd_pstate_epp_perf,__ebpfos_native_packet___bpf_trace_amd_pstate_epp_perf,4,0;1;2;3;4;5;6;7
+__bpf_trace_amd_pstate_perf,exported,,__bpf_trace_amd_pstate_perf,__ebpfos_native_packet___bpf_trace_amd_pstate_perf,6,0;1;2;3;4;5;6;7;8;9
+__bpf_trace_balance_dirty_pages,exported,,__bpf_trace_balance_dirty_pages,__ebpfos_native_packet___bpf_trace_balance_dirty_pages,5,0;1;2;3;4;5;6;7;8
+__bpf_trace_cap_capable,exported,,__bpf_trace_cap_capable,__ebpfos_native_packet___bpf_trace_cap_capable,2,0;1;2;3;4;5
+__bpf_trace_cpuhp_multi_enter,exported,,__bpf_trace_cpuhp_multi_enter,__ebpfos_native_packet___bpf_trace_cpuhp_multi_enter,2,0;4;5;1;2;3
+__bpf_trace_devres,refused,more than four direct pointer arguments,,,,
+__bpf_trace_dma_alloc_class,exported,,__bpf_trace_dma_alloc_class,__ebpfos_native_packet___bpf_trace_dma_alloc_class,4,0;1;2;3;4;5;6;7
+__bpf_trace_dma_alloc_sgt,exported,,__bpf_trace_dma_alloc_sgt,__ebpfos_native_packet___bpf_trace_dma_alloc_sgt,3,0;1;2;3;4;5;6
+__bpf_trace_dma_free_class,exported,,__bpf_trace_dma_free_class,__ebpfos_native_packet___bpf_trace_dma_free_class,3,0;1;2;3;4;5;6
+__bpf_trace_dma_map,exported,,__bpf_trace_dma_map,__ebpfos_native_packet___bpf_trace_dma_map,3,0;1;2;3;4;5;6
+__bpf_trace_dma_map_sg,exported,,__bpf_trace_dma_map_sg,__ebpfos_native_packet___bpf_trace_dma_map_sg,3,0;1;2;3;4;5;6
+__bpf_trace_dma_map_sg_err,exported,,__bpf_trace_dma_map_sg_err,__ebpfos_native_packet___bpf_trace_dma_map_sg_err,3,0;1;2;3;4;5;6
+__bpf_trace_dma_unmap,exported,,__bpf_trace_dma_unmap,__ebpfos_native_packet___bpf_trace_dma_unmap,2,0;1;2;3;4;5
+__bpf_trace_dma_unmap_sg,exported,,__bpf_trace_dma_unmap_sg,__ebpfos_native_packet___bpf_trace_dma_unmap_sg,2,0;1;2;3;4;5
+__bpf_trace_kmalloc,exported,,__bpf_trace_kmalloc,__ebpfos_native_packet___bpf_trace_kmalloc,3,0;1;2;3;4;5;6
+__bpf_trace_kmem_cache_alloc,exported,,__bpf_trace_kmem_cache_alloc,__ebpfos_native_packet___bpf_trace_kmem_cache_alloc,2,0;1;2;3;4;5
+__bpf_trace_mm_migrate_pages,exported,,__bpf_trace_mm_migrate_pages,__ebpfos_native_packet___bpf_trace_mm_migrate_pages,5,0;1;2;3;4;5;6;7;8
+__bpf_trace_mm_page_alloc_extfrag,exported,,__bpf_trace_mm_page_alloc_extfrag,__ebpfos_native_packet___bpf_trace_mm_page_alloc_extfrag,2,0;1;2;3;4;5
+__bpf_trace_mm_shrink_slab_end,exported,,__bpf_trace_mm_shrink_slab_end,__ebpfos_native_packet___bpf_trace_mm_shrink_slab_end,4,0;1;7;2;3;4;5;6
+__bpf_trace_mm_shrink_slab_start,exported,,__bpf_trace_mm_shrink_slab_start,__ebpfos_native_packet___bpf_trace_mm_shrink_slab_start,5,0;1;2;8;3;4;5;6;7
+__bpf_trace_mm_vmscan_lru_isolate,exported,,__bpf_trace_mm_vmscan_lru_isolate,__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_isolate,4,0;1;2;3;4;5;6;7
+__bpf_trace_mm_vmscan_lru_shrink_active,exported,,__bpf_trace_mm_vmscan_lru_shrink_active,__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_active,4,0;1;2;3;4;5;6;7
+__bpf_trace_mm_vmscan_lru_shrink_inactive,exported,,__bpf_trace_mm_vmscan_lru_shrink_inactive,__ebpfos_native_packet___bpf_trace_mm_vmscan_lru_shrink_inactive,3,0;4;1;2;3;5;6
+__bpf_trace_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+__bpf_trace_pstate_sample,exported,,__bpf_trace_pstate_sample,__ebpfos_native_packet___bpf_trace_pstate_sample,6,0;1;2;3;4;5;6;7;8;9
+__bpf_trace_reclaim_retry_zone,exported,,__bpf_trace_reclaim_retry_zone,__ebpfos_native_packet___bpf_trace_reclaim_retry_zone,4,0;1;2;3;4;5;6;7
+__bpf_trace_sched_compute_energy_tp,exported,,__bpf_trace_sched_compute_energy_tp,__ebpfos_native_packet___bpf_trace_sched_compute_energy_tp,2,0;1;2;3;4;5
+__bpf_trace_signal_generate,exported,,__bpf_trace_signal_generate,__ebpfos_native_packet___bpf_trace_signal_generate,2,0;1;2;3;4;5
+__bpf_trace_task_prctl_unknown,exported,,__bpf_trace_task_prctl_unknown,__ebpfos_native_packet___bpf_trace_task_prctl_unknown,2,0;1;2;3;4;5
+__bpf_trace_vector_mod,exported,,__bpf_trace_vector_mod,__ebpfos_native_packet___bpf_trace_vector_mod,2,0;1;2;3;4;5
+__bpf_trace_xdp_cpumap_kthread,exported,,__bpf_trace_xdp_cpumap_kthread,__ebpfos_native_packet___bpf_trace_xdp_cpumap_kthread,2,0;5;1;2;3;4
+__bpf_trace_xdp_devmap_xmit,exported,,__bpf_trace_xdp_devmap_xmit,__ebpfos_native_packet___bpf_trace_xdp_devmap_xmit,2,0;1;2;3;4;5
+__bpf_trace_xdp_redirect_template,exported,,__bpf_trace_xdp_redirect_template,__ebpfos_native_packet___bpf_trace_xdp_redirect_template,4,0;1;2;3;4;5;6;7
+__cpuhp_setup_state_cpuslocked,exported,,__cpuhp_setup_state_cpuslocked,__ebpfos_native_packet___cpuhp_setup_state_cpuslocked,2,1;3;4;0;2;5
+__do_trace_alloc_vmap_area,exported,,__do_trace_alloc_vmap_area,__ebpfos_native_packet___do_trace_alloc_vmap_area,2,0;1;2;3;4;5
+__do_trace_balance_dirty_pages,exported,,__do_trace_balance_dirty_pages,__ebpfos_native_packet___do_trace_balance_dirty_pages,4,0;1;2;3;4;5;6;7
+__do_trace_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+__ebpfos_native_unit_54e0450de0ff___list_lru_walk_one,refused,more than four direct pointer arguments,,,,
+__filename_parentat,refused,more than four direct pointer arguments,,,,
+__free_one_page,exported,,__free_one_page,__ebpfos_native_packet___free_one_page,2,0;1;2;3;4;5
+__ftrace_set_clr_event,refused,more than four direct pointer arguments,,,,
+__ftrace_set_clr_event_nolock,refused,more than four direct pointer arguments,,,,
+__get_vm_area_node,exported,,__get_vm_area_node,__ebpfos_native_packet___get_vm_area_node,5,8;0;1;2;3;4;5;6;7
+__gup_longterm_locked,exported,,__gup_longterm_locked,__ebpfos_native_packet___gup_longterm_locked,2,0;3;4;1;2;5
+__import_iovec,refused,annotated source types cannot be reordered,,,,
+__irq_alloc_descs,exported,,__irq_alloc_descs,__ebpfos_native_packet___irq_alloc_descs,2,4;5;0;1;2;3
+__irq_domain_alloc_irqs,exported,,__irq_domain_alloc_irqs,__ebpfos_native_packet___irq_domain_alloc_irqs,3,0;4;6;1;2;3;5
+__kernfs_new_node,refused,tail must contain uncontracted source integer scalars,,,,
+__next_mem_range,refused,more than four direct pointer arguments,,,,
+__perf_tp_event_target_task,refused,more than four direct pointer arguments,,,,
+__rmap_walk_file,exported,,__rmap_walk_file,__ebpfos_native_packet___rmap_walk_file,2,0;1;4;2;3;5
+__trace_define_field,exported,,__trace_define_field,__ebpfos_native_packet___trace_define_field,5,0;1;2;3;4;5;6;7;8
+__traceiter_balance_dirty_pages,refused,missing exact source parameter mapping,,,,
+__traceiter_cap_capable,refused,missing exact source parameter mapping,,,,
+__traceiter_cpuhp_multi_enter,refused,missing exact source parameter mapping,,,,
+__traceiter_devres_log,refused,more than four direct pointer arguments,,,,
+__traceiter_kmalloc,refused,missing exact source parameter mapping,,,,
+__traceiter_kmem_cache_alloc,refused,missing exact source parameter mapping,,,,
+__traceiter_mm_page_alloc_extfrag,refused,missing exact source parameter mapping,,,,
+__traceiter_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+__traceiter_signal_generate,refused,missing exact source parameter mapping,,,,
+__traceiter_task_prctl_unknown,refused,missing exact source parameter mapping,,,,
+acpi_ds_init_aml_walk,refused,more than four direct pointer arguments,,,,
+acpi_ev_address_space_dispatch,exported,,acpi_ev_address_space_dispatch,__ebpfos_native_packet_acpi_ev_address_space_dispatch,2,0;1;5;2;3;4
+acpi_fwnode_get_reference_args,exported,,acpi_fwnode_get_reference_args,__ebpfos_native_packet_acpi_fwnode_get_reference_args,2,0;1;2;5;3;4
+acpi_get_ref_args,refused,more than four direct pointer arguments,,,,
+acpi_ns_check_package_elements,exported,,acpi_ns_check_package_elements,__ebpfos_native_packet_acpi_ns_check_package_elements,3,0;1;2;3;4;5;6
+acpi_ns_check_sorted_list,exported,,acpi_ns_check_sorted_list,__ebpfos_native_packet_acpi_ns_check_sorted_list,3,0;1;6;2;3;4;5
+acpi_ns_lookup,exported,,acpi_ns_lookup,__ebpfos_native_packet_acpi_ns_lookup,3,0;1;5;6;2;3;4
+acpi_ns_search_and_enter,exported,,acpi_ns_search_and_enter,__ebpfos_native_packet_acpi_ns_search_and_enter,3,1;2;6;0;3;4;5
+acpi_tb_install_standard_table,exported,,acpi_tb_install_standard_table,__ebpfos_native_packet_acpi_tb_install_standard_table,2,2;5;0;1;3;4
+acpi_ut_method_error,exported,,acpi_ut_method_error,__ebpfos_native_packet_acpi_ut_method_error,2,0;2;3;4;1;5
+arch_get_unmapped_area,refused,missing exact source parameter mapping,,,,
+bitmap_find_next_zero_area_off,exported,,bitmap_find_next_zero_area_off,__ebpfos_native_packet_bitmap_find_next_zero_area_off,2,0;1;2;3;4;5
+bpf_trace_run10,exported,,bpf_trace_run10,__ebpfos_native_packet_bpf_trace_run10,7,0;1;2;3;4;5;6;7;8;9;10
+bpf_trace_run5,exported,,bpf_trace_run5,__ebpfos_native_packet_bpf_trace_run5,2,0;1;2;3;4;5
+bpf_trace_run6,exported,,bpf_trace_run6,__ebpfos_native_packet_bpf_trace_run6,3,0;1;2;3;4;5;6
+bpf_trace_run7,exported,,bpf_trace_run7,__ebpfos_native_packet_bpf_trace_run7,4,0;1;2;3;4;5;6;7
+bpf_trace_run8,exported,,bpf_trace_run8,__ebpfos_native_packet_bpf_trace_run8,5,0;1;2;3;4;5;6;7;8
+bpf_trace_run9,exported,,bpf_trace_run9,__ebpfos_native_packet_bpf_trace_run9,6,0;1;2;3;4;5;6;7;8;9
+change_page_attr_set_clr,refused,tail must contain uncontracted source integer scalars,,,,
+do_new_mount,exported,,do_new_mount,__ebpfos_native_packet_do_new_mount,2,0;1;4;5;2;3
+do_proc_dointvec,refused,more than four direct pointer arguments,,,,
+do_proc_douintvec,refused,more than four direct pointer arguments,,,,
+do_vmi_align_munmap,refused,missing exact source parameter mapping,,,,
+elf_load,exported,,elf_load,__ebpfos_native_packet_elf_load,2,0;1;2;3;4;5
+find_next_res,exported,,find_next_res,__ebpfos_native_packet_find_next_res,2,0;5;1;2;3;4
+get_perf_callchain,exported,,get_perf_callchain,__ebpfos_native_packet_get_perf_callchain,3,0;1;2;3;4;5;6
+gup_fast_pud_leaf,exported,,gup_fast_pud_leaf,__ebpfos_native_packet_gup_fast_pud_leaf,3,1;5;6;0;2;3;4
+hex_dump_to_buffer,exported,,hex_dump_to_buffer,__ebpfos_native_packet_hex_dump_to_buffer,3,0;4;1;2;3;5;6
+init_header,refused,more than four direct pointer arguments,,,,
+input_print_modalias_bits,exported,,input_print_modalias_bits,__ebpfos_native_packet_input_print_modalias_bits,2,0;1;2;3;4;5
+irq_domain_alloc_irqs_locked,exported,,irq_domain_alloc_irqs_locked,__ebpfos_native_packet_irq_domain_alloc_irqs_locked,3,0;4;6;1;2;3;5
+kernfs_create_dir_ns,refused,tail must contain uncontracted source integer scalars,,,,
+kernfs_new_node,refused,tail must contain uncontracted source integer scalars,,,,
+kobj_map,refused,more than four direct pointer arguments,,,,
+mempool_init_node,exported,,mempool_init_node,__ebpfos_native_packet_mempool_init_node,3,0;2;3;4;1;5;6
+mmap_region,exported,,mmap_region,__ebpfos_native_packet_mmap_region,2,0;5;1;2;3;4
+mp_map_pin_to_irq,exported,,mp_map_pin_to_irq,__ebpfos_native_packet_mp_map_pin_to_irq,2,5;0;1;2;3;4
+mprotect_fixup,exported,,mprotect_fixup,__ebpfos_native_packet_mprotect_fixup,3,0;1;2;3;4;5;6
+perf_tp_event,exported,,perf_tp_event,__ebpfos_native_packet_perf_tp_event,4,2;4;5;7;0;1;3;6
+perf_trace_alloc_vmap_area,exported,,perf_trace_alloc_vmap_area,__ebpfos_native_packet_perf_trace_alloc_vmap_area,3,0;1;2;3;4;5;6
+perf_trace_amd_pstate_epp_perf,exported,,perf_trace_amd_pstate_epp_perf,__ebpfos_native_packet_perf_trace_amd_pstate_epp_perf,4,0;1;2;3;4;5;6;7
+perf_trace_amd_pstate_perf,exported,,perf_trace_amd_pstate_perf,__ebpfos_native_packet_perf_trace_amd_pstate_perf,6,0;1;2;3;4;5;6;7;8;9
+perf_trace_balance_dirty_pages,exported,,perf_trace_balance_dirty_pages,__ebpfos_native_packet_perf_trace_balance_dirty_pages,5,0;1;2;3;4;5;6;7;8
+perf_trace_cap_capable,exported,,perf_trace_cap_capable,__ebpfos_native_packet_perf_trace_cap_capable,2,0;1;2;3;4;5
+perf_trace_cpuhp_multi_enter,refused,missing exact source parameter mapping,,,,
+perf_trace_devres,refused,more than four direct pointer arguments,,,,
+perf_trace_dma_alloc_class,exported,,perf_trace_dma_alloc_class,__ebpfos_native_packet_perf_trace_dma_alloc_class,4,0;1;2;3;4;5;6;7
+perf_trace_dma_alloc_sgt,exported,,perf_trace_dma_alloc_sgt,__ebpfos_native_packet_perf_trace_dma_alloc_sgt,3,0;1;2;3;4;5;6
+perf_trace_dma_free_class,exported,,perf_trace_dma_free_class,__ebpfos_native_packet_perf_trace_dma_free_class,3,0;1;2;3;4;5;6
+perf_trace_dma_map,exported,,perf_trace_dma_map,__ebpfos_native_packet_perf_trace_dma_map,3,0;1;2;3;4;5;6
+perf_trace_dma_map_sg,exported,,perf_trace_dma_map_sg,__ebpfos_native_packet_perf_trace_dma_map_sg,3,0;1;2;3;4;5;6
+perf_trace_dma_map_sg_err,exported,,perf_trace_dma_map_sg_err,__ebpfos_native_packet_perf_trace_dma_map_sg_err,3,0;1;2;3;4;5;6
+perf_trace_dma_unmap,exported,,perf_trace_dma_unmap,__ebpfos_native_packet_perf_trace_dma_unmap,2,0;1;2;3;4;5
+perf_trace_dma_unmap_sg,exported,,perf_trace_dma_unmap_sg,__ebpfos_native_packet_perf_trace_dma_unmap_sg,2,0;1;2;3;4;5
+perf_trace_kmalloc,exported,,perf_trace_kmalloc,__ebpfos_native_packet_perf_trace_kmalloc,3,0;1;2;3;4;5;6
+perf_trace_kmem_cache_alloc,exported,,perf_trace_kmem_cache_alloc,__ebpfos_native_packet_perf_trace_kmem_cache_alloc,2,0;1;2;3;4;5
+perf_trace_mm_migrate_pages,exported,,perf_trace_mm_migrate_pages,__ebpfos_native_packet_perf_trace_mm_migrate_pages,5,0;1;2;3;4;5;6;7;8
+perf_trace_mm_page_alloc_extfrag,exported,,perf_trace_mm_page_alloc_extfrag,__ebpfos_native_packet_perf_trace_mm_page_alloc_extfrag,2,0;1;2;3;4;5
+perf_trace_mm_shrink_slab_end,refused,missing exact source parameter mapping,,,,
+perf_trace_mm_shrink_slab_start,refused,missing exact source parameter mapping,,,,
+perf_trace_mm_vmscan_lru_isolate,exported,,perf_trace_mm_vmscan_lru_isolate,__ebpfos_native_packet_perf_trace_mm_vmscan_lru_isolate,4,0;1;2;3;4;5;6;7
+perf_trace_mm_vmscan_lru_shrink_active,exported,,perf_trace_mm_vmscan_lru_shrink_active,__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_active,4,0;1;2;3;4;5;6;7
+perf_trace_mm_vmscan_lru_shrink_inactive,exported,,perf_trace_mm_vmscan_lru_shrink_inactive,__ebpfos_native_packet_perf_trace_mm_vmscan_lru_shrink_inactive,3,0;4;1;2;3;5;6
+perf_trace_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+perf_trace_pstate_sample,exported,,perf_trace_pstate_sample,__ebpfos_native_packet_perf_trace_pstate_sample,6,0;1;2;3;4;5;6;7;8;9
+perf_trace_reclaim_retry_zone,exported,,perf_trace_reclaim_retry_zone,__ebpfos_native_packet_perf_trace_reclaim_retry_zone,4,0;1;2;3;4;5;6;7
+perf_trace_run_bpf_submit,refused,more than four direct pointer arguments,,,,
+perf_trace_signal_generate,exported,,perf_trace_signal_generate,__ebpfos_native_packet_perf_trace_signal_generate,2,0;1;2;3;4;5
+perf_trace_task_prctl_unknown,exported,,perf_trace_task_prctl_unknown,__ebpfos_native_packet_perf_trace_task_prctl_unknown,2,0;1;2;3;4;5
+perf_trace_vector_mod,exported,,perf_trace_vector_mod,__ebpfos_native_packet_perf_trace_vector_mod,2,0;1;2;3;4;5
+perf_trace_xdp_cpumap_kthread,exported,,perf_trace_xdp_cpumap_kthread,__ebpfos_native_packet_perf_trace_xdp_cpumap_kthread,2,0;5;1;2;3;4
+perf_trace_xdp_devmap_xmit,exported,,perf_trace_xdp_devmap_xmit,__ebpfos_native_packet_perf_trace_xdp_devmap_xmit,2,0;1;2;3;4;5
+perf_trace_xdp_redirect_template,exported,,perf_trace_xdp_redirect_template,__ebpfos_native_packet_perf_trace_xdp_redirect_template,4,0;1;2;3;4;5;6;7
+populate_pmd,refused,tail must contain uncontracted source integer scalars,,,,
+populate_pte,refused,tail must contain uncontracted source integer scalars,,,,
+print_hex_dump,exported,,print_hex_dump,__ebpfos_native_packet_print_hex_dump,4,0;1;5;2;3;4;6;7
+proc_create_seq_private,exported,,proc_create_seq_private,__ebpfos_native_packet_proc_create_seq_private,2,0;2;3;5;1;4
+proc_doulongvec_minmax_conv,exported,,proc_doulongvec_minmax_conv,__ebpfos_native_packet_proc_doulongvec_minmax_conv,3,0;2;3;4;1;5;6
+radix_tree_node_alloc,refused,requires complete ordinary C register ABI with 6..16 parameters,,,,
+request_threaded_irq,exported,,request_threaded_irq,__ebpfos_native_packet_request_threaded_irq,2,1;2;4;5;0;3
+shmem_rename2,refused,more than four direct pointer arguments,,,,
+simple_xattr_set,exported,,simple_xattr_set,__ebpfos_native_packet_simple_xattr_set,2,0;1;2;3;4;5
+software_node_get_reference_args,exported,,software_node_get_reference_args,__ebpfos_native_packet_software_node_get_reference_args,2,0;1;2;5;3;4
+static_protections,refused,unsupported return ABI,,,,
+string_escape_mem,exported,,string_escape_mem,__ebpfos_native_packet_string_escape_mem,2,0;2;5;1;3;4
+sysfs_add_bin_file_mode_ns,refused,tail must contain uncontracted source integer scalars,,,,
+sysfs_add_file_mode_ns,refused,tail must contain uncontracted source integer scalars,,,,
+sysfs_bin_attr_simple_read,refused,missing exact source parameter mapping,,,,
+trace_define_field,exported,,trace_define_field,__ebpfos_native_packet_trace_define_field,3,0;1;2;3;4;5;6
+trace_event_raw_event_alloc_vmap_area,exported,,trace_event_raw_event_alloc_vmap_area,__ebpfos_native_packet_trace_event_raw_event_alloc_vmap_area,3,0;1;2;3;4;5;6
+trace_event_raw_event_amd_pstate_epp_perf,exported,,trace_event_raw_event_amd_pstate_epp_perf,__ebpfos_native_packet_trace_event_raw_event_amd_pstate_epp_perf,4,0;1;2;3;4;5;6;7
+trace_event_raw_event_amd_pstate_perf,exported,,trace_event_raw_event_amd_pstate_perf,__ebpfos_native_packet_trace_event_raw_event_amd_pstate_perf,6,0;1;2;3;4;5;6;7;8;9
+trace_event_raw_event_balance_dirty_pages,exported,,trace_event_raw_event_balance_dirty_pages,__ebpfos_native_packet_trace_event_raw_event_balance_dirty_pages,5,0;1;2;3;4;5;6;7;8
+trace_event_raw_event_cap_capable,exported,,trace_event_raw_event_cap_capable,__ebpfos_native_packet_trace_event_raw_event_cap_capable,2,0;1;2;3;4;5
+trace_event_raw_event_cpuhp_multi_enter,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_devres,refused,more than four direct pointer arguments,,,,
+trace_event_raw_event_dma_alloc_class,exported,,trace_event_raw_event_dma_alloc_class,__ebpfos_native_packet_trace_event_raw_event_dma_alloc_class,4,0;1;2;3;4;5;6;7
+trace_event_raw_event_dma_alloc_sgt,exported,,trace_event_raw_event_dma_alloc_sgt,__ebpfos_native_packet_trace_event_raw_event_dma_alloc_sgt,3,0;1;2;3;4;5;6
+trace_event_raw_event_dma_free_class,exported,,trace_event_raw_event_dma_free_class,__ebpfos_native_packet_trace_event_raw_event_dma_free_class,3,0;1;2;3;4;5;6
+trace_event_raw_event_dma_map,exported,,trace_event_raw_event_dma_map,__ebpfos_native_packet_trace_event_raw_event_dma_map,3,0;1;2;3;4;5;6
+trace_event_raw_event_dma_map_sg,exported,,trace_event_raw_event_dma_map_sg,__ebpfos_native_packet_trace_event_raw_event_dma_map_sg,3,0;1;2;3;4;5;6
+trace_event_raw_event_dma_map_sg_err,exported,,trace_event_raw_event_dma_map_sg_err,__ebpfos_native_packet_trace_event_raw_event_dma_map_sg_err,3,0;1;2;3;4;5;6
+trace_event_raw_event_dma_unmap,exported,,trace_event_raw_event_dma_unmap,__ebpfos_native_packet_trace_event_raw_event_dma_unmap,2,0;1;2;3;4;5
+trace_event_raw_event_dma_unmap_sg,exported,,trace_event_raw_event_dma_unmap_sg,__ebpfos_native_packet_trace_event_raw_event_dma_unmap_sg,2,0;1;2;3;4;5
+trace_event_raw_event_kmalloc,exported,,trace_event_raw_event_kmalloc,__ebpfos_native_packet_trace_event_raw_event_kmalloc,3,0;1;2;3;4;5;6
+trace_event_raw_event_kmem_cache_alloc,exported,,trace_event_raw_event_kmem_cache_alloc,__ebpfos_native_packet_trace_event_raw_event_kmem_cache_alloc,2,0;1;2;3;4;5
+trace_event_raw_event_mm_migrate_pages,exported,,trace_event_raw_event_mm_migrate_pages,__ebpfos_native_packet_trace_event_raw_event_mm_migrate_pages,5,0;1;2;3;4;5;6;7;8
+trace_event_raw_event_mm_page_alloc_extfrag,exported,,trace_event_raw_event_mm_page_alloc_extfrag,__ebpfos_native_packet_trace_event_raw_event_mm_page_alloc_extfrag,2,0;1;2;3;4;5
+trace_event_raw_event_mm_shrink_slab_end,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_mm_shrink_slab_start,refused,missing exact source parameter mapping,,,,
+trace_event_raw_event_mm_vmscan_lru_isolate,exported,,trace_event_raw_event_mm_vmscan_lru_isolate,__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_isolate,4,0;1;2;3;4;5;6;7
+trace_event_raw_event_mm_vmscan_lru_shrink_active,exported,,trace_event_raw_event_mm_vmscan_lru_shrink_active,__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_active,4,0;1;2;3;4;5;6;7
+trace_event_raw_event_mm_vmscan_lru_shrink_inactive,exported,,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,__ebpfos_native_packet_trace_event_raw_event_mm_vmscan_lru_shrink_inactive,3,0;4;1;2;3;5;6
+trace_event_raw_event_percpu_alloc_percpu,refused,annotated source types cannot be reordered,,,,
+trace_event_raw_event_pstate_sample,exported,,trace_event_raw_event_pstate_sample,__ebpfos_native_packet_trace_event_raw_event_pstate_sample,6,0;1;2;3;4;5;6;7;8;9
+trace_event_raw_event_reclaim_retry_zone,exported,,trace_event_raw_event_reclaim_retry_zone,__ebpfos_native_packet_trace_event_raw_event_reclaim_retry_zone,4,0;1;2;3;4;5;6;7
+trace_event_raw_event_signal_generate,exported,,trace_event_raw_event_signal_generate,__ebpfos_native_packet_trace_event_raw_event_signal_generate,2,0;1;2;3;4;5
+trace_event_raw_event_task_prctl_unknown,exported,,trace_event_raw_event_task_prctl_unknown,__ebpfos_native_packet_trace_event_raw_event_task_prctl_unknown,2,0;1;2;3;4;5
+trace_event_raw_event_vector_mod,exported,,trace_event_raw_event_vector_mod,__ebpfos_native_packet_trace_event_raw_event_vector_mod,2,0;1;2;3;4;5
+trace_event_raw_event_xdp_cpumap_kthread,exported,,trace_event_raw_event_xdp_cpumap_kthread,__ebpfos_native_packet_trace_event_raw_event_xdp_cpumap_kthread,2,0;5;1;2;3;4
+trace_event_raw_event_xdp_devmap_xmit,exported,,trace_event_raw_event_xdp_devmap_xmit,__ebpfos_native_packet_trace_event_raw_event_xdp_devmap_xmit,2,0;1;2;3;4;5
+trace_event_raw_event_xdp_redirect_template,exported,,trace_event_raw_event_xdp_redirect_template,__ebpfos_native_packet_trace_event_raw_event_xdp_redirect_template,4,0;1;2;3;4;5;6;7
+tracing_log_err,exported,,tracing_log_err,__ebpfos_native_packet_tracing_log_err,2,0;1;2;3;4;5
+uart_set_options,exported,,uart_set_options,__ebpfos_native_packet_uart_set_options,2,0;1;2;3;4;5
+vfs_mknod,refused,missing exact source parameter mapping,,,,

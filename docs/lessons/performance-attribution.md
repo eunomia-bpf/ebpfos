@@ -231,3 +231,16 @@ differ, and one 1,024-call pair reaches 22.364 ns per call. All 930 results matc
 all samples, negatives and outliers remain. Zero adapter instructions does
 not mean zero call latency, and loop deltas do not isolate instruction latency
 or establish scheduler throughput. Raw: `results/p-native-coherent-20261015/boundary-cost/`.
+
+The [complete native packet class/CSVs](../../experiments/p-asm-files/native-packet-class-20261015.md)
+finds HPET at the end of its first guest despite prior TSC-backed measurements.
+Retain that cohort separately. A timing-only repeat requests `clocksource=tsc
+tsc=reliable` and records each loaded copy's clock before and after: the first
+ordinary copy still spans normal `tsc-early`→`tsc` refinement. Exclude it from
+stable-clock conclusions; two ordinary and three packet copies have TSC at
+both ends. Their medians are0.908/0.908ns and8.484/9.085/8.784ns, respectively.
+The latter includes the native bitmap body and validation, so it is not an
+isolated adapter cost. All12 loads'3720 results match; the clocks, failed
+receipt assumptions and every timing sample remain. Boot parameters and a
+final clock read do not by themselves establish a stable measurement window.
+Raw: `results/p-native-packet-class-20261015/packet{,-tsc}.output.tar.gz`.

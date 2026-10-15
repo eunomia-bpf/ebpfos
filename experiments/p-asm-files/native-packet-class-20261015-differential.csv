@@ -1,0 +1,4 @@
+arm,scope,complete_return_store_pairs,differences
+original,native userspace C and generated native adapter in KVM; not BPF differential,4096,0
+permuted,native userspace C and generated native adapter in KVM; not BPF differential,4096,0
+addressed,native userspace C and generated native adapter in KVM; not BPF differential,4096,0

@@ -1,0 +1,13 @@
+cohort,arm,copy,before,after,guest_final,stable_tsc
+default-hpet,direct,0,unrecorded,unrecorded,hpet,0
+default-hpet,direct,1,unrecorded,unrecorded,hpet,0
+default-hpet,direct,2,unrecorded,unrecorded,hpet,0
+default-hpet,packet,0,unrecorded,unrecorded,hpet,0
+default-hpet,packet,1,unrecorded,unrecorded,hpet,0
+default-hpet,packet,2,unrecorded,unrecorded,hpet,0
+fixed-tsc,direct,0,tsc-early,tsc,tsc,0
+fixed-tsc,direct,1,tsc,tsc,tsc,1
+fixed-tsc,direct,2,tsc,tsc,tsc,1
+fixed-tsc,packet,0,tsc,tsc,tsc,1
+fixed-tsc,packet,1,tsc,tsc,tsc,1
+fixed-tsc,packet,2,tsc,tsc,tsc,1

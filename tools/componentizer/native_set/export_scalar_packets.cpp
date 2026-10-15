@@ -43,11 +43,23 @@ int main(int argc,char **argv) {
   if(argc!=6)return 2;
   LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 1;}
-  auto list=ebpfos::native_set::read(argv[2]);std::ifstream requests(argv[3]);
-  std::ofstream fragment(argv[5]);if(!requests || !fragment)return 1;
-  DIBuilder debug(*module,true);json::Array rows;std::string name;unsigned exported=0;
-  while(std::getline(requests,name)) {
-    if(name.empty())continue;
+  auto list=ebpfos::native_set::read(argv[2]);
+  SmallVector<std::string,32> requests;
+  bool all=StringRef(argv[3])=="--all";
+  if(all) {
+    // Select the complete declared register-overflow class. Matching ABIs
+    // keep their original direct entry; aliases share one physical export.
+    for(auto &[native,registration]:list.entries)
+      if(auto *body=module->getFunction(native);body && !body->isDeclaration() &&
+          body->arg_size()>5)
+        requests.push_back(registration.arguments[0]);
+  } else {
+    std::ifstream input(argv[3]);if(!input)return 1;
+    std::string name;while(std::getline(input,name))if(!name.empty())requests.push_back(name);
+  }
+  std::ofstream fragment(argv[5]);if(!fragment)return 1;
+  DIBuilder debug(*module,true);json::Array rows;unsigned exported=0;
+  for(auto &name:requests) {
     json::Object row{{"function",name}};std::string reason;
     auto mapping=list.sources.find(name);Function *body=mapping==list.sources.end()?nullptr:module->getFunction(mapping->second);
     auto *scope=body?body->getSubprogram():nullptr;
@@ -152,7 +164,8 @@ int main(int argc,char **argv) {
       retained.push_back(v);
     }
     entryScope->replaceRetainedNodes(debug.getOrCreateArray(retained));
-    appendToCompilerUsed(*module,{entry});fragment<<"NATIVE_FUNCTION("<<name<<", "<<symbol<<", "<<list.entries.at(mapping->second).arguments[2]<<")\n";
+    appendToCompilerUsed(*module,{entry});
+    fragment<<"NATIVE_FUNCTION("<<name<<", "<<symbol<<", "<<list.entries.at(mapping->second).arguments.back()<<")\n";
     for(auto contract:list.contracts)if(contract.arguments[0]==mapping->second) {
       fragment<<contract.macro<<'('<<symbol;
       for(unsigned i=1;i<contract.arguments.size();++i)fragment<<", "<<(i>=2?"\"":"")<<contract.arguments[i]<<(i>=2?"\"":"");

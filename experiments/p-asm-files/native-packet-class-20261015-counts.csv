@@ -1,0 +1,10 @@
+check,count,result
+complete declared physical overflow class,188,all selected once
+new native packet exports,136,registered; pointer parameters remain direct
+explicit ABI/source/contract refusals,52,unchanged safety checks
+registered native entries,7165,registration=0 replacement=0
+prior exact graphs and function tags,7029,all unchanged
+original native LLVM bodies,136,llvm-diff unchanged
+family KVM result/store comparisons,12288,zero differences; native C family
+source scheduler native overflow sites,1,advance; BPF codegen newly succeeds; lost0; WK admission pending
+BPF boundary timed results,3720,all correct across twelve fresh loads in two clock cohorts; real packet call self-checks result

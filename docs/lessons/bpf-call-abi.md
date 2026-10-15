@@ -817,3 +817,17 @@ host controls preserve incompatible signatures; paired KVM preparation moves
 No source entry executes and no hot-path check is added. The first image used
 a live VAR-alias transform and rejected before this boundary; its numeric IDs
 were unchanged. Freeze the metadata tools too. Raw: results/p-entry-callbacks-20261015/.
+
+The [October15 complete native scalar-packet class/CSVs](../../experiments/p-asm-files/native-packet-class-20261015.md)
+finds188 declared native definitions exceeding five physical arguments; the
+existing checked mechanism exports136 and explicitly refuses52. Select each
+native entry once, preserving aliases through the definition merger, rather
+than selecting a named caller list. Matching register ABIs keep their original
+direct entry. All7029 prior graphs/tags and136 original LLVM bodies stay exact.
+The raw scheduler representative initially retained its six-formal entry:
+`ebpfos-scalar-arg-packets` intentionally skips an x86-target module. Retarget
+before that existing pass; then only the old arm retains the six-argument
+native call rejection, and the new arm emits BPF. This is one advanced caller,
+not a scheduler admission. Four bulk controls and13 ABI controls
+pass;12,288 native C result/store pairs match in KVM. Raw:
+`results/p-native-packet-class-20261015/`, including both diagnostic sequences.
