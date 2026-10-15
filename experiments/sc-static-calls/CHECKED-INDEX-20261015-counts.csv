@@ -1,0 +1,16 @@
+metric,count
+metadata_entries,45724
+catalogued_callback_targets,3
+allocated_metadata_bytes,782816
+native_inputs,96
+compiled_native_matches,192
+target_refusals,576
+errors,0
+host_guard_pairs,392
+host_acceptances,12
+host_indexed_symbol_lookups,0
+allocation_failure_refused,1
+init_lifetime_refused,1
+new_source_admissions,0
+new_whole_image_runs,0
+kvm_guests,3

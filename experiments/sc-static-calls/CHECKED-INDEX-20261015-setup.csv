@@ -1,0 +1,4 @@
+variant,entries,callable,allocated_bytes,initialization_ns
+native,45724,3,782816,385319760
+linear,45724,3,782816,417265910
+indexed,45724,3,782816,381496580

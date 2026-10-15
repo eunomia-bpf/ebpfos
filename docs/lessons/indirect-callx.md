@@ -432,3 +432,16 @@ source signatures must be checked before indexing FUNC_PROTO parameters; a
 VOID BTF record is not a prototype. Two such shapes remain unchanged. Native
 host traps and BPF code generation do not establish KVM admission or a safe
 component-abort interface in the configured image.
+
+
+The [product checked-call index/CSVs](../../experiments/sc-static-calls/CHECKED-INDEX-20261015.md)
+moves immutable symbol/BTF resolution to initialization, preserving the original
+physical-ABI catalog, duplicate-FUNC order, stronger-effect refusals and full
+prototype comparison. Do not cache `core_kernel_text` as a permanent lifetime:
+`kernel/kernel/extable.c` also accepts init text before `SYSTEM_FREEING_INITMEM`.
+Keep that live check on both target and witness. 392 actual old/new C-guard host
+comparisons include expiry, ambiguous/flagged functions and unlisted addresses;
+allocation failure also refuses. The existing KVM class driver matches 192
+native results and 576 refusals with 45,724 indexed starts, three callable fixture
+targets and unchanged 86-instruction admission. This does not establish current
+WK source admission, safe component abort or published BPF-entry lifetimes.

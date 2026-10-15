@@ -1,0 +1,10 @@
+variant,field,cases,median_ns,minimum_ns,maximum_ns,refusals,processed_instructions,limit
+native,read,32,50.0,40,620,0,,
+native,llseek,32,80.0,60,960,0,,
+native,fsync,32,50.0,50,250,0,,
+linear,read,32,4606840.0,4506020,14223860,96,86,1000000
+linear,llseek,32,4584150.0,4517530,5861830,96,86,1000000
+linear,fsync,32,4564940.0,4511180,5805240,96,86,1000000
+indexed,read,32,1280.0,1260,57890,96,86,1000000
+indexed,llseek,32,920.0,870,24870,96,86,1000000
+indexed,fsync,32,1010.0,990,1390,96,86,1000000
