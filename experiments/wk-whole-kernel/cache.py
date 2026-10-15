@@ -539,6 +539,26 @@ class Cache:
             record['measurement_limit'] = 'verifier log capacity (ENOSPC)'
         self.put(identity, record, contents)
 
+    def restore_accounting(self, metrics):
+        # Historical work is bookkeeping, not a promise to read every old
+        # intermediate again. Actual record/blob reads acquire fresh pins;
+        # already materialized run/build links are protected by the collector.
+        self.counts.update(metrics['operations'])
+        self.used.update(metrics['records'])
+        self.blobs.update(metrics['blobs'])
+        self.started -= metrics['elapsed_seconds'] + max(0, time.time()-metrics['observed_unix'])
+
+    def release_completed_phase(self):
+        """Call only after all producers join and their inputs are materialized."""
+        with gc_guard(self.root), self.lock:
+            old_stream, old_path = self.pin_stream, self.pin_path
+            self.pin_path = self.root/'active'/(str(os.getpid())+'-'+uuid.uuid4().hex+'.pins')
+            self.pin_stream = self.pin_path.open('ab', buffering=0)
+            fcntl.flock(self.pin_stream, fcntl.LOCK_SH)
+            self.pinned.clear()
+            old_stream.close()
+            old_path.unlink(missing_ok=True)
+
     def snapshot(self, complete=False):
         with self.lock:
             data = dict(elapsed_seconds=time.monotonic()-self.started,

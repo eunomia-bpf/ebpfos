@@ -13,3 +13,5 @@ The scoped run uses the historicalc431e6a202d5 image and compiler71713b575, four
 Raw `results/wk-sched-compiler-refresh-20261015T103846Z/sched/` retains compressed KVM triplets, per-function table, physical/strict-cut audits, admitted typed-source ZIP and the diagnostic lost-own typed-source ZIP. Host readback source and receipt are compressed in `completion-readback/`. Generated units/load objects retire only after all analysis/CSV evidence is pushed; canonical IR, BTF and images remain borrowed in place.
 
 All five existing module-report controls pass; compressed output is retained in `completion-readback/report-controls.log.gz`.
+
+[Admission gains by body kind](admission-gains-by-kind.csv): **trace-forwarding wrappers +38 own/+0 closure; scheduler logic +2 own/+1 closure**, no losses in either group. Logic gains are `init_rt_rq` and `min_vruntime_cb_rotate`. Both groups add zero real-entry executions. Every gain remains in the named table; wrapper names/calls are independently read from retained typed bodies.

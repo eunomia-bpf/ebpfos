@@ -417,6 +417,46 @@ class Caching(unittest.TestCase):
         self.cache.put(identity, {'kind':'verdict'}, {'verifier':b'new real result'})
         self.assertEqual(self.cache.read(identity)[1]['verifier'],b'new real result')
 
+    def test_resume_accounting_does_not_pin_retired_intermediates(self):
+        import os
+        from cache import ActivePins, collect
+        obsolete=self.cache.blob(os.urandom(128*1024))
+        needed=self.cache.blob(b'actual compiled body')
+        self.cache.put(key('obsolete-stage'),dict(outputs={'unit':obsolete}))
+        metrics=self.cache.snapshot()
+        self.cache.close()
+        resumed=Cache(self.root/'cache',self.root/'resumed')
+        self.addCleanup(resumed.close)
+        resumed.restore_accounting(metrics)
+        self.assertEqual(resumed.blobs,set(metrics['blobs']))
+        self.assertEqual(resumed.used,set(metrics['records']))
+        self.assertEqual(resumed.read_blob(needed),b'actual compiled body')
+        self.assertEqual(ActivePins(resumed.root).refresh(),{needed})
+        result=collect(resumed.root,max_bytes=16384)
+        self.assertTrue(result['bounded'])
+        self.assertFalse(resumed.path('blobs',obsolete,'.gz').exists())
+        self.assertIsNone(resumed.read(key('obsolete-stage')))
+        self.assertEqual(resumed.read_blob(needed),b'actual compiled body')
+
+    def test_completed_phase_preserves_links_and_reclaims_fresh_read_pins(self):
+        import os
+        from cache import ActivePins, collect
+        old=self.cache.blob(os.urandom(128*1024))
+        linked=self.cache.blob(b'actual next-phase input')
+        raw=self.root/'linked-inputs';raw.mkdir()
+        (raw/'unit.gz').symlink_to(self.cache.path('blobs',linked,'.gz'))
+        old_journal=self.cache.pin_path
+        self.cache.release_completed_phase()
+        self.assertNotEqual(self.cache.pin_path,old_journal)
+        self.assertFalse(old_journal.exists())
+        self.assertFalse(ActivePins(self.cache.root).refresh())
+        result=collect(self.cache.root,trees=[raw],max_bytes=16384)
+        self.assertTrue(result['bounded'])
+        self.assertFalse(self.cache.path('blobs',old,'.gz').exists())
+        self.assertEqual(self.cache.read_blob(linked),b'actual next-phase input')
+        self.assertEqual(ActivePins(self.cache.root).refresh(),{linked})
+        self.assertEqual(gzip.decompress((raw/'unit.gz').read_bytes()),b'actual next-phase input')
+
     def test_under_bound_collection_preserves_reusable_records(self):
         self.cache.close(True)
         for name in ['zzz-old-diagnostic','aaa-baseline','bbb-replay']:

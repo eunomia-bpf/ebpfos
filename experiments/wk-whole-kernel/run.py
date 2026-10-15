@@ -1325,6 +1325,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         NATIVE_UNITS.names = {int(row['id']):row['function'] for row in inventory}
     from compiled_calls import retain
     inventory = retain(sys.modules[__name__], build, run, inventory, rows)
+    if CACHE is not None: CACHE.release_completed_phase()
     # Compilation has joined every worker. Publish its own feedback before
     # source-authority generation and load preparation/KVM can delay it.
     from retention import bundle_raw
@@ -1355,6 +1356,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     assemble_all(build, run, prepared, inventory, rows, load_jobs)
     indices = [i for i,r in rows.items() if r['verification'] == 'ready']
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
+    if CACHE is not None: CACHE.release_completed_phase()
     verify_all(build, run, indices, rows, args.jobs, args.batch_size)
     original_names = {r['function'] for r in original}
     final = [r for r in rows.values() if r['function'] in original_names]
@@ -1443,10 +1445,7 @@ def resume_loads(args):
         with gzip.open(run/'prepared-image.json.gz', 'rt') as stream: prepared_context = json.load(stream)
         CACHE = Cache(ROOT/'results/wk-cache', run)
         CACHE.context = prepared_context['context']
-        CACHE.counts.update(metrics['operations'])
-        CACHE.used.update(metrics['records']); CACHE.blobs.update(metrics['blobs'])
-        CACHE.pin(CACHE.blobs)
-        CACHE.started -= metrics['elapsed_seconds'] + max(0, time.time()-metrics['observed_unix'])
+        CACHE.restore_accounting(metrics)
         reused = sum(recover_preparation(run,row) for row in rows.values() if row['compiled'])
         print(f'resume {run}; frozen compiler/driver retained; reuse {reused} completed preparations', flush=True)
         return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])

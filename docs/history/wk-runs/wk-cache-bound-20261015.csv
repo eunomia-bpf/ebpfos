@@ -1,0 +1,16 @@
+metric,value
+cache_limit_bytes,200000000000
+failed_sweep_before_bytes,232151126016
+failed_sweep_after_bytes,232103387136
+failed_sweep_bounded,False
+failed_sweep_released_bytes,47738880
+inventory_live_link_bytes,16411942912
+inventory_pins_without_live_links_bytes,196336971776
+inventory_active_pins,273165
+existing_controls_passed,118
+negative_control_bounded,False
+fixed_control_bounded,True
+compiler_calls_for_controls,0
+kvm_calls_for_controls,0
+post_recovery_live_bound,pending
+quiescent_phase_pin_rotation_controls_passed,True
