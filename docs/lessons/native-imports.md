@@ -446,3 +446,16 @@ The existing exporter suffices; an added argument-proof rule was withdrawn.
 Raw `results/p-native-coherent-20261015/` retains the refusals, fixpoint failures,
 122-export replay,12 host controls and one4,096-pair KVM native/native family.
 Image admission and boundary timing remain separate measurements.
+
+The same [coherent-boundary step](../../experiments/p-asm-files/native-coherent-20261015.md)
+recovers all38 wrapper admissions in76 valid paired KVM loads. Retain the
+complete missing-prototype class before IPO; blanket early retention also
+changes the physical interfaces on which seven existing ABI exports rely.
+The230 pre-resolver gaps include229 assembly declarations and one C body;
+its full original C prototype is retained, without erasing a fixed global
+pointer from an optimized signature. Frozen objects contain image-local
+KOperation IDs and must be recompiled for the new BTF. The normal loader also
+needs the compiler-generated authority table even when it contains no writes:
+that path selects component mode. Stale-ID and observer-mode attempts remain
+raw diagnostics, excluded from the38/38 recovery. Recreate an owned thin
+archive after retiring its old member paths; update mode still reads them.

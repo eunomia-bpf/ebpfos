@@ -1,2 +1,2 @@
-rule,native_objects,owning_units,regenerated_exports,host_controls,host_pairs,KVM_pairs,differences,new_BPF_admissions,boundary_call_cost
-original source argument retention; existing scalar packets,320,43,122,12,12288,4096,0,not measured,not measured
+rule,functions,advanced,admitted,lost,valid_paired_KVM_loads,other_diagnostic_KVM_loads,native_registry_entries,native_provider_definitions,regenerated_exports,regenerated_owners,native_replacements,bpf_raw_tp_link_candidates,percpu_bytes,host_controls,host_pairs,KVM_family_pairs_per_image,family_differences,dispatch_guard_controls,isolated_boundary_ns,activated
+coherent native header closure and owning-unit ABI exports,38,38,38,0,76,152,5895,165,122,43,320,1,159040,12,12288,4096,0,7,not measured,0
