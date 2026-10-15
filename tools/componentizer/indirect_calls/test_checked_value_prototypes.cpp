@@ -7,7 +7,9 @@
 #include "llvm/Support/SourceMgr.h"
 #include <fstream>
 int main(int argc,char **argv) {
-  if(argc!=4 && argc!=5)return 2;
+  if(argc!=4 && argc!=5 && argc!=6)return 2;
+  bool requireWhole=argc==6 && StringRef(argv[5])=="require-whole";
+  if(argc==6 && !requireWhole)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -20,7 +22,7 @@ int main(int argc,char **argv) {
   // Optional function/ordinal manifest selects every newly recovered site in
   // a whole cause group, including functions with other, still refused calls.
   std::set<std::pair<std::string,unsigned>> selected;
-  if(argc==5) {
+  if(argc>=5) {
     std::ifstream manifest(argv[4]);std::string function;unsigned ordinal;
     if(!manifest)return 2;
     while(manifest>>function>>ordinal)if(!selected.insert({function,ordinal}).second)return 2;
@@ -32,12 +34,12 @@ int main(int argc,char **argv) {
     for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))
       if(!call->isInlineAsm() && !function(call->getCalledOperand()) &&
          !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call)) {
-        bool chosen=argc==5 ? selected.erase({f->getName().str(),ordinal}) : !source.sourceCallPrototype(call,0);
+        bool chosen=argc>=5 ? selected.erase({f->getName().str(),ordinal}) : !source.sourceCallPrototype(call,0);
         ++ordinal;if(chosen)sites.push_back(call);
       }
   }
   if(!selected.empty())return 2;
-  unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0;json::Array rows;
+  unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0;json::Array rows;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -52,6 +54,24 @@ int main(int argc,char **argv) {
     for(auto &arg:f->args())require(before[arg.getArgNo()]==source.objectType(&arg));
     require(!source.sourceCallPrototype(call,0));
     auto row=source.site(call);row["prototype"]=proto;rows.push_back(std::move(row));
+    if(requireWhole) {
+      stage="missing whole-value constraint";
+      int64_t targetAt=0;auto *base=GetPointerBaseWithConstantOffset(call->getCalledOperand(),targetAt,module->getDataLayout());
+      SmallVector<std::pair<DbgValueInst *,Metadata *>> locations;
+      auto found=values.debugPointers.declarations.find(base);
+      if(found!=values.debugPointers.declarations.end())for(auto &entry:found->second) {
+        auto *debug=entry.debug;Value *root=nullptr;int64_t at=0;
+        auto *pointer=values.debugPointers.pointer(debug->getVariable()->getType());
+        Analysis::SourceView view{base,entry.offset,0,{debug}};
+        if(pointer && isa_and_nonnull<DISubroutineType>(CheckedDebugPointers::unqualified(pointer->getBaseType())) &&
+           values.debugPointers.location(debug,root,at) && root==base && at==targetAt && source.viewApplies(view,call))
+          locations.push_back({debug,debug->getRawLocation()});
+      }
+      require(!locations.empty());
+      for(auto &[debug,location]:locations)debug->setRawLocation(MDNode::get(c,{}));
+      CheckedPrototypeValues unconstrained(source);require(!unconstrained.get(call));++wholeConstraints;
+      for(auto &[debug,location]:locations)debug->setRawLocation(location);
+    }
     stage="poison target";
     Value *target=call->getCalledOperand();
     call->setCalledOperand(PoisonValue::get(target->getType()));require(!values.get(call));call->setCalledOperand(target);
@@ -126,7 +146,14 @@ int main(int argc,char **argv) {
     SmallVector<std::pair<DbgValueInst *,Instruction *>> positions;
     for(auto &[dbg,expression]:expressions)positions.push_back({dbg,dbg->getNextNode()});
     for(auto &[dbg,next]:positions)dbg->moveAfter(call);
-    CheckedPrototypeValues late(source);require(late.get(call)==fragmentProto);++lateControls;
+    CheckedPrototypeValues late(source);unsigned lateProto=late.get(call);
+    // Moving a formal description leaves its source parameter-index binding
+    // intact; fragmenting it does not. Compare against the native source
+    // anchors with checked-value declarations disabled in the same IR.
+    late.declarations.clear();late.debugPointers.declarations.clear();
+    unsigned nativeProto=late.get(call);
+    if(lateProto!=nativeProto)errs()<<"late="<<lateProto<<" native="<<nativeProto<<" fragment="<<fragmentProto<<"\n";
+    require(lateProto==nativeProto);require(!lateProto || lateProto==proto);++lateControls;
     for(auto item:llvm::reverse(positions))item.first->moveBefore(item.second);
     // A removed debug value is a valid empty metadata location. It has a
     // reported operand count of one and a null getValue(), not a pointer.
@@ -149,6 +176,7 @@ int main(int argc,char **argv) {
     {"empty_debug_locations_ignored",killedControls},
     {"late_declaration_groups_ignored",lateControls},
     {"shifted_declaration_groups_ignored",shiftedControls},
+    {"whole_value_constraint_required",wholeConstraints},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));

@@ -1,0 +1,5 @@
+group,instances,functions,core_functions,max_historical_paths_blocked,advanced_instances,advanced_functions,lost,admission
+missing_source_call_prototype:load,38,37,3,841,0,0,0,unmeasured
+unsupported_native_dispatch_abi,25,20,4,843,0,0,0,unmeasured
+typed_field_choices,19,11,0,841,9,5,0,unmeasured
+missing_source_call_prototype:phi,7,7,0,841,0,0,0,unmeasured

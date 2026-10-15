@@ -1,0 +1,23 @@
+metric,value,scope
+source_functions,1006,whole paired SC group
+known_callback_choice_sites,19,all exact source prototype graphs; no relaxed-tag result used
+remaining_without_whole_constraint,10,retained refusal; ABI shape does not select a prototype
+advanced_calls,9,five functions
+before_checked_calls,1332,all previously emitted calls retained
+after_checked_calls,1341,whole class source lowering
+remaining_call_refusals,80,48 loads; 7 phis; 25 unsupported ABI
+source_lowering_losses,0,all 1006 bodies LLVM-valid
+reference_uses_retained,159,158 emitted; one prior refusal
+new_site_controls,694,all nine sites
+required_whole_declaration_controls,9,remove only the whole-value constraint; nine refusals
+new_same_register_abi_conflicts_refused,9,nine
+prior_site_controls,3916,34 prior recovery sites
+prior_recovery_sites,34,all retained
+scheduler_checked_calls,152,exact prior report equality
+scheduler_checked_addresses,52,exact prior report equality; nine reference type conflicts stay
+host_dispatch_controls,208,ten-prototype status ABI
+host_native_checked_matches,640,host diagnostic; no source execution
+host_status_refusals,11,invalid target/length
+additional_provider_prototypes,2,requests only
+new_source_admissions,unmeasured,P and WK pending
+new_kvm_runs,0,none

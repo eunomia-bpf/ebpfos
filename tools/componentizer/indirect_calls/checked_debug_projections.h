@@ -67,7 +67,8 @@ struct CheckedDebugPointers {
       fields(element,at%stride,result,depth+1);
     }
   }
-  std::set<DIType *> get(Value *value,Instruction *use,unsigned depth=0) {
+  std::set<DIType *> get(Value *value,Instruction *use,unsigned depth=0,
+                         bool whole=true,bool loads=true) {
     std::set<DIType *> result;
     if(depth>16 || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return result;
     value=value->stripPointerCastsAndAliases();
@@ -81,8 +82,8 @@ struct CheckedDebugPointers {
         if(source.viewApplies(view,where))consume(declaration.debug->getVariable()->getType(),at);
       }
     };
-    active(valueBase,use,[&](DIType *type,int64_t at) {if(at==valueAt && pointer(type))result.insert(type);});
-    if(auto *load=dyn_cast<LoadInst>(value)) {
+    if(whole)active(valueBase,use,[&](DIType *type,int64_t at) {if(at==valueAt && pointer(type))result.insert(type);});
+    if(auto *load=dyn_cast<LoadInst>(value);load && loads) {
       int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,source.m.getDataLayout());
       auto project=[&](DIType *type,int64_t viewAt) {
         auto *p=pointer(type);int64_t relative=0;

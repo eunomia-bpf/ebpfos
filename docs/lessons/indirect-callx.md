@@ -530,3 +530,20 @@ signatures still agree or refuse. The complete remaining 72-load group advances
 including shifted and post-use declarations; all 1,006 source bodies verify with
 zero lowering losses. Native/eBPF publication and WK admission remain separate.
 Raw: `results/sc-declared-call-types-20261015/`.
+
+
+The [callback-field choice group/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015.md)
+finds 19 sites with complete exact type matches but overlapping union field
+alternatives. They are choices, not simultaneous declarations of the loaded
+function pointer. Constrain those alternatives only with an independent
+whole-value declaration; all such declarations and the selected field still
+agree on the full graph. Nine sites refuse when that constraint is removed,
+and nine same-register-ABI conflicts refuse. Ten sites without a constraint
+stay unresolved; do not choose a nominal prototype from ABI shape alone.
+The broader test also exposes an invalid comparison at `txdone_hrtimer`:
+moving a formal description preserves its source parameter-index binding,
+whereas fragmenting it removes that binding. The corrected late-declaration
+control disables checked-value declarations in the same moved IR and compares
+native source anchors, retaining ordinary dominance checks. All 43 new/prior
+sites pass; source lowerings lose 0. Raw includes the initial failed test:
+`results/sc-call-type-groups-20261015/`.

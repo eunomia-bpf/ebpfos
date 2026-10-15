@@ -1,0 +1,3 @@
+entry,prototype,pointer_registers,packet_bytes,choice,stock_comparison,state
+__ebpfos_checked_status_p1295,1295,1,32,existing typed L1 status mechanism,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither supplies this returning arbitrary kernel call,request; not registration
+__ebpfos_checked_status_p1297,1297,2,16,existing typed L1 status mechanism,bpf_loop has a bounded BPF callback ABI; bpf_tail_call does not return; neither supplies this returning arbitrary kernel call,request; not registration

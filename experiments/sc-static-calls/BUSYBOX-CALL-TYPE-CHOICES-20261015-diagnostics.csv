@@ -1,0 +1,17 @@
+command,exit_code,scope,note
+before-class.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+build-before-poc.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+build-choice-controls.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+build-choice-poc.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+build-final-controls.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+build-refusal-diagnostic.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+build-type-diagnostic.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+choice-class.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+choice-controls.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+dispatch-status-differential.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+final-choice-controls.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+final-prior-controls.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+prior-source-type-controls.json.gz,-6,host LLVM/source check,formal-parameter binding survives moved metadata; late control corrected to compare native anchors in the same IR
+remaining-after-choice.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+remaining-source-types.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit
+scheduler-matching-image.json.gz,0,host LLVM/source check,diagnostic only; no source admission/execution credit

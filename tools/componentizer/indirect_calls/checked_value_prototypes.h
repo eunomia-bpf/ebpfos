@@ -118,15 +118,38 @@ struct CheckedPrototypeValues {
     auto candidates=objects(call->getCalledOperand(),call);
     auto projected=objects(call->getCalledOperand(),call,0,true);
     candidates.insert(projected.begin(),projected.end());
-    // Match the declared field's complete callback graph independently of
-    // unrelated enclosing-record fields. Unknown or competing declared
-    // callback signatures must not silently select a different witness.
-    for(auto *type:debugPointers.get(call->getCalledOperand(),call)) {
-      auto *pointer=debugPointers.pointer(type);
-      if(!pointer || !isa_and_nonnull<DISubroutineType>(CheckedDebugPointers::unqualified(pointer->getBaseType())))continue;
-      const auto &ids=description(pointer);if(ids.empty())return 0;
-      candidates.insert(ids.begin(),ids.end());
+    // Whole-value declarations constrain the call's expected signature.
+    // Union field projections are alternatives, not simultaneous types of
+    // the loaded value. Keep an alternative only when it agrees with every
+    // independent whole-value declaration. A unique contradictory field,
+    // conflicting whole declarations or an unknown callback graph refuses.
+    auto collect=[&](const std::set<DIType *> &types,std::set<unsigned> &ids) {
+      for(auto *type:types) {
+        auto *pointer=debugPointers.pointer(type);
+        if(!pointer || !isa_and_nonnull<DISubroutineType>(CheckedDebugPointers::unqualified(pointer->getBaseType())))continue;
+        const auto &matched=description(pointer);if(matched.empty())return false;
+        ids.insert(matched.begin(),matched.end());
+      }
+      return true;
+    };
+    std::set<unsigned> whole,fields;
+    if(!collect(debugPointers.get(call->getCalledOperand(),call,0,true,false),whole) ||
+       !collect(debugPointers.get(call->getCalledOperand(),call,0,false,true),fields))return 0;
+    if(!whole.empty() && !fields.empty()) {
+      std::set<unsigned> compatible;
+      for(unsigned field:fields) {
+        bool agrees=true;
+        for(unsigned declaration:whole) {
+          std::set<std::pair<unsigned,unsigned>> seen;
+          agrees &= source.btf.sameGraph(field,declaration,seen);
+        }
+        if(agrees)compatible.insert(field);
+      }
+      if(compatible.empty())return 0;
+      fields=std::move(compatible);
     }
+    candidates.insert(whole.begin(),whole.end());
+    candidates.insert(fields.begin(),fields.end());
     unsigned selected=0;
     for(unsigned id:candidates) {
       auto *p=source.btf.type(id);

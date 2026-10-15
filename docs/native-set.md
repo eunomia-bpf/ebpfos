@@ -947,3 +947,12 @@ retains typed object registers and the BPF-visible failure exit; `bpf_loop` and
 `busybox-declared-types-20261015.requests.json`. No native function body or
 KOperation is added. Raw JIT targets still refuse without safe publication;
 provider registration and WK source admission remain pending.
+
+
+The [callback field-choice rule/CSVs](../experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015.md)
+adds two prototype requests to the existing checked-status mechanism:
+`busybox-call-choices-20261015.requests.json`. [Per-entry stock/native choices](../experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015-entries.csv)
+retain typed pointer registers and stock `bpf_throw` on the BPF failure path;
+stock loop/tail-call interfaces do not supply these returning kernel calls.
+These are not native body additions or registrations. P integration, safe
+eBPF publication and WK source admission remain pending.
