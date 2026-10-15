@@ -1,0 +1,2 @@
+old_types,new_types,preserved_vars,functions,image_btf_equal_projection,rebased_allocations,changed_var_views,preserved_types_except_datasec_and_156_var_views
+67457,68244,9748,22168,True,2697,156,True

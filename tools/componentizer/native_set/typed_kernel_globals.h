@@ -8,6 +8,7 @@
 #include "kernel_percpu_storage.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
+#include "flexible_storage_extent.h"
 #include "../program_storage.h"
 #include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
@@ -91,6 +92,104 @@ inline bool hasKernelStorageViews(const ebpfos::BTF &image) {
   return false;
 }
 
+// BTF's flexible-array walk does not carry a static allocation's tail bound.
+// Retain that bound in the compiler. Only constant, in-allocation direct
+// accesses and whole-object checked calls/publications are supported here;
+// unknown offsets keep the binding refused rather than relying on that walk.
+inline bool flexibleKernelStorageUses(llvm::GlobalVariable &global,uint64_t bytes) {
+  using namespace llvm;
+  const DataLayout &layout=global.getParent()->getDataLayout();
+  SmallVector<std::pair<Value *,int64_t>,16> pending{{&global,0}};
+  std::set<std::pair<Value *,int64_t>> seen;
+  auto within=[&](int64_t offset,Type *type) {
+    if(offset<0 || !type->isSized())return false;
+    auto size=layout.getTypeStoreSize(type);
+    return !size.isScalable() && uint64_t(offset)<=bytes &&
+        size.getFixedValue()<=bytes-uint64_t(offset);
+  };
+  while(!pending.empty()) {
+    auto [value,offset]=pending.pop_back_val();
+    if(!seen.insert({value,offset}).second)continue;
+    for(User *user:value->users()) {
+      if(isa<DbgInfoIntrinsic>(user))continue;
+      if(auto *gep=dyn_cast<GEPOperator>(user)) {
+        APInt delta(64,0);int64_t next;
+        if(gep->getPointerOperand()!=value || !gep->accumulateConstantOffset(layout,delta) ||
+            __builtin_add_overflow(offset,delta.getSExtValue(),&next) ||
+            next<0 || uint64_t(next)>bytes)return false;
+        pending.push_back({cast<Value>(user),next});continue;
+      }
+      if(auto *cast=dyn_cast<BitCastOperator>(user)) {
+        if(!cast->getType()->isPointerTy())return false;
+        pending.push_back({cast,offset});continue;
+      }
+      if(auto *load=dyn_cast<LoadInst>(user)) {
+        if(load->getPointerOperand()!=value || !within(offset,load->getType()))return false;
+      } else if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(store->getPointerOperand()==value) {
+          if(!within(offset,store->getValueOperand()->getType()))return false;
+        } else if(store->getValueOperand()!=value || offset)return false;
+      } else if(auto *call=dyn_cast<CallBase>(user)) {
+        if(offset || call->getCalledOperand()==value)return false;
+      } else if(isa<ICmpInst>(user)) {
+        // Comparing a proven in-allocation address performs no access.
+      } else if(!isa<ConstantAggregate>(user) && !isa<GlobalVariable>(user))return false;
+    }
+  }
+  return true;
+}
+
+inline std::optional<StaticAllocation> flexibleKernelAllocation(llvm::GlobalVariable &global,
+    ImageTypes &types,const StaticDataIdentities &locals,unsigned variable,unsigned value,
+    bool *extended=nullptr) {
+  std::optional<StaticAllocation> allocation;
+  for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
+    auto *section=types.image.type(id);if(!btf_is_datasec(section))continue;
+    for(unsigned j=0;j<btf_vlen(section);++j) {
+      auto c=btf_var_secinfos(section)[j];if(c.type!=variable)continue;
+      if(!flexibleStorageElement(types.image,value,c.size))return {};
+      if(extended)*extended=true;
+      if(allocation)return {};
+      allocation=locals.namedAllocation(global.getName(),c.size);
+      if(!allocation || types.image.name(id)!=allocation->section ||
+          c.offset!=allocation->offset)return {};
+    }
+  }
+  return allocation;
+}
+
+template<class StorageMatches>
+bool matchesFlexibleKernelStorage(llvm::GlobalVariable &global,ImageTypes &types,
+    const StaticDataIdentities &locals,unsigned variable,unsigned value,StorageMatches matches) {
+  using namespace llvm;
+  auto *physical=dyn_cast<StructType>(global.getValueType());
+  if(!physical || !physical->isSized() || physical->containsScalableVectorType() ||
+      physical->getNumElements()<2)return false;
+  uint64_t bytes=types.layout.getTypeAllocSize(physical).getFixedValue();
+  unsigned element=flexibleStorageElement(types.image,value,bytes);
+  if(!element)return false;
+  auto allocation=flexibleKernelAllocation(global,types,locals,variable,value);
+  if(!allocation || allocation->bytes!=bytes)return false;
+  auto *native=types.image.type(types.image.strip(value));
+  unsigned last=physical->getNumElements()-1;
+  auto *tail=dyn_cast<ArrayType>(physical->getElementType(last));
+  auto *layout=types.layout.getStructLayout(physical);
+  auto *scalar=types.image.type(types.image.strip(element));
+  auto *leaf=IntegerType::get(global.getContext(),scalar->size*8);
+  if(!tail || !tail->getNumElements() || layout->getElementOffset(last)!=native->size ||
+      types.layout.getTypeAllocSize(tail).getFixedValue()!=bytes-native->size ||
+      (!tail->getElementType()->isIntegerTy(8) && !matches(tail->getElementType(),element)))return false;
+  // Project only the proof shape back to the C flexible record. Executable
+  // GEPs and the actual global allocation keep their original physical type.
+  SmallVector<Type *,16> fields(physical->elements());
+  fields.back()=ArrayType::get(leaf,0);
+  auto *prefix=StructType::get(global.getContext(),fields,physical->isPacked());
+  auto *prefixLayout=types.layout.getStructLayout(prefix);
+  for(unsigned j=0;j<last;++j)
+    if(layout->getElementOffset(j)!=prefixLayout->getElementOffset(j))return false;
+  return matches(prefix,value);
+}
+
 // Binding storage is independent of its consumers. The original allocation,
 // complete physical/source layout and lifetime must match; the ordinary
 // verifier then checks every access, pointer store and native call. No loaded
@@ -158,15 +257,20 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       id=ids.front();auto *variable=types.image.type(id);storage=variable->type;
       value=globalStorageValue(types.image.data,storage);if(!value)value=storage;
       auto bytes=btf__resolve_size(types.image.data,value);
+      bool flexible=bytes>0 && matchesFlexibleKernelStorage(global,types,locals,id,value,storageMatches);
+      bool extended=false;
+      auto tail=bytes>0 ? flexibleKernelAllocation(global,types,locals,id,value,&extended) : std::nullopt;
       if(!allocated.count(variable) || bytes<=0 ||
           btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN)refusal="no persistent allocation";
       else if(capture && !afterInit.contains(variable) &&
           !locals.readonlyAfterInit(symbol,bytes))refusal="runtime capture is not immutable after boot";
       else if(capture && module.getNamedValue(symbol))refusal="runtime capture has a second source allocation";
       else if(btf_var(variable)->linkage==BTF_VAR_STATIC &&
-          !locals.contains(symbol,bytes))refusal="ambiguous static allocation";
+          !locals.contains(symbol,bytes) && !flexible)refusal="ambiguous static allocation";
       else if(types.declarationTags.count(id))refusal="uncomposed variable contract";
-      else if(!storageMatches(global.getValueType(),value))refusal="physical layout mismatch";
+      else if(extended && !tail)refusal="unproved flexible allocation identity";
+      else if(!storageMatches(global.getValueType(),value) && !flexible)refusal="physical layout mismatch";
+      else if(tail && !flexibleKernelStorageUses(global,tail->bytes))refusal="unproved flexible allocation access";
       else for(auto *description:source) {
         auto *type=description->getVariable()->getType();
         auto *native=types.image.type(types.image.strip(value));

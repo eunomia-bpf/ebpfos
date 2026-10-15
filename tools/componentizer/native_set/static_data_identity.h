@@ -83,6 +83,16 @@ public:
         found->second.section!=section)return false;
     offset=found->second.offset;return true;
   }
+  std::optional<StaticAllocation> namedAllocation(llvm::StringRef name,uint64_t bytes)const {
+    auto found=symbols.find(name.str());
+    if(!valid || !bytes || found==symbols.end() || found->second.count!=1 ||
+        !found->second.allocated || found->second.bytes!=bytes)return {};
+    auto &entry=found->second;
+    for(auto &other:intervals)
+      if(other.name!=name && entry.address<other.address+other.bytes &&
+          other.address<entry.address+bytes)return {};
+    return StaticAllocation{name.str(),entry.section,entry.offset,bytes};
+  }
   std::optional<StaticAllocation> allocationAt(uint64_t address,uint64_t bytes)const {
     if(!valid || !bytes)return {};
     std::optional<StaticAllocation> result;

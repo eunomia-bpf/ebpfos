@@ -1,0 +1,5 @@
+case,rc,expected
+common-refresh-old,-6,missing or ambiguous image VAR
+full-refresh-old,-6,physical layout mismatch
+old-image-new,-6,missing or ambiguous image VAR
+full-refresh-new,0,typed kernel symbol

@@ -1,0 +1,7 @@
+id,function,control,source_sha256,before_stage,after_stage,advanced,before_admitted,after_admitted,source_driver_body_equal_before,source_driver_body_equal_after,paired_drivers_equal,remaining
+4320,__schedule,False,d8b6e12cf5a3c12b918bcdad3c992909f89ec4009d4443af90e50bf6015b64ba,kernel-globals,types,True,False,False,False,False,True,unresolved indirect targets
+sched_show_task,sched_show_task,False,e75f9b1b10cd9679493a3350ffb3c9ee1c3b022f2856763a3161e25a72fa6733,native-boundary,native-boundary,False,False,False,True,True,True,source _printk ABI
+4849,sched_clock_init_late,False,1160a6b08e07384fa2d34cff462ed7102f016ab6be6fabd7fe102e3afad23128,kernel-globals,kernel-globals,False,False,False,True,True,True,inverted scheduler clock storage
+4853,clear_sched_clock_stable,False,3b9304c5de06708debab43516405a0f0048c8cc781fd22efc19a5ec384aad6df,kernel-globals,kernel-globals,False,False,False,True,True,True,inverted scheduler clock storage
+cpu_in_idle,cpu_in_idle,True,25e55df7326fed16db78bb96cc18b9c5feae268a1a315c94880a62c5567a3bd2,complete,complete,False,True,True,True,True,True,
+in_sched_functions,in_sched_functions,True,7810a6231fb102ecd9980798c17fcf808c023ca464b3ecb252f70c2224d38ece,complete,complete,False,True,True,True,True,True,

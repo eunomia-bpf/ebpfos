@@ -4,10 +4,11 @@
 #include "static_data_identity.h"
 #include "global_storage_views.h"
 #include "computed_scalar_vars.h"
+#include "flexible_storage_extent.h"
 #include <algorithm>
 #include <cstdio>
 using namespace ebpfos;
-struct Cell { std::string name; unsigned value,bytes,offset,id; };
+struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; };
 int main(int argc,char **argv) {
   if(argc!=4)return 2;
   BTF old(argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
@@ -41,7 +42,7 @@ int main(int argc,char **argv) {
     std::vector<btf_var_secinfo> live;bool valid=true;
     for(unsigned k=0;k<btf_vlen(oldArea);++k) {
       auto c=btf_var_secinfos(oldArea)[k];auto *var=old.type(c.type);uint64_t offset;
-      if(!var || !btf_is_var(var) || btf__resolve_size(old.data,var->type)!=c.size ||
+      if(!var || !btf_is_var(var) || !native_set::allocatedStorageExtent(old,var->type,c.size) ||
           !locals.location(old.name(c.type),section,c.size,offset) ||
           offset>=extent || c.size>extent-offset) {valid=false;break;}
       c.offset=offset;live.push_back(c);
@@ -55,13 +56,30 @@ int main(int argc,char **argv) {
       auto c=btf_var_secinfos(area)[j];auto *var=fresh.type(c.type);
       if(!var || !btf_is_var(var))return 5;
       std::string name=fresh.name(c.type);
-      if(btf_var(var)->linkage!=BTF_VAR_STATIC || !old.find(BTF_KIND_VAR,name).empty() ||
+      unsigned linkage=btf_var(var)->linkage;
+      bool flexible=native_set::flexibleStorageElement(fresh,var->type,c.size);
+      auto allocation=locals.namedAllocation(name,c.size);
+      bool identity=flexible ? allocation && allocation->section==section && allocation->offset==c.offset :
+          locals.matches(name,section,c.offset,c.size);
+      if((linkage!=BTF_VAR_STATIC && !(linkage==BTF_VAR_GLOBAL_ALLOCATED && flexible)) || !old.find(BTF_KIND_VAR,name).empty() ||
           fresh.find(BTF_KIND_VAR,name).size()!=1 || selected.count(name) ||
-          !locals.matches(name,section,c.offset,c.size) ||
-          btf__resolve_size(fresh.data,var->type)!=c.size || fresh.storageDeclTags.count(c.type))continue;
+          !identity || !native_set::allocatedStorageExtent(fresh,var->type,c.size) || fresh.storageDeclTags.count(c.type))continue;
       auto *root=fresh.type(var->type);if(!root)continue;
       unsigned match=0;bool ambiguous=false;
       std::map<unsigned,unsigned> records;
+      // A unique complete named record fixes its child IDs through its own
+      // fields. Identical records elsewhere in the image cannot change those
+      // edges. Pointer/array roots have no such nominal anchor and still need
+      // the independent unique-record mapping below.
+      bool anchored=(btf_is_struct(root) || btf_is_union(root)) && !fresh.name(var->type).empty();
+      if(anchored) {
+        unsigned count=0;
+        for(unsigned candidate:old.find(btf_kind(root),fresh.name(var->type))) {
+          std::set<std::pair<unsigned,unsigned>> graph;
+          if(both.sameGraph(candidate,base+var->type-1,graph) && ++count==2)break;
+        }
+        if(count!=1)continue;
+      }
       for(unsigned id:old.find(btf_kind(root),fresh.name(var->type))) {
         std::set<std::pair<unsigned,unsigned>> seen;
         if(!both.sameGraph(id,base+var->type-1,seen))continue;
@@ -70,7 +88,7 @@ int main(int argc,char **argv) {
         for(auto [a,b]:seen) {
           auto *type=both.type(a);
           if(btf_is_struct(type) || btf_is_union(type)) {
-            if(!uniqueRecords.count(b)) {
+            if(!anchored && !uniqueRecords.count(b)) {
               auto candidates=old.find(btf_kind(type),both.name(b));
               // The current successful graph already proves one mapping.
               // Revisit it only when another nominal record could match.
@@ -81,7 +99,7 @@ int main(int argc,char **argv) {
               }
               uniqueRecords[b]=count==1;
             }
-            if(!uniqueRecords[b]){ambiguous=true;break;}
+            if(!anchored && !uniqueRecords[b]){ambiguous=true;break;}
             auto [where,inserted]=records.emplace(b,a);
             if(!inserted && where->second!=a){ambiguous=true;break;}
           }
@@ -98,7 +116,7 @@ int main(int argc,char **argv) {
       for(auto x:retained[sec])overlap|=overlaps(x);
       for(auto x:additions[sec])overlap|=overlaps(x);
       if(overlap || !c.size || c.offset>=extent || c.size>extent-c.offset)continue;
-      unsigned id=total+cells.size();cells.push_back({name,match,c.size,c.offset,id});
+      unsigned id=total+cells.size();cells.push_back({name,match,c.size,c.offset,id,linkage});
       additions[sec].push_back({id,c.offset,c.size});selected.insert(name);
       printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
     }
@@ -134,7 +152,7 @@ int main(int argc,char **argv) {
     if(added<0 || unsigned(added)!=id)return 5;
   }
   for(auto c:cells)
-    if(btf__add_var(out,c.name.c_str(),BTF_VAR_STATIC,c.value)!=int(c.id))return 5;
+    if(btf__add_var(out,c.name.c_str(),c.linkage,c.value)!=int(c.id))return 5;
   if(native_set::describeGlobalStorageViews(out)<0)return 6;
   raw=btf__raw_data(out,&size);FILE *file=fopen(argv[3],"wb");
   if(!file || fwrite(raw,1,size,file)!=size || fclose(file))return 6;
