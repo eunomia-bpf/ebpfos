@@ -70,6 +70,7 @@ original extracted inputs, actual native subsets, 52 host controls,
 initial traversal interruption and unsuccessful initial `-lbpf` link,
 final plugin, objects/writer tables and KVM command/serial/receipts. The final
 build links the same installed `libbpf.so.1` used by WK's plugins. Source and
-derived archives preserve the exact compiler inputs. The sole U build is
-about50 MiB and is deleted after this analysis and extracts are pushed; raw
-evidence remains. Annotations +0, total1. Containing WK acceptance pending.
+derived archives preserve the exact compiler inputs. After source/evidence commit **db67db0ce** was pushed, the archived two ELF
+and writer hashes and all three changed compiler/test source files were checked
+against the build. The sole **48,825,019-byte** U build was then deleted; raw
+evidence remains (`cleanup.json.gz`). Annotations +0, total1. Containing WK acceptance pending.
