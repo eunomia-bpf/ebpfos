@@ -776,6 +776,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                     # checked physical ABI. Rebuilding it from the whole image
                     # would lose its per-root native boundary. The normal typed
                     # linker joins the retained compiled providers instead.
+                    # A warm symbol query returns without materializing unit.o
+                    # or its directory; the linker still needs real scratch.
+                    folder.mkdir(exist_ok=True)
+                    created_folder = True
                     memberfile = folder/'compiled-members'
                     memberfile.write_text('\n'.join(sorted(available))+'\n')
                     table = folder/'compiled-units.tsv'

@@ -13,6 +13,32 @@ import scoped
 
 
 class SerializedRerun(unittest.TestCase):
+    def test_preparation_resume_retains_real_rows_edges_and_failures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw=Path(directory)
+            identity=dict(git='frozen',input=dict(image='kernel',btf='btf',**{'image.bzImage':'kernel','vmlinux.btf':'btf'}))
+            inventory=[dict(id=str(i),function=n) for i,n in enumerate(['root','callee','failed'])]
+            rows=[dict(id=i,function=n,compiled=i<2,verification='ready' if i==0 else 'pending')
+                  for i,n in enumerate(['root','callee','failed'])]
+            data={'identity.json.gz':gzip.compress(json.dumps(identity).encode()),
+                  'per-function.jsonl.gz':gzip.compress(('\n'.join(map(json.dumps,rows))+'\n').encode()),
+                  'source-functions.tsv.gz':gzip.compress(b'id\tfunction\tcallees\tindirect\n0\troot\tcallee,failed\t0\n1\tcallee\t\t0\n2\tfailed\t\t0\n')}
+            for kind,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
+                (raw/kind).mkdir()
+                for i in (0,1):(raw/kind/(str(i)+suffix)).write_bytes(gzip.compress(b'actual retained artifact'))
+            restored,graph=scoped.restore_compiled_checkpoint(data,identity,inventory,{'root'},raw)
+            self.assertEqual(list(restored.values()),rows)
+            self.assertEqual(graph[0]['callees'],'callee,failed')
+            self.assertFalse(restored[2]['compiled'])
+            for changed in [dict(git='different',input=identity['input']),dict(git='frozen',input=dict(image='other',btf='btf'))]:
+                with self.assertRaisesRegex(ValueError,'same compiler'):
+                    scoped.restore_compiled_checkpoint(data,changed,inventory,{'root'},raw)
+            with self.assertRaisesRegex(ValueError,'function IDs'):
+                scoped.restore_compiled_checkpoint(data,identity,[dict(id='9',function='root')],{'root'},raw)
+            (raw/'units/1.bc.gz').unlink()
+            with self.assertRaisesRegex(ValueError,'real compiled units: callee'):
+                scoped.restore_compiled_checkpoint(data,identity,inventory,{'root'},raw)
+
     def test_retired_auxiliary_names_preserve_exact_preparation_exclusions(self):
         with tempfile.TemporaryDirectory() as directory:
             previous=Path(directory)

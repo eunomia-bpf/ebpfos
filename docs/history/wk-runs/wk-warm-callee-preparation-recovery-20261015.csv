@@ -1,0 +1,14 @@
+metric,value
+originals,827
+retained_compiled_bodies,551
+retained_rows,6884
+retained_source_graph_records,21625
+failing_root_id,4312
+pre_fix_reproduced_failures,1
+symbol_query_tests,7
+scoped_tests,14
+batch_tests,69
+preparation_tests,23
+tests_total,113
+repair_kvm_calls,0
+repair_admission_credit,0

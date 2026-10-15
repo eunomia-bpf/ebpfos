@@ -91,6 +91,44 @@ class LeafSymbols(unittest.TestCase):
                     self.query(b'broken input', name)
         self.assertEqual(invoke.call_count, 2)
 
+    def test_warm_symbols_join_real_callee_without_existing_scratch(self):
+        build=self.root/'build';build.mkdir()
+        raw=self.root/'raw';raw.mkdir()
+        inventory=[dict(id=str(i),function=name,callees=callees,indirect='0')
+                   for i,name,callees in [(0,'root','callee,missing'),(1,'callee',''),(2,'missing','')]]
+        rows={i:dict(id=i,function=row['function'],compiled=i!=2,verification='pending')
+              for i,row in enumerate(inventory)}
+        for kind,suffix in [('objects','.o'),('units','.bc')]:
+            (raw/kind).mkdir()
+            for i in (0,1):(raw/kind/(str(i)+suffix+'.gz')).write_bytes(gzip.compress(('real '+str(i)).encode()))
+        queries=[];linked=[]
+        def symbols(data,path,log):
+            # This is the existing warm-query contract tested above: no ELF
+            # and no scratch directory are materialized.
+            self.assertFalse(path.exists());queries.append(data)
+            return ' U callee\n' if data==b'real 0' else ''
+        def command(stage,argv,log,inputs,outputs,**kwargs):
+            if stage=='link/compiled-dependencies':
+                linked.append(inputs['members'].read_text().splitlines())
+                self.assertEqual(inputs['callee'].read_bytes(),b'real 1')
+                self.assertEqual(inputs['root'].read_bytes(),b'real 0')
+                outputs['unit'].write_bytes(b'joined real bodies')
+                outputs['graph'].write_text('')
+                return 0,''
+            self.assertEqual(stage,'link/driver')
+            self.assertEqual(inputs['unit'].read_bytes(),b'joined real bodies')
+            return 1,'fixture stops after actual body selection'
+        with patch.object(run,'CACHE',None),patch.object(run,'undefined_symbols',side_effect=symbols), \
+             patch.object(run,'cached_command',side_effect=command), \
+             patch.object(run,'environment',return_value={}),patch.object(run,'CANONICAL',self.root):
+            run.assemble_all(build,raw,self.root/'prepared.bc',inventory,rows,1,indices=[0],retry_resources=False)
+        self.assertEqual(linked,[['callee','root']])
+        self.assertEqual(queries,[b'real 0',b'real 1'])
+        self.assertEqual(rows[0]['partial_compiled_members'],['callee','root'])
+        self.assertEqual(rows[0]['blocking_callees'],['missing'])
+        self.assertEqual(rows[0]['verification'],'link_failure')
+        self.assertFalse((build/'loads/0').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

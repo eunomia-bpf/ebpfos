@@ -5,6 +5,7 @@ Only orchestration/metadata lives here. Existing LLVM passes compile and mark
 native calls; the existing loader and L1 verifier supply all verdicts.
 """
 import argparse
+import ast
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
@@ -34,6 +35,46 @@ def packed(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
     data=value if isinstance(value,bytes) else json.dumps(value,sort_keys=True).encode()
     path.write_bytes(gzip.compress(data,mtime=0))
+
+
+def compiled_checkpoint(raw):
+    """Keep the actual stopped compilation, before preparation rewrites tables."""
+    names=['identity.json.gz','per-function.jsonl.gz','source-functions.tsv.gz','cache-metrics.json.gz']
+    data={name:(raw/name).read_bytes() for name in names}
+    saved=raw/'preparation-recovery'/'compiled-checkpoint';saved.mkdir(parents=True,exist_ok=True)
+    for name,value in data.items():
+        target=saved/name
+        if not target.exists():target.write_bytes(value)
+    return data
+
+
+def restore_compiled_checkpoint(data, identity, inventory, roots, raw):
+    previous=json.loads(gzip.decompress(data['identity.json.gz']))
+    expected=dict(identity['input'])
+    expected.update({'image.bzImage':expected['image'],'vmlinux.btf':expected['btf']})
+    if previous['git']!=identity['git'] or previous['input']!=expected:
+        raise ValueError('preparation resume requires the same compiler and canonical/native inputs')
+    rows={r['id']:r for r in map(json.loads,gzip.decompress(data['per-function.jsonl.gz']).decode().splitlines())}
+    graph=list(csv.DictReader(io.StringIO(gzip.decompress(data['source-functions.tsv.gz']).decode()),delimiter='\t'))
+    ids={r['function']:int(r['id']) for r in inventory}
+    if not roots<={r['function'] for r in rows.values()} or any(
+            ids.get(r['function'])!=int(r['id']) for r in graph):
+        raise ValueError('preparation resume has incomplete or changed function IDs')
+    for row in rows.values():
+        if row['compiled']:
+            for kind,suffix in [('objects','.o.gz'),('units','.bc.gz')]:
+                if not (raw/kind/(str(row['id'])+suffix)).is_file():
+                    raise ValueError('preparation resume lacks real compiled '+kind+': '+row['function'])
+    return rows,graph
+
+
+def resume_preparation_runner(runner, path=None):
+    """Refresh host scratch handling only; retain every frozen compiler tool."""
+    path=Path(path) if path else ROOT/'experiments/wk-whole-kernel/run.py'
+    source=path.read_bytes();tree=ast.parse(source,filename=str(path))
+    node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='assemble_all')
+    exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),runner.__dict__)
+    return dict(path=str(path),sha256=runner.digest(path),scope='host load preparation only; frozen compiler tools unchanged')
 
 
 def definition_line(row):
@@ -183,6 +224,7 @@ def prepare(runner, build, raw):
 
 def measure(args):
     build=args.build.resolve();raw=args.raw.resolve();build.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
+    resumed=compiled_checkpoint(raw) if getattr(args,'resume_preparation',False) else None
     captured=snapshot(ROOT,args.revision,store=build/'sources')
     # The generic compiler snapshot captures source files, while this exact
     # preparation also reads the small durable assembly-census CSV beside its
@@ -195,6 +237,7 @@ def measure(args):
     # Import the captured siblings in this independent process, never in WK's
     # already-running controller. All compiler source paths belong to this pin.
     sys.path.insert(0,str(captured.runner.parent));runner=importlib.import_module('run')
+    resumed_host=resume_preparation_runner(runner,getattr(args,'preparation_runner',None)) if resumed is not None else None
     runner.ROOT=ROOT
     runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set))
     from cache import Cache, content, key
@@ -242,6 +285,8 @@ def measure(args):
     definition(provided,build/'inputs/native-set.def',excluded=roots|admitted,allowed=baseline_symbols)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
+    if resumed is not None:
+        runner.CACHE.restore_accounting(json.loads(gzip.decompress(resumed['cache-metrics.json.gz'])))
     runner.CACHE.context=dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
         ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
         source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
@@ -251,6 +296,7 @@ def measure(args):
         '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+    if resumed_host:identity['host_load_preparation']=resumed_host
     load_jobs=args.load_jobs or args.jobs
     identity['load_preparation_workers']=load_jobs
     if args.admitted_baseline:
@@ -299,6 +345,11 @@ def measure(args):
         if any(by_name[n].get('native_entry') for n in roots):raise RuntimeError('root body removed by global native marking')
         table(raw/'functions.tsv.gz',inventory)
         rows.update(native_rows(inventory))
+        if resumed is not None:
+            restored,source_graph=restore_compiled_checkpoint(resumed,identity,inventory,roots,raw)
+            rows.update(restored)
+            by_name.update({r['function']:r for r in source_graph})
+            print('resumed compiled rows',sum(r['compiled'] for r in restored.values()),'without recompilation',flush=True)
         compiled_lower=runner.lower
         def imports(source,index,folder,logs):
             name=by_name_by_id[index]['function'];native_file=build/'native-subsets'/f'{index}.def'
@@ -527,6 +578,8 @@ if __name__=='__main__':
     parser.add_argument('--load-jobs',type=int,
         help='host load-preparation workers; compiler workers and KVM configuration are unchanged')
     parser.add_argument('--inventory-reader',type=Path)
+    parser.add_argument('--resume-preparation',action='store_true',help='reuse the stopped same-input compiled rows and real units; refresh host load preparation only')
+    parser.add_argument('--preparation-runner',type=Path,help='retained host runner source for --resume-preparation; compiler tools stay frozen')
     parser.add_argument('--module-members',type=Path,help='complete module/function CSV; use a strict native outside cut')
     parser.add_argument('--module-name',help='module name in --module-members')
     parser.add_argument('--module-source-reader',type=Path,help='read-only prepared-function source-unit census')
