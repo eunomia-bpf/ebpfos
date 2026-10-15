@@ -1,0 +1,8 @@
+function,registered_wrapper,overlapping_busybox_paths,original_tags,wrapper_tags
+__get_user_pages,__ebpfos_native_packet___get_user_pages,243,-1 bpf_kfunc,-1 bpf_kfunc
+__rmqueue_pcplist,__ebpfos_native_packet___rmqueue_pcplist,243,-1 bpf_kfunc,-1 bpf_kfunc
+alloc_vmap_area,__ebpfos_native_packet_alloc_vmap_area,1,-1 bpf_kfunc,-1 bpf_kfunc
+do_mmap,__ebpfos_native_packet_do_mmap,1,-1 bpf_kfunc,-1 bpf_kfunc
+do_vmi_munmap,__ebpfos_native_packet_do_vmi_munmap,3,-1 bpf_kfunc,-1 bpf_kfunc
+get_user_pages_remote,__ebpfos_native_packet_get_user_pages_remote,243,-1 bpf_kfunc,-1 bpf_kfunc
+mtree_alloc_cyclic,__ebpfos_native_packet_mtree_alloc_cyclic,,-1 bpf_kfunc,-1 bpf_kfunc

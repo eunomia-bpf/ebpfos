@@ -4,6 +4,13 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Registered packet markers/CSVs](native-packet-markers-20261015.md):7 registered
+interfaces/10 BusyBox callers; leading243 overlapping paths. Reuse the existing
+registration-marker classification; compilation0→7/no losses, admission WK pending.
+One ABI family matches8,192 KVM result/store pairs including4,096 alias cases;
+17 controls retain contract/pointee/ABI refusals. Image/definition unchanged.
+SC keeps the exposed indirect stop; P keeps the record/overwide bindings.
+
 [Ignored native pointer results/CSVs](native-ignored-pointer-20261015.md):1
 interface/1 BusyBox root,244 overlapping paths. `schedule_tail` newly compiles
 0→1 at29 instructions with current type passes; admission remains WK pending.

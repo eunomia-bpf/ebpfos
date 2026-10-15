@@ -1,0 +1,11 @@
+function,compiled_before,compiled_after,after_stage,after_diagnostic,after_instructions
+__get_vm_area_node,False,True,compiled,,125
+__vm_munmap,False,True,compiled,,95
+get_arg_page,False,True,compiled,,56
+get_page_from_freelist,False,False,codegen,"error: kernel-src/mm/page_alloc.c:2388:10: in function get_page_from_freelist ptr (i32, i32, ptr, ptr): 0x5df28604ca60: i64 = GlobalAddress<ptr @try_to_claim_block> 0, kernel-src/mm/page_alloc.c:2388:10 @[ kernel-src/mm/page_alloc.c:2487:10 @[ kernel-src/mm/page_alloc.c:3218:11 @[ kernel-src/mm/page_alloc.c:3403:9 @[ kernel-src/mm/page_alloc.c:3938:10 ] ] ] ] too many arguments",
+get_user_pages_remote,False,True,compiled,,276
+map_vdso,False,True,compiled,,193
+mmap_action_complete,False,False,types,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+simple_offset_add,False,True,compiled,,30
+vm_brk_flags,False,False,native-boundary,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO,
+vm_mmap_pgoff,False,True,compiled,,105

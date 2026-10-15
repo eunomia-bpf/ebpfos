@@ -43,3 +43,16 @@ The [independent user-address contract/CSV](../../experiments/v-verifier/USER-AD
 The [literal-record input rule/CSV](../../experiments/v-verifier/LITERAL-RECORD-INPUTS-20261012.md) uses a compiler marker to inline generated leaf bodies, not to grant memory authority. Adding it before `Function::setAttributes` lost it: the first host screen bound 23 tables but inlined zero calls. Applying the marker after the attribute replacement inlines 47 calls. Clang's own prior specializations also removed host exclusion sites; the final control retains them using frontend IR followed by basic SSA and argument-attribute passes. Raw initial/final checks are retained in the cited compiler archive.
 
 The [constant-binding follow-up/CSV](../../experiments/v-verifier/BOUND-NUMERIC-GRAPHS-20261012.md) repairs the repeat-preparation limitation observed in the literal-record compatibility check. A NULL-bound optional-output branch remained in the clone; its unreachable store invalidated the numeric graph on the second preparation. Fold source conditions proved constant by LLVM and remove unreachable blocks before rechecking the clone, then recheck available call graphs after specialization even when no register-input inlining occurs. Four control caller profiles now survive repetition; changed address-reconstructing bodies still invalidate numeric and reader profiles. The existing ABI suite and 2,048 separate-native KVM pairs pass. The first attribution attempt admitted without execution until its emitted BTF entry name was supplied; both attempts are retained.
+
+## Registered scalar-packet entries, 2026-10-15
+
+The [P scalar-packet pair/CSVs](../../experiments/p-asm-files/native-packet-markers-20261015.md)
+finds seven already-registered wrappers refused because their original FUNC's
+`bpf_kfunc` declaration marker obstructed every argument permutation. Reuse
+`ImageTypes::functionSignatureTags`, which already distinguishes that exact
+function-level, unflagged marker from semantic contracts. Parameter/value/unknown
+tags, changed pointees and malformed ABIs remain refused. Ten selected BusyBox
+callers compile0→7 with unchanged image/definition; the leading interfaces block243
+overlapping paths.17 controls and8,192 generic KVM result/full-store pairs
+(including4,096 alias cases) pass. No original admission or execution is claimed;
+WK owns that measurement. Raw: `results/p-native-packet-markers-20261015/`.

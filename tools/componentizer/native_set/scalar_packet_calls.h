@@ -43,8 +43,11 @@ inline unsigned bindScalarPacketCalls(llvm::Module &module,const List &list,
           t && (btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t)) &&
           !arg.ends_with("__sz") && !arg.ends_with("__szk");
     }
-    for(auto [flag,index,tag]:types.image.storageDeclTags[oldIds[0]])
-      if(reordered || index>=4)valid=false;
+    // ImageTypes already separates resolve_btfids' registration-only marker
+    // from source contracts. Only the latter can obstruct argument movement.
+    if(types.functionSignatureTags.count(oldIds[0]))
+      for(auto [flag,index,tag]:types.image.storageDeclTags[oldIds[0]])
+        if(reordered || index>=4)valid=false;
     if(reordered)for(unsigned i=0;i<count;++i) {
       StringRef arg=btf__name_by_offset(types.image.data,btf_params(original)[i].name_off);
       if(arg.ends_with("__sz") || arg.ends_with("__szk"))valid=false;
