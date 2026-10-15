@@ -141,5 +141,7 @@ use the positive grouped form and real storage/authority path. This prototype
 adds no activation/quiescence mechanism or live-entry count.
 
 [Raw-output deletion record](cleanup.md), [removed paths](retirement.csv).
-Predecessor recovery archives were deleted after publication; fresh replay
-requires regeneration. Current raw files remain only during active inspection.
+The current run and predecessor recovery archives were deleted after their
+analyses/CSVs were pushed and inspection finished. Fresh replay requires
+regeneration. In ir.csv, helper_count=0 means absent/nonconstant, not a
+zero-visit allowance; the dynamic remaining counts are specified above.

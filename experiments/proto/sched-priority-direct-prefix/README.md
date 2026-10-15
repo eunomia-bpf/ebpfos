@@ -21,16 +21,14 @@ inspect the remaining code generation before proposing a product change.
 [Analysis and handoff](analysis.md), [paired results](paired-summary.csv),
 [all per-input tails](latency.csv).
 
-Raw evidence: `results/proto-sched-priority-direct-prefix-20261015-01/`.
-`run.py --out <path> --stage build|context|native|step|quad|memory|ssa32|ssa128|paired`
-records commands and source snapshots. Recovery requires the preceding derived
-artifacts; raw retention/removal is recorded separately when cleanup occurs.
+Historical raw evidence: `results/proto-sched-priority-direct-prefix-20261015-01/`.
+After the analysis and extracts were pushed and inspection finished, this run
+and its predecessor archives were deleted under the disk-emergency request.
+[Removal record](cleanup.md), [all paths](retirement.csv). Fresh replay needs
+regenerated derived inputs before invoking `run.py --out <path> --stage
+build|context|native|step|quad|memory|ssa32|ssa128|paired`.
 
-[Disk cleanup](cleanup.md) records removed predecessor raw archives. Existing
-current-run inputs remain available for active code inspection; fresh replay
-requires regenerating removed predecessor artifacts.
-
-[Compiler frames](frames.csv) show 8–9 new driver spill slots after direct
-prefix formation, despite a one-byte temporary after scalar replacement.
-The final recognizer checks all enclosing state drivers; 16 host controls pass
-and final-source replay reproduces all six executed transformed ELF objects.
+[Compiler frames](frames.csv) show 8–9 new driver spill slots despite a
+one-byte temporary after scalar replacement. The final recognizer checks all
+enclosing state drivers; 16 host controls pass and final-source replay
+reproduces all six executed transformed ELF objects.
