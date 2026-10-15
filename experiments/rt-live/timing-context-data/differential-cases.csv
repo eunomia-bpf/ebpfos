@@ -1,0 +1,5 @@
+function,version,input_bits,native_result,compiled_result,match,native_calls,compiled_calls
+arch_cpu_idle_exit,1,,0,0,True,4,4
+arch_cpu_idle_exit,2,,0,0,True,4,4
+arch_cpu_idle_prepare,1,,0,0,True,1,1
+arch_cpu_idle_prepare,2,,0,0,True,1,1

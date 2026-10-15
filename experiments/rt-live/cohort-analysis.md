@@ -81,7 +81,8 @@ attempts fault in `sched_cgroup_fork`. Its real Linux caller reaches the
 `__ebpfos_checked_status_p4990` failure branch; status remains1, and the retained
 invalid-op operation executes at JIT offset0xc0. The handler's registered ABI
 and BPF admission did not prove that its catalog accepts all valid source
-callbacks. Both journals restore native bindings and close; they do not undo
+callbacks. The [two extracted faults](cohort-data/runtime-faults.csv) retain the JIT site
+and kernel warnings. Both journals restore native bindings and close; they do not undo
 the source's completed stores or locks, and the guests report IRQ/preemption
 state warnings. These are actual failed workload differentials, not successful
 forced-failure tests or captured same-input function differentials.
@@ -184,3 +185,9 @@ NMI-atomic publication or proof that all suspended old frames drained. Published
 graphs remain resident. Rollback restores bindings; unchanged data layouts and
 two copies of the same compiled object do not prove arbitrary-version effects,
 migration, physical retirement or recovery of scheduling state after a fault.
+
+The [observer follow-up](timing-context-analysis.md) repairs locking-call pairing
+on the identical component and native image. Its separate data records22 timed
+functions and preserves its larger tails; the earlier window above remains.
+Compiled observation begins at JIT entry after the binding jump, so neither
+window measures the jump or a complete caller-to-caller cost.

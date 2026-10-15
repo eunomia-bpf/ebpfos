@@ -23,8 +23,10 @@ static __always_inline int identity(struct call_key *key,__u32 cpu)
  if(bpf_probe_read_kernel(&offset,sizeof(offset),(const char *)&__per_cpu_offset+cpu*sizeof(offset)))return -1;
  if(bpf_probe_read_kernel(&context,sizeof(context),(const void *)((__u64)&__preempt_count+offset)))return -1;
  key->task=bpf_get_current_task();key->which=configuration.which;
- // This bit is an inverted NEED_RESCHED flag, not execution-context depth.
- key->context=context&0x7fffffff;return 0;
+ // Keep IRQ/softirq/NMI nesting, but exclude PREEMPT_MASK (the low eight
+ // bits) and inverted NEED_RESCHED. Lock/unlock functions can legitimately
+ // change preemption depth between their own entry and return.
+ key->context=context&0x7fffff00;return 0;
 }
 static __always_inline int epoch(__u64 task,__u64 *value)
 {

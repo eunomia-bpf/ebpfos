@@ -244,3 +244,13 @@ isolated adapter cost. All12 loads'3720 results match; the clocks, failed
 receipt assumptions and every timing sample remain. Boot parameters and a
 final clock read do not by themselves establish a stable measurement window.
 Raw: `results/p-native-packet-class-20261015/packet{,-tsc}.output.tar.gz`.
+
+The [RT locking-call observer repair](../../experiments/rt-live/timing-context-analysis.md)
+finds370 native and338 compiled `double_rq_lock` entries/exits with no spans:
+the timestamp key included normal preemption depth, which the source locking
+API changes. Retaining IRQ/softirq/NMI nesting while excluding the low
+PREEMPT_MASK bits pairs every315 native/360 compiled call in a fresh KVM run.
+The same object/image/workload and separate windows keep attribution bounded;
+large timing tails remain. Also identify the measurement boundary: JIT-entry
+observation occurs after the binding jump and cannot price that jump or the
+complete caller-to-caller call. No stateful function differential follows.

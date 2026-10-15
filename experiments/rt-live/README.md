@@ -208,3 +208,9 @@ now stops the whole request. Checked native dispatch without an established
 runtime target set remains a closure refusal after a real guarded callback
 fault. The common scheduler workload also queries RR intervals and proc stats;
 none of these checks substitutes for a captured function differential.
+
+The [preemption-depth observer follow-up](timing-context-analysis.md) pairs
+locking functions whose ordinary preemption count changes across the call.
+It retains IRQ/softirq/NMI nesting, CPU/task-switch exclusions and separate
+native/compiled KVM runs on the same135-entry object. Measurements start at
+native/JIT body entries; they do not isolate the binding jump or a full call.
