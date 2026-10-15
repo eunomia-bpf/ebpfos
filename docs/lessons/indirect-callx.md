@@ -637,3 +637,21 @@ P registration and WK admission are pending. The initial ancillary CORE export
 used its `image_function` flag as a name; read `function` with that flag equal
 to1 instead. The corrected CSV retains the initial export as a labelled raw
 diagnostic; neither newly advanced function is a CORE member.
+
+
+The [lazy symbol-edge rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-SYMBOL-CALL-TYPES-20261015.md)
+finds an exact FUNC contract while the lazy function has no attached
+DISubprogram. Join complete BTF graphs across every PHI/select edge without
+materializing the body. The older static prototype helper strips qualifiers:
+a same-register-ABI duplicate FUNC with a changed pointee qualifier passed the
+initial candidate (negative control33). Checked values must separately require
+all exact-name FUNC graphs and contract-bearing parameter names to agree.
+The strict candidate passes86 controls, including that refusal and two unknown
+edges;94 prior fragment controls pass. Its1,006-function comparison advances
+one call with no prior call/ID/address loss. Full debug reconstruction initially
+refused this signature; it supplies no missing-type proof. The first archive
+helper matched three `run.py` paths; exact archive member lookup repairs it.
+An initial extract also assumed the1,006 source originals contained all159
+scheduler members; their overlap is102, so separate scoped before/after readers
+establish the unchanged152 scheduler calls/66 source addresses. Failures and
+final checks remain in `results/sc-symbol-call-types-20261015/`; no KVM/admission.

@@ -113,10 +113,9 @@ struct CheckedPrototypeValues {
     }
     result.erase(0);return result;
   }
-  unsigned get(CallBase *call) {
-    if(call->isInlineAsm() || call->hasOperandBundles() || call->getFunctionType()->isVarArg())return 0;
-    auto candidates=objects(call->getCalledOperand(),call);
-    auto projected=objects(call->getCalledOperand(),call,0,true);
+  bool local(Value *value,Instruction *use,std::set<unsigned> &candidates,std::set<unsigned> &preferred) {
+    candidates=objects(value,use);
+    auto projected=objects(value,use,0,true);
     candidates.insert(projected.begin(),projected.end());
     // Whole-value declarations constrain the call's expected signature.
     // Union field projections are alternatives, not simultaneous types of
@@ -133,8 +132,8 @@ struct CheckedPrototypeValues {
       return true;
     };
     std::set<unsigned> whole,fields;
-    if(!collect(debugPointers.get(call->getCalledOperand(),call,0,true,false),whole) ||
-       !collect(debugPointers.get(call->getCalledOperand(),call,0,false,true),fields))return 0;
+    if(!collect(debugPointers.get(value,use,0,true,false),whole) ||
+       !collect(debugPointers.get(value,use,0,false,true),fields))return false;
     if(!whole.empty() && !fields.empty()) {
       std::set<unsigned> compatible;
       for(unsigned field:fields) {
@@ -145,18 +144,77 @@ struct CheckedPrototypeValues {
         }
         if(agrees)compatible.insert(field);
       }
-      if(compatible.empty())return 0;
+      if(compatible.empty())return false;
       fields=std::move(compatible);
     }
     // Additional flow facts can expose equivalent BTF encodings. Preserve
     // an existing export's source ID, but only after validating every current
     // candidate below; this is never an alternate path around a refusal.
-    auto preferred=candidates;preferred.insert(whole.begin(),whole.end());
+    preferred=candidates;preferred.insert(whole.begin(),whole.end());
     std::set<unsigned> priorFields;
-    if(collect(debugPointers.get(call->getCalledOperand(),call,0,false,true,false),priorFields))
+    if(collect(debugPointers.get(value,use,0,false,true,false),priorFields))
       preferred.insert(priorFields.begin(),priorFields.end());
     candidates.insert(whole.begin(),whole.end());
     candidates.insert(fields.begin(),fields.end());
+    return true;
+  }
+  bool samePrototype(unsigned left,unsigned right) {
+    auto *a=source.btf.type(left),*b=source.btf.type(right);
+    if(!a || !b || !btf_is_func_proto(a) || !btf_is_func_proto(b) || btf_vlen(a)!=btf_vlen(b))return false;
+    std::set<std::pair<unsigned,unsigned>> seen;
+    if(!source.btf.sameGraph(left,right,seen))return false;
+    for(unsigned i=0;i<btf_vlen(a);++i) {
+      StringRef x=btf__name_by_offset(source.btf.data,btf_params(a)[i].name_off),
+        y=btf__name_by_offset(source.btf.data,btf_params(b)[i].name_off);
+      if((x.contains("__") || y.contains("__")) && x!=y)return false;
+    }
+    return true;
+  }
+  // Symbol BTF survives lazy body loading. Join its complete source graph
+  // directly with every incoming callback graph, without synthesizing debug
+  // types or materializing a callee. Unknown edges and cycles prove nothing.
+  std::set<unsigned> symbolFlow(Value *value,Instruction *use,SmallPtrSetImpl<Value *> &active,unsigned depth=0) {
+    if(depth>16 || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return {};
+    value=value->stripPointerCastsAndAliases();
+    if(!active.insert(value).second)return {};
+    auto leave=make_scope_exit([&]{active.erase(value);});
+    std::set<unsigned> result,preferred;
+    if(!local(value,use,result,preferred))return {};
+    if(result.empty()) {
+      if(auto *target=dyn_cast<Function>(value)) {
+        unsigned prototype=source.prototype(target);
+        auto symbols=source.btf.find(BTF_KIND_FUNC,target->getName());
+        bool complete=prototype && !symbols.empty();
+        // Analysis::prototype also serves older static-call equivalence and
+        // can erase qualifiers. A symbol used as a checked value needs every
+        // exact-name FUNC contract, including qualifiers/tags, to agree.
+        for(unsigned id:symbols)complete &= samePrototype(prototype,source.btf.type(id)->type);
+        if(complete && ebpfos::CheckedDispatch::nativeABI(*target,types(),prototype))result.insert(prototype);
+      } else {
+        SmallVector<std::pair<Value *,Instruction *>,4> incoming;
+        if(auto *phi=dyn_cast<PHINode>(value))for(unsigned i=0;i<phi->getNumIncomingValues();++i)
+          incoming.push_back({phi->getIncomingValue(i),phi->getIncomingBlock(i)->getTerminator()});
+        if(auto *select=dyn_cast<SelectInst>(value)) {
+          incoming.push_back({select->getTrueValue(),select});incoming.push_back({select->getFalseValue(),select});
+        }
+        for(auto &[input,edge]:incoming) {
+          auto facts=symbolFlow(input,edge,active,depth+1);if(facts.empty())return {};
+          result.insert(facts.begin(),facts.end());
+        }
+      }
+    }
+    if(result.empty())return {};
+    for(unsigned id:result)if(!samePrototype(*result.begin(),id))return {};
+    return result;
+  }
+  unsigned get(CallBase *call) {
+    if(call->isInlineAsm() || call->hasOperandBundles() || call->getFunctionType()->isVarArg())return 0;
+    std::set<unsigned> candidates,preferred;
+    if(!local(call->getCalledOperand(),call,candidates,preferred))return 0;
+    if(candidates.empty()) {
+      SmallPtrSet<Value *,16> active;
+      candidates=symbolFlow(call->getCalledOperand(),call,active);
+    }
     unsigned selected=0;
     for(unsigned id:candidates) {
       auto *p=source.btf.type(id);

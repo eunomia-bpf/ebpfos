@@ -1,0 +1,8 @@
+role,path,bytes,sha256
+source_IR,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+source_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+checked_value_prototypes.h,/workspaces/repository/.build/sc-symbol-call-types-20261015/source/tools/componentizer/indirect_calls/checked_value_prototypes.h,13436,76bad52dbae27af1eada7911f89ba9dbb8f26830e7dec20fcb48ecb97c3587b2
+test_checked_value_prototypes.cpp,/workspaces/repository/.build/sc-symbol-call-types-20261015/source/tools/componentizer/indirect_calls/test_checked_value_prototypes.cpp,30049,594ff6c7acfab7bb721f17bfb82ada6042b4f3394515125cd8a45d25f9f91f74
+scope,/workspaces/repository/.build/sc-symbol-call-types-20261015/originals.txt,20979,b667b405c7c7762433995d6512750322aae0d7fcd9aabdeefb9fd212227abee8
+scheduler_scope,/workspaces/repository/.build/sc-symbol-call-types-20261015/scheduler.txt,3390,c57cb6a03e1e2afdbb7aeb28ef65b02c851698f843ae57d00db6123cc4cef7bf
+compressed_evidence,results/sc-symbol-call-types-20261015/evidence.tar.gz,19445913,ae70251025e1f5353eda7aa044e803ac090c8ec360355c55925d1ab92a1a9803

@@ -14,7 +14,8 @@ int main(int argc,char **argv) {
   bool requireLayout=argc==6 && StringRef(argv[5])=="require-layout";
   bool requireAffine=argc==6 && StringRef(argv[5])=="require-affine";
   bool requireFragment=argc==6 && StringRef(argv[5])=="require-fragment";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment)return 2;
+  bool requireSymbol=argc==6 && StringRef(argv[5])=="require-symbol";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -49,6 +50,7 @@ int main(int argc,char **argv) {
   unsigned layoutRefusals=0,layoutGroups=0,sameStrideConflicts=0;
   unsigned affineGroups=0,displacementRefusals=0,unseededCycles=0;
   unsigned fragmentGroups=0,invalidFragments=0,fragmentConflicts=0;
+  unsigned symbolGroups=0,symbolRefusals=0,lazyPreserved=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -81,7 +83,81 @@ int main(int argc,char **argv) {
       CheckedPrototypeValues unconstrained(source);require(!unconstrained.get(call));++wholeConstraints;
       for(auto &[debug,location]:locations)debug->setRawLocation(location);
     }
-    if(requireMerge || requireAffine) {
+    if(requireSymbol) {
+      stage="exact lazy source symbol";
+      SmallPtrSet<Value *,16> seen;SmallVector<Function *,2> symbols;
+      std::function<void(Value *)> walk=[&](Value *value) {
+        value=value->stripPointerCastsAndAliases();if(!seen.insert(value).second)return;
+        if(auto *target=dyn_cast<Function>(value)){symbols.push_back(target);return;}
+        if(auto *phi=dyn_cast<PHINode>(value))for(auto &input:phi->incoming_values())walk(input);
+        if(auto *select=dyn_cast<SelectInst>(value)){walk(select->getTrueValue());walk(select->getFalseValue());}
+      };
+      walk(call->getCalledOperand());require(!symbols.empty());
+      for(auto *target:symbols) {
+        require(target->isMaterializable());require(!target->getSubprogram());++lazyPreserved;
+        auto originalName=target->getName().str();
+        target->setName("no_source_function_type");source.prototypes.erase(target);
+        {CheckedPrototypeValues absent(source);require(!absent.get(call));++symbolRefusals;}
+        target->setName(originalName);source.prototypes.erase(target);
+        auto convention=target->getCallingConv();target->setCallingConv(CallingConv::Fast);
+        {CheckedPrototypeValues wrongABI(source);require(!wrongABI.get(call));++symbolRefusals;}
+        target->setCallingConv(convention);
+        auto attributes=target->getAttributes();
+        for(auto &argument:target->args())if(argument.getType()->isPointerTy()) {
+          target->addParamAttr(argument.getArgNo(),Attribute::getWithByValType(c,Type::getInt8Ty(c)));
+          {CheckedPrototypeValues wrongABI(source);require(!wrongABI.get(call));++symbolRefusals;}
+          target->setAttributes(attributes);break;
+        }
+        // A second FUNC with the same symbol/physical ABI cannot silently
+        // select one of two incompatible complete source contracts.
+        auto ids=source.btf.find(BTF_KIND_FUNC,originalName);require(!ids.empty());
+        auto *entry=source.btf.type(ids.front());unsigned saved=entry->type;
+        unsigned different=0;
+        for(unsigned id=1;id<btf__type_cnt(source.btf.data);++id) {
+          auto *type=source.btf.type(id);
+          if(!type || !btf_is_func_proto(type) || btf_vlen(type)!=target->arg_size())continue;
+          std::set<std::pair<unsigned,unsigned>> compared;
+          if(source.btf.sameGraph(saved,id,compared) || !ebpfos::CheckedDispatch::nativeABI(*target,values.types(),id))continue;
+          different=id;break;
+        }
+        if(!different) {
+          // Some source ABIs have no existing incompatible peer. Change only
+          // one pointee qualifier: the register ABI remains exactly the same.
+          auto *prototype=source.btf.type(saved);unsigned result=prototype->type;
+          SmallVector<struct btf_param,8> parameters(btf_params(prototype),btf_params(prototype)+btf_vlen(prototype));
+          SmallVector<std::string,8> names;
+          for(auto parameter:parameters)names.push_back(btf__name_by_offset(source.btf.data,parameter.name_off));
+          bool changed=false;
+          for(auto &parameter:parameters) {
+            auto *pointer=source.btf.type(source.btf.strip(parameter.type));
+            if(!pointer || !btf_is_ptr(pointer))continue;
+            unsigned pointee=pointer->type;
+            int qualifier=btf__add_const(source.btf.data,pointee);require(qualifier>0);
+            int qualified=btf__add_ptr(source.btf.data,qualifier);require(qualified>0);
+            parameter.type=qualified;changed=true;break;
+          }
+          require(changed);
+          int alternate=btf__add_func_proto(source.btf.data,result);require(alternate>0);
+          for(unsigned i=0;i<parameters.size();++i)
+            require(!btf__add_func_param(source.btf.data,names[i].c_str(),parameters[i].type));
+          different=alternate;
+          auto *alternateType=source.btf.type(different);
+          for(auto &argument:target->args())require(abiType(source.btf,argument.getType(),btf_params(alternateType)[argument.getArgNo()].type));
+          std::set<std::pair<unsigned,unsigned>> compared;require(!source.btf.sameGraph(saved,different,compared));
+        }
+        require(different);
+        int added=btf__add_func(source.btf.data,originalName.c_str(),BTF_FUNC_GLOBAL,different);require(added>0);
+        // BTF lookups have an index; include the newly appended record just
+        // as a source image with ambiguous duplicate FUNCs would.
+        source.btf.index[{BTF_KIND_FUNC,originalName}].push_back(added);
+        source.prototypes.erase(target);
+        {CheckedPrototypeValues ambiguous(source);require(!ambiguous.get(call));++symbolRefusals;}
+        source.btf.index[{BTF_KIND_FUNC,originalName}].pop_back();source.prototypes.erase(target);
+        require(values.get(call)==proto);require(target->isMaterializable());require(!target->getSubprogram());
+      }
+      ++symbolGroups;
+    }
+    if(requireMerge || requireAffine || requireSymbol) {
       stage="unknown merge input";
       SmallPtrSet<Value *,32> seen;SmallVector<Instruction *,4> merges;
       std::function<void(Value *)> walk=[&](Value *value) {
@@ -383,6 +459,8 @@ int main(int argc,char **argv) {
     {"unknown_merge_inputs_refused",unknownEdges},{"merge_proof_groups",mergeGroups},
     {"affine_proof_groups",affineGroups},{"incoming_displacement_refusals",displacementRefusals},
     {"unseeded_cycle_refusals",unseededCycles},
+    {"lazy_symbol_groups",symbolGroups},{"lazy_symbol_bodies_unmaterialized",lazyPreserved},
+    {"invalid_source_symbols_refused",symbolRefusals},
     {"global_fragment_groups",fragmentGroups},{"invalid_global_fragments_refused",invalidFragments},
     {"conflicting_global_fragments_refused",fragmentConflicts},
     {"erased_without_whole_declarations_refused",erased},

@@ -1,0 +1,26 @@
+metric,value
+source_gap_sites_before,7
+source_gap_functions_before,6
+advanced_calls,1
+advanced_functions,1
+source_gap_sites_after,6
+class_functions,1006
+class_calls,1421
+calls_lowered_before,1409
+calls_lowered_after,1410
+lost,0
+prior_call_ids_changed,0
+reference_uses_unchanged,159
+scheduler_functions,159
+scheduler_calls_unchanged,152
+scheduler_source_reference_uses_unchanged,66
+source_scheduler_function_overlap,102
+symbol_controls,86
+invalid_source_symbol_refusals,4
+unknown_merge_edge_refusals,2
+lazy_symbol_bodies_unmaterialized,1
+prior_fragment_controls,94
+new_provider_requests,0
+kvm_runs,0
+admitted,unmeasured
+closure_complete,WK pending
