@@ -1,0 +1,9 @@
+arm,id,function,control,load_rc,own_admitted,stop,object_sha256
+before,4397,nr_running,True,0,True,,95f0267f373d0d9660bd47d56a7f944940fb50606e0b9b019d0cf73f5961e5fd
+before,4607,init_sched_rt_class,True,0,True,,1fc1283fcd571d04a93a35d2db459a618680593d7ab45d5d6c7a8b8f370c1bf4
+before,4345,__cond_resched_rwlock_write,True,0,True,,af836cccc1e13ece8b08006932aa264d87e1058178dd4e60eff02cdbbd3a6afe
+after,4397,nr_running,True,0,True,,95f0267f373d0d9660bd47d56a7f944940fb50606e0b9b019d0cf73f5961e5fd
+after,4607,init_sched_rt_class,True,0,True,,1fc1283fcd571d04a93a35d2db459a618680593d7ab45d5d6c7a8b8f370c1bf4
+after,4345,__cond_resched_rwlock_write,True,0,True,,af836cccc1e13ece8b08006932aa264d87e1058178dd4e60eff02cdbbd3a6afe
+after,4415,preempt_model_str,False,-13,False,pointer store: field authority missing for func#1 type=83967 off=0 size=8,06694fb2f898a182212390d213ff325e891b46bb656c463b4b6e8bb0773942d2
+after,4870,resched_latency_warn,False,-22,False,R1 must be referenced or trusted,0f37ecc161b373cdd9a7b2160b9dd8d44ffa7d5647e413d3f3b62bc3e430cea1

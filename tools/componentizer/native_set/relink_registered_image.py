@@ -15,7 +15,7 @@ import struct
 import subprocess
 
 
-def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True):
+def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_globals=True, storage_btf=None):
     """Reuse linked BTF directly; only fresh DWARF encoding needs pahole."""
     prefix = "#!/usr/bin/env python3\nimport subprocess, sys\nargs = sys.argv[1:]\n"
     if btf_source is None:
@@ -25,7 +25,8 @@ def storage_encoder_wrapper(encoder, *, btf_source=None, pahole=None, typed_glob
                    "if result.returncode: raise SystemExit(result.returncode)\n")
     prefix += "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n"
     if btf_source is not None:
-        command = repr([str(encoder), str(btf_source.resolve())]) + " + [target]"
+        command = repr([str(encoder), str(btf_source.resolve())] +
+                       ([str(storage_btf.resolve())] if storage_btf else [])) + " + [target]"
     else:
         command = (repr([str(encoder)]) + " + [args[-1], target] + " +
                    repr(["--typed-storage"] if typed_globals else []))
@@ -60,7 +61,11 @@ def main():
                         help="Relink an unchanged aggregate machine object instead of rebuilding registrations")
     parser.add_argument("--btf-source", type=Path,
                         help="Its linked image BTF; append storage views without renumbering existing IDs")
+    parser.add_argument("--storage-btf", type=Path,
+                        help="Fresh native storage descriptions to append to retained BTF using exact ELF/type matches")
     args = parser.parse_args()
+    if args.storage_btf and not args.btf_source:
+        parser.error("storage-btf requires retained btf-source")
     if bool(args.machine_object) != bool(args.btf_source):
         parser.error("machine-object and btf-source are required together")
     if args.btf_source is None and args.pahole is None:
@@ -240,12 +245,17 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     btf_include.mkdir()
     (btf_include / "bpf").symlink_to(source / "tools/lib/bpf", target_is_directory=True)
     global_vars = output / "native-resolver/prepare-global-vars"
-    run("global-vars-tool", ["clang++-18", "-std=c++17", "-I" + str(btf_include),
-        Path(__file__).resolve().with_name("append_storage_views.cpp" if args.btf_source else "prepare_global_vars.cpp"),
+    encoder_source = ("append_static_vars.cpp" if args.storage_btf else
+                      "append_storage_views.cpp" if args.btf_source else "prepare_global_vars.cpp")
+    compiler_flags = shlex.split(subprocess.check_output(
+        ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"],
+        text=True)) if args.storage_btf else []
+    run("global-vars-tool", ["clang++-18", *compiler_flags, *(["-O2"] if args.storage_btf else []), "-std=c++17", "-I" + str(btf_include),
+        Path(__file__).resolve().with_name(encoder_source),
         "-l:libbpf.so.1", "-lelf", "-lz", "-o", global_vars])
     pahole = output / "configured-pahole.py"
     pahole.write_text(storage_encoder_wrapper(global_vars, btf_source=args.btf_source,
-        pahole=args.pahole, typed_globals=args.typed_globals))
+        pahole=args.pahole, typed_globals=args.typed_globals, storage_btf=args.storage_btf))
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",

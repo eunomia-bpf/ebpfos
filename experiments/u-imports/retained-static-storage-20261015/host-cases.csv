@@ -1,0 +1,23 @@
+suite,case,added,executed_original,expected_rc,actual_rc
+retained projector,poc,6,False,,
+retained projector,existing,0,False,,
+retained projector,overlap,0,False,,
+retained projector,wrong-offset,0,False,,
+retained projector,wrong-extent,0,False,,
+retained projector,wrong-section,0,False,,
+retained projector,init-storage,0,False,,
+retained projector,missing-symbol,0,False,,
+retained projector,different-graph,0,False,,
+retained projector,ambiguous-record,0,False,,
+retained projector,ambiguous-pointer,0,False,,
+retained projector,ambiguous-array,0,False,,
+retained projector,type-contract,0,False,,
+retained projector,variable-contract,0,False,,
+retained projector,external,0,False,,
+existing wrapper,direct-encoder,,False,0,0
+existing wrapper,retained-without-dwarf-tool,,False,0,0
+existing wrapper,retained-repeat,,False,0,0
+existing wrapper,missing-retained-input,,False,3,3
+existing wrapper,fresh-dwarf-failure,,False,19,19
+existing wrapper,fresh-typed-0,,False,0,0
+existing wrapper,fresh-typed-1,,False,0,0

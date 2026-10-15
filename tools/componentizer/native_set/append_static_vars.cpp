@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Refresh retained image storage without replacing its nominal type graph.
+#include "../btf_image.h"
+#include "static_data_identity.h"
+#include "global_storage_views.h"
+#include <algorithm>
+#include <cstdio>
+using namespace ebpfos;
+struct Cell { std::string name; unsigned value,bytes,offset,id; };
+int main(int argc,char **argv) {
+  if(argc!=4)return 2;
+  BTF old(argv[1]),fresh(argv[2]);if(!old.data || !fresh.data)return 3;
+  unsigned total=btf__type_cnt(old.data),size;
+  const void *raw=btf__raw_data(old.data,&size);
+  btf *combined=btf__new(raw,size);if(libbpf_get_error(combined))return 4;
+  int base=btf__add_btf(combined,fresh.data);if(base<0)return 4;
+  raw=btf__raw_data(combined,&size);FILE *temp=tmpfile();if(!temp)return 4;
+  if(fwrite(raw,1,size,temp)!=size || fflush(temp))return 4;
+  std::string path="/proc/self/fd/"+std::to_string(fileno(temp));BTF both(path.c_str());
+  if(!both.data)return 4;
+  native_set::StaticDataIdentities locals(argv[1]);std::vector<Cell> cells;
+  std::set<std::string> selected;
+  std::map<unsigned,std::vector<btf_var_secinfo>> additions;
+  std::map<unsigned,bool> uniqueRecords;
+  for(unsigned s=1;s<btf__type_cnt(fresh.data);++s) {
+    auto *area=fresh.type(s);if(!btf_is_datasec(area))continue;
+    std::string section=fresh.name(s);
+    if(section.rfind(".init",0)==0 || section.rfind(".exit",0)==0 ||
+        section.rfind(".tdata",0)==0 || section.rfind(".tbss",0)==0 ||
+        section.find("percpu")!=std::string::npos)continue;
+    auto sections=old.find(BTF_KIND_DATASEC,section);if(sections.size()!=1)continue;
+    unsigned sec=sections.front();auto *oldArea=old.type(sec);
+    if(oldArea->size!=area->size)continue;
+    for(unsigned j=0;j<btf_vlen(area);++j) {
+      auto c=btf_var_secinfos(area)[j];auto *var=fresh.type(c.type);
+      if(!var || !btf_is_var(var))return 5;
+      std::string name=fresh.name(c.type);
+      if(btf_var(var)->linkage!=BTF_VAR_STATIC || !old.find(BTF_KIND_VAR,name).empty() ||
+          fresh.find(BTF_KIND_VAR,name).size()!=1 || selected.count(name) ||
+          !locals.matches(name,section,c.offset,c.size) ||
+          btf__resolve_size(fresh.data,var->type)!=c.size || fresh.storageDeclTags.count(c.type))continue;
+      auto *root=fresh.type(var->type);if(!root)continue;
+      unsigned match=0;bool ambiguous=false;
+      std::map<unsigned,unsigned> records;
+      for(unsigned id:old.find(btf_kind(root),fresh.name(var->type))) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(!both.sameGraph(id,base+var->type-1,seen))continue;
+        // Equivalent scalar spellings are interchangeable; native record IDs
+        // are not. Require one mapping for every record anywhere in the graph.
+        for(auto [a,b]:seen) {
+          auto *type=both.type(a);
+          if(btf_is_struct(type) || btf_is_union(type)) {
+            if(!uniqueRecords.count(b)) {
+              auto candidates=old.find(btf_kind(type),both.name(b));
+              // The current successful graph already proves one mapping.
+              // Revisit it only when another nominal record could match.
+              unsigned count=candidates.size()==1 ? 1:0;
+              if(candidates.size()!=1)for(unsigned candidate:candidates) {
+                std::set<std::pair<unsigned,unsigned>> graph;
+                if(both.sameGraph(candidate,b,graph) && ++count==2)break;
+              }
+              uniqueRecords[b]=count==1;
+            }
+            if(!uniqueRecords[b]){ambiguous=true;break;}
+            auto [where,inserted]=records.emplace(b,a);
+            if(!inserted && where->second!=a){ambiguous=true;break;}
+          }
+        }
+        if(ambiguous)break;
+        if(!match)match=id;
+      }
+      if(!match || ambiguous)continue;
+      bool overlap=false;
+      auto overlaps=[&](btf_var_secinfo x) {
+        return uint64_t(c.offset)<uint64_t(x.offset)+x.size &&
+            uint64_t(x.offset)<uint64_t(c.offset)+c.size;
+      };
+      for(unsigned k=0;k<btf_vlen(oldArea);++k)overlap|=overlaps(btf_var_secinfos(oldArea)[k]);
+      for(auto x:additions[sec])overlap|=overlaps(x);
+      if(overlap || !c.size || c.offset>=area->size || c.size>area->size-c.offset)continue;
+      unsigned id=total+cells.size();cells.push_back({name,match,c.size,c.offset,id});
+      additions[sec].push_back({id,c.offset,c.size});selected.insert(name);
+      printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
+    }
+  }
+  btf *out=btf__new_empty();if(libbpf_get_error(out))return 5;
+  for(unsigned id=1;id<total;++id) {
+    auto *type=old.type(id);int added;
+    if(btf_is_datasec(type)) {
+      added=btf__add_datasec(out,old.name(id).c_str(),type->size);
+      std::vector<btf_var_secinfo> all;
+      for(unsigned k=0;k<btf_vlen(type);++k)all.push_back(btf_var_secinfos(type)[k]);
+      for(auto c:additions[id])all.push_back(c);
+      std::sort(all.begin(),all.end(),[](auto a,auto b){return a.offset<b.offset;});
+      for(auto c:all)if(btf__add_datasec_var_info(out,c.type,c.offset,c.size)<0)return 5;
+    } else added=btf__add_type(out,old.data,type);
+    if(added<0 || unsigned(added)!=id)return 5;
+  }
+  for(auto c:cells)
+    if(btf__add_var(out,c.name.c_str(),BTF_VAR_STATIC,c.value)!=int(c.id))return 5;
+  if(native_set::describeGlobalStorageViews(out)<0)return 6;
+  raw=btf__raw_data(out,&size);FILE *file=fopen(argv[3],"wb");
+  if(!file || fwrite(raw,1,size,file)!=size || fclose(file))return 6;
+  btf__free(out);btf__free(combined);fclose(temp);return 0;
+}

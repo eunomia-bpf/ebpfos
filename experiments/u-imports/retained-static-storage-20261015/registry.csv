@@ -1,0 +1,3 @@
+arm,scope,loads,attempts,registry_entries,registry_groups,guest_btf_equal,executed_originals
+before,all,3,"['4397', '4607', '4345']",5895,1,True,0
+after,all,5,"['4397', '4607', '4345', '4415', '4870']",5895,1,True,0

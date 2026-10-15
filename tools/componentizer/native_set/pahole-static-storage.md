@@ -35,3 +35,28 @@ metadata are never executed.
 [Scheduler group measurement](../../../experiments/u-imports/static-storage-20261015/analysis.md)
 records the complete remaining source-storage group, exact image preparation
 and KVM verdicts. V retains pointer-load and argument provenance work.
+
+When relinking an already registered image, keep its existing type IDs and
+contracts. Pass fresh native storage BTF from the patched encoder as
+`--storage-btf FILE`, together with `--machine-object` and `--btf-source`, to
+`relink_registered_image.py`. Its C++ `append_static_vars.cpp` adds every
+eligible missing static allocation in one step. It checks the actual retained
+ELF name, section, offset and complete extent, then requires an exact existing
+type graph, including annotations. Every record in that graph must have one
+nominal identity, including records below pointers or arrays. Ambiguity,
+overlap, changed layout, variable contracts and init/exit/per-CPU storage
+refuse. Existing VARs, function prototypes and all existing non-DATASEC type
+descriptions remain unchanged; DATASEC entries gain only the selected cells.
+The ordinary storage views describe the appended non-record values.
+
+The retained path needs LLVM18 development libraries to build the projector.
+Without `--storage-btf`, retained storage-view refresh and fresh image
+encoding keep their existing paths. The supplementary BTF must come from the
+same native allocation layout; it is not a replacement for missing types or
+unproved source identity. Host checks:
+
+```sh
+python3 -P tools/componentizer/native_set/test_append_static_vars.py \
+  --projector "$RETAINED_IMAGE/native-resolver/prepare-global-vars" \
+  --out "$STATIC_VAR_TEST_OUTPUT"
+```

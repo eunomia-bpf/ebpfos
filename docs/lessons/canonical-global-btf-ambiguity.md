@@ -29,3 +29,5 @@ Test both inlined and independently checked canonical callees, retain their sepa
 ## Related lessons
 
 [Typed helper emission](typed-helper-versus-instruction-emission.md), [debug type recovery](debug-type-recovery.md), [global verification attribution](global-verification-attribution.md), [test-run support](test-run-not-execution.md).
+
+The October15 [retained static-storage step/CSVs](../../experiments/u-imports/retained-static-storage-20261015/analysis.md) found that checking uniqueness only at the root accepts a pointer whose nested record has two equivalent nominal IDs. Final host controls retain direct, pointer and array ambiguities; the projector requires a unique record mapping throughout the complete graph, including annotations. It adds272 native allocation VARs without replacing existing types, advances two of12 scheduler storage functions and adds no admission in eight KVM loads. A missing write declaration and a trusted-argument rejection remain explicit. Retained image composition must carry the storage additions forward through the common builder; an earlier diagnostic image does not update a later image automatically.

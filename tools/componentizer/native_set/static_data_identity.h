@@ -8,7 +8,7 @@ namespace ebpfos::native_set {
 // visibility changes no lifetime, but duplicate ELF names cannot be bound
 // through a name-based typed ksym. Keep the existing extent/section checks.
 class StaticDataIdentities {
-  struct Entry { unsigned count=0; uint64_t bytes=0,address=0; bool valid=false,allocated=false; };
+  struct Entry { unsigned count=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
   std::map<std::string,Entry> symbols;
   bool valid=false;
 public:
@@ -33,6 +33,12 @@ public:
       if(native.getELFType()!=ELF::STT_OBJECT ||
           *section==elf->section_end())continue;
       auto flags=object::ELFSectionRef(**section).getFlags();
+      auto sectionName=(**section).getName();
+      if(!sectionName){consumeError(sectionName.takeError());return;}
+      entry.section=sectionName->str();
+      uint64_t start=(**section).getAddress(),size=(**section).getSize();
+      if(*address<start || *address-start>size || entry.bytes>size-(*address-start))continue;
+      entry.offset=*address-start;
       entry.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR));
       entry.valid=entry.allocated && native.getBinding()==ELF::STB_LOCAL;
     }
@@ -42,6 +48,10 @@ public:
     auto found=symbols.find(name.str());
     return valid && bytes && found!=symbols.end() && found->second.count==1 &&
         found->second.valid && found->second.bytes==bytes;
+  }
+  bool matches(llvm::StringRef name,llvm::StringRef section,uint64_t offset,uint64_t bytes)const {
+    auto found=symbols.find(name.str());
+    return contains(name,bytes) && found->second.section==section && found->second.offset==offset;
   }
   bool readonlyAfterInit(llvm::StringRef name,uint64_t bytes)const {
     auto first=symbols.find("__start_ro_after_init"),last=symbols.find("__end_ro_after_init");

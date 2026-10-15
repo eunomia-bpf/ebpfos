@@ -1,0 +1,5 @@
+group,functions,storage_errors_before,storage_errors_after,advanced,admitted,lost,added_vars,added_views,old_types,new_types,unchanged_FUNC,changed_existing_DATASEC,loads,admitted_controls_before,admitted_controls_after
+scheduler storage publication,12,21,19,2,0,0,,,,,,,,,
+local static storage subgroup,5,,,2,0,0,,,,,,,,,
+native BTF storage refresh,0,,,,,,272,27,83678,83977,22171,2,,,
+KVM admission controls,3,,,,,0,,,,,,,8,3,3
