@@ -1,0 +1,9 @@
+role,path,sha256
+image,.build/u-scheduler-storage-20261015/image/arch/x86/boot/bzImage,7a2513ccf1be43e85fa678d6c26fa9e521fe36a2584729895915cbfce0c317f2
+image_elf,.build/u-scheduler-storage-20261015/image/vmlinux,5cf80e58dcda89791cfd1199fb2e44d90d3ffcac7d399eba2716aeb6423febef
+percpu_tool,.build/u-scheduler-storage-20261015/typed-globals-cpu4,6f0aa5bb8d54e130169e866abc946467ffee57650d5f64762af0b0bb7daa64a3
+storage_pass,.build/u-scheduler-storage-20261015/kernel-globals-cpu4.so,307c0b7cef6ea9c9676d71496cd8788db950eee09662dbd1eafe964888093381
+NULL_use_pass,.build/u-scheduler-storage-20261015/null-checks.so,17aec6dc2e1d29255494d4f2302830c20aebe04d0e3268557a57780f061a0668
+loader,.build/u-scheduler-storage-20261015/toolkit/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+source_selection,.build/u-scheduler-storage-20261015/group-extract/functions-0.tsv,2525a8832b0e86fd1390eeb57095951d602ac20285f203b1916717e97b4bb783
+module_native_boundary,.build/u-scheduler-storage-20261015/module-native.def,a05000e6478ce8bd1a28dcb1e7485d3a98cc99cbb4270a3f946d478e176ad9df

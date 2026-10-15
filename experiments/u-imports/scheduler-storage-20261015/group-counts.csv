@@ -1,0 +1,17 @@
+metric,value
+group_functions,43
+controls,2
+compiled_pairs,44
+KVM_loads,88
+advanced,34
+newly_admitted,13
+lost,0
+group_admitted_before,0
+group_admitted_after,13
+admitted_controls_retained,1
+selected_CPU_expressions,68
+exposed_template_objects,49
+matching_ordinary_global_bindings,94
+remaining_offset_failures,6
+earlier_context_stops,3
+verifier_log_full,0

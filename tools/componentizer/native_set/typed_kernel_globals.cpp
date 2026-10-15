@@ -16,7 +16,7 @@ int main(int argc,char **argv) {
   ImageTypes types(argv[2],module->getDataLayout());
   if(!types.image.data) {errs()<<types.image.error<<'\n';return 3;}
   auto rows=ebpfos::native_set::importTypedKernelGlobals(*module,types,argv[2],
-      [&](Type *value,unsigned id){return matchesStorage(types,value,id);});
+      [&](Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
   if(verifyModule(*module,&errs()))return 4;
   if(argc==5) {
     auto failures=ebpfos::native_set::unboundKernelStorage(*module);

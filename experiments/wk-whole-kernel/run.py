@@ -54,6 +54,7 @@ PLUGINS = [
     ('bounds', 'idioms/coupled_bounds.cpp', 'core analysis passes'),
     ('cttz', 'whole_kernel/lower_cttz.cpp', 'core passes'),
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
+    ('kernel-globals', 'native_set/kernel_global_storage_pass.cpp', 'core analysis passes'),
     ('null-checks', 'idioms/checked_null_uses.cpp', 'core analysis passes transformutils'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
     ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),

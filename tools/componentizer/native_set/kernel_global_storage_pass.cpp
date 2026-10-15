@@ -23,7 +23,7 @@ struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
       return PreservedAnalyses::all();
     }
     auto bindings=ebpfos::native_set::importTypedKernelGlobals(module,types,path,
-        [&](Type *value,unsigned id){return matchesStorage(types,value,id);});
+        [&](Type *value,unsigned id){return x86_effects::matchesStorage(types,value,id);});
     auto failures=ebpfos::native_set::unboundKernelStorage(module);
     bool incomplete=!failures.empty();
     outs()<<json::Value(json::Object{{"native_kernel_storage",true},

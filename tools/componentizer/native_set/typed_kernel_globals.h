@@ -5,6 +5,7 @@
 #include "global_storage_views.h"
 #include "read_globals.h"
 #include "static_data_identity.h"
+#include "kernel_percpu_storage.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
@@ -92,6 +93,10 @@ template<class StorageMatches>
 llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &types,
     const char *imagePath,StorageMatches storageMatches) {
   using namespace llvm;
+  bool cpuSources=llvm::any_of(module.globals(),[](auto &global) {
+    return global.getSection().starts_with(".data..percpu");
+  });
+  if(cpuSources)x86_effects::bindCpuSymbols(module,imagePath);
   auto allocated=persistentGlobalVariables(types);
   SmallPtrSet<const btf_type *,16> afterInit;
   for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
@@ -107,6 +112,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   SmallPtrSet<DIGlobalVariableExpression *,16> removed;
   SmallVector<DIGlobalVariableExpression *,16> added;
   json::Array rows;
+  bool boundCpuOffsets=false;
   for(GlobalVariable &global:make_early_inc_range(module.globals())) {
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
@@ -198,6 +204,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     bound->setSection(".ksyms");bound->setDSOLocal(false);
     bound->setVisibility(GlobalValue::DefaultVisibility);
     bound->setComdat(nullptr);bound->setUnnamedAddr(GlobalValue::UnnamedAddr::None);
+    boundCpuOffsets |= !capture && symbol=="__per_cpu_offset";
     rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
   }
@@ -210,6 +217,21 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         if(!is_contained(retained,value))retained.push_back(value);
       unit->replaceGlobalVariables(MDTuple::get(module.getContext(),retained));
     }
+  }
+  if(cpuSources) {
+    bool immutableOffsets=false;
+    auto ids=types.image.find(BTF_KIND_VAR,"__per_cpu_offset");
+    if(ids.size()==1) {
+      auto *variable=types.image.type(ids.front());
+      auto bytes=btf__resolve_size(types.image.data,variable->type);
+      immutableOffsets=afterInit.contains(variable) ||
+          (bytes>0 && locals.readonlyAfterInit("__per_cpu_offset",bytes));
+    }
+    unsigned selections=selectKernelCpuInstances(module,boundCpuOffsets && immutableOffsets);
+    unsigned templates=x86_effects::exposeCpuTemplateAddresses(module);
+    if(selections || templates)rows.push_back(json::Object{
+        {"status","original per-CPU storage"},{"selected_instances",selections},
+        {"template_addresses",templates}});
   }
   // Native allocations own their original initializers. A source-only cycle
   // left behind by binding one must not become a private Linux object in the

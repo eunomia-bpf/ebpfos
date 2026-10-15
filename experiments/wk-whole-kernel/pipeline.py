@@ -11,6 +11,11 @@ def optimizer_stages():
     # extension-point plugins: returns at pipeline start; memory and cttz at
     # optimizer-last. Later refinements have no O2 callbacks.
     return [
+        # Assembly still needs source initializers for GS/current-task facts.
+        # Afterwards, bind every live Linux allocation before O2 can turn
+        # source storage into a private program copy. Typed images refuse an
+        # unbound allocation; legacy image recipes remain unchanged.
+        ('kernel-globals', ['kernel-globals'], 'ebpfos-native-kernel-globals,verify'),
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets', 'loop-counts'],
          'function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
         ('memory-lowering', ['assembly'], 'p-x86-memory-lower'),

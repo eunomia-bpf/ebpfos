@@ -10,6 +10,13 @@ import run
 
 
 class PipelineRecovery(unittest.TestCase):
+    def test_kernel_storage_follows_assembly_and_precedes_optimization(self):
+        with patch.object(run,'FROZEN_STAGES',None):
+            stages=run.stages(None,None,None)
+        names=[s[0] for s in stages]
+        self.assertLess(names.index('assembly'),names.index('kernel-globals'))
+        self.assertLess(names.index('kernel-globals'),names.index('optimize'))
+
     def test_typed_objects_follow_live_l1_recipe(self):
         with patch.object(run,'FROZEN_STAGES',None):
             for kernel,expected in [(None,'ebpfos-btf-types'),(Path('/l1'),'ebpfos-btf-object-types')]:
