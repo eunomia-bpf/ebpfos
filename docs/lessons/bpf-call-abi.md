@@ -4,6 +4,19 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [erased-pointer ABI check/CSVs](../../experiments/p-asm-files/native-erased-pointers-20261015.md)
+distinguishes an erased logical pointer from an actual physical pointer input.
+A complete mapping of every physical input plus an explicit whole entry poison
+binding permits the existing C export only without source/argument/type
+annotations, contracts or acquire/release flags. No missing value is supplied;
+unknown, absent and late witnesses still refuse. Pointee qualifier annotations
+need the same check as outer pointer annotations; debug assignment locations
+are not whole entry value witnesses.38 host controls and8,192 generic C ABI KVM
+pairs pass. Four final export products and the executed positive fixture remain
+byte-identical after the stricter annotation/assignment readback. Raw:
+`results/p-native-erased-pointers-20261015/`; five caller ABI stops clear, two
+compile, and admission remains WK pending.
+
 The [scalar-record/packet composition/CSVs](../../experiments/p-asm-files/native-record-packets-20261014.md)
 finds the five-argument BPF limit incorrectly applied to an intermediate ordinary
 native C export. Permit the existing packet exporter's16-source-input domain;

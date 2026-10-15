@@ -39,6 +39,52 @@ static bool scalar(DIType *type) {
       (isa_and_nonnull<DICompositeType>(type) && type->getTag() == dwarf::DW_TAG_enumeration_type);
 }
 
+// A missing logical pointer is not a physical pointer argument. Accept it
+// only when the entry debug binding explicitly marks the whole value erased,
+// with no source contract to discard. Every physical input is mapped below.
+static bool erasedPointer(Function &body, unsigned index, DIType *type) {
+  DIType *description = type;
+  std::set<DIType *> seen;
+  for (DIType *node = type; node && seen.insert(node).second;) {
+    if (auto *derived = dyn_cast<DIDerivedType>(node)) {
+      if (!derived->getAnnotations().empty()) return false;
+      node = derived->getBaseType();
+    } else {
+      auto *record = dyn_cast<DICompositeType>(node);
+      if (record && !record->getAnnotations().empty()) return false;
+      break;
+    }
+  }
+  seen.clear();
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+    if (!seen.insert(type).second || !derived->getAnnotations().empty()) return false;
+    if (derived->getTag() == dwarf::DW_TAG_pointer_type) {
+      auto *record = dyn_cast_or_null<DICompositeType>(derived->getBaseType());
+      if (derived->getSizeInBits() != 64 || (record && !record->getAnnotations().empty())) return false;
+      bool found = false;
+      for (Instruction &instruction : body.getEntryBlock()) {
+        auto *value = isa<DbgAssignIntrinsic>(instruction) ? nullptr : dyn_cast<DbgValueInst>(&instruction);
+        if (!value) {
+          if (!isa<DbgInfoIntrinsic>(instruction) && !isa<AllocaInst>(instruction)) break;
+          continue;
+        }
+        auto *variable = value->getVariable();
+        if (variable->getScope() != body.getSubprogram() || variable->getArg() != index + 1) continue;
+        if (variable->getType() != description || !variable->getAnnotations().empty() ||
+            value->getNumVariableLocationOps() != 1 || value->getExpression()->getNumElements()) return false;
+        auto *erased = dyn_cast_or_null<PoisonValue>(value->getValue());
+        if (!erased || !erased->getType()->isPointerTy() || erased->getType()->getPointerAddressSpace()) return false;
+        found = true;
+      }
+      return found;
+    }
+    if (derived->getTag() != dwarf::DW_TAG_typedef && derived->getTag() != dwarf::DW_TAG_const_type &&
+        derived->getTag() != dwarf::DW_TAG_volatile_type) return false;
+    type = derived->getBaseType();
+  }
+  return false;
+}
+
 static bool registerType(DIType *source, Type *physical) {
   if (!source) return physical->isVoidTy();
   std::set<DIType *> seen;
@@ -215,9 +261,14 @@ int main(int argc, char **argv) {
         mapping &= (fragments[argument.getArgNo()] & mask) == mask;
       }
     } else mapping = false;
-    bool droppedScalar = mapping && signature.size() >= body->arg_size() + 1;
-    if (droppedScalar) for (unsigned i = 1; i < signature.size(); ++i)
-      if (!live.count(i - 1) && !scalar(dyn_cast_or_null<DIType>(signature[i]))) droppedScalar = false;
+    bool dropped = mapping && signature.size() >= body->arg_size() + 1;
+    bool droppedPointer = false;
+    if (dropped) for (unsigned i = 1; i < signature.size(); ++i) if (!live.count(i - 1)) {
+      auto *type = dyn_cast_or_null<DIType>(signature[i]);
+      if (scalar(type)) continue;
+      if (!erasedPointer(*body, i - 1, type)) dropped = false;
+      else droppedPointer = true;
+    }
     bool abi = !body->isVarArg() && (body->getCallingConv() == CallingConv::Fast ||
         body->getCallingConv() == CallingConv::C) &&
         // Ordinary native C exports can feed the scalar-packet exporter.
@@ -247,13 +298,16 @@ int main(int argc, char **argv) {
     if (body->getCallingConv() == CallingConv::C)
       abi &= adapted && signature.size() == body->arg_size() + 1;
     bool contracts = true;
+    if (droppedPointer && (!scope->getAnnotations().empty() ||
+        StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_ACQUIRE") ||
+        StringRef(list.entries.at(binding->second).arguments.back()).contains("KF_RELEASE"))) contracts = false;
     for (const auto &contract : list.contracts) if (contract.arguments[0] == binding->second) {
       unsigned index;
       if (StringRef(contract.arguments[1]).getAsInteger(10, index) || !live.count(index) ||
           adaptedArguments.count(index)) contracts = false;
     }
-    if (!mapping || !droppedScalar || (!adapted && signature.size() == body->arg_size() + 1))
-      refuse("no complete live-formal mapping with only erased scalar formals");
+    if (!mapping || !dropped || (!adapted && signature.size() == body->arg_size() + 1))
+      refuse("no complete live-formal mapping with supported erased inputs");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
     else if (!contracts) refuse("erased or ambiguous contracted formal");
     else {

@@ -89,7 +89,33 @@ int main(void) { for (unsigned long i=0;i<4096;i++) { struct box a={i},b={i};
         check('symbol collision refuses', body=text+'\ndeclare i64 @__ebpfos_native_abi_helper(ptr)\n', fail=True)
         compile_body(source.replace('unsigned long unused', 'struct box *unused').replace('helper(42, b)', 'helper(0, b)'))
         pointer = subprocess.check_output(['llvm-dis-18', work / 'body.bc', '-o', '-']).decode()
-        check('erased pointer capability refuses', body=pointer)
+        check('explicit erased uncontracted pointer exports', body=pointer, exported=True)
+        (work/'erased-pointer-exported.bc').write_bytes((work/'output.bc').read_bytes())
+        assert 'metadata ptr poison,' in pointer
+        check('unknown erased pointer refuses', body=pointer.replace('metadata ptr poison,', 'metadata ptr undef,'))
+        erased = next(line for line in pointer.splitlines() if 'metadata ptr poison,' in line)
+        check('missing erased pointer witness refuses', body=pointer.replace(erased, ''))
+        lines=pointer.replace(erased, '').splitlines()
+        first=next(i for i,line in enumerate(lines) if ' = load ' in line)
+        lines.insert(first+1, erased)
+        check('late erased pointer witness refuses', body='\n'.join(lines))
+        check('erased pointer contract refuses', body=pointer,
+              definition=base+'NATIVE_ARG(helper, 0, "__nonnull")\n')
+        check('erased pointer acquire interface refuses', body=pointer,
+              definition=base.replace('KF_DESTRUCTIVE', 'KF_ACQUIRE'))
+        check('erased pointer release interface refuses', body=pointer,
+              definition=base.replace('KF_DESTRUCTIVE', 'KF_RELEASE'))
+        annotation='\n!99990 = !{!"btf_decl_tag", !"__nonnull"}\n!99991 = !{!99990}\n'
+        variable=next(line for line in pointer.splitlines() if 'DILocalVariable(name: "unused",' in line)
+        check('erased pointer variable annotation refuses',
+              body=pointer.replace(variable,variable[:-1]+', annotations: !99991)')+annotation)
+        descriptor=next(line for line in pointer.splitlines() if 'DIDerivedType(tag: DW_TAG_pointer_type,' in line)
+        check('erased pointer type annotation refuses',
+              body=pointer.replace(descriptor,descriptor[:-1]+', annotations: !99991)')+annotation)
+        pointee=descriptor.split('baseType: ',1)[1].split(',',1)[0]
+        qualifier='\n!99992 = !DIDerivedType(tag: DW_TAG_const_type, baseType: '+pointee+', annotations: !99991)\n'
+        check('erased pointer pointee qualifier annotation refuses',
+              body=pointer.replace(descriptor,descriptor.replace('baseType: '+pointee, 'baseType: !99992'))+annotation+qualifier)
         aggregate = '''typedef struct { unsigned low, high; } value_record;
 struct box { unsigned long value; };
 static __attribute__((noinline)) value_record aggregate_helper(value_record v, struct box *b) {

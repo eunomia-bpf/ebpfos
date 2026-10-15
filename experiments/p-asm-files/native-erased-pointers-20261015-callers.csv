@@ -1,0 +1,6 @@
+function,overlapping_busybox_paths,compiled_before,compiled_after,bpf_instructions,before_stop,remaining_stop,newly_admitted
+mm_alloc,1,False,True,20,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO,,WK pending
+copy_mm,1,False,True,79,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO,,WK pending
+handle_mm_fault,1,False,False,,LLVM ERROR: native-set finish_mkwrite_fault: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set ptep_clear_flush: source ABI differs from matching-image FUNC_PROTO,WK pending
+lookup_open,243,False,False,,LLVM ERROR: native-set may_o_create: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: unresolved indirect call target set before BPF code generation,WK pending
+load_elf_binary,1,False,False,,LLVM ERROR: native-set load_elf_interp: source ABI differs from matching-image FUNC_PROTO,"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary i32 (ptr): 0x64efc9cd2bb0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",WK pending

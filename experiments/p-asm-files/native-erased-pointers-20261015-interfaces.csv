@@ -1,0 +1,5 @@
+function,source_arguments,physical_arguments,native_symbol,status
+may_o_create,4,2,__ebpfos_native_abi_may_o_create,exported
+mm_init,3,1,__ebpfos_native_abi_mm_init,exported
+finish_mkwrite_fault,2,1,__ebpfos_native_abi_finish_mkwrite_fault,exported
+load_elf_interp,5,4,__ebpfos_native_abi_load_elf_interp,exported
