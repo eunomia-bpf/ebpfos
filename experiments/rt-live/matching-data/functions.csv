@@ -11,28 +11,28 @@ tsc_verify_tsc_adjust,0,1,kernel_storage_contract,,,,,0,0,0,0,0,0,0,0,not_execut
 lapic_next_deadline,0,1,emitted,True,,completed,0,1,1,0,0,0,0,0,0,unexercised,1,1,1
 native_smp_send_reschedule,0,1,emitted,True,,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 native_send_call_func_single_ipi,0,1,emitted,True,,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
-fault_in_kernel_space,0,1,emitted,True,,completed,0,1,1,466,25557,1,1,12452,1,pass,1,1,1
+fault_in_kernel_space,0,1,emitted,True,,completed,0,1,1,466,25557,1,1,12452,0,pass,1,1,1
 choose_new_asid,0,1,native_result_contract,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 mm_free_global_asid,0,1,physical_pointer_layout,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 flush_tlb_one_user,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
-copy_from_kernel_nofault_allowed,0,1,emitted,True,,completed,0,1,1,16177,448,1,1,228,1,pass,1,1,1
+copy_from_kernel_nofault_allowed,0,1,emitted,True,,completed,0,1,1,16177,448,1,1,228,0,pass,1,1,1
 __x64_sys_exit_group,0,1,emitted,True,,entry_load,-22,0,0,0,0,0,0,0,0,not_executed,,,
-pid_child_should_wake,0,1,emitted,True,,completed,0,1,1,5,298,1,1,151,1,pass,1,1,1
+pid_child_should_wake,0,1,emitted,True,,completed,0,1,1,5,298,1,1,151,0,pass,1,1,1
 __local_bh_enable_ip,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 irq_enter_rcu,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 ptrace_may_access,0,1,emitted,False,native pointer input contract,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 recalc_sigpending_tsk,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 signal_wake_up_state,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 signal_setup_done,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
-sigaction_compat_abi,0,1,emitted,True,,completed,0,1,1,14,1188,1,1,601,1,pass,1,1,1
-__x64_sys_rseq,0,1,emitted,True,,completed,0,1,1,3,223,1,1,113,1,pass,1,1,1
+sigaction_compat_abi,0,1,emitted,True,,completed,0,1,1,14,1188,1,1,601,0,pass,1,1,1
+__x64_sys_rseq,0,1,emitted,True,,completed,0,1,1,3,223,1,1,113,0,pass,1,1,1
 avg_vruntime,1,1,emitted,True,,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 vruntime_eligible,1,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 migrate_task_rq_fair,1,1,emitted,False,native pointer input contract,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 task_fork_fair,1,1,emitted,False,native pointer input contract,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 entity_lag,1,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
-arch_cpu_idle_exit,1,1,emitted,True,,completed,0,1,1,837,1043,1,1,499,1,pass,1,1,1
-__accumulate_pelt_segments,1,1,emitted,True,,completed,0,1,1,47,1361,1,1,655,1,pass,1,1,1
+arch_cpu_idle_exit,1,1,emitted,True,,completed,0,1,1,837,1043,1,1,499,0,pass,1,1,1
+__accumulate_pelt_segments,1,1,emitted,True,,completed,0,1,1,47,1361,1,1,655,0,pass,1,1,1
 swake_up_one,1,1,emitted,False,native pointer input contract,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 calc_global_load,1,1,emitted,True,,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
 calc_global_load_tick,1,1,emitted,True,,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
@@ -68,29 +68,29 @@ flush_tlb_batched_pending,0,1,emitted,False,native pointer input contract,entry_
 memalloc_apply_gfp_scope,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 can_vma_merge_left,0,1,emitted,True,,object_open,-2,0,0,0,0,0,0,0,0,not_executed,,,
 can_vma_merge_right,0,1,emitted,True,,object_open,-2,0,0,0,0,0,0,0,0,not_executed,,,
-is_mergeable_anon_vma,0,1,emitted,True,,completed,0,1,1,3,223,1,1,113,1,pass,1,1,1
+is_mergeable_anon_vma,0,1,emitted,True,,completed,0,1,1,3,223,1,1,113,0,pass,1,1,1
 reusable_anon_vma,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 vma_fs_can_writeback,0,0,emitted,True,,completed,0,1,1,0,0,0,0,0,0,unexercised,1,1,1
 vma_wants_writenotify,0,1,physical_integer_width,,,,,0,0,0,0,0,0,0,0,not_executed,,,
-__zone_watermark_ok,0,1,emitted,True,,completed,0,1,1,37,791,1,1,397,1,pass,1,1,1
+__zone_watermark_ok,0,1,emitted,True,,completed,0,1,1,37,791,1,1,397,0,pass,1,1,1
 __get_pfnblock_flags_mask,0,1,missing_or_ambiguous_native_entry,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 rw_verify_area,0,1,source_prototype_layout,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 exact_match,0,1,native_result_contract,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 bprm_stack_limits,0,1,emitted,True,,entry_load,-13,0,0,0,0,0,0,0,0,not_executed,,,
-d_op_flags,0,1,emitted,True,,completed,0,1,1,6,446,1,1,226,1,pass,1,1,1
+d_op_flags,0,1,emitted,True,,completed,0,1,1,6,446,1,1,226,0,pass,1,1,1
 atime_needs_update,0,1,compiled_ir_unavailable,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 current_time,0,1,physical_argument_count,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 timestamp_truncate,0,1,physical_argument_count,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 clear_inode,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
-inode_just_drop,0,1,emitted,True,,completed,0,1,1,7,545,1,1,276,1,pass,1,1,1
+inode_just_drop,0,1,emitted,True,,completed,0,1,1,7,545,1,1,276,0,pass,1,1,1
 get_next_ino,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 sane_fdtable_size,0,1,missing_or_ambiguous_native_entry,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 has_pid_permissions,0,1,emitted,False,native pointer input contract,object_open,-2,0,0,0,0,0,0,0,0,not_executed,,,
-pid_delete_dentry,0,1,emitted,True,,completed,0,1,1,5,445,1,1,225,1,pass,1,1,1
+pid_delete_dentry,0,1,emitted,True,,completed,0,1,1,5,445,1,1,225,0,pass,1,1,1
 name_to_int,0,1,compiled_ir_unavailable,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 kernfs_active,0,1,native_instruction_binding,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 set_tracefs_inode_owner,0,1,physical_pointer_layout,,,,,0,0,0,0,0,0,0,0,not_executed,,,
-tracefs_d_revalidate,0,1,emitted,True,,completed,0,1,1,3,6,1,1,1,1,pass,1,1,1
+tracefs_d_revalidate,0,1,emitted,True,,completed,0,1,1,3,6,1,1,1,0,pass,1,1,1
 _find_last_bit,0,0,emitted,True,,bind,-16,1,0,0,0,0,0,0,0,activation_refused,0,0,1
 chacha_permute,0,1,physical_pointer_layout,,,,,0,0,0,0,0,0,0,0,not_executed,,,
 chacha_block_generic,0,1,physical_pointer_layout,,,,,0,0,0,0,0,0,0,0,not_executed,,,

@@ -22,7 +22,7 @@ def main():
  # admitted cohort at the transport's existing 240-second guest deadline.
  if a.guest_members<1:raise RuntimeError('guest member count must be positive')
  for start in range(0,len(selected),a.guest_members):
-  chunk=selected[start:start+a.guest_members];label='chunk-'+str(start);raw=out/label;raw.mkdir();scratch=guestwork/label;scratch.mkdir()
+  chunk=selected[start:start+a.guest_members];label='chunk-'+str(start);raw=out/label;raw.mkdir();scratch=guestwork/label;scratch.mkdir();packed(raw/'members.json.gz',json.dumps(chunk).encode())
   with tarfile.open(scratch/'bundle.tar.gz','w:gz') as stream:
    for row in chunk:
     for name in ['candidate1.o','candidate2.o','fields1.tsv','fields2.tsv']:

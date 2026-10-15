@@ -186,3 +186,12 @@ Two attempted probe programs admit but cannot attach: the exact historical
 image lacks kprobe events even after tracefs mounting. Those ENOENT attempts
 give no timings; the existing function-graph interface supplies the final
 observations without changing kernel configuration or verifier limits.
+
+RT's matching-image review finds chunk0 native selects HPET while compiled
+selects TSC; all13 executing functions lie in that chunk. The earlier claim
+that both arms selected HPET was wrong. Function-graph durations use
+sched_clock, so timekeeping endpoints alone do not invalidate those
+instrumented observations. They also do not establish the operator's new
+same-TSC cost requirement; keep that comparison unestablished until the
+actual observation clock is retained for both arms. See
+[the corrected analysis](../../experiments/rt-live/matching-analysis.md).

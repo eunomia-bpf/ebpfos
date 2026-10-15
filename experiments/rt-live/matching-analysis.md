@@ -91,21 +91,26 @@ also reproduce the full-cohort outcomes and exercise the chunked load runner.
 A guest kernel fault stops crediting that slice, while preserving its raw output.
 
 Thirteen entries have native/compiled timing samples, with BPF run statistics
-disabled in the steady-version phase. Per-function median differences have
-p10 +58 ns, median +270 ns, p90 +468 ns and range +30..1950 ns. The CSV retains
-per-function medians, p90 and p99. tracefs_d_revalidate has only one sample per
-arm (2810/4760 ns), produced at observer boundaries; it is not BusyBox-operation
-coverage or a meaningful tail estimate. All other durations are workload-window
-observations, not attribution exclusively to BusyBox task IDs or to binding.
-The host is shared and not CPU-isolated; raw timing-environment metadata retains
-a small concurrent admission check and a briefly overlapping retention attempt,
-which was deferred until measurements completed. No zero-cost result follows.
+disabled in the steady-version phase. **None establishes the new same-TSC
+cost requirement.** All13 executing functions are in chunk0, whose native
+guest ends on HPET and compiled guest on TSC. The earlier text incorrectly
+stated that both arms selected HPET. These timekeeping endpoints alone do
+not identify the function-graph clock, which uses sched_clock; they do not
+by themselves invalidate the instrumented durations. The run did not retain
+a same-TSC contract for both observation paths, so `cost_established=0`
+means unestablished for that requested cost comparison. Raw medians/tails
+and the +270 ns instrumented aggregate remain in
+[the observations](matching-data/unestablished-cost-distribution.csv).
+tracefs_d_revalidate has only one sample per arm, from observer boundaries.
+The shared host was not CPU-isolated.
 
 All eight execution guests have four CPUs/1 GiB and use the same Linux7.1.8 #6
 L1 image, SHA256
 4da1eb99f71584a51832174fd788cd3179e04f9f720bcdfeef86e9c233add061.
-All finish on HPET. Function-graph observation and ordinary BPF trampoline
-context/RCU/migration/recursion work remain. The 76 successful switch requests
+Clock-source choice differs despite the same image. The six remaining guests
+end on HPET, but none adds an executing-function timing pair. Function-graph
+observation and ordinary BPF trampoline context/RCU/migration/recursion work
+remain. The 76 successful switch requests
 have median363.665 ms, range259.833..419.475 ms, including transport and grace
 periods. Requests run while a workload child is alive; this does not prove a
 source frame was in flight at every update. Simultaneous component publication,

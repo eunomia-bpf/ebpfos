@@ -6,7 +6,7 @@ all,running_in_place,13
 all,both_versions_executed,13
 all,peak_concurrent_replacements,1
 all,window_timed_functions,13
-all,per_call_cost_available,13
+all,per_call_cost_available,0
 all,differential_failed,0
 all,unexercised,63
 all,activation_refused,3
@@ -17,7 +17,7 @@ scheduler,running_in_place,2
 scheduler,both_versions_executed,2
 scheduler,peak_concurrent_replacements,1
 scheduler,window_timed_functions,2
-scheduler,per_call_cost_available,2
+scheduler,per_call_cost_available,0
 scheduler,differential_failed,0
 scheduler,unexercised,58
 scheduler,activation_refused,2
@@ -28,7 +28,7 @@ busybox,running_in_place,13
 busybox,both_versions_executed,13
 busybox,peak_concurrent_replacements,1
 busybox,window_timed_functions,13
-busybox,per_call_cost_available,13
+busybox,per_call_cost_available,0
 busybox,differential_failed,0
 busybox,unexercised,4
 busybox,activation_refused,0
