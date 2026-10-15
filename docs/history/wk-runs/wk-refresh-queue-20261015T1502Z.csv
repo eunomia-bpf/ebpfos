@@ -1,0 +1,13 @@
+metric,value
+busybox_initial_revision,d07973e94b2e73c84d10c4252711fbad3c84004d
+busybox_predecessor,wk-busybox-open-scope-20261015T142842Z
+busybox_waiter_pid,3354326
+canonical_copies,0
+compiler_selection,coalesce committed compiler changes after predecessor publication
+fresh_compilations,0
+fresh_guests,0
+scheduler_initial_revision,8155ac68d76156b0d3d86c538620b605d439e3ef
+scheduler_next_image,e10c2363fe9dcbb5fb66afe37779d1dc79a7ad783ec789da8c50658bf885df08
+scheduler_predecessor,wk-sched-compiler-refresh-20261015T142559Z
+scheduler_registry_ids,5808
+scheduler_waiter_pid,3354325

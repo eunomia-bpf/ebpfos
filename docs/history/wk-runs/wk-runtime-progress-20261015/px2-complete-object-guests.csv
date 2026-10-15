@@ -1,0 +1,3 @@
+arm,label,image_sha256,clock_before,clock_after,vcpus,memory_mib,body_calls_under_busybox,actual_linux_entries_switched
+native,10-native,01f089e82871fec05fcb0a419a81c9f8f008390349a0cd5f3861e821bc741caa,tsc,tsc,4,2048,0,0
+compiled,11-compiled,01f089e82871fec05fcb0a419a81c9f8f008390349a0cd5f3861e821bc741caa,tsc,tsc,4,2048,0,0
