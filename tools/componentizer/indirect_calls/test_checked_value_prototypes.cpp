@@ -10,7 +10,8 @@ int main(int argc,char **argv) {
   if(argc!=4 && argc!=5 && argc!=6)return 2;
   bool requireWhole=argc==6 && StringRef(argv[5])=="require-whole";
   bool requireMerge=argc==6 && StringRef(argv[5])=="require-merge";
-  if(argc==6 && !requireWhole && !requireMerge)return 2;
+  bool requireIndex=argc==6 && StringRef(argv[5])=="require-index";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -41,6 +42,7 @@ int main(int argc,char **argv) {
   }
   if(!selected.empty())return 2;
   unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0,unknownEdges=0,mergeGroups=0;json::Array rows;
+  unsigned strideRefusals=0,indexGroups=0,globalRefusals=0,globalFragments=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -103,6 +105,51 @@ int main(int argc,char **argv) {
       // Some redundant merges have independent declarations. At least one
       // merge must be needed by this newly recovered type-proof path.
       require(refusals);++mergeGroups;
+    }
+    {
+      SmallPtrSet<Value *,32> seen;SmallVector<GetElementPtrInst *,4> indexed;
+      SmallVector<GlobalVariable *,2> globals;
+      std::function<void(Value *)> walk=[&](Value *value) {
+        value=value->stripPointerCastsAndAliases();if(!seen.insert(value).second)return;
+        if(auto *global=dyn_cast<GlobalVariable>(value)){globals.push_back(global);return;}
+        if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
+          if(!gep->hasAllConstantIndices())indexed.push_back(gep);
+          walk(gep->getPointerOperand());return;
+        }
+        if(auto *load=dyn_cast<LoadInst>(value)){walk(load->getPointerOperand());return;}
+        if(auto *phi=dyn_cast<PHINode>(value)){for(auto &input:phi->incoming_values())walk(input);return;}
+        if(auto *select=dyn_cast<SelectInst>(value)){walk(select->getTrueValue());walk(select->getFalseValue());}
+      };
+      walk(call->getCalledOperand());unsigned refusals=0;
+      stage="changed indexed stride";
+      for(auto *gep:indexed) {
+        auto *original=gep->getSourceElementType();Type *different=nullptr;
+        if(auto *record=dyn_cast<StructType>(original);record && !record->isOpaque()) {
+          SmallVector<Type *,8> elements(record->elements());elements.push_back(Type::getInt64Ty(c));
+          different=StructType::get(c,elements,record->isPacked());
+        } else if(auto *array=dyn_cast<ArrayType>(original))
+          different=ArrayType::get(array->getElementType(),array->getNumElements()+1);
+        if(!different)continue;
+        gep->setSourceElementType(different);
+        CheckedPrototypeValues changed(source);auto now=changed.get(call);
+        require(!now || now==proto);
+        if(!now){++strideRefusals;++refusals;}
+        gep->setSourceElementType(original);
+      }
+      if(requireIndex){require(!indexed.empty());require(refusals);++indexGroups;}
+      for(auto *global:globals) {
+        SmallVector<DIGlobalVariableExpression *,2> descriptions;global->getDebugInfo(descriptions);
+        if(descriptions.empty())continue;
+        stage="missing global description";global->eraseMetadata(LLVMContext::MD_dbg);
+        CheckedPrototypeValues absent(source);auto noDescription=absent.get(call);
+        require(!noDescription || noDescription==proto);globalRefusals+=!noDescription;
+        stage="fragment global description";
+        for(auto *description:descriptions)global->addDebugInfo(DIGlobalVariableExpression::get(c,
+          description->getVariable(),DIExpression::get(c,{dwarf::DW_OP_LLVM_fragment,0,32})));
+        CheckedPrototypeValues fragment(source);require(fragment.get(call)==noDescription);globalFragments+=!noDescription;
+        global->eraseMetadata(LLVMContext::MD_dbg);
+        for(auto *description:descriptions)global->addDebugInfo(description);
+      }
     }
     stage="poison target";
     Value *target=call->getCalledOperand();
@@ -209,6 +256,8 @@ int main(int argc,char **argv) {
     {"late_declaration_groups_ignored",lateControls},
     {"shifted_declaration_groups_ignored",shiftedControls},
     {"whole_value_constraint_required",wholeConstraints},
+    {"indexed_stride_refusals",strideRefusals},{"index_proof_groups",indexGroups},
+    {"missing_global_descriptions_refused",globalRefusals},{"fragment_global_descriptions_refused",globalFragments},
     {"unknown_merge_inputs_refused",unknownEdges},{"merge_proof_groups",mergeGroups},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},

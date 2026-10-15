@@ -2,7 +2,7 @@
 
 | Rule / complete group | Size | Advanced / admitted / lost | Differential test |
 |---|---:|---|---|
-| Compatible types on every PHI/select edge; typed field addresses | 55 missing-prototype sites | **18 calls / 17 functions advanced**, admission unmeasured, lost **0** | 1635 controls; 40 opaque incoming-pointer refusals across all 18 sites; complete 1,006-function scope |
+| Compatible types on every PHI/select edge; typed field addresses | 55 missing-prototype sites | **21 type failures removed; 18 calls / 17 functions advanced**, admission unmeasured, lost **0** | 1635 controls; 40 opaque incoming-pointer refusals across all 18 sites; complete 1,006-function scope |
 | Prior source and export ABI | 43 prior sites / 159 scheduler functions | All old calls, IDs and references retained | 4592 controls; exact scheduler 152-call/52-address report; seven new signatures, no duplicate alias exports |
 | Existing status ABI | 10 prototypes | No admission credit | 220 frozen shared controls; 640 native/checked host matches; 11 refusals |
 

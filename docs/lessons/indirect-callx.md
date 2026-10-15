@@ -563,3 +563,20 @@ three equivalent source prototype IDs. Validate all current candidates first,
 then prefer an existing source ID: every old export and request stays unchanged,
 with seven genuinely additional requests. Initial alias drift and all checks
 remain in `results/sc-joined-call-types-20261015/`. No new admission/execution.
+
+
+The [indexed callback group/CSVs](../../experiments/sc-static-calls/BUSYBOX-INDEXED-CALL-TYPES-20261015.md)
+finds ten missing types behind indexed records/arrays. LLVM uses a physical
+`x86_init_timers` record for eventfs entries too: its name is not a source-type
+witness. Project the retained C declaration only when the indexed stride and
+source subobject spans agree; keep every overlapping alternative and compare
+full callback graphs. Original indices/loads and verifier memory obligations
+remain. A global description needs an empty expression and matching storage
+size; a fragment is not the table's whole type. All ten changed-stride controls
+and nine same-register-ABI conflicts refuse. Eight calls lower, two reach the
+four-pointer ABI refusal, and all prior source statuses/IDs stay unchanged.
+Count prototype progress independently of emitted calls: a direct recount of
+the previous SSA raw removes 21 missing types, not only the 18 that lowered;
+three reached a later ABI refusal. Its adjacent extract is corrected without
+crediting those three to the indexed rule.
+Raw: `results/sc-indexed-call-types-20261015/`; no new KVM/admission.

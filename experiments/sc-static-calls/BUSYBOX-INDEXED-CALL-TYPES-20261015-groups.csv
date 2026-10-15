@@ -1,0 +1,4 @@
+group,instances,functions,core_functions,current_busybox_sc_functions,historical_paths_blocked_max,type_advanced,calls_advanced,functions_advanced,lost,admission
+indexed_record_or_array,10,9,0,0,841,10,8,7,0,unmeasured
+other_missing_source_prototype,24,20,0,2,841,0,0,0,0,unmeasured
+unsupported_dispatch_abi,28,23,4,3,843,0,0,0,0,unmeasured

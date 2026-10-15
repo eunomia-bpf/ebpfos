@@ -6,7 +6,7 @@ advanced_core_functions,3,kmsg_dump_desc; nbcon_emit_next_record; perf_event_aux
 advanced_current_busybox_sc_functions,2,kobj_lookup; do_dentry_open
 before_checked_calls,1341,all prior statuses and source IDs retained
 after_checked_calls,1359,whole scope
-remaining_call_refusals,62,31 loads; 6 phis; 25 unsupported ABI
+remaining_call_refusals,62,34 missing prototypes (33 loads and one PHI); 28 unsupported ABI; corrected by direct raw recount
 reference_uses_retained,159,158 emitted; one prior refusal
 source_lowering_losses,0,all bodies LLVM-valid
 prior_call_id_changes,0,every previously emitted call keeps its prototype and entry
@@ -25,3 +25,4 @@ host_status_refusals,11,invalid targets/lengths
 additional_provider_signatures,7,requests; not registration
 new_source_admissions,unmeasured,P and WK pending
 new_kvm_runs,0,none
+source_type_failures_removed,21,18 calls lowered; three reached unsupported ABI; direct raw recount

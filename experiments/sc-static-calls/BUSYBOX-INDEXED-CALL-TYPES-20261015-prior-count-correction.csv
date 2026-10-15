@@ -1,0 +1,22 @@
+function,instruction,before_prototype,after_prototype,after_status,source_raw,credit
+__power_supply_get_property,83,0,12676,refused,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+acpi_ev_notify_dispatch,52,0,11421,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+acpi_ps_execute_method,102,0,11396,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+device_add,291,0,908,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+device_del,251,0,904,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+device_release,36,0,904,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+device_shutdown,241,0,904,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+do_dentry_open,177,0,1299,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+event_define_fields,41,0,1190,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+event_trigger_open,91,0,6250,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+ftrace_process_regex,102,0,6022,refused,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+kmsg_dump_desc,38,0,5389,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+kobj_lookup,100,0,12400,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+kobj_lookup,146,0,12398,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+nbcon_emit_next_record,160,0,5380,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+perf_event_aux_pause,54,0,1110,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+power_supply_property_is_writeable,57,0,12680,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+process_unwind_deferred,156,0,5693,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+really_probe,70,0,908,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+syscore_shutdown,68,0,271,typed_dispatch_emitted,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule
+trigger_process_regex,107,0,6244,refused,results/sc-joined-call-types-20261015/stable-joined-class.json.gz,previous SSA rule; not indexed rule

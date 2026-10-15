@@ -1,0 +1,4 @@
+entry,prototype,parameters,result,choice,stock_comparison,state
+__ebpfos_checked_status_p6230,6230,ptr;ptr,void,existing typed L1 status dispatch,stock bpf_loop has index/context BPF callback semantics; bpf_tail_call does not return; neither supplies this returning typed native call,request only; P registration pending
+__ebpfos_checked_status_p6332,6332,ptr;ptr;ptr,i32,existing typed L1 status dispatch,stock bpf_loop has index/context BPF callback semantics; bpf_tail_call does not return; neither supplies this returning typed native call,request only; P registration pending
+__ebpfos_checked_status_p11996,11996,ptr;i8;i8,void,existing typed L1 status dispatch,stock bpf_loop has index/context BPF callback semantics; bpf_tail_call does not return; neither supplies this returning typed native call,request only; P registration pending

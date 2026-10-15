@@ -965,3 +965,15 @@ keeps typed pointer registers and the checked-status/BPF-exception protocol;
 loop/tail-call helpers do not supply these returning arbitrary kernel calls.
 All previous provider requests and source IDs stay. No native body or KOperation
 is added. P registration, safe eBPF publication and WK admission remain pending.
+
+
+SC indexed callback signatures, 2026-10-15:
+[complete indexed group/CSVs](../experiments/sc-static-calls/BUSYBOX-INDEXED-CALL-TYPES-20261015.md)
+adds three requests to the existing typed checked-status mechanism:
+`6230(ptr,ptr)->void`, `6332(ptr,ptr,ptr)->i32`,
+`11996(ptr,i8,i8)->void`. Stock `bpf_loop` has index/context BPF callback
+semantics and `bpf_tail_call` does not return; neither has these returning
+native call semantics. Keep the existing L1 guard, typed pointer registers,
+scalar packet and BPF-visible failure path. Per-entry choices are in the
+adjacent entries CSV. These are requests pending P registration, with no new
+native original body or KOperation; two four-pointer calls still refuse.

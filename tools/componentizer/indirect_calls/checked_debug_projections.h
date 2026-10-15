@@ -98,6 +98,74 @@ struct CheckedDebugPointers {
       fields(element,at%stride,result,depth+1);
     }
   }
+  // Retain every overlapping source subobject; the caller must still
+  // reconcile full callback graphs. This proves a type, never an extent.
+  void subobjects(DIType *type,uint64_t at,uint64_t bits,
+                  std::set<DIType *> &result,unsigned depth=0) {
+    if(depth>16 || !bits)return;
+    auto *plain=unqualified(type);if(!plain)return;
+    uint64_t size=plain->getSizeInBits();
+    if(at>size || bits>size-at)return;
+    if(!at && bits==size){result.insert(type);return;}
+    auto *record=dyn_cast<DICompositeType>(plain);
+    if(!record || record->isForwardDecl())return;
+    if(record->getTag()==dwarf::DW_TAG_structure_type || record->getTag()==dwarf::DW_TAG_union_type) {
+      for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element)) {
+        if(member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() || member->isBitField())continue;
+        uint64_t start=member->getOffsetInBits(),span=member->getSizeInBits();
+        if(start>size || span>size-start || at<start || at-start>span || bits>span-(at-start))continue;
+        subobjects(member->getBaseType(),at-start,bits,result,depth+1);
+      }
+    } else if(record->getTag()==dwarf::DW_TAG_array_type) {
+      auto *element=unqualified(record->getBaseType());uint64_t stride=element ? element->getSizeInBits() : 0;
+      if(stride && size%stride==0)subobjects(record->getBaseType(),at%stride,bits,result,depth+1);
+    }
+  }
+  std::set<DIType *> indexed(GEPOperator *gep,DIType *type) {
+    std::set<DIType *> result;auto *p=pointer(type);if(!p)return result;
+    auto &layout=source.m.getDataLayout();auto *physical=gep->getSourceElementType();
+    auto size=[&](Type *type)->uint64_t {
+      if(!type->isSized())return 0;
+      auto bits=layout.getTypeAllocSizeInBits(type);return bits.isScalable() ? 0 : bits.getFixedValue();
+    };
+    auto *plain=unqualified(p->getBaseType());
+    // The leading index advances complete objects of the declared type.
+    // Bounds and dereferenceability of its actual value remain obligations
+    // of the unchanged source load, not of this signature projection.
+    if(!plain || !size(physical) || plain->getSizeInBits()!=size(physical))return result;
+    std::set<DIType *> cells{p->getBaseType()};bool first=true;
+    for(auto &index:gep->indices()) {
+      if(first){first=false;continue;}
+      std::set<DIType *> next;
+      if(auto *record=dyn_cast<StructType>(physical)) {
+        auto *constant=dyn_cast<ConstantInt>(index);if(!constant || constant->getValue().getActiveBits()>32)return result;
+        unsigned field=constant->getZExtValue();if(field>=record->getNumElements())return result;
+        auto *element=record->getElementType(field);uint64_t width=size(element);
+        for(auto *cell:cells)subobjects(cell,layout.getStructLayout(record)->getElementOffsetInBits(field),width,next);
+        physical=element;
+      } else if(auto *array=dyn_cast<ArrayType>(physical)) {
+        auto *element=array->getElementType();uint64_t stride=size(element);
+        if(!stride || !array->getNumElements())return result;
+        auto *constant=dyn_cast<ConstantInt>(index);
+        if(constant && (constant->isNegative() || constant->getValue().getActiveBits()>64 || constant->getZExtValue()>=array->getNumElements()))return result;
+        for(auto *cell:cells) {
+          auto *description=dyn_cast_or_null<DICompositeType>(unqualified(cell));
+          if(!description || description->getTag()!=dwarf::DW_TAG_array_type || description->getElements().size()!=1)continue;
+          auto *range=dyn_cast_or_null<DISubrange>(description->getElements()[0]);
+          auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+          auto *declared=unqualified(description->getBaseType());
+          if(!count || count->isNegative() || count->getValue().getActiveBits()>64 || count->getZExtValue()!=array->getNumElements() ||
+             !declared || declared->getSizeInBits()!=stride || count->getZExtValue()>UINT64_MAX/stride ||
+             description->getSizeInBits()!=count->getZExtValue()*stride)continue;
+          next.insert(description->getBaseType());
+        }
+        physical=element;
+      } else return result;
+      cells=std::move(next);if(cells.empty())return result;
+    }
+    for(auto *cell:cells)result.insert(addressOf(cell));
+    return result;
+  }
   std::set<DIType *> get(Value *value,Instruction *use,unsigned depth=0,
                          bool whole=true,bool loads=true,bool flow=true) {
     std::set<DIType *> result;
@@ -119,6 +187,19 @@ struct CheckedDebugPointers {
     if(!activeValues.insert(value).second)return result;
     auto leave=make_scope_exit([&]{activeValues.erase(value);});
     if(loads && flow) {
+      if(auto *global=dyn_cast<GlobalVariable>(value)) {
+        SmallVector<DIGlobalVariableExpression *,2> descriptions;global->getDebugInfo(descriptions);
+        for(auto *description:descriptions)if(!description->getExpression()->getNumElements()) {
+          auto *type=description->getVariable()->getType();auto *plain=unqualified(type);
+          if(!plain || !global->getValueType()->isSized())continue;
+          auto bits=source.m.getDataLayout().getTypeAllocSizeInBits(global->getValueType());
+          if(!bits.isScalable() && bits.getFixedValue()==plain->getSizeInBits())result.insert(addressOf(type));
+        }
+      }
+      if(auto *gep=dyn_cast<GEPOperator>(value);gep && !gep->hasAllConstantIndices())
+        for(auto *type:get(gep->getPointerOperand(),use,depth+1,true,true,flow)) {
+          auto cells=indexed(gep,type);result.insert(cells.begin(),cells.end());
+        }
       if(auto *target=dyn_cast<Function>(value))
         if(auto *description=target->getSubprogram();description && description->getType())
           result.insert(addressOf(description->getType()));

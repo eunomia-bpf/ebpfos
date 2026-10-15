@@ -1,0 +1,17 @@
+check,returncode,role
+inspect-build,0,read-only scoped pointer-expression diagnostic
+remaining-inspection,0,34 missing-type sites in 29 functions; direct raw recount
+before-build,0,initial baseline compiler
+before-class,0,baseline exactly matches preceding committed report
+after-build,0,exploratory candidate build; not final source pin
+initial-group,0,all ten indexed sites; diagnostic only
+final-poc-build,0,frozen final candidate build
+final-controls-build,0,frozen class control build
+final-class,0,complete scoped source comparison
+final-controls,0,all ten indexed-site safety mutations
+prior-controls,0,61 prior sites
+scheduler-check,0,exact published matching-provider report
+status-differential,0,640 host matches; no KVM
+pinned-before-build,0,complete separate baseline snapshot; one product-header delta
+pinned-before-class,0,exact baseline report equality
+extract-audit,0,independent reconciliation of both current and preceding class counts

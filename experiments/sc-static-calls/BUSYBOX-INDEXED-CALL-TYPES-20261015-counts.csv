@@ -1,0 +1,27 @@
+metric,value,scope
+paired_functions,1006,complete frozen SC original scope
+indirect_call_instances,1421,source LLVM only
+missing_prototype_group,34,29 functions before rule; direct raw recount corrects previous 37
+indexed_type_group,10,nine functions; all ten source type failures disappear
+types_advanced,10,nine functions
+calls_advanced,8,seven functions; two four-pointer calls reach later ABI refusal
+before_checked_calls,1359,all prior source IDs and exports retained
+after_checked_calls,1367,source LLVM only
+remaining_missing_prototypes,24,23 loads and one PHI
+remaining_unsupported_abi,30,28 prior plus two newly typed four-pointer calls
+source_lowering_losses,0,all 1006 original bodies LLVM-valid
+reference_uses_retained,159,all 159 unchanged; 158 emitted and one prior refusal
+indexed_controls,1254,all ten sites
+changed_stride_refusals,10,all ten sites
+same_register_abi_conflicts_refused,9,nine; one other conflicting signature
+global_description_refusals,1,kbd_event table; fragment also refuses
+prior_controls,6204,61 sites in 50 functions
+scheduler_calls,152,exact previous matching-provider report
+scheduler_addresses,52,nine nominal reference conflicts remain
+host_dispatch_controls,231,frozen shared dispatcher includes P catalog checks
+host_native_checked_matches,640,host diagnostic; no source execution
+host_status_refusals,11,invalid targets or packet lengths
+new_provider_requests,3,6230;6332;11996
+new_source_admissions,unmeasured,P and WK pending
+new_kvm_runs,0,none
+prior_ssa_types_advanced_corrected,21,18 calls lowered; three reached ABI refusal; no new-rule credit
