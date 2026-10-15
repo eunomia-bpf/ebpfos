@@ -1,0 +1,10 @@
+cause,functions,scope
+native-boundary: outside module function lacks a checked native binding,166,compiler first stop
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,95,compiler first stop
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,12,compiler first stop
+assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,1,compiler first stop
+codegen: BPF stack limit exceeded,1,compiler first stop
+codegen: unsupported argument ABI,1,compiler first stop
+assembly: inline asm,0,compiler first stop
+codegen: unimplemented opcode,0,compiler first stop
+dependency not compiled,pending,load/closure not measured

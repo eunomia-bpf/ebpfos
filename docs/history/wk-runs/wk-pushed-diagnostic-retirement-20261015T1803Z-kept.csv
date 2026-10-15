@@ -1,0 +1,3 @@
+pid,fd,path,action
+2073956,1,/workspaces/repository/.build/wk-whole-kernel/cache-claim-merge-20261014/collector.log,keep active collector log; no process stopped
+2073956,2,/workspaces/repository/.build/wk-whole-kernel/cache-claim-merge-20261014/collector.log,keep active collector log; no process stopped
