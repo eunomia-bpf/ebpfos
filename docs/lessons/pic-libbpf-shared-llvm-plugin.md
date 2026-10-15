@@ -112,3 +112,5 @@ repeats this trap: shared-plugin linking against the retained non-PIC archive
 fails with `R_X86_64_TPOFF32` on `libbpf_errstr.buf`. The shared libbpf link
 succeeds before scoped checks. Raw `results/p-formatted-bindings-20261014/`
 retains both builds; no failed build receives compilation/admission credit.
+
+The October15 [early native-contract comparison/CSV](../../experiments/v-verifier/NATIVE-CONTRACTS-BEFORE-READS-20261015.md) repeats `R_X86_64_TPOFF32` with the kernel executable archive. The existing `-l:libbpf.so.1` recipe builds the added pass; both commands/logs remain in its checked archive. This host repair supplies no admission: the whole67-root scope stays3→3.
