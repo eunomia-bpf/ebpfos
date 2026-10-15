@@ -337,8 +337,13 @@ gains two independent bodies/full loads with unchanged ELFs and2,048 matching
 separate-native records; containing WK acceptance remains pending. Annotations+0.
 
 A missing or optimized native function signature does not remove the source
-function's writes. Its physical formal may instead identify one complete,
-matching source record layout. This recovery describes destinations only;
+function's writes. Its physical formal or original return may instead identify
+one complete, matching source record layout. A returned storage root must be
+the same direct call result, or NULL, on every source return. The existing
+object-layout comparison checks embedded fields and nominal pointer targets;
+unused pointee layouts are checked when accessed, rather than required to name
+an outer scalar write. Any retained native return must name the same record.
+This recovery describes destinations only;
 pointer-field inference keeps that writer's lifetime and nullability unresolved.
 The compiler also retains separate ordinary scalar stores when combining them
 would cross a native BTF field boundary. It preserves their existing widths
@@ -347,6 +352,9 @@ facts; existing atomic/volatile operations remain intact. Widening the authority
 row alone is insufficient: the stock field-boundary check still rejects the
 coalesced access. The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
 records the original narrow-store repair and its remaining obligations.
+The [returned-storage check/CSVs](../../experiments/u-imports/source-return-storage-20261014/analysis.md)
+clears one additional write stop in that seven-function group, with zero new
+admissions: the original global function then rejects its typed pointer return.
 
 ## Second extension: kfunc-style contracts for global functions
 

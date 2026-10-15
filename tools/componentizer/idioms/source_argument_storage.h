@@ -4,6 +4,30 @@
 #include "writable_scalar_arguments.h"
 
 namespace ebpfos {
+// A source declaration can name a storage layout without providing an ABI or
+// an address capability. Share the exact record match for formals and returns.
+inline unsigned sourceRecordPointerStorage(DIType *source,ImageTypes &types) {
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      !pointer->getAnnotations().empty() ||
+      pointer->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return 0;
+  DIType *pointee=pointer->getBaseType();
+  while(auto *alias=dyn_cast_or_null<DIDerivedType>(pointee)) {
+    if(alias->getTag()!=dwarf::DW_TAG_typedef || !alias->getAnnotations().empty())return 0;
+    pointee=alias->getBaseType();
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(pointee);
+  if(!record || record->isForwardDecl() || !record->getSizeInBits() ||
+      !record->getAnnotations().empty() || record->getTag()!=dwarf::DW_TAG_structure_type)return 0;
+  unsigned result=0;
+  for(unsigned id:types.image.find(BTF_KIND_STRUCT,record->getName())) {
+    if(types.declarationTags.count(id) || !objectParameterLayout(types,id,record))continue;
+    if(result)return 0;
+    result=id;
+  }
+  return result;
+}
+
 // A private or optimized function need not retain a native FUNC prototype.
 // Its own physical formal and complete source record can still identify the
 // destination of a source write. This is layout only, not a callable ABI or
@@ -33,24 +57,16 @@ inline unsigned sourceArgumentStorage(Argument &argument,ImageTypes &types,
     }
     if(!seen || !valid)return 0;
   }
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
-  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-      !pointer->getAnnotations().empty() ||
-      pointer->getSizeInBits()!=types.layout.getPointerSizeInBits(0))return 0;
-  DIType *pointee=pointer->getBaseType();
-  while(auto *alias=dyn_cast_or_null<DIDerivedType>(pointee)) {
-    if(alias->getTag()!=dwarf::DW_TAG_typedef || !alias->getAnnotations().empty())return 0;
-    pointee=alias->getBaseType();
-  }
-  auto *record=dyn_cast_or_null<DICompositeType>(pointee);
-  if(!record || record->isForwardDecl() || !record->getSizeInBits() ||
-      !record->getAnnotations().empty() || record->getTag()!=dwarf::DW_TAG_structure_type)return 0;
-  unsigned result=0;
-  for(unsigned id:types.image.find(BTF_KIND_STRUCT,record->getName())) {
-    if(types.declarationTags.count(id) || !objectParameterLayout(types,id,record))continue;
-    if(result)return 0;
-    result=id;
-  }
-  return result;
+  return sourceRecordPointerStorage(source,types);
+}
+
+inline unsigned sourceReturnStorage(Function &function,ImageTypes &types) {
+  auto *scope=function.getSubprogram();
+  auto *signature=scope ? scope->getType():nullptr;
+  if(function.isVarArg() || !function.getReturnType()->isPointerTy() ||
+      function.getReturnType()->getPointerAddressSpace() || !signature ||
+      signature->getTypeArray().size()!=function.arg_size()+1)return 0;
+  return sourceRecordPointerStorage(
+      dyn_cast_or_null<DIType>(signature->getTypeArray()[0]),types);
 }
 } // namespace ebpfos

@@ -181,27 +181,43 @@ static unsigned returnedStorageType(CallBase &call,Function &function,
     auto analyze=[&]() -> std::pair<Value *,unsigned> {
       auto *description=function.getSubprogram();
       auto *source=description ? description->getType():nullptr;
-      if (!signature || !StorageTypes || !source || !source->getTypeArray().size() ||
+      if (!StorageTypes || !source || !source->getTypeArray().size() ||
           !function.getReturnType()->isPointerTy() ||
           function.getReturnType()->getPointerAddressSpace())return result;
       auto *returnType=dyn_cast_or_null<DIType>(source->getTypeArray()[0]);
+      unsigned record=0;
       std::set<std::pair<unsigned,DIType *>> seen;
-      if (!returnType || !StorageTypes->describes(signature->type,returnType,seen,true,true))return result;
-      auto *native=image.type(image.strip(signature->type));
-      unsigned record=native && btf_is_ptr(native) ? image.strip(native->type):0;
-      if (!record || !btf_is_struct(image.type(record)) ||
-          StorageTypes->declarationTags.count(record))return result;
-      // Require a complete original declaration of the returned record, not
-      // merely a forward declaration or a same-sized LLVM record.
-      while (auto *qualifier=dyn_cast_or_null<DIDerivedType>(returnType)) {
-        unsigned tag=qualifier->getTag();
-        if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
-            tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
-        returnType=qualifier->getBaseType();
+      bool nativeDescription=signature && returnType &&
+          StorageTypes->describes(signature->type,returnType,seen,true,true);
+      if (!nativeDescription) {
+        // Optimized private functions may lose their native FUNC signature.
+        // Their complete source return still names the destination layout;
+        // the single-call/NULL return check below keeps the object identity.
+        // Embedded pointer targets need their nominal type here, not unused
+        // pointee layouts; subsequent accesses check those layouts separately.
+        record=ebpfos::sourceReturnStorage(function,*StorageTypes);
+        if (signature) {
+          auto *native=image.type(image.strip(signature->type));
+          if (!native || !btf_is_ptr(native) || image.strip(native->type)!=record)return result;
+        }
+      } else {
+        auto *native=image.type(image.strip(signature->type));
+        record=native && btf_is_ptr(native) ? image.strip(native->type):0;
+        if (!record || !btf_is_struct(image.type(record)) ||
+            StorageTypes->declarationTags.count(record))return result;
+        // Require a complete original declaration of the returned record, not
+        // merely a forward declaration or a same-sized LLVM record.
+        while (auto *qualifier=dyn_cast_or_null<DIDerivedType>(returnType)) {
+          unsigned tag=qualifier->getTag();
+          if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+              tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+          returnType=qualifier->getBaseType();
+        }
+        auto *pointer=dyn_cast_or_null<DIDerivedType>(returnType);
+        if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+            StorageTypes->debugStorageRecord(pointer->getBaseType())!=record)return result;
       }
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(returnType);
-      if (!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-          StorageTypes->debugStorageRecord(pointer->getBaseType())!=record)return result;
+      if (!record)return result;
       SmallPtrSet<Value *,32> visited;
       SmallVector<Value *,16> pending;
       unsigned returns=0;

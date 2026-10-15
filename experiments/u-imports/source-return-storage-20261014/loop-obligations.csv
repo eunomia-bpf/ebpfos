@@ -1,0 +1,8 @@
+id,function,functions_in_group,scope,source_obligation,newly_admitted
+4322,schedule,7,source inspection only;not a new KVM check,rescheduling can request another traversal;no finite source count,0
+4480,__dequeue_entity,7,source inspection only;not a new KVM check,red-black ancestor walk needs checked structural progress,0
+5002,down_read_trylock,7,source inspection only;not a new KVM check,compare-and-exchange can fail under contention;no finite retry count,0
+6424,ktime_expiry_to_cycles,7,source inspection only;not a new KVM check,sequence-counter reader retries while writer changes state,0
+6437,ktime_get_coarse_real_ts64_mg,7,source inspection only;not a new KVM check,sequence-counter retry and atomic publication need external progress,0
+13018,set_dumpable,7,source inspection only;not a new KVM check,masked compare-and-exchange update can fail under contention,0
+13599,__lookup_mnt,7,source inspection only;not a new KVM check,linked mount walk needs checked finite collection progress,0

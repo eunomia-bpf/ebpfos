@@ -1,0 +1,8 @@
+control,cases,result
+source return layouts,17,pass;old tool misses missing-signature and nominal-target positives
+source argument layouts,12,pass
+existing scalar source spans,18,pass
+pointer write obligations,2,maybe_null and null;no nonnull candidate
+original machine objects,7,identical exact previously checked objects
+private returned-object records,2048,before/after equal separate native;NULL branch and guards retained
+current full tool source snapshot,1,build and17+12+18 host controls pass
