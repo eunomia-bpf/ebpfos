@@ -47,7 +47,27 @@ class PointerSourceDescriptions {
     };
     auto bind = [&](Value *value, DILocalVariable *variable, DIExpression *expression, bool address, DILocation *location) {
       if (!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
-          expression->getNumElements() || !variable->getAnnotations().empty()) return;
+          expression->getNumElements()) return;
+      // These checked argument tags change the caller's obligations, not the
+      // source record layout at this exact formal. Recover only that layout;
+      // it supplies no trust, extent, lifetime or permission to a loaded value.
+      // Offset/context/ownership and other annotations remain separate roles.
+      if (!variable->getAnnotations().empty()) {
+        auto *argument=dyn_cast<Argument>(value);
+        auto *scope=function.getSubprogram();
+        if (address || !argument || argument->getParent()!=&function || !scope ||
+            variable->getScope()!=scope || variable->getArg()!=argument->getArgNo()+1 ||
+            !scope->getType() || scope->getType()->getTypeArray().size()!=function.arg_size()+1 ||
+            scope->getType()->getTypeArray()[argument->getArgNo()+1]!=variable->getType()) return;
+        for (Metadata *annotation:variable->getAnnotations()->operands()) {
+          auto *pair=dyn_cast<MDTuple>(annotation);
+          auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast<MDString>(pair->getOperand(0)):nullptr;
+          auto *tag=kind ? dyn_cast<MDString>(pair->getOperand(1)):nullptr;
+          if (!tag || kind->getString()!="btf_decl_tag" ||
+              (tag->getString()!="arg:trusted" && tag->getString()!="arg:untrusted" &&
+               tag->getString()!="arg:nullable" && tag->getString()!="arg:nonnull")) return;
+        }
+      }
       // Inlined variables describe actual SSA values too. A physical formal
       // keeps its own source identity; an inline cast must not replace it.
       if (variable->getScope()->getSubprogram() != function.getSubprogram()) {

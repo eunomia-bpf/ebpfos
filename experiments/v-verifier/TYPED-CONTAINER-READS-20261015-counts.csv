@@ -1,0 +1,15 @@
+measure,value,scope
+functions,45,"all29 scalar, all7 invalid argument, all4 negative-container rows plus5 regression controls from WK085237"
+paired_kvm_loads,90,final candidate; three baseline admissions retained
+advanced,1,vma_interval_tree_augment_rotate own body
+newly_admitted,1,"own body, no closure/runtime credit"
+lost,0,scoped admissions only
+scalar_class_advanced,0,29 complete measured scalar first stops unchanged
+negative_container_class_advanced,0,4 complete measured first stops unchanged
+changed_objects,4,original bodies and helpers; diagnostic callers included
+additional_null_checks,6,6 shared reader guards across four objects; zero new checks in original bodies
+additional_bpf_slots,92,92 static slots across four objects
+additional_guard_slots,17,"17 net slots isolated by host-only no-guard code generation, never loaded"
+host_controls,13,"one positive,12 negative/direct; idempotence and original loads/stores/branches retained"
+executed_differential_cases,0,blocked; no successful generated interface or original scheduler executions
+whole_image_runs,0,WK alone runs whole image/module cut

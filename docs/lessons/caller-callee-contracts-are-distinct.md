@@ -41,3 +41,7 @@ The October15 [forwarded-input comparison/CSVs](../../experiments/v-verifier/FOR
 ## Native object demand across an intervening call, October15
 
 The [scheduler ownership class/CSVs](../../experiments/v-verifier/NATIVE-OBJECT-DEMAND-20261015.md) admits `__cond_resched_lock` after a mandatory object access on every normally returning path is allowed to follow an earlier call. That demand supplies no non-NULL fact. Only a compiler-marked inferred read interface may be refined to a matching native-object precondition; explicit source annotations and writable-buffer roles remain intact. All actual callers still prove type and lifetime.83 host controls per pipeline include the retained-marker and explicit-annotation counterexample.
+
+## Checked formal tags retain source layout, October15
+
+The [typed container read comparison/CSVs](../../experiments/v-verifier/TYPED-CONTAINER-READS-20261015.md) recovers one VMA regression in45 paired functions. Treating every formal annotation as a missing source layout hid a closed scalar-read slice. Recognize only the checked trusted/untrusted/nullable/nonnull vocabulary on the exact matching physical formal and signature; it describes layout, never loaded-value trust, allocation extent or lifetime. Ordinary in-record reads remain direct;13 controls retain stores, pointer loads, branches, escaped values and atomic reads.

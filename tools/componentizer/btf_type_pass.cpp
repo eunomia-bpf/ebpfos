@@ -2456,8 +2456,21 @@ static unsigned readonlyChains(Module &module) {
     for(Instruction &instruction:instructions(function)) {
       auto *load=dyn_cast<LoadInst>(&instruction);
       if(!load || !ordinarySlot(*load))continue;
+      // A typed parent keeps its original field load and capability. Only
+      // the loaded value's complete read-only consumer graph crosses the
+      // existing checked reader ABI; no value may escape, store or become
+      // a native argument through this rule.
       auto *root=dyn_cast<Argument>(getUnderlyingObject(load->getPointerOperand()));
-      if(root && function.getAttributes().hasParamAttr(root->getArgNo(),"ebpfos.typed.object"))continue;
+      if(root && function.getAttributes().hasParamAttr(root->getArgNo(),"ebpfos.typed.object")) {
+        auto *pointer=cast<DIDerivedType>(unqualified(pointerSources.loadedPointer(*load)));
+        auto *record=dyn_cast_or_null<DICompositeType>(unqualified(pointer->getBaseType()));
+        // Keep ordinary in-record typed reads direct. Only a source member
+        // view outside its nominal record extent needs this read-only ABI.
+        // Pointer cells/unknown extents do not become enclosing allocations.
+        if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+            !record->getSizeInBits() || record->getSizeInBits()%8 ||
+            !ebpfos::readonlyViewOutsidePointee(*load,function,record->getSizeInBits()/8))continue;
+      }
       SmallVector<LoadInst *,8> reads;
       if(!ebpfos::chainReads(*load,function,reads) ||
           !all_of(reads,[&](LoadInst *read) {
