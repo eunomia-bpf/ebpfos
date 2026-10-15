@@ -2,6 +2,7 @@
 import csv
 import importlib.util
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -26,6 +27,25 @@ def baseline_rows():
 
 
 class ModuleDelta(unittest.TestCase):
+    def test_original_busybox_regressions_remain_a_separate_module_intersection(self):
+        source=BASE.parent/'wk-sched-forward-refresh-20261015T065209Z'
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)
+            for name in ['functions-01.csv','first-stop-functions.csv']:
+                shutil.copyfile(source/name,output/name)
+            summary=module.regression_followup(output)
+            self.assertEqual(summary,dict(measured=14,own_body=1,
+                movement={'unchanged first stop':14}))
+            with (output/'busybox-145-scheduler-counts.csv').open() as stream:
+                counts={r['metric']:int(r['functions']) for r in csv.DictReader(stream)}
+            self.assertEqual(counts['original BusyBox regressions'],145)
+            self.assertEqual(counts['outside this module measurement'],131)
+            with (output/'busybox-145-scheduler.csv').open() as stream:
+                rows=list(csv.DictReader(stream))
+            admitted=[r['function'] for r in rows if r['scheduler_own_body_admitted']=='True']
+            self.assertEqual(admitted,['sched_balance_trigger'])
+            self.assertTrue(all(r['original_commits'] and r['original_owner'] for r in rows))
+
     def test_same_published_cohort_has_no_flag_or_first_stop_movement(self):
         with tempfile.TemporaryDirectory() as directory:
             output=Path(directory)

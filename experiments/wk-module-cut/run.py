@@ -17,8 +17,10 @@ import time
 ROOT=Path(__file__).resolve().parents[2]
 MODULES=[('sched','kernel/sched'),('vfs','fs/*.c')]
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
+sys.path.insert(0,str(ROOT/'experiments/wk-module-cut'))
 from publication import submit
 from module_readiness import table_parts
+from regression_followup import publish as regression_followup
 
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
@@ -222,6 +224,7 @@ def publish(args,completed):
     if call_stops:table(out/'call-binding-blockers.csv',list(call_stops[0]),call_stops)
     previous=getattr(args,'previous_output',None)
     movement=publish_delta(previous,rows,out) if previous and 'sched' in completed else None
+    regression_summary=regression_followup(out) if 'sched' in completed else None
     setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')
     lines=['# Whole-subsystem module cuts','',
         'Target: **the entire scheduler (`kernel/sched`)**. '+('VFS core is the alternate subsystem. ' if len(MODULES)>1 else 'This refresh measures scheduler only; VFS continues separately. ')+
@@ -245,6 +248,8 @@ def publish(args,completed):
         lines += ['', 'VFS cause-first frontier (full mechanisms in the class CSV): '+leading+'.']
     if movement is not None:
         lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler and registered image changed; this is a combined-input delta, not isolated rule attribution. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
+    if regression_summary is not None:
+        lines += ['', '[Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.']
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')
     selected=[str(p.relative_to(ROOT)) for p in out.glob('*') if p.is_file()]
     scheduler=next((row for row in counts if row['module']=='kernel/sched'),None)

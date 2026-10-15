@@ -1,7 +1,7 @@
 provider,function,scope,implementation,version,samples,median_ns,native_median_ns,native_ratio,source_csv
-RT,randomize_page,real native entry; instrumented source-call interval,native,0,64,340.0,340.0,1.0,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
-RT,randomize_page,real native entry; instrumented source-call interval,compiled,1,64,37495.0,340.0,110.27941176470588,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
-RT,randomize_page,real native entry; instrumented source-call interval,compiled,2,64,37640.0,340.0,110.70588235294117,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
+RT,randomize_page,historical instrumented source interval; native TSC vs compiled HPET; incomparable overhead,native,0,64,340.0,340.0,,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
+RT,randomize_page,historical instrumented source interval; native TSC vs compiled HPET; incomparable overhead,compiled,1,64,37495.0,340.0,,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
+RT,randomize_page,historical instrumented source interval; native TSC vs compiled HPET; incomparable overhead,compiled,2,64,37640.0,340.0,,experiments/rt-component-runtime/native-entry/random-link-data/source-call-duration.csv
 PX2,hex_to_bin,private fixture full_body; cohort 3; hot 32-call window,bpf,,,5.9375,3.75,1.5833333333333333,experiments/proto/admitted-call-cost/comparison.csv
 PX2,_bin2bcd,private fixture full_body; cohort 3; hot 32-call window,bpf,,,5.3125,3.4375,1.5454545454545454,experiments/proto/admitted-call-cost/comparison.csv
 PX2,_bcd2bin,private fixture full_body; cohort 3; hot 32-call window,bpf,,,4.6875,3.125,1.5,experiments/proto/admitted-call-cost/comparison.csv

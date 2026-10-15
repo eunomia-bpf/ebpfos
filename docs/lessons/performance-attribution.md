@@ -140,3 +140,26 @@ includes the diagnostic rollback/retry and observations. Native and compiled
 ordinary calls use different transports; scheduling and clock cost remain.
 A corrected clock boundary does not establish an isolated instruction cost,
 a speed ranking or a wall-time bound.
+
+## Count execution separately from ordinary-call timing, October 15
+
+The [RT generic-entry follow-up](../../experiments/rt-live/inline-analysis.md)
+finds that its previous whole-call samples included BPF run accounting. That
+accounting reads sched_clock and updates per-CPU statistics on every compiled
+call. The common controller now first records execution, closes its accounting
+descriptor outside the timed interval, snapshots both counters, runs another
+BusyBox workload with the same published version, and checks the counters stay
+frozen. Both separately booted arms retain the same function-graph observer.
+Program-body run_time is never substituted for whole-call latency.
+
+The first follow-up also reaches tracefs_d_revalidate during controller activity
+but obtains no BusyBox timing samples for it. Program counts alone therefore
+cannot credit workload coverage or supply its per-call cost. Report actual
+entry execution, workload samples and available native/compiled comparisons
+separately. Ordered counted/uncounted phases and separate guests still have
+warmup and scheduling differences; their median difference is not an isolated
+price for accounting or a call instruction. Standard BPF context and recursion
+work remains, so this change establishes neither zero overhead nor a plain-call
+execution path.
+
+PX2's [controlled bound-entry measurements](../../experiments/proto/bound-entry-cost/README.md) identify the clock-source confound behind WK's historical RT `randomize_page`110× ratio: the native guest used TSC and the compiled guest switched to HPET. WK's [corrected extraction](../history/wk-runs/wk-runtime-progress-20261015/analysis.md) retains the observed340/37,495/37,640 ns intervals, clears their unsupported ratio field, and preserves the clock controls as adjacent CSV. One-CPU source intervals vary80/130 ns on TSC versus20,655/45,875 ns on HPET, without/with the RNG observer; those intervals do not include the activation trampoline. Keep the separate+2.7 ns scalar binding fixture separate from original-entry coverage and RT's traced whole-call observations. No new WK guest or changed admission count follows from the correction.
