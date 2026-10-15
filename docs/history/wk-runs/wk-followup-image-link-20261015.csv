@@ -8,4 +8,9 @@ canonical_inputs_copied,0
 compiler_calls,0
 kvm_calls,0
 old_waiting_watcher_pid,3238440
-watcher_reload,after code and evidence push; active compilers/guests unchanged
+watcher_reload,completed after e6ec168db push; active compiler/guest controllers unchanged
+new_waiting_watcher_pid,3269531
+new_scheduler_controller_pid,3282866
+old_parent_observer_paths_removed,3
+actual_new_provider_link_survived_parent_removal,True
+canonical_images_removed,0

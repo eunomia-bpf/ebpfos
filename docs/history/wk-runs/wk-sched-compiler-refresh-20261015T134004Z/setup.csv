@@ -1,0 +1,14 @@
+metric,value
+compiler,bb86a7e9b1b98c2818ec1bdaa966a50c14fa2a21
+image,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d
+baseline_compiled,548
+baseline_own_body,198
+baseline_closure,70
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+canonical_inputs_copied,0
+queued_followup_requested_revision,fa27452a45f2b236305058ec1f55e6c4ac84d0b0
+queued_followup_watcher_pid,3292687
+queued_followup_phase,waiting for predecessor published result
