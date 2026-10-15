@@ -47,3 +47,6 @@ checked non-NULL caller contract lets the verifier remove unnecessary guards.
 Those two studies already carry before/after KVM evidence; their timings are
 not new measurements on this full object. No extra native-boundary or spill
 cost is inferred from counts.72 whole-object originals remain untimed.
+
+
+RT native-context follow-up is now measured in [the original-body subset](../sched-native-context-subset/README.md): the exact full ELF refuses before instruction analysis at ud2_terminal32777 in non-sleepable replacement context. A source-preserving88-body selection loads at5,054 processed;85 pass the current cold ABI check and81 occupy live native text. Seven current immutable call cells target it. This supplies a larger checked fallback; real publication and BusyBox execution remain RT work.
