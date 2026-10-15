@@ -27,6 +27,8 @@ def main():
                         help="Additional diagnostic objects, linked with Linux's initcall ordering")
     parser.add_argument("--inline-header", action="append", default=[],
                         help="Original header included for retained inline bodies; repeat in include order")
+    parser.add_argument("--typed-globals", action="store_true",
+                        help="Describe non-struct VAR storage as a typed field at offset zero")
     args = parser.parse_args()
     base, source = args.base.resolve(), args.source.resolve()
     output, raw = args.output.resolve(), args.raw.resolve()
@@ -165,7 +167,8 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         "result = subprocess.run(" + repr([str(args.pahole.resolve())]) + " + args)\n" +
         "if result.returncode: raise SystemExit(result.returncode)\n" +
         "target = next((x.split('=', 1)[1] for x in args if x.startswith('--btf_encode_detached=')), None)\n" +
-        "if target: raise SystemExit(subprocess.call(" + repr([str(global_vars)]) + " + [args[-1], target]))\n")
+        "if target: raise SystemExit(subprocess.call(" + repr([str(global_vars)]) +
+        " + [args[-1], target] + " + repr(["--typed-storage"] if args.typed_globals else []) + "))\n")
     pahole.chmod(0o755)
     environment = {**os.environ, "srctree": str(source), "objtree": str(output), "SRCARCH": "x86",
                    "MAKE": "true", "CC": str(wrapper), "CONFIG_SHELL": "/bin/sh", "NM": "llvm-nm-18",

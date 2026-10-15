@@ -12,10 +12,11 @@
 #include <set>
 #include <string>
 #include <vector>
+#include "global_storage_views.h"
 
 struct Allocation { std::string name,section; uint64_t offset,size; };
 int main(int argc,char **argv) {
-  if(argc!=3)return 2;
+  if(argc!=3 && (argc!=4 || std::strcmp(argv[3],"--typed-storage")))return 2;
   elf_version(EV_CURRENT);int fd=open(argv[1],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);
   btf *input=btf__parse(argv[2],nullptr);
   if(!elf || !input || libbpf_get_error(input))return 3;
@@ -94,6 +95,11 @@ int main(int argc,char **argv) {
     if(btf_is_func_proto(type))
       for(unsigned i=0;i<btf_vlen(type);++i)
         if(!remap(const_cast<btf_param *>(btf_params(type))[i].type))return 7;
+  }
+  if(argc==4) {
+    int views=ebpfos::native_set::describeGlobalStorageViews(output);
+    if(views<0)return 7;
+    std::printf("described %d original global storage views\n",views);
   }
   unsigned size;const void *bytes=btf__raw_data(output,&size);
   FILE *file=fopen(argv[2],"wb");if(!bytes || !file)return 8;

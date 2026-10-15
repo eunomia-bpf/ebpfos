@@ -1,0 +1,113 @@
+function,symbol,status,storage_view,var,storage,value
+flush_thread,init_pkru_value,typed kernel symbol,True,51260,25469,66015
+flush_thread,init_task,typed kernel symbol,False,51294,63205,63205
+flush_thread,init_stack,missing or ambiguous image VAR,,,,
+flush_thread,init_mm,missing or ambiguous image VAR,,,,
+flush_thread,init_struct_pid,missing or ambiguous image VAR,,,,
+flush_thread,init_signals,typed kernel symbol,False,51283,61860,61860
+flush_thread,init_cred,typed kernel symbol,False,51199,44622,44622
+flush_thread,init_fs,typed kernel symbol,False,51219,49381,49381
+flush_thread,init_files,source layout mismatch,,,,
+flush_thread,init_nsproxy,typed kernel symbol,False,51251,55285,55285
+flush_thread,init_sighand,typed kernel symbol,False,51281,61851,61851
+flush_thread,__top_init_kernel_stack,missing or ambiguous image VAR,,,,
+flush_thread,init_top_pgt,physical layout mismatch,,,,
+flush_thread,init_user_ns,typed kernel symbol,False,51306,66703,66703
+flush_thread,init_pid_ns,typed kernel symbol,False,51257,57495,57495
+flush_thread,root_user,typed kernel symbol,False,60499,66724,66724
+flush_thread,init_ucounts,typed kernel symbol,False,51300,66129,66129
+flush_thread,init_groups,typed kernel symbol,False,51226,50277,50277
+flush_thread,init_uts_ns,typed kernel symbol,False,51308,66763,66763
+flush_thread,boot_cpu_data,source initializer only,,,,
+flush_thread,init_mm,source initializer only,,,,
+flush_thread,init_struct_pid,source initializer only,,,,
+flush_thread,init_files,source initializer only,,,,
+unshare_fd,init_task,typed kernel symbol,False,51294,63205,63205
+unshare_fd,init_stack,missing or ambiguous image VAR,,,,
+unshare_fd,init_mm,missing or ambiguous image VAR,,,,
+unshare_fd,init_struct_pid,missing or ambiguous image VAR,,,,
+unshare_fd,init_signals,typed kernel symbol,False,51283,61860,61860
+unshare_fd,init_cred,typed kernel symbol,False,51199,44622,44622
+unshare_fd,init_fs,typed kernel symbol,False,51219,49381,49381
+unshare_fd,init_files,source layout mismatch,,,,
+unshare_fd,init_nsproxy,typed kernel symbol,False,51251,55285,55285
+unshare_fd,init_sighand,typed kernel symbol,False,51281,61851,61851
+unshare_fd,__top_init_kernel_stack,missing or ambiguous image VAR,,,,
+unshare_fd,init_top_pgt,physical layout mismatch,,,,
+unshare_fd,init_user_ns,typed kernel symbol,False,51306,66703,66703
+unshare_fd,init_pid_ns,typed kernel symbol,False,51257,57495,57495
+unshare_fd,root_user,typed kernel symbol,False,60499,66724,66724
+unshare_fd,init_ucounts,typed kernel symbol,False,51300,66129,66129
+unshare_fd,init_groups,typed kernel symbol,False,51226,50277,50277
+unshare_fd,init_uts_ns,typed kernel symbol,False,51308,66763,66763
+unshare_fd,init_mm,source initializer only,,,,
+unshare_fd,init_struct_pid,source initializer only,,,,
+unshare_fd,init_files,source initializer only,,,,
+__do_wait,tasklist_lock,typed kernel symbol,False,63249,60620,60620
+__do_wait,init_task,typed kernel symbol,False,51294,63205,63205
+__do_wait,init_stack,missing or ambiguous image VAR,,,,
+__do_wait,init_mm,missing or ambiguous image VAR,,,,
+__do_wait,init_struct_pid,missing or ambiguous image VAR,,,,
+__do_wait,init_signals,typed kernel symbol,False,51283,61860,61860
+__do_wait,init_cred,typed kernel symbol,False,51199,44622,44622
+__do_wait,init_fs,typed kernel symbol,False,51219,49381,49381
+__do_wait,init_files,source layout mismatch,,,,
+__do_wait,init_nsproxy,typed kernel symbol,False,51251,55285,55285
+__do_wait,init_sighand,typed kernel symbol,False,51281,61851,61851
+__do_wait,__top_init_kernel_stack,missing or ambiguous image VAR,,,,
+__do_wait,init_top_pgt,physical layout mismatch,,,,
+__do_wait,init_user_ns,typed kernel symbol,False,51306,66703,66703
+__do_wait,init_pid_ns,typed kernel symbol,False,51257,57495,57495
+__do_wait,root_user,typed kernel symbol,False,60499,66724,66724
+__do_wait,init_ucounts,typed kernel symbol,False,51300,66129,66129
+__do_wait,init_groups,typed kernel symbol,False,51226,50277,50277
+__do_wait,init_uts_ns,typed kernel symbol,False,51308,66763,66763
+__do_wait,init_mm,source initializer only,,,,
+__do_wait,init_struct_pid,source initializer only,,,,
+__do_wait,init_files,source initializer only,,,,
+invoke_rcu_core,__cpu_online_mask,typed kernel symbol,False,25606,44546,44546
+invoke_rcu_core,use_softirq,typed kernel symbol,True,66526,25243,34064
+invoke_rcu_core,init_task,typed kernel symbol,False,51294,63205,63205
+invoke_rcu_core,init_stack,missing or ambiguous image VAR,,,,
+invoke_rcu_core,init_mm,missing or ambiguous image VAR,,,,
+invoke_rcu_core,init_struct_pid,missing or ambiguous image VAR,,,,
+invoke_rcu_core,init_signals,typed kernel symbol,False,51283,61860,61860
+invoke_rcu_core,init_cred,typed kernel symbol,False,51199,44622,44622
+invoke_rcu_core,init_fs,typed kernel symbol,False,51219,49381,49381
+invoke_rcu_core,init_files,source layout mismatch,,,,
+invoke_rcu_core,init_nsproxy,typed kernel symbol,False,51251,55285,55285
+invoke_rcu_core,init_sighand,typed kernel symbol,False,51281,61851,61851
+invoke_rcu_core,__top_init_kernel_stack,missing or ambiguous image VAR,,,,
+invoke_rcu_core,init_top_pgt,physical layout mismatch,,,,
+invoke_rcu_core,init_user_ns,typed kernel symbol,False,51306,66703,66703
+invoke_rcu_core,init_pid_ns,typed kernel symbol,False,51257,57495,57495
+invoke_rcu_core,root_user,typed kernel symbol,False,60499,66724,66724
+invoke_rcu_core,init_ucounts,typed kernel symbol,False,51300,66129,66129
+invoke_rcu_core,init_groups,typed kernel symbol,False,51226,50277,50277
+invoke_rcu_core,init_uts_ns,typed kernel symbol,False,51308,66763,66763
+invoke_rcu_core,init_mm,source initializer only,,,,
+invoke_rcu_core,init_struct_pid,source initializer only,,,,
+invoke_rcu_core,init_files,source initializer only,,,,
+perf_event_task_tick,init_task,typed kernel symbol,False,51294,63205,63205
+perf_event_task_tick,init_stack,missing or ambiguous image VAR,,,,
+perf_event_task_tick,init_mm,missing or ambiguous image VAR,,,,
+perf_event_task_tick,init_struct_pid,missing or ambiguous image VAR,,,,
+perf_event_task_tick,init_signals,typed kernel symbol,False,51283,61860,61860
+perf_event_task_tick,init_cred,typed kernel symbol,False,51199,44622,44622
+perf_event_task_tick,init_fs,typed kernel symbol,False,51219,49381,49381
+perf_event_task_tick,init_files,source layout mismatch,,,,
+perf_event_task_tick,init_nsproxy,typed kernel symbol,False,51251,55285,55285
+perf_event_task_tick,init_sighand,typed kernel symbol,False,51281,61851,61851
+perf_event_task_tick,__top_init_kernel_stack,missing or ambiguous image VAR,,,,
+perf_event_task_tick,init_top_pgt,physical layout mismatch,,,,
+perf_event_task_tick,init_user_ns,typed kernel symbol,False,51306,66703,66703
+perf_event_task_tick,init_pid_ns,typed kernel symbol,False,51257,57495,57495
+perf_event_task_tick,root_user,typed kernel symbol,False,60499,66724,66724
+perf_event_task_tick,init_ucounts,typed kernel symbol,False,51300,66129,66129
+perf_event_task_tick,init_groups,typed kernel symbol,False,51226,50277,50277
+perf_event_task_tick,init_uts_ns,typed kernel symbol,False,51308,66763,66763
+perf_event_task_tick,this_cpu_off,source initializer only,,,,
+perf_event_task_tick,init_mm,source initializer only,,,,
+perf_event_task_tick,init_struct_pid,source initializer only,,,,
+perf_event_task_tick,init_files,source initializer only,,,,
+__d_free,__dentry_cache,typed kernel symbol,True,25652,25276,334
