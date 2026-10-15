@@ -407,3 +407,15 @@ that tracepoint's actual `funcs` array through typed increments/PHIs, and
 forward the remaining iterator arguments with matching source BTF types.
 All 43 sites pass 258 restored positive/negative controls; 41 lower, while two
 still need a wider argument ABI. No target-set closure or KVM result follows.
+
+The [remaining scheduler type-flow check/CSVs](../../experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md)
+finds four call signatures still described by whole-value source declarations
+or an already typed SSA merge after the parent FUNC mapping or receiver field
+identity is lost. Those facts can select a checked ABI witness without choosing
+field producers or granting an erased receiver a memory capability. Require
+dominating, whole declarations, checked aggregate layout/offsets and agreement
+among every recovered prototype; conflicting signatures and fragments refuse.
+All four sites pass 50 controls with unchanged receiver type facts. The first
+negative test wrongly assumed a second nominal prototype existed for every
+physical ABI; one has no such BTF pointer type, so its control uses an available
+incompatible declaration instead. Both failures and the final test are retained.

@@ -1,0 +1,5 @@
+entry,prototype,parameters,result,new_request,choice,stock_semantics,registered
+__ebpfos_checked_p4963,4963,ptr;ptr;i32,i1,0,generated typed native kfunc export,no matching returning typed kernel call,0
+__ebpfos_checked_p4983,4983,ptr;ptr,void,0,generated typed native kfunc export,no matching returning typed kernel call,0
+__ebpfos_checked_p4988,4988,ptr;ptr,ptr,1,generated typed native kfunc export,no matching returning typed kernel call,0
+__ebpfos_checked_p5299,5299,ptr;i32,i1,1,generated typed native kfunc export,no matching returning typed kernel call,0

@@ -1,0 +1,17 @@
+metric,count
+selected_functions,3
+selected_calls,4
+advanced_functions,3
+functions_new_to_combined_union,2
+advanced_calls,4
+llvm_validity_losses,0
+controls,50
+conflicting_declarations_refused,4
+same_register_abi_conflicts_refused,3
+erased_without_whole_declarations_refused,3
+combined_calls_lowered,150
+combined_source_calls,152
+combined_advanced_functions,157
+dispatch_requests,59
+reference_requests,32
+kvm_runs,0

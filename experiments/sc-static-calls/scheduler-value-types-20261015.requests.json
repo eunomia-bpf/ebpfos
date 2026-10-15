@@ -1,0 +1,781 @@
+{
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 278,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "i32"
+      ],
+      "prototype": 821,
+      "result": "void"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 1271,
+      "result": "i32"
+    },
+    {
+      "parameters": [],
+      "prototype": 1659,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4143,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4474,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4961,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4963,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4965,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4967,
+      "result": "i1"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4969,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4971,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4973,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4975,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 4977,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 4979,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 4981,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4983,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4985,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 4990,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4992,
+      "result": "i64"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 4994,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4996,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 5000,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5174,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 5186,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5297,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "prototype": 12764,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 12841,
+      "result": "i32"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13451,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64",
+        "ptr"
+      ],
+      "prototype": 13452,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13512,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13513,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13514,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i8"
+      ],
+      "prototype": 13527,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13528,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13529,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13530,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13531,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13532,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13533,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13534,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13535,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13536,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13537,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13538,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 13539,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i1"
+      ],
+      "prototype": 13540,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13541,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13542,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13543,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32",
+        "i32"
+      ],
+      "prototype": 13544,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i64"
+      ],
+      "prototype": 13545,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13547,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 13548,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "i32"
+      ],
+      "prototype": 14232,
+      "result": "void"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 4988,
+      "result": "ptr"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 5299,
+      "result": "i1"
+    }
+  ],
+  "references": [
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13334,
+      "result": "i32",
+      "symbol": "__balance_push_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14253,
+      "result": "void",
+      "symbol": "__put_task_struct_rcu_cb"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13950,
+      "result": "i32",
+      "symbol": "active_load_balance_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 16072,
+      "result": "i32",
+      "symbol": "autoremove_wake_function"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "destroy_sched_domains_rcu"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15739,
+      "result": "i32",
+      "symbol": "dl_task_timer"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr",
+        "ptr",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 17902,
+      "result": "i32",
+      "symbol": "do_proc_int_conv_minmax"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 18292,
+      "result": "ptr",
+      "symbol": "fair_server_pick_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "free_asym_cap_entry"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13362,
+      "result": "void",
+      "symbol": "free_rootdomain"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15739,
+      "result": "i32",
+      "symbol": "idle_inject_timer_fn"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 15739,
+      "result": "i32",
+      "symbol": "inactive_task_timer"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 19869,
+      "result": "i32",
+      "symbol": "kthread_worker_fn"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13623,
+      "result": "void",
+      "symbol": "kvfree_rcu_cb"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13950,
+      "result": "i32",
+      "symbol": "migration_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "ptr"
+      ],
+      "prototype": 13319,
+      "result": "void",
+      "symbol": "min_vruntime_cb_rotate"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 20342,
+      "result": "void",
+      "symbol": "nmi_raise_cpu_backtrace"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16953,
+      "result": "void",
+      "symbol": "pull_dl_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16953,
+      "result": "void",
+      "symbol": "pull_rt_task"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13334,
+      "result": "i32",
+      "symbol": "push_cpu_stop"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13804,
+      "result": "void",
+      "symbol": "push_dl_tasks"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13804,
+      "result": "void",
+      "symbol": "push_rt_tasks"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32"
+      ],
+      "prototype": 21514,
+      "result": "i1",
+      "symbol": "rt_task_fits_capacity"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 14062,
+      "result": "void",
+      "symbol": "rto_push_irq_work_func"
+    },
+    {
+      "parameters": [],
+      "prototype": 823,
+      "result": "void",
+      "symbol": "sched_balance_softirq"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 16142,
+      "result": "void",
+      "symbol": "sugov_irq_work"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 22125,
+      "result": "void",
+      "symbol": "sugov_update_shared"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 22125,
+      "result": "void",
+      "symbol": "sugov_update_single_freq"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i64",
+        "i32"
+      ],
+      "prototype": 22125,
+      "result": "void",
+      "symbol": "sugov_update_single_perf"
+    },
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 13825,
+      "result": "void",
+      "symbol": "sugov_work"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 22851,
+      "result": "i32",
+      "symbol": "var_wake_function"
+    },
+    {
+      "parameters": [
+        "ptr",
+        "i32",
+        "i32",
+        "ptr"
+      ],
+      "prototype": 22851,
+      "result": "i32",
+      "symbol": "wake_bit_function"
+    }
+  ]
+}

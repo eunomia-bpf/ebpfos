@@ -857,3 +857,11 @@ advances 41 calls through the same dispatch. P's combined request set is now
 57 dispatch entries plus the same 32 references; each new entry's stock/native
 choice is in that report's entry CSV. These remain requests, not registrations;
 two wide calls, four missing source types and actual module admission remain.
+
+
+The [remaining scheduler call-type group/CSVs](../experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md)
+advances all four calls in three functions using retained source declarations
+and typed SSA/field flow, without changing receiver permissions. The combined
+P handoff is 59 dispatch types and 32 references; only two types are new and
+all per-entry choices are in its CSV. These remain unregistered requests.
+Two wide calls, actual module admission and entry execution remain pending.
