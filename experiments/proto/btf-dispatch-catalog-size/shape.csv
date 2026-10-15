@@ -1,0 +1,6 @@
+phase,operation
+candidate,Built-in exported names from matching Module.symvers; core function-start and full BTF self-check still required; no extra target body executes
+construct,Retain three original witnesses; accept exported candidates through unchanged linear guard until entries=3/64/512; refuse whole initialization if requested count cannot be reached
+publish,"Sort distinct (u64 address,u32 prototype,4B padding); immutable active count and arrays; reserve 512 records for all controls"
+call,Two exact-address binary searches over active count; unchanged full BTF comparison then existing typed native call; ordinary BPF pointer/reference/context checks
+lifetime,Fixed permanent core functions and same-image BTF; no dynamic update or BPF target admission

@@ -1,0 +1,2 @@
+raw,native,compiled_matches,refusals,errors,exercised_call_sites,index_sizes,outcome
+results/proto-btf-catalog-size-20261015-01,96,288,864,0,3,3/64/512,four separate KVM boots pass

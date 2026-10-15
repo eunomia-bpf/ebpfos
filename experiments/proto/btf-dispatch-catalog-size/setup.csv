@@ -1,0 +1,5 @@
+variant,entries,used_index_bytes,allocated_index_bytes,allocated_callable_bytes,initialization_ns,candidates_scanned,candidates_skipped
+native,3,48,8192,4096,21978050,0,0
+index3,3,48,8192,4096,27455290,0,0
+index64,64,1024,8192,4096,730166419,289,228
+index512,512,8192,8192,4096,4546272949,768,259
