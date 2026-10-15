@@ -236,11 +236,25 @@ struct CheckedDebugPointers {
     if(loads && flow) {
       if(auto *global=dyn_cast<GlobalVariable>(value)) {
         SmallVector<DIGlobalVariableExpression *,2> descriptions;global->getDebugInfo(descriptions);
-        for(auto *description:descriptions)if(!description->getExpression()->getNumElements()) {
+        for(auto *description:descriptions) {
           auto *type=description->getVariable()->getType();auto *plain=unqualified(type);
           if(!plain || !global->getValueType()->isSized())continue;
           auto bits=source.m.getDataLayout().getTypeAllocSizeInBits(global->getValueType());
-          if(!bits.isScalable() && bits.getFixedValue()==plain->getSizeInBits())result.insert(addressOf(type));
+          if(bits.isScalable())continue;
+          auto *expression=description->getExpression();
+          if(!expression->getNumElements()) {
+            if(bits.getFixedValue()==plain->getSizeInBits())result.insert(addressOf(type));
+          } else {
+            // SROA can split a source table into separate scalar globals.
+            // A lone fragment describes this exact storage slice, not the
+            // enclosing record. Retain every complete subobject alternative.
+            auto operations=expression->getElements();auto fragment=expression->getFragmentInfo();
+            if(operations.size()!=3 || operations[0]!=dwarf::DW_OP_LLVM_fragment ||
+               !fragment || !fragment->SizeInBits || fragment->SizeInBits!=bits.getFixedValue())continue;
+            std::set<DIType *> cells;
+            subobjects(type,fragment->OffsetInBits,fragment->SizeInBits,cells);
+            for(auto *cell:cells)result.insert(addressOf(cell));
+          }
         }
       }
       if(auto *gep=dyn_cast<GEPOperator>(value);gep && !gep->hasAllConstantIndices())

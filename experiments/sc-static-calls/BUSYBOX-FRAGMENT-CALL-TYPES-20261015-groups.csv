@@ -1,0 +1,7 @@
+group,instances,functions,advanced,remaining,lost,admitted
+offset_container_views,3,3,0,3,0,unmeasured
+overlapping_callable_field_views,3,2,0,3,0,unmeasured
+fragmented_global_view,2,2,2,0,0,unmeasured
+missing_function_address_signature,1,1,0,1,0,unmeasured
+typed_pointers_5,4,4,0,4,0,unmeasured
+typed_pointers_6,1,1,0,1,0,unmeasured

@@ -1,0 +1,13 @@
+{
+  "dispatch": [
+    {
+      "parameters": [
+        "ptr"
+      ],
+      "prototype": 6304,
+      "result": "i32"
+    }
+  ],
+  "references": [],
+  "checked_status": true
+}

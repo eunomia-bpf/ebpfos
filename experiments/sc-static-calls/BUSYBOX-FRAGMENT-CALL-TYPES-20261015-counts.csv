@@ -1,0 +1,22 @@
+metric,value,scope
+source_gap_sites_before,9,source-only LLVM check
+source_gap_functions_before,8,source-only LLVM check
+newly_advanced_calls,2,source-only LLVM check
+newly_advanced_functions,2,source-only LLVM check
+source_gap_sites_after,7,source-only LLVM check
+class_functions,1006,source-only LLVM check
+class_call_sites,1421,source-only LLVM check
+calls_lowered_before,1407,source-only LLVM check
+calls_lowered_after,1409,source-only LLVM check
+call_lowering_losses,0,source-only LLVM check
+prior_call_ids_changed,0,source-only LLVM check
+reference_uses_unchanged,159,source-only LLVM check
+scheduler_functions,159,source-only LLVM check
+scheduler_calls_unchanged,152,source-only LLVM check
+scheduler_source_references_unchanged,66,source-only LLVM check
+controls,94,source-only LLVM check
+invalid_fragments_refused,12,source-only LLVM check
+conflicting_global_fragments_refused,2,source-only LLVM check
+stock_admission,unmeasured,source-only LLVM check
+kvm_runs,0,source-only LLVM check
+new_provider_requests,1,source-only LLVM check

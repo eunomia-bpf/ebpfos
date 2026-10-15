@@ -1,0 +1,2 @@
+entry,prototype,original_abi,pointers,scalar_packet_bytes,stock_choice,stock_evidence,registration
+__ebpfos_checked_status_p6304,6304,i32 (const char *),1,16,existing checked-status L1; no exact stock helper; bpf_loop uses index/context BPF callback; bpf_tail_call does not return to caller,"kernel/include/uapi/linux/bpf.h:2186,5501; kernel/kernel/bpf/bpf_iter.c:741",P pending; not supplied by current common image

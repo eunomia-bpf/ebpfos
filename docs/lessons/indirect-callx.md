@@ -621,3 +621,19 @@ All 25 advance in 20 functions with zero prior losses; 230 isolated controls and
 deduplicated before matching, or unrelated imports also refuse. The initial
 nonfinal BTF and failed isolated test replay remain diagnostic in
 `results/sc-dispatch-abi-20261015/`; no new KVM/admission.
+
+
+The [complete remaining source-signature gap check/CSVs](../../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015.md)
+finds two SROA-split callback cells whose global debug expressions retain exact
+64-bit source fragments. An incomplete fragment is not a whole-pointer fact;
+a lone fragment equal to the physical allocation can still identify its
+complete declared subobject. Preserve overlapping alternatives, qualifiers and
+full callback graphs; this grants no object bounds or authority. Both sites
+advance;12 malformed fragments and2 same-ABI global conflicts refuse in94
+controls, including final LLVM module verification. The complete1,006-function
+comparison loses no old call/ID/address result; scheduler152 signatures stay.
+Seven source-type gaps remain. Raw: `results/sc-missing-call-types-20261015/`;
+P registration and WK admission are pending. The initial ancillary CORE export
+used its `image_function` flag as a name; read `function` with that flag equal
+to1 instead. The corrected CSV retains the initial export as a labelled raw
+diagnostic; neither newly advanced function is a CORE member.

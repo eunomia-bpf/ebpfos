@@ -1040,3 +1040,13 @@ requests; WK admission and safe eBPF publication remain pending.
 | `__ebpfos_checked_status_p13438` | `ptr, ptr, ptr, ptr → void` | 4 / 16 | Existing checked-status L1; no stock semantic equivalent |
 | `__ebpfos_checked_status_p13465` | `ptr, ptr, ptr, i64, ptr → void` | 4 / 24 | Existing checked-status L1; no stock semantic equivalent |
 | `__ebpfos_checked_status_p13486` | `ptr, ptr, ptr, i64, i64, i64, i64, i32, ptr → void` | 4 / 56 | Existing checked-status L1; no stock semantic equivalent |
+
+
+SC split-global callback types, 2026-10-15: [complete gap group/CSVs](../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015.md).
+`__ebpfos_checked_status_p6304` (`i32 (const char *)`; one typed pointer and16-byte
+scalar target/status packet) uses the existing checked-status L1 mechanism.
+Stock `bpf_loop` requires an index/context BPF callback, and `bpf_tail_call` does
+not return to this caller; neither supplies this returning arbitrary kernel
+call with prototype checking. [Per-entry choice/source evidence](../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015-entries.csv)
+and [request](../experiments/sc-static-calls/busybox-fragment-types-20261015.requests.json)
+are for P registration; no new native body, KOperation or admission is claimed.

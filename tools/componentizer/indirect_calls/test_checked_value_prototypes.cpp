@@ -13,7 +13,8 @@ int main(int argc,char **argv) {
   bool requireIndex=argc==6 && StringRef(argv[5])=="require-index";
   bool requireLayout=argc==6 && StringRef(argv[5])=="require-layout";
   bool requireAffine=argc==6 && StringRef(argv[5])=="require-affine";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine)return 2;
+  bool requireFragment=argc==6 && StringRef(argv[5])=="require-fragment";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -47,6 +48,7 @@ int main(int argc,char **argv) {
   unsigned strideRefusals=0,indexGroups=0,globalRefusals=0,globalFragments=0;
   unsigned layoutRefusals=0,layoutGroups=0,sameStrideConflicts=0;
   unsigned affineGroups=0,displacementRefusals=0,unseededCycles=0;
+  unsigned fragmentGroups=0,invalidFragments=0,fragmentConflicts=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -209,6 +211,28 @@ int main(int argc,char **argv) {
         CheckedPrototypeValues fragment(source);require(fragment.get(call)==noDescription);globalFragments+=!noDescription;
         global->eraseMetadata(LLVMContext::MD_dbg);
         for(auto *description:descriptions)global->addDebugInfo(description);
+        if(requireFragment) {
+          require(!noDescription);++fragmentGroups;
+          for(auto *description:descriptions) {
+            auto fragment=description->getExpression()->getFragmentInfo();require(bool(fragment));
+            uint64_t at=fragment->OffsetInBits,width=fragment->SizeInBits;
+            auto *plain=CheckedDebugPointers::unqualified(description->getVariable()->getType());require(plain);
+            for(auto operations:std::vector<std::vector<uint64_t>>{
+                {dwarf::DW_OP_LLVM_fragment,at,width-1},
+                {dwarf::DW_OP_LLVM_fragment,at,width+1},
+                {dwarf::DW_OP_LLVM_fragment,at+1,width},
+                {dwarf::DW_OP_LLVM_fragment,plain->getSizeInBits(),width},
+                {dwarf::DW_OP_plus_uconst,0,dwarf::DW_OP_LLVM_fragment,at,width},
+                {}}) {
+              stage="invalid global fragment";global->eraseMetadata(LLVMContext::MD_dbg);
+              global->addDebugInfo(DIGlobalVariableExpression::get(c,description->getVariable(),DIExpression::get(c,operations)));
+              CheckedPrototypeValues changed(source);require(!changed.get(call));++invalidFragments;
+            }
+          }
+          global->eraseMetadata(LLVMContext::MD_dbg);
+          for(auto *description:descriptions)global->addDebugInfo(description);
+          CheckedPrototypeValues restored(source);require(restored.get(call)==proto);
+        }
       }
     }
     stage="poison target";
@@ -248,6 +272,18 @@ int main(int argc,char **argv) {
       CheckedPrototypeValues conflicting(source);require(!conflicting.get(call));++conflicts;
       sameABIConflicts+=sameABI;
       injected->eraseFromParent();
+      if(requireFragment) {
+        stage="same-ABI conflicting global fragment";
+        auto *load=dyn_cast<LoadInst>(target->stripPointerCastsAndAliases());
+        auto *global=load ? dyn_cast<GlobalVariable>(load->getPointerOperand()->stripPointerCastsAndAliases()) : nullptr;
+        require(global && sameABI);SmallVector<DIGlobalVariableExpression *,2> originals;global->getDebugInfo(originals);
+        require(!originals.empty());auto *original=originals.front()->getVariable();
+        auto *extra=debug.createGlobalVariableExpression(original->getScope(),"conflicting_fragment","",original->getFile(),
+          original->getLine(),debug.createPointerType(signature,64),true,true,
+          debug.createExpression({dwarf::DW_OP_LLVM_fragment,0,64}));
+        global->addDebugInfo(extra);CheckedPrototypeValues inconsistent(source);require(!inconsistent.get(call));++fragmentConflicts;
+        global->eraseMetadata(LLVMContext::MD_dbg);for(auto *description:originals)global->addDebugInfo(description);
+      }
       if(requireLayout) {
         stage="same-stride conflicting source field";
         auto *load=dyn_cast<LoadInst>(target->stripPointerCastsAndAliases());
@@ -329,6 +365,10 @@ int main(int argc,char **argv) {
     stage="restored";
     require(values.get(call)==proto);require(!verifyFunction(*f,&errs()));
   }
+  if(requireFragment) {
+    require(fragmentGroups==sites.size());
+    require(!verifyModule(*module,&errs()));
+  }
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"functions",int64_t(group.size())},
     {"recovered",recovered},{"controls",controls},{"conflicting_signatures_refused",conflicts},
     {"same_register_abi_conflicts_refused",sameABIConflicts},
@@ -343,6 +383,8 @@ int main(int argc,char **argv) {
     {"unknown_merge_inputs_refused",unknownEdges},{"merge_proof_groups",mergeGroups},
     {"affine_proof_groups",affineGroups},{"incoming_displacement_refusals",displacementRefusals},
     {"unseeded_cycle_refusals",unseededCycles},
+    {"global_fragment_groups",fragmentGroups},{"invalid_global_fragments_refused",invalidFragments},
+    {"conflicting_global_fragments_refused",fragmentConflicts},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));
