@@ -1,0 +1,15 @@
+path,bytes,sha256
+.build/u-cpu-storage-calls-20261015/subprograms.so,2324096,c40b60ce0e51b2dd1becf87162affdf760e51b69aaafebdedd2ec0ddb0172008
+.build/u-cpu-storage-calls-20261015/lower,2187584,547758175e096f75198135dc12ad8fdf9110ec43090d65252f124462955f08cd
+.build/u-cpu-storage-calls-20261015/driver,3719688,98e518c5b204f43e73cc1c077fd03379da656f9955933c645c5c38aee3fa2179
+.build/u-cpu-storage-calls-20261015/loader,3585704,66c9e08e11b7871beddf0895a3f338b51c3feffab9111a30c1ef9838dae8cf1b
+.build/u-cpu-storage-calls-20261015/controls,2232608,c2b7ef31afd3a680d17a99527b7fb98482f2ffa3327a9502e399dbb09bdc261e
+.build/u-cpu-storage-calls-20261015/invalid,124560,748e93c5f0a433d6c224c61eff342538d4764d1d5cbc6c6fa02ae68a4770ae27
+.build/u-cpu-storage-calls-20261015/restore,98904,2fc2438f93b05856e1db9f2b7c1029662b7388e237dac547c2aed3b70ed744b8
+.build/u-cpu-storage-calls-20261015/subprograms-cli.so,2307728,6f66a58b0919fe41270d58cf36756a786c25c10ded03e5898b55c729d51cb1e1
+.build/u-cpu-storage-calls-20261015/linker-cli,1916808,065d37d387d7198f22f3d7214d35d622405e7137c76733f3139eb5aacc64dfd5
+.build/u-cpu-storage-calls-20261015/libbpf/libbpf.so.1.8.0,1938768,939e7e90f97755361173dbaea3b710149063c9a27bb23e15a698446be6ce59d7
+.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage,3097600,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+.build/p-native-next-layer-bulk-20261014/image/vmlinux,71791624,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,2314494,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+experiments/p-asm-files/native-next-layer-bulk-20261014.def,481440,8aba6b8d58fb9659b469e7e1116e6dd18367170b49fcd61bdd652f603cc16103

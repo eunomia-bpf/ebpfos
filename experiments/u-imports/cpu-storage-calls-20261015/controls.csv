@@ -1,0 +1,8 @@
+control,cases,result
+CPU producer and native interface,20,2 accepted transformations; 18 excluded shapes; exact repeat/no-op module equality
+existing memory-call requirements,7,acceptances and explicit NULL refusals preserved
+existing scalar extension rules,1,"BPF input masks, caller extensions and native ABI preserved"
+normal compiler integration,17,all .text sections equal to adapter; final KVM scope uses normal output
+original source operations,17,LLVM diff0 after diagnostic reversal of only added call boundary; writer tables identical
+CLI build and byte identity,1,build.sh links BTF dependency; resulting original candidate ELF equals measured normal-pipeline object
+invalid typed callers,5,"NULL,scalar,map,interior and wrong native record reject; load only"

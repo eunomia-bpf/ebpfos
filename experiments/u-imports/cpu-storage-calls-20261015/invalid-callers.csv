@@ -1,0 +1,6 @@
+caller,rc,instruction,message,executed
+null,-22,21,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f6370755f6e61746976655f6d6c6f636b5f666f6c696f5f6261746368'),0
+scalar,-22,21,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f6370755f6e61746976655f6d6c6f636b5f666f6c696f5f6261746368'),0
+map,-13,22,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",0
+interior,-13,22,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f6370755f6e61746976655f6d6c6f636b5f666f6c696f5f6261746368'),0
+wrong-record,-13,22,Caller passes invalid args into func#2 ('__wk_btf_5f5f656270666f735f6370755f6e61746976655f6d6c6f636b5f666f6c696f5f6261746368'),0
