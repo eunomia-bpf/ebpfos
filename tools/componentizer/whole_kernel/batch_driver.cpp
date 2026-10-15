@@ -286,6 +286,10 @@ int main(int argc, char **argv) {
       // Recheck the actual image's formal and full layout; optimization-only
       // attributes, nonzero addresses and byte-map shapes supply no object.
       if(!observed) {
+        // A checked enclosing-memory window uses caller memory, not the
+        // embedded member's smaller nominal allocation. The callee checks
+        // the complete extent; explicit object contracts still take priority.
+        if(ebpfos::writableEnclosingRecordExtent(argument,source))return std::nullopt;
         auto functions=image.image.find(BTF_KIND_FUNC,root->getName());
         auto *native=functions.size()==1 ? image.image.type(image.image.type(functions[0])->type):nullptr;
         auto *formal=native && btf_is_func_proto(native) && btf_vlen(native)==root->arg_size() ?

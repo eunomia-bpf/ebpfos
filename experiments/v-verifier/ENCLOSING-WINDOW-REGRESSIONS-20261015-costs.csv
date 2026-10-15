@@ -1,0 +1,8 @@
+function,arm,inserted_null_checks,guard_delta_slots,slots,call_sites,runtime_cycles
+min_vruntime_cb_rotate,baseline,1,3,45,1,unmeasured
+__wk_load_test,baseline,1,4,11,3,unmeasured
+min_vruntime_cb_rotate,candidate,0,0,95,8,unmeasured
+__ebpfos_read_64_a8,candidate,1,3,5,1,unmeasured
+__ebpfos_read_64_a16,candidate,1,3,5,1,unmeasured
+__ebpfos_read_64_a64,candidate,1,3,5,1,unmeasured
+__wk_load_test,candidate,0,0,7,1,unmeasured

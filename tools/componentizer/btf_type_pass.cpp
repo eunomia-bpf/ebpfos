@@ -1331,6 +1331,13 @@ static unsigned typedObjectParameters(Module &module, ImageTypes &types) {
           !btf_is_struct(record) || !record->size || types.image.name(target).empty()) {
         retained.push_back(node);continue;
       }
+      // A complete source-checked enclosing window is wider than this
+      // member's native pointee. Keep its bounded-memory ABI: narrowing it to
+      // the member BTF type loses the already-proved enclosing accesses.
+      // Escapes and unresolved effects cannot establish this closed proof.
+      if(ebpfos::writableEnclosingRecordExtent(*argument,source)) {
+        retained.push_back(node);continue;
+      }
       bool nativeWriter=proto && ebpfos::native_set::nativeStorageHasPointer(types,target) &&
           objectParameterLayout(types,id,source) && writesThroughObject(*argument);
       bool closed=scalarResult && !pointerCalls && objectParameterUses(types,*argument,id,source,publication,writer);
