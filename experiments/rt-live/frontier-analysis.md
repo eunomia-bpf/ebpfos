@@ -194,3 +194,5 @@ Disk retention follows the operator's later urgent cleanup instruction:
 analysis and CSVs are committed before deleting cited, pushed raw results.
 The active build retains only inputs used by the next context-eligibility run;
 no additional compressed build archive is created for this step.
+
+Cleanup (2026-10-15): removed 197 cited, pushed RT raw outputs and 40 inactive build outputs (18797961216 allocated bytes); retained the one active 912-MB input tree and uncited results; [exact removed paths/citations](frontier-data/cleanup.csv).
