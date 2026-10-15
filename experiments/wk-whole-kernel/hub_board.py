@@ -95,6 +95,8 @@ def execution_columns(text):
         '|---|---|---|']
     for row in rows:
         lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
-    lines += ['', 'Latest RT callback-image cohort: 110 entries active together, 12 compiled scheduler functions observed; eight are canonical BusyBox trace members. Three CPU-stopper observations may come from publication. Nine functions have native timing samples: median gaps 0–120 ns, bounded first-window quantiles with omissions; activation-jump cost remains unisolated. Same-input comparisons cover208 cases in two functions, with108 active functions lacking a function differential. Whole-call stack drain/reclamation remain open. PX2 fixtures cover100/135,35 untimed, and add zero real-entry credit. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
+    notes = list(dict.fromkeys(row.get('note', '') for row in rows if row.get('note')))
+    caption = ' '.join(notes) if notes else 'Admission adds zero real-entry credit; entry observations and timing windows remain cohort-specific.'
+    lines += ['', caption+' [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
     first,rest=text.split('\n',1)
     return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()

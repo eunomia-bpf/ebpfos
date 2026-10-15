@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
 from busybox_coverage import measure, trace_names
 from publication import digest, published, submit
+from scheduler_kinds import KINDS, kind as scheduler_kind
 from report import (cause as body_cause, enrich_compiler_failures, owner as cause_owner,
                     page_clusters, refresh_failure_diagnostics)
 
@@ -237,13 +238,9 @@ def scheduler_admission_kinds(previous, current, members):
     """Split the actual scheduler intersection, keeping wrappers out of logic."""
     before = {r['function']: r for r in previous}
     after = {r['function']: r for r in current}
-    groups = {kind: [] for kind in ('trace-forwarding wrappers',
-              'boot initstub wrappers', 'scheduler logic and initialization')}
+    groups = {kind: [] for kind in KINDS}
     for name in before.keys() & members:
-        kind = ('trace-forwarding wrappers' if name.startswith('__bpf_trace_') else
-                'boot initstub wrappers' if name.startswith('__initstub__') else
-                'scheduler logic and initialization')
-        groups[kind].append(name)
+        groups[scheduler_kind(name)].append(name)
     rows = []
     for kind, names in groups.items():
         row = dict(kind=kind, functions=len(names))

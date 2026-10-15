@@ -94,3 +94,26 @@ class HubBoard(unittest.TestCase):
             self.assertIn('| BusyBox paths | 19/1012 |',first)
             self.assertIn('zero real-entry credit',first)
             self.assertLess(first.index('Running at real entry'),first.index('New admission totals'))
+
+    def test_new_published_scope_replaces_stale_execution_caption(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            here = root/'experiments/wk-whole-kernel'
+            here.mkdir(parents=True)
+            extract = root/'docs/history/wk-runs/wk-runtime-progress-20261015/scopes.csv'
+            extract.parent.mkdir(parents=True)
+            extract.write_text('scope,entry_display,per_call_cost_against_native,note\n'
+                'Target kernel/sched,6/827; 103 active,-20 to 260 ns,102 active functions unchecked\n'
+                'BusyBox paths,5/1012,-20 to 260 ns,\n')
+            stale = ('# Batch\n'+hub_board.EXECUTION_START+'\n'
+                '| Target kernel/sched | 12/827; 110 active | 0 to 120 ns |\n'
+                'Old cohort caption.\n'+hub_board.EXECUTION_END+'\nAdmission counts.\n')
+            with patch.object(hub_board, 'HERE', here):
+                result = hub_board.execution_columns(stale)
+                self.assertEqual(hub_board.execution_columns(result), result)
+            self.assertIn('6/827; 103 active', result)
+            self.assertIn('5/1012', result)
+            self.assertIn('102 active functions unchecked', result)
+            self.assertNotIn('12/827', result)
+            self.assertNotIn('110 active', result)
+            self.assertNotIn('Old cohort caption', result)

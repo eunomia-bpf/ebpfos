@@ -20,7 +20,7 @@ The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/un
 
 [Same-module delta](delta.csv) against `wk-sched-compiler-refresh-20261015T183356Z`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {"advanced phase": 3, "changed stop; direction unestablished": 23, "newly admitted": 4, "position changed; direction unestablished": 72, "unchanged first stop": 725}. Compiler/image/boundary identities are recorded in each run; this pair alone does not isolate one compiler rule. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch.
 
-[Own-body gains/losses by function kind](admission-gains-by-kind.csv): trace-forwarding wrappers 0/0; boot initstub wrappers 0/0; scheduler logic and initialization 4/0. Generated tracing and boot-init wrappers stay separate from scheduler implementation; admission adds no real-entry credit.
+[Own-body gains/losses by function kind](admission-gains-by-kind.csv): trace-forwarding wrappers 0/0; tracepoint/perf instrumentation 0/0; boot initstub wrappers 0/0; scheduler logic and initialization 4/0. [Source-kind totals](function-kinds.csv) separate generated tracepoint stubs/dispatch/formatters from scheduler policy. These reporting categories add no admission or execution credit.
 
 [Original145 regressions on this scheduler cut](busybox-145-scheduler.md) retain the original owners/commit evidence beside current per-subprogram stops. This module measurement does not replace the complete BusyBox comparison.
 

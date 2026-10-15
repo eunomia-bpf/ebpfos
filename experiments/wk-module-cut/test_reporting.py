@@ -30,6 +30,21 @@ def baseline_rows(source=BASE):
 
 
 class ModuleDelta(unittest.TestCase):
+    def test_generated_trace_stubs_dispatch_and_formatters_are_not_logic_gains(self):
+        generated = ['__probestub_sched_switch', '__traceiter_sched_switch',
+                     'perf_trace_sched_switch', 'trace_event_raw_event_sched_switch',
+                     'trace_raw_output_sched_switch']
+        names = generated + ['__bpf_trace_sched_switch', '__initstub__sched', 'update_curr']
+        before = {name: dict(admitted=False, closure_complete=False) for name in names}
+        after = {name: dict(admitted=True, closure_complete=True) for name in names}
+        result = {row['kind']: row for row in module.admission_kinds(before, after)}
+        self.assertEqual(result['tracepoint/perf instrumentation']['admitted_gains'], 5)
+        self.assertEqual(result['trace-forwarding wrappers']['admitted_gains'], 1)
+        self.assertEqual(result['boot initstub wrappers']['admitted_gains'], 1)
+        self.assertEqual(result['scheduler logic and initialization']['admitted_gains'], 1)
+        self.assertEqual(sum(row['admitted_gains'] for row in result.values()), len(names))
+        self.assertTrue(all(row['new_real_entry_credit'] == 0 for row in result.values()))
+
     def test_fresh_child_publishes_complete_compile_snapshot_before_exit(self):
         with tempfile.TemporaryDirectory() as directory:
             arm=Path(directory)

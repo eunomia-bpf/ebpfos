@@ -22,6 +22,7 @@ from publication import submit
 from module_readiness import table_parts
 from regression_followup import publish as regression_followup
 from admitted_sources import capture as capture_admitted_sources
+from scheduler_kinds import changes as kind_changes, counts as kind_counts
 
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
@@ -103,21 +104,7 @@ def wait_with_checkpoints(process, checkpoint):
 
 def admission_kinds(old,new):
     """Keep generated tracing/init wrappers out of scheduler implementation gains."""
-    kinds = ['trace-forwarding wrappers', 'boot initstub wrappers',
-             'scheduler logic and initialization']
-    result = []
-    for kind in kinds:
-        names = [name for name in old if
-                 ('trace-forwarding wrappers' if name.startswith('__bpf_trace_') else
-                  'boot initstub wrappers' if name.startswith('__initstub__') else
-                  'scheduler logic and initialization') == kind]
-        row = dict(kind=kind)
-        for flag in ['admitted', 'closure_complete']:
-            row[flag+'_gains'] = sum(not old[n][flag] and new[n][flag] for n in names)
-            row[flag+'_losses'] = sum(old[n][flag] and not new[n][flag] for n in names)
-        row['new_real_entry_credit'] = 0
-        result.append(row)
-    return result
+    return kind_changes(old,new)
 
 
 def publish_delta(previous,rows,out):
@@ -149,6 +136,8 @@ def publish_delta(previous,rows,out):
     table(out/'delta.csv',list(delta[0]),delta)
     kinds=admission_kinds(old,new)
     table(out/'admission-gains-by-kind.csv',list(kinds[0]),kinds)
+    totals=kind_counts(new.values())
+    table(out/'function-kinds.csv',list(totals[0]),totals)
     return movement
 
 
