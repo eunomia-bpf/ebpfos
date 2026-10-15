@@ -4,6 +4,17 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Image-owned ABI records/CSVs](native-owned-frames-20261015.md): the four-case
+class PoC now runs as verified BPF, advanced 4/admitted 4/lost 0 within that PoC;
+16,384 BPF/native comparisons and 4,096 checked NULL-field calls match. Five
+safety controls reject. Image-typed acquire/release frames preserve pointer
+store checks and function-local field authority; no verifier/budget change.
+All 80 8250 outside APIs processed: 60 adapters generated/compiled, 14 keep their
+semantic contracts on the existing ABI, 6 variadic refusals. Original caller
+wiring/physical ABI validation remain; module admission stays WK pending.
+SC keeps indirect dispatch and can reuse the checked frame capability.
+WK already supplies all module native registrations in its 5,700-ID image.
+
 [BTF record-adapter PoC/CSVs](native-record-adapters-20261015.md): one generator
 covers 5,569/5,577 declared targets; 8 variadics retain reasons. Whole generated C
 module and size assertions compile. One 16,384-pair KVM family matches. No adapter

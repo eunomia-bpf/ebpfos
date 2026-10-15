@@ -1,0 +1,81 @@
+native,status,reason,arguments,record,adapter,allocation,release,adapter_flags,registered,caller_wired
+___ratelimit,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_23540,__ebpfos_record_call_23540,__ebpfos_record_new_23540,__ebpfos_record_drop_23540,KF_DESTRUCTIVE,False,False
+__const_udelay,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_24287,__ebpfos_record_call_24287,__ebpfos_record_new_24287,__ebpfos_record_drop_24287,0,False,False
+__do_once_done,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+__do_once_start,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+__do_trace_timer_init,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_24606,__ebpfos_record_call_24606,__ebpfos_record_new_24606,__ebpfos_record_drop_24606,KF_DESTRUCTIVE,False,False
+__ebpfos_native_abi___mutex_unlock_slowpath,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_24679,__ebpfos_record_call_24679,__ebpfos_record_new_24679,__ebpfos_record_drop_24679,KF_DESTRUCTIVE,False,False
+__ioremap_caller,"generated, ABI and verifier checks pending",,5,__ebpfos_call_record_25655,__ebpfos_record_call_25655,__ebpfos_record_new_25655,__ebpfos_record_drop_25655,KF_DESTRUCTIVE,False,False
+__kmalloc_cache_noprof,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_25772,__ebpfos_record_call_25772,__ebpfos_record_new_25772,__ebpfos_record_drop_25772,KF_DESTRUCTIVE,False,False
+__mod_timer,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_25837,__ebpfos_record_call_25837,__ebpfos_record_new_25837,__ebpfos_record_drop_25837,KF_DESTRUCTIVE,False,False
+__mutex_lock_slowpath,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+__release_region,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_26678,__ebpfos_record_call_26678,__ebpfos_record_new_26678,__ebpfos_record_drop_26678,KF_DESTRUCTIVE,False,False
+__request_region,"generated, ABI and verifier checks pending",,5,__ebpfos_call_record_26687,__ebpfos_record_call_26687,__ebpfos_record_new_26687,__ebpfos_record_drop_26687,KF_DESTRUCTIVE,False,False
+__try_to_del_timer_sync,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_27978,__ebpfos_record_call_27978,__ebpfos_record_new_27978,__ebpfos_record_drop_27978,KF_DESTRUCTIVE,False,False
+__uart_read_properties,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_27994,__ebpfos_record_call_27994,__ebpfos_record_new_27994,__ebpfos_record_drop_27994,KF_DESTRUCTIVE,False,False
+__wake_up_common_lock,"generated, ABI and verifier checks pending",,5,__ebpfos_call_record_28062,__ebpfos_record_call_28062,__ebpfos_record_new_28062,__ebpfos_record_drop_28062,KF_DESTRUCTIVE,False,False
+_dev_err,refused,void or variadic value slot,,,,,,,False,False
+_dev_info,refused,void or variadic value slot,,,,,,,False,False
+_dev_warn,refused,void or variadic value slot,,,,,,,False,False
+_printk,refused,void or variadic value slot,,,,,,,False,False
+_raw_spin_lock,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+_raw_spin_lock_irq,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+_raw_spin_lock_irqsave,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+_raw_spin_trylock,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+_raw_spin_unlock,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+_raw_spin_unlock_irq,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+_raw_spin_unlock_irqrestore,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+console_list_lock,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+console_list_unlock,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+dev_err_probe,refused,void or variadic value slot,,,,,,,False,False
+disable_irq,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_44427,__ebpfos_record_call_44427,__ebpfos_record_new_44427,__ebpfos_record_drop_44427,KF_DESTRUCTIVE,False,False
+down_write,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False
+driver_register,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_44866,__ebpfos_record_call_44866,__ebpfos_record_new_44866,__ebpfos_record_drop_44866,KF_DESTRUCTIVE,False,False
+driver_unregister,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_44874,__ebpfos_record_call_44874,__ebpfos_record_new_44874,__ebpfos_record_drop_44874,KF_DESTRUCTIVE,False,False
+enable_irq,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_46155,__ebpfos_record_call_46155,__ebpfos_record_new_46155,__ebpfos_record_drop_46155,KF_DESTRUCTIVE,False,False
+free_irq,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_48013,__ebpfos_record_call_48013,__ebpfos_record_new_48013,__ebpfos_record_drop_48013,KF_DESTRUCTIVE,False,False
+hrtimer_setup,"generated, ABI and verifier checks pending",,4,__ebpfos_call_record_49413,__ebpfos_record_call_49413,__ebpfos_record_new_49413,__ebpfos_record_drop_49413,KF_DESTRUCTIVE,False,False
+hrtimer_start_range_ns,"generated, ABI and verifier checks pending",,4,__ebpfos_call_record_49418,__ebpfos_record_call_49418,__ebpfos_record_new_49418,__ebpfos_record_drop_49418,KF_DESTRUCTIVE,False,False
+hrtimer_try_to_cancel,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_49419,__ebpfos_record_call_49419,__ebpfos_record_new_49419,__ebpfos_record_drop_49419,KF_DESTRUCTIVE,False,False
+iounmap,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_50843,__ebpfos_record_call_50843,__ebpfos_record_new_50843,__ebpfos_record_drop_50843,KF_DESTRUCTIVE,False,False
+kfree,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_51609,__ebpfos_record_call_51609,__ebpfos_record_new_51609,__ebpfos_record_drop_51609,KF_DESTRUCTIVE,False,False
+kobject_put,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_51806,__ebpfos_record_call_51806,__ebpfos_record_new_51806,__ebpfos_record_drop_51806,KF_DESTRUCTIVE,False,False
+kstrtou8,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_51876,__ebpfos_record_call_51876,__ebpfos_record_new_51876,__ebpfos_record_drop_51876,KF_DESTRUCTIVE,False,False
+mtree_load,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_53556,__ebpfos_record_call_53556,__ebpfos_record_new_53556,__ebpfos_record_drop_53556,KF_DESTRUCTIVE,False,False
+native_io_delay,"generated, ABI and verifier checks pending",,0,__ebpfos_call_record_53646,__ebpfos_record_call_53646,__ebpfos_record_new_53646,__ebpfos_record_drop_53646,KF_DESTRUCTIVE,False,False
+nbcon_device_release,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_53710,__ebpfos_record_call_53710,__ebpfos_record_new_53710,__ebpfos_record_drop_53710,KF_DESTRUCTIVE,False,False
+nbcon_device_try_acquire,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_53711,__ebpfos_record_call_53711,__ebpfos_record_new_53711,__ebpfos_record_drop_53711,KF_DESTRUCTIVE,False,False
+platform_device_add,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_56416,__ebpfos_record_call_56416,__ebpfos_record_new_56416,__ebpfos_record_drop_56416,KF_DESTRUCTIVE,False,False
+platform_device_alloc,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_56419,__ebpfos_record_call_56419,__ebpfos_record_new_56419,__ebpfos_record_drop_56419,KF_DESTRUCTIVE,False,False
+platform_device_del,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_56420,__ebpfos_record_call_56420,__ebpfos_record_new_56420,__ebpfos_record_drop_56420,KF_DESTRUCTIVE,False,False
+platform_device_unregister,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_56428,__ebpfos_record_call_56428,__ebpfos_record_new_56428,__ebpfos_record_drop_56428,KF_DESTRUCTIVE,False,False
+platform_get_mem_or_io,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_56440,__ebpfos_record_call_56440,__ebpfos_record_new_56440,__ebpfos_record_drop_56440,KF_DESTRUCTIVE,False,False
+probe_irq_off,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_57284,__ebpfos_record_call_57284,__ebpfos_record_new_57284,__ebpfos_record_drop_57284,KF_DESTRUCTIVE,False,False
+probe_irq_on,"generated, ABI and verifier checks pending",,0,__ebpfos_call_record_57285,__ebpfos_record_call_57285,__ebpfos_record_new_57285,__ebpfos_record_drop_57285,KF_DESTRUCTIVE,False,False
+queue_work_on,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_58082,__ebpfos_record_call_58082,__ebpfos_record_new_58082,__ebpfos_record_drop_58082,KF_DESTRUCTIVE,False,False
+register_console,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_58816,__ebpfos_record_call_58816,__ebpfos_record_new_58816,__ebpfos_record_drop_58816,KF_DESTRUCTIVE,False,False
+request_threaded_irq,"generated, ABI and verifier checks pending",,6,__ebpfos_call_record_58993,__ebpfos_record_call_58993,__ebpfos_record_new_58993,__ebpfos_record_drop_58993,KF_DESTRUCTIVE,False,False
+serial_core_register_port,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_59925,__ebpfos_record_call_59925,__ebpfos_record_new_59925,__ebpfos_record_drop_59925,KF_DESTRUCTIVE,False,False
+serial_core_unregister_port,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_59926,__ebpfos_record_call_59926,__ebpfos_record_new_59926,__ebpfos_record_drop_59926,KF_DESTRUCTIVE,False,False
+strncmp,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_61418,__ebpfos_record_call_61418,__ebpfos_record_new_61418,__ebpfos_record_drop_61418,KF_DESTRUCTIVE,False,False
+strstr,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_61434,__ebpfos_record_call_61434,__ebpfos_record_new_61434,__ebpfos_record_drop_61434,KF_DESTRUCTIVE,False,False
+synchronize_irq,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_61633,__ebpfos_record_call_61633,__ebpfos_record_new_61633,__ebpfos_record_drop_61633,KF_DESTRUCTIVE,False,False
+sysfs_emit,refused,void or variadic value slot,,,,,,,False,False
+tty_get_frame_size,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_64645,__ebpfos_record_call_64645,__ebpfos_record_new_64645,__ebpfos_record_drop_64645,KF_DESTRUCTIVE,False,False
+tty_kref_put,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_64661,__ebpfos_record_call_64661,__ebpfos_record_new_64661,__ebpfos_record_drop_64661,KF_DESTRUCTIVE,False,False
+tty_port_tty_get,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_64732,__ebpfos_record_call_64732,__ebpfos_record_new_64732,__ebpfos_record_drop_64732,KF_DESTRUCTIVE,False,False
+tty_termios_encode_baud_rate,"generated, ABI and verifier checks pending",,3,__ebpfos_call_record_64761,__ebpfos_record_call_64761,__ebpfos_record_new_64761,__ebpfos_record_drop_64761,KF_DESTRUCTIVE,False,False
+uart_get_baud_rate,"generated, ABI and verifier checks pending",,5,__ebpfos_call_record_64832,__ebpfos_record_call_64832,__ebpfos_record_new_64832,__ebpfos_record_drop_64832,KF_DESTRUCTIVE,False,False
+uart_get_rs485_mode,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_64839,__ebpfos_record_call_64839,__ebpfos_record_new_64839,__ebpfos_record_drop_64839,KF_DESTRUCTIVE,False,False
+uart_handle_cts_change,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_64841,__ebpfos_record_call_64841,__ebpfos_record_new_64841,__ebpfos_record_drop_64841,KF_DESTRUCTIVE,False,False
+uart_handle_dcd_change,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_64842,__ebpfos_record_call_64842,__ebpfos_record_new_64842,__ebpfos_record_drop_64842,KF_DESTRUCTIVE,False,False
+uart_insert_char,"generated, ABI and verifier checks pending",,5,__ebpfos_call_record_64845,__ebpfos_record_call_64845,__ebpfos_record_new_64845,__ebpfos_record_drop_64845,KF_DESTRUCTIVE,False,False
+uart_match_port,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_64850,__ebpfos_record_call_64850,__ebpfos_record_new_64850,__ebpfos_record_drop_64850,KF_DESTRUCTIVE,False,False
+uart_parse_earlycon,"generated, ABI and verifier checks pending",,4,__ebpfos_call_record_64854,__ebpfos_record_call_64854,__ebpfos_record_new_64854,__ebpfos_record_drop_64854,KF_DESTRUCTIVE,False,False
+uart_parse_options,"generated, ABI and verifier checks pending",,5,__ebpfos_call_record_64855,__ebpfos_record_call_64855,__ebpfos_record_new_64855,__ebpfos_record_drop_64855,KF_DESTRUCTIVE,False,False
+uart_register_driver,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_64866,__ebpfos_record_call_64866,__ebpfos_record_new_64866,__ebpfos_record_drop_64866,KF_DESTRUCTIVE,False,False
+uart_resume_port,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_64868,__ebpfos_record_call_64868,__ebpfos_record_new_64868,__ebpfos_record_drop_64868,KF_DESTRUCTIVE,False,False
+uart_set_options,"generated, ABI and verifier checks pending",,6,__ebpfos_call_record_64876,__ebpfos_record_call_64876,__ebpfos_record_new_64876,__ebpfos_record_drop_64876,KF_DESTRUCTIVE,False,False
+uart_suspend_port,"generated, ABI and verifier checks pending",,2,__ebpfos_call_record_64884,__ebpfos_record_call_64884,__ebpfos_record_new_64884,__ebpfos_record_drop_64884,KF_DESTRUCTIVE,False,False
+uart_unregister_driver,"generated, ABI and verifier checks pending",,1,__ebpfos_call_record_64889,__ebpfos_record_call_64889,__ebpfos_record_new_64889,__ebpfos_record_drop_64889,KF_DESTRUCTIVE,False,False
+up_write,refused,annotated native function requires its original checked register contract,,,,,,KF_DESTRUCTIVE,False,False

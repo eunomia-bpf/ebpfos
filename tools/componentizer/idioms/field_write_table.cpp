@@ -15,6 +15,7 @@
 #include "image_global_pointer_cells.h"
 #include "container_argument_contracts.h"
 #include "source_argument_storage.h"
+#include "native_returned_storage.h"
 #include "../plan/asm_lifter.h"
 #include "../plan/mc_locked_bit_update.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -442,6 +443,10 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
     if (!global->isConstant())result.root=originalGlobalType(*global,image,layout);
     result.reason=result.root?"":"missing_or_external_global";
   } else if (auto *call=dyn_cast<CallBase>(base)) {
+    if(StorageTypes)if(auto root=ebpfos::nativeReturnedStorage(*call,*StorageTypes)) {
+      result.root=root;result.origin="typed_native_return_layout";result.reason="";
+      result.unresolvedStorage=true;
+    }
     // this_cpu_ptr selects an original BTF per-CPU symbol. Its fields use
     // the same source write-set declarations as other typed objects. This
     // supplies destination identity only; L1 checks the actual pointer,

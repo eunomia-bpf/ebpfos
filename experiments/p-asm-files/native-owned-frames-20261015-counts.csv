@@ -1,0 +1,33 @@
+metric,value
+PoC functions,4
+PoC advanced,4
+PoC admitted,4
+PoC lost,0
+BPF native comparisons,16384
+BPF NULL field checks,4096
+independent native family comparisons,16384
+differences,0
+KVM safety refusals,5
+module outside APIs processed,80
+module adapters generated,60
+module semantic contracts kept on existing ABI,14
+module variadics need callsite types,6
+module adapters registered,0
+module original callers wired,0
+module class instances removed,0
+module newly admitted,WK pending
+registrar conflict before strict parse,-6
+registrar conflict after strict parse,0
+registration selector bulk rows tested,5009
+image registered IDs,5652
+registration groups,10
+prior full FUNC graphs unchanged,5639
+original allocated payloads retained,26124
+original allocated payloads unchanged,26119
+PoC image bzImage sha256,9c1972c4742a8b4f2e92a19c6d75d3901785dcc3a90c7fbd6c82a2b35cdd71c7
+PoC image vmlinux sha256,ea2fe5ac5a2afac914ee9823672e64125d7eaa81336f0173efa2715d93e42215
+module input image sha256,89212fd43deb32430f8c850c56284138b19c67a7b577e1a5709bbf8433fb43a8
+generator sha256,4df9a150d1206ca61ca2c5d03545900cfe228e4e8f577be4a544237cd815e168
+field tool before sha256,91cee093e7fd1093c8c14bc86b93aa9c72d296592d64c0cbc862985e642501b5
+field tool after sha256,5e86c44d71e8179821e7485fb1b123d1d04c103d4530d5c2ac862921ecb1869a
+scope,one ABI class PoC; no Linux entry/module execution or separate module batch

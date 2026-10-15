@@ -121,17 +121,19 @@ int main(int argc, char **argv) {
     json::Object row{{"function", source}, {"native_symbol", name}};
     std::string why;
     auto ids = image.find(BTF_KIND_FUNC, name);
-    if (!seen.insert(name).second) row["status"] = "duplicate";
+    auto mappedSource=baseList.sources.find(source);
+    if(mappedSource!=baseList.sources.end() && mappedSource->second!=name) {
+      // Check source ownership even when the requested native symbol is new.
+      // Otherwise this emits a second, conflicting source binding into the
+      // strict compiler list while the C capture preprocessor accepts it.
+      row["status"]="failed";row["reason"]="source already binds another native symbol";
+      row["reasons"]=json::Array{"source already binds another native symbol"};++failed;
+    }
+    else if (!seen.insert(name).second) row["status"] = "duplicate";
     else if (existing.count(name)) {
-      auto mapped = baseList.sources.find(source);
-      if (mapped != baseList.sources.end() && mapped->second != name) {
-        row["status"] = "failed"; row["reason"] = "source already binds another native symbol";
-        row["reasons"] = json::Array{"source already binds another native symbol"}; ++failed;
-      } else {
-        if (mapped == baseList.sources.end())
-          out << "NATIVE_ALIAS(" << formatv("{0}", json::Value(source)).str() << ", " << name << ")\n";
-        row["status"] = "existing"; ++retained;
-      }
+      if (mappedSource == baseList.sources.end())
+        out << "NATIVE_ALIAS(" << formatv("{0}", json::Value(source)).str() << ", " << name << ")\n";
+      row["status"] = "existing"; ++retained;
     }
     else {
       // Eligibility failures overlap. A symbol spelling cannot establish a

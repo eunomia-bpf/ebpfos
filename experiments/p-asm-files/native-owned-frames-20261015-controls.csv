@@ -1,0 +1,14 @@
+control,kind,result,rc
+leak,KVM verifier,rejected,-22
+scalar-pointer,KVM verifier,rejected,-13
+after-release,KVM verifier,rejected,-22
+wrong-record,KVM verifier,rejected,-22
+no field authority,KVM verifier,rejected,-13
+not-native,host field analysis,zero permissions,0
+wrong-source,host field analysis,zero permissions,0
+effect,host generator,effect-bearing kfunc requires its original register contract,0
+contract,host generator,argument contract requires its original checked register,0
+named,host generator,annotated parameter requires its original checked register,0
+registered,host generator,registration marker preserves ordinary frame generation,0
+tagged,host generator,annotated native function requires its original checked register contract,0
+NULL pointer field,KVM execution,4096 calls return -22 before target call; no differences,0

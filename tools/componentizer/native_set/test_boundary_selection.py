@@ -69,6 +69,16 @@ __attribute__((btf_decl_tag("bpf_kfunc"))) void original_kfunc(void) {}
         result = select('function,native_symbol\nalias_existing,bulk_0000\n')
         assert result['existing'] == 1 and result['additional'] == 0
         assert 'NATIVE_ALIAS("alias_existing", bulk_0000)' in (w / 'out.def').read_text()
+        # A source already bound to an ABI bridge must not acquire a second
+        # binding, including when the requested physical symbol is new.
+        for replacement in ['bulk_0000', 'record']:
+            result = select('function,native_symbol\nbulk_0000,'+replacement+'\n')
+            if replacement == 'bulk_0000':
+                assert result['existing'] == 1
+            else:
+                assert result['failed'] == 1 and result['additional'] == 0
+                assert result['entries'][0]['reason'] == 'source already binds another native symbol'
+                assert (w / 'out.def').read_text().count('NATIVE_FUNCTION(') == 1
         print('CSV quoting, newline, TSV/plain list, native mapping and malformed-table controls PASS')
 
         lib = c.CDLL('libbpf.so.1')

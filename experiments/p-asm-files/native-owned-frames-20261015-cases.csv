@@ -1,0 +1,5 @@
+case,before_rc,after_rc,bpf_native_pairs,differences,object_sha256,before_permission_rows,after_permission_rows
+value record argument,-13,0,4096,0,4512a92f13191a48341ee6e28c887f44530761ab9c67f4ab376f84abb955941d,0,2
+two-register record result,-13,0,4096,0,e5f66e3fc07c27d7ba2183bde6fc52e47be0a7adfd4e0a14bed108b1c3de7bd0,0,3
+eight arguments,-13,0,4096,0,c05f0e485ad40efcbd18d40fa63ec68d50ff2c771052a0c7ff8c20342d997c85,0,8
+pointer and value record,-13,0,4096,0,eb09e88d5c82ca8cd6460ceb18270a74e33f76f6bc5d1689868ba706440909b9,0,8

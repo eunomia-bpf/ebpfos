@@ -725,3 +725,31 @@ an image BTF identity. No cast or relaxed matcher is a substitute for checked
 record construction/field contracts. Generic native differential matches 16,384
 pairs; no generated adapter or original body is admitted/executed as eBPF. Raw:
 `results/p-native-record-adapters-20261015/`.
+
+## Image-owned record frames and native-return field declarations, 2026-10-15
+
+The [owned-frame PoC/CSVs](../../experiments/p-asm-files/native-owned-frames-20261015.md)
+replaces the earlier program-local carrier with generated native acquire/release
+entries returning the exact image record type. Four unchanged BPF objects
+reject with missing field authority using the before table, then admit and
+execute 16,384 native-oracle comparisons with the new layout-only native-return
+declarations. Stored-value typing and reference tracking still reject scalar
+pointer stores, wrong records, leaks and use after release; omitting authority
+also rejects. A field table is not pointer provenance or a lifetime proof.
+
+The initial kernel C build expands Linux's `noinline` macro inside an attribute;
+use `__noinline__`/`__used__` attribute spellings. Image BTF marks registered
+functions with `bpf_kfunc`: that marker alone is not an argument contract.
+Preserve semantic declaration/type tags and acquire/release effects rather than
+moving them into unchecked fields. All 80 module APIs are processed, 60 generated
+and 20 conservatively retained/refused; caller wiring and original native ABI
+validation are not established by generation. Raw: `results/p-native-owned-frames-20261015/`,
+including initial macro, marker and old-loader diagnostics and actual KVM receipts.
+
+The same 80-name diagnostic finds `register_boundary.cpp` checked a conflicting
+source mapping only for an already registered target. Requesting the original
+`__mutex_unlock_slowpath` while its ABI bridge is bound emits a second source
+mapping: C capture accepts it, but the strict compiler parser aborts. Check source
+ownership before either target branch. The fixed definition parses (39 additions,
+40 existing, one preserved bridge refusal); 5,009-row selector controls pass.
+The before failure and after parse are in the same compressed raw.

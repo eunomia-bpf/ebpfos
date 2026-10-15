@@ -64,6 +64,33 @@ struct Generator {
   }
 };
 std::string quote(StringRef value) {return formatv("{0}",json::Value(value.str())).str();}
+bool contractedValue(const ebpfos::BTF &image,unsigned id,std::set<unsigned> &seen) {
+  if(!id || !seen.insert(id).second)return false;
+  auto *type=image.type(id);if(!type)return true;
+  if(image.storageDeclTags.count(id) || btf_is_type_tag(type))return true;
+  if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type))
+    return contractedValue(image,type->type,seen);
+  if(btf_is_ptr(type)) {
+    // Inspect pointer/pointee qualifiers, not fields of the pointed-to object.
+    // Those fields keep their original image type and read/store contracts.
+    auto *pointee=image.type(type->type);
+    if(pointee && (btf_is_type_tag(pointee) || btf_is_typedef(pointee) ||
+        btf_is_const(pointee) || btf_is_volatile(pointee) || btf_is_restrict(pointee)))
+      return contractedValue(image,type->type,seen);
+  } else if(btf_is_array(type))return contractedValue(image,btf_array(type)->type,seen);
+  else if(btf_is_struct(type) || btf_is_union(type))
+    for(unsigned i=0;i<btf_vlen(type);++i)
+      if(contractedValue(image,btf_members(type)[i].type,seen))return true;
+  return false;
+}
+bool functionContracts(const ebpfos::BTF &image,unsigned id) {
+  auto tags=image.storageDeclTags.find(id);
+  if(tags==image.storageDeclTags.end())return false;
+  for(auto &[flag,argument,name]:tags->second)
+    // This marker records registration eligibility, not an argument effect.
+    if(argument!=-1 || name!="bpf_kfunc")return true;
+  return false;
+}
 std::string integerDeclarations(const ebpfos::BTF &image) {
   // BTF permits arbitrary names on INT records. Unlike a TYPEDEF, the C
   // dumper prints that name without defining it. Reify identifier names from
@@ -92,7 +119,8 @@ std::string integerDeclarations(const ebpfos::BTF &image) {
 }
 }
 int main(int argc,char **argv) {
-  if(argc!=5){errs()<<"usage: record-adapters IMAGE_BTF NATIVE_DEF OUTPUT_C MANIFEST_JSON\n";return 2;}
+  bool owned=argc==6 && StringRef(argv[5])=="--owned-frames";
+  if(argc!=5 && !owned){errs()<<"usage: record-adapters IMAGE_BTF NATIVE_DEF OUTPUT_C MANIFEST_JSON [--owned-frames]\n";return 2;}
   ebpfos::BTF image(argv[1]);if(!image.data){errs()<<image.error<<'\n';return 1;}
   auto list=ebpfos::native_set::read(argv[2]);Generator generator(image);
   struct Entry {std::string native,symbol,record,body;unsigned id,prototype,pointers;};
@@ -114,6 +142,34 @@ int main(int argc,char **argv) {
       if(resolved && btf_is_array(resolved)){reason="top-level array C value";break;}
     }
     if(!reason.empty()){row["status"]="refused";row["reason"]=reason;rows.push_back(std::move(row));continue;}
+    // A frame is not an ownership-transfer or buffer-contract mechanism.
+    // Keep those calls on their existing checked ABI until their effects can
+    // be represented without erasing register capabilities.
+    if(owned) {
+      StringRef flags=registration.arguments.back();
+      SmallVector<StringRef,4> effects;flags.split(effects,'|');
+      bool destructive=false;
+      for(auto effect:effects) {
+        effect=effect.trim();destructive|=effect=="KF_DESTRUCTIVE";
+        if(effect!="0" && effect!="KF_DESTRUCTIVE" && effect!="KF_RET_NULL")
+          reason="effect-bearing kfunc requires its original register contract";
+      }
+      row["adapter_flags"]=destructive ? "KF_DESTRUCTIVE":"0";
+      for(auto &contract:list.contracts)if(contract.arguments[0]==native)
+        reason="argument contract requires its original checked register";
+      if(functionContracts(image,id) || functionContracts(image,prototype))
+        reason="annotated native function requires its original checked register contract";
+      std::set<unsigned> checked;
+      if(contractedValue(image,type->type,checked))
+        reason="annotated result requires its original checked register contract";
+      for(unsigned i=0;i<btf_vlen(type);++i) {
+        StringRef name=btf__name_by_offset(image.data,btf_params(type)[i].name_off);
+        if(name.contains("__"))reason="annotated parameter requires its original checked register";
+        if(contractedValue(image,btf_params(type)[i].type,checked))
+          reason="annotated parameter type requires its original checked register contract";
+      }
+      if(!reason.empty()){row["status"]="refused";row["reason"]=reason;rows.push_back(std::move(row));continue;}
+    }
     if(btf_dump__dump_type(generator.dump,prototype))return 1;
     std::string suffix=std::to_string(id),symbol="__ebpfos_record_call_"+suffix;
     std::string record="__ebpfos_call_record_"+suffix,target="__ebpfos_record_target_"+suffix;
@@ -131,11 +187,32 @@ int main(int argc,char **argv) {
     // An ordinary void(void) target still receives a nonempty initialized
     // record. Its reserved byte has no authority or hidden argument meaning.
     if(!type->type && !btf_vlen(type))body+="  unsigned char reserved;\n";
-    body+="};\n__attribute__((noinline,used)) void "+symbol+"(struct "+record+" *frame) {\n  ";
+    body+="};\n";
+    if(owned) {
+      auto allocation="__ebpfos_record_new_"+suffix,release="__ebpfos_record_drop_"+suffix;
+      body+="#ifdef EBPFOS_RECORD_KSYMS\nextern struct "+record+" *"+allocation+"(void) __attribute__((section(\".ksyms\")));\n";
+      body+="extern void "+release+"(struct "+record+" *frame) __attribute__((section(\".ksyms\")));\n";
+      body+="extern int "+symbol+"(struct "+record+" *frame) __attribute__((section(\".ksyms\")));\n#else\n";
+      body+="__attribute__((__noinline__,__used__)) struct "+record+" *"+allocation+"(void) { return __ebpfos_native_frame_alloc(sizeof(struct "+record+")); }\n";
+      body+="__attribute__((__noinline__,__used__)) void "+release+"(struct "+record+" *frame) { __ebpfos_native_frame_free(frame); }\n";
+      body+="__attribute__((__noinline__,__used__)) int "+symbol+"(struct "+record+" *frame) {\n  if (!frame) return -22;\n";
+      for(unsigned i=0;i<btf_vlen(type);++i) {
+        auto *argument=image.type(image.strip(btf_params(type)[i].type));
+        // Ordinary native pointer arguments are nonnull at the original
+        // kfunc boundary. The frame's construction phase is nullable, so the
+        // generated native bridge must check before calling the original.
+        if(argument && btf_is_ptr(argument))body+="  if (!frame->arg"+std::to_string(i)+") return -22;\n";
+      }
+      row["allocation"]=allocation;row["release"]=release;
+      row["allocation_flags"]="KF_ACQUIRE | KF_RET_NULL";row["release_flags"]="KF_RELEASE";
+    } else body+="__attribute__((__noinline__,__used__)) void "+symbol+"(struct "+record+" *frame) {\n  ";
     if(type->type)body+="frame->result = ";
     body+=target+"(";
     for(unsigned i=0;i<btf_vlen(type);++i){if(i)body+=", ";body+="frame->arg"+std::to_string(i);}
-    body+=");\n}\n";
+    body+=");\n";
+    if(owned)body+="  return 0;\n";
+    body+="}\n";
+    if(owned)body+="#endif\n";
     row["status"]="generated, ABI and verifier checks pending";
     row["function_id"]=id;row["prototype_id"]=prototype;
     row["arguments"]=btf_vlen(type);row["pointer_value_leaves"]=pointers;
@@ -153,6 +230,7 @@ int main(int argc,char **argv) {
   }
   std::ofstream source(argv[3]);if(!source)return 1;
   source<<"/* Generated from matching image BTF; no registration is implied. */\n";
+  if(owned)source<<"#ifndef EBPFOS_RECORD_KSYMS\nextern void *__ebpfos_native_frame_alloc(unsigned long size);\nextern void __ebpfos_native_frame_free(void *frame);\n#endif\n";
   source<<integerDeclarations(image);
   source<<generator.declarations;
   std::set<unsigned> values;
