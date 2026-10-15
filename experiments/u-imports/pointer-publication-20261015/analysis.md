@@ -18,7 +18,7 @@ The source uses `ptrtoint` to put its unchanged `vm_struct *` argument into
 the scalar compare-exchange assembly ABI. Its destination is a typed pointer
 slot, so a byte-memory argument cannot satisfy the actual store. The generic
 object-argument pass now recognizes the **desired value**, when it is the
-unchanged source formal at offset zero, every actual use is a64-bit CPU
+unchanged source formal at offset zero, every actual use is a 64-bit CPU
 compare-exchange desired operand, the bound descriptor and exact native field
 agree, and the complete source object matches the unqualified native pointer
 type. It emits the existing checked **trusted-or-NULL** contract. Every caller
@@ -71,7 +71,7 @@ The first wrapper had no emitted parameter name/tag and failed BTF validation;
 that preliminary rejection is not counted as an argument-check control. A real
 debug value and parameter finalization repair the fixture; its corrected
 receipt supplies the last control. The first helper link also used an empty
-environment, so Clang could not find`ld`; another host attempt lacked a debug
+environment, so Clang could not find `ld`; another host attempt lacked a debug
 location. All remain separate in raw evidence. The first field-path fixture
 omitted the integer type libbpf needs to infer pointer width; its corrected
 fixture retains all previous trusted/embedded path assertions.
@@ -91,16 +91,20 @@ source copy. The final source is rebuilt directly from the frozen revision
 plus only U's argument-rule hunks; the other lane's live edit remains untouched.
 The final object reproduction and archives use that isolated source.
 
-Raw evidence remains compressed in`results/u-pointer-publication-20261015/`:
+Raw evidence remains compressed in `results/u-pointer-publication-20261015/`:
 both compiler arms, actual source units and controls, the counterexample,
 matching binaries,38 normal receipts, six final caller receipts and the
 separate preliminary failures, all guest commands/serial streams and complete
-source/derived archives. The sole U build stays below160 MiB and is removed
-after the analysis/extract push. Annotations+0, cumulative1. No kernel change,
+source/derived archives. After source/evidence commit **6da2a1346** was pushed,
+all38 archived ELF and writer hashes and five source-file hashes matched the
+verified build. Its remaining **69,843,964 bytes** were deleted; the earlier
+**58,240,064 bytes** of guest build copies had already been removed after their
+five complete serial logs were checked. Raw evidence remains; see
+[retirement](retirement.csv) and `cleanup.json.gz`. Annotations+0, cumulative1. No kernel change,
 new KOperation, raised limit, whole-image batch or target execution.
 
-Allocator status: V's scoped read repair now admits`pcpu_next_md_free_region`
+Allocator status: V's scoped read repair now admits `pcpu_next_md_free_region`
 ([V report](../../v-verifier/READ-SLICES-BEFORE-CAPTURES-20261015.md)); containing
 WK acceptance remains pending. `pcpu_chunk_refresh_hint` still has the last
-measured native`pcpu_chunk` scalar-only pointee restriction at35; this step does
+measured native `pcpu_chunk` scalar-only pointee restriction at35; this step does
 not recheck it. No scoped gain is transferred to WK's pending headline.
