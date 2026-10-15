@@ -1,0 +1,828 @@
+function,compiled,previous_compiled,movement,compiler_cause,owner,terminal_compile_restored
+___migrate_enable,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+___task_rq_lock,True,True,unchanged,compiled,,False
+__accumulate_pelt_segments,True,True,unchanged,compiled,,False
+__balance_callbacks,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__balance_push_cpu_stop,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__bpf_trace_ipi_send_cpu,True,True,unchanged,compiled,,False
+__bpf_trace_ipi_send_cpumask,True,True,unchanged,compiled,,False
+__bpf_trace_pelt_cfs_tp,True,True,unchanged,compiled,,False
+__bpf_trace_pelt_dl_tp,True,True,unchanged,compiled,,False
+__bpf_trace_pelt_hw_tp,True,True,unchanged,compiled,,False
+__bpf_trace_pelt_irq_tp,True,True,unchanged,compiled,,False
+__bpf_trace_pelt_rt_tp,True,True,unchanged,compiled,,False
+__bpf_trace_pelt_se_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_compute_energy_tp,False,False,unchanged,codegen: unsupported argument ABI,V,False
+__bpf_trace_sched_cpu_capacity_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_dl_replenish_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_dl_server_start_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_dl_server_stop_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_dl_throttle_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_dl_update_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_entry_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_exit_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_kthread_stop,True,True,unchanged,compiled,,False
+__bpf_trace_sched_kthread_stop_ret,True,True,unchanged,compiled,,False
+__bpf_trace_sched_kthread_work_execute_end,True,True,unchanged,compiled,,False
+__bpf_trace_sched_kthread_work_execute_start,True,True,unchanged,compiled,,False
+__bpf_trace_sched_kthread_work_queue_work,True,True,unchanged,compiled,,False
+__bpf_trace_sched_migrate_task,True,True,unchanged,compiled,,False
+__bpf_trace_sched_overutilized_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_pi_setprio,True,True,unchanged,compiled,,False
+__bpf_trace_sched_prepare_exec,True,True,unchanged,compiled,,False
+__bpf_trace_sched_process_exec,True,True,unchanged,compiled,,False
+__bpf_trace_sched_process_exit,True,True,unchanged,compiled,,False
+__bpf_trace_sched_process_fork,True,True,unchanged,compiled,,False
+__bpf_trace_sched_process_template,True,True,unchanged,compiled,,False
+__bpf_trace_sched_process_wait,True,True,unchanged,compiled,,False
+__bpf_trace_sched_set_need_resched_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_stat_runtime,True,True,unchanged,compiled,,False
+__bpf_trace_sched_switch,True,True,unchanged,compiled,,False
+__bpf_trace_sched_update_nr_running_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_util_est_cfs_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_util_est_se_tp,True,True,unchanged,compiled,,False
+__bpf_trace_sched_wake_idle_without_ipi,True,True,unchanged,compiled,,False
+__bpf_trace_sched_wakeup_template,True,True,unchanged,compiled,,False
+__checkparam_dl,True,True,unchanged,compiled,,False
+__cond_resched_lock,True,True,unchanged,compiled,,False
+__cond_resched_rwlock_read,True,True,unchanged,compiled,,False
+__cond_resched_rwlock_write,True,True,unchanged,compiled,,False
+__dequeue_entity,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__dl_server_attach_root,True,True,unchanged,compiled,,False
+__do_trace_cpu_idle,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_ipi_send_cpu,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_pelt_cfs_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_pelt_cfs_tp.4967,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_pelt_dl_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_pelt_rt_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_pelt_se_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_cpu_capacity_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_dl_replenish_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_dl_server_start_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_dl_server_stop_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_dl_throttle_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_dl_update_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_entry_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_exit_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_migrate_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_pi_setprio,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_set_need_resched_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_set_state_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_stat_runtime,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_switch,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_update_nr_running_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_util_est_cfs_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_util_est_se_tp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_wait_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_wake_idle_without_ipi,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_wakeup,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_wakeup_new,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__do_trace_sched_waking,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__enqueue_entity,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__finish_swait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__getparam_dl,True,True,unchanged,compiled,,False
+__init_swait_queue_head,True,True,unchanged,compiled,,False
+__init_waitqueue_head,True,True,unchanged,compiled,,False
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__initstub__kmod_build_utility__808_247_sched_clock_init_late7,True,True,unchanged,compiled,,False
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,True,True,unchanged,compiled,,False
+__initstub__kmod_build_utility__844_641_sched_init_debug7,True,True,unchanged,compiled,,False
+__initstub__kmod_core__1225_4682_sched_core_sysctl_init7,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__initstub__kmod_core__1269_8858_migration_initearly,True,True,unchanged,compiled,,False
+__initstub__kmod_fair__823_162_sched_fair_sysctl_init7,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__migrate_task,True,True,unchanged,compiled,,False
+__pick_first_entity,True,True,unchanged,compiled,,False
+__pick_last_entity,True,True,unchanged,compiled,,False
+__pick_root_entity,True,True,unchanged,compiled,,False
+__prepare_to_swait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__probestub_ipi_send_cpu,True,True,unchanged,compiled,,False
+__probestub_ipi_send_cpumask,True,True,unchanged,compiled,,False
+__probestub_pelt_cfs_tp,True,True,unchanged,compiled,,False
+__probestub_pelt_dl_tp,True,True,unchanged,compiled,,False
+__probestub_pelt_hw_tp,True,True,unchanged,compiled,,False
+__probestub_pelt_irq_tp,True,True,unchanged,compiled,,False
+__probestub_pelt_rt_tp,True,True,unchanged,compiled,,False
+__probestub_pelt_se_tp,True,True,unchanged,compiled,,False
+__probestub_sched_compute_energy_tp,True,True,unchanged,compiled,,False
+__probestub_sched_cpu_capacity_tp,True,True,unchanged,compiled,,False
+__probestub_sched_dl_replenish_tp,True,True,unchanged,compiled,,False
+__probestub_sched_dl_server_start_tp,True,True,unchanged,compiled,,False
+__probestub_sched_dl_server_stop_tp,True,True,unchanged,compiled,,False
+__probestub_sched_dl_throttle_tp,True,True,unchanged,compiled,,False
+__probestub_sched_dl_update_tp,True,True,unchanged,compiled,,False
+__probestub_sched_entry_tp,True,True,unchanged,compiled,,False
+__probestub_sched_exit_tp,True,True,unchanged,compiled,,False
+__probestub_sched_kthread_stop,True,True,unchanged,compiled,,False
+__probestub_sched_kthread_stop_ret,True,True,unchanged,compiled,,False
+__probestub_sched_kthread_work_execute_end,True,True,unchanged,compiled,,False
+__probestub_sched_kthread_work_execute_start,True,True,unchanged,compiled,,False
+__probestub_sched_kthread_work_queue_work,True,True,unchanged,compiled,,False
+__probestub_sched_migrate_task,True,True,unchanged,compiled,,False
+__probestub_sched_overutilized_tp,True,True,unchanged,compiled,,False
+__probestub_sched_pi_setprio,True,True,unchanged,compiled,,False
+__probestub_sched_prepare_exec,True,True,unchanged,compiled,,False
+__probestub_sched_process_exec,True,True,unchanged,compiled,,False
+__probestub_sched_process_exit,True,True,unchanged,compiled,,False
+__probestub_sched_process_fork,True,True,unchanged,compiled,,False
+__probestub_sched_process_free,True,True,unchanged,compiled,,False
+__probestub_sched_process_wait,True,True,unchanged,compiled,,False
+__probestub_sched_set_need_resched_tp,True,True,unchanged,compiled,,False
+__probestub_sched_set_state_tp,True,True,unchanged,compiled,,False
+__probestub_sched_stat_runtime,True,True,unchanged,compiled,,False
+__probestub_sched_switch,True,True,unchanged,compiled,,False
+__probestub_sched_update_nr_running_tp,True,True,unchanged,compiled,,False
+__probestub_sched_util_est_cfs_tp,True,True,unchanged,compiled,,False
+__probestub_sched_util_est_se_tp,True,True,unchanged,compiled,,False
+__probestub_sched_wait_task,True,True,unchanged,compiled,,False
+__probestub_sched_wake_idle_without_ipi,True,True,unchanged,compiled,,False
+__probestub_sched_wakeup,True,True,unchanged,compiled,,False
+__probestub_sched_wakeup_new,True,True,unchanged,compiled,,False
+__probestub_sched_waking,True,True,unchanged,compiled,,False
+__resched_curr,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__sched_balance_update_blocked_averages,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__sched_clock_gtod_offset,True,True,unchanged,compiled,,False
+__sched_clock_work,True,True,unchanged,compiled,,False
+__sched_fork,True,True,unchanged,compiled,,False
+__sched_setaffinity,True,True,unchanged,compiled,,False
+__sched_setscheduler,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__schedule,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+__schedule_bug,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__set_cpus_allowed_ptr,True,True,unchanged,compiled,,False
+__set_cpus_allowed_ptr_locked,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__setparam_dl,True,True,unchanged,compiled,,False
+__setparam_fair,True,True,unchanged,compiled,,False
+__setscheduler_class,True,True,unchanged,compiled,,False
+__trace_set_current_state,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__trace_set_need_resched,True,True,unchanged,compiled,,False
+__traceiter_ipi_send_cpu,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_ipi_send_cpumask,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_pelt_cfs_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_pelt_dl_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_pelt_hw_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_pelt_irq_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_pelt_rt_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_pelt_se_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_compute_energy_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_cpu_capacity_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_dl_replenish_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_dl_server_start_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_dl_server_stop_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_dl_throttle_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_dl_update_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_entry_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_exit_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_kthread_stop,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_kthread_stop_ret,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_kthread_work_execute_end,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_kthread_work_execute_start,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_kthread_work_queue_work,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_migrate_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_overutilized_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_pi_setprio,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_prepare_exec,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_process_exec,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_process_exit,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_process_fork,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_process_free,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_process_wait,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_set_need_resched_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_set_state_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_stat_runtime,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_switch,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_update_nr_running_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_util_est_cfs_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_util_est_se_tp,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_wait_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_wake_idle_without_ipi,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_wakeup,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_wakeup_new,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__traceiter_sched_waking,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__update_idle_core,True,True,unchanged,compiled,,False
+__update_load_avg_blocked_se,True,True,unchanged,compiled,,False
+__update_load_avg_cfs_rq,True,True,unchanged,compiled,,False
+__update_load_avg_se,True,True,unchanged,compiled,,False
+__var_waitqueue,True,True,unchanged,compiled,,False
+__wait_on_bit,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__wait_on_bit_lock,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__wake_up,True,True,unchanged,compiled,,False
+__wake_up_bit,True,True,unchanged,compiled,,False
+__wake_up_common,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+__wake_up_common_lock,True,True,unchanged,compiled,,False
+__wake_up_locked,True,True,unchanged,compiled,,False
+__wake_up_locked_key,True,True,unchanged,compiled,,False
+__wake_up_locked_sync_key,True,True,unchanged,compiled,,False
+__wake_up_on_current_cpu,True,True,unchanged,compiled,,False
+__wake_up_pollfree,True,True,unchanged,compiled,,False
+__wake_up_sync,True,True,unchanged,compiled,,False
+__wake_up_sync_key,True,True,unchanged,compiled,,False
+__x64_sys_nice,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_get_priority_max,True,True,unchanged,compiled,,False
+__x64_sys_sched_get_priority_min,True,True,unchanged,compiled,,False
+__x64_sys_sched_getaffinity,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_getattr,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_getparam,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_getscheduler,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_rr_get_interval,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_setaffinity,True,True,unchanged,compiled,,False
+__x64_sys_sched_setattr,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+__x64_sys_sched_setparam,True,True,unchanged,compiled,,False
+__x64_sys_sched_setscheduler,True,True,unchanged,compiled,,False
+__x64_sys_sched_yield,True,True,unchanged,compiled,,False
+_raw_spin_rq_lock_irqsave,True,True,unchanged,compiled,,False
+_sched_setscheduler,True,True,unchanged,compiled,,False
+_task_rq_lock,True,True,unchanged,compiled,,False
+account_guest_time,True,True,unchanged,compiled,,False
+account_idle_ticks,True,True,unchanged,compiled,,False
+account_idle_time,True,True,unchanged,compiled,,False
+account_process_tick,True,True,unchanged,compiled,,False
+account_steal_time,True,True,unchanged,compiled,,False
+account_system_index_time,True,True,unchanged,compiled,,False
+account_system_time,True,True,unchanged,compiled,,False
+account_user_time,True,True,unchanged,compiled,,False
+activate_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+active_load_balance_cpu_stop,True,True,unchanged,compiled,,False
+add_wait_queue,True,True,unchanged,compiled,,False
+add_wait_queue_exclusive,True,True,unchanged,compiled,,False
+add_wait_queue_priority,True,True,unchanged,compiled,,False
+add_wait_queue_priority_exclusive,True,True,unchanged,compiled,,False
+alloc_rt_sched_group,True,True,unchanged,compiled,,False
+alloc_sched_domains,True,True,unchanged,compiled,,False
+arch_cpu_idle_exit,True,True,unchanged,compiled,,False
+arch_cpu_idle_prepare,True,True,unchanged,compiled,,False
+asym_cpu_capacity_scan,True,True,unchanged,compiled,,False
+attach_entity_load_avg,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+autoremove_wake_function,True,True,unchanged,compiled,,False
+avg_vruntime,True,True,unchanged,compiled,,False
+balance_callbacks,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+balance_dl,True,True,unchanged,compiled,,False
+balance_idle,True,True,unchanged,compiled,,False
+balance_push,True,True,unchanged,compiled,,False
+balance_push_set,True,True,unchanged,compiled,,False
+balance_rt,True,True,unchanged,compiled,,False
+balance_stop,True,True,unchanged,compiled,,False
+bit_wait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+bit_wait_io,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+bit_wait_timeout,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+bit_waitqueue,True,True,unchanged,compiled,,False
+build_sched_domains,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+calc_global_load,True,True,unchanged,compiled,,False
+calc_global_load_tick,True,True,unchanged,compiled,,False
+calc_load_fold_active,True,True,unchanged,compiled,,False
+calc_load_n,True,True,unchanged,compiled,,False
+call_cpuidle,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+call_function_single_prep_ipi,True,True,unchanged,compiled,,False
+call_trace_sched_update_nr_running,True,True,unchanged,compiled,,False
+can_migrate_task,True,True,unchanged,compiled,,False
+can_nice,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+check_same_owner,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+choose_idle_cpu,True,True,unchanged,compiled,,False
+clear_sched_clock_stable,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+complete,True,True,unchanged,compiled,,False
+complete_all,True,True,unchanged,compiled,,False
+complete_on_current_cpu,True,True,unchanged,compiled,,False
+complete_with_flags,True,True,unchanged,compiled,,False
+completion_done,True,True,unchanged,compiled,,False
+cond_tick_broadcast_enter,True,True,unchanged,compiled,,False
+cond_tick_broadcast_exit,True,True,unchanged,compiled,,False
+cpu_attach_domain,True,True,unchanged,compiled,,False
+cpu_cluster_flags,True,True,unchanged,compiled,,False
+cpu_core_flags,True,True,unchanged,compiled,,False
+cpu_curr_snapshot,True,True,unchanged,compiled,,False
+cpu_idle_poll,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+cpu_idle_poll_ctrl,True,True,unchanged,compiled,,False
+cpu_in_idle,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+cpu_smt_flags,True,True,unchanged,compiled,,False
+cpu_startup_entry,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+cpu_util,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+cpu_util_cfs,True,True,unchanged,compiled,,False
+cpu_util_cfs_boost,True,True,unchanged,compiled,,False
+cpudl_cleanup,True,True,unchanged,compiled,,False
+cpudl_clear,True,True,unchanged,compiled,,False
+cpudl_find,True,True,unchanged,compiled,,False
+cpudl_heapify,True,True,unchanged,compiled,,False
+cpudl_heapify_up,True,True,unchanged,compiled,,False
+cpudl_init,True,True,unchanged,compiled,,False
+cpudl_set,True,True,unchanged,compiled,,False
+cpufreq_add_update_util_hook,True,True,unchanged,compiled,,False
+cpufreq_default_governor,True,True,unchanged,compiled,,False
+cpufreq_remove_update_util_hook,True,True,unchanged,compiled,,False
+cpufreq_this_cpu_can_update,True,True,unchanged,compiled,,False
+cpupri_cleanup,True,True,unchanged,compiled,,False
+cpupri_find,True,True,unchanged,compiled,,False
+cpupri_find_fitness,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+cpupri_init,True,True,unchanged,compiled,,False
+cpupri_set,True,True,unchanged,compiled,,False
+cpus_equal_capacity,True,True,unchanged,compiled,,False
+cpus_share_cache,True,True,unchanged,compiled,,False
+cpus_share_resources,True,True,unchanged,compiled,,False
+cpuset_cpumask_can_shrink,True,True,unchanged,compiled,,False
+cputime_adjust,True,True,unchanged,compiled,,False
+dattrs_equal,True,True,unchanged,compiled,,False
+deactivate_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+default_idle_call,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+default_wake_function,True,True,unchanged,compiled,,False
+dequeue_dl_entity,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+dequeue_entities,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+dequeue_pushable_dl_task,True,True,unchanged,compiled,,False
+dequeue_pushable_task,True,True,unchanged,compiled,,False
+dequeue_rt_stack,True,True,unchanged,compiled,,False
+dequeue_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+dequeue_task_dl,True,True,unchanged,compiled,,False
+dequeue_task_fair,True,True,unchanged,compiled,,False
+dequeue_task_idle,True,True,unchanged,compiled,,False
+dequeue_task_rt,True,True,unchanged,compiled,,False
+dequeue_task_stop,True,True,unchanged,compiled,,False
+destroy_sched_domain,True,True,unchanged,compiled,,False
+destroy_sched_domains_rcu,True,True,unchanged,compiled,,False
+detach_entity_load_avg,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+detach_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+dirty_sched_domain_sysctl,True,True,unchanged,compiled,,False
+dl_add_task_root_domain,True,True,unchanged,compiled,,False
+dl_bw_alloc,True,True,unchanged,compiled,,False
+dl_bw_deactivate,True,True,unchanged,compiled,,False
+dl_bw_free,True,True,unchanged,compiled,,False
+dl_bw_manage,True,True,unchanged,compiled,,False
+dl_bw_visited,True,True,unchanged,compiled,,False
+dl_clear_root_domain,True,True,unchanged,compiled,,False
+dl_clear_root_domain_cpu,True,True,unchanged,compiled,,False
+dl_cpuset_cpumask_can_shrink,True,True,unchanged,compiled,,False
+dl_param_changed,True,True,unchanged,compiled,,False
+dl_rq_change_utilization,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+dl_scaled_delta_exec,True,True,unchanged,compiled,,False
+dl_server_apply_params,True,True,unchanged,compiled,,False
+dl_server_init,True,True,unchanged,compiled,,False
+dl_server_start,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+dl_server_stop,True,True,unchanged,compiled,,False
+dl_server_update,True,True,unchanged,compiled,,False
+dl_server_update_idle,True,True,unchanged,compiled,,False
+dl_task_check_affinity,True,True,unchanged,compiled,,False
+dl_task_needs_bw_move,True,True,unchanged,compiled,,False
+dl_task_offline_migration,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+dl_task_timer,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+do_idle,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+do_sched_setscheduler,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+do_sched_yield,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+do_set_cpus_allowed,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+do_task_dead,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+do_wait_intr,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+do_wait_intr_irq,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+double_rq_lock,True,True,unchanged,compiled,,False
+dump_cpu_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+dup_user_cpus_ptr,True,True,unchanged,compiled,,False
+effective_cpu_util,True,True,unchanged,compiled,,False
+enqueue_dl_entity,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+enqueue_pushable_dl_task,True,True,unchanged,compiled,,False
+enqueue_pushable_task,True,True,unchanged,compiled,,False
+enqueue_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+enqueue_task_dl,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+enqueue_task_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+enqueue_task_rt,True,True,unchanged,compiled,,False
+enqueue_task_stop,True,True,unchanged,compiled,,False
+enqueue_top_rt_rq,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+entity_eligible,True,True,unchanged,compiled,,False
+entity_lag,True,True,unchanged,compiled,,False
+fair_server_init,True,True,unchanged,compiled,,False
+fair_server_pick_task,True,True,unchanged,compiled,,False
+find_get_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+find_later_rq,True,True,unchanged,compiled,,False
+find_lock_later_rq,True,True,unchanged,compiled,,False
+find_lock_lowest_rq,True,True,unchanged,compiled,,False
+find_lowest_rq,True,True,unchanged,compiled,,False
+finish_swait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+finish_task_switch,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+finish_wait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+force_compatible_cpus_allowed_ptr,True,True,unchanged,compiled,,False
+free_asym_cap_entry,True,True,unchanged,compiled,,False
+free_rootdomain,True,True,unchanged,compiled,,False
+free_rt_sched_group,True,True,unchanged,compiled,,False
+free_sched_domains,True,True,unchanged,compiled,,False
+get_avenrun,True,True,unchanged,compiled,,False
+get_next_freq,True,True,unchanged,compiled,,False
+get_params,True,True,unchanged,compiled,,False
+get_prio_dl,True,True,unchanged,compiled,,False
+get_push_task,True,True,unchanged,compiled,,False
+get_rr_interval_fair,True,True,unchanged,compiled,,False
+get_rr_interval_rt,True,True,unchanged,compiled,,False
+get_wchan,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+group_balance_cpu,True,True,unchanged,compiled,,False
+housekeeping_affine,True,True,unchanged,compiled,,False
+housekeeping_any_cpu,True,True,unchanged,compiled,,False
+housekeeping_cpumask,True,True,unchanged,compiled,,False
+housekeeping_enabled,True,True,unchanged,compiled,,False
+housekeeping_init,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+housekeeping_isolcpus_setup,True,True,unchanged,compiled,,False
+housekeeping_nohz_full_setup,True,True,unchanged,compiled,,False
+housekeeping_setup,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+housekeeping_test_cpu,True,True,unchanged,compiled,,False
+housekeeping_update,True,True,unchanged,compiled,,False
+idle_cpu,True,True,unchanged,compiled,,False
+idle_inject_timer_fn,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+idle_task,True,True,unchanged,compiled,,False
+in_sched_functions,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+inactive_task_timer,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+init_cfs_rq,True,True,unchanged,compiled,,False
+init_defrootdomain,True,True,unchanged,compiled,,False
+init_dl_bw,True,True,unchanged,compiled,,False
+init_dl_entity,True,True,unchanged,compiled,,False
+init_dl_rq,True,True,unchanged,compiled,,False
+init_dl_rq_bw_ratio,True,True,unchanged,compiled,,False
+init_entity_runnable_average,True,True,unchanged,compiled,,False
+init_idle,True,True,unchanged,compiled,,False
+init_rootdomain,True,True,unchanged,compiled,,False
+init_rt_rq,True,True,unchanged,compiled,,False
+init_sched_dl_class,True,True,unchanged,compiled,,False
+init_sched_fair_class,True,True,unchanged,compiled,,False
+init_sched_rt_class,True,True,unchanged,compiled,,False
+init_wait_entry,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+init_wait_var_entry,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+io_schedule,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+io_schedule_finish,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+io_schedule_prepare,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+io_schedule_timeout,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+kick_process,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+local_clock,True,True,unchanged,compiled,,False
+local_clock_noinstr,True,True,unchanged,compiled,,False
+migrate_disable,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+migrate_enable,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+migrate_task_rq_dl,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+migrate_task_rq_fair,True,True,unchanged,compiled,,False
+migration_cpu_stop,True,True,unchanged,compiled,,False
+min_vruntime_cb_rotate,True,True,unchanged,compiled,,False
+move_queued_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+move_queued_task_locked,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+need_active_balance,True,True,unchanged,compiled,,False
+nr_context_switches,True,True,unchanged,compiled,,False
+nr_context_switches_cpu,True,True,unchanged,compiled,,False
+nr_iowait,True,True,unchanged,compiled,,False
+nr_iowait_cpu,True,True,unchanged,compiled,,False
+nr_running,True,True,unchanged,compiled,,False
+out_of_line_wait_on_bit,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+out_of_line_wait_on_bit_lock,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+out_of_line_wait_on_bit_timeout,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+partition_sched_domains,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_ipi_send_cpu,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_ipi_send_cpumask,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_kthread_stop,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_kthread_stop_ret,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_kthread_work_execute_end,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_kthread_work_execute_start,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_kthread_work_queue_work,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_migrate_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_pi_setprio,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_prepare_exec,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_process_exec,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_process_exit,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_process_fork,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_process_template,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_process_wait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_stat_runtime,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_switch,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_wake_idle_without_ipi,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+perf_trace_sched_wakeup_template,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+pick_earliest_pushable_dl_task,True,True,unchanged,compiled,,False
+pick_next_entity,True,True,unchanged,compiled,,False
+pick_next_pushable_dl_task,True,True,unchanged,compiled,,False
+pick_next_pushable_task,True,True,unchanged,compiled,,False
+pick_next_task_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+pick_task_dl,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+pick_task_fair,True,True,unchanged,compiled,,False
+pick_task_idle,True,True,unchanged,compiled,,False
+pick_task_rt,True,True,unchanged,compiled,,False
+pick_task_stop,True,True,unchanged,compiled,,False
+place_entity,True,True,unchanged,compiled,,False
+play_idle_precise,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+post_init_entity_util_avg,True,True,unchanged,compiled,,False
+preempt_model_str,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+preempt_schedule,True,True,unchanged,compiled,,False
+preempt_schedule_common,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+preempt_schedule_irq,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+preempt_schedule_notrace,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+prepare_to_swait_event,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+prepare_to_swait_exclusive,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+prepare_to_wait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+prepare_to_wait_event,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+prepare_to_wait_exclusive,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+print_cfs_rq,True,True,unchanged,compiled,,False
+print_cfs_stats,True,True,unchanged,compiled,,False
+print_dl_rq,True,True,unchanged,compiled,,False
+print_dl_stats,True,True,unchanged,compiled,,False
+print_rt_rq,True,True,unchanged,compiled,,False
+print_rt_stats,True,True,unchanged,compiled,,False
+prio_changed_dl,True,True,unchanged,compiled,,False
+prio_changed_fair,True,True,unchanged,compiled,,False
+prio_changed_idle,True,True,unchanged,compiled,,False
+prio_changed_rt,True,True,unchanged,compiled,,False
+prio_changed_stop,True,True,unchanged,compiled,,False
+proc_sched_set_task,True,True,unchanged,compiled,,False
+proc_sched_show_task,True,True,unchanged,compiled,,False
+pull_dl_task,True,True,unchanged,compiled,,False
+pull_rt_task,True,True,unchanged,compiled,,False
+push_cpu_stop,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+push_dl_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+push_dl_tasks,True,True,unchanged,compiled,,False
+push_rt_task,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+push_rt_tasks,True,True,unchanged,compiled,,False
+put_prev_set_next_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+put_prev_task_dl,True,True,unchanged,compiled,,False
+put_prev_task_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+put_prev_task_idle,True,True,unchanged,compiled,,False
+put_prev_task_rt,True,True,unchanged,compiled,,False
+put_prev_task_stop,True,True,unchanged,compiled,,False
+rate_limit_us_show,True,True,unchanged,compiled,,False
+rate_limit_us_store,True,True,unchanged,compiled,,False
+raw_spin_rq_lock_nested,True,True,unchanged,compiled,,False
+raw_spin_rq_trylock,True,True,unchanged,compiled,,False
+relax_compatible_cpus_allowed_ptr,True,True,unchanged,compiled,,False
+release_user_cpus_ptr,True,True,unchanged,compiled,,False
+remove_entity_load_avg,True,True,unchanged,compiled,,False
+remove_wait_queue,True,True,unchanged,compiled,,False
+replenish_dl_entity,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+replenish_dl_new_period,True,True,unchanged,compiled,,False
+requeue_delayed_entity,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+requeue_task_rt,True,True,unchanged,compiled,,False
+resched_cpu,True,True,unchanged,compiled,,False
+resched_curr,True,True,unchanged,compiled,,False
+resched_curr_lazy,True,True,unchanged,compiled,,False
+resched_latency_warn,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+reweight_task_fair,True,True,unchanged,compiled,,False
+rq_attach_root,True,True,unchanged,compiled,,False
+rq_offline_dl,True,True,unchanged,compiled,,False
+rq_offline_fair,True,True,unchanged,compiled,,False
+rq_offline_rt,True,True,unchanged,compiled,,False
+rq_online_dl,True,True,unchanged,compiled,,False
+rq_online_fair,True,True,unchanged,compiled,,False
+rq_online_rt,True,True,unchanged,compiled,,False
+rt_mutex_post_schedule,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+rt_mutex_pre_schedule,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+rt_mutex_schedule,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+rt_mutex_setprio,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+rt_task_fits_capacity,True,True,unchanged,compiled,,False
+rto_next_cpu,True,True,unchanged,compiled,,False
+rto_push_irq_work_func,True,True,unchanged,compiled,,False
+running_clock,True,True,unchanged,compiled,,False
+sched_balance_find_dst_cpu,True,True,unchanged,compiled,,False
+sched_balance_rq,False,False,unchanged,codegen: BPF stack limit exceeded,U,False
+sched_balance_softirq,True,True,unchanged,compiled,,False
+sched_balance_trigger,True,True,unchanged,compiled,,False
+sched_cancel_fork,True,True,unchanged,compiled,,False
+sched_cgroup_fork,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+sched_change_begin,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+sched_change_end,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+sched_clock_cpu,True,True,unchanged,compiled,,False
+sched_clock_idle_sleep_event,True,True,unchanged,compiled,,False
+sched_clock_idle_wakeup_event,True,True,unchanged,compiled,,False
+sched_clock_init,True,True,unchanged,compiled,,False
+sched_clock_init_late,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+sched_clock_stable,True,True,unchanged,compiled,,False
+sched_clock_tick,True,True,unchanged,compiled,,False
+sched_clock_tick_stable,True,True,unchanged,compiled,,False
+sched_cpu_activate,True,True,unchanged,compiled,,False
+sched_cpu_deactivate,True,True,unchanged,compiled,,False
+sched_cpu_dying,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_cpu_starting,True,True,unchanged,compiled,,False
+sched_cpu_util,True,True,unchanged,compiled,,False
+sched_cpu_wait_empty,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_debug_setup,True,True,unchanged,compiled,,False
+sched_dl_do_global,True,True,unchanged,compiled,,False
+sched_dl_global_validate,True,True,unchanged,compiled,,False
+sched_dl_overflow,True,True,unchanged,compiled,,False
+sched_domains_mutex_lock,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_domains_mutex_unlock,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_exec,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_fork,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_get_rd,True,True,unchanged,compiled,,False
+sched_getaffinity,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_idle_set_state,True,True,unchanged,compiled,,False
+sched_init,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_init_debug,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_init_dl_servers,True,True,unchanged,compiled,,False
+sched_init_domains,True,True,unchanged,compiled,,False
+sched_init_granularity,True,True,unchanged,compiled,,False
+sched_init_smp,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_post_fork,True,True,unchanged,compiled,,False
+sched_put_rd,True,True,unchanged,compiled,,False
+sched_rr_handler,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_rt_handler,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_set_fifo,True,True,unchanged,compiled,,False
+sched_set_fifo_low,True,True,unchanged,compiled,,False
+sched_set_fifo_secondary,True,True,unchanged,compiled,,False
+sched_set_normal,True,True,unchanged,compiled,,False
+sched_set_stop_task,True,True,unchanged,compiled,,False
+sched_setaffinity,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_setattr,True,True,unchanged,compiled,,False
+sched_setattr_nocheck,True,True,unchanged,compiled,,False
+sched_setscheduler,True,True,unchanged,compiled,,False
+sched_setscheduler_nocheck,True,True,unchanged,compiled,,False
+sched_show_task,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+sched_task_on_rq,True,True,unchanged,compiled,,False
+sched_tick,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sched_ttwu_pending,True,True,unchanged,compiled,,False
+sched_update_asym_prefer_cpu,True,True,unchanged,compiled,,False
+sched_update_scaling,True,True,unchanged,compiled,,False
+sched_use_asym_prio,True,True,unchanged,compiled,,False
+schedule,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+schedule_idle,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+schedule_preempt_disabled,True,True,unchanged,compiled,,False
+schedule_tail,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sd_degenerate,True,True,unchanged,compiled,,False
+select_fallback_rq,True,True,unchanged,compiled,,False
+select_idle_core,True,True,unchanged,compiled,,False
+select_task_rq,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+select_task_rq_dl,True,True,unchanged,compiled,,False
+select_task_rq_fair,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+select_task_rq_idle,True,True,unchanged,compiled,,False
+select_task_rq_rt,True,True,unchanged,compiled,,False
+select_task_rq_stop,True,True,unchanged,compiled,,False
+set_cpus_allowed_common,True,True,unchanged,compiled,,False
+set_cpus_allowed_dl,True,True,unchanged,compiled,,False
+set_cpus_allowed_fair,True,True,unchanged,compiled,,False
+set_cpus_allowed_force,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+set_cpus_allowed_ptr,True,True,unchanged,compiled,,False
+set_load_weight,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+set_next_task_dl,True,True,unchanged,compiled,,False
+set_next_task_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+set_next_task_idle,True,True,unchanged,compiled,,False
+set_next_task_rt,True,True,unchanged,compiled,,False
+set_next_task_stop,True,True,unchanged,compiled,,False
+set_preempt_buddy,True,True,unchanged,compiled,,False
+set_rq_offline,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+set_rq_online,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+set_sched_topology,True,True,unchanged,compiled,,False
+set_task_cpu,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+set_task_max_allowed_capacity,True,True,unchanged,compiled,,False
+set_user_nice,True,True,unchanged,compiled,,False
+setup_new_dl_entity,True,True,unchanged,compiled,,False
+setup_proxy_exec,True,True,unchanged,compiled,,False
+setup_relax_domain_level,True,True,unchanged,compiled,,False
+setup_resched_latency_warn_ms,True,True,unchanged,compiled,,False
+setup_sched_thermal_decay_shift,True,True,unchanged,compiled,,False
+show_state_filter,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+single_task_running,True,True,unchanged,compiled,,False
+splice_balance_callbacks,True,True,unchanged,compiled,,False
+start_dl_timer,True,True,unchanged,compiled,,False
+sugov_effective_cpu_perf,True,True,unchanged,compiled,,False
+sugov_exit,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sugov_get_util,True,True,unchanged,compiled,,False
+sugov_init,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sugov_iowait_apply,True,True,unchanged,compiled,,False
+sugov_iowait_boost,True,True,unchanged,compiled,,False
+sugov_irq_work,True,True,unchanged,compiled,,False
+sugov_is_governor,True,True,unchanged,compiled,,False
+sugov_kthread_stop,True,True,unchanged,compiled,,False
+sugov_limits,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+sugov_should_update_freq,True,True,unchanged,compiled,,False
+sugov_start,True,True,unchanged,compiled,,False
+sugov_stop,True,True,unchanged,compiled,,False
+sugov_tunables_free,True,True,unchanged,compiled,,False
+sugov_update_shared,True,True,unchanged,compiled,,False
+sugov_update_single_freq,True,True,unchanged,compiled,,False
+sugov_update_single_perf,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+sugov_work,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+swake_up_all,True,True,unchanged,compiled,,False
+swake_up_all_locked,True,True,unchanged,compiled,,False
+swake_up_locked,True,True,unchanged,compiled,,False
+swake_up_one,True,True,unchanged,compiled,,False
+switched_from_dl,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+switched_from_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+switched_from_rt,True,True,unchanged,compiled,,False
+switched_to_dl,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+switched_to_fair,True,True,unchanged,compiled,,False
+switched_to_rt,True,True,unchanged,compiled,,False
+switching_from_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+switching_to_idle,True,True,unchanged,compiled,,False
+switching_to_stop,True,True,unchanged,compiled,,False
+sysrq_sched_debug_show,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+task_call_func,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+task_can_attach,True,True,unchanged,compiled,,False
+task_contending,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+task_cputime_adjusted,True,True,unchanged,compiled,,False
+task_curr,True,True,unchanged,compiled,,False
+task_dead_fair,True,True,unchanged,compiled,,False
+task_fork_dl,True,True,unchanged,compiled,,False
+task_fork_fair,True,True,unchanged,compiled,,False
+task_non_contending,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+task_prio,True,True,unchanged,compiled,,False
+task_rq_unlock,True,True,unchanged,compiled,,False
+task_rq_unlock.4934,True,True,unchanged,compiled,,False
+task_sched_runtime,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+task_tick_dl,True,True,unchanged,compiled,,False
+task_tick_fair,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+task_tick_idle,True,True,unchanged,compiled,,False
+task_tick_rt,True,True,unchanged,compiled,,False
+task_tick_stop,True,True,unchanged,compiled,,False
+task_woken_dl,True,True,unchanged,compiled,,False
+task_woken_rt,True,True,unchanged,compiled,,False
+tell_cpu_to_push,True,True,unchanged,compiled,,False
+thread_group_cputime,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+thread_group_cputime_adjusted,True,True,unchanged,compiled,,False
+tl_cls_mask,True,True,unchanged,compiled,,False
+tl_mc_mask,True,True,unchanged,compiled,,False
+tl_pkg_mask,True,True,unchanged,compiled,,False
+tl_smt_mask,True,True,unchanged,compiled,,False
+to_ratio,True,True,unchanged,compiled,,False
+trace_cpu_idle,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+trace_event_raw_event_ipi_send_cpu,True,True,unchanged,compiled,,False
+trace_event_raw_event_ipi_send_cpumask,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_kthread_stop,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_kthread_stop_ret,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_kthread_work_execute_end,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_kthread_work_execute_start,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_kthread_work_queue_work,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_migrate_task,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_pi_setprio,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_prepare_exec,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_process_exec,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_process_exit,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_process_fork,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_process_template,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_process_wait,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+trace_event_raw_event_sched_stat_runtime,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_switch,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+trace_event_raw_event_sched_wake_idle_without_ipi,True,True,unchanged,compiled,,False
+trace_event_raw_event_sched_wakeup_template,True,True,unchanged,compiled,,False
+trace_raw_output_ipi_send_cpu,True,True,unchanged,compiled,,False
+trace_raw_output_ipi_send_cpumask,True,True,unchanged,compiled,,False
+trace_raw_output_sched_kthread_stop,True,True,unchanged,compiled,,False
+trace_raw_output_sched_kthread_stop_ret,True,True,unchanged,compiled,,False
+trace_raw_output_sched_kthread_work_execute_end,True,True,unchanged,compiled,,False
+trace_raw_output_sched_kthread_work_execute_start,True,True,unchanged,compiled,,False
+trace_raw_output_sched_kthread_work_queue_work,True,True,unchanged,compiled,,False
+trace_raw_output_sched_migrate_task,True,True,unchanged,compiled,,False
+trace_raw_output_sched_pi_setprio,True,True,unchanged,compiled,,False
+trace_raw_output_sched_prepare_exec,True,True,unchanged,compiled,,False
+trace_raw_output_sched_process_exec,True,True,unchanged,compiled,,False
+trace_raw_output_sched_process_exit,True,True,unchanged,compiled,,False
+trace_raw_output_sched_process_fork,True,True,unchanged,compiled,,False
+trace_raw_output_sched_process_template,True,True,unchanged,compiled,,False
+trace_raw_output_sched_process_wait,True,True,unchanged,compiled,,False
+trace_raw_output_sched_stat_runtime,True,True,unchanged,compiled,,False
+trace_raw_output_sched_switch,False,False,unchanged,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,V,True
+trace_raw_output_sched_wake_idle_without_ipi,True,True,unchanged,compiled,,False
+trace_raw_output_sched_wakeup_template,True,True,unchanged,compiled,,False
+try_to_wake_up,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+try_wait_for_completion,True,True,unchanged,compiled,,False
+ttwu_do_activate,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+ttwu_queue_wakelist,True,True,unchanged,compiled,,False
+unregister_rt_sched_group,True,True,unchanged,compiled,,False
+update_cfs_rq_load_avg,True,True,unchanged,compiled,,False
+update_curr,True,True,unchanged,compiled,,False
+update_curr_common,True,True,unchanged,compiled,,False
+update_curr_dl,True,True,unchanged,compiled,,False
+update_curr_dl_se,True,True,unchanged,compiled,,False
+update_curr_fair,True,True,unchanged,compiled,,False
+update_curr_idle,True,True,unchanged,compiled,,False
+update_curr_rt,True,True,unchanged,compiled,,False
+update_curr_stop,True,True,unchanged,compiled,,False
+update_deadline,True,True,unchanged,compiled,,False
+update_dl_rq_load_avg,True,True,unchanged,compiled,,False
+update_group_capacity,True,True,unchanged,compiled,,False
+update_load_avg,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+update_max_interval,True,True,unchanged,compiled,,False
+update_other_load_avgs,True,True,unchanged,compiled,,False
+update_protect_slice,True,True,unchanged,compiled,,False
+update_rq_avg_idle,True,True,unchanged,compiled,,False
+update_rq_clock,True,True,unchanged,compiled,,False
+update_rt_rq_load_avg,True,True,unchanged,compiled,,False
+update_sched_domain_debugfs,True,True,unchanged,compiled,,False
+update_se,True,True,unchanged,compiled,,False
+var_wake_function,True,True,unchanged,compiled,,False
+vruntime_eligible,True,True,unchanged,compiled,,False
+wait_bit_init,True,True,unchanged,compiled,,False
+wait_for_common,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+wait_for_common_io,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+wait_for_completion,True,True,unchanged,compiled,,False
+wait_for_completion_interruptible,True,True,unchanged,compiled,,False
+wait_for_completion_interruptible_timeout,True,True,unchanged,compiled,,False
+wait_for_completion_io,True,True,unchanged,compiled,,False
+wait_for_completion_io_timeout,True,True,unchanged,compiled,,False
+wait_for_completion_killable,True,True,unchanged,compiled,,False
+wait_for_completion_killable_timeout,True,True,unchanged,compiled,,False
+wait_for_completion_state,True,True,unchanged,compiled,,False
+wait_for_completion_timeout,True,True,unchanged,compiled,,False
+wait_task_inactive,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+wait_woken,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+wake_bit_function,True,True,unchanged,compiled,,False
+wake_q_add,False,False,unchanged,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,V,False
+wake_q_add_safe,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+wake_up_bit,True,True,unchanged,compiled,,False
+wake_up_if_idle,True,True,unchanged,compiled,,False
+wake_up_new_task,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+wake_up_process,True,True,unchanged,compiled,,False
+wake_up_q,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+wake_up_state,True,True,unchanged,compiled,,False
+wake_up_var,True,True,unchanged,compiled,,False
+wakeup_preempt,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+wakeup_preempt_dl,True,True,unchanged,compiled,,False
+wakeup_preempt_fair,True,True,unchanged,compiled,,False
+wakeup_preempt_idle,True,True,unchanged,compiled,,False
+wakeup_preempt_rt,True,True,unchanged,compiled,,False
+wakeup_preempt_stop,True,True,unchanged,compiled,,False
+woken_wake_function,True,True,unchanged,compiled,,False
+yield,False,False,unchanged,native-boundary: outside module function lacks a checked native binding,V,False
+yield_task_dl,True,True,unchanged,compiled,,False
+yield_task_fair,True,True,unchanged,compiled,,False
+yield_task_rt,True,True,unchanged,compiled,,False
+yield_task_stop,True,True,unchanged,compiled,,False
+yield_to,False,False,unchanged,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,False
+yield_to_task_fair,True,True,unchanged,compiled,,False
