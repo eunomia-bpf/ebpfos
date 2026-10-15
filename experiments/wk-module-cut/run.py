@@ -109,15 +109,28 @@ def admission_kinds(old,new):
 
 def publish_delta(previous,rows,out):
     from report import normalize_cause_label
+    # Older compact rows kept only the named body's instruction. Caller
+    # refusals have no own-body position; their published first-stop table
+    # already retains the real load position. Do not turn a schema omission
+    # into apparent movement when comparing the same cached check.
+    stops={}
+    if (previous/'first-stop-functions.csv').is_file():
+        with (previous/'first-stop-functions.csv').open() as stream:
+            stops={row['function']:row for row in csv.DictReader(stream)}
     old={}
     for part in sorted(previous.glob('functions-*.csv')):
         with part.open() as stream:
             for row in csv.DictReader(stream):
                 if row['module']!='kernel/sched':continue
+                load_instruction=row.get('load_instruction','')
+                stop=stops.get(row['function'],{})
+                if not load_instruction and stop.get('current_phase')=='load_or_dependency':
+                    load_instruction=stop.get('current_instruction','')
                 old[row['function']]=dict(function=row['function'],
                     compiled=row['compiled']=='True',admitted=row['own_body_admitted']=='True',
                     closure_complete=row['closure_complete']=='True',own_body_verdict=row['own_body_verdict'],
                     verifier_instruction=int(row['instruction']) if row['instruction'] else None,
+                    load_verifier_instruction=int(load_instruction) if load_instruction else None,
                     failed_subprogram=row['failed_subprogram'],normalized_cause=normalize_cause_label(row['cause']))
     new={r['function']:r for r in rows}
     sys.path.insert(0,str(ROOT/'experiments/wk-busybox-open'))
@@ -241,7 +254,7 @@ def publish(args,completed):
         for row in rows:
             cause='admitted' if row['admitted'] else row['normalized_cause']
             fix,owner,obligation=mechanism(cause) if cause!='admitted' else ('','','')
-            functions.append(dict(module=module,function=row['function'],compiled=row['compiled'],own_body_admitted=row['admitted'],closure_complete=row['closure_complete'],own_body_verdict=row.get('own_body_verdict'),cause=cause,instruction=row.get('verifier_instruction'),failed_subprogram=row.get('failed_subprogram'),observed_load_class=row.get('load_verifier_class') or row.get('verifier_class'),mechanism=fix,owner=owner,remaining_obligation=obligation))
+            functions.append(dict(module=module,function=row['function'],compiled=row['compiled'],own_body_admitted=row['admitted'],closure_complete=row['closure_complete'],own_body_verdict=row.get('own_body_verdict'),cause=cause,instruction=row.get('verifier_instruction'),load_instruction=row.get('load_verifier_instruction'),failed_subprogram=row.get('failed_subprogram'),observed_load_class=row.get('load_verifier_class') or row.get('verifier_class'),mechanism=fix,owner=owner,remaining_obligation=obligation))
             causes[cause]+=1
         for mandatory in ['dependency not compiled','assembly: inline asm','codegen: unimplemented opcode']:
             causes.setdefault(mandatory,0)

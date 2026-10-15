@@ -85,3 +85,6 @@ independent_cache_bytes_2218Z,192365297664
 independent_cache_headroom_bytes_2218Z,7634702336
 independent_cache_rc_2218Z,0
 collector_released_bytes_2218Z,1567272960
+independent_du_initial_rc_2251Z,1
+collector_tracked_bytes_2251Z,189979623424
+collector_released_bytes_2251Z,3651690496

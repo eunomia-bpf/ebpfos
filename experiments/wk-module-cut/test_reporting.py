@@ -30,6 +30,41 @@ def baseline_rows(source=BASE):
 
 
 class ModuleDelta(unittest.TestCase):
+    def test_published_caller_position_survives_old_compact_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);before=root/'before';after=root/'after'
+            before.mkdir();after.mkdir()
+            fields=['module','function','compiled','own_body_admitted','closure_complete',
+                    'own_body_verdict','cause','instruction','failed_subprogram']
+            with (before/'functions-01.csv').open('w') as stream:
+                writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
+                writer.writerow(dict(module='kernel/sched',function='caller_blocked',compiled=True,
+                    own_body_admitted=False,closure_complete=False,own_body_verdict='not_checked',
+                    cause='btf_prototype: Caller passes invalid args into func##',instruction='',
+                    failed_subprogram=''))
+            (before/'first-stop-functions.csv').write_text(
+                'function,current_phase,current_instruction\ncaller_blocked,load_or_dependency,2\n')
+            current=dict(function='caller_blocked',compiled=True,admitted=False,closure_complete=False,
+                own_body_verdict='not_checked',normalized_cause='btf_prototype: Caller passes invalid args into func##',
+                verifier_instruction=None,load_verifier_instruction=2,failed_subprogram='')
+            self.assertEqual(module.publish_delta(before,[current],after),{'unchanged first stop':1})
+            with (after/'first-stop-functions.csv').open() as stream:
+                pair=next(csv.DictReader(stream))
+            self.assertEqual((pair['previous_instruction'],pair['current_instruction']),('2','2'))
+            # A genuinely different saved caller position stays visible.
+            current['load_verifier_instruction']=3
+            self.assertEqual(module.publish_delta(before,[current],after),
+                {'position changed; direction unestablished':1})
+            # Future compact tables retain the load position directly and
+            # take precedence over the historical table's older value.
+            compact=before/'functions-01.csv'
+            with compact.open() as stream:row=next(csv.DictReader(stream))
+            row['load_instruction']='4'
+            with compact.open('w') as stream:
+                writer=csv.DictWriter(stream,fieldnames=list(row));writer.writeheader();writer.writerow(row)
+            current['load_verifier_instruction']=4
+            self.assertEqual(module.publish_delta(before,[current],after),{'unchanged first stop':1})
+
     def test_generated_trace_stubs_dispatch_and_formatters_are_not_logic_gains(self):
         generated = ['__probestub_sched_switch', '__traceiter_sched_switch',
                      'perf_trace_sched_switch', 'trace_event_raw_event_sched_switch',

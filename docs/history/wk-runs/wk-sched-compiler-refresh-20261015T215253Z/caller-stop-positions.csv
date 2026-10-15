@@ -1,0 +1,47 @@
+function,previous_compact_position,previous_published_position,current_position,before_movement,corrected_movement,cause
+__cond_resched_rwlock_read,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+__cond_resched_rwlock_write,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+__traceiter_ipi_send_cpu,,11,11,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_ipi_send_cpumask,,11,11,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_sched_kthread_work_execute_end,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__traceiter_sched_overutilized_tp,,8,8,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+__traceiter_sched_process_wait,,5,5,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+__wake_up,,10,10,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_common,,13,13,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_common_lock,,13,13,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked_key,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_locked_sync_key,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_on_current_cpu,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+__wake_up_sync_key,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+can_migrate_task,,4,4,position changed; direction unestablished,unchanged first stop,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+cpupri_find_fitness,,8,8,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+destroy_sched_domain,,2,2,position changed; direction unestablished,unchanged first stop,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_"
+dl_server_init,,10,10,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+find_lock_later_rq,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+find_lock_lowest_rq,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+free_asym_cap_entry,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+sched_idle_set_state,,3,3,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+sd_degenerate,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+select_task_rq_dl,,8,8,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+select_task_rq_rt,,8,8,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## fixed memory cannot erase typed write authority
+sugov_irq_work,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+sugov_tunables_free,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: Caller passes invalid args into func## ('<symbol>')
+task_call_func,,6,6,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_ipi_send_cpu,,10,10,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_ipi_send_cpumask,,9,9,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_stop,,4,4,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_stop_ret,,5,5,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_work_execute_end,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_work_execute_start,,5,5,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_kthread_work_queue_work,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_migrate_task,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_pi_setprio,,6,6,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_prepare_exec,,4,4,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_exec,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_exit,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_fork,,4,4,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_process_template,,4,4,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_stat_runtime,,7,7,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_wake_idle_without_ipi,,5,5,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+trace_event_raw_event_sched_wakeup_template,,4,4,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
+wake_up_var,,2,2,position changed; direction unestablished,unchanged first stop,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#
