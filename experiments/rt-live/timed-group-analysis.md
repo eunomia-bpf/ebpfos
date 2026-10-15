@@ -162,3 +162,5 @@ covering every text store, simultaneous NMI publication or all-task old-frame
 drain. Published graphs remain resident, and physical retirement is open.
 Rollback restores bindings, not completed scheduling effects. Layouts stay
 unchanged; both compiled versions are copies of the same object.
+
+Cleanup (2026-10-15): removed one cited, pushed raw run and 28 inactive build outputs/intermediates (598654976 allocated bytes); retained one active RT input tree, including the native aggregate consumed by P's image archive; [exact paths](timed-group-data/cleanup.csv).
