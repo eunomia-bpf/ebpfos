@@ -1,0 +1,8 @@
+path,sha256
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-context/image/arch/x86/boot/bzImage,0f682802abb43148f2c4985c558b5670ad5d4bef002b8860f415f1b31ee833a2
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-context/image/vmlinux,9e943dc01729f4f3dafa713cad856b22dc6418501dda9bc855a8e3afc0270941
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-context/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-context/image/kernel/ebpfos/native_inline.o,e7707033af5388159d894aba02703dbe1a903c8626e251aef326a2871a73ddad
+/workspaces/repository/experiments/p-asm-files/native-common-catalog-20261015.def,fa0f3fc8a6a151ec552ca74ff5079a635c79690f98ca40c3c75cc0ade8d53eca
+/tmp/p-common-context-20261015/transport,7e348252f5e1cfd68ad06445997d205d68fb6153ba69425136a94cfa7abd6857
+/tmp/p-common-context-20261015/context-kop,1b8a85f61e0d87e26d1d9edfc1c67dc53c0056fdaa63e7500326312340805c89

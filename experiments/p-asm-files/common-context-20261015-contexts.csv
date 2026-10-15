@@ -1,0 +1,11 @@
+arm,context,rc,executed
+before-kop,native_component,-2,0
+before-kop,observer,-1,0
+before-kop,sleepable_native,-22,0
+before-kop,raw_component,-2,0
+before-kop,syscall_component,0,0
+after-kop,native_component,0,0
+after-kop,observer,-1,0
+after-kop,sleepable_native,-22,0
+after-kop,raw_component,-2,0
+after-kop,syscall_component,0,0

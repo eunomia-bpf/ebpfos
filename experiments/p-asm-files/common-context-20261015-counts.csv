@@ -1,0 +1,13 @@
+measure,value,scope
+registered_native_ids,5895,same common boundary
+changed_native_prototype_graphs,0,all5895 prior entries
+changed_native_function_contracts,0,all5895 prior entries
+percpu_bytes,159040,"original layout, complete graph equal"
+transport_controls_passed,12,updated image
+context_controls,5,"native replacement,observer,sleepable,raw,syscall"
+positive_control_loads_advanced,3,257/842 metadata sizes and native context
+prior_positive_control_loads_lost,0,transport/context diagnostics
+original_bodies_newly_admitted,0,not measured; WK/RT own module loading
+compiled_body_executions,0,load only
+joint_switches,0,RT owns switch
+timing_samples,0,no per-call cost measurement

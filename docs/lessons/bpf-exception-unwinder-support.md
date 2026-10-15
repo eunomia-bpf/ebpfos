@@ -38,3 +38,5 @@ observations without changing SC's exception path. Registration and a successful
 status-return diagnostic do not prove production exception support or scheduler
 admission. Raw: results/p-native-common-catalog-20261015/checked-family/ and
 checked-return-family/.
+
+The [common substrate composition/CSVs](../../experiments/p-asm-files/common-context-20261015.md) repeats the ordinary-kfunc UD2 refusal before any instruction is processed. Its corrected load-only control uses the already-supported KOperation sidecar protocol. Only the marked non-sleepable native replacement and original syscall contexts load; observers and sleepable variants still refuse. No UD2 execution or source-body differential is claimed. Raw: results/p-common-context-20261015/.
