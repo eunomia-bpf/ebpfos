@@ -1,0 +1,6 @@
+group,before_sites,before_functions,advanced_sites,advanced_functions,remaining_sites,remaining_functions,admitted,lost
+missing_declared_source_view,20,16,8,8,12,8,unmeasured,0
+unsupported_native_dispatch_abi,13,11,0,0,13,11,unmeasured,0
+declared_type_or_call_abi_conflict,9,7,0,0,9,7,unmeasured,0
+conflicting_whole_declarations,8,4,0,0,8,4,unmeasured,0
+variadic_call,34,1,0,0,34,1,unmeasured,0

@@ -694,3 +694,14 @@ The full selected2,291-function check then validates, with355 controls and1,542
 host differential pairs. Existing matching-image276 call/79 address results and
 all prior prototype/request facts remain unchanged. No KVM/admission is implied.
 Raw: `results/sc-image-call-class-20261015/evidence.tar.gz`.
+
+
+The [complete storage-callback group/CSVs](../../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md)
+contains20 missing-view sites in16 functions. A dbg.declare describes the stored
+object, while dbg.value describes a pointer value; treating them alike loses
+by-value callback fields and local pointer arrays. Clang also uses one DI array
+with several ranges for nested C arrays, and can omit the zero-offset GEP before
+a first array member. Keep exact object sizes, dominating whole declarations,
+zero displacement and every array extent. Eight functions advance;354 controls,
+including27 refusals, pass. All prior selected call/address results survive,
+and actual-image bindings stay276/79. Raw: `results/sc-signature-groups-20261015/`.

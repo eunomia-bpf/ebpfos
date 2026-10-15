@@ -842,3 +842,10 @@ matching committed kernel tools/lib/bpf and tools/include trees to the frozen
 relative layout. Failed preparation stays beside the completed355-control and
 1,542-pair host comparison in results/sc-image-call-class-20261015/; it supplies
 no LLVM transformation, KVM or admission credit.
+
+
+SC storage-callback preparation, 2026-10-15: the tracked native type comparator
+is kernel/ebpfos/checked_dispatch_types.h inside the kernel checkout, not
+include/linux/ebpfos_checked_dispatch_types.h. The rejected archive and corrected
+frozen header readback are retained in `results/sc-signature-groups-20261015/`;
+[analysis/CSVs](../../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md).

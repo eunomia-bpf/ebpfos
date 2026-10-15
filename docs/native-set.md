@@ -1062,3 +1062,13 @@ supplies arbitrary returning kernel calls or typed kernel-symbol addresses.
 All727 previous logical requests remain, with473 dispatch and139 reference
 additions. These are P registration requests, not new native original bodies,
 KOperations, bindings or admissions. Full source/native graph and ABI checks stay.
+
+
+SC complete storage-callback views, 2026-10-15: [group/CSVs](../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md)
+adds eight source sites and one prototype6407 to the existing checked-status L1
+mechanism. [Four per-entry choices](../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015-entries.csv)
+check stock helper semantics first; bpf_loop's index/context callback and
+bpf_tail_call's nonreturning transfer do not match these returning kernel calls.
+[Combined1085/255 requests](../experiments/sc-static-calls/image-storage-call-types-20261015.requests.json)
+preserve all prior entries. No new original native body or KOperation is added;
+P's actual source/native graph checks and registration remain required.

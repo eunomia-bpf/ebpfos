@@ -10,10 +10,17 @@ struct CheckedDebugPointers {
   std::map<DIType *,std::set<unsigned>> nativeShapes;
   struct Declaration {DbgValueInst *debug;int64_t offset;};
   std::map<Value *,SmallVector<Declaration,2>> declarations;
+  std::map<Value *,SmallVector<DbgDeclareInst *,2>> storageDeclarations;
   explicit CheckedDebugPointers(Analysis &source):source(source) {
-    for(auto &f:source.m)for(auto &i:instructions(f))if(auto *debug=dyn_cast<DbgValueInst>(&i)) {
-      Value *base=nullptr;int64_t offset=0;
-      if(location(debug,base,offset))declarations[base].push_back({debug,offset});
+    for(auto &f:source.m)for(auto &i:instructions(f)) {
+      if(auto *debug=dyn_cast<DbgValueInst>(&i)) {
+        Value *base=nullptr;int64_t offset=0;
+        if(location(debug,base,offset))declarations[base].push_back({debug,offset});
+      }
+      if(auto *debug=dyn_cast<DbgDeclareInst>(&i);debug && debug->getNumVariableLocationOps()==1 &&
+         !debug->isKillLocation() && !debug->getExpression()->getNumElements())
+        if(auto *address=debug->getAddress();address && address->getType()->isPointerTy() &&
+           !address->getType()->getPointerAddressSpace())storageDeclarations[address].push_back(debug);
     }
   }
   bool location(DbgValueInst *debug,Value *&base,int64_t &offset) {
@@ -133,38 +140,69 @@ struct CheckedDebugPointers {
     // The leading index advances complete objects of the declared type.
     // Bounds and dereferenceability of its actual value remain obligations
     // of the unchanged source load, not of this signature projection.
-    if(!plain || !size(physical) || plain->getSizeInBits()!=size(physical))return result;
-    std::set<DIType *> cells{p->getBaseType()};bool first=true;
+    if(!plain || !size(physical))return result;
+    using Cell=std::pair<DIType *,unsigned>;
+    std::set<Cell> cells;
+    if(plain->getSizeInBits()==size(physical))cells.insert({p->getBaseType(),0});
+    else {
+      // An array GEP can start at a record's first array member without an
+      // intervening zero-offset GEP. Only a zero leading index keeps that
+      // source subobject; another index would use the wrong record stride.
+      auto *leading=dyn_cast<ConstantInt>(*gep->idx_begin());
+      if(!leading || !leading->isZero())return result;
+      std::set<DIType *> fields;subobjects(p->getBaseType(),0,size(physical),fields);
+      for(auto *field:fields)cells.insert({field,0});
+    }
+    bool first=true;
     for(auto &index:gep->indices()) {
       if(first){first=false;continue;}
-      std::set<DIType *> next;
+      std::set<Cell> next;
       if(auto *record=dyn_cast<StructType>(physical)) {
         auto *constant=dyn_cast<ConstantInt>(index);if(!constant || constant->getValue().getActiveBits()>32)return result;
         unsigned field=constant->getZExtValue();if(field>=record->getNumElements())return result;
         auto *element=record->getElementType(field);uint64_t width=size(element);
-        for(auto *cell:cells)subobjects(cell,layout.getStructLayout(record)->getElementOffsetInBits(field),width,next);
+        for(auto [cell,dimension]:cells)if(!dimension) {
+          std::set<DIType *> fields;
+          subobjects(cell,layout.getStructLayout(record)->getElementOffsetInBits(field),width,fields);
+          for(auto *field:fields)next.insert({field,0});
+        }
         physical=element;
       } else if(auto *array=dyn_cast<ArrayType>(physical)) {
         auto *element=array->getElementType();uint64_t stride=size(element);
         if(!stride || !array->getNumElements())return result;
         auto *constant=dyn_cast<ConstantInt>(index);
         if(constant && (constant->isNegative() || constant->getValue().getActiveBits()>64 || constant->getZExtValue()>=array->getNumElements()))return result;
-        for(auto *cell:cells) {
+        for(auto [cell,dimension]:cells) {
           auto *description=dyn_cast_or_null<DICompositeType>(unqualified(cell));
-          if(!description || description->getTag()!=dwarf::DW_TAG_array_type || description->getElements().size()!=1)continue;
-          auto *range=dyn_cast_or_null<DISubrange>(description->getElements()[0]);
-          auto *count=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+          if(!description || description->getTag()!=dwarf::DW_TAG_array_type ||
+             dimension>=description->getElements().size())continue;
           auto *declared=unqualified(description->getBaseType());
-          if(!count || count->isNegative() || count->getValue().getActiveBits()>64 || count->getZExtValue()!=array->getNumElements() ||
-             !declared || declared->getSizeInBits()!=stride || count->getZExtValue()>UINT64_MAX/stride ||
-             description->getSizeInBits()!=count->getZExtValue()*stride)continue;
-          next.insert(description->getBaseType());
+          uint64_t total=declared ? declared->getSizeInBits() : 0,inner=total,count=0;
+          bool complete=total!=0;
+          // Clang encodes C multidimensional arrays as one DI array with
+          // several ranges. Validate every extent and preserve the remaining
+          // dimension, rather than treating its base element as a whole row.
+          for(unsigned d=description->getElements().size();d-- >0;) {
+            auto *range=dyn_cast_or_null<DISubrange>(description->getElements()[d]);
+            auto *extent=range ? range->getCount().dyn_cast<ConstantInt *>() : nullptr;
+            auto *lower=range ? range->getLowerBound().dyn_cast<ConstantInt *>() : nullptr;
+            if(!extent || extent->isNegative() || extent->getValue().getActiveBits()>64 ||
+               (range->getRawLowerBound() && (!lower || !lower->isZero())) ||
+               range->getRawUpperBound() || range->getRawStride() ||
+               !extent->getZExtValue() || total>UINT64_MAX/extent->getZExtValue()) {complete=false;break;}
+            if(d==dimension){inner=total;count=extent->getZExtValue();}
+            total*=extent->getZExtValue();
+          }
+          if(!complete || total!=description->getSizeInBits() ||
+             count!=array->getNumElements() || inner!=stride)continue;
+          if(dimension+1==description->getElements().size())next.insert({description->getBaseType(),0});
+          else next.insert({description,dimension+1});
         }
         physical=element;
       } else return result;
       cells=std::move(next);if(cells.empty())return result;
     }
-    for(auto *cell:cells)result.insert(addressOf(cell));
+    for(auto [cell,dimension]:cells)if(!dimension)result.insert(addressOf(cell));
     return result;
   }
   // A container declaration can describe an address before/after the SSA
@@ -234,6 +272,26 @@ struct CheckedDebugPointers {
     if(!activeValues.insert(value).second)return result;
     auto leave=make_scope_exit([&]{activeValues.erase(value);});
     if(loads && flow) {
+      // dbg.declare describes storage, unlike dbg.value's pointer value.
+      // A complete by-value formal/local allocation supplies its actual C
+      // object type even when LLVM merged its physical record spelling.
+      // Keep this solely in signature projections: no receiver capability,
+      // bounds, trust or write permission follows from a debug declaration.
+      auto storage=storageDeclarations.find(value);
+      if(storage!=storageDeclarations.end())for(auto *debug:storage->second) {
+        Type *physical=nullptr;
+        if(auto *argument=dyn_cast<Argument>(value);argument && argument->getParent()==debug->getFunction())
+          physical=argument->getParamByValType();
+        if(auto *allocation=dyn_cast<AllocaInst>(value))
+          if(auto *count=dyn_cast<ConstantInt>(allocation->getArraySize());count && count->isOne())
+            physical=allocation->getAllocatedType();
+        auto *type=debug->getVariable()->getType();auto *plain=unqualified(type);
+        if(!physical || !physical->isSized() || !plain || debug->getExpression()->getNumElements())continue;
+        auto bits=source.m.getDataLayout().getTypeAllocSizeInBits(physical);
+        Analysis::SourceView view{value,0,0,{debug}};
+        if(!bits.isScalable() && bits.getFixedValue()==plain->getSizeInBits() && source.viewApplies(view,use))
+          result.insert(addressOf(type));
+      }
       if(auto *global=dyn_cast<GlobalVariable>(value)) {
         SmallVector<DIGlobalVariableExpression *,2> descriptions;global->getDebugInfo(descriptions);
         for(auto *description:descriptions) {

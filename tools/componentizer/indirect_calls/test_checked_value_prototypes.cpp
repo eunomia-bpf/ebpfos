@@ -16,7 +16,8 @@ int main(int argc,char **argv) {
   bool requireFragment=argc==6 && StringRef(argv[5])=="require-fragment";
   bool requireSymbol=argc==6 && StringRef(argv[5])=="require-symbol";
   bool requireAlternatives=argc==6 && StringRef(argv[5])=="require-alternatives";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives)return 2;
+  bool requireStorage=argc==6 && StringRef(argv[5])=="require-storage";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine && !requireFragment && !requireSymbol && !requireAlternatives && !requireStorage)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -53,6 +54,7 @@ int main(int argc,char **argv) {
   unsigned fragmentGroups=0,invalidFragments=0,fragmentConflicts=0;
   unsigned symbolGroups=0,symbolRefusals=0,lazyPreserved=0;
   unsigned alternativeGroups=0,independentABIConflicts=0,alternativeConflicts=0;
+  unsigned storageGroups=0,storageRefusals=0,arraySubobjectGroups=0,multidimensionalGroups=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -67,6 +69,73 @@ int main(int argc,char **argv) {
     for(auto &arg:f->args())require(before[arg.getArgNo()]==source.objectType(&arg));
     require(!source.sourceCallPrototype(call,0));
     auto row=source.site(call);row["prototype"]=proto;rows.push_back(std::move(row));
+    if(requireStorage) {
+      stage="complete declared storage";
+      SmallVector<DbgDeclareInst *,2> declarations;
+      for(auto &i:instructions(f))if(auto *debug=dyn_cast<DbgDeclareInst>(&i))
+        if(debug->getNumVariableLocationOps()==1 && !debug->getExpression()->getNumElements()) {
+          auto *argument=dyn_cast_or_null<Argument>(debug->getAddress());
+          if((argument && argument->hasByValAttr()) || isa_and_nonnull<AllocaInst>(debug->getAddress()))
+            declarations.push_back(debug);
+        }
+      if(!declarations.empty()) {
+        ++storageGroups;
+        for(auto *debug:declarations) {
+          auto *expression=debug->getExpression();auto *next=debug->getNextNode();
+          debug->setExpression(DIExpression::get(c,{dwarf::DW_OP_LLVM_fragment,0,32}));
+          {CheckedPrototypeValues partial(source);require(!partial.get(call));++storageRefusals;}
+          debug->setExpression(expression);debug->moveAfter(call);
+          {CheckedPrototypeValues late(source);require(!late.get(call));++storageRefusals;}
+          debug->moveBefore(next);
+          auto *address=debug->getAddress();
+          if(auto *argument=dyn_cast<Argument>(address)) {
+            auto attributes=f->getAttributes();auto *physical=argument->getParamByValType();
+            f->removeParamAttr(argument->getArgNo(),Attribute::ByVal);
+            {CheckedPrototypeValues unbacked(source);require(!unbacked.get(call));++storageRefusals;}
+            f->setAttributes(attributes);
+            f->addParamAttr(argument->getArgNo(),Attribute::getWithByValType(c,
+              ArrayType::get(Type::getInt8Ty(c),module->getDataLayout().getTypeAllocSize(physical).getFixedValue()+1)));
+            {CheckedPrototypeValues wrongSize(source);require(!wrongSize.get(call));++storageRefusals;}
+            f->setAttributes(attributes);
+          } else {
+            auto *allocation=cast<AllocaInst>(address);auto *physical=allocation->getAllocatedType();
+            allocation->setAllocatedType(ArrayType::get(Type::getInt8Ty(c),
+              module->getDataLayout().getTypeAllocSize(physical).getFixedValue()+1));
+            {CheckedPrototypeValues wrongSize(source);require(!wrongSize.get(call));++storageRefusals;}
+            allocation->setAllocatedType(physical);
+          }
+          auto *location=debug->getRawLocation();debug->setRawLocation(ValueAsMetadata::get(PoisonValue::get(address->getType())));
+          {CheckedPrototypeValues killed(source);require(!killed.get(call));++storageRefusals;}
+          debug->setRawLocation(location);
+        }
+      } else {
+        stage="complete array subobject";
+        auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCastsAndAliases());
+        auto *gep=load ? dyn_cast<GetElementPtrInst>(load->getPointerOperand()) : nullptr;
+        require(gep && gep->getNumIndices()>=2 && !gep->hasAllConstantIndices());
+        auto *physical=dyn_cast<ArrayType>(gep->getSourceElementType());require(physical);
+        if(auto *row=dyn_cast<ArrayType>(physical->getElementType())) {
+          ++multidimensionalGroups;
+          // Same total storage, different row dimensions must not match.
+          auto *changed=ArrayType::get(ArrayType::get(row->getElementType(),
+            physical->getNumElements()*row->getNumElements()),1);
+          gep->setSourceElementType(changed);
+          {CheckedPrototypeValues dimensions(source);require(!dimensions.get(call));++storageRefusals;}
+          gep->setSourceElementType(physical);
+        } else {
+          ++arraySubobjectGroups;
+          auto *leading=gep->getOperand(1);require(isa<ConstantInt>(leading) && cast<ConstantInt>(leading)->isZero());
+          gep->setOperand(1,ConstantInt::get(leading->getType(),1));
+          {CheckedPrototypeValues displaced(source);require(!displaced.get(call));++storageRefusals;}
+          gep->setOperand(1,leading);
+        }
+        auto *index=gep->getOperand(gep->getNumOperands()-1);
+        gep->setOperand(gep->getNumOperands()-1,ConstantInt::getSigned(cast<IntegerType>(index->getType()),-1));
+        {CheckedPrototypeValues outside(source);require(!outside.get(call));++storageRefusals;}
+        gep->setOperand(gep->getNumOperands()-1,index);
+      }
+      require(values.get(call)==proto);
+    }
     if(requireAlternatives) {
       stage="call ABI constrains field alternatives";unsigned incompatible=0;
       for(auto *type:values.debugPointers.get(call->getCalledOperand(),call,0,false,true))
@@ -496,6 +565,8 @@ int main(int argc,char **argv) {
     {"same_abi_field_alternatives_refused",alternativeConflicts},
     {"global_fragment_groups",fragmentGroups},{"invalid_global_fragments_refused",invalidFragments},
     {"conflicting_global_fragments_refused",fragmentConflicts},
+    {"declared_storage_groups",storageGroups},{"array_subobject_groups",arraySubobjectGroups},
+    {"multidimensional_groups",multidimensionalGroups},{"storage_refusals",storageRefusals},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));
