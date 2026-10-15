@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[2]
 MODULES=[('sched','kernel/sched'),('vfs','fs/*.c')]
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
 from publication import submit
+from module_readiness import table_parts
 
 
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
@@ -34,6 +35,10 @@ def mechanism(cause):
         return 'checked indirect dispatch','SC','check actual callback/ops target BTF and native C ABI at the open boundary; preserve source receiver types'
     if any(s in lower for s in ['or_null','non-null','nonnull','possibly null','null-check']):
         return 'NULL checks','V','preserve source guards and nullable transport; require an explicit checked failure path at an unproved dereference'
+    if lower.startswith('dependency not compiled'):
+        return 'callee repair (see blocking-callees.csv)','P / U / V / SC','compile the real internal callee and satisfy its own class mechanism; no placeholders'
+    if 'unavailable checked binding' in lower:
+        return 'checked native boundary / ABI adapters','P / SC','provide the original native body, prototype and lifetime contract before using it at the cut'
     if any(s in lower for s in ['abi','prototype','native binding','native-boundary','argument register','stack arguments']):
         if 'write authority' not in lower:
             return 'ABI adapters','P / V','match the actual native prototype and retained source arguments; preserve contracts'
@@ -117,7 +122,7 @@ def publish(args,completed):
             verdicts=Counter(row.get('own_body_verdict','not_checked') for row in rows if ('admitted' if row['admitted'] else row['normalized_cause'])==cause)
             groups.append(dict(module=module,cause=cause,functions=count,verdict_scope=json.dumps(dict(verdicts),sort_keys=True),mechanism=fix,owner=owner,remaining_obligation=obligation))
     table(out/'counts.csv',list(counts[0]),counts)
-    if functions:table(out/'functions.csv',list(functions[0]),functions)
+    if functions:table_parts(out,'functions',functions)
     if groups:table(out/'failure-classes.csv',list(groups[0]),groups)
     table(out/'blocking-callees.csv',list(blockers[0]) if blockers else ['module','callee','functions_blocked','compiled','cause','mechanism','owner'],blockers)
     table(out/'module-cut-audit.csv',list(cut_audits[0]) if cut_audits else ['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
@@ -127,7 +132,7 @@ def publish(args,completed):
         'Target: **the entire scheduler (`kernel/sched`)**. VFS core is the optional next arm. The comparison keeps every original function in each selected module as eBPF and prohibits original outside functions, outside-source specializations and unattributed generated bodies from becoming BPF support. Outside calls must cross the actual registered native boundary. Real compiled internal callee bodies are global subprograms; an unavailable internal body remains a dependency refusal. No placeholders or native-body admission credit.','',
         '| Module | Original functions | Compiled | Own body admitted | Internal closure | KVM loads |','|---|---:|---:|---:|---:|---:|']
     for row in counts:lines.append('| '+ ' | '.join(str(row[k]) for k in ['module','functions','compiled','own_body_admitted','closure_complete','loads'])+' |')
-    lines += ['', '[Every function](functions.csv), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv), [strict-cut readback](module-cut-audit.csv) and [overlapping dependency ranking](blocking-callees.csv) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
+    lines += ['', '[Every function](functions-01.csv) (continued in the numbered CSV parts), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv), [strict-cut readback](module-cut-audit.csv) and [overlapping dependency ranking](blocking-callees.csv) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
         f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. The registration-only extension booted in real KVM: **{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**. Existing native flags and contracts are retained. Four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
         f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. Bootstrap: `registry.json.gz` / `registry.serial.log.gz`; real native-body selection: `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent.", '',
         'Status: '+ ('all requested subsystem cuts completed; scheduler remains the operator target.' if len(completed)==len(MODULES) else 'partial scoped experiment; remaining subsystem verdicts are pending.')]
