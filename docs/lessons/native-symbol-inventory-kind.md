@@ -36,3 +36,11 @@ The [current-checker export integration/CSV](../../experiments/v-verifier/NATIVE
 The [native scalar-tail repair/CSV](../../experiments/v-verifier/NATIVE-REGISTER-PACKETS-20261014.md) catches a new incomplete binding: generated native wrappers have five LLVM arguments, but absent retained debug parameters encode zero-argument BTF prototypes. The importer rejects them before execution. Explicit retained parameter nodes and optimized subprogram flags restore the actual prototype; all1,563 original graphs stay unchanged. The complete27-root check recovers12 compilations and one scoped syscall body/full load;4,096 separate-native result/store records match through the registered C wrapper. Raw: `results/v-native-register-packets-20261014/`.
 
 The [reordered native arguments/CSV](../../experiments/v-verifier/NATIVE-PERMUTED-PACKETS-20261014.md) expose a source-name collision: creating an `entry` basic block renames a same-named LLVM argument to `entry1`, and deriving debug names from that argument changes its BTF parameter identity. Use the retained source variable name instead; the importer keeps its exact name/type check. The initial `simple_offset_add` refusal and final unchanged source-body comparison are retained under `results/v-native-permuted-packets-20261014/`.
+
+The [October 15 dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+corrects an initial claim that stock lacks a named-address helper. The
+configured `bpf_kallsyms_lookup_name` exists, but returns `-EPERM` from current
+credentials or `-ENOENT` and selects by name, rather than identifying the
+particular linked C definition. Those semantics differ from a constant source
+function reference. The raw `helper-audit-correction.json.gz` retains the
+actual helper body/prototype; no new execution or admission is claimed.

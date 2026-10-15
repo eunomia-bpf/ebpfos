@@ -29,3 +29,9 @@ commands, failures, generated entries and all host observations). Canonical
 IR/BTF are borrowed in place: `d391012a6ba4` / `2148e80a7b61`, LLVM 18.1.3,
 pahole 1.25. The kernel objects compile with the recorded GCC/configuration;
 no verifier code, budget or KOperation changes.
+
+The stock-helper comparison was corrected after the initial commit:
+`bpf_kallsyms_lookup_name` exists, but its current-credential failures and
+name lookup differ from an exact linked C function reference. No compiler
+change or new execution follows. Source excerpts are retained in
+`results/sc-checked-dispatch-20261015/helper-audit-correction.json.gz`.

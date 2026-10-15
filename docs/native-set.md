@@ -805,13 +805,17 @@ addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/
 | `__ebpfos_checked_p200` | Same mechanism; typed iterator-call prototype |
 | `__ebpfos_checked_p823` | Same mechanism; void callback prototype |
 | `__ebpfos_checked_p1659` | Same mechanism; integer callback prototype |
-| `__ebpfos_function_ref_autoremove_wake_function` | Typed original symbol reference; no stock named-function-address helper |
-| `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; emit in the original native module to retain private symbols |
-| `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism |
+| `__ebpfos_function_ref_autoremove_wake_function` | Typed linked symbol reference; stock lookup has credential/error semantics |
+| `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; name lookup cannot identify a private definition in general |
+| `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism; independent of current task credentials |
 
 Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
 program without returning; `bpf_get_func_ip` reports the current attachment's
-function. None implements these calls or named symbol references. Their
-configured definitions/comments were checked in `kernel/include/uapi/linux/bpf.h`.
+function. Stock `bpf_kallsyms_lookup_name` does perform name lookup, but can
+return `-EPERM` from current credentials and `-ENOENT`, and does not identify
+a particular private definition. It is not equivalent to an infallible linked
+C function reference in every task/context. The configured definitions in
+`kernel/include/uapi/linux/bpf.h` and `kernel/kernel/bpf/syscall.c` supply these
+return/error distinctions; no exact stock interface replaces these entries.
 P supplies the real image/registration and published eBPF ABI entries; WK
 supplies class disappearance and closure counts. The full class is not yet removed.

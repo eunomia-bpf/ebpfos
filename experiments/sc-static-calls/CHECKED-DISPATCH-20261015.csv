@@ -120,3 +120,5 @@ failure,missing-frozen-libbpf-headers,,1,,,,,,retained,final/build-controls.stde
 failure,retired-WK-prepared-input,,2,,,,,,retained tool exit; canonical retry succeeds,.build/wk-busybox-open-scope-20261015T003254Z/assembly.bc absent; scope.log empty
 kernel_object,guard and native-set effect check,,,,,,,,GCC build passes; not executed,kernel-guard-final.log; kernel-native-set-final.log
 missing_registration,all canonical-seven,,,,,0,0,0,all original calls/references retained with empty definition,
+helper_audit,stock lookup,,bpf_kallsyms_lookup_name,,,0,0,0,not equivalent to exact linked symbol,Current-credential EPERM; ENOENT; return-status/out-value ABI; name does not identify a particular private definition
+helper_audit,correction source,,kernel/kernel/bpf/syscall.c,,,0,0,0,source read only; no new execution,BPF_CALL_4 definition and syscall_prog_func_proto
