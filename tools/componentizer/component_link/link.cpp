@@ -26,6 +26,7 @@
 #include "scopes.h"
 #include "subprograms.h"
 #include "unit_types.h"
+#include "import_abi.h"
 #include "code_dependencies.h"
 #include "../linker_data_aliases.h"
 #include "../../ownership/btf_model.h"
@@ -656,6 +657,20 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
                    unit->getDataLayout() != result->getDataLayout())) {
       errs() << "component unit target/layout mismatch: " << symbol << '\n'; return nullptr;
     }
+    // Separately lowered products can retain the same logical source ABI
+    // with a proved zero-word argument. Apply
+    // the ordinary import proof before joining either unit order. Metadata
+    // constants stay source witnesses; no callable body or adapter is added.
+    if (CompiledUnits && result)
+      for (auto iterator=unit->begin(); iterator!=unit->end();) {
+        auto &function=*iterator++;
+        auto *previous=result->getFunction(function.getName());
+        if(!previous || function.hasLocalLinkage() || previous->hasLocalLinkage())continue;
+        if(function.isDeclaration() && !previous->isDeclaration())
+          component_link::compiled_import::adapt(function,*previous);
+        else if(previous->isDeclaration() && !function.isDeclaration())
+          component_link::compiled_import::adapt(*previous,function);
+      }
     for (Function &function : *unit)
       if (result)
         if (auto *previous = result->getFunction(function.getName())) {

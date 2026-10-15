@@ -828,3 +828,6 @@ that failed preparation and build as diagnostic, then locate the method boundary
 and run preparation/build sequentially. The final instrumented reader reproduces
 all32 original match verdicts. Evidence: `results/sc-reference-graphs-20261015/`
 and [class report](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md).
+
+
+The [shared compiled-import proof/CSVs](../../experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) initially failed its standalone build because the moved helper dereferenced Module with only its forward declaration available. Include llvm/IR/Module.h in the shared header itself. The linker also needs the repository's existing kernel/tools/lib and kernel/tools/include roots for libbpf declarations. Frozen final builds and both initial failures remain in `results/sc-compiled-abi-20261015/`.

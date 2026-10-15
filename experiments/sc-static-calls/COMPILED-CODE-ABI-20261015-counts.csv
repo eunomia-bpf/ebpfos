@@ -1,0 +1,11 @@
+scope,metric,value,detail
+reported P/SC regressions,roots,8,"all existing reported roots replayed, no new closure selection"
+reported P/SC regressions,real compiled source units,17,P retained actual compiler products reused
+reported P/SC regressions,removed first-stop function bindings,1,metadata-only __probestub_hrtimer_cancel no longer stops the ordinary unit linker
+reported P/SC regressions,byte-identical paired load objects,7,same frozen driver and LLVM codegen; zero codegen losses
+reported P/SC regressions,remaining actual refusal,1,hrtimer_active: caller scalar-tail packet is not provider typed hrtimer pointer; not relaxed
+reported P/SC regressions,new admissions,unmeasured,no KVM or execution; WK owns admission/closure
+host,ABI controls,24,"both unit orders, ordinary mode unchanged, metadata and runtime escape/source/register contract controls"
+host,prior direct import controls,5,standalone shared proof retains prior behavior
+host,pointee host comparisons,24,"changed same-size fields, recursive pointees and array dimensions refuse"
+host,native helper result pairs,2049,real helper definitions and distinct private namespaces retained; shared mutable state refuses

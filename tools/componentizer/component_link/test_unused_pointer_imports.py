@@ -5,7 +5,7 @@ from pathlib import Path
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--imports',type=Path,required=True);p.add_argument('--previous-imports',type=Path,required=True)
- p.add_argument('--caller',type=Path,required=True);p.add_argument('--provider',type=Path,required=True);p.add_argument('--symbol',default='__x64_sys_rseq');p.add_argument('--metadata-only',action='store_true');p.add_argument('--root');p.add_argument('--record',default='pt_regs');a=p.parse_args();checks=[]
+ p.add_argument('--caller',type=Path,required=True);p.add_argument('--provider',type=Path,required=True);p.add_argument('--symbol',default='__x64_sys_rseq');p.add_argument('--metadata-only',action='store_true');p.add_argument('--root');p.add_argument('--linker',type=Path);p.add_argument('--previous-linker',type=Path);p.add_argument('--record',default='pt_regs');a=p.parse_args();checks=[]
  with tempfile.TemporaryDirectory(prefix='unused-import-') as d:
   w=Path(d)
   def invoke(name,tool,caller,provider,accept):
@@ -55,6 +55,31 @@ def main():
    invoke('source-layout-mismatch',a.imports,a.caller,assemble('layout',layout),False)
    changed,count=re.subn(r'(define[^\n]*@'+re.escape(symbol)+r'\()i64 ',r'\g<1>i64 signext ',provider,count=1);assert count==1
    invoke('register-contract-mismatch',a.imports,a.caller,assemble('register',changed),False)
+   byref,count=re.subn(r'(declare[^\n]*@'+re.escape(symbol)+r'\()ptr ',r'\g<1>ptr byref(i64) ',caller,count=1);assert count==1
+   byref_input=assemble('byref',byref)
+   invoke('byref-register-contract-mismatch',a.imports,byref_input,a.provider,False)
+   if a.linker:
+    assert a.root
+    def link(label,tool,left,right,target,accept,compiled=True):
+     directory=w/label;directory.mkdir();(directory/'members').write_text(a.root+'\n'+target+'\n')
+     (directory/'units.tsv').write_text('function\tunit\n'+a.root+'\t'+str(left.resolve())+'\n'+target+'\t'+str(right.resolve())+'\n')
+     argv=[str(tool.resolve()),'--units',str(directory/'units.tsv'),'--members',str(directory/'members'),'--out',str(directory/'linked.bc'),'--graph',str(directory/'graph.tsv')]
+     if compiled:argv+=['--compiled-units']
+     run=subprocess.run(argv,capture_output=True,text=True)
+     assert (run.returncode==0)==accept,(label,run.stdout,run.stderr)
+     checks.append(dict(name=label,accepted=run.returncode==0,message=run.stderr.strip() or run.stdout.strip()))
+     return directory/'linked.bc'
+    if a.previous_linker:link('previous-compiled-unit-refusal',a.previous_linker,a.caller,a.provider,symbol,False)
+    linked=link('compiled-unit-provider-first',a.linker,a.caller,a.provider,symbol,True)
+    subprocess.run(['llvm-diff-18',str(a.caller),str(linked),a.root],check=True,capture_output=True)
+    link('ordinary-source-mode-unchanged',a.linker,a.caller,a.provider,symbol,False,compiled=False)
+    renamed='zz_'+symbol
+    link('compiled-unit-caller-first',a.linker,assemble('reverse-caller',caller.replace('@'+symbol,'@'+renamed)),assemble('reverse-provider',provider.replace('@'+symbol,'@'+renamed)),renamed,True)
+    link('compiled-unit-runtime-escape',a.linker,assemble('linked-escape',caller+'\n@escaped_import = global ptr @'+symbol+'\n'),a.provider,symbol,False)
+    link('compiled-unit-source-layout-mismatch',a.linker,a.caller,assemble('linked-layout',layout),symbol,False)
+    link('compiled-unit-observed-provider',a.linker,a.caller,assemble('linked-observed',observed),symbol,False)
+    link('compiled-unit-register-mismatch',a.linker,a.caller,assemble('linked-register',changed),symbol,False)
+    link('compiled-unit-byref-mismatch',a.linker,byref_input,a.provider,symbol,False)
    print(json.dumps(dict(checks=checks,controls=len(checks),witness_retained=True,original_body_equal=bool(a.root),admitted=0,kvm=False,failures=0),indent=2));return
   invoke('previous-valid-refusal',a.previous_imports,a.caller,a.provider,False)
   output=invoke('bind-unused-pointer',a.imports,a.caller,a.provider,True)

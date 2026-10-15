@@ -1,0 +1,34 @@
+suite,control,accepted,result,message
+shared_ABI,previous-metadata-witness-refusal,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,metadata-witness-retained,1,pass,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+shared_ABI,nested-metadata-only-constant,1,pass,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+shared_ABI,direct-call-and-witness,1,pass,"unused_pointer_import __probestub_hrtimer_cancel calls=1
+compiled_import __probestub_hrtimer_cancel"
+shared_ABI,external-storage,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,private-storage,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,metadata-witness-also-in-storage,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,noncallee-code-use,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,callee-also-passed-as-data,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,musttail-caller,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,operand-bundle-caller,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,provider-observes-word,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+shared_ABI,source-layout-mismatch,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=0
+shared_ABI,register-contract-mismatch,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+shared_ABI,byref-register-contract-mismatch,0,pass,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+shared_ABI,previous-compiled-unit-refusal,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+shared_ABI,compiled-unit-provider-first,1,pass,unused_pointer_import __probestub_hrtimer_cancel calls=0
+shared_ABI,ordinary-source-mode-unchanged,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+shared_ABI,compiled-unit-caller-first,1,pass,unused_pointer_import zz___probestub_hrtimer_cancel calls=0
+shared_ABI,compiled-unit-runtime-escape,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+shared_ABI,compiled-unit-source-layout-mismatch,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+shared_ABI,compiled-unit-observed-provider,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+shared_ABI,compiled-unit-register-mismatch,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+shared_ABI,compiled-unit-byref-mismatch,0,pass,component unit ABI mismatch: __probestub_hrtimer_cancel
+prior_direct,previous-valid-refusal,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior_direct,bind-unused-pointer,1,pass,"unused_pointer_import __x64_sys_rseq calls=1
+compiled_import __x64_sys_rseq"
+prior_direct,provider-observes-value,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior_direct,import-address-escapes,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=1
+prior_direct,source-layout-mismatch,0,pass,incompatible logical source prototype: __x64_sys_rseq physical=0 discarded=0 registers=1 complete=1 source=0
