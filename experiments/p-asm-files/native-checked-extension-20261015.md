@@ -31,3 +31,5 @@ Raw: `results/p-checked-class-20261015/`. Both earlier diagnostic images changed
 only complete old forwards; the readback audit checks all other known fields,
 qualifiers and tags. WK's8 existing regressions remain U/V source/global
 contract failures; none is credited as recovered here.
+
+Retired published raw and two diagnostic images/intermediates: 882401280 allocated bytes; keep image-03 and active native metadata, two P build roots ([CSV](native-checked-extension-20261015-retirement.csv)).

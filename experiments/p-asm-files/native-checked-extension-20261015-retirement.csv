@@ -1,0 +1,10 @@
+path,files,allocated_bytes,analysis_commit,reason
+results/p-checked-class-20261015,332,20815872,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/image,48,429514752,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/image-02,48,429629440,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/native.a,1,8192,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/native-02.a,1,8192,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/capture.def,1,614400,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/capture-02.def,1,614400,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/compiler.def,1,598016,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
+.build/p-native-binding-bulk-20261014/checked-class/compiler-02.def,1,598016,ddef2087dda5ea94b4b3f83d966d4b9f0ed551a1,published raw or superseded diagnostic; active image-03 retained
