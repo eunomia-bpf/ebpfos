@@ -117,5 +117,6 @@ before/after objects, compiler/control logs, the pointer-overlay counterexample,
 three fixture guests, three invalid caller triplets, native module/executor,
 and complete frozen compiler sources/tools. Canonical IR/BTF/images are read
 in place. The sole U build is under 150 MiB; checked phase intermediates are
-compressed as they finish. It is archived and removed after analysis/CSV push;
-raw output remains. Every committed CSV is below 1 MB.
+compressed as they finish. After evidence commit `5dc6a6c50` was pushed, its archived build was removed,
+freeing 120,840,227 file bytes ([retirement receipt](retirement.csv)). Raw output
+remains. Every committed CSV is below 1 MB.
