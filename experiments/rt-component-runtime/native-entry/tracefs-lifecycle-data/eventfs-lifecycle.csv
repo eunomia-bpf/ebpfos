@@ -1,0 +1,17 @@
+trial,retained_directory,retained_file,deleted_child_errno,deleted_path_errno,recreated_directory,old_directory_errno,new_enable,removed_again_errno,implementation
+0,1,1,2,2,1,2,1,2,native
+1,1,1,2,2,1,2,1,2,native
+2,1,1,2,2,1,2,1,2,native
+3,1,1,2,2,1,2,1,2,native
+4,1,1,2,2,1,2,1,2,native
+5,1,1,2,2,1,2,1,2,native
+6,1,1,2,2,1,2,1,2,native
+7,1,1,2,2,1,2,1,2,native
+0,1,1,2,2,1,2,1,2,compiled
+1,1,1,2,2,1,2,1,2,compiled
+2,1,1,2,2,1,2,1,2,compiled
+3,1,1,2,2,1,2,1,2,compiled
+4,1,1,2,2,1,2,1,2,compiled
+5,1,1,2,2,1,2,1,2,compiled
+6,1,1,2,2,1,2,1,2,compiled
+7,1,1,2,2,1,2,1,2,compiled

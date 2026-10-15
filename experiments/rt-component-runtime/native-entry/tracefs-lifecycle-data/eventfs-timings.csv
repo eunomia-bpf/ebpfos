@@ -1,0 +1,5 @@
+operation,implementation,samples,minimum_ns,median_ns,maximum_ns
+remove_ns,native,8,12790,35380.0,48950
+recreate_ns,native,8,67990,99365.0,103040
+remove_ns,compiled,8,34970,38195.0,66200
+recreate_ns,compiled,8,90650,104660.0,222210

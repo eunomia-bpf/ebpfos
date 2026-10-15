@@ -1,0 +1,76 @@
+check,passed
+current prior-prior-prior-prior-prior-primary-checks.csv,1
+current prior-prior-prior-checks.csv,1
+current prior-prior-prior-prior-prior-checks.csv,1
+current prior-prior-prior-prior-checks.csv,1
+current prior-checks.csv,1
+current prior-prior-checks.csv,1
+current checks.csv,1
+fresh_preceding prior-prior-prior-prior-prior-primary-checks.csv,1
+fresh_preceding prior-prior-prior-checks.csv,1
+fresh_preceding prior-prior-prior-prior-prior-checks.csv,1
+fresh_preceding prior-prior-prior-prior-checks.csv,1
+fresh_preceding prior-checks.csv,1
+fresh_preceding prior-prior-checks.csv,1
+fresh_preceding checks.csv,1
+native eight actual event lifetimes,1
+"native retained, deleted and recreated objects 0",1
+"native retained, deleted and recreated objects 1",1
+"native retained, deleted and recreated objects 2",1
+"native retained, deleted and recreated objects 3",1
+"native retained, deleted and recreated objects 4",1
+"native retained, deleted and recreated objects 5",1
+"native retained, deleted and recreated objects 6",1
+"native retained, deleted and recreated objects 7",1
+native positive remove_ns,1
+native positive recreate_ns,1
+compiled eight actual event lifetimes,1
+"compiled retained, deleted and recreated objects 0",1
+"compiled retained, deleted and recreated objects 1",1
+"compiled retained, deleted and recreated objects 2",1
+"compiled retained, deleted and recreated objects 3",1
+"compiled retained, deleted and recreated objects 4",1
+"compiled retained, deleted and recreated objects 5",1
+"compiled retained, deleted and recreated objects 6",1
+"compiled retained, deleted and recreated objects 7",1
+compiled positive remove_ns,1
+compiled positive recreate_ns,1
+native Linux lifecycle results match exactly,1
+both compiled versions execute source freed-bit rejection,1
+native actual false callback in lifetime 0,1
+native actual false callback in lifetime 1,1
+native actual false callback in lifetime 2,1
+native actual false callback in lifetime 3,1
+native actual false callback in lifetime 4,1
+native actual false callback in lifetime 5,1
+native actual false callback in lifetime 6,1
+native actual false callback in lifetime 7,1
+compiled actual false callback in lifetime 0,1
+compiled actual false callback in lifetime 1,1
+compiled actual false callback in lifetime 2,1
+compiled actual false callback in lifetime 3,1
+compiled actual false callback in lifetime 4,1
+compiled actual false callback in lifetime 5,1
+compiled actual false callback in lifetime 6,1
+compiled actual false callback in lifetime 7,1
+source.bc unchanged from fresh baseline,1
+secondary-source.bc unchanged from fresh baseline,1
+allocator-source.bc unchanged from fresh baseline,1
+wait-source.bc unchanged from fresh baseline,1
+fault-source.bc unchanged from fresh baseline,1
+sigabi-source.bc unchanged from fresh baseline,1
+tracefs-source.bc unchanged from fresh baseline,1
+fields1.tsv unchanged from fresh baseline,1
+fields2.tsv unchanged from fresh baseline,1
+fields3.tsv unchanged from fresh baseline,1
+fields4.tsv unchanged from fresh baseline,1
+fields5.tsv unchanged from fresh baseline,1
+fields6.tsv unchanged from fresh baseline,1
+fields7.tsv unchanged from fresh baseline,1
+fields8.tsv unchanged from fresh baseline,1
+fields9.tsv unchanged from fresh baseline,1
+fields10.tsv unchanged from fresh baseline,1
+fields11.tsv unchanged from fresh baseline,1
+fields12.tsv unchanged from fresh baseline,1
+fields13.tsv unchanged from fresh baseline,1
+fields14.tsv unchanged from fresh baseline,1

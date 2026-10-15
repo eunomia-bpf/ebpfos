@@ -1,0 +1,3 @@
+run,scope,outcome
+results/rt-tracefs-lifecycle-20261015-01,separate native and compiled four-vCPU KVM guests,first build and both guests pass; 75 step checks plus 422 existing current checks
+results/rt-tracefs-lifecycle-regression-20261015-01,fresh preceding seven-group native and compiled KVM guests,first build and both guests pass; 422 checks
