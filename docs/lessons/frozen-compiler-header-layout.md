@@ -1,5 +1,14 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [scheduler object-order PoC/CSV](../../experiments/v-verifier/SCHEDULER-OBJECT-ORDER-20261015.md)
+also catches a patch that did not reach its nested source snapshot: invoking
+Git from a directory inside the shared checkout did not produce the intended
+independent patched tree. The first paired plugins therefore contained the
+same implementation. Write the exact owned source into the snapshot and
+compare it byte-for-byte before building. Those zero-change diagnostics and
+the corrected isolated comparison remain in
+`results/v-sched-object-order-20261015/checks.tar.gz`; none supplies a KVM gain.
+
 The [native-data caller check/CSVs](../../experiments/p-asm-files/native-data-20261015.md)
 recurs because the old compiler keeps DebugTypes inline while current main has
 extracted its header. Parameterize the new helper on the existing producer;

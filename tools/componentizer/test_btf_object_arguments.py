@@ -105,6 +105,24 @@ def main():
         assert body(before,n)==body(after,n),n
     for n in ('chain','checked','write','required','caller','nested','leaf_read','read_output'):assert body(before,n)==body(after,n),n
     assert 'call i64 @__ebpfos_read_' not in '\n'.join(body(after,'chain'))
+    # The early stage must retain these same checked nominal interfaces before
+    # read outlining hides the original field loads. Writers keep their existing
+    # contracts; ordering supplies no new trust, non-null or store authority.
+    env={**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}
+    early=json.loads(run('early-objects',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+        '-passes=ebpfos-btf-native-object-arguments,verify',a.out/'positive.bc',
+        '-o',a.out/'early.bc'],env))
+    assert early['native_object_arguments']>=6,early
+    run('early-reads',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+        '-passes=ebpfos-btf-read-chains,verify',a.out/'early.bc',
+        '-o',a.out/'early-reads.bc'],env)
+    early_ir=run('early-ir',['llvm-dis-18',a.out/'early-reads.bc','-o','-'])
+    for n in ('chain','checked','caller','nested','leaf_read','read_output'):
+        assert body(before,n)==body(early_ir,n),n
+    for n in ('write','required','follow','stack_reload','user','union_read'):
+        definition=next(line for line in early_ir.splitlines()
+            if line.startswith('define ') and '@'+n+'(' in line)
+        assert 'ebpfos.typed.object' not in definition,n
     second=json.loads(run('repeat',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify',a.out/'positive.typed.bc','-o',a.out/'repeat.bc'],{**os.environ,'EBPFOS_TYPE_BTF':str((a.out/'native.o').resolve())}))
     assert second['typed_object_parameters']==0,second
     assert (a.out/'positive.typed.bc').read_bytes()==(a.out/'repeat.bc').read_bytes()

@@ -2456,6 +2456,9 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
           return descriptions.supported ? type : nullptr;
         });
     debug.finalize();
+    // Establish nominal input obligations before read outlining or callback
+    // storage can erase the source pointer loads that require them.
+    count+=typedObjectParameters(module,types);
     if(verifyModule(module,&errs()))report_fatal_error("invalid native object arguments");
     outs()<<json::Value(json::Object{{"native_object_arguments",count}})<<'\n';
     // Nullable forwarding may also preserve a pointer selection as control
