@@ -1,0 +1,10 @@
+role,path,sha256
+before driver,/workspaces/repository/.build/u-program-storage-20261015/before/driver,0b212754ad77be9949b6f17fb748c6e6e64ddc81a588413a14b9c36502f0a383
+before kernel-globals.so,/workspaces/repository/.build/u-program-storage-20261015/before/kernel-globals.so,fd3fb45d55d5e8011e92482189589ec8e292d0ec0e9049136ee7cb704c53c397
+after driver,/workspaces/repository/.build/u-program-storage-20261015/after/driver,1b0f09f1bae9915569cd0d9726dfd85c5b4bf66b2f35d7c9e1a2a84904c34791
+after kernel-globals.so,/workspaces/repository/.build/u-program-storage-20261015/after/kernel-globals.so,5497a0c15ba43927324d1a49e0d33f466ac53d1b4c5107d471332f586fbcf06a
+bzImage,/workspaces/repository/.build/u-program-storage-20261015/image/arch/x86/boot/bzImage,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d
+vmlinux,/workspaces/repository/.build/u-program-storage-20261015/image/vmlinux,b81f9c58e26f90035151af4f75fb0d5385c3e403e49e8a55709923bb0badf767
+loader,/workspaces/repository/.build/u-program-storage-20261015/tools/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+field-tool,/workspaces/repository/.build/u-program-storage-20261015/tools/field-tool,a712ff7a2acfb1f3ac3beaa752193707a42d5309426c295f5e78baa6504a02b8
+loop-counts.so,/workspaces/repository/.build/u-program-storage-20261015/tools/loop-counts.so,fa523463af00e71adbd0fcd045108292bf74596d0ce24b8a90827daa2b781350

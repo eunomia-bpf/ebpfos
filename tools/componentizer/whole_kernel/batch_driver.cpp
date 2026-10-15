@@ -2,6 +2,7 @@
 // Never executed: a stock-load test entry that makes a compiled global reachable.
 // The verifier checks its body independently using the emitted BTF prototype.
 #include "../btf_image.h"
+#include "../program_storage.h"
 #include "btf_function_names.h"
 #include "trusted_field_inputs.h"
 #include "native_storage_inputs.h"
@@ -531,6 +532,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
       auto *word=builder.getInt64Ty();
       auto *slot=new GlobalVariable(*m,word,false,GlobalValue::InternalLinkage,
           builder.getInt64(0),"__wk_address_"+std::to_string(arg.getArgNo()));
+      ebpfos::describeProgramStorage(*slot);
       slot->setAlignment(Align(8));
       // Keep small measurement inputs addressable even when a required output
       // buffer occupies most of the verifier's constant-offset range. This
@@ -590,6 +592,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
       auto *storage = ArrayType::get(Type::getInt8Ty(c), size);
       auto *global = new GlobalVariable(*m, storage, false, GlobalValue::InternalLinkage,
           ConstantAggregateZero::get(storage), "__wk_arg_" + std::to_string(arg.getArgNo()));
+      ebpfos::describeProgramStorage(*global);
       global->setAlignment(Align(8));
       // Independent diagnostic buffers must not inherit the offset of a
       // preceding large output. Keep each supplied extent in its own map.
@@ -601,6 +604,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
       // unknown scalar without changing the source function or its prototype.
       auto *slot = new GlobalVariable(*m, type, false, GlobalValue::InternalLinkage,
           ConstantInt::get(type, 0), "__wk_scalar_" + std::to_string(arg.getArgNo()));
+      ebpfos::describeProgramStorage(*slot);
       slot->setAlignment(Align(8));
       slot->setSection(".data.wkinputs");
       auto *value = builder.CreateLoad(type, slot);
@@ -635,6 +639,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
     auto *task=taskProducer();
     auto *slot=new GlobalVariable(*m,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
         builder.getInt64(0),"__wk_native_address");
+    ebpfos::describeProgramStorage(*slot);
     slot->setAlignment(Align(8));
     auto *address=builder.CreateLoad(builder.getInt64Ty(),slot);address->setVolatile(true);
     auto *type=FunctionType::get(builder.getInt64Ty(),

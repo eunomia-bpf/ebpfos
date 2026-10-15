@@ -6,6 +6,7 @@
 #include "read_globals.h"
 #include "static_data_identity.h"
 #include "kernel_percpu_storage.h"
+#include "../program_storage.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
@@ -67,7 +68,7 @@ inline llvm::json::Array unboundKernelStorage(llvm::Module &module) {
   json::Array failures;
   for(GlobalVariable &global:module.globals()) {
     if(global.getSection()==".ksyms" || global.getSection()==".maps" ||
-        anonymousKernelConstant(global))continue;
+        anonymousKernelConstant(global) || ebpfos::isProgramStorage(global))continue;
     SmallVector<DIGlobalVariableExpression *,2> source;ebpfos::sourceGlobalDebug(global,source);
     if(!uses.live.contains(&global) && (!uses.opaque || source.empty()))continue;
     failures.push_back(json::Object{{"symbol",global.getName().str()},

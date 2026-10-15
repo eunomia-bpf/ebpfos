@@ -1,0 +1,17 @@
+metric,value
+storage_class_in_WK,32
+generated_caller_subclass,17
+remaining_real_storage_first_stops_not_rerun,15
+advanced,17
+admitted,5
+lost,0
+WK_lost_admissions_in_subclass,6
+WK_lost_admissions_recovered,5
+admitted_controls_preserved,5
+final_PoC_loads,9
+final_group_loads,27
+initial_pre_final_diagnostic_loads,36
+emitted_final_load_objects,27
+unchanged_executable_objects_audited,22
+existing_caller_execution,False
+per_call_cost_measured,False

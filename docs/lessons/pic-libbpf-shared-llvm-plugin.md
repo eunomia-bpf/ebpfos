@@ -117,3 +117,5 @@ The October15 [early native-contract comparison/CSV](../../experiments/v-verifie
 
 
 The October15 [erased-input class](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) repeats R_X86_64_TPOFF32 when linking a shared LLVM plugin against executable-only static libbpf. Linking the existing shared libbpf succeeds; both failed/successful build receipts are archived under results/v-erased-object-inputs-20261015/.
+
+The [generated scheduler caller-storage repair](../../experiments/u-imports/program-storage-20261015/analysis.md) repeats the host packaging error: its initial shared plugins used the executable's non-PIC canonical libbpf archive and failed with `R_X86_64_TPOFF32`. The matched retry uses WK's existing `-l:libbpf.so.1` for both plugin arms. The initial command script and labelled tool-output transcription remain in the raw archive, separately from successful host controls and final KVM loads. This is a prerequisite repair, with no verifier gain attributed to library linkage.
