@@ -1,0 +1,7 @@
+check,passed,count,timed_source_calls
+native_same_input_complete_state_windows,1,72192,810240
+compiled_same_input_complete_state_windows,1,72192,810240
+clean_same_input_complete_state_windows,1,72192,810240
+packet_same_input_complete_state_windows,1,72192,810240
+separate_guest_return_sums_and_logical_states_identical,1,128,0
+paired_alternating_forms_complete_state_windows,1,47376,531720

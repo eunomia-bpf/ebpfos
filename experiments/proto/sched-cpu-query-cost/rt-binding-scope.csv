@@ -1,0 +1,9 @@
+function,admitted,register_abi,entry_status,active_together,first_observed,second_observed
+__x64_sys_sched_get_priority_max,True,compatible,active,True,False,False
+__x64_sys_sched_get_priority_min,True,compatible,active,True,False,False
+cpufreq_this_cpu_can_update,True,needs_register_abi_lowering,needs_register_abi_lowering,False,False,False
+cpus_equal_capacity,True,compatible,active,True,False,False
+group_balance_cpu,True,needs_register_abi_lowering,needs_register_abi_lowering,False,False,False
+pick_task_rt,True,needs_register_abi_lowering,needs_register_abi_lowering,False,False,False
+set_next_task_stop,True,compatible,active,True,True,True
+single_task_running,True,compatible,active,True,False,False

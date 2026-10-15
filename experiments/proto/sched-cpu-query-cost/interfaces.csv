@@ -1,0 +1,9 @@
+function,native_parameters,physical_signature,argument_packet,source_native_calls,source_loops,compiler_null_checks
+cpus_equal_capacity,2,i1 (i32; i32),0,0,0,2
+cpufreq_this_cpu_can_update,1,i1 (ptr),1,0,0,2
+group_balance_cpu,1,i32 (ptr),1,0,0,2
+single_task_running,0,i1 (),0,0,0,1
+__x64_sys_sched_get_priority_max,1,i64 (ptr),0,0,0,1
+__x64_sys_sched_get_priority_min,1,i64 (ptr),0,0,0,1
+pick_task_rt,2,ptr (i64; ptr),1,0,0,2
+set_next_task_stop,3,void (ptr; ptr; i1),0,0,0,1

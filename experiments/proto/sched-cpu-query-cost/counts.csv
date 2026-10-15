@@ -1,0 +1,16 @@
+measure,value
+rt_originals,135
+latest_wk_originals,827
+latest_wk_own_admitted,178
+new_bodies_timed,8
+new_bodies_still_admitted_in_latest_WK,8
+retained_object_historical_union,97
+remaining_untimed,38
+full_objects_checked,20
+KVM_guests,6
+writer_rows_per_object,842
+separate_timing_windows,288768
+paired_timing_windows,47376
+timed_source_calls,3772680
+actual_linux_entries_switched,0
+fixture_sites_bound_together,8

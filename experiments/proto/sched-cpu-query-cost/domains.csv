@@ -1,0 +1,9 @@
+function,cases,inputs,limit,same_object_reused_within_32_call_window
+cpus_equal_capacity,16,all sixteen pairs of actual CPU IDs 0..3,actual CPU capacity globals; no heterogeneous-capacity assertion,1
+cpufreq_this_cpu_can_update,16,16 policy masks and both dvfs flags,real current CPU and real per-CPU cpufreq callback storage,1
+group_balance_cpu,16,one-CPU masks on CPUs 0..3 plus empty mask,native-layout flexible masks; no scheduler installation,1
+single_task_running,16,16 repetitions on actual CPU0 runqueue,real runqueue locked outside complete TSC window; observed nr_running=1 only,1
+__x64_sys_sched_get_priority_max,16,16 policies including normal/FIFO/RR/batch/idle/deadline and invalid,same native pt_regs.di; exact signed error word,1
+__x64_sys_sched_get_priority_min,16,16 policies including normal/FIFO/RR/batch/idle/deadline and invalid,same native pt_regs.di; exact signed error word,1
+pick_task_rt,16,four valid empty queues plus twelve single-task priority queues,empty queue exits before bitmap/list access; nonempty lists valid,1
+set_next_task_stop,16,16 source clock and initial execution-time values; both first flags,source task write checked; repeated calls are idempotent,1
