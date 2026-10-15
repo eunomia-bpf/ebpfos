@@ -1,0 +1,7 @@
+metric,value,detail
+paired original bodies,4,all code bytes and normalized ELF relocations equal
+changed generated callers,4,entry pointer producers differ; root prototype spellings/contracts retained
+terminal source contract probes,5,current inference emits zero trusted formals
+native rq graph-equivalent record pairs,0,two2944-byte52-field records are non-equivalent
+new KVM loads,0,completed WK/U measurements reused; host diagnostic only
+new admissions,0,no repair or speculative admission credit
