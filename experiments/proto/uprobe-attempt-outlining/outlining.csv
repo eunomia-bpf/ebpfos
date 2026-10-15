@@ -1,0 +1,6 @@
+stage,shape,meaning
+parameters,count_address:i64;expected:i32,the parent pointer remains in the caller saved record
+region,clone pure argument DAG and one probe_cas call,wrapping i32 increment and zero extensions;no source loads or stores move
+return,helper returns observed old word:i64;caller truncates to i32,success comparison and failed-observed-zero test stay in caller
+barriers,source memory clobbers remain before and after attempt call,no source memory access crosses the assembly memory clobbers
+proof,global noinline helper with matching two-scalar BTF prototype,checker separately proves helper for arbitrary scalar arguments;private accesses check offsets

@@ -1,0 +1,14 @@
+word,bytes,definition
+0,8,parent object argument;fixture scalar address
+1,8,unused
+2,8,unused
+3,8,unused
+4,8,phase:0 initial;1 retry;2 complete
+5,8,parent pointer result or NULL;sentinel while pending
+6,8,captured parent pointer
+7,8,interior count address:parent+24
+8,8,initial volatile i32 read zero-extended
+9,8,current exchange observed i32 zero-extended
+10,8,retry PHI:initial word8;cut word9 copied here
+11,8,exit PHI:zero on initial/failed zero;expected on success
+12,8,tail copy of exit PHI

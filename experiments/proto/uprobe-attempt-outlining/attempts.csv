@@ -1,0 +1,2 @@
+raw,stage,result
+results/proto-uprobe-attempt-20261015-01,first complete KVM pair,"540 complete native originals;1620 compiled comparisons;all modeled events,full input images and32-word saved records match"

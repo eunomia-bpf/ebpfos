@@ -84,6 +84,8 @@ after a newer image is verified. They are rebuildable from the committed kernel 
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
 
+PX2 completed loop question: [`try_get_uprobe` attempt outlining](../experiments/proto/uprobe-attempt-outlining/README.md), from completed BusyBox worklist `184705Z` (841 overlapping paths, historical `verifier_limit`; absent from latest completed scoped table). The same nonzero failed-exchange cut admits inline/outlined attempts at748/751 processed instructions, unchanged1,000,000 limit;104B state retains parent and interior count pointers. Separate native/BPF KVM matches540 originals/1620 comparisons,76257 events and9288 complete32-word pending snapshots, zero errors. Keep the small attempt inline: slots483→486/JIT2391→2415B. Exact cut, word9→10 copy, resumption and outlining are recorded for U; private live-object/lifetime/context/runtime obligations remain. No product rule, new operation, whole-image run or build tree; no new WK admission established.
+
 ## PX3 prototypes
 
 One hundred and seventeen controls measured and published individually through 2026-10-11. Native code
