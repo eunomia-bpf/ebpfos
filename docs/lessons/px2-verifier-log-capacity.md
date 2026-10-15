@@ -354,3 +354,6 @@ logs retain level two and both independently checked original entries. All
 three executable objects are byte-identical across the retry. Log capacity is
 not an instruction-budget rejection, and reducing verbosity does not change
 the program or relax verification.
+
+
+The October15 [complete-object scheduler timing](../../experiments/proto/sched-linked-body-cost/analysis.md) loads the same135-original object successfully at15,517 processed, but level1 success logs retain only the final function's safe message. That log does not enumerate135 named checks. Final runs use normal level2 logging in16MiB, retaining every named independent check without changing any program, check or work budget. Earlier level1 controls remain raw and receive no named-check extract.

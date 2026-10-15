@@ -1,0 +1,4 @@
+check,passed,count,timed_source_calls
+native_same_input_windows,1,142128,1595160
+compiled_same_input_windows,1,142128,1595160
+all_selected_originals_independently_checked_per_copy,1,135,0

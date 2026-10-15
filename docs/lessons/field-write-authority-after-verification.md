@@ -293,3 +293,6 @@ with 15,517 processed instructions under the unchanged million-instruction
 budget. No declaration or earlier checked prefix substitutes for whole-set
 admission; this load-only success still supplies no native-entry input,
 execution-context, quiescence or differential proof.
+
+
+The October15 [shared scheduler cost fixture](../../experiments/proto/sched-linked-body-cost/analysis.md) initially adds only native diagnostic callers but reapplies global-storage normalization to RT's retained BTF. calc_load_tasks changes from nominal atomic_long_t31945 to underlying record228, so the unchanged842-row authority table correctly refuses its write at2,002 processed. This derivative needs no new exported BTF interface: preserving the original2,599,655 BTF bytes allows the exact complete ELF/table to load normally. Do not repair image/type drift by removing or widening a writer declaration. The failed image/guest and full positive named logs remain under results/proto-sched-linked-body-cost-20261015-01/.
