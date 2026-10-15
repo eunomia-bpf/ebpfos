@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-native-context-subset-20261015-01/work-retained.tar.gz,27,0,90721660,51233315,1fa78b6d22cdc81524e7dee15bdf3a70e87da80ff3d3433293362f42d81c6b00,1,1

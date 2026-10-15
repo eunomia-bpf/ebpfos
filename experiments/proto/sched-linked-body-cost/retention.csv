@@ -1,0 +1,2 @@
+archive,regular_files,symlinks,uncompressed_regular_bytes,compressed_bytes,archive_sha256,readback_passed,scratch_retired
+results/proto-sched-linked-body-cost-20261015-01/work-retained.tar.gz,198,20,1076095504,487933038,acb089156af99b02598f09581d54d10bd7f8ec5ab34b14e73d83960f90dbc73c,1,1

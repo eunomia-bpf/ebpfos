@@ -71,3 +71,6 @@ preserves RT's BTF with`retain_btf.cpp`. Attempts04/07/08 are earlier diagnostic
 input/log/image controls, not the final reported pair. Level1 success logs
 retain only the last function; full level2 logs are required for this named
 independent-check extract. Neither setup repair changes a safety check.
+
+
+Retained artifacts: `results/proto-sched-linked-body-cost-20261015-01/work-retained.tar.gz` preserves 198 regular files and 20 symbolic links. Every regular-file hash and link target was read back before removing only this prototype's scratch directory, after its analysis and CSVs were pushed. [Retention sizes and archive hash](retention.csv). Raw guest logs, object extracts and receipts remain in place; borrowed inputs were not deleted.
