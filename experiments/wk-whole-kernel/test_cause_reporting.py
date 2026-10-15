@@ -28,6 +28,21 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_provider_names_do_not_split_linker_type_mechanisms(self):
+        rows=[]
+        for name in ['update_curr_dl_se','__wake_up_common_lock']:
+            row=dict(compiled=True,verification='link_failure',verifier_class='component_link',
+                     verifier_message='component unit source type mismatch: '+name)
+            rows.append(row)
+            self.assertEqual(cause(row),'component_link: component unit source type mismatch: <symbol>')
+            saved=dict(row,verifier_class='linked_source',
+                       preparation_cause='component_link: component unit source type mismatch: '+name)
+            self.assertEqual(cause(saved),cause(row))
+            self.assertTrue(row['verifier_message'].endswith(name))
+        self.assertEqual(report.normalize_cause_label('component_link: component unit ABI mismatch: cpupri_set'),
+                         'component_link: component unit ABI mismatch: <symbol>')
+        self.assertNotEqual(cause(rows[0]),report.normalize_cause_label('component_link: component unit ABI mismatch: cpupri_set'))
+
     def test_module_cut_refusal_survives_successful_native_pass_log(self):
         for warning in ['', 'native inline helper in caller: refused frame; uses existing lowering\n']:
             row=dict(id=1,function='caller',compiled=False,compiler_stage='native-boundary',

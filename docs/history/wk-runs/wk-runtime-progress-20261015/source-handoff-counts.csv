@@ -1,9 +1,10 @@
 metric,value
-current_own_admitted,208
-current_internal_closures,75
-current_retained_inputs,208
+current_own_admitted,168
+current_internal_closures,82
+current_retained_inputs,168
 current_missing_inputs,0
-archive_bytes,25793419
-latest_RT_executed_intersection,1
+archive_bytes,22180219
+historical_isolated_RT_executed_intersection,1
+latest_shared_RT_observed_intersection,3
 compiler_calls,0
 kvm_calls,0

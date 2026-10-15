@@ -142,6 +142,12 @@ def complete_functions(rows, graph):
     return admitted - bad
 
 
+def normalize_cause_label(value):
+    # Provider names identify examples, not different linker mechanisms.
+    return re.sub(r'^(component_link: component unit (?:source type|ABI) mismatch): .*',
+                  r'\1: <symbol>', value)
+
+
 def cause(row):
     if row.get('native_entry'): return 'native_entry: original native body; kfunc call boundary'
     if not row['compiled'] and row.get('compiler_cause'): return row['compiler_cause']
@@ -156,7 +162,7 @@ def cause(row):
         # Old saved rows retain their old partition until their raw logs
         # are enriched. That also keeps an in-flight old reporter compatible
         # with the independent audit importing this updated module.
-        return row['preparation_cause']
+        return normalize_cause_label(row['preparation_cause'])
     if stage == 'load_entry':
         stage = row.get('load_verifier_class') or stage
         text = row.get('load_verifier_message', text)
@@ -187,7 +193,7 @@ def cause(row):
         semantic_types = {'scalar','mem_or_null','map_value_or_null','map_value','fp','ctx','UNKNOWN'}
         text = re.sub(r"'([^']+)'",lambda match:match[0] if match[1] in semantic_types else "'<symbol>'",text)
         text = text[:90]
-    return stage + (': '+text if text else '')
+    return normalize_cause_label(stage + (': '+text if text else ''))
 
 
 def owner(cause, candidates):

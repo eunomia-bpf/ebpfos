@@ -1,0 +1,72 @@
+function,previous_compiled,compiled,previous_own,own,previous_closed,closed,previous_cause,cause,mechanism,owner
+__bpf_trace_ipi_send_cpu,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_ipi_send_cpumask,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_pelt_cfs_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_pelt_dl_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_pelt_hw_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_pelt_irq_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_pelt_rt_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_pelt_se_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_cpu_capacity_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_dl_replenish_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_dl_server_start_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_dl_server_stop_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_dl_throttle_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_dl_update_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_entry_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_exit_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_kthread_stop,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_kthread_stop_ret,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_kthread_work_execute_end,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_kthread_work_execute_start,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_kthread_work_queue_work,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_migrate_task,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_overutilized_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_pi_setprio,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_prepare_exec,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_process_exec,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_process_exit,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_process_fork,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_process_template,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_process_wait,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_set_need_resched_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_stat_runtime,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_switch,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_update_nr_running_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_util_est_cfs_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_util_est_se_tp,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_wake_idle_without_ipi,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__bpf_trace_sched_wakeup_template,True,True,True,False,False,False,admitted,btf_prototype: Caller passes invalid args into func## ('<symbol>'),ABI adapters,P / V
+__cond_resched_lock,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+__cond_resched_rwlock_read,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+__cond_resched_rwlock_write,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+__init_swait_queue_head,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+__init_waitqueue_head,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+account_user_time,True,True,True,True,False,True,admitted,admitted,,
+avg_vruntime,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+calc_load_fold_active,True,True,True,True,False,True,admitted,admitted,,
+completion_done,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+cputime_adjust,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+dl_server_init,True,True,False,True,False,False,btf_prototype: arg## fixed memory cannot erase typed write authority,admitted,,
+double_rq_lock,True,True,True,True,False,True,admitted,admitted,,
+init_cfs_rq,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+init_dl_rq_bw_ratio,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+init_idle,False,True,False,False,False,False,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,component_link: component unit source type mismatch: <symbol>,ABI adapters / source-call type transport,P / SC
+init_rt_rq,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+local_clock,True,True,False,True,False,False,dependency not compiled,admitted,,
+rq_offline_fair,True,True,False,True,False,True,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,admitted,,
+rq_online_fair,True,True,False,True,False,True,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,admitted,,
+running_clock,True,True,False,True,False,False,dependency not compiled,admitted,,
+sched_clock_idle_sleep_event,True,True,False,True,False,False,dependency not compiled,admitted,,
+sched_clock_idle_wakeup_event,True,True,False,True,False,False,dependency not compiled,admitted,,
+sched_clock_init,True,True,False,True,False,False,dependency not compiled,admitted,,
+sched_clock_tick_stable,True,True,False,True,False,False,dependency not compiled,admitted,,
+sd_degenerate,True,True,False,True,False,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted,,
+set_sched_topology,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+splice_balance_callbacks,True,True,False,True,False,False,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),admitted,,
+sugov_iowait_apply,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+sugov_iowait_boost,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+task_rq_unlock,True,True,False,True,False,False,ownership: # must be referenced or trusted,admitted,,
+task_rq_unlock.4934,True,True,False,True,False,True,ownership: # must be referenced or trusted,admitted,,
+try_wait_for_completion,True,True,True,False,False,False,admitted,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",typed globals / checked argument transport,U / V
+update_rq_avg_idle,True,True,True,True,False,True,admitted,admitted,,

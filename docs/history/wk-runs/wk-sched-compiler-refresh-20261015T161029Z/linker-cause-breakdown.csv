@@ -1,0 +1,51 @@
+cause,named_diagnostic,functions,example_functions
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: update_curr_dl_se,12,dl_server_update;dl_server_update_idle;put_prev_task_idle;task_tick_idle;update_curr;update_curr_dl
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: __wake_up_common_lock,8,__wake_up;__wake_up_bit;__wake_up_on_current_cpu;__wake_up_pollfree;__wake_up_sync;__wake_up_sync_key
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: _sched_setscheduler,6,sched_set_fifo;sched_set_fifo_low;sched_set_fifo_secondary;sched_set_stop_task;sched_setscheduler;sched_setscheduler_nocheck
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: __set_cpus_allowed_ptr,5,__sched_setaffinity;force_compatible_cpus_allowed_ptr;housekeeping_affine;relax_compatible_cpus_allowed_ptr;set_cpus_allowed_ptr
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: cpupri_set,4,dequeue_rt_stack;dequeue_task_rt;enqueue_task_rt;rq_online_rt
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: swake_up_locked,4,complete_all;complete_with_flags;swake_up_all_locked;swake_up_one
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: update_curr_dl,4,__getparam_dl;get_params;get_prio_dl;task_tick_dl
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: cpudl_find,3,find_later_rq;find_lock_later_rq;select_task_rq_dl
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: vruntime_eligible,3,can_migrate_task;entity_eligible;pick_next_entity
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: __update_load_avg_blocked_se,3,remove_entity_load_avg;sched_balance_find_dst_cpu;task_dead_fair
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: cpudl_heapify,3,cpudl_clear;rq_offline_dl;rq_online_dl
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: pull_rt_task,3,balance_rt;prio_changed_rt;switched_from_rt
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: set_cpus_allowed_common,3,init_idle;set_cpus_allowed_dl;set_cpus_allowed_fair
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: sugov_should_update_freq,3,sugov_start;sugov_update_shared;sugov_update_single_freq
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: update_rq_clock,3,init_sched_fair_class;sched_balance_softirq;sched_ttwu_pending
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: update_se,3,put_prev_task_stop;update_curr_common;update_curr_rt
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: balance_push_set,2,sched_cpu_activate;sched_cpu_deactivate
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: cputime_adjust,2,task_cputime_adjusted;thread_group_cputime_adjusted
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: pick_next_entity,2,fair_server_pick_task;pick_task_fair
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: rt_task_fits_capacity,2,find_lowest_rq;select_task_rq_rt
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: complete_with_flags,2,complete;complete_on_current_cpu
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: cpudl_heapify_up,2,cpudl_heapify;cpudl_set
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: dequeue_pushable_dl_task,2,set_next_task_dl;update_curr_dl_se
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: destroy_sched_domain,2,cpu_attach_domain;destroy_sched_domains_rcu
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: pull_dl_task,2,balance_dl;prio_changed_dl
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: rto_next_cpu,2,rto_push_irq_work_func;tell_cpu_to_push
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: set_task_max_allowed_capacity,2,switched_to_fair;task_fork_fair
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: dl_server_apply_params,1,sched_init_dl_servers
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: entity_lag,1,reweight_task_fair
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: fair_server_pick_task,1,fair_server_init
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: pick_earliest_pushable_dl_task,1,pull_dl_task
+component_link: component unit ABI mismatch: <symbol>,component unit ABI mismatch: print_rt_rq,1,print_rt_stats
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: __update_load_avg_cfs_rq,1,update_cfs_rq_load_avg
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: account_guest_time,1,account_system_time
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: account_system_time,1,account_process_tick
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: can_migrate_task,1,active_load_balance_cpu_stop
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: complete_all,1,migration_cpu_stop
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: cpudl_init,1,init_rootdomain
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: dequeue_pushable_task,1,set_next_task_rt
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: dl_clear_root_domain,1,dl_clear_root_domain_cpu
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: enqueue_pushable_dl_task,1,put_prev_task_dl
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: enqueue_pushable_task,1,put_prev_task_rt
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: find_lowest_rq,1,find_lock_lowest_rq
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: init_rootdomain,1,init_defrootdomain
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: print_cfs_rq,1,print_cfs_stats
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: push_rt_tasks,1,switched_to_rt
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: remove_entity_load_avg,1,migrate_task_rq_fair
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: tell_cpu_to_push,1,pull_rt_task
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: update_dl_rq_load_avg,1,update_other_load_avgs
+component_link: component unit source type mismatch: <symbol>,component unit source type mismatch: update_rt_rq_load_avg,1,task_tick_rt

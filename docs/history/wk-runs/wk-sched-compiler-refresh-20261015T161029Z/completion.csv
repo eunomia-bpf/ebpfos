@@ -1,0 +1,17 @@
+metric,value
+functions,827
+compiled,551
+own_body_admitted,168
+closure_complete,82
+complete_triplets,408
+physical_saved_receipts,408
+verdict_cached,0
+verdict_fresh,408
+codegen_reused,0
+codegen_executed,582
+retained_final_inputs,168
+missing_inputs,0
+source_archive_bytes,22180219
+audit_compiler_calls,0
+audit_kvm_calls,0
+new_execution_credit,0

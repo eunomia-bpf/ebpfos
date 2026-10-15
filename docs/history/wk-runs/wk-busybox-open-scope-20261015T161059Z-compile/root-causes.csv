@@ -1,0 +1,9 @@
+cause,functions,SC,V,P,U,other
+types: LLVM ERROR: unresolved indirect call target set before BPF code generation,119,119,0,0,0,0
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,114,0,114,0,0,0
+native-boundary: source ABI differs from matching-image FUNC_PROTO,13,0,0,13,0,0
+codegen: unsupported argument ABI,5,0,5,0,0,0
+codegen: BPF stack limit exceeded,1,0,0,0,1,0
+assembly: inline asm,0,0,0,0,0,0
+codegen: unimplemented opcode,0,0,0,0,0,0
+dependency not compiled,0,0,0,0,0,0

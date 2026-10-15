@@ -34,6 +34,8 @@ def table(path,fields,rows):
 
 def mechanism(cause):
     lower=cause.lower()
+    if lower.startswith('component_link: component unit') and 'mismatch' in lower:
+        return 'ABI adapters / source-call type transport','P / SC','retain original caller/callee source prototypes and checked argument transport when joining real compiled units; no placeholders'
     if 'switch_to' in lower or 'context-switch' in lower:
         return 'native context-switch assembly','P / SC','register the smallest original assembly primitive with its actual ABI; keep scheduler logic eBPF'
     if 'indirect' in lower or 'function address' in lower:
@@ -119,6 +121,7 @@ def admission_kinds(old,new):
 
 
 def publish_delta(previous,rows,out):
+    from report import normalize_cause_label
     old={}
     for part in sorted(previous.glob('functions-*.csv')):
         with part.open() as stream:
@@ -128,7 +131,7 @@ def publish_delta(previous,rows,out):
                     compiled=row['compiled']=='True',admitted=row['own_body_admitted']=='True',
                     closure_complete=row['closure_complete']=='True',own_body_verdict=row['own_body_verdict'],
                     verifier_instruction=int(row['instruction']) if row['instruction'] else None,
-                    failed_subprogram=row['failed_subprogram'],normalized_cause=row['cause'])
+                    failed_subprogram=row['failed_subprogram'],normalized_cause=normalize_cause_label(row['cause']))
     new={r['function']:r for r in rows}
     sys.path.insert(0,str(ROOT/'experiments/wk-busybox-open'))
     from first_stop import compare
