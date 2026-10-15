@@ -471,9 +471,12 @@ struct Analysis {
          source->getSizeInBits()!=m.getDataLayout().getPointerSizeInBits(0))return false;
       std::vector<std::string> tags;
       std::function<bool(unsigned,DIType *)> pointee=[&](unsigned next,DIType *description) {
-        if(!next || !description)return !next && !description;
+        if(!next)return !description;
         auto *type=types.image.type(next);if(!type)return false;
         if(btf_is_type_tag(type)) {tags.push_back(types.image.name(next));return pointee(type->type,description);}
+        // A tagged void pointee has no DIType. Consume its native tags
+        // before checking that absence; the pointer still checks every tag.
+        if(!description)return false;
         if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type) || btf_is_restrict(type)) {
           auto *qualifier=dyn_cast<DIDerivedType>(description);
           unsigned tag=btf_is_typedef(type) ? dwarf::DW_TAG_typedef : btf_is_const(type) ?

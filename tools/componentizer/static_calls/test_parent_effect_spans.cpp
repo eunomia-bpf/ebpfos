@@ -33,6 +33,14 @@ int main(int argc,char **argv) {
   };
   int first=parent("parent",false),second=parent("parent",false);
   int overlay=parent("overlay",true),small=parent("small",false,true);
+  int voidPointer=btf__add_ptr(types,0),userVoid=btf__add_type_tag(types,"user",0);
+  int userPointer=btf__add_ptr(types,userVoid),rcuVoid=btf__add_type_tag(types,"rcu",0);
+  int rcuPointer=btf__add_ptr(types,rcuVoid),nestedTag=btf__add_type_tag(types,"user",rcuVoid);
+  int nestedPointer=btf__add_ptr(types,nestedTag),userCode=btf__add_type_tag(types,"user",prototype);
+  int taggedCode=btf__add_ptr(types,userCode),voidHolder=btf__add_struct(types,"tagged_void_cell",8);
+  if(voidPointer<0 || userVoid<0 || userPointer<0 || rcuVoid<0 || rcuPointer<0 || nestedTag<0 ||
+     nestedPointer<0 || userCode<0 || taggedCode<0 || voidHolder<0 ||
+     btf__add_field(types,"value",userPointer,0,0)<0)return 2;
   if(word<0 || prototype<0 || code<0 || nativeChild<0 || duplicateChild<0 || unrelated<0 || tag<0 ||
      first<0 || second<0 || overlay<0 || small<0)return 2;
   // Finish the builder before parsing/indexing: source indexes do not follow
@@ -219,6 +227,51 @@ int main(int argc,char **argv) {
     if(memory.nonCodeSpan(formalAddress,9,0,formalWrite))return 1;
     ++checks;
   }
+  // A void pointee has no DIType, but its pointer still carries every BTF
+  // tag. Match the complete description without ignoring annotations or
+  // mistaking absent data for a callable prototype.
+  DIBuilder pointerDebug(module);
+  auto pointer=[&](DIType *pointee,std::initializer_list<const char *> tags,uint64_t bits=64) {
+    SmallVector<Metadata *,2> annotations;
+    for(auto *tag:tags)annotations.push_back(MDNode::get(context,
+      {MDString::get(context,"btf_type_tag"),MDString::get(context,tag)}));
+    return pointerDebug.createPointerType(pointee,bits,0,std::nullopt,"",
+        pointerDebug.getOrCreateArray(annotations));
+  };
+  auto *plain=pointer(nullptr,{}),*user=pointer(nullptr,{"user"});
+  auto *rcu=pointer(nullptr,{"rcu"}),*nested=pointer(nullptr,{"user","rcu"});
+  auto describe=[&](StringRef label,unsigned native,DIType *description,bool expected) {
+    std::set<std::pair<unsigned,DIType *>> seen;
+    bool actual=source.effectStorageDescription(descriptions,native,description,seen);
+    if(actual!=expected){errs()<<label<<": match="<<actual<<" expected="<<expected<<"\n";return false;}
+    ++checks;return true;
+  };
+  if(!describe("tagged void",userPointer,user,true) ||
+     !describe("plain void",voidPointer,plain,true) ||
+     !describe("missing pointer tag",userPointer,plain,false) ||
+     !describe("unexpected pointer tag",voidPointer,user,false) ||
+     !describe("different pointer tag",userPointer,rcu,false) ||
+     !describe("second tagged void",rcuPointer,rcu,true) ||
+     !describe("ordered tag chain",nestedPointer,nested,true) ||
+     !describe("reversed tag chain",nestedPointer,pointer(nullptr,{"rcu","user"}),false) ||
+     !describe("incomplete tag chain",nestedPointer,user,false) ||
+     !describe("short pointer",userPointer,pointer(nullptr,{"user"},32),false) ||
+     !describe("nonvoid pointee",userPointer,pointer(debugWord,{"user"}),false) ||
+     !describe("callable is not void",taggedCode,user,false))return 1;
+  auto *cellDescription=pointerDebug.createStructType(fileInfo,"tagged_void_cell",fileInfo,1,64,64,
+      DINode::FlagZero,nullptr,pointerDebug.getOrCreateArray({pointerDebug.createMemberType(fileInfo,
+        "value",fileInfo,1,64,64,0,DINode::FlagZero,user)}));
+  build.SetInsertPoint(write);auto *cell=build.CreateAlloca(StructType::get(build.getPtrTy()));
+  auto *cellVariable=pointerDebug.createAutoVariable(scope,"cell",fileInfo,1,cellDescription);
+  pointerDebug.insertDeclare(cell,cellVariable,DIExpression::get(context,{}),
+      DILocation::get(context,1,0,scope),write);pointerDebug.finalize();
+  source.indexLocalStorage(descriptions);IndirectAnalysis pointerEffects(source);
+  if(source.localEffectStorage[cell]!=SmallVector<unsigned,2>{unsigned(voidHolder)} ||
+     !pointerEffects.nonCodeSpan(cell,8) || pointerEffects.nonCodeSpan(cell,9))return 1;
+  checks+=3;
+  pointerEffects.erasedCodeFields.insert({unsigned(voidHolder),0});
+  if(pointerEffects.nonCodeSpan(cell,1))return 1;
+  ++checks;
   if(verifyModule(module,&errs()))return 1;
   outs()<<checks<<" parent-span controls: pass ("<<(before ? "before" : "after")<<")\n";
 }

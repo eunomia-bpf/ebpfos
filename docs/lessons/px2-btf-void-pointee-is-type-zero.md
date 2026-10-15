@@ -80,3 +80,20 @@ Linux void pointers nor removes an observed argument.
 
 [BTF function linkage uses vlen](px2-btf-function-linkage-is-vlen.md),
 [global record-pointer caller work](px2-global-record-pointer-caller-exhausts-work.md).
+
+## Tagged-void storage recurrence, 2026-10-15
+
+The [SC storage repair/CSV](../../experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md)
+finds the same sentinel behind native `TYPE_TAG` nodes. LLVM represents the
+void pointee with no DIType while retaining annotations on its pointer. The
+effect matcher rejected that absence before consuming the native tags, losing
+eight whole-object storage declarations in seven BusyBox functions. Consume
+tags first, then require both the void sentinel and the exact ordered pointer
+annotations. Never invent a pointee or discard a tag. Sixteen new controls
+retain missing, extra, different, reversed and incomplete tags, width and
+code/data refusals, allocation bounds and erased-code storage; the baseline
+fails the tagged-void positive. The complete464-function source comparison
+removes three unknown stores, with pointer identities and call-field sets
+unchanged. Each affected writer still has another unknown store. Raw checks
+are compressed under `results/sc-storage-layout-20261015/`; admission and
+execution remain pending WK.
