@@ -1,0 +1,5 @@
+attribute,all135,timed89,untimed46
+loops,4,2,2
+spill_bytes,2,1,1
+inserted_null_checks,37,12,25
+native_boundary_calls,5,2,3

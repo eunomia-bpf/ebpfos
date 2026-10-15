@@ -1,0 +1,8 @@
+function,cases,tree_sizes,empty_tree_KVM_cases,empty_tree_in_retained_IR,null_rq_idle_or_stop_tested,same_object_reused_within_32_call_window
+__pick_first_entity,8,1;3;7;15;31;63;127;255,0,terminal failure before nullable return,0,1
+__pick_root_entity,8,1;3;7;15;31;63;127;255,0,terminal failure before nullable return,0,1
+__pick_last_entity,8,1;3;7;15;31;63;127;255,0,terminal failure before nullable return,0,1
+pick_task_idle,8,,0,not applicable,1,1
+pick_task_stop,8,,0,not applicable,1,1
+get_rr_interval_fair,8,,0,not applicable,0,1
+get_rr_interval_rt,8,,0,not applicable,0,1

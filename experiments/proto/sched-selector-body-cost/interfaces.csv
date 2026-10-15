@@ -1,0 +1,8 @@
+function,native_parameters,physical_signature,argument_packet,source_native_calls,source_loops,compiler_null_checks
+__pick_first_entity,1,ptr (ptr),1,0,0,2
+__pick_root_entity,1,ptr (ptr),1,0,0,2
+__pick_last_entity,1,ptr (ptr),1,0,1,3
+pick_task_idle,2,ptr (i64; ptr),1,0,0,1
+pick_task_stop,2,ptr (i64; ptr),1,0,0,1
+get_rr_interval_fair,2,i32 (ptr; ptr),0,0,0,2
+get_rr_interval_rt,2,i32 (i64; ptr),0,0,0,1
