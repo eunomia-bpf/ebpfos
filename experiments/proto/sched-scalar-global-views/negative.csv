@@ -1,0 +1,4 @@
+control,load_rc,failure
+store32,-13,cannot write into rdonly_mem
+store64,-13,cannot write into rdonly_mem
+wide32,-13,mem_size=4 off=0 size=8

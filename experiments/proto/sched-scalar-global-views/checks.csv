@@ -1,0 +1,5 @@
+check,passed,count
+native_complete_object_and_return_checks,1,22560
+baseline_complete_object_and_return_checks,1,22560
+views_complete_object_and_return_checks,1,22560
+separate_guest_logical_results_and_states,1,40

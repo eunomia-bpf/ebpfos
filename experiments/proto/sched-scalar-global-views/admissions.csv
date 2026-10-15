@@ -1,0 +1,7 @@
+arm,copy,result,writer_rows,functions,slots,verified,jit_bytes
+baseline,0,0,842,153,3533,15517,22874
+baseline,1,0,842,153,3533,15517,22874
+baseline,2,0,842,153,3533,15517,22874
+views,0,0,842,153,3533,15517,22803
+views,1,0,842,153,3533,15517,22803
+views,2,0,842,153,3533,15517,22803

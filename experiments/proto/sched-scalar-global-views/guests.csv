@@ -1,0 +1,4 @@
+arm,image_sha256,clock_before,clock_after,vcpus,memory_mib,real_entries
+native,f219b200337524cb60faffcc51f5a792fa05adf67882d38e0732f3a56d110006,tsc,tsc,4,2048,0
+baseline,f219b200337524cb60faffcc51f5a792fa05adf67882d38e0732f3a56d110006,tsc,tsc,4,2048,0
+views,f219b200337524cb60faffcc51f5a792fa05adf67882d38e0732f3a56d110006,tsc,tsc,4,2048,0

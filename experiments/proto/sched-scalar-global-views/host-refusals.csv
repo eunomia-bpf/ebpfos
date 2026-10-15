@@ -1,0 +1,5 @@
+control,constructor_rc,accepted
+misaligned,6,0
+zero-size,6,0
+wide-size,6,0
+wrong-type,6,0

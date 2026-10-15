@@ -1,0 +1,12 @@
+measure,value
+originals_checked,135
+functions_changed,2
+unchanged_original_bytecode,134
+resident_full_object_admissions,6
+normal_negative_refusals,3
+all_timing_windows,67680
+all_timed_source_calls,759600
+real_entries_switched,0
+scalar_views,2
+old_native_type_records_preserved,59969
+original_machine_exec_sections_unchanged,19752

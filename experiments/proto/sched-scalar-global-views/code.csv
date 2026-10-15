@@ -1,0 +1,11 @@
+function,native_bytes,native_bytes_identical,baseline_jit_bytes,baseline_conditional_branches,baseline_direct_calls,views_jit_bytes,views_conditional_branches,views_direct_calls
+init_dl_rq_bw_ratio,130,1,321,8,0,321,8,0
+completion_done,51,1,75,2,2,75,2,2
+avg_vruntime,159,1,424,12,0,424,12,0
+init_cfs_rq,38,1,51,0,0,51,0,0
+sched_clock_stable,17,1,75,2,0,43,1,0
+init_dl_bw,82,1,187,5,0,187,5,0
+housekeeping_enabled,24,1,82,1,0,43,0,0
+try_wait_for_completion,71,1,103,3,2,103,3,2
+__init_swait_queue_head,28,1,42,0,0,42,0,0
+__init_waitqueue_head,28,1,42,0,0,42,0,0
