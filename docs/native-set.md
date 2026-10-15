@@ -876,3 +876,5 @@ buffer-size checking, exact native length checks and original pointer types
 remain; no allocated frame or pointer-to-scalar argument packing. WK admission,
 configured-image safe abort, published eBPF ABI lifetimes and execution remain
 unproven; host SIGILL is not a KVM component-abort result.
+
+[Complete source-forwarding consumers/CSVs](../experiments/p-asm-files/native-forwarding-complete-20261015.md) register three original matching-image APIs together: `ignore_event`, nullable `trace_event_format`, and `trace_seq_vprintf`. They preserve the trace filter/format/output semantics; stock formatting helpers have different destinations and ABIs. The linked definition and per-entry reasons are in that report. All5,807 IDs register in real KVM; scheduler admission and common in-place execution remain WK/RT work.

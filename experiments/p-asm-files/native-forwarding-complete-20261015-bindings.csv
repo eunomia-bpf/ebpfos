@@ -1,0 +1,4 @@
+function,status,prototype_id,reason,interface_choice
+ignore_event,selected,18306,,original trace-event filter; no stock helper implements this source predicate
+trace_event_format,selected,21496,,original trace-event format selection and nullable result; no equivalent stock helper
+trace_seq_vprintf,selected,21580,,original trace_seq va_list consumer; printk formatting helpers use a different output and ABI

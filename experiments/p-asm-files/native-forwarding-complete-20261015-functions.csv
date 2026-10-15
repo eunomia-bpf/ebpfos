@@ -1,0 +1,21 @@
+function,before_stage,after_stage,advanced,newly_compiled,newly_admitted,compilation_lost,remaining_stop,admission_status
+trace_raw_output_sched_wakeup_template,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_wake_idle_without_ipi,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_process_template,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_switch,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_stat_runtime,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_process_wait,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_process_fork,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_process_exit,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_process_exec,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_prepare_exec,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_pi_setprio,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_migrate_task,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_kthread_work_queue_work,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_kthread_work_execute_start,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_kthread_work_execute_end,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_kthread_stop_ret,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_sched_kthread_stop,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_ipi_send_cpumask,outside module binding,compiled,1,1,0,0,,WK pending
+trace_raw_output_ipi_send_cpu,outside module binding,compiled,1,1,0,0,,WK pending
+sugov_init,outside module binding,outside module binding,1,0,0,0,kthread_worker_fn,WK pending

@@ -1,64 +1,78 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "declarations.h"
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallPtrSet.h"
+#include <algorithm>
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 namespace ebpfos::native_set {
-// Native-varargs preparation preserves the original forwarding body, including
-// va_start's private copy and its NULL branch. Inline that exact body rather
-// than importing its changed physical prototype as the original variadic C ABI.
-// The ordinary importer still checks the surviving consumer against image BTF.
-inline llvm::Function *variadicConsumer(llvm::Function &function) {
+// Preparation has already replaced the variadic ABI with explicit GP storage.
+// Inline the actual body, including its branches, va_list copies and effects.
+// Surviving callees still need the ordinary importer and verifier contracts.
+inline bool preparedVariadicBody(const llvm::Function &function) {
   using namespace llvm;
-  if(function.isDeclaration() || function.isInterposable() || !function.isDSOLocal() ||
-      function.getCallingConv()!=CallingConv::C || function.isVarArg() ||
-      !function.hasFnAttribute("ebpfos.varargs") ||
-      function.getFnAttribute("ebpfos.varargs").getValueAsString()!="sysv-x86_64-gp6-overflow8" ||
-      function.hasFnAttribute(Attribute::Naked))return nullptr;
-  Function *consumer=nullptr;
-  for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
-    auto *target=call->getCalledFunction();
-    if(!isa<CallInst>(call) || !target || call->isMustTailCall() || call->hasOperandBundles())return nullptr;
-    if(target->isIntrinsic()) {
-      auto *intrinsic=cast<IntrinsicInst>(call);
-      if(isa<DbgInfoIntrinsic>(intrinsic) || intrinsic->isLifetimeStartOrEnd() ||
-          isa<MemIntrinsic>(intrinsic))continue;
-      return nullptr;
-    }
-    if(consumer || target==&function || target->isVarArg() || target->arg_size()>5 ||
-        target->hasFnAttribute("ebpfos.varargs") || call->getCallingConv()!=CallingConv::C)
-      return nullptr;
-    consumer=target;
-  }
-  return consumer;
+  if(!function.hasFnAttribute("ebpfos.varargs"))return false;
+  auto abi=function.getFnAttribute("ebpfos.varargs").getValueAsString();
+  constexpr llvm::StringLiteral base="sysv-x86_64-gp6-overflow8";
+  bool prepared=abi==base || (abi.starts_with(base) && abi.drop_front(base.size()).starts_with(";"));
+  return !function.isDeclaration() && !function.isInterposable() &&
+      function.isDSOLocal() && !function.isVarArg() &&
+      prepared &&
+      !function.hasFnAttribute(Attribute::Naked);
 }
-inline llvm::json::Object forwardVariadicCalls(llvm::Module &module,const List &list) {
+inline llvm::json::Object forwardVariadicCalls(llvm::Module &module,const List &) {
   using namespace llvm;
-  struct Pending {CallInst *call;std::string wrapper,consumer;};
-  SmallVector<Pending,32> pending;json::Array rows;
-  for(auto &function:module)if(auto *consumer=variadicConsumer(function)) {
-    auto mapping=list.sources.find(consumer->getName().str());
-    if(mapping==list.sources.end() || !list.entries.count(mapping->second))continue;
-    unsigned calls=0;
-    for(auto *user:function.users()) {
-      auto *call=dyn_cast<CallInst>(user);
-      if(!call || call->getCalledFunction()!=&function || call->getCallingConv()!=CallingConv::C ||
-          call->isMustTailCall() || call->hasOperandBundles() ||
-          call->getFunctionType()!=function.getFunctionType())continue;
-      pending.push_back({call,function.getName().str(),consumer->getName().str()});++calls;
+  // Bottom-up order includes nested forwarders without an iteration limit or
+  // repeated expansion. Recursive prepared bodies retain their real boundary.
+  SmallVector<Function *,32> stack,order;
+  SmallPtrSet<Function *,32> active,recursive;
+  DenseMap<Function *,unsigned> index,low;
+  unsigned next=0;
+  auto visit=[&](auto &&self,Function *function)->void {
+    if(index.contains(function))return;
+    index[function]=low[function]=++next;active.insert(function);stack.push_back(function);
+    bool selfCall=false;
+    for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction))
+      if(auto *target=call->getCalledFunction();target && preparedVariadicBody(*target)) {
+        selfCall |= target==function;
+        if(!index.contains(target)) {
+          self(self,target);low[function]=std::min(low[function],low[target]);
+        } else if(active.contains(target))low[function]=std::min(low[function],index[target]);
+      }
+    if(low[function]!=index[function])return;
+    SmallVector<Function *,8> component;
+    Function *member;
+    do {member=stack.pop_back_val();active.erase(member);component.push_back(member);}while(member!=function);
+    if(component.size()>1 || selfCall)recursive.insert(component.begin(),component.end());
+    order.append(component.begin(),component.end());
+  };
+  for(auto &function:module)if(preparedVariadicBody(function))visit(visit,&function);
+  unsigned changed=0;json::Array rows,calls;
+  for(auto *function:order) {
+    if(recursive.contains(function)) {
+      rows.push_back(json::Object{{"wrapper",function->getName()},{"calls",0},
+          {"reason","recursive prepared variadic body"}});continue;
     }
-    rows.push_back(json::Object{{"wrapper",function.getName()},{"consumer",consumer->getName()},
-        {"calls",calls}});
-  }
-  unsigned changed=0;json::Array calls;
-  for(auto &item:pending) {
-    auto caller=item.call->getFunction()->getName().str();InlineFunctionInfo information;
-    auto result=InlineFunction(*item.call,information);
-    calls.push_back(json::Object{{"function",caller},{"wrapper",item.wrapper},{"consumer",item.consumer},
-        {"inlined",result.isSuccess()},{"reason",result.isSuccess()?"":result.getFailureReason()}});
-    changed+=result.isSuccess();
+    SmallVector<CallInst *,16> pending;
+    for(auto *user:function->users()) {
+      auto *call=dyn_cast<CallInst>(user);
+      if(!call || call->getCalledFunction()!=function ||
+          call->getCallingConv()!=function->getCallingConv() ||
+          call->isMustTailCall() || call->hasOperandBundles() ||
+          call->getFunctionType()!=function->getFunctionType())continue;
+      pending.push_back(call);
+    }
+    rows.push_back(json::Object{{"wrapper",function->getName()},{"calls",pending.size()}});
+    for(auto *call:pending) {
+      auto caller=call->getFunction()->getName().str();InlineFunctionInfo information;
+      auto result=InlineFunction(*call,information);
+      calls.push_back(json::Object{{"function",caller},{"wrapper",function->getName()},
+          {"inlined",result.isSuccess()},{"reason",result.isSuccess()?"":result.getFailureReason()}});
+      changed+=result.isSuccess();
+    }
   }
   return json::Object{{"forwarded_calls",changed},{"wrappers",std::move(rows)},
       {"calls",std::move(calls)}};

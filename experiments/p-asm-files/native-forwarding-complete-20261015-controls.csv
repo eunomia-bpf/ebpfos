@@ -1,0 +1,16 @@
+control,outcome,evidence
+same-source scheduler pair,"pass:20 advanced,19 compiled,0 compilation losses",checks.json and final-readback.json.gz
+native class differential,pass:32768 cases;0 differences,registration-and-source-family-complete/original.txt.gz and forwarded.txt.gz
+fixed-formal ABI suffix,pass:four pointer formals plus i32/i64 words;GP overflow,family/lowered-ir.log
+nested/multiple consumers and side effects,pass,family/forward.log and native differential
+missing native imports,preserved; no .ksyms or entry metadata invented,family/unregistered-ir.log
+recursive SCC including a cross edge,four recursive bodies remain unresolved,family/boundaries.log
+interposition,weak body remains unresolved,family/boundaries-after.ll
+fastcc,matching original call convention inlined,family/boundaries.log
+unprepared ordinary functions,unchanged LLVM IR,family/unprepared-ir.log
+idempotence,0 further sites; identical LLVM IR,family/idempotence.log and twice-ir.log
+current tools,units and fences build from one pin plus owned header,*-current-build.json.gz
+current preparer,all family forwarding sites removed before extraction,current-preparer.json.gz
+emitted boundary,"19 BPF objects call original consumers,0 prepared wrapper calls",*-relocations.txt.gz
+initial bitcode byte-idempotence assertion,failed; full LLVM IR was unchanged; compare IR excluding filename comment,diagnostic-attempts.json.gz
+initial rebuilt ELF identity assertion,failed: compared a different source directory; final readback compares exact executed family paths,initial-final-checks.py.gz and final-readback.json.gz
