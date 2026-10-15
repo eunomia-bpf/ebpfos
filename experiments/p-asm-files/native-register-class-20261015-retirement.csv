@@ -1,0 +1,385 @@
+path,kind,bytes,allocated_bytes,dev,inode,links
+results/p-native-register-class-20261015/imports.json.gz,published raw,2232,4096,2064,3166367,1
+results/p-native-register-class-20261015/register-class.serial.log.gz,published raw,871728,872448,2064,3167140,1
+results/p-native-register-class-20261015/controls-final.log.gz,published raw,900,4096,2064,3147501,1
+results/p-native-register-class-20261015/final-packet-0-decoded.csv.gz,published raw,178,4096,2064,3147465,1
+results/p-native-register-class-20261015/old-definition-build.log.gz,published raw,328,4096,2064,3166171,1
+results/p-native-register-class-20261015/scheduler-sites.json.gz,published raw,51,4096,2064,3153329,1
+results/p-native-register-class-20261015/final-packet-2-decoded.csv.gz,published raw,178,4096,2064,3147467,1
+results/p-native-register-class-20261015/merge-build-final.log.gz,published raw,20,4096,2064,3147493,1
+results/p-native-register-class-20261015/packets.json.gz,published raw,1002,4096,2064,3153315,1
+results/p-native-register-class-20261015/caller-extraction.log.gz,published raw,323,4096,2064,3164104,1
+results/p-native-register-class-20261015/final-direct-1-decoded.csv.gz,published raw,150,4096,2064,3147463,1
+results/p-native-register-class-20261015/scheduler-sites.log.gz,published raw,217,4096,2064,3162926,1
+results/p-native-register-class-20261015/new-ir.log.gz,published raw,2753359,2756608,2064,3166318,1
+results/p-native-register-class-20261015/merge-register-definitions.log.gz,published raw,20,4096,2064,3150656,1
+results/p-native-register-class-20261015/registers.json.gz,published raw,72580,73728,2064,3153333,1
+results/p-native-register-class-20261015/register-class.guest.json.gz,published raw,125,4096,2064,3167141,1
+results/p-native-register-class-20261015/new-import-11080.log.gz,published raw,303,4096,2064,3166347,1
+results/p-native-register-class-20261015/register-class-final.serial.log.gz,published raw,869407,872448,2064,3148209,1
+results/p-native-register-class-20261015/controls.log.gz,published raw,885,4096,2064,3147488,1
+results/p-native-register-class-20261015/image-commands.json.gz,published raw,732,4096,2064,3156080,1
+results/p-native-register-class-20261015/final-packet-1-decoded.csv.gz,published raw,178,4096,2064,3147466,1
+results/p-native-register-class-20261015/old-ir.log.gz,published raw,2753715,2756608,2064,3166188,1
+results/p-native-register-class-20261015/imports-final.log.gz,published raw,555,4096,2064,3147503,1
+results/p-native-register-class-20261015/kvm-final.log.gz,published raw,217,4096,2064,3147471,1
+results/p-native-register-class-20261015/image.log.gz,published raw,529,4096,2064,3156095,1
+results/p-native-register-class-20261015/final-allocations.csv.gz,published raw,81,4096,2064,3167863,1
+results/p-native-register-class-20261015/new-import-11925.log.gz,published raw,454,4096,2064,3166331,1
+results/p-native-register-class-20261015/new-import-11960.log.gz,published raw,528,4096,2064,3166366,1
+results/p-native-register-class-20261015/image-03.log.gz,published raw,170,4096,2064,3165372,1
+results/p-native-register-class-20261015/final-direct-2-decoded.csv.gz,published raw,150,4096,2064,3147464,1
+results/p-native-register-class-20261015/prior-btf.log.gz,published raw,283,4096,2064,3166220,1
+results/p-native-register-class-20261015/busybox-sites.log.gz,published raw,372,4096,2064,3163267,1
+results/p-native-register-class-20261015/new-import-1902.log.gz,published raw,303,4096,2064,3166322,1
+results/p-native-register-class-20261015/export.json.gz,published raw,72862,73728,2064,3153335,1
+results/p-native-register-class-20261015/old-import-11960.log.gz,published raw,539,4096,2064,3166232,1
+results/p-native-register-class-20261015/imports-final-04.log.gz,published raw,318,4096,2064,3147495,1
+results/p-native-register-class-20261015/new-allocations.csv.gz,published raw,62,4096,2064,3166222,1
+results/p-native-register-class-20261015/allocation-build.log.gz,published raw,20,4096,2064,3152429,1
+results/p-native-register-class-20261015/pipeline-commands.json.gz,published raw,313,4096,2064,3161692,1
+results/p-native-register-class-20261015/prior-native-bodies.json.gz,published raw,50,4096,2064,3153311,1
+results/p-native-register-class-20261015/old-import-11080.log.gz,published raw,991,4096,2064,3166223,1
+results/p-native-register-class-20261015/summary.json.gz,published raw,225,4096,2064,3153338,1
+results/p-native-register-class-20261015/merge-packet-definitions.log.gz,published raw,20,4096,2064,3152521,1
+results/p-native-register-class-20261015/register-class-final.guest.json.gz,published raw,125,4096,2064,3148211,1
+results/p-native-register-class-20261015/imports.log.gz,published raw,773,4096,2064,3147491,1
+results/p-native-register-class-20261015/native-archive.log.gz,published raw,20,4096,2064,3156079,1
+results/p-native-register-class-20261015/build.log.gz,published raw,20,4096,2064,3147470,1
+results/p-native-register-class-20261015/final-direct-0-decoded.csv.gz,published raw,150,4096,2064,3147461,1
+results/p-native-register-class-20261015/export.log.gz,published raw,20,4096,2064,3147500,1
+results/p-native-register-class-20261015/old-import-1902.log.gz,published raw,315,4096,2064,3166195,1
+results/p-native-register-class-20261015/prior-btf-final.log.gz,published raw,286,4096,2064,3167862,1
+results/p-native-register-class-20261015/publication.json.gz,published raw,454,4096,2064,3169703,1
+results/p-native-register-class-20261015/old-definition.log.gz,published raw,143900,147456,2064,3166172,1
+results/p-native-register-class-20261015/prior-native-bodies.log.gz,published raw,1574,4096,2064,3164376,1
+results/p-native-register-class-20261015/register-class.command.json.gz,published raw,647,4096,2064,3166120,1
+results/p-native-register-class-20261015/core-sites.json.gz,published raw,165,4096,2064,3152430,1
+results/p-native-register-class-20261015/image-04.log.gz,published raw,170,4096,2064,3167288,1
+results/p-native-register-class-20261015/erased-family-build.log.gz,published raw,157,4096,2064,3163146,1
+results/p-native-register-class-20261015/new-definition-build-concurrent.log.gz,published raw,2171,4096,2064,3167764,1
+results/p-native-register-class-20261015/old-import-2012.log.gz,published raw,315,4096,2064,3166184,1
+results/p-native-register-class-20261015/busybox-sites.json.gz,published raw,235,4096,2064,3153331,1
+results/p-native-register-class-20261015/kvm.log.gz,published raw,297,4096,2064,3147498,1
+results/p-native-register-class-20261015/sources.tar.gz,published raw,800769,802816,2064,3153337,1
+results/p-native-register-class-20261015/publication.diff.gz,published raw,173878,176128,2064,3169653,1
+results/p-native-register-class-20261015/old-import-11925.log.gz,published raw,1145,4096,2064,3166209,1
+results/p-native-register-class-20261015/aggregate-family-build.log.gz,published raw,155,4096,2064,3163144,1
+results/p-native-register-class-20261015/packet-after-registers.log.gz,published raw,1002,4096,2064,3152520,1
+results/p-native-register-class-20261015/merge-build.log.gz,published raw,224,4096,2064,3147496,1
+results/p-native-register-class-20261015/replay-existing-packet-exports.log.gz,published raw,3519,4096,2064,3150653,1
+results/p-native-register-class-20261015/registers.log.gz,published raw,20,4096,2064,3147482,1
+results/p-native-register-class-20261015/record-family.log.gz,published raw,177,4096,2064,3147492,1
+results/p-native-register-class-20261015/core-sites.log.gz,published raw,315,4096,2064,3163378,1
+results/p-native-register-class-20261015/register-class-final.output.tar.gz,published raw,1657217,1658880,2064,3148251,1
+results/p-native-register-class-20261015/new-import-2012.log.gz,published raw,302,4096,2064,3166317,1
+results/p-native-register-class-20261015/register-class-final.command.json.gz,published raw,649,4096,2064,3167771,1
+results/p-native-register-class-20261015/image-final.log.gz,published raw,188,4096,2064,3147504,1
+results/p-native-register-class-20261015/new-definition.log.gz,published raw,144152,147456,2064,3166302,1
+results/p-native-register-class-20261015/graft-register-exports.log.gz,published raw,785,4096,2064,3161691,1
+results/p-native-register-class-20261015/imports-before-inline-link.json.gz,published raw,2419,4096,2064,3167057,1
+results/p-native-register-class-20261015/register-class.output.tar.gz,published raw,1657391,1658880,2064,3167156,1
+results/p-native-register-class-20261015/new-definition-build.log.gz,published raw,323,4096,2064,3166297,1
+results/p-native-register-class-20261015/old-allocations.csv.gz,published raw,62,4096,2064,3166221,1
+results/p-native-register-class-20261015/register-class/packet-0.clock-before.gz,published raw,24,4096,2064,3167193,1
+results/p-native-register-class-20261015/register-class/btf.sha256.gz,published raw,100,4096,2064,3167231,1
+results/p-native-register-class-20261015/register-class/aggregate-family.log.gz,published raw,20,4096,2064,3167228,1
+results/p-native-register-class-20261015/register-class/execution.rc.gz,published raw,22,4096,2064,3167161,1
+results/p-native-register-class-20261015/register-class/direct-0.log.gz,published raw,20,4096,2064,3167223,1
+results/p-native-register-class-20261015/register-class/direct-2.timings.csv.gz,published raw,800,4096,2064,3167196,1
+results/p-native-register-class-20261015/register-class/direct-0.jit.gz,published raw,170,4096,2064,3167221,1
+results/p-native-register-class-20261015/register-class/packet-1.verifier.gz,published raw,232808,233472,2064,3167180,1
+results/p-native-register-class-20261015/register-class/packet-2.timings.csv.gz,published raw,827,4096,2064,3167166,1
+results/p-native-register-class-20261015/register-class/packet-0.readback.gz,published raw,22,4096,2064,3167186,1
+results/p-native-register-class-20261015/register-class/packet-2.readback.gz,published raw,22,4096,2064,3167167,1
+results/p-native-register-class-20261015/register-class/packet-2.clock-after.gz,published raw,24,4096,2064,3167164,1
+results/p-native-register-class-20261015/register-class/direct-0.functions.csv.gz,published raw,79,4096,2064,3167220,1
+results/p-native-register-class-20261015/register-class/packet-1.clock-after.gz,published raw,24,4096,2064,3167173,1
+results/p-native-register-class-20261015/register-class/direct-1.log.gz,published raw,20,4096,2064,3167213,1
+results/p-native-register-class-20261015/register-class/version.gz,published raw,98,4096,2064,3167232,1
+results/p-native-register-class-20261015/register-class/direct-1.rc.gz,published raw,22,4096,2064,3167204,1
+results/p-native-register-class-20261015/register-class/erased-family.log.gz,published raw,20,4096,2064,3167226,1
+results/p-native-register-class-20261015/register-class/kernel.log.gz,published raw,5662,8192,2064,3167160,1
+results/p-native-register-class-20261015/register-class/packet-2.functions.csv.gz,published raw,79,4096,2064,3167168,1
+results/p-native-register-class-20261015/register-class/packet-0.rc.gz,published raw,22,4096,2064,3167184,1
+results/p-native-register-class-20261015/register-class/packet-1.clock-before.gz,published raw,24,4096,2064,3167182,1
+results/p-native-register-class-20261015/register-class/packet-2.clock-before.gz,published raw,24,4096,2064,3167172,1
+results/p-native-register-class-20261015/register-class/direct-2.jit.gz,published raw,170,4096,2064,3167199,1
+results/p-native-register-class-20261015/register-class/direct-1.functions.csv.gz,published raw,78,4096,2064,3167207,1
+results/p-native-register-class-20261015/register-class/direct-1.jit.gz,published raw,170,4096,2064,3167208,1
+results/p-native-register-class-20261015/register-class/direct-2.clock-after.gz,published raw,24,4096,2064,3167194,1
+results/p-native-register-class-20261015/register-class/direct-2.readback.gz,published raw,22,4096,2064,3167197,1
+results/p-native-register-class-20261015/register-class/packet-1.log.gz,published raw,20,4096,2064,3167181,1
+results/p-native-register-class-20261015/register-class/direct-0.verifier.gz,published raw,163516,163840,2064,3167222,1
+results/p-native-register-class-20261015/register-class/direct-0.rc.gz,published raw,22,4096,2064,3167217,1
+results/p-native-register-class-20261015/register-class/direct-2.rc.gz,published raw,22,4096,2064,3167195,1
+results/p-native-register-class-20261015/register-class/erased-family.rc.gz,published raw,22,4096,2064,3167225,1
+results/p-native-register-class-20261015/register-class/packet-0.verifier.gz,published raw,232808,233472,2064,3167191,1
+results/p-native-register-class-20261015/register-class/packet-2.verifier.gz,published raw,232808,233472,2064,3167170,1
+results/p-native-register-class-20261015/register-class/direct-1.clock-after.gz,published raw,24,4096,2064,3167203,1
+results/p-native-register-class-20261015/register-class/direct-0.clock-after.gz,published raw,24,4096,2064,3167216,1
+results/p-native-register-class-20261015/register-class/packet-0.clock-after.gz,published raw,24,4096,2064,3167183,1
+results/p-native-register-class-20261015/register-class/direct-2.verifier.gz,published raw,163516,163840,2064,3167200,1
+results/p-native-register-class-20261015/register-class/packet-2.rc.gz,published raw,22,4096,2064,3167165,1
+results/p-native-register-class-20261015/register-class/direct-1.verifier.gz,published raw,163516,163840,2064,3167212,1
+results/p-native-register-class-20261015/register-class/packet-0.functions.csv.gz,published raw,79,4096,2064,3167187,1
+results/p-native-register-class-20261015/register-class/direct-1.timings.csv.gz,published raw,790,4096,2064,3167205,1
+results/p-native-register-class-20261015/register-class/kallsyms.gz,published raw,451158,454656,2064,3167163,1
+results/p-native-register-class-20261015/register-class/packet-0.timings.csv.gz,published raw,844,4096,2064,3167185,1
+results/p-native-register-class-20261015/register-class/packet-2.jit.gz,published raw,216,4096,2064,3167169,1
+results/p-native-register-class-20261015/register-class/packet-2.log.gz,published raw,20,4096,2064,3167171,1
+results/p-native-register-class-20261015/register-class/record-family.rc.gz,published raw,22,4096,2064,3167229,1
+results/p-native-register-class-20261015/register-class/direct-0.timings.csv.gz,published raw,803,4096,2064,3167218,1
+results/p-native-register-class-20261015/register-class/packet-0.jit.gz,published raw,216,4096,2064,3167188,1
+results/p-native-register-class-20261015/register-class/packet-1.readback.gz,published raw,22,4096,2064,3167176,1
+results/p-native-register-class-20261015/register-class/direct-0.clock-before.gz,published raw,30,4096,2064,3167224,1
+results/p-native-register-class-20261015/register-class/aggregate-family.rc.gz,published raw,22,4096,2064,3167227,1
+results/p-native-register-class-20261015/register-class/packet-1.functions.csv.gz,published raw,79,4096,2064,3167177,1
+results/p-native-register-class-20261015/register-class/packet-0.log.gz,published raw,20,4096,2064,3167192,1
+results/p-native-register-class-20261015/register-class/direct-2.functions.csv.gz,published raw,78,4096,2064,3167198,1
+results/p-native-register-class-20261015/register-class/record-family.log.gz,published raw,94,4096,2064,3167230,1
+results/p-native-register-class-20261015/register-class/packet-1.timings.csv.gz,published raw,804,4096,2064,3167175,1
+results/p-native-register-class-20261015/register-class/direct-1.clock-before.gz,published raw,24,4096,2064,3167214,1
+results/p-native-register-class-20261015/register-class/direct-2.log.gz,published raw,20,4096,2064,3167201,1
+results/p-native-register-class-20261015/register-class/direct-1.readback.gz,published raw,22,4096,2064,3167206,1
+results/p-native-register-class-20261015/register-class/direct-2.clock-before.gz,published raw,24,4096,2064,3167202,1
+results/p-native-register-class-20261015/register-class/packet-1.jit.gz,published raw,216,4096,2064,3167178,1
+results/p-native-register-class-20261015/register-class/packet-1.rc.gz,published raw,22,4096,2064,3167174,1
+results/p-native-register-class-20261015/register-class/direct-0.readback.gz,published raw,22,4096,2064,3167219,1
+results/p-native-register-class-20261015/image-build-03/linux-strip-modinfo.log.gz,published raw,44,4096,2064,3165722,1
+results/p-native-register-class-20261015/image-build-03/linux-boot-link.log.gz,published raw,40,4096,2064,3165765,1
+results/p-native-register-class-20261015/image-build-03/native-resolver-objects.log.gz,published raw,48,4096,2064,3165505,1
+results/p-native-register-class-20261015/image-build-03/linux-setup-binary.log.gz,published raw,43,4096,2064,3165770,1
+results/p-native-register-class-20261015/image-build-03/compression-input.log.gz,published raw,42,4096,2064,3165723,1
+results/p-native-register-class-20261015/image-build-03/linux-piggy-object.log.gz,published raw,43,4096,2064,3165764,1
+results/p-native-register-class-20261015/image-build-03/linux-vmlinux.log.gz,published raw,38,4096,2064,3165712,1
+results/p-native-register-class-20261015/image-build-03/linux-boot-binary.log.gz,published raw,42,4096,2064,3165769,1
+results/p-native-register-class-20261015/image-build-03/linux-final-link.log.gz,published raw,7301,8192,2064,3165709,1
+results/p-native-register-class-20261015/image-build-03/native-resolver-object.log.gz,published raw,47,4096,2064,3165500,1
+results/p-native-register-class-20261015/image-build-03/native-resolver-link.log.gz,published raw,45,4096,2064,3165506,1
+results/p-native-register-class-20261015/image-build-03/linux-xz.log.gz,published raw,3317753,3317760,2064,3165759,1
+results/p-native-register-class-20261015/image-build-03/linux-header-object.log.gz,published raw,44,4096,2064,3165767,1
+results/p-native-register-class-20261015/image-build-03/linux-zoffset-symbols.log.gz,published raw,1462,4096,2064,3165766,1
+results/p-native-register-class-20261015/image-build-03/linux-setup-link.log.gz,published raw,41,4096,2064,3165768,1
+results/p-native-register-class-20261015/image-build-03/native-link-commands.json.gz,published raw,2028,4096,2064,3165504,1
+results/p-native-register-class-20261015/image-build-03/linux-mkpiggy.log.gz,published raw,207,4096,2064,3165762,1
+results/p-native-register-class-20261015/image-build-03/global-vars-tool.log.gz,published raw,41,4096,2064,3165508,1
+results/p-native-register-class-20261015/image-build-03/native-link-script.py.gz,published raw,6386,8192,2064,3165771,1
+results/p-native-register-class-20261015/image-build-04/linux-strip-modinfo.log.gz,published raw,44,4096,2064,3167243,1
+results/p-native-register-class-20261015/image-build-04/linux-boot-link.log.gz,published raw,40,4096,2064,3167280,1
+results/p-native-register-class-20261015/image-build-04/native-resolver-objects.log.gz,published raw,48,4096,2064,3167078,1
+results/p-native-register-class-20261015/image-build-04/linux-setup-binary.log.gz,published raw,43,4096,2064,3167286,1
+results/p-native-register-class-20261015/image-build-04/compression-input.log.gz,published raw,42,4096,2064,3167246,1
+results/p-native-register-class-20261015/image-build-04/linux-piggy-object.log.gz,published raw,43,4096,2064,3167279,1
+results/p-native-register-class-20261015/image-build-04/linux-vmlinux.log.gz,published raw,38,4096,2064,3167240,1
+results/p-native-register-class-20261015/image-build-04/linux-boot-binary.log.gz,published raw,42,4096,2064,3167285,1
+results/p-native-register-class-20261015/image-build-04/linux-final-link.log.gz,published raw,7027,8192,2064,3167239,1
+results/p-native-register-class-20261015/image-build-04/native-resolver-object.log.gz,published raw,47,4096,2064,3167076,1
+results/p-native-register-class-20261015/image-build-04/native-resolver-link.log.gz,published raw,45,4096,2064,3167079,1
+results/p-native-register-class-20261015/image-build-04/linux-xz.log.gz,published raw,3305790,3313664,2064,3167277,1
+results/p-native-register-class-20261015/image-build-04/linux-header-object.log.gz,published raw,44,4096,2064,3167283,1
+results/p-native-register-class-20261015/image-build-04/linux-zoffset-symbols.log.gz,published raw,1459,4096,2064,3167281,1
+results/p-native-register-class-20261015/image-build-04/linux-setup-link.log.gz,published raw,41,4096,2064,3167284,1
+results/p-native-register-class-20261015/image-build-04/native-link-commands.json.gz,published raw,2125,4096,2064,3167077,1
+results/p-native-register-class-20261015/image-build-04/linux-mkpiggy.log.gz,published raw,207,4096,2064,3167278,1
+results/p-native-register-class-20261015/image-build-04/global-vars-tool.log.gz,published raw,41,4096,2064,3167121,1
+results/p-native-register-class-20261015/image-build-04/native-link-script.py.gz,published raw,6386,8192,2064,3167287,1
+results/p-native-register-class-20261015/image-build/native_set-object.log.gz,published raw,4065,4096,2064,3156089,1
+results/p-native-register-class-20261015/image-build/native-resolver-objects.log.gz,published raw,48,4096,2064,3156084,1
+results/p-native-register-class-20261015/image-build/native-resolver-object.log.gz,published raw,47,4096,2064,3156082,1
+results/p-native-register-class-20261015/image-build/native-resolver-link.log.gz,published raw,45,4096,2064,3156085,1
+results/p-native-register-class-20261015/image-build/native-link-commands.json.gz,published raw,1747,4096,2064,3156083,1
+results/p-native-register-class-20261015/image-build/native_inline-object.log.gz,published raw,4221,8192,2064,3156093,1
+results/p-native-register-class-20261015/image-build/header-prototypes-object.log.gz,published raw,179,4096,2064,3156094,1
+results/p-native-register-class-20261015/image-build-02/retained-initcall-symbols.log.gz,published raw,399435,401408,2064,3163546,1
+results/p-native-register-class-20261015/image-build-02/native_set-object.log.gz,published raw,4065,4096,2064,3163506,1
+results/p-native-register-class-20261015/image-build-02/objtool.log.gz,published raw,34713,36864,2064,3150240,1
+results/p-native-register-class-20261015/image-build-02/native-resolver-objects.log.gz,published raw,48,4096,2064,3163484,1
+results/p-native-register-class-20261015/image-build-02/thin-archive.log.gz,published raw,37,4096,2064,3163519,1
+results/p-native-register-class-20261015/image-build-02/initcall-order-archive.log.gz,published raw,47,4096,2064,3163524,1
+results/p-native-register-class-20261015/image-build-02/retained-initcalls.json.gz,published raw,177,4096,2064,3163549,1
+results/p-native-register-class-20261015/image-build-02/native-resolver-object.log.gz,published raw,47,4096,2064,3163482,1
+results/p-native-register-class-20261015/image-build-02/native-resolver-link.log.gz,published raw,45,4096,2064,3163487,1
+results/p-native-register-class-20261015/image-build-02/native-link-commands.json.gz,published raw,8933,12288,2064,3163483,1
+results/p-native-register-class-20261015/image-build-02/lto-link.log.gz,published raw,33,4096,2064,3150133,1
+results/p-native-register-class-20261015/image-build-02/native_inline-object.log.gz,published raw,4221,8192,2064,3163515,1
+results/p-native-register-class-20261015/image-build-02/initcall-order.log.gz,published raw,4824,8192,2064,3163539,1
+results/p-native-register-class-20261015/image-build-02/global-vars-tool.log.gz,published raw,267,4096,2064,3150242,1
+results/p-native-register-class-20261015/image-build-02/header-prototypes-object.log.gz,published raw,2426,4096,2064,3163518,1
+results/p-native-register-class-20261015/register-class-final/packet-0.clock-before.gz,published raw,24,4096,2064,3148369,1
+results/p-native-register-class-20261015/register-class-final/btf.sha256.gz,published raw,100,4096,2064,3148425,1
+results/p-native-register-class-20261015/register-class-final/aggregate-family.log.gz,published raw,20,4096,2064,3148422,1
+results/p-native-register-class-20261015/register-class-final/execution.rc.gz,published raw,22,4096,2064,3148260,1
+results/p-native-register-class-20261015/register-class-final/direct-0.log.gz,published raw,20,4096,2064,3148415,1
+results/p-native-register-class-20261015/register-class-final/direct-2.timings.csv.gz,published raw,794,4096,2064,3148377,1
+results/p-native-register-class-20261015/register-class-final/direct-0.jit.gz,published raw,170,4096,2064,3148408,1
+results/p-native-register-class-20261015/register-class-final/packet-1.verifier.gz,published raw,232808,233472,2064,3148325,1
+results/p-native-register-class-20261015/register-class-final/packet-2.timings.csv.gz,published raw,837,4096,2064,3148277,1
+results/p-native-register-class-20261015/register-class-final/packet-0.readback.gz,published raw,22,4096,2064,3148336,1
+results/p-native-register-class-20261015/register-class-final/packet-2.readback.gz,published raw,22,4096,2064,3148281,1
+results/p-native-register-class-20261015/register-class-final/packet-2.clock-after.gz,published raw,24,4096,2064,3148268,1
+results/p-native-register-class-20261015/register-class-final/direct-0.functions.csv.gz,published raw,77,4096,2064,3148407,1
+results/p-native-register-class-20261015/register-class-final/packet-1.clock-after.gz,published raw,24,4096,2064,3148308,1
+results/p-native-register-class-20261015/register-class-final/direct-1.log.gz,published raw,20,4096,2064,3148399,1
+results/p-native-register-class-20261015/register-class-final/version.gz,published raw,98,4096,2064,3148426,1
+results/p-native-register-class-20261015/register-class-final/direct-1.rc.gz,published raw,22,4096,2064,3148388,1
+results/p-native-register-class-20261015/register-class-final/erased-family.log.gz,published raw,20,4096,2064,3148420,1
+results/p-native-register-class-20261015/register-class-final/kernel.log.gz,published raw,5657,8192,2064,3148257,1
+results/p-native-register-class-20261015/register-class-final/packet-2.functions.csv.gz,published raw,79,4096,2064,3148285,1
+results/p-native-register-class-20261015/register-class-final/packet-0.rc.gz,published raw,22,4096,2064,3148333,1
+results/p-native-register-class-20261015/register-class-final/packet-1.clock-before.gz,published raw,24,4096,2064,3148328,1
+results/p-native-register-class-20261015/register-class-final/packet-2.clock-before.gz,published raw,24,4096,2064,3148306,1
+results/p-native-register-class-20261015/register-class-final/direct-2.jit.gz,published raw,170,4096,2064,3148380,1
+results/p-native-register-class-20261015/register-class-final/direct-1.functions.csv.gz,published raw,78,4096,2064,3148393,1
+results/p-native-register-class-20261015/register-class-final/direct-1.jit.gz,published raw,170,4096,2064,3148394,1
+results/p-native-register-class-20261015/register-class-final/direct-2.clock-after.gz,published raw,24,4096,2064,3148375,1
+results/p-native-register-class-20261015/register-class-final/direct-2.readback.gz,published raw,22,4096,2064,3148378,1
+results/p-native-register-class-20261015/register-class-final/packet-1.log.gz,published raw,20,4096,2064,3148327,1
+results/p-native-register-class-20261015/register-class-final/direct-0.verifier.gz,published raw,163516,163840,2064,3148413,1
+results/p-native-register-class-20261015/register-class-final/direct-0.rc.gz,published raw,22,4096,2064,3148403,1
+results/p-native-register-class-20261015/register-class-final/direct-2.rc.gz,published raw,22,4096,2064,3148376,1
+results/p-native-register-class-20261015/register-class-final/erased-family.rc.gz,published raw,22,4096,2064,3148419,1
+results/p-native-register-class-20261015/register-class-final/packet-0.verifier.gz,published raw,232808,233472,2064,3148359,1
+results/p-native-register-class-20261015/register-class-final/packet-2.verifier.gz,published raw,232808,233472,2064,3148302,1
+results/p-native-register-class-20261015/register-class-final/direct-1.clock-after.gz,published raw,24,4096,2064,3148386,1
+results/p-native-register-class-20261015/register-class-final/direct-0.clock-after.gz,published raw,24,4096,2064,3148402,1
+results/p-native-register-class-20261015/register-class-final/packet-0.clock-after.gz,published raw,24,4096,2064,3148329,1
+results/p-native-register-class-20261015/register-class-final/direct-2.verifier.gz,published raw,163516,163840,2064,3148381,1
+results/p-native-register-class-20261015/register-class-final/packet-2.rc.gz,published raw,22,4096,2064,3148272,1
+results/p-native-register-class-20261015/register-class-final/direct-1.verifier.gz,published raw,163516,163840,2064,3148396,1
+results/p-native-register-class-20261015/register-class-final/packet-0.functions.csv.gz,published raw,79,4096,2064,3148338,1
+results/p-native-register-class-20261015/register-class-final/direct-1.timings.csv.gz,published raw,800,4096,2064,3148389,1
+results/p-native-register-class-20261015/register-class-final/kallsyms.gz,published raw,451033,454656,2064,3148266,1
+results/p-native-register-class-20261015/register-class-final/packet-0.timings.csv.gz,published raw,832,4096,2064,3148334,1
+results/p-native-register-class-20261015/register-class-final/packet-2.jit.gz,published raw,216,4096,2064,3148293,1
+results/p-native-register-class-20261015/register-class-final/packet-2.log.gz,published raw,20,4096,2064,3148304,1
+results/p-native-register-class-20261015/register-class-final/record-family.rc.gz,published raw,22,4096,2064,3148423,1
+results/p-native-register-class-20261015/register-class-final/direct-0.timings.csv.gz,published raw,782,4096,2064,3148404,1
+results/p-native-register-class-20261015/register-class-final/packet-0.jit.gz,published raw,216,4096,2064,3148340,1
+results/p-native-register-class-20261015/register-class-final/packet-1.readback.gz,published raw,22,4096,2064,3148312,1
+results/p-native-register-class-20261015/register-class-final/direct-0.clock-before.gz,published raw,24,4096,2064,3148416,1
+results/p-native-register-class-20261015/register-class-final/aggregate-family.rc.gz,published raw,22,4096,2064,3148421,1
+results/p-native-register-class-20261015/register-class-final/packet-1.functions.csv.gz,published raw,79,4096,2064,3148313,1
+results/p-native-register-class-20261015/register-class-final/packet-0.log.gz,published raw,20,4096,2064,3148361,1
+results/p-native-register-class-20261015/register-class-final/direct-2.functions.csv.gz,published raw,78,4096,2064,3148379,1
+results/p-native-register-class-20261015/register-class-final/record-family.log.gz,published raw,94,4096,2064,3148424,1
+results/p-native-register-class-20261015/register-class-final/packet-1.timings.csv.gz,published raw,799,4096,2064,3148310,1
+results/p-native-register-class-20261015/register-class-final/direct-1.clock-before.gz,published raw,24,4096,2064,3148400,1
+results/p-native-register-class-20261015/register-class-final/direct-2.log.gz,published raw,20,4096,2064,3148382,1
+results/p-native-register-class-20261015/register-class-final/direct-1.readback.gz,published raw,22,4096,2064,3148391,1
+results/p-native-register-class-20261015/register-class-final/direct-2.clock-before.gz,published raw,24,4096,2064,3148385,1
+results/p-native-register-class-20261015/register-class-final/packet-1.jit.gz,published raw,216,4096,2064,3148317,1
+results/p-native-register-class-20261015/register-class-final/packet-1.rc.gz,published raw,22,4096,2064,3148309,1
+results/p-native-register-class-20261015/register-class-final/direct-0.readback.gz,published raw,22,4096,2064,3148406,1
+.build/p-native-binding-bulk-20261014/register-class/image/vmlinux.lds,inactive header-capture diagnostic,72,4096,2064,1445056,1
+.build/p-native-binding-bulk-20261014/register-class/image/tools,inactive header-capture diagnostic,50,0,2064,1445051,1
+.build/p-native-binding-bulk-20261014/register-class/image/.config,inactive header-capture diagnostic,52,0,2064,1445048,1
+.build/p-native-binding-bulk-20261014/register-class/image/scripts,inactive header-capture diagnostic,52,0,2064,1445049,1
+.build/p-native-binding-bulk-20261014/register-class/image/include,inactive header-capture diagnostic,52,0,2064,1445047,1
+.build/p-native-binding-bulk-20261014/register-class/image/.vmlinux.export.o,inactive header-capture diagnostic,62,4096,2064,1445055,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-resolver/resolve_btfids,inactive header-capture diagnostic,2462424,2465792,2064,1445075,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-resolver/resolve_btfids-in.o,inactive header-capture diagnostic,1064368,1064960,2064,1445074,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-resolver/main.o,inactive header-capture diagnostic,976080,978944,2064,1445073,1
+.build/p-native-binding-bulk-20261014/register-class/image/init/version-timestamp.o,inactive header-capture diagnostic,69,4096,2064,1445054,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-list/linux/ebpfos_native_set.def,inactive header-capture diagnostic,636943,638976,2064,1445062,1
+.build/p-native-binding-bulk-20261014/register-class/image/prototype-list/linux/ebpfos_native_set.def,inactive header-capture diagnostic,34,4096,2064,1445080,1
+.build/p-native-binding-bulk-20261014/register-class/image/kernel/ebpfos/native_set.o,inactive header-capture diagnostic,5966288,5967872,2064,1445076,1
+.build/p-native-binding-bulk-20261014/register-class/image/kernel/ebpfos/native_inline.o,inactive header-capture diagnostic,232828,233472,2064,1445077,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-resolver/source/tools/bpf/resolve_btfids/main.c,inactive header-capture diagnostic,39555,40960,2064,1445071,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-resolver/source/tools/bpf/resolve_btfids/native_set.h,inactive header-capture diagnostic,13014,16384,2064,1445072,1
+.build/p-native-binding-bulk-20261014/register-class/image/native-resolver/source/include/linux/ebpfos_native_set.def,inactive header-capture diagnostic,636943,638976,2064,1445070,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux2,inactive fresh metadata diagnostic,19588408,16674816,2064,1445894,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux1,inactive fresh metadata diagnostic,67487552,64786432,2064,1445888,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux0.syms,inactive fresh metadata diagnostic,0,0,2064,1445885,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/vmlinux.lds,inactive fresh metadata diagnostic,72,4096,2064,1445859,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux2.kallsyms.S,inactive fresh metadata diagnostic,11778872,11780096,2064,1445896,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/tools,inactive fresh metadata diagnostic,50,0,2064,1445855,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux.nm-sort,inactive fresh metadata diagnostic,2990016,2990080,2064,1445900,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/vmlinux.unstripped,inactive fresh metadata diagnostic,71681856,69177344,2064,1445898,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/configured-pahole.py,inactive fresh metadata diagnostic,549,4096,2064,1445884,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux1.BTF_ids,inactive fresh metadata diagnostic,64500,65536,2064,1445890,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux1.syms,inactive fresh metadata diagnostic,2200714,2203648,2064,1445889,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/System.map,inactive fresh metadata diagnostic,2200714,2203648,2064,1445899,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.config,inactive fresh metadata diagnostic,52,0,2064,1445853,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/vmlinux,inactive fresh metadata diagnostic,71577992,71585792,2064,1445919,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux1.kallsyms.S,inactive fresh metadata diagnostic,11763620,11763712,2064,1445891,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/configured-cc.py,inactive fresh metadata diagnostic,257,4096,2064,1445880,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.vmlinux.unstripped.d,inactive fresh metadata diagnostic,83,4096,2064,1445917,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux1.btf.o,inactive fresh metadata diagnostic,2970160,2973696,2064,1445892,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux2.kallsyms.o,inactive fresh metadata diagnostic,2116408,2117632,2064,1445897,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux1.kallsyms.o,inactive fresh metadata diagnostic,2116408,2117632,2064,1445893,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/vmlinux.o,inactive fresh metadata diagnostic,94,4096,2064,1445878,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/scripts,inactive fresh metadata diagnostic,52,0,2064,1445854,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/include,inactive fresh metadata diagnostic,52,0,2064,1445852,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux0.kallsyms.o,inactive fresh metadata diagnostic,1976,4096,2064,1445887,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/compiler-flags.json,inactive fresh metadata diagnostic,4523,8192,2064,1445879,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.vmlinux.export.o,inactive fresh metadata diagnostic,62,4096,2064,1445858,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux2.syms,inactive fresh metadata diagnostic,2200714,2203648,2064,1445895,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/.tmp_vmlinux0.kallsyms.S,inactive fresh metadata diagnostic,6214,8192,2064,1445886,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/resolve_btfids,inactive fresh metadata diagnostic,2462440,2465792,2064,1445877,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/resolve_btfids-in.o,inactive fresh metadata diagnostic,1064376,1064960,2064,1445876,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/prepare-global-vars,inactive fresh metadata diagnostic,114560,114688,2064,1445883,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/main.o,inactive fresh metadata diagnostic,976088,978944,2064,1445875,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/init/version-timestamp.o,inactive fresh metadata diagnostic,69,4096,2064,1445857,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-list/linux/ebpfos_native_set.def,inactive fresh metadata diagnostic,636943,638976,2064,1445864,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/vmlinux.bin,inactive fresh metadata diagnostic,3343360,3346432,2064,1445931,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/zoffset.h,inactive fresh metadata diagnostic,390,4096,2064,1445928,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/setup.elf,inactive fresh metadata diagnostic,107204,110592,2064,1445930,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/setup.bin,inactive fresh metadata diagnostic,15820,16384,2064,1445932,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/bzImage,inactive fresh metadata diagnostic,3359744,3366912,2064,1445933,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/header.o,inactive fresh metadata diagnostic,3560,4096,2064,1445929,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/compressed/vmlinux.bin,inactive fresh metadata diagnostic,17152864,17154048,2064,1445923,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/compressed/vmlinux.bin.xz,inactive fresh metadata diagnostic,3316988,3317760,2064,1445924,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/compressed/vmlinux,inactive fresh metadata diagnostic,3354624,3354624,2064,1445927,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/compressed/piggy.o,inactive fresh metadata diagnostic,3317720,3321856,2064,1445926,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/arch/x86/boot/compressed/piggy.S,inactive fresh metadata diagnostic,364,4096,2064,1445925,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/kernel/ebpfos/native_set.o,inactive fresh metadata diagnostic,111,4096,2064,1445935,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/kernel/ebpfos/native_inline.o,inactive fresh metadata diagnostic,114,4096,2064,1445934,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/include/bpf,inactive fresh metadata diagnostic,52,0,2064,1445882,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/source/tools/bpf/resolve_btfids/main.c,inactive fresh metadata diagnostic,39555,40960,2064,1445873,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/source/tools/bpf/resolve_btfids/native_set.h,inactive fresh metadata diagnostic,13014,16384,2064,1445874,1
+.build/p-native-binding-bulk-20261014/register-class/image-03/native-resolver/source/include/linux/ebpfos_native_set.def,inactive fresh metadata diagnostic,636943,638976,2064,1445872,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/vmlinux.lds,inactive build intermediate,72,4096,2064,1445643,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/initcall-order.a,inactive build intermediate,136446,139264,2064,1445694,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/tools,inactive build intermediate,50,0,2064,1445633,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/.tmp_initcalls.lds,inactive build intermediate,18980,20480,2064,1445712,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/vmlinux.a,inactive build intermediate,5558,8192,2064,1445692,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/.config,inactive build intermediate,52,0,2064,1445631,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/configured-cc.py,inactive build intermediate,257,4096,2064,1445766,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/scripts,inactive build intermediate,52,0,2064,1445632,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/include,inactive build intermediate,52,0,2064,1445630,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/compiler-flags.json,inactive build intermediate,4523,8192,2064,1445765,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/.vmlinux.export.o,inactive build intermediate,62,4096,2064,1445641,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/resolve_btfids,inactive build intermediate,2462440,2465792,2064,1445664,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/resolve_btfids-in.o,inactive build intermediate,1064376,1064960,2064,1445663,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/main.o,inactive build intermediate,976088,978944,2064,1445659,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/init/version-timestamp.o,inactive build intermediate,69,4096,2064,1445635,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-list/linux/ebpfos_native_set.def,inactive build intermediate,636943,638976,2064,1445648,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/prototype-list/linux/ebpfos_native_set.def,inactive build intermediate,34,4096,2064,1445687,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/kernel/ebpfos/header_prototypes.o,inactive build intermediate,28692,32768,2064,1445689,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/include/bpf,inactive build intermediate,52,0,2064,1445768,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/source/tools/bpf/resolve_btfids/main.c,inactive build intermediate,39555,40960,2064,1445657,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/source/tools/bpf/resolve_btfids/native_set.h,inactive build intermediate,13014,16384,2064,1445658,1
+.build/p-native-binding-bulk-20261014/register-class/image-02/native-resolver/source/include/linux/ebpfos_native_set.def,inactive build intermediate,636943,638976,2064,1445656,1
+.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux.unstripped,inactive owned intermediate,71681856,69177344,2064,1445984,1
+/tmp/p-native-register-class-20261015/native.bc,inactive owned intermediate,135070516,135077888,72,23412653,1
+/tmp/p-native-register-class-20261015/registers.bc,inactive owned intermediate,134968104,134975488,72,23412680,1
+/tmp/p-native-register-class-20261015/grafted.bc,inactive owned intermediate,135074044,135081984,72,23412827,1
+/tmp/p-native-register-class-20261015/register-class-fs/cost,inactive guest filesystem,5216760,5218304,72,24443007,1
+/tmp/p-native-register-class-20261015/register-class-fs/record-family,inactive guest filesystem,796600,798720,72,24443004,1
+/tmp/p-native-register-class-20261015/register-class-fs/init,inactive guest filesystem,2760,4096,72,24443010,1
+/tmp/p-native-register-class-20261015/register-class-fs/direct.o,inactive guest filesystem,6232,8192,72,24443008,1
+/tmp/p-native-register-class-20261015/register-class-fs/erased-family,inactive guest filesystem,795104,798720,72,24443006,1
+/tmp/p-native-register-class-20261015/register-class-fs/aggregate-family,inactive guest filesystem,796672,798720,72,24443005,1
+/tmp/p-native-register-class-20261015/register-class-fs/packet.o,inactive guest filesystem,7696,8192,72,24443009,1
+/tmp/p-native-register-class-20261015/register-class-fs/bin/busybox,inactive guest filesystem,2124608,2125824,72,24443003,1
+/tmp/p-native-register-class-20261015/register-class.initramfs.gz,inactive guest archive,4292107,4292608,72,23412856,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/cost,inactive guest filesystem,5216760,5218304,72,24443052,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/record-family,inactive guest filesystem,796600,798720,72,24443049,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/init,inactive guest filesystem,2897,4096,72,24443055,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/direct.o,inactive guest filesystem,6232,8192,72,24443053,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/erased-family,inactive guest filesystem,795104,798720,72,24443051,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/aggregate-family,inactive guest filesystem,796672,798720,72,24443050,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/packet.o,inactive guest filesystem,7696,8192,72,24443054,1
+/tmp/p-native-register-class-20261015/register-class-final-fs/bin/busybox,inactive guest filesystem,2124608,2125824,72,24443048,1
+/tmp/p-native-register-class-20261015/register-class-final.initramfs.gz,inactive guest archive,4292117,4292608,72,23412876,1
