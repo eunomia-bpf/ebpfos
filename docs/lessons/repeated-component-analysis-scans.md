@@ -47,3 +47,17 @@ When compile time grows with component or query count, inspect per-pass call cou
 ## Related lessons
 
 [Repeated recursive source-closure walks](repeated-recursive-source-closure-walks.md) records October orchestration graph reuse and measured host timings; the September repairs here concern compiler-query scans and have no timing comparison. [Offline cache validity](offline-cache-validity.md) covers reuse across completed inputs, rather than the scoped immutable-body cache here.
+
+## Per-instruction diagnostic formatting, 2026-10-15
+
+The [SC source-domain check/CSV](../../experiments/sc-static-calls/WRITER-DOMAINS-20261015.md)
+interrupts an instruction-printing diagnostic after175.892780 seconds with no
+result. The corrected structured-operand query completes in65.930137 seconds;
+its output schema differs, so this is no comparative speedup. LLVM18's
+`ModuleSlotTracker.h` documents sharing module/function metadata incorporation
+across prints; the query instead reuses source instruction IDs and explicit
+operand roles. A following matching-descriptor query completes in67.783745
+seconds after scratch-analysis cleanup. These are scoped host observations,
+not whole-image compilation or workload timing. All commands, source and
+initial failed diagnostics remain in
+`results/sc-writer-origins-20261015/evidence.tar.gz`.
