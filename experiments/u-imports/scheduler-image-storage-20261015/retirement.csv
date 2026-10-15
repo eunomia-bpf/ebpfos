@@ -1,0 +1,13 @@
+measurement,value
+archived_members,10989
+all_live_hashes_checked,True
+removed_members,10979
+removed_bytes,534777184
+retained_bytes,77683833
+retained_members,10
+archive_sha256,7b40af7a8b2aaf439600df6210fc18833629ff0b344aaeda98e358621207cf9b
+retained_image_sha256,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d
+retained_ELF_sha256,b81f9c58e26f90035151af4f75fb0d5385c3e403e49e8a55709923bb0badf767
+retained_paths,"[""image/.config"", ""image/arch/x86/boot/bzImage"", ""image/include"", ""image/kernel/ebpfos/native_inline.o"", ""image/native-preparation.def"", ""image/native-registration.def"", ""image/scripts"", ""image/tools"", ""image/vmlinux"", ""image/vmlinux.o""]"
+evidence_commit,243a38327
+borrowed_machine_preserved,True
