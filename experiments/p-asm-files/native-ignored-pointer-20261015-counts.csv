@@ -1,0 +1,24 @@
+metric,value
+group,ignored native pointer result
+interfaces,1
+affected_roots,1
+overlapping_busybox_paths,244
+compiled_before,0
+compiled_after,1
+newly_compiled,1
+compile_losses,0
+newly_admitted,WK pending
+scoped_original_loads,0
+host_controls,24
+kvm_abi_family_pairs,8192
+kvm_mismatches,0
+bpf_execution,False
+linux_entry_execution,False
+types_before,a5f961491ed88f303c98c238a33276e2dea96a54e439f8ee335c5b9079a646bf
+types_after,377f5dd2edddb5b5d0223ba9766a6cc77a975fb07abf39b17e39a63db8b282ae
+extractor,1c5b24b9935baf6a185e7c27efd838c9eb028630fac402df0200c422aa7a3e6e
+image,7141de957149affb54a1071848ef1160e231fe0b7cd0c900c186593b18fa3e28
+prepared_source,c9499ccc5b57592c9d8b24a8f64eba8bb5ebf423a10b8f11a344e2f398716c95
+ranking,docs/history/wk-runs/wk-busybox-open-scope-20261014T221552Z-result/blocking-callees.csv
+checkpoint,docs/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-compile/functions.csv
+raw,results/p-native-ignored-pointer-20261015/

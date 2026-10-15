@@ -1,0 +1,3 @@
+function,busybox_paths,arm,compiled,stage,diagnostic,instructions
+schedule_tail,244,before,False,native-boundary,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO,
+schedule_tail,244,after,True,compiled,,29

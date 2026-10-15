@@ -125,7 +125,7 @@ public:
       auto *original = f->getMetadata("ebpfos.source.value-abi");
       auto *prototype = f->getSubprogram() ? f->getSubprogram()->getType() : nullptr;
       if (!original)
-        if (auto *discarded = ebpfos::discardedScalarResultPrototype(*f))
+        if (auto *discarded = ebpfos::discardedRegisterResultPrototype(*f))
           original = MDNode::get(unit.getContext(), {discarded});
       if (!original)
         if (auto *logical = ebpfos::sourceScalarRecordABI(*f))

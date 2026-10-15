@@ -36,10 +36,10 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
   };
   for (auto &[name, target] : list.sources) {
     auto *source = module.getFunction(name); StringRef originalName(target);
-    // Restore only an ignored primitive C result, with identical arguments.
+    // Restore only an ignored register C result, with identical arguments.
     // The ordinary import below still checks this native prototype, every
     // argument contract and every callsite. No result value is manufactured.
-    auto *signature = source ? ebpfos::discardedScalarResultPrototype(*source) : nullptr;
+    auto *signature = source ? ebpfos::discardedRegisterResultPrototype(*source) : nullptr;
     if (signature && !source->isVarArg() && !source->hasAddressTaken() &&
         !source->hasFnAttribute(Attribute::Naked) &&
         !source->getAddressSpace() && source->arg_size() <= 5 &&
@@ -48,11 +48,19 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
       auto ids = types.image.find(BTF_KIND_FUNC, target);
       auto *proto = ids.size() == 1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
       auto *result = proto ? types.image.type(types.image.strip(proto->type)) : nullptr;
-      bool valid = proto && btf_is_func_proto(proto) && btf_vlen(proto) == source->arg_size() &&
-          result && btf_is_int(result) && !btf_int_offset(result) &&
+      bool pointerResult = ebpfos::discardedPointerResultPrototype(*source);
+      auto registration = list.entries.find(target);
+      // Acquiring a reference and dropping it would leak a verifier-owned
+      // resource. An ignored raw pointer never creates such an obligation.
+      bool acquires = registration != list.entries.end() &&
+          StringRef(registration->second.arguments.back()).contains("KF_ACQUIRE");
+      bool resultMatches = result && (pointerResult ? btf_is_ptr(result) && !acquires :
+          btf_is_int(result) && !btf_int_offset(result) &&
           (result->size == 1 || result->size == 2 || result->size == 4 || result->size == 8) &&
           btf_int_bits(result) == result->size * 8 &&
-          types.describes(proto->type, cast<DIType>(signature->getTypeArray()[0]));
+          types.describes(proto->type, cast<DIType>(signature->getTypeArray()[0])));
+      bool valid = proto && btf_is_func_proto(proto) && btf_vlen(proto) == source->arg_size() &&
+          resultMatches;
       for (Argument &arg : source->args())
         valid &= proto && btf_is_func_proto(proto) && arg.getArgNo() < btf_vlen(proto) &&
             match(types, arg.getType(), btf_params(proto)[arg.getArgNo()].type);
@@ -69,9 +77,9 @@ inline unsigned bindScalarResultCalls(llvm::Module &module, const List &list,
       if (valid) {
         SmallVector<Type *, 5> parameters;
         for (Argument &arg : source->args()) parameters.push_back(arg.getType());
-        auto *integer = IntegerType::get(module.getContext(),
-            btf_int_encoding(result) & BTF_INT_BOOL ? 1 : result->size * 8);
-        auto *entry = Function::Create(FunctionType::get(integer, parameters, false),
+        Type *restoredResult = pointerResult ? static_cast<Type *>(PointerType::getUnqual(module.getContext())) :
+            IntegerType::get(module.getContext(), btf_int_encoding(result) & BTF_INT_BOOL ? 1 : result->size * 8);
+        auto *entry = Function::Create(FunctionType::get(restoredResult, parameters, false),
             source->getLinkage(), "", module);
         entry->copyAttributesFrom(source);
         entry->setCallingConv(source->getCallingConv());

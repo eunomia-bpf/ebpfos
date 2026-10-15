@@ -4,6 +4,13 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Ignored native pointer results/CSVs](native-ignored-pointer-20261015.md):1
+interface/1 BusyBox root,244 overlapping paths. `schedule_tail` newly compiles
+0→1 at29 instructions with current type passes; admission remains WK pending.
+One ABI family matches8,192 KVM result/store pairs;24 compiler controls pass.
+WK needs the new extractor and importer, unchanged native-data image/definition.
+SC keeps code values/indirect sets; V keeps caller/pointee contracts.
+
 [Native-boundary applicability/CSVs](native-boundary-screen-20261015.md):63
 old ABI roots checked in current prepared source;39 pass native-boundary stage,
 24 refuse (no whole-body/admission claim).21 variadic roots/39 calls include9

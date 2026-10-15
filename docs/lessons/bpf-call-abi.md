@@ -665,3 +665,16 @@ return does not refine the wrapper's independently checked nullable formal;
 L1 rejects `R9 invalid mem access 'mem_or_null'` after 1,000 instructions.
 An explicit wrapper NULL check supplies its own source precondition. No
 interprocedural trust promise, verifier extension or budget change is added.
+
+## Ignored native pointer results, 2026-10-15
+
+The [pointer-result ABI pair/CSVs](../../experiments/p-asm-files/native-ignored-pointer-20261015.md)
+finds `finish_task_switch` physically void in optimized source while its C
+prototype and matching-image FUNC return a pointer. Extraction previously
+retained only discarded integer results, losing the pointer evidence. Retain
+that source signature and restore only the unused native C return register;
+no pointer value or pointee fact enters the caller. Reference-acquiring entries,
+annotated results and unsupported calls remain refused. `schedule_tail` on244
+overlapping BusyBox paths compiles0→1;24 controls and8,192 KVM ABI result/full-store
+pairs pass. No original load or execution is claimed; WK admission is pending.
+Raw: `results/p-native-ignored-pointer-20261015/`.
