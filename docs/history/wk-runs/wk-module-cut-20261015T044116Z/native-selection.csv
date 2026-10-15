@@ -1,0 +1,63 @@
+function,native_symbol,status,prototype_id,arguments,call_limit
+__kmem_cache_create_args,__kmem_cache_create_args,selected,13307,4,
+__release_region,__release_region,selected,13496,3,
+__request_region,__request_region,selected,13502,5,
+__rhashtable_init_noprof,__rhashtable_init_noprof,selected,13509,3,
+__simple_recursive_removal,__simple_recursive_removal,selected,13564,3,
+__uart_read_properties,__uart_read_properties,selected,13861,2,
+_dev_err,_dev_err,selected,13959,3,variadic prototype
+_dev_info,_dev_info,selected,13959,3,variadic prototype
+_dev_warn,_dev_warn,selected,13959,3,variadic prototype
+_printk,_printk,selected,13981,2,variadic prototype
+bcmp,bcmp,existing,,,
+console_list_lock,console_list_lock,selected,823,0,
+console_list_unlock,console_list_unlock,selected,823,0,
+d_op_flags,d_op_flags,selected,16742,1,
+dentry_open,dentry_open,selected,16800,3,
+dev_err_probe,dev_err_probe,selected,16824,4,variadic prototype
+disable_irq,disable_irq,selected,14009,1,
+driver_unregister,driver_unregister,selected,16149,1,
+dynamic_dname,dynamic_dname,selected,17217,4,variadic prototype
+free_irq,free_irq,selected,17726,2,
+init_pseudo,init_pseudo,selected,18357,2,
+open_namespace,open_namespace,selected,19540,1,
+panic,panic,selected,14558,2,variadic prototype
+platform_device_add,platform_device_add,selected,14013,1,
+platform_device_alloc,platform_device_alloc,selected,19867,2,
+platform_device_del,platform_device_del,selected,14014,1,
+platform_device_unregister,platform_device_unregister,selected,14014,1,
+platform_get_mem_or_io,platform_get_mem_or_io,selected,19873,2,
+probe_irq_off,probe_irq_off,selected,20069,1,
+probe_irq_on,probe_irq_on,selected,2260,0,
+register_console,register_console,selected,20447,1,
+release_dentry_name_snapshot,release_dentry_name_snapshot,selected,20478,1,
+seq_printf,seq_printf,selected,20737,3,variadic prototype
+serial_core_register_port,serial_core_register_port,selected,20787,2,
+serial_core_unregister_port,serial_core_unregister_port,selected,20792,2,
+simple_fill_super,simple_fill_super,selected,20998,3,
+simple_pin_fs,simple_pin_fs,selected,21004,3,
+simple_release_fs,simple_release_fs,selected,21007,2,
+simple_start_creating,simple_start_creating,selected,16729,2,
+simple_xattr_get,simple_xattr_get,selected,21024,5,
+simple_xattr_list,simple_xattr_list,selected,21026,4,
+simple_xattr_set,simple_xattr_set,selected,21029,6,more than five BPF argument registers
+simple_xattrs_free,simple_xattrs_free,selected,21032,3,
+strncmp,strncmp,selected,21185,3,
+synchronize_irq,synchronize_irq,selected,14009,1,
+sysfs_create_mount_point,sysfs_create_mount_point,selected,21279,2,
+sysfs_emit,sysfs_emit,selected,21110,3,variadic prototype
+take_dentry_name_snapshot,take_dentry_name_snapshot,selected,21313,2,
+tty_get_frame_size,tty_get_frame_size,selected,21705,1,
+tty_termios_encode_baud_rate,tty_termios_encode_baud_rate,selected,21749,3,
+uart_get_baud_rate,uart_get_baud_rate,selected,21763,5,
+uart_get_rs485_mode,uart_get_rs485_mode,selected,17253,1,
+uart_insert_char,uart_insert_char,selected,21770,5,
+uart_match_port,uart_match_port,selected,21771,2,
+uart_parse_earlycon,uart_parse_earlycon,selected,21772,4,
+uart_parse_options,uart_parse_options,selected,21773,5,
+uart_register_driver,uart_register_driver,selected,21777,1,
+uart_resume_port,uart_resume_port,selected,21778,2,
+uart_set_options,uart_set_options,selected,21782,6,more than five BPF argument registers
+uart_suspend_port,uart_suspend_port,selected,21778,2,
+uart_unregister_driver,uart_unregister_driver,selected,21787,1,
+vfs_get_super,vfs_get_super,selected,21973,3,

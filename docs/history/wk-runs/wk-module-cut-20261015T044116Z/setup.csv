@@ -1,0 +1,14 @@
+metric,value
+pid,2770737
+revision,1e7540f158012779e740fa7ebdbfe4d34dfa5383
+reader_sha256,2c6caee9f704a4e068795f3b39e57391668d73e76b06ee1e305629f78c28f358
+configuration_changes,{}
+guest_cpus,4
+guest_memory_mb,4096
+image_sha256,89212fd43deb32430f8c850c56284138b19c67a7b577e1a5709bbf8433fb43a8
+registered_ids,5700
+new_whole_image_batches,0
+entries_executed,False
+original_functions,214
+source_direct_outside_union,150
+additional_native_apis,61

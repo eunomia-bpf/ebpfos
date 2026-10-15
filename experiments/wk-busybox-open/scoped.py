@@ -72,6 +72,22 @@ def admitted_support(previous):
             and not row.get('native_entry') and row.get('compilation_attempted',True)}
 
 
+def module_scope(manifest, module, original_inventory):
+    """Select complete original module bodies; never import an outside BPF body."""
+    with Path(manifest).open() as stream:
+        members={row['function'] for row in csv.DictReader(stream) if row['module']==module}
+    with Path(original_inventory).open() as stream:
+        originals={row['function'] for row in csv.DictReader(stream,delimiter='\t')}
+    if not members or not members<=originals:
+        raise ValueError('module manifest has no complete original-function selection')
+    return members, originals
+
+
+def outside_bpf_dependencies(record, members, originals):
+    from native_dependencies import ebpf_callees
+    return sorted(set(ebpf_callees(record)) & (originals-members))
+
+
 def prepare(runner, build, raw):
     """Same full-source preparation inputs as WK, without a full compile batch."""
     rc,text=runner.invoke(['python3',runner.ROOT/'experiments/p-asm-files/prepare-batch.py',
@@ -140,7 +156,11 @@ def measure(args):
         def repaired_inventory(build_,source,directory,log,kind):
             return inventory_table(reader_build,source,directory,log,kind)
         runner.inventory_table=repaired_inventory
-    roots=trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv');assert len(roots)==1012
+    module_mode=bool(getattr(args,'module_members',None))
+    if module_mode:
+        roots,originals=module_scope(args.module_members,args.module_name,args.original_inventory)
+    else:
+        roots=trace_names(ROOT/'experiments/m2-busybox-set/canonical-executed.tsv');assert len(roots)==1012
     library=runner.libbpf_archive()
     if not library.is_file():
         library=runner.KERNEL_BUILD/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
@@ -151,9 +171,11 @@ def measure(args):
     provided=read(args.definition_json)
     base=read(ROOT/'results/wk-busybox-open-20261014/baseline-definition.json.gz')
     parent=ROOT/'results/wk-20261013T184705Z'
-    admitted={r['function'] for r in map(json.loads,gzip.open(parent/'per-function.jsonl.gz','rt')) if r['admitted']}
-    admitted.update(read(parent/'busybox-worklist-readback/auxiliary-records.json.gz')['admitted'])
-    if args.admitted_baseline:
+    admitted=set()
+    if not module_mode:
+        admitted={r['function'] for r in map(json.loads,gzip.open(parent/'per-function.jsonl.gz','rt')) if r['admitted']}
+        admitted.update(read(parent/'busybox-worklist-readback/auxiliary-records.json.gz')['admitted'])
+    if args.admitted_baseline and not module_mode:
         admitted.update(admitted_support(args.admitted_baseline))
     baseline_symbols={r['arguments'][1] for r in base['entries']}
     definition(provided,build/'inputs/native-set.def',excluded=roots|admitted,allowed=baseline_symbols)
@@ -164,7 +186,8 @@ def measure(args):
         source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
         libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
         native_set=runner.digest(args.native_set),preparation_native_set=runner.digest(build/'inputs/native-set.def'))
-    identity=dict(scope='1012 original BusyBox roots and necessary real callee units',git=captured.revision,
+    identity=dict(scope=(args.module_name+' module cut; outside original functions native only' if module_mode else
+        '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
     load_jobs=args.load_jobs or args.jobs
@@ -194,6 +217,23 @@ def measure(args):
         if rc:raise RuntimeError(text[-2000:])
         inventory=list(csv.DictReader((build/'inventory/functions-0.tsv').open(),delimiter='\t'))
         by_name={r['function']:r for r in inventory};ids={n:int(r['id']) for n,r in by_name.items()}
+        if module_mode:
+            with args.module_members.open() as stream:
+                units={row['unit'] for row in csv.DictReader(stream) if row['module']==args.module_name}
+            rc,text=runner.cached_command('module/source-ownership',[
+                args.module_source_reader,prepared],raw/'module-source-ownership.log.gz',
+                {'reader':args.module_source_reader,'unit':prepared},{},timeout=600)
+            if rc:raise RuntimeError('module source ownership: '+text[-2000:])
+            described=[json.loads(line) for line in text.splitlines() if line.strip()]
+            described={row['function']:row for row in described if row['kind']=='function'}
+            # Prepared callback specializations may contain original Linux
+            # bodies too. A generated name alone does not place one inside
+            # this module. Unknown ownership also stays outside the BPF cut.
+            outside_generated={name for name,row in described.items()
+                if name not in roots and (row['unit'] or row['source']).split('kernel-src/')[-1] not in units}
+            originals |= outside_generated
+            packed(raw/'module-source-ownership.json.gz',dict(module=args.module_name,
+                source_units=sorted(units),outside_or_unattributed=sorted(outside_generated)))
         if not roots<=by_name.keys():raise RuntimeError('missing original trace roots: '+str(sorted(roots-by_name.keys())))
         if any(by_name[n].get('native_entry') for n in roots):raise RuntimeError('root body removed by global native marking')
         table(raw/'functions.tsv.gz',inventory)
@@ -201,7 +241,7 @@ def measure(args):
         compiled_lower=runner.lower
         def imports(source,index,folder,logs):
             name=by_name_by_id[index]['function'];native_file=build/'native-subsets'/f'{index}.def'
-            definition(provided,native_file,excluded=admitted|{name});state.definition=native_file
+            definition(provided,native_file,excluded=roots if module_mode else admitted|{name});state.definition=native_file
             output=folder/'native.bc'
             env=environment()
             inputs={'unit':source,'native-set':native_file,'btf':runner.image_btf()}
@@ -236,6 +276,15 @@ def measure(args):
                     unit={r['function']:r for r in csv.DictReader((folder/'inventory/functions-0.tsv').open(),delimiter='\t')}
                     if name not in unit or unit[name].get('native_entry'):raise RuntimeError('native pass removed measured root: '+name)
                     own_graph=dict(unit[name],id=str(index))
+                    if module_mode:
+                        outside=outside_bpf_dependencies(own_graph,roots,originals)
+                        if outside:
+                            return index,dict(id=index,function=name,compiled=False,admitted=False,
+                                compiler_stage='native-boundary',
+                                compiler_cause='native-boundary: outside module function lacks a checked native binding',
+                                compiler_message='outside module functions cannot become BPF support: '+', '.join(outside),
+                                native_boundary_unavailable=outside,own_body_verdict='not_compiled',
+                                verification='not_compiled'),None
                     runner.CACHE.materialize(native)
                     source_bytes=native.read_bytes();input_hash=runner.CACHE.blob(source_bytes)
                     outcomes=CompileResults(runner,build);row=outcomes.restore(input_hash,index,name,raw)
@@ -356,7 +405,7 @@ def measure(args):
             row['owner']='' if row['admitted'] else owner(row['normalized_cause'],[])
         audit(runner,build,raw,rows,ready,identity)
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
-        packed(raw/'result.json.gz',dict(roots=1012,compiled=sum(r['compiled'] for r in root_rows),
+        packed(raw/'result.json.gz',dict(roots=len(roots),compiled=sum(r['compiled'] for r in root_rows),
             admitted=sum(r['admitted'] for r in root_rows),closure_complete=sum(r['closure_complete'] for r in root_rows),
             ready=len(ready),real_units=sum(not r.get('native_entry') and r.get('compilation_attempted',True) for r in rows.values()),
             inventory_only_dependencies=len(absent),root_rows=root_rows,image=identity['input']['image.bzImage'],
@@ -373,6 +422,12 @@ def audit(runner,build,raw,rows,ready,identity):
     from retention import load_records
     from cache import key
     from subprograms import collect_evidence
+    if not ready:
+        if any(row.get('admitted') for row in rows.values()):
+            raise RuntimeError('admission recorded without a ready load')
+        packed(raw/'audit.json.gz',dict(complete_triplets=0,exact_receipts=0,
+            own_body_evidence_matches=True,kvm_calls=0))
+        return
     inputs=read(raw/'verdict-cache-inputs.json.gz')
     restored=copy.deepcopy(rows);seen=set();exact=0
     for archive in sorted((raw/'kvm').glob('*.tar.gz')):
@@ -404,6 +459,10 @@ if __name__=='__main__':
     parser.add_argument('--load-jobs',type=int,
         help='host load-preparation workers; compiler workers and KVM configuration are unchanged')
     parser.add_argument('--inventory-reader',type=Path)
+    parser.add_argument('--module-members',type=Path,help='complete module/function CSV; use a strict native outside cut')
+    parser.add_argument('--module-name',help='module name in --module-members')
+    parser.add_argument('--module-source-reader',type=Path,help='read-only prepared-function source-unit census')
+    parser.add_argument('--original-inventory',type=Path,help='borrowed canonical original-function TSV')
     parser.add_argument('--admitted-baseline',type=Path,
         help='keep audited own-body admissions from the preceding scoped run as real eBPF support')
     measure(parser.parse_args())
