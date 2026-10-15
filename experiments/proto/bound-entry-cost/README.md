@@ -7,6 +7,12 @@ switching bookkeeping?
 The [typed direct-call follow-up](../link-call-directions/README.md) completes
 both scalar call directions, including entry without an argument-frame adapter.
 
+The [outer-entry follow-up](../outer-entry-cost/README.md) now measures the
+complete original entry with a common graph observer: removing RT measurement
+code saves about0.39–0.45us, while the remaining observed whole-entry gap to
+separate native Linux is0.26–0.31us. Those scopes include tracing and are not
+an additive decomposition of the earlier inner timer.
+
 ## Setup
 
 Read the preceding [body-cost study](../admitted-call-cost/README.md) and

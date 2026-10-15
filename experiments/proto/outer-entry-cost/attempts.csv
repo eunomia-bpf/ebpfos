@@ -1,0 +1,10 @@
+attempt,outcome,final
+01-build,complete,False
+02-compiled,failed,False
+03-compiled,failed,False
+04-build,complete,False
+05-compiled,complete,False
+06-native,complete,False
+07-build,complete,False
+08-compiled,complete,True
+09-native,complete,True

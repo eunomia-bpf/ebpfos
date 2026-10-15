@@ -1,0 +1,10 @@
+guest,phase,clock_before,clock_after,seen,overflow,count_before,count_after,count_validation
+08-compiled,full0,tsc,tsc,0,0,0,0,1
+08-compiled,bare0,tsc,tsc,0,0,0,0,1
+08-compiled,bare1,tsc,tsc,0,0,0,0,1
+08-compiled,full1,tsc,tsc,0,0,0,0,1
+08-compiled,full2,tsc,tsc,0,0,0,0,1
+08-compiled,bare2,tsc,tsc,0,0,0,0,1
+09-native,native0,tsc,tsc,0,0,0,0,0
+09-native,native1,tsc,tsc,0,0,0,0,0
+09-native,native2,tsc,tsc,0,0,0,0,0

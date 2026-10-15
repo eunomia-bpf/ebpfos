@@ -172,3 +172,17 @@ PX2's [controlled bound-entry measurements](../../experiments/proto/bound-entry-
 The completed [clock attribution](../../experiments/proto/bound-entry-cost/README.md) adds a separate native oracle and repaired per-call controls: 512 real-entry intervals and256 exact observed-RNG matches. Final TSC medians are180/230 ns native and70/115 ns compiled without/with the RNG observer; native observer transitions and compiled inner clocks are different brackets. On HPET the observer-enabled medians are38.240/38.155 us. Neither a cross-clock ratio nor these unequal instrumentation brackets prices activation.
 
 The [typed scalar direct-call follow-up](../../experiments/proto/link-call-directions/README.md) removes the earlier argument-frame adapter and compares the same loaded JIT target through fixed and switchable direct sites. Median differences below0.005 ns are quantization/noise, while paired p99s retain7.3–8.5 ns outliers. Native implementation contrasts of+0.30/−0.31 ns include code generation and layout. Four loaded import bodies contain an ordinary direct E8 call to the native symbol. These small scalar fixtures add no real Linux entry count or general context/effect proof.
+
+The [outer-entry follow-up](../../experiments/proto/outer-entry-cost/README.md)
+observes720 actual source calls in separate original/compiled KVM guests.
+The instrumented replacement's outer median is1.460–1.505us despite an
+inner110–120ns timer. Removing its measurement wrapper saves389.5–450ns;
+the remaining whole-entry contrast is255–310ns over separately run native
+Linux. The common graph observer still perturbs both arms, so neither that
+contrast nor outer-minus-inner is a pure activation price. Accounting stays
+disabled while timing; execution is counted separately afterwards. The full
+sampler's64-record capacity requires separating first64/all80/last16 calls.
+Two attempted probe programs admit but cannot attach: the exact historical
+image lacks kprobe events even after tracefs mounting. Those ENOENT attempts
+give no timings; the existing function-graph interface supplies the final
+observations without changing kernel configuration or verifier limits.
