@@ -1,0 +1,4 @@
+function,arguments,registered,return_kind
+__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,5,True,2
+__ebpfos_native_abi_insert_pages,5,True,1
+__ebpfos_native_abi___vmalloc_node_range_noprof,9,False,2

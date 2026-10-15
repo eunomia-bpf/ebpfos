@@ -1,0 +1,4 @@
+function,status,record_export,registered_target,reason
+__vmalloc_node_range_noprof,exported,__ebpfos_native_abi___vmalloc_node_range_noprof,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,
+insert_pages,exported,__ebpfos_native_abi_insert_pages,__ebpfos_native_abi_insert_pages,
+do_brk_flags,refused,,,no native body in member

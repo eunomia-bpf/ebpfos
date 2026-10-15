@@ -220,7 +220,9 @@ int main(int argc, char **argv) {
       if (!live.count(i - 1) && !scalar(dyn_cast_or_null<DIType>(signature[i]))) droppedScalar = false;
     bool abi = !body->isVarArg() && (body->getCallingConv() == CallingConv::Fast ||
         body->getCallingConv() == CallingConv::C) &&
-        body->arg_size() <= 5 && registers(body->getReturnType(), true);
+        // Ordinary native C exports can feed the scalar-packet exporter.
+        // Registration and the final BPF call still use its five-slot ABI.
+        body->arg_size() <= 16 && registers(body->getReturnType(), true);
     for (Argument &arg : body->args()) abi &= registers(arg.getType());
     bool adapted = false;
     std::set<unsigned> adaptedArguments;

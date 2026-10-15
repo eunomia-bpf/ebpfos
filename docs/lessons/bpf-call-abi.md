@@ -4,6 +4,16 @@ An unmodified Linux source prototype need not fit the BPF backend’s callable A
 
 ## What happened
 
+The [scalar-record/packet composition/CSVs](../../experiments/p-asm-files/native-record-packets-20261014.md)
+finds the five-argument BPF limit incorrectly applied to an intermediate ordinary
+native C export. Permit the existing packet exporter's16-source-input domain;
+register only its five-slot result, retaining both matching-image prototypes.
+The first16-input control used a debug-only `DW_OP_constu`/shift fragment
+unsupported by the record mapper. It remains refused; a one-cell scalar record
+separates the arity boundary from that unsupported expression. The failed
+control is retained under `results/p-native-record-packets-20261014/`;44 host
+controls pass and8,192 generic C ABI KVM pairs match. Caller admission is pending.
+
 The [retained scalar-formal bulk/CSVs](../../experiments/p-asm-files/native-live-inputs-20261014.md)
 finds a killed debug location with a single metadata operand but no LLVM value:
 `va_alloc` crashed in `dyn_cast<Argument>`. Check the actual value before

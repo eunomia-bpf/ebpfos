@@ -1,0 +1,4 @@
+function,overlapping_busybox_paths,compiled_before,compiled_after,bpf_instructions,before_stop,remaining_stop,newly_admitted
+mmap_action_complete,1,False,False,,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO,WK pending
+__vmalloc_node_noprof,243,False,True,31,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO,,WK pending
+__kvmalloc_node_noprof,243,False,False,,LLVM ERROR: native-set __vmalloc_node_range_noprof: source ABI differs from matching-image FUNC_PROTO,LLVM ERROR: native function __traceiter_kmalloc: unmaterialized native function address in global initializer __tracepoint_kmalloc,WK pending
