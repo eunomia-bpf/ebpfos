@@ -118,3 +118,23 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     return PreservedAnalyses::none();
   }
 };
+
+// The ordinary indirect-call pipeline also handles open calls once the native
+// image provides typed entries. Historical/stock images have no such entries;
+// leave their modules untouched, including debug metadata. Never turn a source
+// prototype or an unregistered request file into a callable declaration.
+struct RegisteredCheckedIndirectLower:PassInfoMixin<RegisteredCheckedIndirectLower> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &analyses) {
+    const char *path=std::getenv("EBPFOS_NATIVE_SET");
+    if(!path || !std::getenv("EBPFOS_STATIC_CALL_BTF") || !std::getenv("EBPFOS_TYPE_BTF"))
+      return PreservedAnalyses::all();
+    auto list=ebpfos::native_set::read(path);
+    bool registered=false;
+    for(auto &[source,native]:list.sources)
+      if(source==native && list.entries.count(native) &&
+         (StringRef(native).starts_with("__ebpfos_checked_p") ||
+          StringRef(native).starts_with("__ebpfos_function_ref_")))registered=true;
+    if(!registered)return PreservedAnalyses::all();
+    return CheckedIndirectLower().run(module,analyses);
+  }
+};

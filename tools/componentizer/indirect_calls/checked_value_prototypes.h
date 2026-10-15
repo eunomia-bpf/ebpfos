@@ -9,9 +9,14 @@ struct CheckedPrototypeValues {
   std::map<DIType *,std::set<unsigned>> described;
   explicit CheckedPrototypeValues(Analysis &source):source(source) {
     for(auto &f:source.m)for(auto &i:instructions(f))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
-      if(dbg->getNumVariableLocationOps()==1 && !dbg->getExpression()->getNumElements() &&
-         dbg->getValue()->getType()->isPointerTy() && !dbg->getValue()->getType()->getPointerAddressSpace())
-        declarations[dbg->getValue()].push_back(dbg);
+      if(dbg->getNumVariableLocationOps()==1 && !dbg->isKillLocation() &&
+         !dbg->getExpression()->getNumElements()) {
+        auto *value=dbg->getValue();
+        // LLVM counts an empty metadata location as one operand although
+        // getValue() is null. A killed declaration supplies no source type.
+        if(value && value->getType()->isPointerTy() && !value->getType()->getPointerAddressSpace())
+          declarations[value].push_back(dbg);
+      }
   }
   ImageTypes &types() {
     if(!source.sourceTypes)source.sourceTypes=std::make_unique<ImageTypes>(source.btfPath.c_str(),source.m.getDataLayout());

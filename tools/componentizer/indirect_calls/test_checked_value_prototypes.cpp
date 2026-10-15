@@ -20,7 +20,7 @@ int main(int argc,char **argv) {
   SmallVector<CallInst *> sites;
   for(auto *f:group)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))
     if(!call->isInlineAsm() && !function(call->getCalledOperand()) && !source.sourceCallPrototype(call,0))sites.push_back(call);
-  unsigned controls=0,recovered=0,erased=0,conflicts=0,sameABIConflicts=0;json::Array rows;
+  unsigned controls=0,recovered=0,erased=0,conflicts=0,sameABIConflicts=0,killedControls=0;json::Array rows;
   auto require=[&](bool condition) {
     ++controls;
     if(!condition) {errs()<<"source-type control "<<controls<<" failed after "<<recovered<<" recovered sites\n";
@@ -71,7 +71,8 @@ int main(int argc,char **argv) {
     // BTF facts remain valid without debug; erased cases must refuse.
     SmallVector<std::pair<DbgValueInst *,DIExpression *>> expressions;
     for(auto &i:instructions(f))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
-      if(dbg->getNumVariableLocationOps()==1 && dbg->getValue()->getType()->isPointerTy() &&
+      if(dbg->getNumVariableLocationOps()==1 && !dbg->isKillLocation() &&
+         dbg->getValue() && dbg->getValue()->getType()->isPointerTy() &&
          !dbg->getExpression()->getNumElements()) {
         expressions.push_back({dbg,dbg->getExpression()});
         dbg->setExpression(DIExpression::get(c,{dwarf::DW_OP_LLVM_fragment,0,32}));
@@ -80,11 +81,23 @@ int main(int argc,char **argv) {
     if(!source.objectType(target)) {require(!fragments.get(call));++erased;}
     else require(fragments.get(call)==proto);
     for(auto &[dbg,expression]:expressions)dbg->setExpression(expression);
+    // A removed debug value is a valid empty metadata location. It has a
+    // reported operand count of one and a null getValue(), not a pointer.
+    for(auto &[dbg,expression]:expressions) {
+      auto *saved=dbg->getRawLocation();auto *value=dbg->getValue();
+      dbg->setRawLocation(MDNode::get(c,{}));
+      require(dbg->getNumVariableLocationOps()==1 && !dbg->getValue());
+      CheckedPrototypeValues killed(source);
+      auto found=killed.declarations.find(value);
+      require(found==killed.declarations.end() || !llvm::is_contained(found->second,dbg));
+      dbg->setRawLocation(saved);++killedControls;
+    }
     require(values.get(call)==proto);require(!verifyFunction(*f,&errs()));
   }
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"functions",int64_t(group.size())},
     {"recovered",recovered},{"controls",controls},{"conflicting_signatures_refused",conflicts},
     {"same_register_abi_conflicts_refused",sameABIConflicts},
+    {"empty_debug_locations_ignored",killedControls},
     {"erased_without_whole_declarations_refused",erased},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));
 }

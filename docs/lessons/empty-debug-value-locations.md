@@ -1,0 +1,16 @@
+# A debug operand count does not establish a live value
+
+The [scheduler pipeline check/CSVs](../../experiments/sc-static-calls/SCHEDULER-PIPELINE-20261015.md)
+crashed in `CheckedPrototypeValues` at `getValue()->getType()`. LLVM 18 counts
+an empty metadata location as one operand, while `getValue()` returns null.
+The affected 159-function group contains 15 such locations in five functions.
+The retained symbolized crash identifies the dereference; debugger setup also
+records that gdb was unavailable.
+
+Ignore killed locations and require a live value before considering a whole
+pointer declaration. These locations carry no source type; inventing one or
+removing the source instruction would be unsound. The combined group now
+lowers 152 calls and 66 addresses and remains LLVM-valid. 322 host controls
+include 136 empty-location mutations, retaining erased/conflicting-signature
+refusals. This repairs compiler robustness, not kernel admission or execution.
+Implementation: `tools/componentizer/indirect_calls/checked_value_prototypes.h`.

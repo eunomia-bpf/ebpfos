@@ -444,3 +444,11 @@ publication resolves these references to checked exports. Actual source
 callable values, target metadata and direct call operands remain unchanged.
 The versioned registry entry types end in `.v3`; the target descriptors alone
 establish neither a closed set nor an admitted or loaded function.
+
+
+The ordinary `ebpfos-indirect-lower` pass also attempts checked L1 imports
+following closed-set lowering. It uses the existing source BTF, execution-image
+BTF and native definition environment. Images without checked entries skip this
+step without creating debug metadata. Each attempted rewrite still needs its
+matching image prototype and normal kfunc argument/result checks; a request
+file supplies no runtime registration. See the [scheduler pipeline check](../../../experiments/sc-static-calls/SCHEDULER-PIPELINE-20261015.md).

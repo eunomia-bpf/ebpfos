@@ -8,9 +8,11 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/Signals.h"
 #include <fstream>
 int main(int argc,char **argv) {
-  if(argc!=5 && argc!=7)return 2;
+  sys::PrintStackTraceOnErrorSignal(argv[0]);
+  if(argc!=5 && argc!=7 && argc!=8)return 2;
   LLVMContext context;SMDiagnostic error;
   auto module=getLazyIRFileModule(argv[1],error,context,true);if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -20,6 +22,25 @@ int main(int argc,char **argv) {
     if(name.empty() || !unique.insert(name).second)return 2;
     auto *f=module->getFunction(name);if(!f){errs()<<"missing scoped function: "<<name<<'\n';return 2;}
     if(auto e=f->materialize()){errs()<<toString(std::move(e));return 2;}group.push_back(name);
+  }
+  if(argc==8) {
+    if(StringRef(argv[7])!="pipeline")return 2;
+    std::string reportPath=std::string(argv[4])+".pipeline.json";
+    setenv("EBPFOS_STATIC_CALL_BTF",argv[2],1);
+    setenv("EBPFOS_TYPE_BTF",argv[5],1);
+    setenv("EBPFOS_NATIVE_SET",argv[6],1);
+    setenv("EBPFOS_CHECKED_INDIRECT_OUT",reportPath.c_str(),1);
+    PassBuilder builder;llvmGetPassPluginInfo().RegisterPassBuilderCallbacks(builder);
+    ModuleAnalysisManager analyses;builder.registerModuleAnalyses(analyses);
+    ModulePassManager passes;
+    if(auto error=builder.parsePassPipeline(passes,"ebpfos-indirect-lower,verify")) {
+      errs()<<toString(std::move(error));return 2;
+    }
+    passes.run(*module,analyses);
+    for(auto &name:group)if(verifyFunction(*module->getFunction(name),&errs()))return 1;
+    auto buffer=MemoryBuffer::getFile(reportPath);
+    if(!buffer) {outs()<<"{\"registered_entries_absent\":true}\n";return 0;}
+    outs()<<(*buffer)->getBuffer();return 0;
   }
   if(argc==7) {
     CheckedIndirectLower pass;auto report=pass.lower(*module,argv[2],argv[5],argv[6]);

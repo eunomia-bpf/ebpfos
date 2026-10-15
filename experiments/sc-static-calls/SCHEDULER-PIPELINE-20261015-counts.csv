@@ -1,0 +1,14 @@
+metric,count
+affected_functions,159
+indirect_calls_lowered,152
+address_uses_lowered,66
+llvm_validity_losses,0
+empty_debug_locations,15
+functions_with_empty_debug_locations,5
+source_type_controls,322
+empty_location_mutation_controls,136
+automatic_byte_identical_noops,4
+unknown_wide_calls_unchanged,2
+nested_function_constant_operands,0
+wk_baseline_indirect_first_stops,97
+new_kvm_runs,0

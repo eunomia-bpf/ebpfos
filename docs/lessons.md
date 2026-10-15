@@ -405,6 +405,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — August nested pointer/retry caps and later I/O caps bounded chosen work without establishing source completion; faithful continuation remains required.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [A debug operand count does not establish a live value](lessons/empty-debug-value-locations.md) — Empty metadata reports one location but no value; killed declarations supply no source type.
 - [Excluding every parameter lost an inlined callee's enclosing-object view](lessons/inlined-parameter-source-views.md) — An inlined callee parameter is a local source view only with its actual scope evidence.
 - [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
 - [Recursive type comparison revisited the same graph pairs](lessons/btf-graph-comparison-complexity.md) — Shared visited pairs repaired an abandoned exponential traversal.

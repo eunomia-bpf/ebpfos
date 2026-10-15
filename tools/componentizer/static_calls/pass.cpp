@@ -2937,7 +2937,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     b.registerPipelineParsingCallback([](StringRef n,ModulePassManager &p,ArrayRef<PassBuilder::PipelineElement>){
       if(n=="ebpfos-static-call-discovery"){p.addPass(Discovery());return true;}
       if(n=="ebpfos-indirect-discovery"){p.addPass(IndirectDiscovery());return true;}
-      if(n=="ebpfos-indirect-lower"){p.addPass(IndirectLower());return true;}
+      if(n=="ebpfos-indirect-lower"){
+        p.addPass(IndirectLower());p.addPass(RegisteredCheckedIndirectLower());return true;
+      }
       if(n=="ebpfos-checked-indirect-lower"){p.addPass(CheckedIndirectLower());return true;}
       if(n=="ebpfos-static-call-lower"){p.addPass(Lower());return true;}
       if(n=="ebpfos-static-call-bind"){p.addPass(Bind());return true;}return false;
