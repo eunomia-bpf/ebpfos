@@ -13,7 +13,9 @@ unreached_published,63
 peak_simultaneous_replacements,1
 timed_functions,13
 all_timed_functions_in_chunk0,True
-common_clock_comparisons_established,0
 compiler_calls_for_extract,0
 kvm_calls_for_extract,0
 existing_headline_controls_passed,6
+same_function_graph_recorder_path_functions,13
+timekeeping_endpoint_difference,True
+pure_activation_or_body_cost_isolated,False

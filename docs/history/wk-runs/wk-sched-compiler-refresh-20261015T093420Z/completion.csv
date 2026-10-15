@@ -1,0 +1,16 @@
+metric,value
+originals,827
+compiled,560
+own_body_admitted,135
+closure_complete,91
+exact_loaded_objects,529
+reused_verdicts,0
+fresh_KVM_verdicts,529
+compiled_outside_bodies,0
+loaded_outside_bodies,0
+typed_runtime_inputs,135
+missing_runtime_inputs,0
+runtime_archive_bytes,17763785
+compiler_calls_for_readback,0
+kvm_calls_for_readback,0
+existing_module_report_controls_passed,5

@@ -1,0 +1,4 @@
+function,previous_compiled,compiled,previous_own,own,previous_closure,closure,previous_first_stop,current_first_stop,own_evidence
+init_cfs_rq,True,True,False,True,False,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,"{""function"": ""init_cfs_rq"", ""load_id"": 4519, ""raw_function"": ""__wk_btf_696e69745f6366735f7271"", ""subprogram"": 1, ""verdict"": ""admitted""}"
+init_dl_rq_bw_ratio,True,True,False,True,False,True,"R1 type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",,"{""function"": ""init_dl_rq_bw_ratio"", ""load_id"": 4558, ""raw_function"": ""__wk_btf_696e69745f646c5f72715f62775f726174696f"", ""subprogram"": 1, ""verdict"": ""admitted""}"
+wait_bit_init,True,True,True,True,True,False,,,"{""function"": ""wait_bit_init"", ""load_id"": 4879, ""raw_function"": ""__wk_btf_776169745f6269745f696e6974"", ""subprogram"": 1, ""verdict"": ""admitted""}"

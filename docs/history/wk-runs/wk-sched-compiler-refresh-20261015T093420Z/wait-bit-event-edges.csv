@@ -1,0 +1,3 @@
+function,artifact,event_entries,closure_complete,own_body_admitted,object_sha256
+wait_bit_init,independently compiled source object,"asm_exc_invalid_op,exc_invalid_op",False,True,8ef44efe5e0153e983ac4243d0e4daca8c6d15dd0e5ddc76295ffa85721f7d9d
+wait_bit_init,actual loaded object,,False,True,9246c1e2d0274c73727fab032341b70716680bec316bb8063f1112e70d83f255

@@ -95,6 +95,6 @@ def execution_columns(text):
         '|---|---|---|']
     for row in rows:
         lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
-    lines += ['', 'Latest RT: isolated replacements (peak one), with a different image/cohort from WK admission. Its timed native/compiled pair ends on HPET/TSC, so current per-call comparison is unestablished. Earlier matched-clock RT and separate PX2 direct-binding/complete-entry observations retain their own scopes. PX2 fixtures add zero real-entry credit; simultaneous scheduler replacement and plain direct-call activation remain open. [Execution names, losses and cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
+    lines += ['', 'Latest RT: isolated replacements (peak one), with a different image/cohort from WK admission. Function-graph durations use sched_clock; differing HPET/TSC timekeeping endpoints alone do not invalidate these instrumented observations. Separate PX2 direct-binding/complete-entry observations retain their own scopes. PX2 fixtures add zero real-entry credit; simultaneous scheduler replacement and plain direct-call activation remain open. [Execution names, losses and cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
     first,rest=text.split('\n',1)
     return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()

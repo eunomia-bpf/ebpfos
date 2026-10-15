@@ -1,0 +1,5 @@
+source_pin,path,observation,meaning
+5b36c7cb799a421fd7c2fac6aa1bea7b86aa16d6,kernel/trace/trace_functions_graph.c,ftimes->calltime = trace_clock_local(); rettime = trace_clock_local();,per-call function-graph duration recorder
+5b36c7cb799a421fd7c2fac6aa1bea7b86aa16d6,kernel/trace/trace_clock.c,clock = sched_clock();,duration clock independent of timekeeping clocksource selection
+5b36c7cb799a421fd7c2fac6aa1bea7b86aa16d6,arch/x86/kernel/tsc.c,native_sched_clock uses TSC even when marked unstable; sched_clock may use its paravirtual binding,HPET timekeeping endpoint alone does not identify the actual duration clock
+9a1acebc5,experiments/rt-live/extract.py,durations() parses the function-graph duration before the function name in the final v2 window,"reported costs are instrumented graph intervals, not request transport times"
