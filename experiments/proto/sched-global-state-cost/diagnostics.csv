@@ -1,0 +1,6 @@
+phase,result,reason,recorded_timed_calls
+native_fixture_compile,1,RT/DL PELT averages are rq.avg_rt and rq.avg_dl; fixed before execution,0
+host_control_compile,1,C++ ternary pointer types needed explicit Value base,0
+post_run_native_audit,1,RT retired old aggregate; six original sections compared with canonical native base; BTF checked against pushed digest,0
+long_fixture_link,1,duplicate init stub; renamed long init function,0
+long_controller,2,opened32-call primary device;256-call request refused before recording;64 timed warmup calls and64 native comparison calls had executed,0

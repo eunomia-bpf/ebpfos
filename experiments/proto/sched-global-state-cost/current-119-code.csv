@@ -1,0 +1,7 @@
+function,jit_bytes,direct_call_sites,protected_read_range_guards,static_frame_operands,branch_sites
+effective_cpu_util,609,2,8,2,34
+idle_cpu,251,1,4,0,12
+dl_bw_visited,165,1,2,0,8
+cpu_idle_poll_ctrl,86,0,1,0,3
+sched_update_scaling,262,0,3,0,16
+update_max_interval,101,0,1,0,2

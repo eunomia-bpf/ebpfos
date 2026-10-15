@@ -1,0 +1,7 @@
+slot,diagnostic_id,function,native_parameters,native_arg_names,compiled_parameters,result_bits,packet,source_unit
+0,0,effective_cpu_util,4,cpu;util_cfs;min;max;,4,64,0,4513
+1,1,idle_cpu,1,cpu;,1,32,0,4710
+2,2,dl_bw_visited,2,cpu;cookie;,2,1,0,4679
+3,3,cpu_idle_poll_ctrl,1,enable;,1,0,0,4560
+4,4,sched_update_scaling,0,,0,32,0,4445
+5,5,update_max_interval,0,,0,0,0,4517

@@ -1,0 +1,10 @@
+stage,matching_windows,timed_calls
+native,54144,607680
+compiled,54144,607680
+checks,54144,607680
+divide,54144,607680
+paired,23688,265860
+non_sleepable_entry_context,0,0
+current_119,54144,607680
+long_failed_controller,0,0
+long_paired,30240,7741440

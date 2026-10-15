@@ -1,0 +1,7 @@
+function,same_after_function_address_resolution,global_symbol_references_equal
+cpu_idle_poll_ctrl,1,1
+dl_bw_visited,1,1
+effective_cpu_util,1,1
+idle_cpu,1,1
+sched_update_scaling,1,1
+update_max_interval,1,1

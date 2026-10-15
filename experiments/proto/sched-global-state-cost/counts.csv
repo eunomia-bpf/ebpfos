@@ -1,0 +1,14 @@
+measure,value
+KVM_guests,9
+full_object_admissions,54
+matching_windows,324648
+timed_calls,11045700
+newly_timed_functions,6
+linked_originals,106
+remaining_not_timed_here,100
+real_entries_activated,0
+linked_originals_current,119
+current_originals_timed_here,6
+current_originals_not_retimed,113
+current_originals_historically_timed,98
+current_originals_never_timed,21

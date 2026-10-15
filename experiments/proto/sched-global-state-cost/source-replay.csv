@@ -1,0 +1,12 @@
+source,executed_source,sha256,final_source_matches
+carrier.c,results/proto-sched-global-state-cost-20261015-01/image-build-02/carrier.c.gz,fba52ce4bfe4c7f8fc7a56504454ca512ab5395c1ec62ad1995699f1f1745004,1
+abi.h,results/proto-sched-global-state-cost-20261015-01/image-build-02/abi.h.gz,c5281f3975fb9612c8684c33026b3cf33ebfac6c16d4c82b27475460b40bf400,1
+shape.cpp,results/proto-sched-global-state-cost-20261015-01/attempts/04-variants/shape.cpp.gz,91cd48fd955de8a0f82c5b3649f317a2d68829679bc789d03ba58c46a40794fc,1
+inspect.cpp,results/proto-sched-global-state-cost-20261015-01/attempts/02-build/inspect.cpp.gz,baed8032758e705c557ce1880837833f2a8a2c17f400d44f96f18aa02de178d2,1
+control.cpp,results/proto-sched-global-state-cost-20261015-01/attempts/02-build/control.cpp.gz,530536cc4e3e0331cd2efacbfdec25d64fe073e485e68e3cdde817b1bc4dedac,1
+paired.cpp,results/proto-sched-global-state-cost-20261015-01/attempts/02-build/paired.cpp.gz,e49bc4f5023e29bcc56af625ee88ada3232c524da905e18a9b6e1e6c909cf1c0,1
+context.cpp,results/proto-sched-global-state-cost-20261015-01/attempts/02-build/context.cpp.gz,97c74efc0ee7816ded8950230173b19eb199c52b1ea0ebf97b66c5e2b403c647,1
+carrier-long.c,results/proto-sched-global-state-cost-20261015-01/long-window/image-build-02/carrier-long.c.gz,d1032fc619c2d23bd17c468d67a1b3f25886e589fb1d426073c8ef375311f49c,1
+long.cpp,results/proto-sched-global-state-cost-20261015-01/long-window/attempts/02-paired/long.cpp.gz,652291544080946b2aeba01588c9bfcd3e2bbcc129dc2bbcc77c1cb8c3a6189e,1
+control-long.cpp,results/proto-sched-global-state-cost-20261015-01/long-window/attempts/02-paired/control-long.cpp.gz,3bd397f5952f9a0552c58dadb83d7667423bab1a10499141065dba0b39cb5c53,1
+check.cpp,results/proto-sched-global-state-cost-20261015-01/attempts/10-context/check.cpp.gz,61aefe319b534c995e011d7873415ec0d9d4e9aeb1ff0f6ab618e164470e9065,1

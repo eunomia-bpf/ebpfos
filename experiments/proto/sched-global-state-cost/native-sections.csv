@@ -1,0 +1,7 @@
+function,section,bytes,original_prefix_unchanged,sha256,reference
+effective_cpu_util,.text.effective_cpu_util,179,1,045a9f268a920589fdabc7937eec6368fef0b7ee44a15e8ffa2a57379ceb4eb2,/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux.o
+idle_cpu,.text.idle_cpu,61,1,179650cfa6d892c46673247401b2c57b10c67d27730141b897f41808dcf2c249,/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux.o
+dl_bw_visited,.text.dl_bw_visited,47,1,49e555187ace85e7ab0d1b5caa334c77830e49b7b3c14da8dfaee3b228ac128b,/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux.o
+cpu_idle_poll_ctrl,.text.cpu_idle_poll_ctrl,21,1,dd6746c1bba79e508ef20a79a6319bd1124a2f280f280f47de647ddb7c716d45,/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux.o
+sched_update_scaling,.text.sched_update_scaling,79,1,8ade22dd41b78e4d394b2d69e6d69766ee7ad44bf9a2f9a4a92e373f0557cf36,/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux.o
+update_max_interval,.text.update_max_interval,40,1,9258de11f3fad79243dc6a2adfeb0fa5f981520a227326cff7f9898b9ae5ef8e,/var/tmp/sc-native-inline-cr4-20261012/image/vmlinux.o
