@@ -1,0 +1,10 @@
+metric,value
+functions,827
+compiled,560
+compiler_failures,267
+previous_compiled,560
+gained,0
+lost,0
+terminal_compile_rows_restored,0
+own_body_admitted,pending
+closure_complete,pending

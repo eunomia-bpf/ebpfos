@@ -1,0 +1,19 @@
+metric,value
+predecessor,wk-sched-compiler-refresh-20261015T103846Z
+superseded_waiter_pid,3141114
+waiter_pid,3153633
+requested_compiler,55500676d28329803e18c6bbbb0dfae3a4e2aadf
+coalesce_committed_compiler_at_launch,True
+next_inputs,"{""definition"": ""/workspaces/repository/experiments/p-asm-files/native-context-assembly-20261015.def"", ""image"": ""/workspaces/repository/.build/u-scheduler-image-storage-20261015/image"", ""image_sha256"": ""2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d"", ""provider_image"": ""/workspaces/repository/.build/u-scheduler-image-storage-20261015/image"", ""registry.json.gz"": ""/workspaces/repository/results/wk-sched-compiler-refresh-20261015T103846Z/next-typed-storage-registry.json.gz"", ""registry.serial.log.gz"": ""/workspaces/repository/results/u-scheduler-image-storage-20261015/typed-scheduler-image-registry-serial.log.gz""}"
+same_native_machine_object,True
+same_kernel_configuration,True
+functions_unchanged,21878
+type_pairs_unchanged,41366
+registry_ids,5808
+registry_groups,14
+canonical_images_copied,0
+new_WK_compiler_calls,0
+new_WK_KVM_calls,0
+active_controllers_unchanged,"[2114752, 3121158, 3134909]"
+verification_guest_cpus,4
+verification_guest_memory_mb,4096
