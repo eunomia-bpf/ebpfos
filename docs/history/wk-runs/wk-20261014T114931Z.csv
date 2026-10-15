@@ -83,7 +83,7 @@ source dependency (overlapping sets),__rb_reserve_next,3976,compiled original fu
 source dependency (overlapping sets),__ebpfos_asm_role___get_user_nocheck_8_u_,3953,compiled original functions,compiler-checkpoint.json.gz
 source dependency (overlapping sets),__ebpfos_bound_tp_func_write_msr,3935,compiled original functions,compiler-checkpoint.json.gz
 source dependency only,dependency not compiled,9238,compiled original functions,compiler-checkpoint.json.gz
-compile cache operation,blob_decode_executed,54077,operations,compiler-checkpoint.json.gz
+compile cache operation,blob_decode_executed,54078,operations,compiler-checkpoint.json.gz
 compile cache operation,build/abi.so_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,build/arg-packets.so_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,build/asm-files.so_executed,1,operations,compiler-checkpoint.json.gz
@@ -126,7 +126,7 @@ compile cache operation,function_result_executed,21560,operations,compiler-check
 compile cache operation,image/assembly_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/bindings_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/compiled-calls_executed,1,operations,compiler-checkpoint.json.gz
-compile cache operation,image/compiled-calls_reused,4,operations,compiler-checkpoint.json.gz
+compile cache operation,image/compiled-calls_reused,5,operations,compiler-checkpoint.json.gz
 compile cache operation,image/native-set_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/original-inventory_executed,1,operations,compiler-checkpoint.json.gz
 compile cache operation,image/prepare_executed,1,operations,compiler-checkpoint.json.gz
@@ -148,4 +148,6 @@ compile cache operation,lower/refine_executed,26650,operations,compiler-checkpoi
 compile cache operation,lower/types_executed,26650,operations,compiler-checkpoint.json.gz
 compile cache operation,preparation_failure_executed,16726,operations,compiler-checkpoint.json.gz
 compile cache operation,preparation_result_executed,16726,operations,compiler-checkpoint.json.gz
-compile phase before preparation,cache_elapsed,83475.64865815919,seconds,compiler-checkpoint.json.gz
+compile cache operation,stock_load_executed,17149,operations,compiler-checkpoint.json.gz
+compile cache operation,stock_load_reused,453,operations,compiler-checkpoint.json.gz
+compile phase before preparation,cache_elapsed,86956.07866071258,seconds,compiler-checkpoint.json.gz
