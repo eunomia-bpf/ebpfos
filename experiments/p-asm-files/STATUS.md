@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[BTF record-adapter PoC/CSVs](native-record-adapters-20261015.md): one generator
+covers 5,569/5,577 declared targets; 8 variadics retain reasons. Whole generated C
+module and size assertions compile. One 16,384-pair KVM family matches. No adapter
+is registered/wired yet: class instances removed 0, new admissions 0. Program-local
+record carrier rejects image-type identity; checked construction/field contracts,
+physical ABI validation and generic extern binding remain. SC gets this constraint
+for L1 checked dispatch; no cast or matching relaxation is supplied.
+
 [Native nullable results/CSVs](native-nullable-results-20261015.md): 2 interfaces,
 4 call instances, 3 roots: advanced 3, admitted WK pending, lost 0; all 3 newly
 compile. One generic KVM family 8,192 pairs/zero differences; 21 controls.

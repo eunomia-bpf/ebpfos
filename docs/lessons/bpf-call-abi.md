@@ -707,3 +707,21 @@ Source debug formal counts can exceed physical formals after IPO; the retained
 result description and checked physical prototype have different roles. Three
 callers advance/compile, zero losses; KVM matches 8,192 generic pairs including
 2,048 NULL inputs and 3,072 aliases. Raw: `results/p-native-nullable-results-20261015/`.
+
+## BTF record-adapter generation and carrier identity, 2026-10-15
+
+The [whole-boundary generator PoC/CSVs](../../experiments/p-asm-files/native-record-adapters-20261015.md)
+emits 5,569 complete typed C adapters in one module. BTF INT records may have
+arbitrary identifier names: the C dumper emits their names without definitions.
+Reify those identifiers from their widths/encodings and assert each complete
+value size; the initial five missing-name errors remain raw. Anonymous records
+need one shared alias per BTF ID across the callee and packet; pointer pointees
+may require explicitly dumping their complete record before use. Native physical
+ABI still needs independent checking because BTF does not reverse IPO.
+A real KVM carrier first mistakes a target ID for the local ID expected by
+`bpf_obj_new` (2 instructions); with the local ID it rejects at `path_get`
+(7 instructions): identical `path` spelling does not give program-local memory
+an image BTF identity. No cast or relaxed matcher is a substitute for checked
+record construction/field contracts. Generic native differential matches 16,384
+pairs; no generated adapter or original body is admitted/executed as eBPF. Raw:
+`results/p-native-record-adapters-20261015/`.

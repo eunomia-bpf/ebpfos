@@ -1,0 +1,9 @@
+native,adapter,arguments,value_record_arguments,record_result,pointer_record_checks_required,status,reason
+SEQ_printf,,,,,,refused,void or variadic value slot
+acpi_ut_predefined_bios_error,,,,,,refused,void or variadic value slot
+acpi_ut_predefined_info,,,,,,refused,void or variadic value slot
+acpi_ut_predefined_warning,,,,,,refused,void or variadic value slot
+bpf_stream_stage_printk,,,,,,refused,void or variadic value slot
+console_prepend_message,,,,,,refused,void or variadic value slot
+sysctl_err,,,,,,refused,void or variadic value slot
+warn_alloc,,,,,,refused,void or variadic value slot
