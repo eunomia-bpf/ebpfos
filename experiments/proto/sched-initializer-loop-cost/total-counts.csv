@@ -1,0 +1,12 @@
+measure,value
+KVM_guests,8
+full_object_admissions,38
+full_object_refusals,1
+matching_windows,601600
+recorded_timed_calls,6752000
+current_originals,137
+current_historically_timed,107
+current_untimed,30
+current_retimed,5
+real_entries_activated_here,0
+RT_separately_active,135

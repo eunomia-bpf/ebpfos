@@ -1,0 +1,15 @@
+stage,copy,form,result,writer_rows,functions,slots,verified,jit_bytes
+reemitted,0,base,0,372,156,3829,18001,24581
+reemitted,1,base,0,372,156,3829,18001,24581
+reemitted,2,base,0,372,156,3829,18001,24581
+reemitted,0,full,0,372,156,4610,17199,28629
+reemitted,1,full,0,372,156,4610,17199,28629
+reemitted,2,full,0,372,156,4610,17199,28629
+exact,0,base,0,372,156,3829,18001,24581
+exact,1,base,0,372,156,3829,18001,24581
+exact,2,base,0,372,156,3829,18001,24581
+exact,0,full,0,372,156,4610,17199,28629
+exact,1,full,0,372,156,4610,17199,28629
+exact,2,full,0,372,156,4610,17199,28629
+context,context,base,0,372,156,3829,18001,24581
+context,context,full,0,372,156,4610,17199,28629

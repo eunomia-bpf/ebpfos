@@ -1,0 +1,10 @@
+cohort,source,executed_archive,sha256,identical
+121,carrier.c,results/proto-sched-initializer-loop-cost-20261015-01/image-build-01/carrier.c.gz,146d5a722fd7174c9822f0022a43c04b96a0488eae436562b0c584ac46eae630,1
+121,abi.h,results/proto-sched-initializer-loop-cost-20261015-01/attempts/01-build/abi.h.gz,9f27a16b1bcb17f5a9e305ef5654637051cd0f14e02bf6dad1c956f33a0cf051,1
+121,inspect.cpp,results/proto-sched-initializer-loop-cost-20261015-01/attempts/01-build/inspect.cpp.gz,3442c291bef79c5586d08c25309161f7237f8da5379a9622aaec2c9b4a518eef,1
+121,control-initial.cpp,results/proto-sched-initializer-loop-cost-20261015-01/attempts/03-compiled/control.cpp.gz,c1bb2512995f3b8b882962c9acb54a208fb9ab80153b9d6f77bc1a5649e0af7a,1
+121,control.cpp,results/proto-sched-initializer-loop-cost-20261015-01/attempts/04-combined/control.cpp.gz,d7c89356f73ec734c006548633c1558cc278ae20f62d699d74d2470bd2ff5ce9,1
+137,carrier.c,results/proto-sched-initializer-loop-cost-20261015-01/current137/image-build-01/carrier.c.gz,146d5a722fd7174c9822f0022a43c04b96a0488eae436562b0c584ac46eae630,1
+137,abi.h,results/proto-sched-initializer-loop-cost-20261015-01/current137/attempts/02-native/abi.h.gz,9f27a16b1bcb17f5a9e305ef5654637051cd0f14e02bf6dad1c956f33a0cf051,1
+137,inspect.cpp,results/proto-sched-initializer-loop-cost-20261015-01/current137/attempts/02-native/inspect.cpp.gz,3442c291bef79c5586d08c25309161f7237f8da5379a9622aaec2c9b4a518eef,1
+137,control-current.cpp,results/proto-sched-initializer-loop-cost-20261015-01/current137/attempts/04-compiled/control-current.cpp.gz,fcd896fd3426fe3f1143e8f21a7fb9ff8d03c2c2c4b8503a54dc569df27d1318,1

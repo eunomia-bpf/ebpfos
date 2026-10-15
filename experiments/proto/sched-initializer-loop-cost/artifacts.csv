@@ -1,0 +1,9 @@
+path,bytes,sha256
+results/proto-sched-initializer-loop-cost-20261015-01/work/builtin.o,22232,64d9f01471f83845336056e8c93f19d29299670dbb9730cf6b4e0efea13a4933
+results/proto-sched-initializer-loop-cost-20261015-01/work/control,5239200,e3add53f15606c70897a482d45c16ac482a2c170946e46d4fe819e46400b25e5
+results/proto-sched-initializer-loop-cost-20261015-01/work/measurement-image-01/vmlinux,72365560,9730d9fa233d2ddd429a4acb4a06d41be032892f2688d78395cb6cd0887bdd04
+results/proto-sched-initializer-loop-cost-20261015-01/work/measurement-image-01/arch/x86/boot/bzImage,3376128,ecc373f3fecce2aa5ee82ad10d7d921b947b7098ff391086069be8d00b03947d
+results/proto-sched-initializer-loop-cost-20261015-01/current137/work/builtin.o,22232,64d9f01471f83845336056e8c93f19d29299670dbb9730cf6b4e0efea13a4933
+results/proto-sched-initializer-loop-cost-20261015-01/current137/work/control-current,5239208,4263daf873a7c88af1afc966b08796c930435908eecd26b8d8565e5eab35ab9d
+results/proto-sched-initializer-loop-cost-20261015-01/current137/work/measurement-image-01/vmlinux,71179912,26251784cd14a0c48465ce7c80776cd4b37748e77caf59caf2b6dabdc162cefe
+results/proto-sched-initializer-loop-cost-20261015-01/current137/work/measurement-image-01/arch/x86/boot/bzImage,3310592,934970522094eca63929644abb6bc67e6a86b89a5bf3c22cb931b73b7f19c078

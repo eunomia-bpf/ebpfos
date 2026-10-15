@@ -1,0 +1,3 @@
+control,returncode,expected_refusal,executed
+99,7,1,0
+unknown,7,1,0

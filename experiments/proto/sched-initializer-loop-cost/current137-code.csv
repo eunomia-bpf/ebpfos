@@ -1,0 +1,11 @@
+form,function,jit_bytes,call_sites,branches,bit_clear_sites,bit_set_sites,frame_operands
+base,init_rt_rq,202,0,2,1,1,0
+base,init_dl_rq,76,1,1,0,0,0
+base,cpu_in_idle,62,0,2,0,0,0
+base,in_sched_functions,104,0,4,0,0,0
+base,cpufreq_remove_update_util_hook,57,1,1,0,0,0
+full,init_rt_rq,4250,0,1,100,1,0
+full,init_dl_rq,76,1,1,0,0,0
+full,cpu_in_idle,62,0,2,0,0,0
+full,in_sched_functions,104,0,4,0,0,0
+full,cpufreq_remove_update_util_hook,57,1,1,0,0,0

@@ -1,0 +1,4 @@
+function,btf_id,offset,size,source_callee
+init_dl_rq,60095,80,8,init_dl_rq_bw_ratio
+init_dl_rq,60095,88,8,init_dl_rq_bw_ratio
+init_dl_rq,60095,96,8,init_dl_rq_bw_ratio
