@@ -1,0 +1,14 @@
+artifact,sha256,role
+/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,borrowed input
+/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,borrowed input
+.build/p-native-binding-bulk-20261014/common-catalog/early-ready/vmlinux,3dd723a0fc83bb5561ceb1c4a461208c296ef89c0e4875da2f19198752d0a426,borrowed input
+.build/p-native-binding-bulk-20261014/common-catalog/early-ready/arch/x86/boot/bzImage,9e5b95be82c80dc6bbd92436404b936df0c78ce7fd054931af6f018d678516ad,borrowed input
+experiments/p-asm-files/native-common-catalog-20261015.def,fa0f3fc8a6a151ec552ca74ff5079a635c79690f98ca40c3c75cc0ade8d53eca,compiler / scope / metadata
+experiments/p-asm-files/native-common-catalog-20261015-capture.def,60bc9e399d705501e12c45b79d3b14a7de42ec2b47217e9858191340901757b6,compiler / scope / metadata
+.build/sc-common-scheduler-20261015/visibility-poc,baa0ea0be700f31c875fd193245a4db0ecf982ef537fddd32eff8dbaa4174201,compiler / scope / metadata
+.build/sc-common-scheduler-20261015/visibility-shapes,3195faf1193f1688d96ab5ab326eaa8c6c4b300f7b8ac954ca2c6ce206d0f055,compiler / scope / metadata
+.build/sc-common-scheduler-20261015/scheduler.txt,c57cb6a03e1e2afdbb7aeb28ef65b02c851698f843ae57d00db6123cc4cef7bf,compiler / scope / metadata
+/workspaces/repository/.build/sc-common-scheduler-20261015/commit-source/tools/componentizer/indirect_calls/checked_lower.h,561fade04866956e8d82d9563b604ca77649a3c4e396b1156d5eac32f2488c34,compiler / scope / metadata
+/workspaces/repository/.build/sc-common-scheduler-20261015/commit-source/tools/componentizer/indirect_calls/test_checked_lower_shapes.cpp,7272729ab013da6ff1aec931c6e4d0290c33f9039ff80d489352e6fa648e927e,compiler / scope / metadata
+/workspaces/repository/.build/sc-common-scheduler-20261015/commit-source/tools/componentizer/native_set/declarations.h,17a469cb9034eeeb444c934f682fa32a9f3a2dfb2a0c9fdd1b40caf5cfc17c0e,compiler / scope / metadata
+results/sc-common-scheduler-20261015/evidence.tar.gz,e8ec3c3cd0775bc72b19500a91bdbb2f9ed96058d6d0e1f316d4c1746099900d,compressed raw; no canonical artifacts or kernel links

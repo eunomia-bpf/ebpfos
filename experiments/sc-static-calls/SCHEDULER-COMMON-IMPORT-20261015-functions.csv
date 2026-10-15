@@ -1,0 +1,160 @@
+function,call_instances,lowered_calls,reference_uses,typed_references,llvm_valid,prior_wk_phase,prior_wk_cause,admitted
+__balance_callbacks,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__balance_push_cpu_stop,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+__dequeue_entity,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+__enqueue_entity,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+__resched_curr,1,1,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+__sched_balance_update_blocked_averages,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__schedule,7,7,0,0,1,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,unmeasured
+__set_cpus_allowed_ptr_locked,1,1,3,3,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+__traceiter_ipi_send_cpu,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_ipi_send_cpumask,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_pelt_cfs_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_pelt_dl_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_pelt_hw_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_pelt_irq_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_pelt_rt_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_pelt_se_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_compute_energy_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_cpu_capacity_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_dl_replenish_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_dl_server_start_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_dl_server_stop_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_dl_throttle_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_dl_update_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_entry_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_exit_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_kthread_stop,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_kthread_stop_ret,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_kthread_work_execute_end,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_kthread_work_execute_start,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_kthread_work_queue_work,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_migrate_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_overutilized_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_pi_setprio,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_prepare_exec,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_process_exec,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_process_exit,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_process_fork,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_process_free,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_process_wait,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_set_need_resched_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_set_state_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_stat_runtime,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_switch,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_update_nr_running_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_util_est_cfs_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_util_est_se_tp,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_wait_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_wake_idle_without_ipi,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_wakeup,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_wakeup_new,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__traceiter_sched_waking,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__wait_on_bit,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__wait_on_bit_lock,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__wake_up_common,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+__x64_sys_sched_rr_get_interval,1,1,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+__x64_sys_sched_setattr,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+activate_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+asym_cpu_capacity_scan,0,0,2,2,1,load_or_dependency,dependency not compiled,unmeasured
+attach_entity_load_avg,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+balance_callbacks,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+balance_push,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+build_sched_domains,5,5,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+cpu_attach_domain,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+cpupri_find_fitness,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+deactivate_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dequeue_dl_entity,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dequeue_entities,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dequeue_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+detach_entity_load_avg,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+detach_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dl_rq_change_utilization,1,1,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+dl_server_start,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dl_task_offline_migration,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dl_task_timer,1,1,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+do_idle,3,3,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+do_sched_setscheduler,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+do_sched_yield,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+do_set_cpus_allowed,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+dump_cpu_task,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+enqueue_dl_entity,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+enqueue_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+enqueue_task_dl,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+enqueue_task_fair,4,4,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+enqueue_top_rt_rq,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+fair_server_init,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+find_lowest_rq,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+finish_task_switch,2,2,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+inactive_task_timer,2,2,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+init_dl_entity,0,0,2,2,1,load_or_dependency,dependency not compiled,unmeasured
+init_rootdomain,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+init_sched_fair_class,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+init_wait_entry,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+init_wait_var_entry,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+kick_process,1,1,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+migrate_task_rq_dl,1,1,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+migration_cpu_stop,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+move_queued_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+move_queued_task_locked,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+out_of_line_wait_on_bit,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+out_of_line_wait_on_bit_lock,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+out_of_line_wait_on_bit_timeout,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+pick_next_task_fair,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+pick_task_dl,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+play_idle_precise,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+prio_changed_dl,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+prio_changed_rt,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+pull_dl_task,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+pull_rt_task,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+push_cpu_stop,2,2,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+push_dl_task,1,1,2,2,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+push_rt_task,1,1,3,3,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+put_prev_set_next_task,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+put_prev_task_fair,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+requeue_delayed_entity,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+rq_attach_root,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+rt_mutex_setprio,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+rto_push_irq_work_func,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+sched_balance_rq,0,0,1,1,1,compiler,codegen: BPF stack limit exceeded,unmeasured
+sched_cgroup_fork,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+sched_change_begin,5,5,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+sched_change_end,6,6,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+sched_exec,1,1,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+sched_init,0,0,1,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+sched_put_rd,0,0,1,1,1,load_or_dependency,dependency not compiled,unmeasured
+sched_rt_handler,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+sched_setaffinity,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+sched_tick,1,1,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+select_task_rq,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+set_cpus_allowed_force,1,1,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+set_load_weight,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+set_next_task_dl,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+set_next_task_fair,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+set_next_task_rt,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+set_rq_offline,1,1,0,0,1,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,unmeasured
+set_rq_online,1,1,0,0,1,compiler,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,unmeasured
+set_task_cpu,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+sugov_init,0,0,3,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+sugov_start,0,0,3,3,1,load_or_dependency,dependency not compiled,unmeasured
+sugov_update_single_perf,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+switched_from_dl,1,1,1,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+switched_from_fair,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+switched_from_rt,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+switched_to_dl,0,0,2,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+switched_to_rt,0,0,1,0,1,load_or_dependency,dependency not compiled,unmeasured
+switching_from_fair,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+task_call_func,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+task_contending,1,1,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+task_non_contending,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+task_sched_runtime,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+task_tick_fair,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+try_to_wake_up,1,1,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+ttwu_do_activate,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+update_load_avg,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+wait_task_inactive,1,1,0,0,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+wake_q_add_safe,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+wake_up_new_task,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+wake_up_q,0,0,1,1,1,compiler,native-boundary: outside module function lacks a checked native binding,unmeasured
+wakeup_preempt,2,2,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured
+yield_to,1,1,0,0,1,compiler,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,unmeasured

@@ -6,6 +6,18 @@
 #include "llvm/IR/Verifier.h"
 #include <fstream>
 int main(int argc,char **argv) {
+  if(argc==3) {
+    if(StringRef(argv[2])=="source-bindings")ebpfos::native_set::read(argv[1]);
+    else if(StringRef(argv[2])=="checked-bindings") {
+      auto list=checkedRegistrations(argv[1]);
+      json::Object bindings;
+      for(auto &[source,native]:list.sources)bindings[source]=native;
+      outs()<<json::Value(json::Object{{"entries",int64_t(list.entries.size())},
+        {"sources",int64_t(list.sources.size())},{"contracts",int64_t(list.contracts.size())},
+        {"directives",int64_t(list.directives.size())},{"bindings",std::move(bindings)}})<<'\n';
+    } else return 2;
+    return 0;
+  }
   if(argc!=4)return 2;
   LLVMContext c;Module module("unknown-wide-prototypes",c);
   module.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
@@ -28,7 +40,8 @@ int main(int argc,char **argv) {
   // The no-export path must not read BTF or even create debug metadata.
   std::string empty=std::string(argv[3])+".no-checked-entries";
   for(auto declarations:{"", "NATIVE_FUNCTION(unrelated, unrelated, 0)\n",
-      "NATIVE_FUNCTION(other_source, __ebpfos_checked_p1, 0)\n"}) {
+      "NATIVE_FUNCTION(other_source, __ebpfos_checked_p1, 0)\n",
+      "NATIVE_FUNCTION(unrelated, original, 0)\nNATIVE_FUNCTION(unrelated, adapter, 0)\n"}) {
     {std::ofstream out(empty);out<<declarations;}
     setenv("EBPFOS_NATIVE_SET",empty.c_str(),1);
     setenv("EBPFOS_STATIC_CALL_BTF","not-read",1);setenv("EBPFOS_TYPE_BTF","not-read",1);
@@ -50,5 +63,5 @@ int main(int argc,char **argv) {
   CheckedIndirectLower pass;auto report=pass.lower(module,argv[1],argv[2],argv[3]);
   if(report.getInteger("advanced_calls")!=0 || report.getInteger("advanced_addresses")!=0 || verifyModule(module,&errs()))return 1;
   for(auto *call:sites)if(call->getCalledOperand()!=call->getFunction()->getArg(0))return 1;
-  outs()<<"unknown_wide_shapes=2 unchanged=2 automatic_noops=4 request_noops=1 byte_identical=1 llvm_valid=1\n";
+  outs()<<"unknown_wide_shapes=2 unchanged=2 automatic_noops=5 request_noops=1 byte_identical=1 llvm_valid=1\n";
 }

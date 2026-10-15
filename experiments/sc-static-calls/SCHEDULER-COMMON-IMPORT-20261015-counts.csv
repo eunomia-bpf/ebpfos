@@ -1,0 +1,19 @@
+metric,value,scope
+group_functions,159,host LLVM / metadata only
+call_instances,152,host LLVM / metadata only
+call_owner_functions,117,host LLVM / metadata only
+reference_uses,66,host LLVM / metadata only
+typed_reference_uses,52,host LLVM / metadata only
+typed_reference_owners,43,host LLVM / metadata only
+functions_with_rewrites,149,host LLVM / metadata only
+source_lowerings_lost,0,host LLVM / metadata only
+new_target_sites,0,host LLVM / metadata only
+llvm_valid_functions,159,host LLVM / metadata only
+wk_indirect_first_stops_covered,95,host LLVM / metadata only
+registration_controls,12,host LLVM / metadata only
+expected_refusals,7,host LLVM / metadata only
+identical_checked_bindings,85,host LLVM / metadata only
+capture_registered_entries,5895,host LLVM / metadata only
+compiler_marking_entries,5834,host LLVM / metadata only
+newly_admitted,unmeasured,WK pending
+scheduler_execution,unmeasured,no new KVM

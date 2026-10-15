@@ -2,11 +2,34 @@
 // Included after Analysis. This pass requires P's matching-image definitions;
 // a prototype never supplies a closed target set or a memory capability.
 #include "checked_requests.h"
+
+// The image registry can retain both an original body and its ABI adapter.
+// Checked dispatch consumes only its own explicit source bindings; choosing
+// an ordinary call's adapter remains the native importer's separate task.
+inline bool checkedEntryName(StringRef name) {
+  return name.starts_with("__ebpfos_checked_p") ||
+    name.starts_with("__ebpfos_checked_status_p") ||
+    name.starts_with("__ebpfos_function_ref_");
+}
+inline ebpfos::native_set::List checkedRegistrations(const char *path) {
+  auto list=ebpfos::native_set::read(path,false);
+  for(auto &row:list.directives) {
+    if(row.arguments.size()<2 || !checkedEntryName(row.arguments[0]) ||
+       (row.macro!="NATIVE_FUNCTION" && row.macro!="NATIVE_INLINE_FUNCTION" &&
+        row.macro!="NATIVE_STATIC_CALL" && row.macro!="NATIVE_ALIAS"))continue;
+    auto inserted=list.sources.emplace(row.arguments[0],row.arguments[1]);
+    if(!inserted.second && inserted.first->second!=row.arguments[1])
+      report_fatal_error("ambiguous checked entry source binding");
+  }
+  for(auto &[source,native]:list.sources)if(!list.entries.count(native))
+    report_fatal_error("checked entry source has no registered native symbol");
+  return list;
+}
 struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
   json::Object lower(Module &module,const char *sourcePath,const char *imagePath,const char *listPath) {
     Analysis source(module,sourcePath,false);
     ebpfos::ImageTypes sourceTypes(sourcePath,module.getDataLayout()),image(imagePath,module.getDataLayout());
-    auto list=ebpfos::native_set::read(listPath);
+    auto list=checkedRegistrations(listPath);
     DIBuilder debug(module,true);auto *file=debug.createFile("checked_dispatch","compiler");
     ebpfos::DebugTypes sourceDebug(sourceTypes,debug,file,true),imageDebug(image,debug,file,true);
     CheckedIndirectSites sites(source);auto &calls=sites.calls;auto &references=sites.references;
@@ -70,12 +93,15 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       auto *physical=FunctionType::get(Type::getVoidTy(module.getContext()),{Type::getInt64Ty(module.getContext())},false);
       auto *prior=module.getFunction("bpf_throw");
       if(prior && (prior->getFunctionType()!=physical || prior->getCallingConv()!=CallingConv::C ||
-          prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
+          prior->hasLocalLinkage() || prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
       imageDebug.supported=true;auto *signature=dyn_cast_or_null<DISubroutineType>(imageDebug.get(native->type));
       if(!signature || !imageDebug.supported)return nullptr;
       auto *f=prior ? prior : Function::Create(physical,GlobalValue::ExternalLinkage,"bpf_throw",module);
       if(!f->isDeclaration())f->deleteBody();
       f->setAttributes(f->getAttributes().removeFnAttributes(module.getContext()));
+      // The linked kernel's definition can be hidden and dso_local. This is
+      // now an external stock kfunc declaration, not that executable body.
+      f->setVisibility(GlobalValue::DefaultVisibility);
       f->setSection(".ksyms");f->setDSOLocal(false);
       f->setSubprogram(debug.createFunction(file,"bpf_throw","bpf_throw",file,0,signature,0,
         DINode::FlagPrototyped,DISubprogram::SPFlagZero));
@@ -149,13 +175,11 @@ struct RegisteredCheckedIndirectLower:PassInfoMixin<RegisteredCheckedIndirectLow
     const char *path=std::getenv("EBPFOS_NATIVE_SET");
     if(!path || !std::getenv("EBPFOS_STATIC_CALL_BTF") || !std::getenv("EBPFOS_TYPE_BTF"))
       return PreservedAnalyses::all();
-    auto list=ebpfos::native_set::read(path);
+    auto list=checkedRegistrations(path);
     bool registered=false;
     for(auto &[source,native]:list.sources)
       if(source==native && list.entries.count(native) &&
-         (StringRef(native).starts_with("__ebpfos_checked_p") ||
-          StringRef(native).starts_with("__ebpfos_checked_status_p") ||
-          StringRef(native).starts_with("__ebpfos_function_ref_")))registered=true;
+         checkedEntryName(native))registered=true;
     if(!registered)return PreservedAnalyses::all();
     return CheckedIndirectLower().run(module,analyses);
   }

@@ -402,3 +402,22 @@ and metadata separately. The failed assertion and executed reader are retained
 under the cited raw handoff; registry availability supplies no caller admission.
 
 The [split-record image handoff/CSV](../history/wk-runs/wk-busybox-record-abi-queue-20261014.md) repeats this denominator trap with a target substitution: 5,595 physical IDs still have 5,577 marking entries. Requiring all old target entries unchanged stops before launch. The complete reader instead records the one original source retargeted to its scalar-result adapter, with all 69 contracts and other source mappings unchanged. The compressed refusal and corrected metadata remain beside the handoff; no compiler/KVM verdict is added.
+
+
+## Checked exception imports retain external declaration visibility, 2026-10-15
+
+The [159-function scheduler integration/CSVs](../../experiments/sc-static-calls/SCHEDULER-COMMON-IMPORT-20261015.md)
+finds canonical `bpf_throw` with external linkage, hidden visibility and
+`dso_local`. Deleting its body and clearing only `dso_local` produces LLVM's
+“GlobalValue with local linkage or non-default visibility must be dso_local”
+abort after all152 dispatch calls have already been reported. Normalize the
+validated stock kfunc declaration to default visibility; refuse an unrelated
+local symbol. All159 scoped functions then verify with the exact same152 calls
+and52 address uses. Counts written before final LLVM verification are not a
+successful compiler result. Seven registry negative controls refuse; source
+lookup remains strict while checked import selects only its explicit bindings
+from capture metadata that retains both original and adapter entries. The
+published compiler definition resolves those ordinary bindings separately.
+Raw: `results/sc-common-scheduler-20261015/`. P's actual common-image KVM
+`bpf_throw` unwinder refusal remains a separate execution blocker; this host
+repair does not resolve it or establish scheduler admission.

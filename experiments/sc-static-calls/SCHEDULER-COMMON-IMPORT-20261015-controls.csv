@@ -1,0 +1,13 @@
+case,expected,rc,matched
+capture-checked,accept,0,1
+compiler-checked,accept,0,1
+projected-checked,accept,0,1
+strict-capture-ambiguity,refuse,-6,1
+strict-compiler-valid,accept,0,1
+checked-conflict,refuse,-6,1
+checked-dangling,refuse,-6,1
+duplicate-entry,refuse,-6,1
+unknown-macro,refuse,-6,1
+wrong-arity,refuse,-6,1
+unregistered-contract,refuse,-6,1
+unknown-wide-noops,accept,0,1
