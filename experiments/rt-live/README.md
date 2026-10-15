@@ -201,3 +201,10 @@ generic RR workers built with
 Both sides use the same workload; no function address or test entry is called.
 The report retains configuration-unreachable entries, missing per-call costs,
 bounded timing tails and 116 missing function-level differentials.
+
+The [135-entry scheduler refresh](cohort-analysis.md) consumes all234 available
+WK admissions and publishes the compatible closed set once. Group-open failure
+now stops the whole request. Checked native dispatch without an established
+runtime target set remains a closure refusal after a real guarded callback
+fault. The common scheduler workload also queries RR intervals and proc stats;
+none of these checks substitutes for a captured function differential.

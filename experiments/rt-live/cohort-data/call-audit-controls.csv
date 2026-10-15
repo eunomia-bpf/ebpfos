@@ -1,0 +1,10 @@
+control,rc,status,passed
+equal,0,compatible,True
+argument_order,5,physical_prototype,True
+result_width,5,physical_prototype,True
+arity,5,physical_prototype,True
+calling_convention,5,calling_convention,True
+__ebpfos_checked_status_p4990,5,target-set-obligation,True
+__ebpfos_checked_p4990,5,target-set-obligation,True
+__ebpfos_function_ref_native,0,target-set-obligation,True
+ordinary_native,0,target-set-obligation,True

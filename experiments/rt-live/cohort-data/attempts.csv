@@ -1,0 +1,13 @@
+attempt,arm,controller_rc,kernel_fault,successful_group_opens,single_entry_probes,activated_first_count,final_state,journal_closed,verified_workload
+paired,native,0,False,0,0,0,,False,False
+paired,compiled,5,False,0,0,0,,False,False
+paired,failure,5,False,0,0,0,,False,False
+paired-coherent,native,0,False,0,0,0,,False,False
+paired-coherent,compiled,6,False,0,0,0,,False,False
+paired-coherent,failure,6,False,0,0,0,,False,False
+paired-substrate,native,0,False,0,0,0,,False,False
+paired-substrate,compiled,1,True,1,0,136,-1,True,False
+paired-substrate,failure,1,True,1,0,136,-1,True,False
+paired-closed,native,0,False,0,0,0,,False,True
+paired-closed,compiled,0,False,1,0,135,-1,True,True
+paired-closed,failure,1,False,1,0,135,-1,True,True

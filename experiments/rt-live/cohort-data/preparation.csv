@@ -1,0 +1,17 @@
+attempt,arm,version,rc,source_originals,originals_checked,support_globals_checked,processed,limit,actual_functions,actual_write_records,stop
+paired,compiled,first,-3,138,0,0,297,1000000,157,373,ambiguous task_struct before body checks
+paired,compiled,second,-3,138,0,0,297,1000000,157,373,ambiguous task_struct before body checks
+paired,failure,first,-3,138,0,0,297,1000000,157,373,ambiguous task_struct before body checks
+paired,failure,second,-3,138,0,0,297,1000000,157,373,ambiguous task_struct before body checks
+paired-coherent,compiled,first,0,138,138,18,18046,1000000,157,373,verified
+paired-coherent,compiled,second,0,138,138,18,18046,1000000,157,373,verified
+paired-coherent,failure,first,0,138,138,18,18046,1000000,157,373,verified
+paired-coherent,failure,second,0,138,138,18,18046,1000000,157,373,verified
+paired-substrate,compiled,first,0,138,138,18,18046,1000000,157,374,verified
+paired-substrate,compiled,second,0,138,138,18,18046,1000000,157,374,verified
+paired-substrate,failure,first,0,138,138,18,18046,1000000,157,374,verified
+paired-substrate,failure,second,0,138,138,18,18046,1000000,157,374,verified
+paired-closed,compiled,first,0,137,137,18,18001,1000000,156,372,verified
+paired-closed,compiled,second,0,137,137,18,18001,1000000,156,372,verified
+paired-closed,failure,first,0,137,137,18,18001,1000000,156,372,verified
+paired-closed,failure,second,0,137,137,18,18001,1000000,156,372,verified

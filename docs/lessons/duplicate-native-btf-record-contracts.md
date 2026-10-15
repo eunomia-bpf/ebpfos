@@ -76,3 +76,11 @@ graphs; deliberately enlarging device still rejects38. Keep this host
 diagnostic separate from final linked-image registration and preserve the
 nominal graph comparison. Raw results/p-native-provider-bulk-20261015/
 retains isolated checks, first differing paths and the mutation control.
+
+RT's [135-entry scheduler group](../../experiments/rt-live/cohort-analysis.md)
+finds the same distinction at two layers. A metadata pointer cell is ambiguous
+by nominal matching until its pointee is tied to the real named VAR and full
+storage layout; endpoint, qualifiers and contracts still matter. That repairs
+image relocation, but P's newer native catalog independently causes the stock
+checker's `task_struct` candidate ambiguity at297 instructions. Keep the actual
+KVM refusal; compiler metadata relocation cannot waive native candidate identity.

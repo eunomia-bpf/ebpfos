@@ -138,17 +138,11 @@ int main(int argc,char **argv){
   // Failed preparation must leave the entire original set untouched.
   auto last=r.count-1;auto saved=r.entries[last].compiled_function;r.entries[last].compiled_function=0;
   int bad=request(manager,r,journal,"invalid-function");if(bad>=0||r.state!=-1||r.descriptor>=0)return 7;r.entries[last].compiled_function=saved;
+  // Publication is set-wide. A cold refusal leaves every native entry
+  // untouched; never turn it into per-entry probes or a smaller hidden set.
   if(request(manager,r,journal,"open")){
-   auto original=r;std::vector<ebpfos_function_entry> accepted;std::vector<std::string> acceptedNames;
-   for(unsigned i=0;i<cells->size();++i){r=original;r.count=1;r.entries[0]=original.entries[i];r.operation=0;
-    if(!request(manager,r,journal,("prepare-only-"+names[i]).c_str())){
-     accepted.push_back(original.entries[i]);acceptedNames.push_back(names[i]);r.operation=3;
-     if(request(manager,r,journal,"close-unpublished"))return 8;
-    }
-   }
-   if(accepted.empty())return 8;r=original;r.operation=0;r.count=accepted.size();
-   std::copy(accepted.begin(),accepted.end(),r.entries);names=std::move(acceptedNames);
-   if(request(manager,r,journal,"open-compatible-set"))return 8;
+   fprintf(stderr,"component-open-refused count=%u; no entries published\n",r.count);
+   return 8;
   }
   if(prepare_only){
    /* Check the ordinary journal and ABI/context contracts without publishing

@@ -47,6 +47,23 @@ def main():
         assert not data['source_modified'] and not data['binding_failures']
         print(f'{name},{process.returncode},{reason or "compatible"}', flush=True)
 
+    for name, rejected in [('__ebpfos_checked_status_p4990', True),
+                           ('__ebpfos_checked_p4990', True),
+                           ('__ebpfos_function_ref_native', False),
+                           ('ordinary_native', False)]:
+        source = args.out / (name + '.ll')
+        source.write_text(f'declare void @{name}() section ".ksyms"\n'
+                          f'define void @caller() {{ call void @{name}()\n ret void }}\n')
+        process = subprocess.run([args.tool.resolve(), source, args.btf.resolve()], capture_output=True)
+        (args.out / (name + '.json')).write_bytes(process.stdout)
+        data = json.loads(process.stdout)
+        assert process.returncode == (5 if rejected else 0), data
+        expected = [dict(function='caller', callee=name, reason='native_dispatch_target_set',
+                         status='runtime_targets_unestablished')] if rejected else []
+        assert data['dependency_failures'] == expected, data
+        assert not data['source_modified'] and not data['binding_failures']
+        print(f'{name},{process.returncode},target-set-obligation', flush=True)
+
 
 if __name__ == '__main__':
     main()

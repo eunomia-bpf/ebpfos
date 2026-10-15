@@ -68,8 +68,8 @@ def main():
     args = parser.parse_args()
     if args.storage_btf and not args.btf_source:
         parser.error("storage-btf requires retained btf-source")
-    if bool(args.machine_object) != bool(args.btf_source):
-        parser.error("machine-object and btf-source are required together")
+    if args.btf_source and not args.machine_object:
+        parser.error("btf-source requires machine-object")
     if args.btf_source is None and args.pahole is None:
         parser.error("pahole is required without btf-source")
     if args.machine_object and (args.replacement or args.extra_object or args.prototype_set or args.checked_dispatch):

@@ -1,0 +1,5 @@
+function,version,native_distinct_inputs,compiled_distinct_inputs,common_inputs,failed_inputs,native_only,compiled_only,common_native_median_ns,common_compiled_median_ns,kind,scope
+arch_cpu_idle_exit,1,1,1,1,0,0,0,305.0,420.0,void_no_memory_effect,observed_same_input_cases
+arch_cpu_idle_exit,2,1,1,1,0,0,0,305.0,200.0,void_no_memory_effect,observed_same_input_cases
+arch_cpu_idle_prepare,1,1,1,1,0,0,0,200,410,void_no_memory_effect,observed_same_input_cases
+arch_cpu_idle_prepare,2,1,1,1,0,0,0,200,400,void_no_memory_effect,observed_same_input_cases

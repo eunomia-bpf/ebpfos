@@ -136,6 +136,36 @@ struct Relocations {
    }
    if ((value || allocationRoot) && !allocated) return 0;
   }
+  // A pointer annotation can itself name a storage cell. Nominal pointee
+  // equality alone admits every native view of that C record. If the source
+  // pointee is a real allocation type, resolve its named VAR and complete
+  // storage layout first, then retain that exact endpoint and qualifiers.
+  // This is image relocation, not authority to dereference the pointer.
+  bool wrapper = btf_is_ptr(source) || btf_is_mod(source) || btf_is_typedef(source);
+  unsigned endpoint = wrapper ? source->type : 0;
+  std::set<unsigned> chain;
+  while (endpoint && chain.insert(endpoint).second) {
+   auto *part = old.type(endpoint);
+   if (!part || !(btf_is_mod(part) || btf_is_typedef(part))) break;
+   endpoint = part->type;
+  }
+  bool allocatedPointee = false;
+  if (wrapper && endpoint) for (unsigned variable = 1; variable <= delta; ++variable) {
+   auto *record = old.type(variable);
+   if (record && btf_is_var(record) && record->type == endpoint &&
+       btf_var(record)->linkage != BTF_VAR_GLOBAL_EXTERN) allocatedPointee = true;
+  }
+  if (!value && !allocationRoot && allocatedPointee) {
+   unsigned target = type(source->type);
+   if (!target) return 0;
+   for (unsigned candidate : next.find(btf_kind(source), old.name(id))) {
+    auto *record = next.type(candidate);
+    if (record->type != target || !equal(id, candidate)) continue;
+    if (!accept(candidate)) return 0;
+   }
+   if (result) resolved[id] = result;
+   return result;
+  }
   if (!value && !allocationRoot) {
    std::vector<unsigned> candidates;
    for (unsigned candidate : next.find(btf_kind(source), old.name(id))) {

@@ -9,7 +9,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
+
+static int interval_checked(int positive)
+{
+ struct timespec interval;
+ if (sched_rr_get_interval(0, &interval) || interval.tv_sec < 0 ||
+     interval.tv_nsec < 0 || interval.tv_nsec >= 1000000000L) return 1;
+ return positive && !interval.tv_sec && !interval.tv_nsec;
+}
 
 int main(void)
 {
@@ -18,7 +27,7 @@ int main(void)
  cpu_set_t mask;
  CPU_ZERO(&mask);
  for (long cpu = 0; cpu < cpus; ++cpu) CPU_SET(cpu, &mask);
- if (sched_setaffinity(0, sizeof(mask), &mask)) return 1;
+ if (sched_setaffinity(0, sizeof(mask), &mask) || interval_checked(0)) return 1;
  unsigned count = 2 * cpus, created = 0;
  pid_t *children = calloc(count, sizeof(*children));
  int release[2], ready[2];
@@ -31,7 +40,7 @@ int main(void)
    close(ready[0]);
    struct sched_param policy = { .sched_priority = 1 };
    if (sched_setscheduler(0, SCHED_RR, &policy) ||
-       sched_getscheduler(0) != SCHED_RR) _exit(2);
+       sched_getscheduler(0) != SCHED_RR || interval_checked(1)) _exit(2);
    char token;
    ssize_t received;
    if (write(ready[1], "r", 1) != 1) _exit(3);
@@ -73,6 +82,9 @@ int main(void)
   errors += result != children[i] || !WIFEXITED(status) || WEXITSTATUS(status);
  }
  free(children);
- if (!errors) printf("sched-workers %u rr checksum-ok\n", count);
+ if (!errors) {
+  printf("sched-workers %u rr checksum-ok\n", count);
+  printf("sched-intervals %u checked\n", count + 1);
+ }
  return errors ? 1 : 0;
 }

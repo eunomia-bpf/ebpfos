@@ -1,0 +1,5 @@
+arm,version,originals_checked,support_globals_checked,processed,limit,rc
+compiled,first,137,18,18001,1000000,0
+compiled,second,137,18,18001,1000000,0
+failure,first,137,18,18001,1000000,0
+failure,second,137,18,18001,1000000,0

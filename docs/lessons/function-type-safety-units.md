@@ -92,3 +92,12 @@ no calls: this image omits cgroups and defaults RT_PUSH_IPI off without debugfs
 control. Retaining a native export and matching its prototype does not create
 a caller under that configuration. Keep their cost cells empty rather than
 substituting a synthetic entry or counting workload completion as execution.
+
+The [135-entry refreshed scheduler group](../../experiments/rt-live/cohort-analysis.md)
+also finds a runtime counterexample to treating registered dispatch as complete
+closure: the136-entry candidate faults in `sched_cgroup_fork`'s checked callback
+failure branch under BusyBox. Its admitted body and registered handler ABI do
+not prove that every valid source target is accepted. Preserve the guard and
+propagate the unestablished target-set refusal; do not whitelist the function,
+fall back to a native body, or silently reduce an opened group through per-entry
+probes. Binding rollback succeeds here but cannot undo earlier stores or locks.

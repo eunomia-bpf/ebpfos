@@ -76,7 +76,22 @@ int main(int argc,char **argv) {
               "physical_prototype":"calling_convention"}});
      }
     }
-    else if(callee->getSection()==".ksyms")++native;
+    else if(callee->getSection()==".ksyms") {
+     ++native;
+     // A registered checked-dispatch ABI proves the call's types, not that
+     // every valid Linux callback is present in its runtime target catalog.
+     // Real sched_cgroup_fork reached its failure trap under BusyBox. Keep
+     // this unresolved target-set obligation outside a published component;
+     // retain the guard and propagate the caller's ordinary closure refusal.
+     auto name=callee->getName();
+     if(name.starts_with("__ebpfos_checked_status_p") ||
+        name.starts_with("__ebpfos_checked_p")) {
+      ++unresolved;
+      dependencies.push_back(json::Object{{"function",function.getName().str()},
+          {"callee",name.str()},{"reason","native_dispatch_target_set"},
+          {"status","runtime_targets_unestablished"}});
+     }
+    }
     else {++unresolved;dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",callee->getName().str()},{"reason","missing_compiled_body"}});}
    } else if(auto *cast=dyn_cast<ConstantExpr>(call->getCalledOperand());cast&&cast->getOpcode()==Instruction::IntToPtr&&isa<ConstantInt>(cast->getOperand(0)))++helpers;
    else {++unresolved;dependencies.push_back(json::Object{{"function",function.getName().str()},{"callee",""},{"reason","unresolved_indirect_call"}});}

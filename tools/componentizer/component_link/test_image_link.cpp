@@ -174,6 +174,38 @@ int main(int argc,char **argv) {
   bool pass=expected?success:result==0;failures+=!pass;
   csv<<"record_interface_"<<mode<<','<<expected<<','<<success<<",1,"<<pass<<'\n';
  }
+ // Equal nominal pointer views do not identify an allocated pointee.
+ // Preserve the VAR-selected endpoint through qualifiers; keep all refusals.
+ for (std::string mode : {"allocated_pointer", "qualified_pointer", "typedef_pointer",
+                          "changed_layout", "changed_qualifier", "changed_contract",
+                          "missing_allocation", "duplicate_variable", "conflicting_owners",
+                          "duplicate_pointer", "changed_pointer_contract"}) {
+  auto make=[&](const std::string &path,bool target){
+   btf *types=btf__new_empty();unsigned word=btf__add_int(types,"u64",8,0);
+   auto record=[&](unsigned size){unsigned id=btf__add_struct(types,"allocated_object",size);btf__add_field(types,"value",word,0,0);return id;};
+   unsigned first=record(16),chosen=target?record(mode=="changed_layout"?24:16):first;
+   if(target&&mode=="changed_contract")btf__add_decl_tag(types,"source-owner",chosen,0);
+   btf__add_var(types,target&&mode=="missing_allocation"?"unrelated":"object",BTF_VAR_GLOBAL_ALLOCATED,chosen);
+   if(target&&mode=="duplicate_variable")btf__add_var(types,"object",BTF_VAR_GLOBAL_ALLOCATED,first);
+   if(mode=="conflicting_owners")btf__add_var(types,"other",BTF_VAR_GLOBAL_ALLOCATED,first);
+   auto pointer=[&](unsigned object){
+    if(mode=="qualified_pointer" || (target&&mode=="changed_qualifier"))object=btf__add_const(types,object);
+    if(mode=="typedef_pointer")object=btf__add_typedef(types,"object_t",object);
+    return unsigned(btf__add_ptr(types,object));
+   };
+   unsigned result=pointer(chosen);
+   if(target){pointer(first);if(mode=="duplicate_pointer")pointer(chosen);}
+   if(target&&mode=="changed_pointer_contract")btf__add_decl_tag(types,"pointer-contract",result,-1);
+   __u32 size;auto *data=btf__raw_data(types,&size);std::ofstream out(path,std::ios::binary);out.write((const char*)data,size);out.close();btf__free(types);return result;
+  };
+  unsigned before=make(a,false),after=make(b,true);ebpfos::BTF old(a.c_str()),next(b.c_str());
+  unsigned shift=btf__add_btf(old.data,next.data)-1;
+  for(auto &[id,tags]:next.storageDeclTags)old.storageDeclTags[id+shift]=tags;
+  Relocations types(old,next,shift);unsigned result=types.type(before);
+  bool expected=mode=="allocated_pointer"||mode=="qualified_pointer"||mode=="typedef_pointer";
+  bool success=result==after,pass=expected?success:result==0;failures+=!pass;
+  csv<<"allocated_pointer_"<<mode<<','<<expected<<','<<success<<",1,"<<pass<<'\n';
+ }
  // A refused suffix must not leave a newly created IR or authority prefix.
  {
   auto f=fixture(a,{});fixture(b,{32,80,3});LLVMContext context;auto m=source(context,f,"escape");

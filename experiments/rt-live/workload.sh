@@ -11,6 +11,7 @@ if [ "${RT_CPU_HOTPLUG:-0}" = 1 ]; then
  printf 'cpu-online 3 0 1\n'
 fi
 if [ -x /scheduler-load ]; then /scheduler-load; fi
+cat /proc/self/stat > /dev/null
 mkdir -p /tmp/live-work
 i=0
 while [ "$i" -lt 16 ]; do
