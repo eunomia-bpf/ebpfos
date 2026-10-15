@@ -26,3 +26,5 @@ Raw: `results/p-native-packet-class-20261015/`.
 [pairs](native-packet-class-20261015-pairs.csv), [clocks](native-packet-class-20261015-clocks.csv),
 [JIT calls](native-packet-class-20261015-jit-calls.csv), [guards](native-packet-class-20261015-guards.csv),
 [diagnostics](native-packet-class-20261015-diagnostics.csv), [inputs](native-packet-class-20261015-inputs.csv).
+
+Retired pushed raw and two inactive link intermediates: 206651392 allocated bytes; retain the active image/metadata and two P build roots ([paths](native-packet-class-20261015-retirement.csv)).
