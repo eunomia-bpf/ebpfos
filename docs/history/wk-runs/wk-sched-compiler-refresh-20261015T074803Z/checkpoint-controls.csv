@@ -1,0 +1,5 @@
+scope,metric,value
+host checkpoint/report tests,tests_passed,9
+host checkpoint/report tests,new_complete_or_partial_cohort_controls,2
+reporter reload,compiler_calls,0
+reporter reload,kvm_calls,0

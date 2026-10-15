@@ -1,0 +1,44 @@
+"""Compiler-only progress must use a whole named module and no verifier flags."""
+import csv
+import gzip
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location('checkpoint',Path(__file__).with_name('compile_checkpoint.py'))
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+RAW=ROOT/'results/wk-scheduler-cut-20261015T052501Z/sched'
+MEMBERS=ROOT/'experiments/wk-module-cut/large-members.csv'
+PREVIOUS=ROOT/'docs/history/wk-runs/wk-sched-forward-refresh-20261015T065209Z'
+
+
+class CompilerCheckpoint(unittest.TestCase):
+    def test_complete_saved_cohort_keeps_verdicts_pending_and_named_delta(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory)
+            counts=module.emit(RAW,out,MEMBERS,'kernel/sched',PREVIOUS)
+            self.assertEqual((counts['functions'],counts['compiled']),(827,518))
+            self.assertEqual((counts['gained'],counts['lost']),(0,23))
+            self.assertEqual((counts['own_body_admitted'],counts['closure_complete']),('pending','pending'))
+            with (out/'functions-01.csv').open() as stream:rows=list(csv.DictReader(stream))
+            self.assertEqual(sum(r['movement']=='lost compilation' for r in rows),23)
+            with (out/'causes.csv').open() as stream:causes={r['cause']:r for r in csv.DictReader(stream)}
+            self.assertEqual(causes['dependency not compiled']['functions'],'pending')
+            self.assertIn('codegen: unimplemented opcode',causes)
+            self.assertIn('assembly: inline asm',causes)
+
+    def test_partial_saved_module_refuses_before_writing_progress(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);raw=root/'raw';raw.mkdir()
+            payload=json.load(gzip.open(RAW/'root-compile-checkpoint.json.gz','rt'))
+            payload['roots']=payload['roots'][:-1]
+            (raw/'root-compile-checkpoint.json.gz').write_bytes(gzip.compress(json.dumps(payload).encode()))
+            with self.assertRaisesRegex(ValueError,'complete named module cohort'):
+                module.emit(raw,root/'out',MEMBERS,'kernel/sched',PREVIOUS)
+            self.assertFalse((root/'out').exists())
+
+
+if __name__=='__main__':unittest.main()

@@ -7,3 +7,11 @@ attribute,hpet,0,before,hpet
 attribute,hpet,0,after,hpet
 attribute,hpet,1,before,hpet
 attribute,hpet,1,after,hpet
+oracle,tsc,0,before,tsc
+oracle,tsc,0,after,tsc
+oracle,tsc,1,before,tsc
+oracle,tsc,1,after,tsc
+oracle,hpet,0,before,hpet
+oracle,hpet,0,after,hpet
+oracle,hpet,1,before,hpet
+oracle,hpet,1,after,hpet

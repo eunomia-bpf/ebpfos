@@ -1,0 +1,5 @@
+copy,generation,function,instruction,opcode,target,address,matches_native
+0,1,compiled_import,0xffffffffc00fc7a8,e8,link_native_a,0xffffffffc04000e0,1
+1,1,compiled_import,0xffffffffc00fc6e8,e8,link_native_a,0xffffffffc04000e0,1
+2,1,compiled_import,0xffffffffc00fc99c,e8,link_native_a,0xffffffffc04000e0,1
+0,2,compiled_import,0xffffffffc00fc8e4,e8,link_native_b,0xffffffffc04005c0,1

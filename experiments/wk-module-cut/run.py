@@ -17,7 +17,7 @@ import time
 ROOT=Path(__file__).resolve().parents[2]
 MODULES=[('sched','kernel/sched'),('vfs','fs/*.c')]
 sys.path.insert(0,str(ROOT/'experiments/wk-whole-kernel'))
-sys.path.insert(0,str(ROOT/'experiments/wk-module-cut'))
+sys.path.insert(1,str(ROOT/'experiments/wk-module-cut'))
 from publication import submit
 from module_readiness import table_parts
 from regression_followup import publish as regression_followup
@@ -66,8 +66,13 @@ def mechanism(cause):
     return 'needs diagnostic triage','WK','inspect the exact retained compiler/verifier stop before claiming a mechanism fixes it'
 
 
-def capture_compile_checkpoint(arm, members, module):
-    if (arm/'root-compile-checkpoint.json.gz').exists():return
+def capture_compile_checkpoint(arm, members, module, output=None, previous=None, update_status=False):
+    checkpoint=arm/'root-compile-checkpoint.json.gz'
+    if checkpoint.exists():
+        if output and not (output/'analysis.md').exists() and not (arm/'result.json.gz').exists():
+            from compile_checkpoint import emit
+            emit(arm,output,members,module,previous,publish=True,update_status=update_status)
+        return
     source=arm/'per-function.jsonl.gz'
     if not source.exists():return
     with members.open() as stream:
@@ -78,9 +83,12 @@ def capture_compile_checkpoint(arm, members, module):
     except (OSError,EOFError,json.JSONDecodeError):return
     roots=[row for row in rows if row['function'] in names]
     if len(roots)!=len(names) or {r['function'] for r in roots}!=names:return
-    packed(arm/'root-compile-checkpoint.json.gz',dict(roots=roots,
+    packed(checkpoint,dict(roots=roots,
         denominator=len(names),compiled=sum(bool(r['compiled']) for r in roots),
         compiler_calls=0,kvm_calls=0))
+    if output and not (arm/'result.json.gz').exists():
+        from compile_checkpoint import emit
+        emit(arm,output,members,module,previous,publish=True,update_status=update_status)
 
 
 def publish_delta(previous,rows,out):
@@ -303,7 +311,8 @@ def main():
             if proc and (proc/'cmdline').exists() and str(arm).encode() in (proc/'cmdline').read_bytes():
                 print('adopting active module arm',module,active['pid'],flush=True)
                 while proc.exists() and (proc/'stat').read_text().split(') ',1)[1].split()[0]!='Z':
-                    capture_compile_checkpoint(arm,a.members,module)
+                    capture_compile_checkpoint(arm,a.members,module,a.output/(label+'-compile'),
+                        a.previous_output,update_status=label=='sched' and not a.keep_target_status)
                     time.sleep(2)
                 if not (arm/'result.json.gz').exists():raise RuntimeError('adopted module arm stopped without completed result: '+module)
             else:
