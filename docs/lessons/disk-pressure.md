@@ -467,3 +467,5 @@ removes4,041,428,992 allocated bytes from766 paths after resolving raw citations
 and linked CSVs at pushed commit0a925fa2c. Open files and WK image symlinks retain
 their inputs. P’s active ABI diagnostic child remains; compressing the already
 compressed historical results again would not provide this space recovery.
+
+The [20:30Z urgent WK retirement/CSV](../history/wk-runs/wk-urgent-disk-retirement-20261015T2030Z.md) deletes 368 already-published paths/3.65GB directly, preserving only consumed comparison/source metadata from older scopes. Post-removal readback also finds that the scheduler’s historical bootstrap serial-log symlink points to an independently retired P result. The three metadata inputs actually read by the active controller remain available and all six batch/controller/collector processes are alive. The published registration analysis remains evidence for that completed boot; its retired raw serial payload is reported unavailable, not silently regenerated or claimed retained.
