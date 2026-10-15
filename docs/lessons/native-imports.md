@@ -4,6 +4,15 @@ Cutting a source function’s callees into registered native calls lets one body
 
 ## What happened
 
+The [October15 typed-record boundary/CSVs](../../experiments/p-asm-files/pointer-record-abi-20261015.md)
+first emits correct typed pointer prototypes but disassembly reveals a tail
+jump from each C export to the original body. Matching physical registers do
+not require that extra boundary. Clone the unchanged instructions into the C
+entry with the proved parameter descriptions and shared original globals;
+leave the original body/callers intact. The family compares complete returns
+and stores, including aliases. Native execution and prototype registration
+remain separate from source eBPF admission and in-place activation.
+
 The [native-data description check/CSVs](../../experiments/p-asm-files/native-data-20261015.md)
 finds assembly-defined allocations without BTF VARs and line-zero LLVM-layout
 fallbacks that name merged storage rather than C types. Configured `typeof`

@@ -1,0 +1,11 @@
+role,path,sha256
+native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-records/image-direct/arch/x86/boot/bzImage,731c41d25f66ea83bd8a91f9ab478a1590989728609e2ef9b6e012b97cf577a6
+native ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-records/image-direct/vmlinux,9187afb7e6771ef43d2e67241bc8bdd32d9276245367d008a08cd08983f51002
+native inline IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/pointer-records/image-direct/kernel/ebpfos/native_inline.o,0033464e03a616bb93a7b8feba6fd15bbf72b17c0c72a201831c1927f526d06c
+compiler definition,/workspaces/repository/experiments/p-asm-files/native-pointer-record-20261015.def,8399af19147ed4620c9a0dc059b1ce198d094f16d4e48835c97650a231f09c73
+exporter,/tmp/p-native-coherent-20261015/abi-frontier/export-body-direct,be1bbf7fa6afea7743b81e22c9f197ca9e005424e886da955454247fcca6906a
+exporter source,/workspaces/repository/tools/componentizer/native_set/export_body_abi.cpp,95ef4b9812f0dbb71d8f36c459997b50eb8def53dc763c459bf671cfe6337e95
+frozen importer,/tmp/p-native-coherent-20261015/abi-frontier/types.so,ecebd0d77be188326fe94549199bff8fb62b6bc119498ee7c3ac9ee74c9e3757
+family executable,/tmp/p-native-coherent-20261015/abi-frontier/pointer-family-direct-fixed/family,ebfa1bc7f2395e0bd0ca748fd4167922ffe39dece160b6327eecea5ffe88c8d5
+cost executable,/tmp/p-native-coherent-20261015/boundary-cost/cost,333ce09b6a2460068404af484ad72f472b71a7b4215154fbf594b3e80a40f6d7
+cost BPF object,/tmp/p-native-coherent-20261015/boundary-cost/cost.o,b679ae1ebec5e8d4c6c4f592194925edfc3127c21777f25cb8976c6b018f964c

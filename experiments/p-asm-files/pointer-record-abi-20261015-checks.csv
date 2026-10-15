@@ -1,0 +1,12 @@
+check,scope,count,failures
+registered native functions,KVM image registry,5898,0
+prior prototype graphs and function tags,complete BTF audit,5895,0
+new pointer leaf graphs,complete argument pointer graphs,3,0
+original native bodies unchanged,four selected LLVM function diffs,4,0
+family full return/store comparisons,native/native in KVM; aliases included,32768,0
+family controls,host exporter/LLVM checks; six refusal cases,7,0
+prior exporter controls,host exporter controls,41,0
+dispatch guards,KVM expected/actual,7,0
+ordinary initcalls,retained source order against actual symbols,281,0
+export adapter jumps,three actual native body entries,0,0
+original per-CPU bytes,native ELF section,159040,0

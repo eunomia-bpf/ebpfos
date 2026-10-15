@@ -7,6 +7,7 @@
 
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -17,6 +18,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include <fstream>
 #include <optional>
 
@@ -113,21 +115,24 @@ static bool registerType(DIType *source, Type *physical) {
 
 struct RecordField { DIType *type; uint64_t offset, width; };
 // Project only complete, ordinary value records. Each leaf remains a typed
-// pointer or a same-width integer; unions, padding and field contracts need
-// their own representation rather than an integer encoding of an address.
+// pointer or a same-width integer. A union with several alternatives, padding
+// and field contracts need a separate representation.
 static bool recordFields(DIType *type, SmallVectorImpl<RecordField> &fields,
                          uint64_t base, std::set<DIType *> &active) {
   if (!type || !active.insert(type).second) return false;
   auto done = [&](bool okay) { active.erase(type); return okay; };
   if (auto *alias = dyn_cast<DIDerivedType>(type)) {
-    if (!alias->getAnnotations().empty()) return done(false);
     auto tag = alias->getTag();
+    if (tag == dwarf::DW_TAG_pointer_type) {
+      if (alias->getSizeInBits() != 64) return done(false);
+      // Keep the exact pointer node, including all pointee/type tags.
+      fields.push_back({type, base, 64}); return done(true);
+    }
+    if (!alias->getAnnotations().empty()) return done(false);
     if (tag == dwarf::DW_TAG_typedef || tag == dwarf::DW_TAG_const_type ||
         tag == dwarf::DW_TAG_volatile_type || tag == dwarf::DW_TAG_restrict_type)
       return done(recordFields(alias->getBaseType(), fields, base, active));
-    if (tag != dwarf::DW_TAG_pointer_type || alias->getSizeInBits() != 64)
-      return done(false);
-    fields.push_back({type, base, 64}); return done(true);
+    return done(false);
   }
   auto *record = dyn_cast<DICompositeType>(type);
   if (!record) {
@@ -140,7 +145,8 @@ static bool recordFields(DIType *type, SmallVectorImpl<RecordField> &fields,
       return done(false);
     fields.push_back({type, base, record->getSizeInBits()}); return done(true);
   }
-  if (record->getTag() != dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+  bool singleUnion = record->getTag() == dwarf::DW_TAG_union_type && record->getElements().size() == 1;
+  if ((record->getTag() != dwarf::DW_TAG_structure_type && !singleUnion) || record->isForwardDecl() ||
       !record->getAnnotations().empty() || !record->getSizeInBits() ||
       record->getSizeInBits() > 128 || record->getElements().empty()) return done(false);
   uint64_t end = 0;
@@ -149,9 +155,10 @@ static bool recordFields(DIType *type, SmallVectorImpl<RecordField> &fields,
     if (!field || field->getTag() != dwarf::DW_TAG_member || field->isBitField() ||
         field->isStaticMember() || !field->getAnnotations().empty() ||
         field->getOffsetInBits() != end || !field->getSizeInBits() ||
-        !field->getBaseType() || field->getBaseType()->getSizeInBits() != field->getSizeInBits() ||
+        !field->getBaseType() ||
         field->getSizeInBits() > record->getSizeInBits() - end ||
-        !recordFields(field->getBaseType(), fields, base + end, active)) return done(false);
+        !recordFields(field->getBaseType(), fields, base + end, active) || fields.empty() ||
+        fields.back().offset + fields.back().width != base + end + field->getSizeInBits()) return done(false);
     end += field->getSizeInBits();
   }
   return done(end == record->getSizeInBits());
@@ -235,10 +242,11 @@ static bool scalarRecord(DIType *source, std::set<DIType *> &seen) {
   return memberSeen;
 }
 
-static DIType *physicalDescription(DIBuilder &debug, DIType *source, Type *physical, bool &adapted) {
+static DIType *physicalDescription(DIBuilder &debug, DIType *source, Type *physical, bool &adapted,
+                                   bool pointerArgument = false) {
   if (registerType(source, physical)) return source;
   auto fields = recordFields(source);
-  if (physical->isPointerTy() && !physical->getPointerAddressSpace() &&
+  if (pointerArgument && physical->isPointerTy() && !physical->getPointerAddressSpace() &&
       fields.size() == 1 && fields[0].offset == 0 &&
       registerType(fields[0].type, physical)) {
     adapted = true; return fields[0].type;
@@ -428,8 +436,10 @@ int main(int argc, char **argv) {
       types[0] = result;
       for (Argument &arg : body->args()) {
         bool changed = false;
-        auto *type = physicalDescription(debug, dyn_cast_or_null<DIType>(types[arg.getArgNo() + 1]), arg.getType(), changed);
+        auto *type = physicalDescription(debug, dyn_cast_or_null<DIType>(types[arg.getArgNo() + 1]), arg.getType(), changed, true);
         abi &= type != nullptr;
+        if (changed && arg.getType()->isPointerTy())
+          abi &= native->getDataLayout().getPointerSizeInBits() == 64;
         if (changed) {
           abi &= variables[arg.getArgNo()]->getAnnotations().empty();
           adaptedArguments.insert(variables[arg.getArgNo()]->getArg() - 1);
@@ -464,6 +474,15 @@ int main(int argc, char **argv) {
       std::string exportedName = std::string(argc == 7 ? argv[6] : "__ebpfos_native_abi_") + binding->second;
       if (native->getNamedValue(exportedName)) { errs() << "export symbol collision\n"; return 1; }
       auto *entry = Function::Create(body->getFunctionType(), GlobalValue::ExternalLinkage, exportedName, native.get());
+      // The physical registers already match. Publish the actual instructions
+      // with their checked C description, without a call/jump adapter around
+      // the old entry. Keep the original body and all its callers intact.
+      ValueToValueMapTy values;
+      for (Argument &argument : body->args())
+        values[&argument] = entry->getArg(argument.getArgNo());
+      SmallVector<ReturnInst *, 8> returns;
+      CloneFunctionInto(entry, body, values, CloneFunctionChangeType::LocalChangesOnly, returns);
+      stripDebugInfo(*entry);
       entry->setCallingConv(CallingConv::C); entry->setAttributes(body->getAttributes());
       entry->removeFnAttr(Attribute::AlwaysInline); entry->addFnAttr(Attribute::NoInline);
       auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
@@ -472,22 +491,19 @@ int main(int argc, char **argv) {
           DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized,
           nullptr, nullptr, nullptr, scope->getAnnotations());
       entryScope->replaceUnit(scope->getUnit()); entry->setSubprogram(entryScope);
-      IRBuilder<> builder(BasicBlock::Create(context, "entry", entry));
       auto *location = DILocation::get(context, scope->getLine(), 0, entryScope);
-      builder.SetCurrentDebugLocation(location);
-      SmallVector<Value *, 8> arguments; SmallVector<Metadata *, 8> parameters;
+      for (Instruction &instruction : instructions(*entry)) instruction.setDebugLoc(location);
+      SmallVector<Metadata *, 8> parameters;
       for (Argument &arg : entry->args()) {
-        auto *original = variables[arg.getArgNo()]; arg.setName(original->getName()); arguments.push_back(&arg);
+        auto *original = variables[arg.getArgNo()]; arg.setName(original->getName());
         auto *variable = DILocalVariable::get(context, entryScope, original->getName(), scope->getFile(),
             scope->getLine(), cast<DIType>(types[arg.getArgNo() + 1]), arg.getArgNo() + 1,
             DINode::FlagArtificial, original->getAlignInBits(), original->getAnnotations());
         parameters.push_back(variable);
-        debug.insertDbgValueIntrinsic(&arg, variable, debug.createExpression(), location, builder.GetInsertBlock());
+        debug.insertDbgValueIntrinsic(&arg, variable, debug.createExpression(), location,
+                                     &*entry->getEntryBlock().getFirstInsertionPt());
       }
       entryScope->replaceRetainedNodes(debug.getOrCreateArray(parameters));
-      auto *call = builder.CreateCall(body, arguments); call->setCallingConv(body->getCallingConv());
-      call->setAttributes(body->getAttributes());
-      if (entry->getReturnType()->isVoidTy()) builder.CreateRetVoid(); else builder.CreateRet(call);
       appendToCompilerUsed(*native, {entry});
       auto registered = list.entries.find(binding->second);
       std::string flags = registered->second.arguments.back();
@@ -502,7 +518,14 @@ int main(int argc, char **argv) {
         definition << ")\n";
       }
       row["status"] = "exported"; row["native_symbol"] = exportedName;
-      row["scalar_record_registers"] = adapted;
+      unsigned pointerRecords = 0;
+      for (Argument &argument : body->args())
+        if (argument.getType()->isPointerTy() &&
+            (recordParts[argument.getArgNo()] ||
+             !recordFields(cast<DIType>(signature[variables[argument.getArgNo()]->getArg()])).empty()))
+          ++pointerRecords;
+      row["scalar_record_registers"] = adapted && !pointerRecords;
+      row["pointer_record_registers"] = pointerRecords;
       row["physical_arguments"] = body->arg_size(); row["source_arguments"] = signature.size() - 1; ++exported;
     }
     rows.push_back(std::move(row));

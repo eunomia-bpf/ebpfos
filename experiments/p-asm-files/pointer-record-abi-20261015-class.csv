@@ -1,0 +1,5 @@
+function,old_exported,new_exported,physical_arguments,pointer_record_registers,reason,source_admitted,scope
+copy_strings,0,1,3,1,,0,all four registered native pointer-record boundaries; admissions pending WK
+count,0,1,1,1,,0,all four registered native pointer-record boundaries; admissions pending WK
+do_execveat_common,0,1,5,2,,0,all four registered native pointer-record boundaries; admissions pending WK
+release_pages,0,0,,,no complete live-formal mapping with supported erased inputs,0,all four registered native pointer-record boundaries; admissions pending WK

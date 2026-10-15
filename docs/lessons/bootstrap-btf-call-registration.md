@@ -15,6 +15,17 @@ executes the new call in separate KVM, matching all 4,096 native-service pairs.
 The original warning and failed setup are retained; no initial guest with the
 orphaned registration was run. BTF presence alone did not verify this placement.
 
+The [October15 typed-record boundary/CSVs](../../experiments/p-asm-files/pointer-record-abi-20261015.md)
+repeats this trap after a coherent native rebuild: the old original-member
+archive supplies stale source counters, including the checked-dispatch initcall.
+The first linked image was not booted. Retain the prior source order, resolve
+each selector against actual current symbols, and refresh only a unique
+same-level/module/function definition; refuse missing, ambiguous, duplicate or
+unaccounted ordinary initializers. All281 ordinary selectors and two separate
+console initializers are accounted for; only the native-registration counter
+changes. Five host controls and the corrected KVM registration run are retained
+under `results/p-native-coherent-20261015/abi-frontier/`.
+
 ## What happened
 
 The [early BTF prototype](../../experiments/proto/bootstrap-btf-kfunc/README.md)

@@ -43,6 +43,8 @@ def main():
                         help="Retained image archive; otherwise use the base archive")
     parser.add_argument("--initcall-archive", type=Path,
                         help="Original pre-aggregation archive for source initcall order")
+    parser.add_argument("--retained-initcalls", type=Path,
+                        help="Retain an earlier source order; resolve every selector against actual current initcalls")
     parser.add_argument("--checked-dispatch", action="store_true",
                         help="Build the typed dispatch guard from the supplied kernel source")
     parser.add_argument("--replacement", action="append", default=[],
@@ -213,6 +215,16 @@ def main():
                                           *dict.fromkeys(ordered)])
         initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", order_archive],
                         env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})
+        if args.retained_initcalls:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("retained_initcalls", Path(__file__).with_name("retained_initcalls.py"))
+            helper = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(helper)
+            symbols = run("retained-initcall-symbols", ["llvm-nm-18", "--defined-only", "vmlinux.a"])
+            ordered, audit = helper.retained_order(args.retained_initcalls.read_text(), symbols.decode())
+            initcalls = ordered.encode()
+            with gzip.open(raw / "retained-initcalls.json.gz", "wt") as stream:
+                json.dump(audit, stream, indent=2)
         (output / ".tmp_initcalls.lds").write_bytes(initcalls)
         run("lto-link", ["ld.lld-18", "--threads=1", "-m", "elf_x86_64", "-mllvm",
                          "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", "vmlinux.o",

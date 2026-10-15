@@ -1,0 +1,4 @@
+copy,jit_address,jit_bytes,call_address,call_bytes,target,target_address,direct_native_calls,adapter_calls,indirect_calls
+0,0xffffffffa0000010,162,0xffffffffa0000067,e8041800e1,nop_func,0xffffffff81001870,1,0,0
+1,0xffffffffa0000010,162,0xffffffffa0000067,e8041800e1,nop_func,0xffffffff81001870,1,0,0
+2,0xffffffffa0000008,162,0xffffffffa000005f,e80c1800e1,nop_func,0xffffffff81001870,1,0,0

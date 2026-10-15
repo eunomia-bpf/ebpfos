@@ -1,0 +1,5 @@
+function,arm,rc,cause,scope,admitted
+__x64_sys_execve,pointer-old,-6,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO,raw canonical extraction native import only; not WK prepared input,0
+__x64_sys_execve,pointer-new,0,native import and LLVM verification pass,raw canonical extraction native import only; not WK prepared input,0
+do_execveat_common,pointer-old,-6,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,raw canonical extraction native import only; not WK prepared input,0
+do_execveat_common,pointer-new,-6,LLVM ERROR: native-set _printk: source ABI differs from matching-image FUNC_PROTO,raw canonical extraction native import only; not WK prepared input,0

@@ -215,8 +215,8 @@ int main(void) { for(unsigned long i=0;i<4096;i++) {
         check('shifted physical register fragment refuses',
               body=aggregate_ir.replace('DW_OP_LLVM_fragment, 32, 32)', 'DW_OP_LLVM_fragment, 16, 32)'),
               definition=aggregate_base,requested='aggregate_helper')
-        # A record with pointers must not acquire a scalar native description,
-        # including where its source pointer has the same storage width.
+        # A pointer record may use its unchanged pointer register, never a
+        # scalar native description just because the storage width matches.
         pointer_record='''struct pointer_record { void *p; };
 static __attribute__((noinline)) unsigned long pointer_helper(struct pointer_record v) {
  return (unsigned long)v.p;
@@ -225,8 +225,10 @@ unsigned long pointer_original(void *p) { return pointer_helper((struct pointer_
 '''
         compile_body(pointer_record)
         pointer_ir=subprocess.check_output(['llvm-dis-18',work/'body.bc','-o','-']).decode()
-        check('pointer-bearing value record refuses', body=pointer_ir,
-              definition='NATIVE_FUNCTION(pointer_helper, pointer_helper, 0)\n',requested='pointer_helper')
+        check('pointer-bearing value record preserves its pointer', body=pointer_ir,
+              definition='NATIVE_FUNCTION(pointer_helper, pointer_helper, 0)\n',requested='pointer_helper',exported=True)
+        projected=subprocess.check_output(['llvm-dis-18',work/'output.bc','-o','-']).decode()
+        assert '@__ebpfos_native_abi_pointer_helper(ptr' in projected
         if args.merge_tool:
             merge=args.merge_tool.resolve()
             original=('NATIVE_FUNCTION(helper, helper, KF_DESTRUCTIVE)\n'
