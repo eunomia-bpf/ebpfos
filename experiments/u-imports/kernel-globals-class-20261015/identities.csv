@@ -1,0 +1,8 @@
+role,path,sha256
+vmlinux,.build/u-kernel-globals-class-20261015/image/vmlinux,146ff19d203ba7ca789a474950348dfc2afb371236443f1e3aa0768d00456f71
+image,.build/u-kernel-globals-class-20261015/image/arch/x86/boot/bzImage,e8dde35bd37531ceb3bdac8860baf033e5b52e5cba81b5d11afc2bb65068afe0
+typed-globals,.build/u-kernel-globals-class-20261015/typed-globals,11a1462e74e6405035f9b24b8f3217c3edf249ac464e1504d1bf4f8abaa06151
+loader,.build/u-kernel-globals-class-20261015/toolkit/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+cohort,.build/u-kernel-globals-class-20261015/cohort.csv,8e9329648c7d3501c621e3e4b88e609831df24a036a0df0004fcd1be360b90eb
+source_selection,.build/u-kernel-globals-class-20261015/extract/functions-0.tsv,38e2ed9407c716498d408715bec34def70330f20a523f08252b6c0684b36f39b
+diagnostic_reader,.build/u-kernel-globals-class-20261015/diagnostics.py,81d5f458569094b65280e7739516f7e946cc87c8ce69100eedf841bbe3a689b5

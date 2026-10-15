@@ -1,0 +1,646 @@
+function,status,storage,storage_view,symbol,value,var
+__d_free,typed kernel symbol,25276,True,__dentry_cache,334,25652
+__d_lookup_rcu,typed kernel symbol,24823,True,dentry_hashtable,9767,44976
+__d_lookup_rcu,unproved runtime capture,,,__ebpfos_captured_runtime_shift_d_hash_shift,,
+__d_lookup_unhash,typed kernel symbol,24824,True,in_lookup_hashtable,9768,51062
+__do_pipe_flags,typed kernel symbol,63205,False,init_task,63205,51294
+__do_pipe_flags,missing or ambiguous image VAR,,,init_stack,,
+__do_pipe_flags,missing or ambiguous image VAR,,,init_mm,,
+__do_pipe_flags,missing or ambiguous image VAR,,,init_struct_pid,,
+__do_pipe_flags,typed kernel symbol,61860,False,init_signals,61860,51283
+__do_pipe_flags,typed kernel symbol,44622,False,init_cred,44622,51199
+__do_pipe_flags,typed kernel symbol,49381,False,init_fs,49381,51219
+__do_pipe_flags,source layout mismatch,,,init_files,,
+__do_pipe_flags,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+__do_pipe_flags,typed kernel symbol,61851,False,init_sighand,61851,51281
+__do_pipe_flags,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+__do_pipe_flags,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+__do_pipe_flags,typed kernel symbol,66703,False,init_user_ns,66703,51306
+__do_pipe_flags,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+__do_pipe_flags,typed kernel symbol,66724,False,root_user,66724,60499
+__do_pipe_flags,typed kernel symbol,66129,False,init_ucounts,66129,51300
+__do_pipe_flags,typed kernel symbol,50277,False,init_groups,50277,51226
+__do_pipe_flags,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+__do_pipe_flags,source initializer only,,,init_mm,,
+__do_pipe_flags,source initializer only,,,init_struct_pid,,
+__do_pipe_flags,source initializer only,,,init_files,,
+__do_wait,typed kernel symbol,60620,False,tasklist_lock,60620,63249
+__do_wait,typed kernel symbol,63205,False,init_task,63205,51294
+__do_wait,missing or ambiguous image VAR,,,init_stack,,
+__do_wait,missing or ambiguous image VAR,,,init_mm,,
+__do_wait,missing or ambiguous image VAR,,,init_struct_pid,,
+__do_wait,typed kernel symbol,61860,False,init_signals,61860,51283
+__do_wait,typed kernel symbol,44622,False,init_cred,44622,51199
+__do_wait,typed kernel symbol,49381,False,init_fs,49381,51219
+__do_wait,source layout mismatch,,,init_files,,
+__do_wait,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+__do_wait,typed kernel symbol,61851,False,init_sighand,61851,51281
+__do_wait,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+__do_wait,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+__do_wait,typed kernel symbol,66703,False,init_user_ns,66703,51306
+__do_wait,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+__do_wait,typed kernel symbol,66724,False,root_user,66724,60499
+__do_wait,typed kernel symbol,66129,False,init_ucounts,66129,51300
+__do_wait,typed kernel symbol,50277,False,init_groups,50277,51226
+__do_wait,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+__do_wait,source initializer only,,,init_mm,,
+__do_wait,source initializer only,,,init_struct_pid,,
+__do_wait,source initializer only,,,init_files,,
+__filename_parentat,missing or ambiguous image VAR,,,.str.42.25288,,
+__filename_parentat,typed kernel symbol,63205,False,init_task,63205,51294
+__filename_parentat,missing or ambiguous image VAR,,,init_stack,,
+__filename_parentat,missing or ambiguous image VAR,,,init_mm,,
+__filename_parentat,missing or ambiguous image VAR,,,init_struct_pid,,
+__filename_parentat,typed kernel symbol,61860,False,init_signals,61860,51283
+__filename_parentat,typed kernel symbol,44622,False,init_cred,44622,51199
+__filename_parentat,typed kernel symbol,49381,False,init_fs,49381,51219
+__filename_parentat,source layout mismatch,,,init_files,,
+__filename_parentat,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+__filename_parentat,typed kernel symbol,61851,False,init_sighand,61851,51281
+__filename_parentat,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+__filename_parentat,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+__filename_parentat,typed kernel symbol,66703,False,init_user_ns,66703,51306
+__filename_parentat,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+__filename_parentat,typed kernel symbol,66724,False,root_user,66724,60499
+__filename_parentat,typed kernel symbol,66129,False,init_ucounts,66129,51300
+__filename_parentat,typed kernel symbol,50277,False,init_groups,50277,51226
+__filename_parentat,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+__filename_parentat,source initializer only,,,init_mm,,
+__filename_parentat,source initializer only,,,init_struct_pid,,
+__filename_parentat,source initializer only,,,init_files,,
+__kmalloc_cache_node_noprof,typed kernel symbol,65409,False,__tracepoint_kmalloc,65409,29054
+__kmalloc_cache_node_noprof,missing or ambiguous image VAR,,,__tpstrtab_kmalloc,,
+__kmalloc_cache_node_noprof,typed kernel symbol,62454,False,__SCK__tp_func_kmalloc,62454,22913
+__kmalloc_cache_node_noprof,source initializer only,,,__tpstrtab_kmalloc,,
+__kmalloc_cache_noprof,typed kernel symbol,65409,False,__tracepoint_kmalloc,65409,29054
+__kmalloc_cache_noprof,missing or ambiguous image VAR,,,__tpstrtab_kmalloc,,
+__kmalloc_cache_noprof,typed kernel symbol,62454,False,__SCK__tp_func_kmalloc,62454,22913
+__kmalloc_cache_noprof,source initializer only,,,__tpstrtab_kmalloc,,
+__mmap_complete,typed kernel symbol,24247,True,vsyscall_mode,6081,67262
+__mmap_complete,typed kernel symbol,67055,False,gate_vma,67055,49897
+__mmap_complete,typed kernel symbol,63205,False,init_task,63205,51294
+__mmap_complete,typed kernel symbol,1233,False,gate_vma_ops,1233,49899
+__mmap_complete,missing or ambiguous image VAR,,,init_stack,,
+__mmap_complete,missing or ambiguous image VAR,,,init_mm,,
+__mmap_complete,missing or ambiguous image VAR,,,init_struct_pid,,
+__mmap_complete,typed kernel symbol,61860,False,init_signals,61860,51283
+__mmap_complete,typed kernel symbol,44622,False,init_cred,44622,51199
+__mmap_complete,typed kernel symbol,49381,False,init_fs,49381,51219
+__mmap_complete,source layout mismatch,,,init_files,,
+__mmap_complete,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+__mmap_complete,typed kernel symbol,61851,False,init_sighand,61851,51281
+__mmap_complete,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+__mmap_complete,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+__mmap_complete,typed kernel symbol,66703,False,init_user_ns,66703,51306
+__mmap_complete,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+__mmap_complete,typed kernel symbol,66724,False,root_user,66724,60499
+__mmap_complete,typed kernel symbol,66129,False,init_ucounts,66129,51300
+__mmap_complete,typed kernel symbol,50277,False,init_groups,50277,51226
+__mmap_complete,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+__mmap_complete,source initializer only,,,init_mm,,
+__mmap_complete,source initializer only,,,init_struct_pid,,
+__mmap_complete,source initializer only,,,init_files,,
+__put_anon_vma,typed kernel symbol,25276,True,anon_vma_cachep,334,33162
+__sched_fork,typed kernel symbol,25139,True,sched_rr_timeslice,51617,60814
+__sigqueue_free,typed kernel symbol,25276,True,sigqueue_cachep,334,61868
+__unlock_mount,typed kernel symbol,61027,False,mount_lock,61027,54564
+__unlock_mount,typed kernel symbol,53460,False,ex_mountpoints,53460,48260
+__x64_sys_getrandom,typed kernel symbol,62466,False,crng_is_ready,62466,44631
+__x64_sys_getrandom,typed kernel symbol,25533,True,crng_init,5785,44629
+__x64_sys_getrandom,unproved runtime capture,,,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,,
+copy_string_kernel,typed kernel symbol,24569,True,vmemmap_base,66342,67193
+copy_string_kernel,typed kernel symbol,24569,True,page_offset_base,66342,55588
+d_set_mounted,typed kernel symbol,61027,False,rename_lock,61027,60159
+delayed_uprobe_remove,typed kernel symbol,53460,False,delayed_uprobe_list,53460,44958
+dentry_needs_remove_privs,missing or ambiguous image VAR,,,.str.16170,,
+devtmpfs_get_tree,typed kernel symbol,25193,True,mnt,165,54467
+devtmpfs_init_fs_context,typed kernel symbol,49339,False,devtmpfs_context_ops,49339,45579
+do_add_mount,typed kernel symbol,63205,False,init_task,63205,51294
+do_add_mount,missing or ambiguous image VAR,,,init_stack,,
+do_add_mount,missing or ambiguous image VAR,,,init_mm,,
+do_add_mount,missing or ambiguous image VAR,,,init_struct_pid,,
+do_add_mount,typed kernel symbol,61860,False,init_signals,61860,51283
+do_add_mount,typed kernel symbol,44622,False,init_cred,44622,51199
+do_add_mount,typed kernel symbol,49381,False,init_fs,49381,51219
+do_add_mount,source layout mismatch,,,init_files,,
+do_add_mount,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+do_add_mount,typed kernel symbol,61851,False,init_sighand,61851,51281
+do_add_mount,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+do_add_mount,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+do_add_mount,typed kernel symbol,66703,False,init_user_ns,66703,51306
+do_add_mount,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+do_add_mount,typed kernel symbol,66724,False,root_user,66724,60499
+do_add_mount,typed kernel symbol,66129,False,init_ucounts,66129,51300
+do_add_mount,typed kernel symbol,50277,False,init_groups,50277,51226
+do_add_mount,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+do_add_mount,source initializer only,,,init_mm,,
+do_add_mount,source initializer only,,,init_struct_pid,,
+do_add_mount,source initializer only,,,init_files,,
+do_getname,typed kernel symbol,25276,True,__names_cache,334,27149
+dup_fd,typed kernel symbol,25276,True,files_cachep,334,48681
+exit_mmap,typed kernel symbol,65409,False,__tracepoint_mmap_lock_start_locking,65409,29102
+exit_mmap,typed kernel symbol,65409,False,__tracepoint_mmap_lock_acquire_returned,65409,29100
+exit_mmap,typed kernel symbol,65409,False,__tracepoint_mmap_lock_released,65409,29101
+exit_mmap,typed kernel symbol,65409,False,__tracepoint_exit_mmap,65409,28989
+exit_mmap,typed kernel symbol,25259,True,vm_committed_as_batch,60637,67061
+exit_mmap,typed kernel symbol,56550,False,vm_committed_as,56550,67060
+exit_mmap,missing or ambiguous image VAR,,,__tpstrtab_mmap_lock_start_locking,,
+exit_mmap,typed kernel symbol,62454,False,__SCK__tp_func_mmap_lock_start_locking,62454,22961
+exit_mmap,missing or ambiguous image VAR,,,__tpstrtab_mmap_lock_acquire_returned,,
+exit_mmap,typed kernel symbol,62454,False,__SCK__tp_func_mmap_lock_acquire_returned,62454,22959
+exit_mmap,missing or ambiguous image VAR,,,__tpstrtab_mmap_lock_released,,
+exit_mmap,typed kernel symbol,62454,False,__SCK__tp_func_mmap_lock_released,62454,22960
+exit_mmap,missing or ambiguous image VAR,,,__tpstrtab_exit_mmap,,
+exit_mmap,typed kernel symbol,62454,False,__SCK__tp_func_exit_mmap,62454,22874
+exit_mmap,source initializer only,,,__tpstrtab_mmap_lock_start_locking,,
+exit_mmap,source initializer only,,,__tpstrtab_mmap_lock_acquire_returned,,
+exit_mmap,source initializer only,,,__tpstrtab_mmap_lock_released,,
+exit_mmap,source initializer only,,,__tpstrtab_exit_mmap,,
+fdget_pos,typed kernel symbol,63205,False,init_task,63205,51294
+fdget_pos,missing or ambiguous image VAR,,,init_stack,,
+fdget_pos,missing or ambiguous image VAR,,,init_mm,,
+fdget_pos,missing or ambiguous image VAR,,,init_struct_pid,,
+fdget_pos,typed kernel symbol,61860,False,init_signals,61860,51283
+fdget_pos,typed kernel symbol,44622,False,init_cred,44622,51199
+fdget_pos,typed kernel symbol,49381,False,init_fs,49381,51219
+fdget_pos,source layout mismatch,,,init_files,,
+fdget_pos,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+fdget_pos,typed kernel symbol,61851,False,init_sighand,61851,51281
+fdget_pos,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+fdget_pos,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+fdget_pos,typed kernel symbol,66703,False,init_user_ns,66703,51306
+fdget_pos,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+fdget_pos,typed kernel symbol,66724,False,root_user,66724,60499
+fdget_pos,typed kernel symbol,66129,False,init_ucounts,66129,51300
+fdget_pos,typed kernel symbol,50277,False,init_groups,50277,51226
+fdget_pos,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+fdget_pos,source initializer only,,,init_mm,,
+fdget_pos,source initializer only,,,init_struct_pid,,
+fdget_pos,source initializer only,,,init_files,,
+find_filesystem,typed kernel symbol,25206,True,file_systems,167,48621
+folio_add_file_rmap_ptes,typed kernel symbol,57431,False,contig_page_data,57431,43906
+folio_add_new_anon_rmap,typed kernel symbol,57431,False,contig_page_data,57431,43906
+free_fs_struct,typed kernel symbol,25276,True,fs_cachep,334,49334
+free_inode_nonrcu,typed kernel symbol,25276,True,inode_cachep,334,51345
+free_pgtables,typed kernel symbol,63205,False,init_task,63205,51294
+free_pgtables,missing or ambiguous image VAR,,,init_stack,,
+free_pgtables,missing or ambiguous image VAR,,,init_mm,,
+free_pgtables,missing or ambiguous image VAR,,,init_struct_pid,,
+free_pgtables,typed kernel symbol,61860,False,init_signals,61860,51283
+free_pgtables,typed kernel symbol,44622,False,init_cred,44622,51199
+free_pgtables,typed kernel symbol,49381,False,init_fs,49381,51219
+free_pgtables,source layout mismatch,,,init_files,,
+free_pgtables,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+free_pgtables,typed kernel symbol,61851,False,init_sighand,61851,51281
+free_pgtables,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+free_pgtables,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+free_pgtables,typed kernel symbol,66703,False,init_user_ns,66703,51306
+free_pgtables,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+free_pgtables,typed kernel symbol,66724,False,root_user,66724,60499
+free_pgtables,typed kernel symbol,66129,False,init_ucounts,66129,51300
+free_pgtables,typed kernel symbol,50277,False,init_groups,50277,51226
+free_pgtables,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+free_pgtables,source initializer only,,,init_mm,,
+free_pgtables,source initializer only,,,init_struct_pid,,
+free_pgtables,source initializer only,,,init_files,,
+free_uid,typed kernel symbol,62249,False,uidhash_lock,62249,66174
+free_uid,typed kernel symbol,25276,True,uid_cachep,334,66168
+genius_detect,missing or ambiguous image VAR,,,.str.38.23471,,
+genius_detect,missing or ambiguous image VAR,,,.str.2.24629,,
+get_mountpoint,typed kernel symbol,61027,False,mount_lock,61027,54564
+get_mountpoint,typed kernel symbol,24801,True,kmalloc_caches,9607,52903
+get_mountpoint,typed kernel symbol,24234,True,mp_hash_shift,66341,54654
+get_mountpoint,typed kernel symbol,25284,True,mountpoint_hashtable,368,54573
+get_mountpoint,typed kernel symbol,24234,True,mp_hash_mask,66341,54653
+get_random_bytes_user,typed kernel symbol,63205,False,init_task,63205,51294
+get_random_bytes_user,missing or ambiguous image VAR,,,init_stack,,
+get_random_bytes_user,missing or ambiguous image VAR,,,init_mm,,
+get_random_bytes_user,missing or ambiguous image VAR,,,init_struct_pid,,
+get_random_bytes_user,typed kernel symbol,61860,False,init_signals,61860,51283
+get_random_bytes_user,typed kernel symbol,44622,False,init_cred,44622,51199
+get_random_bytes_user,typed kernel symbol,49381,False,init_fs,49381,51219
+get_random_bytes_user,source layout mismatch,,,init_files,,
+get_random_bytes_user,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+get_random_bytes_user,typed kernel symbol,61851,False,init_sighand,61851,51281
+get_random_bytes_user,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+get_random_bytes_user,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+get_random_bytes_user,typed kernel symbol,66703,False,init_user_ns,66703,51306
+get_random_bytes_user,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+get_random_bytes_user,typed kernel symbol,66724,False,root_user,66724,60499
+get_random_bytes_user,typed kernel symbol,66129,False,init_ucounts,66129,51300
+get_random_bytes_user,typed kernel symbol,50277,False,init_groups,50277,51226
+get_random_bytes_user,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+get_random_bytes_user,source initializer only,,,init_mm,,
+get_random_bytes_user,source initializer only,,,init_struct_pid,,
+get_random_bytes_user,source initializer only,,,init_files,,
+get_vfs_caps_from_disk,missing or ambiguous image VAR,,,.str.16170,,
+get_vfs_caps_from_disk,physical layout mismatch,,,nop_mnt_idmap,,
+get_vfs_caps_from_disk,physical layout mismatch,,,invalid_mnt_idmap,,
+handle_dots,typed kernel symbol,61027,False,mount_lock,61027,54564
+handle_dots,typed kernel symbol,61027,False,rename_lock,61027,60159
+kernel_wait4,typed kernel symbol,63205,False,init_task,63205,51294
+kernel_wait4,missing or ambiguous image VAR,,,init_stack,,
+kernel_wait4,missing or ambiguous image VAR,,,init_mm,,
+kernel_wait4,missing or ambiguous image VAR,,,init_struct_pid,,
+kernel_wait4,typed kernel symbol,61860,False,init_signals,61860,51283
+kernel_wait4,typed kernel symbol,44622,False,init_cred,44622,51199
+kernel_wait4,typed kernel symbol,49381,False,init_fs,49381,51219
+kernel_wait4,source layout mismatch,,,init_files,,
+kernel_wait4,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+kernel_wait4,typed kernel symbol,61851,False,init_sighand,61851,51281
+kernel_wait4,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+kernel_wait4,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+kernel_wait4,typed kernel symbol,66703,False,init_user_ns,66703,51306
+kernel_wait4,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+kernel_wait4,typed kernel symbol,66724,False,root_user,66724,60499
+kernel_wait4,typed kernel symbol,66129,False,init_ucounts,66129,51300
+kernel_wait4,typed kernel symbol,50277,False,init_groups,50277,51226
+kernel_wait4,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+kernel_wait4,source initializer only,,,init_mm,,
+kernel_wait4,source initializer only,,,init_struct_pid,,
+kernel_wait4,source initializer only,,,init_files,,
+kmem_cache_alloc_lru_noprof,typed kernel symbol,65409,False,__tracepoint_kmem_cache_alloc,65409,29055
+kmem_cache_alloc_lru_noprof,missing or ambiguous image VAR,,,__tpstrtab_kmem_cache_alloc,,
+kmem_cache_alloc_lru_noprof,typed kernel symbol,62454,False,__SCK__tp_func_kmem_cache_alloc,62454,22914
+kmem_cache_alloc_lru_noprof,source initializer only,,,__tpstrtab_kmem_cache_alloc,,
+kmem_cache_alloc_node_noprof,typed kernel symbol,65409,False,__tracepoint_kmem_cache_alloc,65409,29055
+kmem_cache_alloc_node_noprof,missing or ambiguous image VAR,,,__tpstrtab_kmem_cache_alloc,,
+kmem_cache_alloc_node_noprof,typed kernel symbol,62454,False,__SCK__tp_func_kmem_cache_alloc,62454,22914
+kmem_cache_alloc_node_noprof,source initializer only,,,__tpstrtab_kmem_cache_alloc,,
+kmem_cache_alloc_noprof,typed kernel symbol,65409,False,__tracepoint_kmem_cache_alloc,65409,29055
+kmem_cache_alloc_noprof,missing or ambiguous image VAR,,,__tpstrtab_kmem_cache_alloc,,
+kmem_cache_alloc_noprof,typed kernel symbol,62454,False,__SCK__tp_func_kmem_cache_alloc,62454,22914
+kmem_cache_alloc_noprof,source initializer only,,,__tpstrtab_kmem_cache_alloc,,
+lru_add,typed kernel symbol,65409,False,__tracepoint_mm_lru_insertion,65409,29072
+lru_add,missing or ambiguous image VAR,,,__tpstrtab_mm_lru_insertion,,
+lru_add,typed kernel symbol,62454,False,__SCK__tp_func_mm_lru_insertion,62454,22931
+lru_add,source initializer only,,,__tpstrtab_mm_lru_insertion,,
+make_visible,typed kernel symbol,24234,True,m_hash_shift,66341,53802
+make_visible,typed kernel symbol,25284,True,mount_hashtable,368,54561
+make_visible,typed kernel symbol,24234,True,m_hash_mask,66341,53801
+map_anon_folio_pte_nopf,typed kernel symbol,24569,True,vmemmap_base,66342,67193
+map_anon_folio_pte_nopf,typed kernel symbol,25230,True,__supported_pte_mask,59097,28543
+map_anon_folio_pte_pf,typed kernel symbol,25139,True,percpu_counter_batch,51617,56552
+map_anon_folio_pte_pf,typed kernel symbol,65409,False,__tracepoint_rss_stat,65409,29143
+map_anon_folio_pte_pf,missing or ambiguous image VAR,,,__tpstrtab_rss_stat,,
+map_anon_folio_pte_pf,typed kernel symbol,62454,False,__SCK__tp_func_rss_stat,62454,23002
+map_anon_folio_pte_pf,source initializer only,,,__tpstrtab_rss_stat,,
+mm_init,typed kernel symbol,24569,True,coredump_filter,66342,44003
+mm_init,typed kernel symbol,59788,False,rcu_state,59788,59789
+mm_init,typed kernel symbol,33686,False,last_mm_ctx_id,33686,53371
+mm_init,typed kernel symbol,25141,True,jiffies_64,66017,52505
+mm_init,typed kernel symbol,62249,False,percpu_counters_lock,62249,56559
+mm_init,typed kernel symbol,53460,False,percpu_counters,53460,56558
+mm_init,typed kernel symbol,66703,False,init_user_ns,66703,51306
+mm_init,typed kernel symbol,25276,True,mm_cachep,334,54390
+mm_init,typed kernel symbol,63205,False,init_task,63205,51294
+mm_init,typed kernel symbol,25162,True,rcu_name,1713,59718
+mm_init,missing or ambiguous image VAR,,,init_stack,,
+mm_init,missing or ambiguous image VAR,,,init_mm,,
+mm_init,missing or ambiguous image VAR,,,init_struct_pid,,
+mm_init,typed kernel symbol,61860,False,init_signals,61860,51283
+mm_init,typed kernel symbol,44622,False,init_cred,44622,51199
+mm_init,typed kernel symbol,49381,False,init_fs,49381,51219
+mm_init,source layout mismatch,,,init_files,,
+mm_init,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+mm_init,typed kernel symbol,61851,False,init_sighand,61851,51281
+mm_init,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+mm_init,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+mm_init,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+mm_init,typed kernel symbol,66724,False,root_user,66724,60499
+mm_init,typed kernel symbol,66129,False,init_ucounts,66129,51300
+mm_init,typed kernel symbol,50277,False,init_groups,50277,51226
+mm_init,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+mm_init,source initializer only,,,boot_cpu_data,,
+mm_init,source initializer only,,,init_mm,,
+mm_init,source initializer only,,,init_struct_pid,,
+mm_init,source initializer only,,,init_files,,
+namespace_unlock,typed kernel symbol,25280,True,emptied_ns,363,47348
+namespace_unlock,typed kernel symbol,50528,False,unmounted,50528,66283
+namespace_unlock,typed kernel symbol,53460,False,ex_mountpoints,53460,48260
+namespace_unlock,typed kernel symbol,60616,False,namespace_sem,60616,54848
+path_init,typed kernel symbol,61027,False,mount_lock,61027,54564
+path_init,typed kernel symbol,61027,False,rename_lock,61027,60159
+path_init,typed kernel symbol,63205,False,init_task,63205,51294
+path_init,missing or ambiguous image VAR,,,init_stack,,
+path_init,missing or ambiguous image VAR,,,init_mm,,
+path_init,missing or ambiguous image VAR,,,init_struct_pid,,
+path_init,typed kernel symbol,61860,False,init_signals,61860,51283
+path_init,typed kernel symbol,44622,False,init_cred,44622,51199
+path_init,typed kernel symbol,49381,False,init_fs,49381,51219
+path_init,source layout mismatch,,,init_files,,
+path_init,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+path_init,typed kernel symbol,61851,False,init_sighand,61851,51281
+path_init,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+path_init,physical layout mismatch,,,init_top_pgt,,
+path_init,typed kernel symbol,66703,False,init_user_ns,66703,51306
+path_init,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+path_init,typed kernel symbol,66724,False,root_user,66724,60499
+path_init,typed kernel symbol,66129,False,init_ucounts,66129,51300
+path_init,typed kernel symbol,50277,False,init_groups,50277,51226
+path_init,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+path_init,source initializer only,,,init_mm,,
+path_init,source initializer only,,,init_struct_pid,,
+path_init,source initializer only,,,init_files,,
+pcpu_alloc_area,typed kernel symbol,25139,True,pcpu_unit_size,51617,55991
+pcpu_alloc_area,typed kernel symbol,25139,True,pcpu_free_slot,51617,55949
+pcpu_chunk_relocate,typed kernel symbol,25139,True,pcpu_unit_size,51617,55991
+pcpu_chunk_relocate,typed kernel symbol,25139,True,pcpu_free_slot,51617,55949
+pcpu_chunk_relocate,typed kernel symbol,24784,True,pcpu_reserved_chunk,9543,55983
+pcpu_chunk_relocate,typed kernel symbol,24400,True,pcpu_chunk_lists,59,55927
+pcpu_free_area,typed kernel symbol,25139,True,pcpu_unit_size,51617,55991
+pcpu_free_area,typed kernel symbol,25139,True,pcpu_free_slot,51617,55949
+pcpu_free_area,typed kernel symbol,24784,True,pcpu_reserved_chunk,9543,55983
+pcpu_free_area,typed kernel symbol,25139,True,pcpu_nr_empty_pop_pages,51617,55974
+pidfs_add_pid,typed kernel symbol,49916,False,pidfs_ino_cookie,49916,57546
+pidfs_add_pid,typed kernel symbol,60340,False,pidfs_ino_ht,60340,57547
+pidfs_add_pid,source initializer only,,,__pidfs_ino_cookie,,
+pidfs_remove_pid,typed kernel symbol,60340,False,pidfs_ino_ht,60340,57547
+pidfs_remove_pid,typed kernel symbol,25396,True,system_percpu_wq,449,63081
+pipe_lock,typed kernel symbol,63205,False,init_task,63205,51294
+pipe_lock,missing or ambiguous image VAR,,,init_stack,,
+pipe_lock,missing or ambiguous image VAR,,,init_mm,,
+pipe_lock,missing or ambiguous image VAR,,,init_struct_pid,,
+pipe_lock,typed kernel symbol,61860,False,init_signals,61860,51283
+pipe_lock,typed kernel symbol,44622,False,init_cred,44622,51199
+pipe_lock,typed kernel symbol,49381,False,init_fs,49381,51219
+pipe_lock,source layout mismatch,,,init_files,,
+pipe_lock,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+pipe_lock,typed kernel symbol,61851,False,init_sighand,61851,51281
+pipe_lock,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+pipe_lock,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+pipe_lock,typed kernel symbol,66703,False,init_user_ns,66703,51306
+pipe_lock,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+pipe_lock,typed kernel symbol,66724,False,root_user,66724,60499
+pipe_lock,typed kernel symbol,66129,False,init_ucounts,66129,51300
+pipe_lock,typed kernel symbol,50277,False,init_groups,50277,51226
+pipe_lock,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+pipe_lock,source initializer only,,,init_mm,,
+pipe_lock,source initializer only,,,init_struct_pid,,
+pipe_lock,source initializer only,,,init_files,,
+prep_new_page,typed kernel symbol,62466,False,init_on_free,62466,51254
+prep_new_page,typed kernel symbol,62466,False,init_on_alloc,62466,51253
+prep_new_page,typed kernel symbol,63205,False,init_task,63205,51294
+prep_new_page,missing or ambiguous image VAR,,,init_stack,,
+prep_new_page,missing or ambiguous image VAR,,,init_mm,,
+prep_new_page,missing or ambiguous image VAR,,,init_struct_pid,,
+prep_new_page,typed kernel symbol,61860,False,init_signals,61860,51283
+prep_new_page,typed kernel symbol,44622,False,init_cred,44622,51199
+prep_new_page,typed kernel symbol,49381,False,init_fs,49381,51219
+prep_new_page,source layout mismatch,,,init_files,,
+prep_new_page,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+prep_new_page,typed kernel symbol,61851,False,init_sighand,61851,51281
+prep_new_page,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+prep_new_page,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+prep_new_page,typed kernel symbol,66703,False,init_user_ns,66703,51306
+prep_new_page,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+prep_new_page,typed kernel symbol,66724,False,root_user,66724,60499
+prep_new_page,typed kernel symbol,66129,False,init_ucounts,66129,51300
+prep_new_page,typed kernel symbol,50277,False,init_groups,50277,51226
+prep_new_page,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+prep_new_page,source initializer only,,,init_mm,,
+prep_new_page,source initializer only,,,init_struct_pid,,
+prep_new_page,source initializer only,,,init_files,,
+prepare_creds,typed kernel symbol,25276,True,cred_jar,334,44626
+prepare_creds,typed kernel symbol,63205,False,init_task,63205,51294
+prepare_creds,missing or ambiguous image VAR,,,init_stack,,
+prepare_creds,missing or ambiguous image VAR,,,init_mm,,
+prepare_creds,missing or ambiguous image VAR,,,init_struct_pid,,
+prepare_creds,typed kernel symbol,61860,False,init_signals,61860,51283
+prepare_creds,typed kernel symbol,44622,False,init_cred,44622,51199
+prepare_creds,typed kernel symbol,49381,False,init_fs,49381,51219
+prepare_creds,source layout mismatch,,,init_files,,
+prepare_creds,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+prepare_creds,typed kernel symbol,61851,False,init_sighand,61851,51281
+prepare_creds,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+prepare_creds,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+prepare_creds,typed kernel symbol,66703,False,init_user_ns,66703,51306
+prepare_creds,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+prepare_creds,typed kernel symbol,66724,False,root_user,66724,60499
+prepare_creds,typed kernel symbol,66129,False,init_ucounts,66129,51300
+prepare_creds,typed kernel symbol,50277,False,init_groups,50277,51226
+prepare_creds,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+prepare_creds,source initializer only,,,init_mm,,
+prepare_creds,source initializer only,,,init_struct_pid,,
+prepare_creds,source initializer only,,,init_files,,
+proc_alloc_inode,typed kernel symbol,25276,True,proc_inode_cachep,334,58613
+proc_pid_make_inode,typed kernel symbol,123,False,proc_def_inode_operations,123,58536
+proc_pid_readlink,typed kernel symbol,24801,True,kmalloc_caches,9607,52903
+proc_pident_instantiate,typed kernel symbol,140,False,pid_dentry_operations,140,57487
+put_files_struct,typed kernel symbol,25276,True,files_cachep,334,48681
+rcu_gp_kthread_wake,typed kernel symbol,59788,False,rcu_state,59788,59789
+rcu_gp_kthread_wake,typed kernel symbol,25141,True,jiffies_64,66017,52505
+rcu_gp_kthread_wake,typed kernel symbol,25162,True,rcu_name,1713,59718
+rcu_gp_kthread_wake,typed kernel symbol,63205,False,init_task,63205,51294
+rcu_gp_kthread_wake,missing or ambiguous image VAR,,,init_stack,,
+rcu_gp_kthread_wake,missing or ambiguous image VAR,,,init_mm,,
+rcu_gp_kthread_wake,missing or ambiguous image VAR,,,init_struct_pid,,
+rcu_gp_kthread_wake,typed kernel symbol,61860,False,init_signals,61860,51283
+rcu_gp_kthread_wake,typed kernel symbol,44622,False,init_cred,44622,51199
+rcu_gp_kthread_wake,typed kernel symbol,49381,False,init_fs,49381,51219
+rcu_gp_kthread_wake,source layout mismatch,,,init_files,,
+rcu_gp_kthread_wake,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+rcu_gp_kthread_wake,typed kernel symbol,61851,False,init_sighand,61851,51281
+rcu_gp_kthread_wake,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+rcu_gp_kthread_wake,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+rcu_gp_kthread_wake,typed kernel symbol,66703,False,init_user_ns,66703,51306
+rcu_gp_kthread_wake,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+rcu_gp_kthread_wake,typed kernel symbol,66724,False,root_user,66724,60499
+rcu_gp_kthread_wake,typed kernel symbol,66129,False,init_ucounts,66129,51300
+rcu_gp_kthread_wake,typed kernel symbol,50277,False,init_groups,50277,51226
+rcu_gp_kthread_wake,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+rcu_gp_kthread_wake,source initializer only,,,init_mm,,
+rcu_gp_kthread_wake,source initializer only,,,init_struct_pid,,
+rcu_gp_kthread_wake,source initializer only,,,init_files,,
+restore_altstack,typed kernel symbol,63205,False,init_task,63205,51294
+restore_altstack,missing or ambiguous image VAR,,,init_stack,,
+restore_altstack,missing or ambiguous image VAR,,,init_mm,,
+restore_altstack,missing or ambiguous image VAR,,,init_struct_pid,,
+restore_altstack,typed kernel symbol,61860,False,init_signals,61860,51283
+restore_altstack,typed kernel symbol,44622,False,init_cred,44622,51199
+restore_altstack,typed kernel symbol,49381,False,init_fs,49381,51219
+restore_altstack,source layout mismatch,,,init_files,,
+restore_altstack,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+restore_altstack,typed kernel symbol,61851,False,init_sighand,61851,51281
+restore_altstack,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+restore_altstack,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+restore_altstack,typed kernel symbol,66703,False,init_user_ns,66703,51306
+restore_altstack,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+restore_altstack,typed kernel symbol,66724,False,root_user,66724,60499
+restore_altstack,typed kernel symbol,66129,False,init_ucounts,66129,51300
+restore_altstack,typed kernel symbol,50277,False,init_groups,50277,51226
+restore_altstack,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+restore_altstack,source initializer only,,,init_mm,,
+restore_altstack,source initializer only,,,init_struct_pid,,
+restore_altstack,source initializer only,,,init_files,,
+set_root.14227,typed kernel symbol,63205,False,init_task,63205,51294
+set_root.14227,missing or ambiguous image VAR,,,init_stack,,
+set_root.14227,missing or ambiguous image VAR,,,init_mm,,
+set_root.14227,missing or ambiguous image VAR,,,init_struct_pid,,
+set_root.14227,typed kernel symbol,61860,False,init_signals,61860,51283
+set_root.14227,typed kernel symbol,44622,False,init_cred,44622,51199
+set_root.14227,typed kernel symbol,49381,False,init_fs,49381,51219
+set_root.14227,source layout mismatch,,,init_files,,
+set_root.14227,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+set_root.14227,typed kernel symbol,61851,False,init_sighand,61851,51281
+set_root.14227,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+set_root.14227,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+set_root.14227,typed kernel symbol,66703,False,init_user_ns,66703,51306
+set_root.14227,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+set_root.14227,typed kernel symbol,66724,False,root_user,66724,60499
+set_root.14227,typed kernel symbol,66129,False,init_ucounts,66129,51300
+set_root.14227,typed kernel symbol,50277,False,init_groups,50277,51226
+set_root.14227,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+set_root.14227,source initializer only,,,init_mm,,
+set_root.14227,source initializer only,,,init_struct_pid,,
+set_root.14227,source initializer only,,,init_files,,
+setattr_prepare,physical layout mismatch,,,nop_mnt_idmap,,
+setattr_prepare,physical layout mismatch,,,invalid_mnt_idmap,,
+setattr_prepare,missing or ambiguous image VAR,,,.str.16170,,
+setattr_prepare,typed kernel symbol,63205,False,init_task,63205,51294
+setattr_prepare,missing or ambiguous image VAR,,,init_stack,,
+setattr_prepare,missing or ambiguous image VAR,,,init_mm,,
+setattr_prepare,missing or ambiguous image VAR,,,init_struct_pid,,
+setattr_prepare,typed kernel symbol,61860,False,init_signals,61860,51283
+setattr_prepare,typed kernel symbol,44622,False,init_cred,44622,51199
+setattr_prepare,typed kernel symbol,49381,False,init_fs,49381,51219
+setattr_prepare,source layout mismatch,,,init_files,,
+setattr_prepare,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+setattr_prepare,typed kernel symbol,61851,False,init_sighand,61851,51281
+setattr_prepare,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+setattr_prepare,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+setattr_prepare,typed kernel symbol,66703,False,init_user_ns,66703,51306
+setattr_prepare,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+setattr_prepare,typed kernel symbol,66724,False,root_user,66724,60499
+setattr_prepare,typed kernel symbol,66129,False,init_ucounts,66129,51300
+setattr_prepare,typed kernel symbol,50277,False,init_groups,50277,51226
+setattr_prepare,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+setattr_prepare,source initializer only,,,init_mm,,
+setattr_prepare,source initializer only,,,init_struct_pid,,
+setattr_prepare,source initializer only,,,init_files,,
+setup_mnt,typed kernel symbol,61027,False,mount_lock,61027,54564
+shmem_alloc_inode,typed kernel symbol,25276,True,shmem_inode_cachep,334,61628
+shmem_file_read_iter,typed kernel symbol,24822,True,__zero_page,1033,29844
+shmem_file_splice_read,typed kernel symbol,24822,True,__zero_page,1033,29844
+shmem_file_splice_read,typed kernel symbol,5152,False,zero_pipe_buf_ops,5152,68080
+slab_alloc_node,typed kernel symbol,62466,False,init_on_free,62466,51254
+slab_alloc_node,typed kernel symbol,62466,False,init_on_alloc,62466,51253
+slab_alloc_node,typed kernel symbol,63205,False,init_task,63205,51294
+slab_alloc_node,missing or ambiguous image VAR,,,init_stack,,
+slab_alloc_node,missing or ambiguous image VAR,,,init_mm,,
+slab_alloc_node,missing or ambiguous image VAR,,,init_struct_pid,,
+slab_alloc_node,typed kernel symbol,61860,False,init_signals,61860,51283
+slab_alloc_node,typed kernel symbol,44622,False,init_cred,44622,51199
+slab_alloc_node,typed kernel symbol,49381,False,init_fs,49381,51219
+slab_alloc_node,source layout mismatch,,,init_files,,
+slab_alloc_node,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+slab_alloc_node,typed kernel symbol,61851,False,init_sighand,61851,51281
+slab_alloc_node,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+slab_alloc_node,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+slab_alloc_node,typed kernel symbol,66703,False,init_user_ns,66703,51306
+slab_alloc_node,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+slab_alloc_node,typed kernel symbol,66724,False,root_user,66724,60499
+slab_alloc_node,typed kernel symbol,66129,False,init_ucounts,66129,51300
+slab_alloc_node,typed kernel symbol,50277,False,init_groups,50277,51226
+slab_alloc_node,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+slab_alloc_node,source initializer only,,,init_mm,,
+slab_alloc_node,source initializer only,,,init_struct_pid,,
+slab_alloc_node,source initializer only,,,init_files,,
+timekeeping_update_from_shadow,typed kernel symbol,24536,True,timekeeper_data,7692,63541
+timekeeping_update_from_shadow,typed kernel symbol,24538,True,tk_ntp_data,7719,63622
+timekeeping_update_from_shadow,typed kernel symbol,59438,False,pvclock_gtod_chain,59438,59249
+timekeeping_update_from_shadow,typed kernel symbol,63619,False,tk_fast_mono,63619,63620
+timekeeping_update_from_shadow,typed kernel symbol,63619,False,tk_fast_raw,63619,63621
+timekeeping_update_from_shadow,typed kernel symbol,43457,False,dummy_clock,43457,46129
+tty_kref_put,typed kernel symbol,25396,True,system_percpu_wq,449,63081
+tty_update_time,typed kernel symbol,24536,True,timekeeper_data,7692,63541
+tty_write_lock,typed kernel symbol,63205,False,init_task,63205,51294
+tty_write_lock,missing or ambiguous image VAR,,,init_stack,,
+tty_write_lock,missing or ambiguous image VAR,,,init_mm,,
+tty_write_lock,missing or ambiguous image VAR,,,init_struct_pid,,
+tty_write_lock,typed kernel symbol,61860,False,init_signals,61860,51283
+tty_write_lock,typed kernel symbol,44622,False,init_cred,44622,51199
+tty_write_lock,typed kernel symbol,49381,False,init_fs,49381,51219
+tty_write_lock,source layout mismatch,,,init_files,,
+tty_write_lock,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+tty_write_lock,typed kernel symbol,61851,False,init_sighand,61851,51281
+tty_write_lock,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+tty_write_lock,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+tty_write_lock,typed kernel symbol,66703,False,init_user_ns,66703,51306
+tty_write_lock,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+tty_write_lock,typed kernel symbol,66724,False,root_user,66724,60499
+tty_write_lock,typed kernel symbol,66129,False,init_ucounts,66129,51300
+tty_write_lock,typed kernel symbol,50277,False,init_groups,50277,51226
+tty_write_lock,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+tty_write_lock,source initializer only,,,init_mm,,
+tty_write_lock,source initializer only,,,init_struct_pid,,
+tty_write_lock,source initializer only,,,init_files,,
+unshare_files,typed kernel symbol,63205,False,init_task,63205,51294
+unshare_files,missing or ambiguous image VAR,,,init_stack,,
+unshare_files,missing or ambiguous image VAR,,,init_mm,,
+unshare_files,missing or ambiguous image VAR,,,init_struct_pid,,
+unshare_files,typed kernel symbol,61860,False,init_signals,61860,51283
+unshare_files,typed kernel symbol,44622,False,init_cred,44622,51199
+unshare_files,typed kernel symbol,49381,False,init_fs,49381,51219
+unshare_files,source layout mismatch,,,init_files,,
+unshare_files,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+unshare_files,typed kernel symbol,61851,False,init_sighand,61851,51281
+unshare_files,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+unshare_files,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+unshare_files,typed kernel symbol,66703,False,init_user_ns,66703,51306
+unshare_files,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+unshare_files,typed kernel symbol,66724,False,root_user,66724,60499
+unshare_files,typed kernel symbol,66129,False,init_ucounts,66129,51300
+unshare_files,typed kernel symbol,50277,False,init_groups,50277,51226
+unshare_files,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+unshare_files,source initializer only,,,init_mm,,
+unshare_files,source initializer only,,,init_struct_pid,,
+unshare_files,source initializer only,,,init_files,,
+update_group_capacity,typed kernel symbol,24569,True,max_load_balance_interval,66342,53992
+update_group_capacity,typed kernel symbol,25141,True,jiffies_64,66017,52505
+update_group_capacity,typed kernel symbol,62466,False,arch_hybrid_cap_scale_key,62466,33314
+update_group_capacity,typed kernel symbol,25233,True,__per_cpu_offset,2364,27514
+update_group_capacity,typed kernel symbol,24378,True,arch_cpu_scale,6825,33286
+update_group_capacity,typed kernel symbol,65409,False,__tracepoint_sched_cpu_capacity_tp,65409,29147
+update_group_capacity,missing or ambiguous image VAR,,,__tpstrtab_sched_cpu_capacity_tp,,
+update_group_capacity,typed kernel symbol,62454,False,__SCK__tp_func_sched_cpu_capacity_tp,62454,23006
+update_group_capacity,source initializer only,,,__tpstrtab_sched_cpu_capacity_tp,,
+update_se,typed kernel symbol,65409,False,__tracepoint_sched_stat_runtime,65409,29171
+update_se,missing or ambiguous image VAR,,,__tpstrtab_sched_stat_runtime,,
+update_se,typed kernel symbol,62454,False,__SCK__tp_func_sched_stat_runtime,62454,23030
+update_se,source initializer only,,,__tpstrtab_sched_stat_runtime,,
+update_vsyscall,typed kernel symbol,24544,True,vdso_k_time_data,7753,66852
+update_vsyscall,source initializer only,,,vdso_initdata,,
+vm_normal_page,typed kernel symbol,24569,True,zero_page_pfn,66342,68078
+vm_normal_page,typed kernel symbol,24569,True,highest_memmap_pfn,66342,50522
+vm_normal_page,typed kernel symbol,24569,True,vmemmap_base,66342,67193
+vm_unmapped_area,typed kernel symbol,65409,False,__tracepoint_vm_unmapped_area,65409,29223
+vm_unmapped_area,missing or ambiguous image VAR,,,__tpstrtab_vm_unmapped_area,,
+vm_unmapped_area,typed kernel symbol,62454,False,__SCK__tp_func_vm_unmapped_area,62454,23082
+vm_unmapped_area,source initializer only,,,__tpstrtab_vm_unmapped_area,,
+vma_modify,typed kernel symbol,25139,True,sysctl_max_map_count,51617,62911
+vms_gather_munmap_vmas,typed kernel symbol,25139,True,sysctl_max_map_count,51617,62911
+wait_for_space,typed kernel symbol,63205,False,init_task,63205,51294
+wait_for_space,missing or ambiguous image VAR,,,init_stack,,
+wait_for_space,missing or ambiguous image VAR,,,init_mm,,
+wait_for_space,missing or ambiguous image VAR,,,init_struct_pid,,
+wait_for_space,typed kernel symbol,61860,False,init_signals,61860,51283
+wait_for_space,typed kernel symbol,44622,False,init_cred,44622,51199
+wait_for_space,typed kernel symbol,49381,False,init_fs,49381,51219
+wait_for_space,source layout mismatch,,,init_files,,
+wait_for_space,typed kernel symbol,55285,False,init_nsproxy,55285,51251
+wait_for_space,typed kernel symbol,61851,False,init_sighand,61851,51281
+wait_for_space,missing or ambiguous image VAR,,,__top_init_kernel_stack,,
+wait_for_space,typed kernel symbol,25133,True,init_top_pgt,12227,51296
+wait_for_space,typed kernel symbol,66703,False,init_user_ns,66703,51306
+wait_for_space,typed kernel symbol,57495,False,init_pid_ns,57495,51257
+wait_for_space,typed kernel symbol,66724,False,root_user,66724,60499
+wait_for_space,typed kernel symbol,66129,False,init_ucounts,66129,51300
+wait_for_space,typed kernel symbol,50277,False,init_groups,50277,51226
+wait_for_space,typed kernel symbol,66763,False,init_uts_ns,66763,51308
+wait_for_space,source initializer only,,,init_mm,,
+wait_for_space,source initializer only,,,init_struct_pid,,
+wait_for_space,source initializer only,,,init_files,,
+would_dump,typed kernel symbol,66703,False,init_user_ns,66703,51306
+would_dump,physical layout mismatch,,,nop_mnt_idmap,,
+would_dump,physical layout mismatch,,,invalid_mnt_idmap,,
