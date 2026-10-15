@@ -2,6 +2,8 @@
 
 RT's newer shared-object guest installs **87 entries together and observes six distinct compiled globals executing**, all six on both the scheduler and canonical BusyBox trace: **6/827 and 6/1,012 observed**. Its native111/compiled87 candidate sets have no matching per-call inputs, so a causal overhead is unestablished. Successful publication/rollback does not establish whole-call epoch drain. [Latest execution, journal, timing and scope CSVs](shared-entry-readback.md).
 
+PX2's newer [eight scheduler state-body costs and independent readback](state-update-readback.md) bring historical fixture coverage to **82/135**, with 53 untimed. All14 extractor tables reproduce byte-for-byte from the retained samples: six guests,20 full-object admissions,309,072 matching-state windows. Conditional quotient reuse saves4.06–5.00ns on tested equal-divisor inputs and loses0.31ns on zero/special inputs; unequal divisors retain the original division. These fixtures add zero real-entry replacements or activation-cost evidence. Six/eight remain admitted in the latest168-body WK cut; the two governor transport refusals remain open.
+
 PX2's paired scalar-view prototype saves **0.94 ns** in 32-call median getter windows, with 0.63–0.94 ns individual-copy savings and retained unchanged-control variation. It adds zero real-entry or WK admission credit. [Paired cost readback/CSVs](scalar-views-readback.md). All eight extractor tables reproduce byte-for-byte without a new compiler or guest run.
 
 The following records retain their earlier named cohorts and chronology; their historical counts and costs are not pooled with the shared-object guest.

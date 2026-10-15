@@ -1,0 +1,9 @@
+function,inputs,native_ns,compiled_ns,median_input_difference_ns,latest_WK_own_admitted,latest_WK_closure_complete,new_real_entries
+__checkparam_dl,16,4.687602,13.750281,9.062679,True,False,0
+__setparam_dl,16,14.375314,14.375294,-2e-05,True,False,0
+__setparam_fair,16,4.687602,7.656407,3.125058,True,False,0
+calc_load_fold_active,16,3.750082,4.218836,0.468754,True,True,0
+dl_param_changed,16,4.062589,11.25023,7.500148,True,False,0
+sugov_iowait_apply,16,4.531349,5.468862,0.937513,False,False,0
+sugov_iowait_boost,16,4.218842,5.312609,0.937513,False,False,0
+update_rq_avg_idle,16,5.000109,5.156356,0.156247,True,True,0
