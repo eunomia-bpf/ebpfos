@@ -1,0 +1,73 @@
+scope,cause,owner,functions
+own body,unresolved_symbol: unresolved extern or call binding,P,377
+own body,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,125
+closure only,callee closure not complete,P/U/V/SC (callees),85
+own body,ownership: # must be referenced or trusted,U,44
+own body,btf_prototype: native argument pointee must be scalar or a scalar-only struct,V,37
+own body,types: unmaterialized native function address,SC,33
+own body,pointer_provenance: # invalid mem access 'scalar',V,30
+own body,btf_prototype: arg## fixed memory cannot erase typed write authority,V,25
+own body,other: pointer store: destination is not writable,V,19
+own body,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,18
+own body,"other: # type=untrusted_ptr_or_null_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,16
+own body,native-boundary: source ABI differs from matching-image FUNC_PROTO,P,14
+own body,other: # type=scalar expected=fp,V,14
+own body,"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",V,13
+own body,btf_prototype: Caller passes invalid args into func## ('<symbol>'),V,11
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg1,V,11
+own body,codegen: unsupported argument ABI,V,9
+own body,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,9
+own body,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,V,9
+own body,pointer_provenance: # invalid mem access '<symbol>',V,8
+own body,other: # cannot write into rdonly_untrusted_mem,V,7
+own body,btf_metadata: pointer store: stored value is not a BTF pointer,V,4
+own body,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",V,4
+own body,offset_bounds: math between trusted_ptr_ pointer and register with unbounded min value is not allowed,V,4
+own body,memory_alignment: misaligned access off (#; #)+# size #,V,3
+own body,"other: # type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_",V,3
+own body,assembly: opcode=LAR32rr; effect instruction requires its lowering: LAR32rr,P,2
+own body,lock_state: kernel function _raw_spin_lock args## expected pointer to STRUCT raw_spinlock but # has a ,U,2
+own body,lock_state: kernel function _raw_spin_unlock args## expected pointer to STRUCT raw_spinlock but # has ,U,2
+own body,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,V,2
+own body,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,V,2
+own body,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",V,2
+own body,"other: # type=rdonly_percpu_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_p",V,2
+own body,other: arg1 expected pointer to func,V,2
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,2
+own body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_),V,2
+own body,return_abi: At subprogram exit the register # is not a scalar value (trusted_ptr_or_null_),V,2
+closure only,loaded global bodies not admitted,P/U/V/SC (callees),1
+own body,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,P,1
+own body,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,P,1
+own body,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",P,1
+own body,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",P,1
+own body,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",P,1
+own body,btf_prototype: Arg## type UNION in <function>() is not supported yet.,V,1
+own body,codegen: BPF stack limit exceeded,U,1
+own body,memory_bounds: access beyond BTF type bounds,V,1
+own body,"memory_write_authority: write into map forbidden, value_size=# off=# size=#",V,1
+own body,"other: # is ptr_ invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,"other: # is ptr_blake2s_ctx invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,other: # is ptr_inode invalid negative access: off=-#,V,1
+own body,other: # is ptr_list_head invalid negative access: off=-#,V,1
+own body,"other: # is ptr_ps2dev invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,other: # is ptr_rb_node invalid negative access: off=-#,V,1
+own body,other: # is ptr_sched_dl_entity invalid negative access: off=-#,V,1
+own body,other: # is ptr_sched_entity invalid negative access: off=-#,V,1
+own body,"other: # is ptr_slab_sheaf invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,"other: # is ptr_timer_base invalid variable offset: off=#, var_off=(#; #)",V,1
+own body,"other: # type=percpu_untrusted_ptr_or_null_ expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted",V,1
+own body,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",V,1
+own body,other: __tss_limit_invalid type_id=# bits_offset=#,V,1
+own body,other: cannot access ptr member next with moff # in struct callback_head with off # size #,V,1
+own body,other: math between trusted_ptr_ pointer and # is not allowed,V,1
+own body,other: negative offset trusted_ptr_ ptr # off=-# disallowed,V,1
+own body,pointer_provenance: # bitwise operator &= on pointer prohibited,V,1
+own body,pointer_provenance: # bitwise operator |= on pointer prohibited,V,1
+own body,"pointer_provenance: # pointer arithmetic on scalar_or_null prohibited, null-check it first",V,1
+own body,"pointer_provenance: # pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",V,1
+own body,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",V,1
+own body,pointer_provenance: # pointer arithmetic with >>= operator prohibited,V,1
+own body,pointer_provenance: Possibly NULL pointer passed to trusted arg3,V,1
+own body,pointer_provenance: nonzero byte count requires a non-NULL buffer,V,1
+own body,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),V,1

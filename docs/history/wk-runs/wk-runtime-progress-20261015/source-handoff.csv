@@ -39,6 +39,8 @@ __bpf_trace_sched_wake_idle_without_ipi,False,retained,not_selected,0,units/4251
 __bpf_trace_sched_wakeup_template,False,retained,not_selected,0,units/4250.bc.gz
 __checkparam_dl,False,retained,native_instruction_binding,0,units/4531.bc.gz
 __cond_resched_lock,False,retained,not_selected,0,units/4347.bc.gz
+__cond_resched_rwlock_read,False,retained,not_selected,0,units/4346.bc.gz
+__cond_resched_rwlock_write,False,retained,not_selected,0,units/4345.bc.gz
 __init_swait_queue_head,False,retained,emitted,0,units/4851.bc.gz
 __init_waitqueue_head,False,retained,emitted,0,units/4850.bc.gz
 __initstub__kmod_core__1269_8858_migration_initearly,False,retained,not_selected,0,units/4343.bc.gz

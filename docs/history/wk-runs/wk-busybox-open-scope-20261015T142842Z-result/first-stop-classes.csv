@@ -1,0 +1,2 @@
+previous_phase,previous_cause,functions
+load_or_dependency,unresolved_symbol: unresolved extern or call binding,1

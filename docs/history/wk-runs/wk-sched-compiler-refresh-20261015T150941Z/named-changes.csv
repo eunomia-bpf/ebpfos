@@ -1,0 +1,3 @@
+function,previous_compiled,compiled,previous_own,own,previous_closed,closed,previous_cause,cause,mechanism,owner
+__cond_resched_rwlock_read,True,True,False,True,False,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted,,
+__cond_resched_rwlock_write,True,True,False,True,False,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted,,
