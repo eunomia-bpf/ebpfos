@@ -1,0 +1,19 @@
+metric,value,scope
+retained generated candidates,33,39 producer variants; 29 attempted groups after duplicate coverage
+common provider definitions,106,92 previous plus14 retained exports; 164 total
+final owning C units,50,one final artifact per source unit
+missing common providers,58,19 retained candidates refused;39 without a retained candidate
+providers advanced by new rule,5,"provider dependencies, not original scheduler admissions"
+unique dependency causes removed,8,7 function imports and1 storage import;15 occurrences across producer variants
+lost old successful replay groups,0,same native inputs; host only
+new provider definitions caused by rule,0,14 added exports already passed old merger
+BTF prototypes checked in image type context,106,host comparison; no replacement image
+changed prototypes,0,ordinary libbpf dedup and full graph comparison
+mutated device layout prototypes refused,47,106 checked; host negative control
+host refusal controls,46,one generic composition family
+final KVM differential cases,32768,native/native userspace family;7 exports; not compiled scheduler
+final KVM differences,0,one shared native state allocation
+final KVM digest,5090401022577075264,frozen final source and executable; exact SHA in execution row
+final executable SHA256,bcbf81c9d7e8ad805ec950f8c67ae282cc280fc78b5e0e8ef626502fcc02e07a,matches frozen binary and initramfs program
+new scheduler admissions,WK pending,no separate module or whole-image batch
+combined checked-dispatch image ready,0,existing5808 image unchanged

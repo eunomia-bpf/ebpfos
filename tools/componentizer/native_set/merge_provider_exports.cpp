@@ -14,6 +14,7 @@
 #include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "../plan/asm_module_symbols.h"
 #include <fstream>
 #include <set>
 using namespace llvm;
@@ -141,6 +142,83 @@ bool sameOrigin(Function &a,Function &b) {
     x->getLine()==y->getLine() && filePath(x->getFile())==filePath(y->getFile()) &&
     filePath(x->getUnit()->getFile())==filePath(y->getUnit()->getFile());
 }
+bool sameScope(DIScope *a,DIScope *b) {
+  if(!a || !b || a->getMetadataID()!=b->getMetadataID() ||
+      filePath(a->getFile())!=filePath(b->getFile()))return false;
+  if(auto *x=dyn_cast<DICompileUnit>(a)) {
+    auto *y=cast<DICompileUnit>(b);
+    return x->getSourceLanguage()==y->getSourceLanguage();
+  }
+  if(auto *x=dyn_cast<DISubprogram>(a)) {
+    auto *y=cast<DISubprogram>(b);
+    return x->getName()==y->getName() && x->getLinkageName()==y->getLinkageName() &&
+      x->getLine()==y->getLine() && x->getUnit() && y->getUnit() &&
+      sameScope(x->getUnit(),y->getUnit()) && SourceTypes().equal(x->getType(),y->getType());
+  }
+  if(auto *x=dyn_cast<DILexicalBlock>(a)) {
+    auto *y=cast<DILexicalBlock>(b);
+    return x->getLine()==y->getLine() && x->getColumn()==y->getColumn() &&
+      sameScope(x->getScope(),y->getScope());
+  }
+  if(auto *x=dyn_cast<DILexicalBlockFile>(a)) {
+    auto *y=cast<DILexicalBlockFile>(b);
+    return x->getDiscriminator()==y->getDiscriminator() && sameScope(x->getScope(),y->getScope());
+  }
+  return false;
+}
+// Pure literal initializers need no new allocation or relocation identity.
+// A pointer to another global, function or block needs its own proof; leave
+// such initializers in their original unit rather than guessing a mapping.
+bool sameLiteral(Constant *a,Constant *b) {
+  if(isa<GlobalValue>(a) || isa<GlobalValue>(b) || isa<BlockAddress>(a) || isa<BlockAddress>(b))return false;
+  if(!sameType(a->getType(),b->getType()) || a->getValueID()!=b->getValueID())return false;
+  if(auto *x=dyn_cast<ConstantInt>(a))return x->getValue()==cast<ConstantInt>(b)->getValue();
+  if(auto *x=dyn_cast<ConstantFP>(a))return x->getValueAPF().bitcastToAPInt()==cast<ConstantFP>(b)->getValueAPF().bitcastToAPInt();
+  if(auto *x=dyn_cast<ConstantDataSequential>(a))return x->getRawDataValues()==cast<ConstantDataSequential>(b)->getRawDataValues();
+  if(isa<ConstantAggregateZero>(a) || isa<ConstantPointerNull>(a))return true;
+  if(isa<ConstantArray>(a) || isa<ConstantStruct>(a) || isa<ConstantVector>(a)) {
+    if(a->getNumOperands()!=b->getNumOperands())return false;
+    for(unsigned i=0;i<a->getNumOperands();++i)
+      if(!sameLiteral(cast<Constant>(a->getOperand(i)),cast<Constant>(b->getOperand(i))))return false;
+    return true;
+  }
+  return false;
+}
+bool sameStorageContract(GlobalVariable &a,GlobalVariable &b) {
+  return !a.isWeakForLinker() && !b.isWeakForLinker() &&
+    !a.hasComdat() && !b.hasComdat() && !a.isExternallyInitialized() && !b.isExternallyInitialized() &&
+    a.getLinkage()==b.getLinkage() && a.getVisibility()==b.getVisibility() &&
+    a.isDSOLocal()==b.isDSOLocal() && a.getDLLStorageClass()==b.getDLLStorageClass() &&
+    a.getUnnamedAddr()==b.getUnnamedAddr() && a.getThreadLocalMode()==b.getThreadLocalMode() &&
+    a.getAddressSpace()==b.getAddressSpace() && a.isConstant()==b.isConstant() &&
+    a.getAlign()==b.getAlign() && a.getSection()==b.getSection() && a.getPartition()==b.getPartition() &&
+    a.getCodeModel()==b.getCodeModel() && sameAttributes(a.getAttributes(),b.getAttributes()) &&
+    sameType(a.getValueType(),b.getValueType());
+}
+bool sameStorage(GlobalVariable &a,GlobalVariable &b) {
+  return a.hasInitializer() && b.hasInitializer() && sameStorageContract(a,b) &&
+    sameLiteral(a.getInitializer(),b.getInitializer());
+}
+bool sameVariable(GlobalVariable &a,GlobalVariable &b) {
+  if(!sameStorage(a,b))return false;
+  SmallVector<DIGlobalVariableExpression *,2> x,y;a.getDebugInfo(x);b.getDebugInfo(y);
+  if(x.size()!=1 || y.size()!=1 || !x[0]->getExpression()->getElements().empty() ||
+      !y[0]->getExpression()->getElements().empty())return false;
+  auto *u=x[0]->getVariable(),*v=y[0]->getVariable();
+  return u->isDefinition() && v->isDefinition() && !u->getName().empty() &&
+    u->getName()==v->getName() && u->getLinkageName()==v->getLinkageName() &&
+    u->getLine()==v->getLine() && u->isLocalToUnit()==v->isLocalToUnit() &&
+    u->getAlignInBits()==v->getAlignInBits() && !u->getStaticDataMemberDeclaration() &&
+    !v->getStaticDataMemberDeclaration() && !u->getTemplateParams() && !v->getTemplateParams() &&
+    !filePath(u->getFile()).empty() && filePath(u->getFile())==filePath(v->getFile()) &&
+    sameScope(u->getScope(),v->getScope()) && u->getType() && v->getType() &&
+    SourceTypes().equal(u->getType(),v->getType()) && SourceTypes().equal(u->getRawAnnotations(),v->getRawAnnotations());
+}
+bool literalPool(GlobalVariable &g) {
+  auto *bytes=g.hasInitializer() ? dyn_cast<ConstantDataArray>(g.getInitializer()) : nullptr;
+  return g.hasLocalLinkage() && g.isConstant() && g.hasGlobalUnnamedAddr() &&
+    !g.isThreadLocal() && g.getSection().empty() && bytes && bytes->getElementType()->isIntegerTy(8);
+}
 }
 int main(int argc,char **argv) {
   if(argc!=5) {
@@ -159,6 +237,27 @@ int main(int argc,char **argv) {
   while(std::getline(input,line))if(!line.empty() && !selected.insert(line).second)refuse(line,"repeated export");
   if(selected.empty())refuse("","no exports requested");
   std::set<Function *> dependencies;
+  std::map<GlobalVariable *,GlobalVariable *> storage;
+  std::optional<asm_lifter::ModuleSymbols> baseSymbols,providerSymbols;
+  auto sameAssemblyBinding=[&](StringRef name) {
+    if(base->getModuleInlineAsm()==provider->getModuleInlineAsm())return true;
+    if(Triple(base->getTargetTriple()).getArch()!=Triple::x86_64)return false;
+    if(!baseSymbols)baseSymbols=asm_lifter::readModuleSymbols(base->getModuleInlineAsm());
+    if(!providerSymbols)providerSymbols=asm_lifter::readModuleSymbols(provider->getModuleInlineAsm());
+    return !baseSymbols->parseFailed && !providerSymbols->parseFailed &&
+      !baseSymbols->diagnostics && !providerSymbols->diagnostics &&
+      !baseSymbols->bindings.count(name.str()) && !providerSymbols->bindings.count(name.str());
+  };
+  // A strong C external declaration already resolves to the same linker
+  // symbol in both native units. Reuse that EXISTING import with its exact
+  // physical/attribute contract; no callee body or allocation is substituted.
+  // Private definitions still require their complete source-identity proof.
+  auto sameExternal=[&](GlobalValue &a,GlobalValue &b) {
+    return a.isDeclaration() && b.isDeclaration() && a.hasExternalLinkage() && b.hasExternalLinkage() &&
+      a.getName()==b.getName() && a.getVisibility()==b.getVisibility() && a.isDSOLocal()==b.isDSOLocal() &&
+      a.getDLLStorageClass()==b.getDLLStorageClass() && a.getUnnamedAddr()==b.getUnnamedAddr() &&
+      a.getPartition()==b.getPartition() && sameAssemblyBinding(a.getName());
+  };
   std::set<Constant *> visited;
   auto inspect=[&](auto &&inspect,Constant *value)->void {
     if(!visited.insert(value).second)return;
@@ -167,7 +266,11 @@ int main(int argc,char **argv) {
       auto *original=base->getFunction(f->getName());
       if(!original)refuse(f->getName(),"callee absent from owning native unit");
       else if(original->isDeclaration()!=f->isDeclaration())refuse(f->getName(),"callee definition availability differs");
-      else if(f->isDeclaration())refuse(f->getName(),"callee body and complete source prototype are unavailable");
+      else if(f->isDeclaration()) {
+        if(f->getCallingConv()==CallingConv::C && sameExternal(*original,*f) && sameABI(*original,*f) &&
+            original->getSection()==f->getSection() && original->getAlign()==f->getAlign())dependencies.insert(original);
+        else refuse(f->getName(),"callee has no identical existing strong C external declaration");
+      }
       else if(!sameABI(*original,*f))refuse(f->getName(),"callee physical ABI or attributes differ");
       else if(original->getLinkage()!=f->getLinkage())refuse(f->getName(),"callee linkage differs");
       else if(!f->isDeclaration() && !sameOrigin(*original,*f))
@@ -178,9 +281,20 @@ int main(int argc,char **argv) {
       else dependencies.insert(original);
       return;
     }
-    // A private string's ordinal, for example, is not its identity across
-    // compilations. Keep such exports in the full original owning unit until
-    // an actual data-identity mapping is available; never duplicate storage.
+    if(auto *g=dyn_cast<GlobalVariable>(value)) {
+      auto *original=base->getGlobalVariable(g->getName(),true);
+      if(!original || !(sameVariable(*original,*g) ||
+          (sameExternal(*original,*g) && sameStorageContract(*original,*g)))) {
+        original=nullptr;
+        // LLVM permits merging these immutable byte arrays: their address
+        // is globally insignificant. An ordinal such as .str.2 is not proof.
+        if(literalPool(*g))for(auto &candidate:base->globals())
+          if(literalPool(candidate) && sameStorage(candidate,*g)){original=&candidate;break;}
+      }
+      if(original)storage[g]=original;
+      else refuse(g->getName(),"runtime storage lacks complete source identity and matching literal initializer");
+      return;
+    }
     if(isa<GlobalValue>(value) || isa<BlockAddress>(value)) {
       refuse(isa<GlobalValue>(value)?cast<GlobalValue>(value)->getName():StringRef(),
         "runtime data or alias dependency requires owning-unit identity");return;
@@ -203,18 +317,22 @@ int main(int argc,char **argv) {
     if(f->hasPersonalityFn() || f->hasPrefixData() || f->hasPrologueData())refuse(name,"extra function data requires owning-unit identity");
   }
   if(!reasons.empty()) {
-    outs()<<formatv("{0:2}\n",json::Value(json::Object{{"imported",0},{"refused",std::move(reasons)}}));return 1;
+    outs()<<formatv("{0:2}\n",json::Value(json::Object{{"imported",0},
+      {"proven_storage_references",storage.size()},{"refused",std::move(reasons)}}));return 1;
   }
   // Only the generated definitions cross the merge. Existing globals and
   // functions stay the same LLVM values, including their initializers and all
   // internal callers. Temporarily expose exact callees for LLVM's symbol map.
-  std::map<Function *,GlobalValue::LinkageTypes> linkage;
+  std::map<GlobalValue *,GlobalValue::LinkageTypes> linkage;
   std::map<Function *,std::vector<Instruction *>> bodies;
   std::map<GlobalVariable *,Constant *> initializers;
   for(auto &f:*base)for(auto &i:instructions(f))bodies[&f].push_back(&i);
   for(auto &g:base->globals())if(g.hasInitializer() && g.getName()!="llvm.compiler.used")
     initializers[&g]=g.getInitializer();
   for(auto *f:dependencies) {linkage[f]=f->getLinkage();f->setLinkage(GlobalValue::ExternalLinkage);}
+  for(auto &[g,original]:storage) {
+    linkage.emplace(original,original->getLinkage());original->setLinkage(GlobalValue::ExternalLinkage);
+  }
   for(auto &f:*provider)if(!selected.count(f.getName().str())) {
     f.deleteBody();f.setLinkage(GlobalValue::ExternalLinkage);f.setComdat(nullptr);
   }
@@ -222,6 +340,20 @@ int main(int argc,char **argv) {
     g.setInitializer(nullptr);g.setLinkage(GlobalValue::ExternalLinkage);g.setComdat(nullptr);
   }
   for(auto name:{"llvm.used","llvm.compiler.used"})if(auto *g=provider->getNamedGlobal(name))g->eraseFromParent();
+  // Free the old unit's names before creating declarations for the actual
+  // destination allocations. Several equal literal pools may map to one.
+  for(auto &g:provider->globals())g.setName("__ebpfos_discarded_storage");
+  std::map<GlobalVariable *,GlobalVariable *> declarations;
+  for(auto &[g,original]:storage) {
+    auto *&declaration=declarations[original];
+    if(!declaration) {
+      declaration=new GlobalVariable(*provider,original->getValueType(),original->isConstant(),
+        GlobalValue::ExternalLinkage,nullptr,original->getName(),nullptr,original->getThreadLocalMode(),original->getAddressSpace());
+      declaration->copyAttributesFrom(original);
+    }
+    g->replaceAllUsesWith(declaration);
+  }
+  for(auto &[g,original]:storage)g->eraseFromParent();
   provider->setModuleInlineAsm("");
   // Unused original aliases must not import a duplicate owning-unit graph.
   for(auto &alias:provider->aliases())alias.dropAllReferences();
@@ -240,11 +372,16 @@ int main(int argc,char **argv) {
   }
   for(auto &[g,initializer]:initializers)
     if(g->getInitializer()!=initializer)report_fatal_error("provider merge replaced original storage");
+  unsigned allocations=0;
+  for(auto &g:base->globals())allocations+=g.hasInitializer() && g.getName()!="llvm.compiler.used";
+  if(allocations!=initializers.size())report_fatal_error("provider merge imported a second storage allocation");
   for(auto &name:selected)if(!base->getFunction(name) || base->getFunction(name)->isDeclaration())return 1;
   if(verifyModule(*base,&errs()))return 1;
   std::error_code error;raw_fd_ostream output(argv[4],error);if(error)return 1;WriteBitcodeToFile(*base,output);
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"imported",selected.size()},
     {"original_callees",dependencies.size()},{"original_bodies_preserved",bodies.size()},
+    {"original_storage_references",storage.size()},
+    {"original_storage_allocations",llvm::count_if(declarations,[](const auto &entry){return entry.first->hasInitializer();})},
     {"original_initializers_preserved",initializers.size()},
     {"refused",std::move(reasons)}}));return 0;
 }

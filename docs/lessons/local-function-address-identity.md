@@ -76,3 +76,20 @@ finds every one of92 selected providers exactly once in42 units. Retained
 initial CSV and corrected owner audit are under results/p-native-provider-bulk-20261015/.
 A producer's output is not a second owner; compose its exports into the one
 owning unit before listing the link inputs. No wrong-owner image was built.
+
+The [native import/storage replay and CSVs](../../experiments/p-asm-files/native-provider-state-20261015.md)
+distinguishes a defined/private callee substitution from reuse of an already
+present strong C external declaration. Exact physical ABI, semantic attributes
+and symbol/storage contracts permit the latter without inventing a callee
+body. LLVM MC checks differing module assembly for affected bindings; complex
+assignments, weak references, versioning and parse diagnostics refuse. Retained
+fs/namei exports contain empty module assembly while their owner has9115 bytes:
+whole-text equality incorrectly blocked unchanged imports. Seven unique C
+imports and current_task reuse clear8 dependency causes on5 provider candidates;
+later failures remain. Mutable allocations require complete source-variable
+identity and literal initializers; insignificant immutable byte pools match by
+content, not .str ordinals. Relocation-bearing initializers still refuse.
+The one frozen KVM native/native family completes32768 cases with shared state,
+zero differences and46 host refusal controls. All106 composed provider graphs
+match in image context; changing device layout rejects47. No new image or
+scheduler admission follows from this evidence. Raw: results/p-native-provider-state-20261015/.

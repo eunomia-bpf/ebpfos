@@ -613,3 +613,14 @@ The [completed085237 BusyBox context/CSV](../history/wk-runs/wk-busybox-open-sco
 The [U scheduler image-storage check](../../experiments/u-imports/scheduler-image-storage-20261015/analysis.md) finds that WK093420's new context-boundary image preserves native function graphs while omitting ordinary global storage views. The compiler correctly reports `native_kernel_storage:false`, retaining its historical legacy recipe;33 scheduler first stops then name per-CPU offset arithmetic that U's prior typed-image rule handled. Matching function prototypes alone does not preserve data representation. Registered-image construction now enables typed global storage by default, with explicit legacy reproduction. The same-machine-object relink retains all21,878 native FUNC graphs, registers5,808 IDs in KVM and supplies matching guest BTF. Paired source checks retain their actual compiler/image/preparation identities and do not transfer the older image's admissions or claim in-place execution.
 
 The [WK typed-storage handoff and CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T103846Z/typed-storage-followup.md) applies that existing image-representation finding to the next unstarted scheduler measurement: identical native machine/configuration and successful registry evidence do not justify keeping a legacy data view when typed views are required. Replace only the waiting observer, retain active-run identities, and regenerate image-specific field mappings at successor launch. The same827 scheduler roots remain eBPF; U’s focused class admissions do not transfer into WK totals. No fresh registration boot or extra whole-image batch is implied. An initial host readback looked for .config in the provider-only artifact directory and stopped with FileNotFoundError before changing the observer. Read the actual kernel_build from the active admission identity instead; the before/after configuration bytes match. Both stopped script/error and corrected readback remain compressed in the cited raw root.
+
+The [native import/storage replay and CSVs](../../experiments/p-asm-files/native-provider-state-20261015.md)
+first reads the unversioned guest command after a second preliminary launch.
+The runner retained differing commands, guests and outputs as .attempt1.gz;
+the remaining executable correctly matches that second record. The initial
+exclusion note and corrected versioned-attempt readback are both retained.
+No raw guest output was overwritten. A uniquely named frozen final guest now
+supplies the headline32768-case native/native result with an archived exact
+source/executable and matching initramfs SHA. Selecting the wrong attempt is a
+host readback error, not evidence of a changed or failed guest. Raw:
+results/p-native-provider-state-20261015/.

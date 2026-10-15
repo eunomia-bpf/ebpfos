@@ -1,0 +1,47 @@
+attempt,source_unit,provider_symbols,dependency,before_cause,dependency_cleared,after_causes
+0,mm/page_alloc.c,__ebpfos_native_packet_try_to_claim_block,try_to_claim_block,callee definition availability differs,0,callee definition availability differs
+4,mm/shmem.c,__ebpfos_native_packet___ebpfos_native_abi_shmem_get_inode,__ebpfos_native_abi_shmem_get_inode,callee absent from owning native unit,0,callee absent from owning native unit
+5,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free,___slab_alloc,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+5,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free,free_to_partial_list,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+5,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free,slab_free,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+12,kernel/signal.c,__ebpfos_native_abi_do_sigaltstack,do_sigaltstack,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+13,drivers/char/random.c,__ebpfos_native_abi_extract_entropy,extract_entropy,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+15,fs/binfmt_elf.c,__ebpfos_native_abi_load_elf_interp,load_elf_interp,callee linkage differs,0,callee linkage differs
+16,kernel/fork.c,__ebpfos_native_abi_mm_init,mm_init,callee linkage differs,0,callee linkage differs
+17,mm/memory.c,__ebpfos_native_abi_finish_mkwrite_fault,finish_mkwrite_fault,callee linkage differs,0,callee linkage differs
+18,fs/namei.c,__ebpfos_native_abi_may_o_create,may_o_create,callee linkage differs,0,callee linkage differs
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,__d_lookup_unhash_wake,callee body and complete source prototype are unavailable,1,
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,__ebpfos_native_loads_lookup_open,inline assembly requires its original owning unit,0,inline assembly requires its original owning unit
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,atomic_open,callee definition availability differs,0,callee definition availability differs
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,current_task,runtime data or alias dependency requires owning-unit identity,1,
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,d_alloc_parallel,callee body and complete source prototype are unavailable,1,
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,d_invalidate,callee body and complete source prototype are unavailable,1,
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,d_lookup,callee body and complete source prototype are unavailable,1,
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,dput,callee body and complete source prototype are unavailable,1,
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,may_o_create,callee linkage differs,0,callee linkage differs
+19,fs/namei.c,__ebpfos_native_loads_lookup_open,mode_strip_sgid,callee body and complete source prototype are unavailable,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,__d_lookup_unhash_wake,callee body and complete source prototype are unavailable,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,__ebpfos_native_loads_lookup_open,inline assembly requires its original owning unit,0,inline assembly requires its original owning unit
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,atomic_open,callee definition availability differs,0,callee definition availability differs
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,current_task,runtime data or alias dependency requires owning-unit identity,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,d_alloc_parallel,callee body and complete source prototype are unavailable,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,d_invalidate,callee body and complete source prototype are unavailable,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,d_lookup,callee body and complete source prototype are unavailable,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,dput,callee body and complete source prototype are unavailable,1,
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,may_o_create,callee linkage differs,0,callee linkage differs
+20,fs/namei.c,__ebpfos_native_loads_lookup_open,mode_strip_sgid,callee body and complete source prototype are unavailable,1,
+21,kernel/time/hrtimer.c,__ebpfos_native_abi_switch_hrtimer_base,switch_hrtimer_base,callee linkage differs,0,callee linkage differs
+22,mm/slub.c,__ebpfos_native_abi_alloc_from_pcs;__ebpfos_native_abi_free_to_pcs,alloc_from_pcs,callee linkage differs,0,callee linkage differs
+22,mm/slub.c,__ebpfos_native_abi_alloc_from_pcs;__ebpfos_native_abi_free_to_pcs,free_to_pcs,callee linkage differs,0,callee linkage differs
+24,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free;__ebpfos_native_loads_free_slab,___slab_alloc,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+24,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free;__ebpfos_native_loads_free_slab,__free_slab,callee physical ABI or attributes differ,0,callee physical ABI or attributes differ
+24,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free;__ebpfos_native_loads_free_slab,call_rcu,callee body and complete source prototype are unavailable,1,
+24,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free;__ebpfos_native_loads_free_slab,free_to_partial_list,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+24,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free;__ebpfos_native_loads_free_slab,rcu_free_slab,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+24,mm/slub.c,__ebpfos_native_abi____slab_alloc;__ebpfos_native_abi_free_to_partial_list;__ebpfos_native_abi_slab_free;__ebpfos_native_loads_free_slab,slab_free,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+25,kernel/signal.c,__ebpfos_native_abi_do_sigaltstack;__ebpfos_native_loads___dequeue_signal;__ebpfos_native_loads_retarget_shared_pending,__ebpfos_native_loads___dequeue_signal,inline assembly requires its original owning unit,0,inline assembly requires its original owning unit
+25,kernel/signal.c,__ebpfos_native_abi_do_sigaltstack;__ebpfos_native_loads___dequeue_signal;__ebpfos_native_loads_retarget_shared_pending,__sigqueue_free,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+25,kernel/signal.c,__ebpfos_native_abi_do_sigaltstack;__ebpfos_native_loads___dequeue_signal;__ebpfos_native_loads_retarget_shared_pending,do_sigaltstack,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+25,kernel/signal.c,__ebpfos_native_abi_do_sigaltstack;__ebpfos_native_loads___dequeue_signal;__ebpfos_native_loads_retarget_shared_pending,signal_wake_up_state,callee owning unit or source definition differs or is unavailable,0,callee owning unit or source definition differs or is unavailable
+27,mm/memory.c,__ebpfos_native_abi_insert_pages,insert_pages,callee linkage differs,0,callee linkage differs
+28,mm/vmalloc.c,__ebpfos_native_packet___ebpfos_native_abi___vmalloc_node_range_noprof,__ebpfos_native_abi___vmalloc_node_range_noprof,callee absent from owning native unit,0,callee absent from owning native unit

@@ -13,6 +13,7 @@ namespace asm_lifter {
 struct ModuleSymbols {
   std::map<std::string,std::string> aliases;
   std::set<std::string> labels,weak;
+  std::set<std::string> bindings;
   bool parseFailed=false;
   unsigned diagnostics=0;
 };
@@ -21,20 +22,34 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
     ModuleSymbols result;
     explicit Streamer(MCContext &context):MCStreamer(context) {}
     bool emitSymbolAttribute(MCSymbol *symbol,MCSymbolAttr attr) override {
+      result.bindings.insert(symbol->getName().str());
       if (attr==MCSA_Weak || attr==MCSA_WeakReference)
         result.weak.insert(symbol->getName().str());
       return true;
     }
-    void emitCommonSymbol(MCSymbol *,uint64_t,Align) override {}
-    void emitZerofill(MCSection *,MCSymbol *,uint64_t,Align,SMLoc) override {}
+    void emitCommonSymbol(MCSymbol *symbol,uint64_t,Align) override {result.bindings.insert(symbol->getName().str());}
+    void emitZerofill(MCSection *,MCSymbol *symbol,uint64_t,Align,SMLoc) override {
+      if(symbol)result.bindings.insert(symbol->getName().str());
+    }
+    void emitWeakReference(MCSymbol *alias,const MCSymbol *symbol) override {
+      result.bindings.insert(alias->getName().str());
+      result.bindings.insert(symbol->getName().str());
+      result.weak.insert(alias->getName().str());
+    }
+    void emitELFSymverDirective(const MCSymbol *,StringRef,bool) override {
+      // Versioned binding cannot be compared as an unversioned C import.
+      result.parseFailed=true;
+    }
     void emitBytes(StringRef) override {}
     void emitValueImpl(const MCExpr *,unsigned,SMLoc=SMLoc()) override {}
     void emitInstruction(const MCInst &,const MCSubtargetInfo &) override {}
     void emitLabel(MCSymbol *symbol,SMLoc loc=SMLoc()) override {
       if (!symbol->getName().empty()) result.labels.insert(symbol->getName().str());
+      result.bindings.insert(symbol->getName().str());
       MCStreamer::emitLabel(symbol,loc);
     }
     void emitAssignment(MCSymbol *symbol,const MCExpr *value) override {
+      result.bindings.insert(symbol->getName().str());
       result.aliases.erase(symbol->getName().str());
       if (auto *target=dyn_cast<MCSymbolRefExpr>(value))
         if (target->getKind()==MCSymbolRefExpr::VK_None)
@@ -64,7 +79,7 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
       *subtarget,*parser,*opcodes,options));
   if (!targetParser) report_fatal_error("missing module assembly parser");
   parser->setTargetParser(*targetParser);
-  streamer.result.parseFailed=parser->Run(false);
+  streamer.result.parseFailed|=parser->Run(false);
   streamer.result.diagnostics=diagnostics;
   return std::move(streamer.result);
 }
