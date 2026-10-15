@@ -4,6 +4,14 @@ Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
+[Native-boundary applicability/CSVs](native-boundary-screen-20261015.md):63
+old ABI roots checked in current prepared source;39 pass native-boundary stage,
+24 refuse (no whole-body/admission claim).21 variadic roots/39 calls include9
+existing mappings; pointer/width contracts remain. The243-path `path_mount`
+pointer-field candidate is withdrawn: full graph reaches `file`168 with
+`f_ebpfos_route` at160, but matching image has160. V keeps this layout/caller
+obligation; SC keeps code values/indirect sets. No product/image/KVM change.
+
 [Native data descriptions/CSVs](native-data-20261015.md):2 symbols/13 roots;
 leading blockers244 overlapping BusyBox paths. Seven new checked `.ksyms`
 imports; compilation11→11/no losses, admission WK pending. KVM5,635 IDs,

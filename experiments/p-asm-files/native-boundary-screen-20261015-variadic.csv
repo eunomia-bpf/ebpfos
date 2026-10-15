@@ -1,0 +1,52 @@
+function,wk_paths_blocked,unit,callee,profile,format,recovery_reason,existing_declared_mapping
+note_interrupt,1,5422.bc,__ebpfos_direct_varargs__printk,w,"0Disabling IRQ #%d
+",,True
+override_release,1,3306.bc,__ebpfos_direct_varargs_scnprintf,w,,variadic pointer is not a constant C string,False
+may_expand_vm,1,12076.bc,__ebpfos_direct_varargs__printk,,,more than five physical C arguments,False
+__vm_enough_memory,4,11474.bc,__ebpfos_direct_varargs__printk,sw,,variadic pointer is not a constant C string,False
+i8042_interrupt,1,19188.bc,__ebpfos_direct_varargs__printk,ww,"7i8042: [%d] Interrupt %d, without any data
+",,True
+shmem_reserve_inode,4,11376.bc,__ebpfos_direct_varargs__printk,sw,"4%s: inode number overflow on device %d, consider using inode64 mount option
+",,True
+proc_self_get_link,1,14695.bc,__ebpfos_direct_varargs_sprintf,w,%u,,False
+free_pgd_range,4,11986.bc,__ebpfos_direct_varargs__printk,sw,,variadic pointer is not a constant C string,False
+free_pgd_range,4,11986.bc,__ebpfos_direct_varargs__printk,sw,,variadic pointer is not a constant C string,False
+mnt_warn_timestamp_expiry,243,13692.bc,__ebpfos_direct_varargs__printk,,,more than five physical C arguments,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,Turning off swap in unprivileged tmpfs mounts unsupported,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,Quotas in unprivileged tmpfs mounts are unsupported,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,Quotas in unprivileged tmpfs mounts are unsupported,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,Quotas in unprivileged tmpfs mounts are unsupported,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,User quota block hardlimit too large.,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,Group quota block hardlimit too large.,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,User quota inode hardlimit too large.,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,Group quota inode hardlimit too large.,,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,"tmpfs: Kernel not built with CONFIG_UNICODE
+",,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,"tmpfs: Kernel not built with CONFIG_UNICODE
+",,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,"tmpfs: Kernel not built with CONFIG_UNICODE
+",,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,,variadic pointer is not a constant C string,False
+shmem_parse_one,243,11407.bc,__ebpfos_direct_varargs_logfc,,,variadic pointer is not a constant C string,False
+vfs_parse_fs_param_source,1,14251.bc,__ebpfos_direct_varargs_logfc,,Non-string source,,False
+vfs_parse_fs_param_source,1,14251.bc,__ebpfos_direct_varargs_logfc,,Multiple sources,,False
+alloc_bprm,243,13027.bc,__ebpfos_direct_varargs_kasprintf,w,/dev/fd/%d,,False
+alloc_bprm,243,13027.bc,__ebpfos_direct_varargs_kasprintf,w,,variadic pointer is not a constant C string,False
+cap_bprm_creds_from_file,1,15044.bc,__ebpfos_direct_varargs__printk,,,variadic pointer is not a constant C string,False
+cap_bprm_creds_from_file,1,15044.bc,__ebpfos_direct_varargs__printk,,,variadic pointer is not a constant C string,False
+d_splice_alias_ops,243,13326.bc,__ebpfos_direct_varargs__printk,,,variadic pointer is not a constant C string,False
+kill_fasync,7,13239.bc,__ebpfos_direct_varargs__printk,,"3kill_fasync: bad magic number in fasync_struct!
+",,True
+alloc_empty_file,244,12874.bc,__ebpfos_direct_varargs__printk,w,"6VFS: file-max limit %lu reached
+",,True
+input_set_capability,5,19246.bc,__ebpfos_direct_varargs__printk,sww,"3input: %s: invalid code %u for type %u
+",,True
+input_set_capability,5,19246.bc,__ebpfos_direct_varargs__printk,sww,"3input: %s: unknown type %u (code %u)
+",,True
+dup_mm_exe_file,1,2720.bc,__ebpfos_direct_varargs__printk,s,"4exe_file_deny_write_access() failed in %s
+",,True
+psmouse_pre_receive_byte,5,19452.bc,__ebpfos_direct_varargs__dev_warn,,,variadic pointer is not a constant C string,False
+psmouse_pre_receive_byte,5,19452.bc,__ebpfos_direct_varargs__dev_warn,w,"unknown OOB_DATA type: 0x%02x
+",,True
+get_sigframe,1,748.bc,__ebpfos_direct_varargs__printk,,,variadic pointer is not a constant C string,False
+gup_vma_lookup,1,11854.bc,__ebpfos_direct_varargs__printk,,,more than five physical C arguments,False

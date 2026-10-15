@@ -1,0 +1,34 @@
+metric,value
+abi_scope,63
+native_boundary_pass,39
+native_boundary_refusal,24
+whole_body_compilations_measured,0
+new_admissions,0
+new_kvm_runs,0
+new_native_entries,0
+variadic_roots,21
+variadic_calls,39
+recoverable_variadic_calls,24
+existing_declared_variadic_mappings,9
+refused_pointer_calls,12
+refused_wide_calls,3
+candidate_host_controls,14
+candidate_differential_executed,False
+candidate_native_exported,0
+candidate_status,withdrawn; no product change
+path_mount_overlapping_busybox_paths,243
+prepared_file_bytes,168
+matching_image_file_bytes,160
+prepared_extra_field,f_ebpfos_route
+prepared_extra_field_offset,160
+ranking_source,wk-busybox-open-scope-20261014T221552Z-result/blocking-callees.csv
+input,/workspaces/repository/.build/wk-busybox-open-scope-20261015T003254Z/prepared/linked.bc
+input_sha256,c9499ccc5b57592c9d8b24a8f64eba8bb5ebf423a10b8f11a344e2f398716c95
+compiler_plugin_sha256,38f1d5cf2148cc33f8e96a92a09c6c8762f6c8d4bacdcf8f32c9c4c1c502cbab
+image_sha256,7141de957149affb54a1071848ef1160e231fe0b7cd0c900c186593b18fa3e28
+invalid_missing_source_inputs,15
+raw,results/p-native-boundary-screen-20261015/
+llvm,Ubuntu LLVM version 18.1.3
+kernel_image_source,215e4ffe8
+native_ids_unchanged,5635
+source_units_extracted,64

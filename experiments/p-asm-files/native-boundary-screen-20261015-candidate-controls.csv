@@ -1,0 +1,15 @@
+control,status
+reordered-nominal-pointers,exported
+renamed-nominal-type,refused
+pointee-layout,refused
+contract,refused
+acquire,refused
+release,refused
+volatile,refused
+atomic,refused
+aliased-store-before-load,refused
+conditional-block,refused
+escape,refused
+nonnull-original,refused
+different-source,refused
+ambiguous-same-pointee,refused

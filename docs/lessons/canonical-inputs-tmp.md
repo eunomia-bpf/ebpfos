@@ -1,5 +1,12 @@
 # Canonical inputs disappeared from /tmp
 
+The [P boundary screen/CSVs](../../experiments/p-asm-files/native-boundary-screen-20261015.md)
+first borrows15 WK source-unit paths already retired by their producer. Those
+missing-input results receive no ABI verdict. Extract the selected63 bodies
+from the completed prepared module instead; raw assembly is a different phase
+and lacks its lowered variadic records. Both attempts remain in
+`results/p-native-boundary-screen-20261015/screen.tar.gz`; no whole-image copy.
+
 SC's [writer follow-up/CSV](../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md)
 also loses the completed `144219Z/assembly.bc` path before its scoped index
 reader opens it (exit 2). The separate canonical fallback finds zero candidate

@@ -1,0 +1,64 @@
+function,id,wk_paths_blocked,native_boundary_pass,remaining_error
+__kernel_read,12820,243,True,
+__kvmalloc_node_noprof,12597,243,True,
+__resched_curr,4309,243,True,
+__set_task_blocked,3155,1,True,
+__sysvec_apic_timer_interrupt,2012,1,True,
+__sysvec_call_function_single,1902,1,True,
+__timekeeping_advance,6436,2,False,LLVM ERROR: native-set timekeeping_update_from_shadow: source ABI differs from matching-image FUNC_PROTO
+__vmalloc_node_noprof,12250,243,True,
+__vmalloc_node_range_noprof,12251,243,False,LLVM ERROR: native-set warn_alloc: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_brk,12051,1,False,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO
+__x64_sys_dup2,13575,1,True,
+__x64_sys_execve,13034,1,False,LLVM ERROR: native-set do_execveat_common: source ABI differs from matching-image FUNC_PROTO
+__zap_vma_range,11925,5,False,LLVM ERROR: native-set __tlb_remove_folio_pages_size: source ABI differs from matching-image FUNC_PROTO
+alloc_vmap_area,12280,1,False,LLVM ERROR: native-set va_alloc: source ABI differs from matching-image FUNC_PROTO
+copy_mm,2744,1,False,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
+create_pipe_files,13057,1,True,
+crng_make_state,18372,244,True,
+dequeue_signal,3187,1,True,
+do_execveat_common,13035,2,False,LLVM ERROR: native-set copy_strings: source ABI differs from matching-image FUNC_PROTO
+do_idle,4546,243,True,
+do_mprotect_pkey,12114,1,True,
+exit_signals,3229,1,True,
+free_to_partial_list,12604,245,True,
+handle_mm_fault,11960,1,False,LLVM ERROR: native-set ptep_clear_flush: source ABI differs from matching-image FUNC_PROTO
+hrtimer_start_range_ns,6334,243,True,
+inode_set_ctime_current,13414,243,True,
+inode_update_time,13412,1,True,
+kernfs_refresh_inode,14780,1,True,
+kick_process,4339,1,True,
+ksys_read,12832,1,False,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO
+ksys_write,12834,1,False,LLVM ERROR: native-set fdget_pos: source ABI differs from matching-image FUNC_PROTO
+load_elf_binary,14410,1,True,
+lookup_open,13215,243,True,
+mm_alloc,2727,1,False,LLVM ERROR: native-set mm_init: source ABI differs from matching-image FUNC_PROTO
+mmap_action_complete,11441,1,False,LLVM ERROR: native-set do_vmi_munmap: source ABI differs from matching-image FUNC_PROTO
+move_page_tables,12118,4,False,LLVM ERROR: native-set can_align_down: source ABI differs from matching-image FUNC_PROTO
+path_mount,13689,243,False,LLVM ERROR: native-set do_change_type: source ABI differs from matching-image FUNC_PROTO
+path_openat,13212,243,True,
+pcpu_block_update_hint_alloc,11675,1,False,LLVM ERROR: native-set pcpu_block_refresh_hint: source ABI differs from matching-image FUNC_PROTO
+perf_event_exec,10561,1,True,
+perf_event_mmap,10570,1,True,
+proc_pid_make_inode,14506,243,True,
+ps2pp_detect,19569,4,True,
+relocate_vma_down,12394,3,True,
+sched_balance_rq,4497,1,False,LLVM ERROR: native-set sched_use_asym_prio: source ABI differs from matching-image FUNC_PROTO
+schedule_tail,4399,1,False,LLVM ERROR: native-set finish_task_switch: source ABI differs from matching-image FUNC_PROTO
+setattr_copy,13503,243,True,
+setup_arg_pages,13003,2,True,
+shmem_get_inode,11360,3,True,
+shmem_symlink,11381,3,False,LLVM ERROR: native-set shmem_get_inode: source ABI differs from matching-image FUNC_PROTO
+slab_alloc_node,12610,244,True,
+slab_free,12602,1,True,
+tlb_flush_mmu,12100,6,False,LLVM ERROR: native-set release_pages: source ABI differs from matching-image FUNC_PROTO
+trackpoint_detect,19577,4,True,
+unmap_region,12345,1,True,
+up_read,4993,244,True,
+up_write,4991,244,True,
+update_wall_time,6435,1,False,LLVM ERROR: native-set __timekeeping_advance: source ABI differs from matching-image FUNC_PROTO
+uprobe_free_utask,10754,1,True,
+uprobe_mmap,10743,1,False,LLVM ERROR: native-set try_get_uprobe: source ABI differs from matching-image FUNC_PROTO
+va_alloc,12282,2,True,
+vm_area_free,11919,1,False,LLVM ERROR: native-set kref_put: source ABI differs from matching-image FUNC_PROTO
+vm_brk_flags,12072,1,False,LLVM ERROR: native-set do_brk_flags: source ABI differs from matching-image FUNC_PROTO

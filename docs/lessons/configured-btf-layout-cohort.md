@@ -4,6 +4,14 @@ A convenient existing kernel build can have incompatible object layouts when its
 
 ## What happened
 
+P's [current boundary screen/CSVs](../../experiments/p-asm-files/native-boundary-screen-20261015.md)
+repeats this exact route-field mismatch in the243-path `path_mount` promotion.
+A pointer-field candidate passes14 generic host controls but its complete
+native/source graph comparison refuses `vfsmount`→`dentry`→`inode`→callback
+`file`168 versus160. Matching-image BTF confirms160. The candidate is withdrawn
+before image generation or KVM; a shared prefix is not a complete type match.
+Raw: `results/p-native-boundary-screen-20261015/screen.tar.gz`.
+
 The [original-C retention bulk/CSVs](../../experiments/p-asm-files/native-retain-frontier-20261014.md)
 uses newer headers initially, producing two760-byte `x86_pmu` records whose full
 graphs differ; the existing native resolver refuses them. The relevant
