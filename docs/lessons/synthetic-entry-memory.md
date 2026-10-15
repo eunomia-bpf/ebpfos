@@ -482,6 +482,17 @@ Raw first/final verifier logs and source guards remain under
 `results/v-typed-global-inputs-20261014/`. Inspect actual parent flags before
 using a field schema's conditional facts.
 
+The [composed-input follow-up/CSV](../../experiments/v-verifier/COMPOSED-NATIVE-INPUTS-20261015.md)
+finds a second producer gap: separate pointer-field and embedded-record searches
+cannot reach `VMA → file → inode → inode.i_data`. Compose their edges while
+retaining complete pointee layout checks, bounded ordinary members and every
+loaded-pointer NULL guard. The complete70-root paired KVM check gains one
+original body/full load with no losses; two new rwsem inputs expose unchanged
+CAS loops. All original/support IR bodies match. A read-only observer completes
+4,096 local native-stat matches in each guest; it does not execute the admitted
+truncation mutator or establish its actual caller closure. Raw:
+`results/v-composed-native-inputs-20261014/`.
+
 ## Timer output pointer at the actual entry, 2026-10-14
 
 RT's [candidate preparation/CSVs](../../experiments/rt-component-runtime/native-entry/prepare-analysis.md)

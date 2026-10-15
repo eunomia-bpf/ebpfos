@@ -469,6 +469,11 @@ int main(int argc, char **argv) {
     } else if(auto found=fieldInputs.find(&arg);found!=fieldInputs.end()) {
       Value *object=nativeVma;
       for(auto field:found->second) {
+        if(field.embedded) {
+          object=builder.CreateGEP(builder.getInt8Ty(),object,
+              builder.getInt64(field.offset),"native.field.member");
+          continue;
+        }
         object=builder.CreateLoad(builder.getPtrTy(),builder.CreateGEP(builder.getInt8Ty(),object,
             builder.getInt64(field.offset)),"native.field");
         { // Callback inputs can retain legacy, nullable pointer types.

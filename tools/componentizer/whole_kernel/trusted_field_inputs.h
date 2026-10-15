@@ -4,7 +4,7 @@
 #include <optional>
 #include <queue>
 namespace ebpfos {
-struct TrustedInputField { unsigned offset; bool nullable; };
+struct TrustedInputField { unsigned offset; bool nullable; bool embedded=false; };
 // Embedded records remain part of the producer's allocation. Only ordinary,
 // byte-aligned struct fields participate; pointer/union/array edges do not.
 inline std::optional<unsigned> embeddedInputOffset(BTF &image,unsigned start,unsigned target) {
@@ -35,6 +35,7 @@ inline std::optional<unsigned> embeddedInputOffset(BTF &image,unsigned start,uns
 inline std::optional<std::vector<TrustedInputField>> trustedInputPath(
     BTF &image, unsigned start, unsigned target) {
   struct Node { unsigned type; std::vector<TrustedInputField> path; };
+  auto search=[&](bool embedded)->std::optional<std::vector<TrustedInputField>> {
   std::queue<Node> pending; pending.push({image.strip(start),{}});
   std::set<unsigned> seen;
   while (!pending.empty()) {
@@ -66,7 +67,24 @@ inline std::optional<std::vector<TrustedInputField>> trustedInputPath(
         }
       }
     }
+    if(embedded)for(unsigned i=0;i<btf_vlen(record);++i) {
+      auto field=btf_members(record)[i];
+      if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
+      unsigned child=field.type;
+      while(child && btf_is_typedef(image.type(child)))child=image.type(child)->type;
+      auto *member=image.type(child);
+      if(!member || !btf_is_struct(member) || !member->size)continue;
+      unsigned offset=btf_member_bit_offset(record,i)/8;
+      if(offset>record->size || member->size>record->size-offset)continue;
+      auto path=node.path;path.push_back({offset,false,true});
+      pending.push({child,std::move(path)});
+    }
   }
   return std::nullopt;
+  };
+  // Preserve existing producers; compose by-value and trusted-pointer edges
+  // only when the pointer-only search cannot reach the requested object.
+  if(auto path=search(false))return path;
+  return search(true);
 }
 }
