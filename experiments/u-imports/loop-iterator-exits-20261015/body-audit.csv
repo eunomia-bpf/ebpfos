@@ -1,0 +1,11 @@
+function,arm,original_bodies,outside_original_bodies,generated_helpers
+__pick_last_entity,before,1,0,3
+__pick_last_entity,after,1,0,3
+rto_next_cpu,before,1,0,2
+rto_next_cpu,after,1,0,2
+pick_next_pushable_task,before,1,0,10
+pick_next_pushable_task,after,1,0,10
+sched_clock_tick,before,1,0,1
+sched_clock_tick,after,1,0,1
+local_clock_noinstr,before,1,0,1
+local_clock_noinstr,after,1,0,1

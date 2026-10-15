@@ -20,6 +20,12 @@ introduced. Emit this after source-x86 assembly requirements. A nearby stock
 long-jump trampoline keeps distant failure labels exact. The [scheduler group
 and isolated cost](../../../experiments/u-imports/scheduler-loops-20261015/analysis.md)
 retain proof controls, final KVM loads and the actual measurement limits.
+A new failure edge also releases the exact set of live, private numeric
+iterators. Forward may/must liveness must agree at the edge; dynamic, escaped,
+misaligned or conditional iterator state leaves that edge unresolved. No
+source reference or object is released by inference. Identical live sets
+share one failure block. The [iterator-exit regression and controls](../../../experiments/u-imports/loop-iterator-exits-20261015/analysis.md)
+retain the before/after verifier checks; normal source exits stay unchanged.
 
 ## Typed field authority
 

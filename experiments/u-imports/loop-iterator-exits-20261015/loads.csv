@@ -1,0 +1,11 @@
+function,id,arm,rc,stage,own_body_admitted,load_instructions,processed,diagnostic
+__pick_last_entity,4444,before,-22,load,False,119,104,Unreleased reference id=5 alloc_insn=40; Unreleased reference id=13 alloc_insn=84; Unreleased reference id=14 alloc_insn=88; terminal effect would lead to reference leak
+__pick_last_entity,4444,after,0,load,True,132,283,
+rto_next_cpu,4571,before,0,load,True,75,112,
+rto_next_cpu,4571,after,0,load,True,75,112,
+pick_next_pushable_task,4572,before,0,load,True,169,181,
+pick_next_pushable_task,4572,after,0,load,True,169,181,
+sched_clock_tick,4775,before,0,load,True,84,189,
+sched_clock_tick,4775,after,0,load,True,84,189,
+local_clock_noinstr,4791,before,0,load,True,86,208,
+local_clock_noinstr,4791,after,0,load,True,86,208,

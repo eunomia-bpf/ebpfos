@@ -1,0 +1,12 @@
+metric,value
+regression_class,1
+controls,4
+representative_functions,5
+advanced,1
+admitted,1
+lost,0
+KVM_loads,10
+host_liveness_cases,13
+host_loop_pass_cases,16
+existing_caller_execution,False
+scheduler_cost_measured,False

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "checked_loop_iterator_state.h"
 #include "../plan/koperation_binding.h"
 #include "../plan/asm_terminal_trap.h"
 #include "llvm/Analysis/LoopInfo.h"
@@ -90,10 +91,28 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       auto ids=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_ud2_terminal");
       if(!abort || ids.size()!=1 || ids.front()!=abort)
         report_fatal_error("checked loop backedges require existing terminal UD2");
-      auto *failed=BasicBlock::Create(module.getContext(),"loop.exhausted",&function);
-      IRBuilder<> builder(failed);asm_lifter::emitTerminalTrap(builder,abort);
-      builder.CreateUnreachable();
-      for(auto [latch,header]:edges) {
+      // An escape is an extra exit. Compiler-owned iterator references must
+      // be released there too; source normal-exit cleanup does not dominate it.
+      CheckedLoopIteratorState iterators(function);
+      SmallVector<std::pair<BasicBlock *,BasicBlock *>,8> planned;
+      for(auto edge:edges) {
+        if(!iterators.knownAt(edge.first)) {
+          errs()<<"checked_loop_backedges unresolved_iterator_state "
+                <<function.getName()<<'\n';
+          continue;
+        }
+        planned.push_back(edge);
+      }
+      if(planned.empty())continue;
+      IRBuilder<> builder(module.getContext());
+      std::map<std::vector<unsigned>,BasicBlock *> failures;
+      for(auto [latch,header]:planned) {
+        auto &failed=failures[iterators.cleanupKey(latch)];
+        if(!failed) {
+          failed=BasicBlock::Create(module.getContext(),"loop.exhausted",&function);
+          builder.SetInsertPoint(failed);iterators.emitCleanup(builder,latch);
+          asm_lifter::emitTerminalTrap(builder,abort);builder.CreateUnreachable();
+        }
         auto *gate=SplitEdge(latch,header);
         if(!gate)report_fatal_error("cannot split checked loop backedge");
         gate->setName("loop.backedge");
@@ -111,7 +130,7 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
                           Attribute::WillReturn,Attribute::MustProgress})
         function.removeFnAttr(attribute);
       functions.invalidate(function,PreservedAnalyses::none());
-      errs()<<"checked_loop_backedges "<<function.getName()<<" edges="<<edges.size()<<'\n';
+      errs()<<"checked_loop_backedges "<<function.getName()<<" edges="<<planned.size()<<'\n';
     }
     errs()<<"checked_loop_backedges total="<<checked<<" source_proved="<<proved<<'\n';
     return checked ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
