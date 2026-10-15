@@ -1,0 +1,7 @@
+function,wk_id,representation,admitted,processed,limit,executed,raw
+ptrace_may_access,3120,map,0,25,1000000,0,results/proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-map.verifier.gz
+ptrace_may_access,3120,typed,1,48,1000000,256,results/proto-typed-global-contexts-20261014-02/compiled/ptrace_may_access-typed.verifier.gz
+cputime_adjust,4530,map,0,35,1000000,0,results/proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-map.verifier.gz
+cputime_adjust,4530,typed,1,7972,1000000,256,results/proto-typed-global-contexts-20261014-02/compiled/cputime_adjust-typed.verifier.gz
+swake_up_one,4774,map,0,33,1000000,0,results/proto-typed-global-contexts-20261014-02/compiled/swake_up_one-map.verifier.gz
+swake_up_one,4774,typed,1,72,1000000,256,results/proto-typed-global-contexts-20261014-02/compiled/swake_up_one-typed.verifier.gz

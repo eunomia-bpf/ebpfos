@@ -102,3 +102,7 @@ instance. The explicit Clang-BTF control producer follows a retired borrowed
 pahole path; failed setup and both schema objects remain in
 `results/sc-described-pointer-reads-20261014/`. Presence-only, opaque/code
 pointer, write, atomic and escaping-address refusals remain checked.
+
+## Initialized execution context, October 15
+
+PX2's [three typed global callers/CSVs](../../experiments/proto/typed-global-call-contexts/analysis.md) preserve actual BTF allocation identity and admit three original Linux bodies. The first same-shaped permanent SRCU completion member had not been initialized: both native and BPF callers refused execution. The final initialized RCU expedited queue yields 256 matching empty-queue calls, alongside 512 matching permission/accounting calls in separate KVM guests. A complete VAR extent and successful typed call do not establish that a constructor ran or that an object is currently in the source-required phase. Preserve the real caller's construction/locking/ownership conditions; never select an unrelated same-shaped global as its replacement. Raw: results/proto-typed-global-contexts-20261014-{01,02}/.
