@@ -25,3 +25,5 @@ Remaining U work includes the15 actual storage/boundary first stops, source GS a
 Raw: `results/u-program-storage-20261015/`, including complete compiler/guard diagnostics, source receipts, paired authority tables, initial and final KVM logs, generated objects and frozen tools/source closure. The single additional U build remains below0.2GiB and is archived before deletion after this analysis and extracts are pushed; the existing75MiB typed image remains. No whole-image batch was run.
 
 The complete owned build archive and every member hash are checked before publication. [Archive receipt](archive.csv) identifies the retained raw archive. Build deletion follows only after the code, analysis and extracts are pushed.
+
+After `e3647e059` reached `origin/main`, the archive and all3191 live members were checked again, then the owned build was deleted (71,119,616 regular bytes). [Retirement receipt](retirement.csv). The raw archive/output and the unchanged75MiB typed image remain; no borrowed path was deleted.
