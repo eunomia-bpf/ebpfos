@@ -78,5 +78,7 @@ The older allocator stops remain unchanged and **not rechecked**:
 `pcpu_next_md_free_region`, scalar R0 access at **76**;
 `pcpu_chunk_refresh_hint`, scalar-only native `pcpu_chunk` pointee at **35**.
 Safety annotations +0, cumulative handwritten total1. No whole-image batch.
-The sole U build is below100 MiB and will be archived and deleted after this
-result is pushed; raw evidence stays compressed.
+After evidence commit `7b3b98f70` reached `origin/main`, the archives and
+all34 archived original ELF hashes were checked and the sole U build was
+deleted: **90668393 bytes** retired. Raw evidence stays compressed.
+[Retirement record](retirement.csv).
