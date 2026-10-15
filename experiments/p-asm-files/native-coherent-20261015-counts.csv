@@ -1,0 +1,2 @@
+rule,native_objects,owning_units,regenerated_exports,host_controls,host_pairs,KVM_pairs,differences,new_BPF_admissions,boundary_call_cost
+original source argument retention; existing scalar packets,320,43,122,12,12288,4096,0,not measured,not measured

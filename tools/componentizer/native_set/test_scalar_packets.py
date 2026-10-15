@@ -89,7 +89,21 @@ int main(void){for(unsigned i=0;i<4096;i++){
     (a.out/'permuted-driver.c').write_text((a.out/'driver.c').read_text().replace('short,word,_Bool);','short*,word,_Bool);').replace('word,struct box*,unsigned,int,struct tail*);','struct box*,short*,word,unsigned,struct tail*);').replace('struct tail t={{(unsigned short)narrow,wide,flip}};','struct tail t={{(unsigned)direction,wide,flip}};').replace('direction,narrow,wide,flip);','direction,&narrow,wide,flip);').replace('packet_original(seed,&b,salt,direction,&t);','packet_original(&b,&narrow,seed,salt,&t);'))
     run('host-permuted-build',['clang-18','-O2',a.out/'pointer-tail.bc',a.out/'permuted-driver.c','-o',a.out/'host-permuted'])
     run('host-permuted',[a.out/'host-permuted'])
-    summary = dict(controls=11, host_pairs=8192, original_body_unchanged=True, kvm_claim=False)
+    addressed = 'extern void change(short *);\n' + SOURCE.replace(
+        ' word value=box->value', ' change(&narrow);\n word value=box->value')
+    (a.out/'addressed.c').write_text(addressed)
+    run('addressed-source', ['clang-18', '-O1', '-g', '-Xclang', '-disable-llvm-passes',
+        '-emit-llvm', '-c', a.out/'addressed.c', '-o', a.out/'addressed-frontend.bc'])
+    run('addressed-locals', ['opt-18', '-passes=sroa,mem2reg,instcombine<max-iterations=4>', a.out/'addressed-frontend.bc',
+        '-o', a.out/'addressed-local.bc'])
+    addressed_ir = run('addressed-ir', ['llvm-dis-18', a.out/'addressed-local.bc', '-o', '-'])
+    check('addressed', ir=addressed_ir, exported=True)
+    (a.out/'addressed-driver.c').write_text((a.out/'driver.c').read_text()+
+        '\nvoid change(short *value){*value=(short)((unsigned short)*value*13U+7U);}\n')
+    run('host-addressed-build', ['clang-18', '-O2', '-static', a.out/'addressed.bc',
+        a.out/'addressed-driver.c', '-o', a.out/'host-addressed'])
+    run('host-addressed', [a.out/'host-addressed'])
+    summary = dict(controls=12, host_pairs=12288, original_body_unchanged=True, kvm_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2)); print(json.dumps(summary))
 
 

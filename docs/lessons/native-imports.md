@@ -433,3 +433,16 @@ contracts or merge incompatible BTF graphs to choose a candidate. Reuse the
 saved-header rebuild closure and regenerate retained exports in their owning
 units;43 such owners occur in the existing320-object scope. Raw:
 results/p-trace-wrapper-regressions-20261015/.
+
+The [coherent-boundary replay/CSVs](../../experiments/p-asm-files/native-coherent-20261015.md)
+regenerates122 exports in43 header-dependent original units. Appending capture
+declarations to the original C text changes its checksum and correctly refuses
+promoted-field identity; include the intact original after configured forced
+headers and keep captures separate. Early SROA/mem2reg still leaves address-taken
+formals and Boolean conversions without the exporter’s direct debug witness.
+Ordinary InstCombine restores that witness; this LLVM18 CLI needs more than its
+single default iteration to reach the checked fixpoint on real kernel units.
+The existing exporter suffices; an added argument-proof rule was withdrawn.
+Raw `results/p-native-coherent-20261015/` retains the refusals, fixpoint failures,
+122-export replay,12 host controls and one4,096-pair KVM native/native family.
+Image admission and boundary timing remain separate measurements.
