@@ -15,3 +15,5 @@ Raw `results/wk-sched-compiler-refresh-20261015T103846Z/sched/` retains compress
 All five existing module-report controls pass; compressed output is retained in `completion-readback/report-controls.log.gz`.
 
 [Admission gains by body kind](admission-gains-by-kind.csv): **trace-forwarding wrappers +38 own/+0 closure; scheduler logic +2 own/+1 closure**, no losses in either group. Logic gains are `init_rt_rq` and `min_vruntime_cb_rotate`. Both groups add zero real-entry executions. Every gain remains in the named table; wrapper names/calls are independently read from retained typed bodies.
+
+Retained-stage correction: [actual producer/log mapping](../wk-retained-ir-stage-20261015.md) distinguishes pre-late-check types.bc from actual final codegen input. Historical “final” source wording is superseded by that mapping; counts and hashes remain unchanged.

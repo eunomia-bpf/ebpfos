@@ -1,0 +1,11 @@
+function,previous_compiled,compiled,previous_admitted,admitted,previous_closure_complete,closure_complete,previous_first_stop,current_first_stop,current_own_verdict
+__cond_resched_lock,True,True,False,True,False,False,R1 must be referenced or trusted,,admitted
+__pick_last_entity,True,True,True,False,False,False,,Unreleased reference id=5 alloc_insn=40,rejected
+dl_clear_root_domain,True,True,False,True,False,False,infinite loop detected at insn 62,,admitted
+local_clock_noinstr,True,True,False,True,False,False,infinite loop detected at insn 30,,admitted
+pick_earliest_pushable_dl_task,True,True,False,True,False,False,infinite loop detected at insn 82,,admitted
+pick_next_pushable_dl_task,True,True,False,True,False,False,infinite loop detected at insn 58,,admitted
+pick_next_pushable_task,True,True,False,True,False,False,infinite loop detected at insn 32,,admitted
+rto_next_cpu,True,True,False,True,False,False,infinite loop detected at insn 24,,admitted
+sched_clock_cpu,True,True,False,True,False,False,infinite loop detected at insn 53,,admitted
+sched_clock_tick,True,True,False,True,False,False,infinite loop detected at insn 30,,admitted

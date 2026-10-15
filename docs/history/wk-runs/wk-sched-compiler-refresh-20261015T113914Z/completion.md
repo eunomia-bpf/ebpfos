@@ -17,3 +17,5 @@ The [current190-input runtime handoff](../wk-runtime-progress-20261015/source-ha
 After efb7374cf is pushed, the existing queued watcher retires four generated unit/build paths and starts one same-image compiler refresh. The remaining obsolete parent image symlink/log directory and two frozen host controllers are then compressed and removed (three paths); the borrowed canonical image remains. `intermediate-retirement.json.gz`, `observer-retirement.json.gz` and compressed controller copies retain this host lifecycle evidence. The fresh active scope references U’s image directly.
 
 [Automatic gain-kind split](gain-kinds.md) now records26 implementation gains/one boot-initstub gain/zero trace gains as separate rows; total27 gains/12 losses is unchanged.
+
+Retained-stage correction: [actual producer/log mapping](../wk-retained-ir-stage-20261015.md) distinguishes pre-late-check types.bc from actual final codegen input. Historical “final” source wording is superseded by that mapping; counts and hashes remain unchanged.

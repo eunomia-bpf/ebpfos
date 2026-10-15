@@ -1,0 +1,10 @@
+run,arm,producer_snapshot,retained_ir_stage,archive_members,codegen_input_stage,compiler_revision
+wk-sched-compiler-refresh-20261015T074803Z,sched,results/wk-sched-compiler-refresh-20261015T074803Z/scoped.py.gz,types.bc before late checks,135,assembly-requirements.bc,ba37b2996ec26ce025bb4d2ffbd8037a3675021e
+wk-sched-compiler-refresh-20261015T084851Z,sched,results/wk-sched-compiler-refresh-20261015T084851Z/scoped.py.gz,types.bc before late checks,133,assembly-requirements.bc,142aebf1e1d140389cd0ae702075cd696534b342
+wk-sched-compiler-refresh-20261015T093420Z,sched,results/wk-sched-compiler-refresh-20261015T093420Z/scoped.py.gz,types.bc before late checks,135,loop-checks.bc,024730ba14b22b32965087a85a818beba26cdb8f
+wk-sched-compiler-refresh-20261015T103846Z,sched,results/wk-sched-compiler-refresh-20261015T103846Z/scoped.py.gz,types.bc before late checks,175,loop-checks.bc,71713b575d3d4c92f20a606b423a3c60f60acbc3
+wk-sched-compiler-refresh-20261015T113914Z,sched,results/wk-sched-compiler-refresh-20261015T113914Z/scoped.py.gz,types.bc before late checks,190,loop-checks.bc,3737fb8a1edf2832e711c8055c88412b8263bee7
+wk-sched-compiler-refresh-20261015T123955Z,sched,results/wk-sched-compiler-refresh-20261015T123955Z/scoped.py.gz,last codegen-input stage,198,loop-checks.bc,efb7374cf5b2870c2082070100d6121667445deb
+wk-busybox-open-scope-20261015T085237Z,,results/wk-busybox-open-scope-20261015T085237Z/controller.py.gz,types.bc before late checks,85,loop-checks.bc,dc49e853b9faeb1761cf324adb39f79ad675d90d
+wk-busybox-open-scope-20261015T105555Z,,results/wk-busybox-open-scope-20261015T105555Z/controller.py.gz,types.bc before late checks,91,loop-checks.bc,02e3cac517d86ee1916eb15bd3e49ed28ec3bd90
+wk-busybox-open-scope-20261015T124019Z,,results/wk-busybox-open-scope-20261015T124019Z/controller.py.gz,last codegen-input stage,not yet captured,not yet inspected,3e3055f5f2e478092b790b5619bc2ed57e764fa8

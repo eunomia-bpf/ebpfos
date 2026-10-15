@@ -1,0 +1,11 @@
+function,change,previous_cause,previous_instruction,current_cause,current_instruction,repair_owner,current_mechanism,same_loaded_ELF,same_authority_protocol,unique_causal_commit
+__cond_resched_lock,gained,ownership: # must be referenced or trusted,20,admitted,,U / V,,False,True,combined compiler comparison; not isolated
+__pick_last_entity,lost,admitted,,ownership: Unreleased reference id=# alloc_insn=#,93,U / V,typed globals / checked argument transport,False,True,combined compiler comparison; not isolated
+dl_clear_root_domain,gained,loop_bound: infinite loop detected at insn #,61,admitted,,U,,False,True,combined compiler comparison; not isolated
+local_clock_noinstr,gained,loop_bound: infinite loop detected at insn #,29,admitted,,U,,False,True,combined compiler comparison; not isolated
+pick_earliest_pushable_dl_task,gained,loop_bound: infinite loop detected at insn #,93,admitted,,U,,False,True,combined compiler comparison; not isolated
+pick_next_pushable_dl_task,gained,loop_bound: infinite loop detected at insn #,69,admitted,,U,,False,True,combined compiler comparison; not isolated
+pick_next_pushable_task,gained,loop_bound: infinite loop detected at insn #,31,admitted,,U,,False,True,combined compiler comparison; not isolated
+rto_next_cpu,gained,loop_bound: infinite loop detected at insn #,23,admitted,,U,,False,True,combined compiler comparison; not isolated
+sched_clock_cpu,gained,loop_bound: infinite loop detected at insn #,52,admitted,,U,,False,True,combined compiler comparison; not isolated
+sched_clock_tick,gained,loop_bound: infinite loop detected at insn #,29,admitted,,U,,False,True,combined compiler comparison; not isolated

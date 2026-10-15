@@ -1,0 +1,2 @@
+function,id,previous_retained_ir_sha256,current_final_ir_sha256,status,member,current_own_body_admitted,previous_retained_stage,current_retained_stage
+__pick_last_entity,4444,a8379b453f8a791725aafbc6aaef5a496525a0240dd4bcf9a5d857cc4c47210f,6bc0acc7436dca23e34ce4417996d5a93352abe927bf308623de88c84d52411b,retained,units/4444.bc.gz,False,types.bc before late checks,loop-checks.bc actual codegen input

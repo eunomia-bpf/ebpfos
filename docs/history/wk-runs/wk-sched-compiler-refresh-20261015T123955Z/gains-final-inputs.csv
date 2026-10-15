@@ -1,0 +1,10 @@
+function,final_ir_sha256,previous_cause,current_internal_closure,new_real_entry_credit
+__cond_resched_lock,ee497fa2d2a8137913dd9b575181ab8c69946b77b143ae13319a2cfa121b044d,ownership: # must be referenced or trusted,False,0
+dl_clear_root_domain,6b4cf938a8ae9af2766ce5b0b3fdadd6277c7d28a0949750b8e1a76ee28ab960,loop_bound: infinite loop detected at insn #,False,0
+local_clock_noinstr,3e9da157b0084e17b45256b6f5fa77e74f21442027852f08cc780f011174a5ad,loop_bound: infinite loop detected at insn #,False,0
+pick_earliest_pushable_dl_task,0ff2d3b5150b3b0921fad7205099fe27c74fdbfa76afd3750f92705988c94fcf,loop_bound: infinite loop detected at insn #,False,0
+pick_next_pushable_dl_task,6f5c0c132f5824eea9150195716cb48b11a5198875e0e09bcbe22e914d6deba0,loop_bound: infinite loop detected at insn #,False,0
+pick_next_pushable_task,81dc5fcb837680f3f9b9d91dd7cc4004d8d8ccf9b6e3f97d0bce3e551c424dac,loop_bound: infinite loop detected at insn #,False,0
+rto_next_cpu,65a38665cd4380f7611d8936315786f181c3d5a23238dacb009eb6ee340ec35a,loop_bound: infinite loop detected at insn #,False,0
+sched_clock_cpu,821496a841b2440aa75def503aaa2a66426da97147575db7d644c4bac1920f91,loop_bound: infinite loop detected at insn #,False,0
+sched_clock_tick,d33ae0d32abeaaaccf6cfaf003ededcc9ca97327fc5f3e0d5555c715aa322c6c,loop_bound: infinite loop detected at insn #,False,0
