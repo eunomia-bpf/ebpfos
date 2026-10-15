@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "unit_types.h"
+#include "../debug_linkage.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -80,7 +81,7 @@ static bool unusedPointerUses(const Function &function)
  }
  return true;
 }
-static bool unusedPointerArguments(const Function &caller,const Function &provider)
+static bool unusedPointerDifferences(const Function &caller,const Function &provider,bool restored=false)
 {
  auto *a=caller.getFunctionType(),*b=provider.getFunctionType();
  if(a->isVarArg() || b->isVarArg() || a->getReturnType()!=b->getReturnType() ||
@@ -89,8 +90,9 @@ static bool unusedPointerArguments(const Function &caller,const Function &provid
  for(unsigned i=0;i<a->getNumParams();++i){
   auto *from=a->getParamType(i),*to=b->getParamType(i);
   if(from==to)continue;
-  auto *pointer=dyn_cast<PointerType>(from);
-  if(!pointer || pointer->getAddressSpace()!=0 || !to->isIntegerTy(64) ||
+  auto *pointer=dyn_cast<PointerType>(restored?to:from);
+  auto *word=restored?from:to;
+  if(!pointer || pointer->getAddressSpace()!=0 || !word->isIntegerTy(64) ||
      caller.getParent()->getDataLayout().getPointerSizeInBits()!=64)return false;
   // Inspect the actual provider body, not readnone/nocapture, a declaration,
   // or a source type alone. Even comparison, encoding or forwarding observes
@@ -98,7 +100,144 @@ static bool unusedPointerArguments(const Function &caller,const Function &provid
   for(auto *user:provider.getArg(i)->users())if(!isa<DbgInfoIntrinsic>(user))return false;
   changed=true;
  }
- return changed && unusedPointerUses(caller);
+ return changed;
+}
+static bool unusedPointerArguments(const Function &caller,const Function &provider)
+{
+ return unusedPointerDifferences(caller,provider) && unusedPointerUses(caller);
+}
+static DIDerivedType *logicalPointer(DIType *type)
+{
+ SmallPtrSet<DIType *,8> seen;
+ while(auto *alias=dyn_cast_or_null<DIDerivedType>(type)){
+  if(!seen.insert(type).second)return nullptr;
+  auto tag=alias->getTag();
+  if(tag==dwarf::DW_TAG_pointer_type)return alias->getSizeInBits()==64?alias:nullptr;
+  if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+     tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)return nullptr;
+  type=alias->getBaseType();
+ }
+ return nullptr;
+}
+// Function values keep their source callback ABI. Do not encode an incoming
+// pointer merely to match an erased, unused register. Instead restore that
+// unused formal at the independently compiled definition. Its executable body
+// cannot observe the value; unchanged formals/results and complete source
+// graphs retain their contracts. No adapter or native implementation is added.
+static bool restoreUnusedPointerDefinition(const Function &declaration,Function &provider)
+{
+ if(!Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
+    !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+    declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
+    declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
+    !unusedPointerDifferences(declaration,provider) || unusedPointerUses(declaration) ||
+    !sameRegisterABI(declaration,provider) ||
+    !component_link::sameUnitSourceTypes(declaration,provider))return false;
+ auto *source=logicalSignature(provider);auto types=source->getTypeArray();
+ auto *scope=provider.getSubprogram();auto physical=scope->getType()->getTypeArray();
+ if(types.size()!=provider.arg_size()+1 || physical.size()!=types.size())return false;
+ SmallVector<unsigned,4> restored;
+ for(unsigned i=0;i<provider.arg_size();++i){
+  if(declaration.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i))continue;
+  auto *pointer=logicalPointer(dyn_cast_or_null<DIType>(types[i+1]));
+  auto *erased=dyn_cast_or_null<DIBasicType>(physical[i+1]);
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || pointer->getSizeInBits()!=64 ||
+     !erased || erased->getName()!="__ebpfos_unused_argument" || erased->getSizeInBits()!=64 ||
+     erased->getEncoding()!=dwarf::DW_ATE_unsigned)return false;
+  restored.push_back(i);
+ }
+ // Existing bound scalar callers may precede the callback-address unit.
+ // Rewrite only direct, ordinary calls; keep their argument producers. An
+ // incoming integer is never reinterpreted as a pointer: pass null to the
+ // restored, actually unobserved formal. Unknown executable uses still refuse.
+ SmallPtrSet<const User *,16> seen;SmallVector<CallInst *,8> calls;
+ for(auto *user:provider.users()){
+  if(auto *call=dyn_cast<CallInst>(user)){
+   if(call->getCalledFunction()!=&provider || call->getFunctionType()!=provider.getFunctionType() ||
+      call->isMustTailCall() || call->hasOperandBundles())return false;
+   for(auto &use:call->operands())if(use.get()==&provider && !call->isCallee(&use))return false;
+   calls.push_back(call);
+  }else if(!metadataOnlyConstant(user,seen))return false;
+ }
+ auto &context=provider.getContext();
+ auto *entry=Function::Create(declaration.getFunctionType(),provider.getLinkage(),
+                            provider.getAddressSpace(),"",provider.getParent());
+ entry->copyAttributesFrom(&provider);entry->copyMetadata(&provider,0);entry->takeName(&provider);
+ SmallVector<AttributeSet,8> attributes;
+ for(unsigned i=0;i<provider.arg_size();++i)attributes.push_back(
+   llvm::is_contained(restored,i)?AttributeSet():provider.getAttributes().getParamAttrs(i));
+ entry->setAttributes(AttributeList::get(context,provider.getAttributes().getFnAttrs(),
+                                        provider.getAttributes().getRetAttrs(),attributes));
+ entry->splice(entry->end(),&provider);
+ for(auto *call:calls){
+  SmallVector<Value *,8> arguments;SmallVector<AttributeSet,8> parameterAttributes;
+  for(unsigned i=0;i<entry->arg_size();++i){
+   bool changed=llvm::is_contained(restored,i);
+   arguments.push_back(changed?Constant::getNullValue(entry->getFunctionType()->getParamType(i)):call->getArgOperand(i));
+   parameterAttributes.push_back(changed?AttributeSet():call->getAttributes().getParamAttrs(i));
+  }
+  auto *replacement=CallInst::Create(entry->getFunctionType(),entry,arguments,"",call);
+  replacement->setCallingConv(call->getCallingConv());replacement->setTailCallKind(call->getTailCallKind());
+  replacement->setAttributes(AttributeList::get(context,call->getAttributes().getFnAttrs(),
+    call->getAttributes().getRetAttrs(),parameterAttributes));
+  replacement->copyMetadata(*call);replacement->setDebugLoc(call->getDebugLoc());replacement->takeName(call);
+  call->replaceAllUsesWith(replacement);call->eraseFromParent();
+ }
+ for(unsigned i=0;i<provider.arg_size();++i){
+  auto *old=provider.getArg(i);auto *replacement=entry->getArg(i);replacement->takeName(old);
+  if(llvm::is_contained(restored,i))old->replaceAllUsesWith(PoisonValue::get(old->getType()));
+  else old->replaceAllUsesWith(replacement);
+ }
+ auto *revised=MDNode::replaceWithDistinct(scope->clone());
+ ebpfos::rebaseDebugSubprogram(*entry,revised);
+ SmallVector<Metadata *,8> signature(physical.begin(),physical.end());
+ for(auto index:restored)signature[index+1]=types[index+1];
+ revised->replaceType(DISubroutineType::get(context,scope->getType()->getFlags(),
+   scope->getType()->getCC(),MDTuple::get(context,signature)));
+ // Formal debug variables must describe the restored pointer too. No trust,
+ // nonnull, extent or alignment precondition is copied from the import;
+ // existing provider annotations and alignment remain intact.
+ SmallVector<Metadata *,8> retained;
+ for(auto *node:revised->getRetainedNodes()){
+  auto *variable=dyn_cast<DILocalVariable>(node);
+  if(variable && variable->getScope()==revised && variable->getArg() &&
+     llvm::is_contained(restored,variable->getArg()-1)){
+   auto *replacement=DILocalVariable::get(context,revised,variable->getName(),variable->getFile(),
+      variable->getLine(),cast<DIType>(types[variable->getArg()]),variable->getArg(),
+      variable->getFlags(),variable->getAlignInBits(),variable->getAnnotations());
+   for(auto &instruction:instructions(*entry))if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))
+    if(debug->getVariable()==variable)debug->setVariable(replacement);
+   variable=replacement;node=variable;
+  }
+  retained.push_back(node);
+ }
+ revised->replaceRetainedNodes(MDTuple::get(context,retained));
+ provider.replaceAllUsesWith(entry);provider.eraseFromParent();
+ outs()<<"restored_callback_import "<<entry->getName()<<" arguments="<<restored.size()<<'\n';
+ return true;
+}
+// After a callback restores a shared provider, later scalar import units must
+// reach the same interface. Require the compiler's retained erased-input
+// description, an actually unused provider formal and no pointer preconditions.
+static bool restoredPointerArguments(const Function &declaration,const Function &provider)
+{
+ if(!unusedPointerDifferences(declaration,provider,true) || !unusedPointerUses(declaration) ||
+    !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
+    !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
+    declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
+    declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail"))return false;
+ auto types=logicalSignature(declaration)->getTypeArray();
+ auto physical=declaration.getSubprogram()->getType()->getTypeArray();
+ if(types.size()!=declaration.arg_size()+1 || physical.size()!=types.size())return false;
+ for(unsigned i=0;i<declaration.arg_size();++i){
+  if(declaration.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i))continue;
+  auto *erased=dyn_cast_or_null<DIBasicType>(physical[i+1]);
+  if(!logicalPointer(dyn_cast_or_null<DIType>(types[i+1])) ||
+     !erased || erased->getName()!="__ebpfos_unused_argument" || erased->getSizeInBits()!=64 ||
+     erased->getEncoding()!=dwarf::DW_ATE_unsigned ||
+     provider.getAttributes().getParamAttrs(i).hasAttributes())return false;
+ }
+ return true;
 }
 static Function *bindUnusedPointerArguments(Function &old,const Function &provider)
 {
@@ -113,14 +252,20 @@ static Function *bindUnusedPointerArguments(Function &old,const Function &provid
    original.getParamAttrs(i):provider.getAttributes().getParamAttrs(i));
   return AttributeList::get(context,original.getFnAttrs(),original.getRetAttrs(),parameters);
  };
- entry->setAttributes(attributes(old.getAttributes()));entry->setSubprogram(old.getSubprogram());
+ entry->setAttributes(attributes(old.getAttributes()));
+ auto *scope=provider.getSubprogram();
+ entry->setSubprogram(DISubprogram::get(context,scope->getScope(),entry->getName(),entry->getName(),
+   scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getContainingType(),
+   scope->getVirtualIndex(),scope->getThisAdjustment(),scope->getFlags()&~DINode::FlagAllCallsDescribed,
+   scope->getSPFlags()&~DISubprogram::SPFlagDefinition&~DISubprogram::SPFlagLocalToUnit,
+   nullptr,scope->getTemplateParams(),scope->getDeclaration()));
  SmallVector<CallInst *,8> calls;
  for(auto *user:old.users())if(auto *call=dyn_cast<CallInst>(user))calls.push_back(call);
  for(auto *call:calls){
   SmallVector<Value *,8> arguments;
   for(unsigned i=0;i<old.arg_size();++i)arguments.push_back(
    old.getFunctionType()->getParamType(i)==provider.getFunctionType()->getParamType(i)?
-   call->getArgOperand(i):ConstantInt::get(provider.getFunctionType()->getParamType(i),0));
+   call->getArgOperand(i):Constant::getNullValue(provider.getFunctionType()->getParamType(i)));
   auto *replacement=CallInst::Create(entry->getFunctionType(),entry,arguments,"",call);
   replacement->setCallingConv(call->getCallingConv());replacement->setTailCallKind(call->getTailCallKind());
   replacement->setAttributes(attributes(call->getAttributes()));replacement->copyMetadata(*call);
@@ -197,7 +342,7 @@ static bool normalizeArgumentExtensions(Function &declaration,const Function &pr
 // Used only with a real compiled definition and a declaration in another unit.
 // Full logical source types and register contracts still match. Only proved
 // unused words or private packet values can change their physical transport.
-inline Function *adapt(Function &declaration,const Function &provider) {
+inline Function *adapt(Function &declaration,Function &provider) {
  if(!declaration.isDeclaration() || provider.isDeclaration() ||
     declaration.getCallingConv()!=provider.getCallingConv() ||
     declaration.getAddressSpace()!=provider.getAddressSpace() ||
@@ -211,7 +356,9 @@ inline Function *adapt(Function &declaration,const Function &provider) {
  if(normalizeArgumentExtensions(declaration,provider))return &declaration;
  if(declaration.getFunctionType()==provider.getFunctionType() ||
     !component_link::sameUnitSourceTypes(declaration,provider))return nullptr;
- if(!unusedPointerArguments(declaration,provider) || !sameRegisterABI(declaration,provider))return nullptr;
+ if(restoreUnusedPointerDefinition(declaration,provider))return &declaration;
+ if((!unusedPointerArguments(declaration,provider) && !restoredPointerArguments(declaration,provider)) ||
+    !sameRegisterABI(declaration,provider))return nullptr;
  Function *result=bindUnusedPointerArguments(declaration,provider);
  if(auto *original=provider.getMetadata("ebpfos.source.value-abi"))result->setMetadata("ebpfos.source.value-abi",original);
  return result;

@@ -1,0 +1,212 @@
+suite,case,accepted,diagnostic
+callback,positive-0,1,restored_callback_import provider arguments=1
+callback,positive-1,1,restored_callback_import provider arguments=1
+callback,positive-2,1,restored_callback_import provider arguments=1
+callback,positive-3,1,restored_callback_import provider arguments=1
+callback,positive-4,1,restored_callback_import provider arguments=1
+callback,positive-5,1,restored_callback_import provider arguments=1
+callback,positive-6,1,restored_callback_import provider arguments=1
+callback,positive-7,1,restored_callback_import provider arguments=1
+callback,positive-8,1,restored_callback_import provider arguments=1
+callback,positive-9,1,restored_callback_import provider arguments=1
+callback,positive-10,1,restored_callback_import provider arguments=1
+callback,positive-11,1,restored_callback_import provider arguments=1
+callback,positive-12,1,restored_callback_import provider arguments=1
+callback,positive-13,1,restored_callback_import provider arguments=1
+callback,positive-14,1,restored_callback_import provider arguments=1
+callback,positive-15,1,restored_callback_import provider arguments=1
+callback,positive-16,1,restored_callback_import provider arguments=1
+callback,positive-17,1,restored_callback_import provider arguments=1
+callback,positive-18,1,restored_callback_import provider arguments=1
+callback,positive-19,1,restored_callback_import provider arguments=1
+callback,positive-20,1,restored_callback_import provider arguments=1
+callback,positive-21,1,restored_callback_import provider arguments=1
+callback,positive-22,1,restored_callback_import provider arguments=1
+callback,positive-23,1,restored_callback_import provider arguments=1
+callback,positive-24,1,restored_callback_import provider arguments=1
+callback,positive-25,1,restored_callback_import provider arguments=1
+callback,positive-26,1,restored_callback_import provider arguments=1
+callback,positive-27,1,restored_callback_import provider arguments=1
+callback,positive-28,1,restored_callback_import provider arguments=1
+callback,positive-29,1,restored_callback_import provider arguments=1
+callback,positive-30,1,restored_callback_import provider arguments=2
+callback,positive-31,1,restored_callback_import provider arguments=2
+callback,positive-32,1,restored_callback_import provider arguments=2
+callback,positive-33,1,restored_callback_import provider arguments=2
+callback,previous-refusal,0,component unit ABI mismatch: provider
+callback,caller-first,1,restored_callback_import zz_provider arguments=1
+callback,existing-bound-scalar-call,1,restored_callback_import provider arguments=1
+callback,old-musttail-call,0,component unit ABI mismatch: provider
+callback,old-call-bundle,0,component unit ABI mismatch: provider
+callback,provider-annotations-retained,1,restored_callback_import provider arguments=1
+callback,composition-0,1,"unused_pointer_import aa_target calls=1
+restored_callback_import aa_target arguments=1
+unused_pointer_import aa_target calls=1"
+callback,composition-1,1,"unused_pointer_import zz_target calls=1
+restored_callback_import zz_target arguments=1
+unused_pointer_import zz_target calls=2"
+callback,composition-2,1,"unused_pointer_import ac_target calls=1
+restored_callback_import ac_target arguments=1"
+callback,composition-3,1,"restored_callback_import zz_target arguments=1
+unused_pointer_import zz_target calls=1"
+callback,observed-word,0,component unit ABI mismatch: provider
+callback,word-compared,0,component unit ABI mismatch: provider
+callback,word-encoded,0,component unit ABI mismatch: provider
+callback,source-layout,0,component unit ABI mismatch: provider
+callback,missing-source,0,component unit ABI mismatch: provider
+callback,unproved-physical-map,0,component unit ABI mismatch: provider
+callback,provider-runtime-address,0,component unit ABI mismatch: provider
+callback,native-provider,0,component unit ABI mismatch: provider
+callback,register-result,0,component unit ABI mismatch: provider
+callback,source-count,0,component unit ABI mismatch: provider
+callback,source-scalar,0,component unit ABI mismatch: provider
+callback,byref-slot,0,component unit ABI mismatch: provider
+callback,native-import,0,component unit ABI mismatch: provider
+callback,result-domain,0,component unit ABI mismatch: provider
+callback,address-space,0,component unit ABI mismatch: provider
+prior-layouts-final,3-32-0-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-32-0,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-32-1-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-32-1,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-32-2-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-32-2,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-32-3-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-32-3,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-32-4-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-32-4,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-64-0-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-64-0,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-64-1-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-64-1,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-64-2-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-64-2,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-64-3-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-64-3,1,repacked_packet_import provider calls=1
+prior-layouts-final,3-64-4-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,3-64-4,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-32-0-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-32-0,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-32-1-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-32-1,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-32-2-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-32-2,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-32-3-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-32-3,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-32-4-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-32-4,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-64-0-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-64-0,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-64-1-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-64-1,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-64-2-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-64-2,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-64-3-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-64-3,1,repacked_packet_import provider calls=1
+prior-layouts-final,4-64-4-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,4-64-4,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-32-0-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-32-0,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-32-1-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-32-1,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-32-2-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-32-2,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-32-3-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-32-3,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-32-4-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-32-4,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-64-0-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-64-0,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-64-1-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-64-1,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-64-2-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-64-2,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-64-3-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-64-3,1,repacked_packet_import provider calls=1
+prior-layouts-final,5-64-4-previous,0,component unit ABI mismatch: provider
+prior-layouts-final,5-64-4,1,repacked_packet_import provider calls=1
+prior-layouts-final,pure-packet-memory-effects,1,repacked_packet_import provider calls=1
+prior-layouts-final,two-call-packet-lifetimes,1,repacked_packet_import provider calls=2
+prior-layouts-final,indexed-allocation-contract,0,component unit ABI mismatch: provider
+prior-layouts-final,reverse-unit-order,1,repacked_packet_import zz_provider calls=1
+prior-layouts-final,arbitrary-pointer-bits,0,component unit ABI mismatch: provider
+prior-layouts-final,pointer-arithmetic,0,component unit ABI mismatch: provider
+prior-layouts-final,packet-capture,0,component unit ABI mismatch: provider
+prior-layouts-final,volatile-store,0,component unit ABI mismatch: provider
+prior-layouts-final,duplicate-store,0,component unit ABI mismatch: provider
+prior-layouts-final,missing-store,0,component unit ABI mismatch: provider
+prior-layouts-final,address-escape,0,component unit ABI mismatch: provider
+prior-layouts-final,operand-bundle,0,component unit ABI mismatch: provider
+prior-layouts-final,missing-source,0,component unit ABI mismatch: provider
+prior-layouts-final,bad-slot,0,component unit ABI mismatch: provider
+prior-layouts-final,changed-width,0,component unit ABI mismatch: provider
+prior-layouts-final,changed-flags,0,component unit ABI mismatch: provider
+prior-layouts-final,changed-source-layout,0,component unit ABI mismatch: provider
+prior-layouts-final,address-word-in-scalar-register,0,component unit ABI mismatch: provider
+prior-layouts-final,ordinary-mode,0,component unit ABI mismatch: provider
+prior-layouts-final,pointer-word-mistaken-for-field,0,component unit ABI mismatch: provider
+prior-layouts-final,missing-pointer-word-type,0,component unit ABI mismatch: provider
+prior-layouts-final,old-call-descriptor-conflict,0,component unit ABI mismatch: provider
+prior-layouts-final,unproved-promoted-slot,0,component unit ABI mismatch: provider
+prior-extensions-final,1-zeroext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,1-zeroext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,1-signext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,1-signext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,8-zeroext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,8-zeroext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,8-signext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,8-signext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,16-zeroext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,16-zeroext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,16-signext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,16-signext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,32-zeroext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,32-zeroext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,32-signext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,32-signext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,63-zeroext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,63-zeroext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,63-signext-previous,0,component unit ABI mismatch: provider
+prior-extensions-final,63-signext,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,reverse-unit-order,1,compiled_argument_extensions zz_provider attributes=1
+prior-extensions-final,typed-code-address-retained,1,compiled_argument_extensions provider attributes=1
+prior-extensions-final,ordinary-source-mode,0,component unit ABI mismatch: provider
+prior-extensions-final,native-target,0,component unit ABI mismatch: provider
+prior-extensions-final,opposite-extension,0,component unit ABI mismatch: provider
+prior-extensions-final,provider-adds-precondition,0,component unit ABI mismatch: provider
+prior-extensions-final,result-precondition,0,component unit ABI mismatch: provider
+prior-extensions-final,register-inreg,0,component unit ABI mismatch: provider
+prior-extensions-final,pointer-contract,0,component unit ABI mismatch: provider
+prior-extensions-final,native-ksym-import,0,component unit ABI mismatch: provider
+prior-extensions-final,changed-source-layout,0,component unit ABI mismatch: provider
+prior-extensions-final,changed-source-width,0,component unit ABI mismatch: provider
+prior-extensions-final,changed-calling-convention,0,component unit ABI mismatch: provider
+prior-extensions-final,packet-descriptor,0,component unit ABI mismatch: provider
+prior-extensions-final,full-width-word,0,component unit ABI mismatch: provider
+legacy,previous-metadata-witness-refusal,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,metadata-witness-retained,1,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+legacy,nested-metadata-only-constant,1,"unused_pointer_import __probestub_hrtimer_cancel calls=0
+compiled_import __probestub_hrtimer_cancel"
+legacy,direct-call-and-witness,1,"unused_pointer_import __probestub_hrtimer_cancel calls=1
+compiled_import __probestub_hrtimer_cancel"
+legacy,external-storage,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,private-storage,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,metadata-witness-also-in-storage,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,noncallee-code-use,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,callee-also-passed-as-data,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,musttail-caller,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,operand-bundle-caller,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,provider-observes-word,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=1
+legacy,source-layout-mismatch,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=1 complete=1 source=0
+legacy,register-contract-mismatch,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+legacy,byref-register-contract-mismatch,0,incompatible logical source prototype: __probestub_hrtimer_cancel physical=0 discarded=0 registers=0 complete=1 source=1
+legacy,compiled-unit-provider-first,1,unused_pointer_import __probestub_hrtimer_cancel calls=0
+legacy,ordinary-source-mode-unchanged,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+legacy,compiled-unit-caller-first,1,unused_pointer_import zz___probestub_hrtimer_cancel calls=0
+legacy,compiled-unit-callback-abi-restored,1,restored_callback_import __probestub_hrtimer_cancel arguments=2
+legacy,compiled-unit-source-layout-mismatch,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+legacy,compiled-unit-observed-provider,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+legacy,compiled-unit-register-mismatch,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+legacy,compiled-unit-byref-mismatch,0,component unit ABI mismatch: __probestub_hrtimer_cancel
+pointees,24 host comparisons,1,full layout and order controls pass
+helpers,2049 native host pairs,1,private helper identities and shared state checks pass

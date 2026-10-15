@@ -75,7 +75,10 @@ def main():
     link('ordinary-source-mode-unchanged',a.linker,a.caller,a.provider,symbol,False,compiled=False)
     renamed='zz_'+symbol
     link('compiled-unit-caller-first',a.linker,assemble('reverse-caller',caller.replace('@'+symbol,'@'+renamed)),assemble('reverse-provider',provider.replace('@'+symbol,'@'+renamed)),renamed,True)
-    link('compiled-unit-runtime-escape',a.linker,assemble('linked-escape',caller+'\n@escaped_import = global ptr @'+symbol+'\n'),a.provider,symbol,False)
+    restored=link('compiled-unit-callback-abi-restored',a.linker,assemble('linked-escape',caller+'\n@escaped_import = global ptr @'+symbol+'\n'),a.provider,symbol,True)
+    restored_text=subprocess.check_output(['llvm-dis-18',restored,'-o','-'],text=True)
+    assert re.search(r'define[^\n]*void @'+re.escape(symbol)+r'\(ptr[^\n]*, ptr',restored_text)
+    subprocess.run(['llvm-diff-18',str(a.caller),str(restored),a.root],check=True,capture_output=True)
     link('compiled-unit-source-layout-mismatch',a.linker,a.caller,assemble('linked-layout',layout),symbol,False)
     link('compiled-unit-observed-provider',a.linker,a.caller,assemble('linked-observed',observed),symbol,False)
     link('compiled-unit-register-mismatch',a.linker,a.caller,assemble('linked-register',changed),symbol,False)

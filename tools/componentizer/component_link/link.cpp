@@ -621,7 +621,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       errs() << "component unit pass pipeline: " << toString(std::move(error)) << '\n';
       return nullptr;
     }
-  for (const auto &symbol : members) {
+  auto prepareUnit = [&](const std::string &symbol) -> std::unique_ptr<Module> {
     auto found = paths.find(symbol);
     if (found == paths.end()) { errs() << "missing member unit: " << symbol << '\n'; return nullptr; }
     SmallString<256> path(found->second);
@@ -653,6 +653,17 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     // no generated intermediate source, IR text parser or ELF patching.
     pipeline.run(*unit, modules);
     modules.clear();
+    return unit;
+  };
+  // Keep streaming ordinary units. Only an actual declaration conflict reads
+  // its selected provider ahead of order, once; no whole-image preload.
+  std::map<std::string,std::unique_ptr<Module>> pending;
+  for (const auto &symbol : members) {
+    std::unique_ptr<Module> unit;
+    if(auto cached=pending.find(symbol);cached!=pending.end()){
+      unit=std::move(cached->second);pending.erase(cached);
+    }else unit=prepareUnit(symbol);
+    if(!unit)return nullptr;
     if (result && (unit->getTargetTriple() != result->getTargetTriple() ||
                    unit->getDataLayout() != result->getDataLayout())) {
       errs() << "component unit target/layout mismatch: " << symbol << '\n'; return nullptr;
@@ -670,6 +681,30 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
           component_link::compiled_import::adapt(function,*previous);
         else if(previous->isDeclaration() && !function.isDeclaration())
           component_link::compiled_import::adapt(*previous,function);
+        else if(previous->isDeclaration() && function.isDeclaration() &&
+                !sameABI(function.getFunctionType(),function.getCallingConv(),
+                         function.getAttributes(),*previous,true) && paths.count(function.getName().str())){
+          std::string target=function.getName().str();
+          auto &saved=pending[target];
+          if(!saved)saved=prepareUnit(target);
+          if(!saved)return nullptr;
+          if(saved->getTargetTriple()!=unit->getTargetTriple() || saved->getDataLayout()!=unit->getDataLayout()){
+            errs()<<"component unit target/layout mismatch: "<<target<<'\n';return nullptr;
+          }
+          // Address-bearing imports choose the preserved source callback ABI
+          // before reconciling scalar direct-call imports. The provider may be
+          // replaced by that proof, so reacquire it after each adaptation.
+          auto *provider=saved->getFunction(target);
+          if(!provider || provider->isDeclaration()){
+            errs()<<"missing unit provider definition: "<<target<<'\n';return nullptr;
+          }
+          component_link::compiled_import::adapt(*previous,*provider);
+          provider=saved->getFunction(target);
+          component_link::compiled_import::adapt(function,*provider);
+          provider=saved->getFunction(target);
+          if(auto *remaining=result->getFunction(target))
+            component_link::compiled_import::adapt(*remaining,*provider);
+        }
       }
     for (Function &function : *unit)
       if (result)
