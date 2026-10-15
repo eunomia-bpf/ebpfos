@@ -1,0 +1,8 @@
+metric,value
+canonical_scheduler_names,827
+compiled_originals,560
+compiler_failures,267
+gained_compilation,0
+lost_compilation,0
+compiler_calls_for_readback,0
+kvm_calls_for_readback,0

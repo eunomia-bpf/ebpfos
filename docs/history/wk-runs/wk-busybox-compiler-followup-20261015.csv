@@ -1,0 +1,14 @@
+metric,value
+queue_controls_exit_code,0
+predecessor_ready,False
+followup_started,False
+predecessor,wk-busybox-open-scope-20261015T085237Z
+request_revision,dc49e853b9faeb1761cf324adb39f79ad675d90d
+currently_coalesced_revision,4fc3ee2ff8376d93ed679c5ccbaf15113ad648de
+guest_cpus,4
+guest_memory_mb,4096
+compiler_calls_for_queue,0
+kvm_calls_for_queue,0
+canonical_inputs_copied,0
+queue_controls_passed,9
+module_checkpoint_controls_passed,2

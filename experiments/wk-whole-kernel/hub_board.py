@@ -95,6 +95,6 @@ def execution_columns(text):
         '|---|---|---|']
     for row in rows:
         lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
-    lines += ['', 'RT common-framework execution uses a separate image/cohort: isolated replacements, not a jointly replaced module. Earlier RT groups remain separate. PX2 existing `randomize_page`: complete-entry contrast +255–310 ns (separate one-CPU/TSC study; no added coverage). Direct scalar fixture: fixed/switchable same-JIT medians differ <0.005 ns (noise); zero real-entry credit. RT’s plain-direct-call coverage target remains open. [Execution names/cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
+    lines += ['', 'Latest RT: isolated replacements (peak one), with a different image/cohort from WK admission. Its timed native/compiled pair ends on HPET/TSC, so current per-call comparison is unestablished. Earlier matched-clock RT and separate PX2 direct-binding/complete-entry observations retain their own scopes. PX2 fixtures add zero real-entry credit; simultaneous scheduler replacement and plain direct-call activation remain open. [Execution names, losses and cost scopes](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
     first,rest=text.split('\n',1)
     return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()
