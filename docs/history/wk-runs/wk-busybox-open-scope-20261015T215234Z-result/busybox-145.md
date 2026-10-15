@@ -1,0 +1,5 @@
+# Original BusyBox regression follow-up
+
+All **145 original regression names** are measured in the completed 1,012-function trace cohort; **17** currently have own-body admission. Same-cohort first-stop movement: {'newly admitted': 5, 'changed stop; direction unestablished': 30, 'unchanged first stop': 77, 'advanced phase': 22, 'regressed': 1, 'position changed; direction unestablished': 10}. [Every original commit/lane attribution and current stop](busybox-145.csv); [counts](busybox-145-counts.csv). The [original controls](../wk-module-cut-20261015T044116Z/regressions.md) distinguish demonstrated parent/commit effects from unresolved unique attribution. Current routing owners are cause-based triage, not causal commit attribution. A changed instruction or same-phase cause alone proves no recovery.
+
+This joins the [completed cohort](analysis.md), raw `results/wk-busybox-open-scope-20261015T215234Z/`, and its full previous/current first-stop table. No additional compilation or KVM calls; no execution or in-place replacement credit.

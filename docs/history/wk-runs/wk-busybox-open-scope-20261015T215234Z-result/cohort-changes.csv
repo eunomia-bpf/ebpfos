@@ -1,0 +1,75 @@
+function,gradient,change,previous,current,current_cause,owner,current_closure_obligation
+__resched_curr,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__sched_balance_update_blocked_averages,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+__smp_call_single_queue,compiled,gained,False,True,unresolved_symbol: unresolved extern or call binding,P,
+__wake_up_common,compiled,gained,False,True,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,V,
+activate_task,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+attach_entity_load_avg,compiled,gained,False,True,memory_bounds: access beyond BTF type bounds,V,
+dequeue_entities,compiled,gained,False,True,component_link: component unit ABI mismatch: <symbol>,V,
+dl_server_start,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+enqueue_task_fair,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+finish_task_switch,compiled,gained,False,True,field_authority: pointer store: field authority missing for func## type=# off=# size=#,U,
+handle_softirqs,compiled,gained,False,True,unresolved_symbol: unresolved extern or call binding,P,
+i8042_command,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+kick_process,compiled,gained,False,True,pointer_provenance: Possibly NULL pointer passed to trusted arg2,V,
+pick_next_task_fair,compiled,gained,False,True,,,loaded global bodies not admitted
+put_prev_task_fair,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+sched_cgroup_fork,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+sched_exec,compiled,gained,False,True,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",V,
+set_next_task_fair,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+set_task_cpu,compiled,gained,False,True,"other: # is ptr_cpumask invalid variable offset: off=#, var_off=(#; #)",V,
+task_tick_fair,compiled,gained,False,True,ownership: # must be referenced or trusted,U,
+try_to_wake_up,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+ttwu_do_activate,compiled,gained,False,True,,,callee closure not complete
+wake_up_new_task,compiled,gained,False,True,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+wakeup_preempt,compiled,gained,False,True,pointer_provenance: # invalid mem access 'scalar',V,
+__filename_parentat,compiled,lost,True,False,codegen: unsupported argument ABI,V,
+___free_pages,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+__note_gp_changes,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+__sched_fork,own_body_admitted,gained,False,True,,,callee closure not complete
+__set_task_blocked,own_body_admitted,gained,False,True,,,callee closure not complete
+__x64_sys_arch_prctl,own_body_admitted,gained,False,True,,,callee closure not complete
+account_process_tick,own_body_admitted,gained,False,True,,,callee closure not complete
+arch_setup_new_exec,own_body_admitted,gained,False,True,,,callee closure not complete
+calc_global_load_tick,own_body_admitted,gained,False,True,,,callee closure not complete
+current_save_fsgs,own_body_admitted,gained,False,True,,,callee closure not complete
+d_flags_for_inode,own_body_admitted,gained,False,True,,,callee closure not complete
+deactivate_super,own_body_admitted,gained,False,True,,,callee closure not complete
+dequeue_task_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+devtmpfs_init_fs_context,own_body_admitted,gained,False,True,,,callee closure not complete
+do_truncate,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+dput,own_body_admitted,gained,False,True,,,callee closure not complete
+exact_lock,own_body_admitted,gained,False,True,,,callee closure not complete
+finish_rcuwait,own_body_admitted,gained,False,True,,,callee closure not complete
+flush_tlb_batched_pending,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_cleanup,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_exec_release,own_body_admitted,gained,False,True,,,callee closure not complete
+futex_exit_release,own_body_admitted,gained,False,True,,,callee closure not complete
+generic_update_time,own_body_admitted,gained,False,True,,,callee closure not complete
+has_pid_permissions,own_body_admitted,gained,False,True,,,callee closure not complete
+inode_set_ctime_current,own_body_admitted,gained,False,True,,,callee closure not complete
+inode_set_ctime_to_ts,own_body_admitted,gained,False,True,,,callee closure not complete
+inode_update_time,own_body_admitted,gained,False,True,,,callee closure not complete
+lru_add_drain_cpu,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+memalloc_apply_gfp_scope,own_body_admitted,gained,False,True,,,callee closure not complete
+migrate_task_rq_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+mlock_drain_local,own_body_admitted,gained,False,True,,,callee closure not complete
+mmap_action_prepare,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+mmap_read_lock_maybe_expand,own_body_admitted,gained,False,True,,,callee closure not complete
+pick_next_task_fair,own_body_admitted,gained,False,True,,,loaded global bodies not admitted
+schedule,own_body_admitted,gained,False,True,,,callee closure not complete
+set_next_task_idle,own_body_admitted,gained,False,True,,,callee closure not complete
+signal_setup_done,own_body_admitted,gained,False,True,,,callee closure not complete
+simple_setattr,own_body_admitted,gained,False,True,,,callee closure not complete
+task_fork_fair,own_body_admitted,gained,False,True,,,callee closure not complete
+truncate_setsize,own_body_admitted,gained,False,True,,,callee closure not complete
+ttwu_do_activate,own_body_admitted,gained,False,True,,,callee closure not complete
+update_other_load_avgs,own_body_admitted,gained,False,True,,,callee closure not complete
+update_process_times,own_body_admitted,gained,False,True,,,callee closure not complete
+uprobe_munmap,own_body_admitted,gained,False,True,,,callee closure not complete
+vfs_statx_path,own_body_admitted,gained,False,True,,,callee closure not complete
+vma_interval_tree_augment_rotate,own_body_admitted,gained,False,True,,,callee closure not complete
+wakeup_preempt_idle,own_body_admitted,gained,False,True,,,callee closure not complete
+clear_inode,own_body_admitted,lost,True,False,btf_prototype: arg## fixed memory cannot erase typed write authority,V,
+d_op_flags,closure_complete,gained,False,True,,,
+vm_stat_account,closure_complete,lost,True,False,,,callee closure not complete

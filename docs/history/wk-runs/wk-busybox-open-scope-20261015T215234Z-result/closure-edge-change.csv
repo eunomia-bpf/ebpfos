@@ -1,0 +1,3 @@
+function,previous_callees,current_callees,previous_native_callees,current_native_callees,current_own_admitted,current_closure
+d_op_flags,"asm_exc_invalid_op,exc_invalid_op",,,,True,True
+vm_stat_account,,"asm_exc_invalid_op,exc_invalid_op",,,True,False
