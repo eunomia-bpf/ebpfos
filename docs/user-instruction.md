@@ -307,3 +307,12 @@ Coordinator rule: the hourly check keeps a history of the main metric (the chose
 > 不要那么小的, 要很大的, 比如说整个什么什么
 
 Coordinator: the readiness ranking had offered 8250 (129 functions), tracefs (52) and pidfs (33). The target becomes a whole subsystem: kernel/sched, the entire scheduler (about 830 functions in the image; 17% own-body admitted historically, with real eBPF callees). The alternate is the VFS core (fs/*.c, about 1,680 functions).
+
+> 通过是怎么个通过法现在?
+
+> 我觉得是不是应该每一个函数都能替换上去跑, 性能没有损失? 我们现在支不支持?
+
+Coordinator: "admitted" so far means accepted by the verifier at load time, not running in place. As of 2026-10-15 05:12, one function (randomize_page) runs from verified eBPF at its real Linux entry during BusyBox, and per-call cost has not been measured. Next steps:
+- RT routes every admitted function at its real entry automatically.
+- PX2 measures per-call cost against native and attributes it.
+- WK reports "running at real entry" and "per-call cost" as the headline, ahead of admission.
