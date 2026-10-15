@@ -72,7 +72,9 @@ complete diagnostic guests, separate discarded refresh, exact67-module
 reproduction and full host controls. V's original134 receipts remain in its
 cited raw directory. No kernel change, new KOperation, verifier change,
 budget increase, whole-image batch, target execution or runtime claim.
-The owned build stays below0.3GiB and retires after this step is pushed.
+After source/evidence commit **b7db031ba** was pushed, all34 archived ELF and
+writer tables and three source files matched. The sole owned build was
+deleted (**275748193 bytes**); raw evidence remains. See [retirement](retirement.csv).
 
 The coordinator's newer plan now supersedes ownership-first work: U's next
 proof of concept covers5–10 functions using **real typed Linux globals**, then
