@@ -1,0 +1,9 @@
+function,frozen_admitted,later_admitted,frozen_closure,later_closure
+account_idle_ticks,False,True,False,False
+account_idle_time,False,True,False,False
+init_cfs_rq,False,True,False,True
+init_dl_rq_bw_ratio,False,True,False,True
+init_rt_rq,True,False,True,False
+min_vruntime_cb_rotate,True,False,False,False
+set_cpus_allowed_common,True,False,False,False
+sugov_should_update_freq,True,False,False,False

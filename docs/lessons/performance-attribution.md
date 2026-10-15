@@ -195,3 +195,15 @@ instrumented observations. They also do not establish the operator's new
 same-TSC cost requirement; keep that comparison unestablished until the
 actual observation clock is retained for both arms. See
 [the corrected analysis](../../experiments/rt-live/matching-analysis.md).
+
+The [scheduler-body prototype](../../experiments/proto/sched-body-cost/README.md)
+withdraws its first native/BPF comparison after finding that extracted native
+code lacked the execution kernel's return thunk and IBT protection. Rebuilding
+all63 native controls with matching hardening and the original frame policy
+repairs that confound; old samples/modules remain compressed, outside final
+CSV timings. Its63/135 coverage also contains59 trivial bodies, so a median
+across that subset cannot price the other72 object/context bodies. Three
+loaded copies and both call-site orientations consistently favor recovered
+constant tables, but register-save removal has mixed signs. Keep code shape,
+paired effect and whole-set coverage distinct; fewer BPF instructions or an
+eliminated save alone does not establish a speedup.

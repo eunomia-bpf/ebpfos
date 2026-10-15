@@ -1,0 +1,7 @@
+arm,id,variant,matching_cases
+compiled,4600,table,5184
+compiled,4873,factor,1800
+compiled,4873,shift,1800
+native,4600,table,864
+native,4873,factor,300
+native,4873,shift,300

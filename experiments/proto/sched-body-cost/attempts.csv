@@ -1,0 +1,15 @@
+attempt,failed,final
+01-build,True,False
+02-build,True,False
+03-build,True,False
+04-build,True,False
+05-build,False,False
+06-native,False,False
+07-compiled,False,False
+08-build,False,False
+09-native,False,True
+10-compiled,False,True
+11-paired-build,False,False
+12-paired-build,False,False
+13-paired-native,False,False
+14-paired-compiled,False,False
