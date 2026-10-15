@@ -678,3 +678,5 @@ annotated results and unsupported calls remain refused. `schedule_tail` on244
 overlapping BusyBox paths compiles0→1;24 controls and8,192 KVM ABI result/full-store
 pairs pass. No original load or execution is claimed; WK admission is pending.
 Raw: `results/p-native-ignored-pointer-20261015/`.
+
+The [WK ignored-result reader refresh/CSV](../history/wk-runs/wk-ignored-pointer-handoff-20261015.md) confirms the extraction side on the borrowed prepared module: all 21,625 inventory rows stay identical, while `schedule_tail` gains the original pointer-result metadata for physical-void `finish_task_switch`. Its initial diagnostic treats `ebpfos.source.value-abi` as a direct `DISubroutineType` and stops before pinning or queue mutation. The attachment is an ordinary one-operand metadata wrapper; following that operand finds the 64-bit pointer result. The failed/corrected readbacks are compressed under `results/wk-busybox-open-scope-20261015T003254Z/next-ignored-pointer/`. This is extractor/metadata evidence, not an original load, pointer-value fact or admission.
