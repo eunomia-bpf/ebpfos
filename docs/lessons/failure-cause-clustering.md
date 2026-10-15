@@ -315,3 +315,5 @@ to P before broad ABI/type fallbacks. Indirect sets and callable values stay
 SC; pointer proofs and general BPF argument lowering stay V. Fifteen host
 controls pass; the retained verdict flags and normalized cause rank are
 unchanged. An owner reassignment is not admission progress.
+
+The [October15 read-slice handoff/CSV](../history/wk-runs/wk-read-slices-handoff-20261015.md) repeats the schema-assumption trap: filtering a guessed `walk_regression` kind keeps65 rows instead of the actual65 scalar rows plus two `regression` rows. The67-row assertion stops before queue mutation; reading the real labels and checking the two walk names preserves all three focused gains and zero losses. The failed reproduction and corrected readback are compressed under `results/wk-busybox-open-scope-20261015T003254Z/next-read-slices/`; no compiler/KVM rerun or verdict change follows.
