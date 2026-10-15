@@ -12,7 +12,8 @@ int main(int argc,char **argv) {
   bool requireMerge=argc==6 && StringRef(argv[5])=="require-merge";
   bool requireIndex=argc==6 && StringRef(argv[5])=="require-index";
   bool requireLayout=argc==6 && StringRef(argv[5])=="require-layout";
-  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout)return 2;
+  bool requireAffine=argc==6 && StringRef(argv[5])=="require-affine";
+  if(argc==6 && !requireWhole && !requireMerge && !requireIndex && !requireLayout && !requireAffine)return 2;
   LLVMContext c;SMDiagnostic error;auto module=getLazyIRFileModule(argv[1],error,c,true);
   if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -45,6 +46,7 @@ int main(int argc,char **argv) {
   unsigned controls=0,recovered=0,erased=0,independent=0,conflicts=0,sameABIConflicts=0,killedControls=0,lateControls=0,shiftedControls=0,wholeConstraints=0,unknownEdges=0,mergeGroups=0;json::Array rows;
   unsigned strideRefusals=0,indexGroups=0,globalRefusals=0,globalFragments=0;
   unsigned layoutRefusals=0,layoutGroups=0,sameStrideConflicts=0;
+  unsigned affineGroups=0,displacementRefusals=0,unseededCycles=0;
   CallInst *checking=nullptr;StringRef stage="initial";
   auto require=[&](bool condition) {
     ++controls;
@@ -77,7 +79,7 @@ int main(int argc,char **argv) {
       CheckedPrototypeValues unconstrained(source);require(!unconstrained.get(call));++wholeConstraints;
       for(auto &[debug,location]:locations)debug->setRawLocation(location);
     }
-    if(requireMerge) {
+    if(requireMerge || requireAffine) {
       stage="unknown merge input";
       SmallPtrSet<Value *,32> seen;SmallVector<Instruction *,4> merges;
       std::function<void(Value *)> walk=[&](Value *value) {
@@ -107,6 +109,48 @@ int main(int argc,char **argv) {
       // Some redundant merges have independent declarations. At least one
       // merge must be needed by this newly recovered type-proof path.
       require(refusals);++mergeGroups;
+      if(requireAffine) {
+        stage="mismatched incoming container displacement";unsigned shifted=0,cycles=0;
+        for(auto *merge:merges)if(auto *phi=dyn_cast<PHINode>(merge)) {
+          for(unsigned i=0;i<phi->getNumIncomingValues();++i) {
+            auto *input=phi->getIncomingValue(i);auto *edge=phi->getIncomingBlock(i)->getTerminator();
+            int64_t inputAt=0;auto *base=GetPointerBaseWithConstantOffset(input,inputAt,module->getDataLayout());
+            SmallVector<std::pair<DbgValueInst *,DIExpression *>,4> locations;
+            auto found=values.debugPointers.declarations.find(base);
+            if(found!=values.debugPointers.declarations.end())for(auto &entry:found->second) {
+              Value *root=nullptr;int64_t at=0,relative=0;
+              Analysis::SourceView view{base,entry.offset,0,{entry.debug}};
+              if(values.debugPointers.location(entry.debug,root,at) && root==base &&
+                 !__builtin_sub_overflow(at,inputAt,&relative) && relative &&
+                 source.viewApplies(view,edge)) {
+                int64_t adjustment=0;
+                if(!entry.debug->getExpression()->extractIfOffset(adjustment)) {
+                  SmallVector<uint64_t,8> ops(entry.debug->getExpression()->getElements());
+                  if(!ops.empty() && ops.back()==dwarf::DW_OP_stack_value)ops.pop_back();
+                  if(!DIExpression::get(c,ops)->extractIfOffset(adjustment))continue;
+                }
+                if(adjustment==INT64_MAX)continue;
+                locations.push_back({entry.debug,entry.debug->getExpression()});
+                SmallVector<uint64_t,8> ops;DIExpression::appendOffset(ops,adjustment+1);
+                ops.push_back(dwarf::DW_OP_stack_value);entry.debug->setExpression(DIExpression::get(c,ops));
+              }
+            }
+            if(!locations.empty()) {
+              CheckedPrototypeValues changed(source);auto now=changed.get(call);
+              require(!now || now==proto);if(!now){++shifted;++displacementRefusals;}
+            }
+            for(auto &[debug,expression]:locations)debug->setExpression(expression);
+            // With an entry edge replaced by the PHI itself, a loop equation
+            // cannot manufacture the missing independent container view.
+            if(!isa<PHINode>(input)) {
+              phi->setIncomingValue(i,phi);CheckedPrototypeValues cyclic(source);
+              auto now=cyclic.get(call);require(!now || now==proto);
+              if(!now){++cycles;++unseededCycles;}phi->setIncomingValue(i,input);
+            }
+          }
+        }
+        require(shifted);require(cycles);++affineGroups;
+      }
     }
     {
       SmallPtrSet<Value *,32> seen;SmallVector<GetElementPtrInst *,4> indexed;
@@ -297,6 +341,8 @@ int main(int argc,char **argv) {
     {"indexed_stride_refusals",strideRefusals},{"index_proof_groups",indexGroups},
     {"missing_global_descriptions_refused",globalRefusals},{"fragment_global_descriptions_refused",globalFragments},
     {"unknown_merge_inputs_refused",unknownEdges},{"merge_proof_groups",mergeGroups},
+    {"affine_proof_groups",affineGroups},{"incoming_displacement_refusals",displacementRefusals},
+    {"unseeded_cycle_refusals",unseededCycles},
     {"erased_without_whole_declarations_refused",erased},
     {"independent_source_prototypes_preserved",independent},{"sites",std::move(rows)},
     {"kvm",false},{"admitted",0}}));

@@ -6,6 +6,7 @@
 struct CheckedDebugPointers {
   Analysis &source;
   SmallPtrSet<Value *,32> activeValues;
+  SmallPtrSet<Value *,32> activeAffine;
   std::map<DIType *,std::set<unsigned>> nativeShapes;
   struct Declaration {DbgValueInst *debug;int64_t offset;};
   std::map<Value *,SmallVector<Declaration,2>> declarations;
@@ -166,6 +167,52 @@ struct CheckedDebugPointers {
     for(auto *cell:cells)result.insert(addressOf(cell));
     return result;
   }
+  // A container declaration can describe an address before/after the SSA
+  // value (list nodes commonly point into their container). Preserve that
+  // signed displacement across joins only when every edge has the same
+  // complete pointer graph and displacement. Cycles add no independent fact.
+  std::set<std::pair<DIType *,int64_t>> affine(Value *value,Instruction *use,unsigned depth=0) {
+    std::set<std::pair<DIType *,int64_t>> result;
+    if(depth>16 || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return result;
+    value=value->stripPointerCastsAndAliases();
+    int64_t valueAt=0;auto *base=GetPointerBaseWithConstantOffset(value,valueAt,source.m.getDataLayout());
+    auto found=declarations.find(base);
+    if(found!=declarations.end())for(auto &declaration:found->second) {
+      Value *current=nullptr;int64_t at=0,relative=0;
+      if(!location(declaration.debug,current,at) || current!=base || at!=declaration.offset ||
+         __builtin_sub_overflow(at,valueAt,&relative))continue;
+      auto *type=declaration.debug->getVariable()->getType();
+      Analysis::SourceView view{base,at,0,{declaration.debug}};
+      if(pointer(type) && source.viewApplies(view,use))result.insert({type,relative});
+    }
+    if(!activeAffine.insert(value).second)return result;
+    auto leave=make_scope_exit([&]{activeAffine.erase(value);});
+    if(base!=value) {
+      for(auto &[type,at]:affine(base,use,depth+1)) {
+        int64_t relative=0;
+        if(!__builtin_sub_overflow(at,valueAt,&relative))result.insert({type,relative});
+      }
+      return result;
+    }
+    SmallVector<std::pair<Value *,Instruction *>,4> incoming;
+    if(auto *phi=dyn_cast<PHINode>(value))for(unsigned i=0;i<phi->getNumIncomingValues();++i)
+      incoming.push_back({phi->getIncomingValue(i),phi->getIncomingBlock(i)->getTerminator()});
+    if(auto *select=dyn_cast<SelectInst>(value)) {
+      incoming.push_back({select->getTrueValue(),select});
+      incoming.push_back({select->getFalseValue(),select});
+    }
+    std::set<std::pair<DIType *,int64_t>> shared;bool complete=!incoming.empty(),first=true;
+    for(auto &[input,edge]:incoming) {
+      auto views=affine(input,edge,depth+1);if(views.empty()){complete=false;break;}
+      if(first){shared=std::move(views);first=false;continue;}
+      std::set<std::pair<DIType *,int64_t>> common;
+      for(auto &[left,at]:shared)for(auto &[right,otherAt]:views)
+        if(at==otherAt && samePointer(left,right))common.insert({left,at});
+      shared=std::move(common);if(shared.empty()){complete=false;break;}
+    }
+    if(complete)result.insert(shared.begin(),shared.end());
+    return result;
+  }
   std::set<DIType *> get(Value *value,Instruction *use,unsigned depth=0,
                          bool whole=true,bool loads=true,bool flow=true) {
     std::set<DIType *> result;
@@ -232,6 +279,7 @@ struct CheckedDebugPointers {
         };
         active(valueBase,use,project);
         for(auto *type:get(valueBase,use,depth+1,true,true,flow))project(type,0);
+        if(flow)for(auto &[type,at]:affine(valueBase,use,depth+1))project(type,at);
       }
     }
     if(auto *load=dyn_cast<LoadInst>(value);load && loads) {
@@ -244,6 +292,7 @@ struct CheckedDebugPointers {
       SmallVector<std::pair<DIType *,int64_t>,8> views;
       active(base,load,[&](DIType *type,int64_t at){views.push_back({type,at});});
       for(auto *type:get(base,load,depth+1,true,true,flow))views.push_back({type,0});
+      if(flow)for(auto &[type,at]:affine(base,load,depth+1))views.push_back({type,at});
       // Union slots can hold pointers to different operation tables. A
       // typed aggregate GEP constrains that choice by its actual stride;
       // the spelling of LLVM's possibly merged record is not an identity.

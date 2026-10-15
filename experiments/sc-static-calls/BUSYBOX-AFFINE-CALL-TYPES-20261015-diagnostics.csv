@@ -1,0 +1,4 @@
+label,returncode,classification,evidence,detail
+early-inspect-refusal,not launched,diagnostic harness,results/sc-loop-call-types-20261015/early-inspect-refusal.json.gz,Diagnostic executable requested before its asynchronous build completed; no analysis ran. Awaited completion before rerunning.
+status-differential,1,diagnostic harness,results/sc-loop-call-types-20261015/status-differential.json.gz,Frozen suite omitted its borrowed kernel include link; bpf/btf.h not found; no host tests ran.
+status-differential-fixed,0,passing host test,results/sc-loop-call-types-20261015/status-differential-fixed.json.gz,Pinned kernel include link restored; 231 controls and 640 host comparisons pass; no new KVM.

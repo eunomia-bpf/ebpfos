@@ -593,3 +593,19 @@ controls pass, with zero source-lowering losses. The initial baseline ELF
 output reused its snapshot directory name and failed linking; distinct
 `baseline-poc` output fixes it, with both receipts retained. Raw:
 `results/sc-callback-projections-20261015/`; no new KVM/admission.
+
+
+The [affine callback join group/CSVs](../../experiments/sc-static-calls/BUSYBOX-AFFINE-CALL-TYPES-20261015.md)
+finds eight list/container loops whose incoming declarations retain the same
+container pointer at a signed displacement. Keeping only zero-offset pointer
+types drops that source fact at the PHI. Intersect complete pointer graphs and
+displacements on every predecessor edge; a recursive equation contributes only
+an independently dominating declaration. All eight sites advance; 16 offset
+disagreements, 16 opaque edges and 16 unseeded cycles refuse, with unchanged
+receiver authority and original loads. The broader 1,006-function reader loses
+zero prior lowerings; scheduler metadata remains exactly 152 calls/52 addresses.
+The frozen host suite initially lacked its borrowed kernel include link and
+failed before testing; restoring that link gives 640 host matches. A diagnostic
+also requested its executable before the asynchronous build completed; waiting
+for that build fixes the harness without rerunning it. Both failed attempts
+remain in `results/sc-loop-call-types-20261015/`; no new KVM/admission.

@@ -988,3 +988,22 @@ L1 checked-status mechanism with one typed pointer register and respectively
 callback semantics; `bpf_tail_call` does not return. Neither supplies this
 returning arbitrary typed native call. Per-entry choices are in the adjacent
 CSV; P registration remains pending. No new original native body or KOperation.
+
+
+SC affine callback joins, 2026-10-15: [complete group/CSVs](../experiments/sc-static-calls/BUSYBOX-AFFINE-CALL-TYPES-20261015.md)
+adds six requests to the existing checked-status L1 mechanism. `bpf_loop`
+accepts an index/context BPF callback and `bpf_tail_call` does not return;
+neither matches these arbitrary kernel-call arguments, returns and failure
+semantics. Object pointers stay in typed registers; only scalars, target bits
+and initialized status enter the size-checked packet. These are requests, not
+additional registered native original bodies or KOperations; P registration
+and WK admission remain pending.
+
+| Entry | Original parameters → return | Typed pointer registers / packet bytes | Choice |
+|---|---|---:|---|
+| `__ebpfos_checked_status_p5893` | `ptr, ptr → void` | 2 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
+| `__ebpfos_checked_status_p6258` | `ptr → void` | 1 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
+| `__ebpfos_checked_status_p6482` | `ptr, ptr, ptr → i32` | 3 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
+| `__ebpfos_checked_status_p6485` | `ptr, i64, ptr, ptr → i32` | 3 / 24 | Existing checked-status L1 dispatch; no stock semantic equivalent |
+| `__ebpfos_checked_status_p12351` | `ptr, ptr → i32` | 2 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
+| `__ebpfos_checked_status_p12353` | `ptr, ptr → void` | 2 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
