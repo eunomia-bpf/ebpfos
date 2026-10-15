@@ -75,3 +75,6 @@ independent_du_initial_rc_1843Z,1
 independent_du_retry_rc_1844Z,0
 independent_cache_bytes_1929Z,194191736832
 independent_cache_headroom_bytes_1929Z,5808263168
+independent_cache_bytes_2056Z,193401131008
+independent_cache_headroom_bytes_2056Z,6598868992
+independent_cache_rc_2056Z,0

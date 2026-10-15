@@ -20,3 +20,6 @@ coalesces_new_committed_compiler_at_launch,True
 module_admission,pending
 busybox_admission,pending
 whole_image_inputs_unchanged,True
+bootstrap_build_retired,.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T194939Z/coherent-bootstrap
+bootstrap_allocated_bytes_removed,3334144
+bootstrap_active_process_references,0

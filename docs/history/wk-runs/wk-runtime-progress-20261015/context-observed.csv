@@ -1,0 +1,7 @@
+function,canonical_trace_member,busybox_credit,first_observed,second_observed
+account_system_time,True,True,True,True
+arch_cpu_idle_exit,True,True,True,True
+calc_global_load,True,True,True,True
+post_init_entity_util_avg,True,True,True,True
+task_tick_stop,False,False,False,True
+vruntime_eligible,True,True,True,True

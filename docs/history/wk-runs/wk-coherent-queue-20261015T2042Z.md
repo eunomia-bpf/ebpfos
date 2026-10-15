@@ -11,3 +11,5 @@ The requested compiler is `4f73cbf6b1135acb4080d48af429e85016839114`; each seria
 Raw bootstrap/queue commands, compressed serial output, actual registry/BTF readback, native-boundary metadata and exact waiter plans: `results/wk-sched-compiler-refresh-20261015T194939Z/coherent-handoff/`. Queue PIDs are 3864595 (scheduler) and 3864596 (BusyBox); pending waits do not run another compiler or guest. Both plans borrow `.build/p-native-binding-bulk-20261014/coherent/image-coherent`; that provider and the small handoff metadata remain consumed inputs. After this analysis/CSV push, the completed bootstrap filesystem and initramfs may retire.
 
 The existing serial-follow-up/publication controls pass:9 scheduler and15 BusyBox host tests. They exercise launch/publication/input handoff behavior, not verifier admission. `host-controls.json.gz` records this24-control check.
+
+After `cf9d57e73` was pushed, removed the completed bootstrap filesystem/initramfs tree (**3,334,144 allocated bytes**), with no active process reference. `bootstrap-retirement.json.gz` records the path. Borrowed image and consumed queue metadata remain in place.

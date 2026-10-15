@@ -1,0 +1,7 @@
+# Scheduler published raw retirement
+
+Removed **62 published raw paths /126,205,952 allocated bytes** after `cf9d57e73` was pushed. Per-path analysis/CSV citations are retained in the [extract](wk-scheduler-published-retirement-20261015T2059Z.csv). The previous193-admission result is published and the coherent-image successor `205136Z` is active.
+
+The older `183356Z` baseline is no longer read; the newly completed `194939Z` retains only its per-function comparison table, root results, admitted-source archive and coherent-image handoff metadata used by the active scheduler and queued BusyBox successor. Generated unit/load-object/build retirement already ran through the existing scoped publisher. This step deletes already-compressed diagnostics and superseded raw directly, without a replacement archive. All selected roots have a citing analysis and small CSV in pushed `cf9d57e73`; no uncited result is removed.
+
+No active command or open-file reader points into the removal set. All retained comparisons, source archive and the active successor's four metadata links remain readable after deletion. Borrowed images, compiler readers, the full-image batch, active BusyBox batch and bounded cache remain in place. This capacity step adds no compiler, KVM, admission, real-entry or timing credit. Raw receipt and collector: `results/wk-20261015T143402Z/scheduler-published-retirement-2059Z/`.
