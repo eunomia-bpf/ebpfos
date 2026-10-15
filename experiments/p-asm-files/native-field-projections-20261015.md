@@ -11,3 +11,5 @@ Unique whole-value source-local witnesses map the fields. Complete pointer uses 
 KVM registers5,635 IDs, all return0. All5,634 previous BTF graphs, original IR and26,122 machine payloads agree. [Controls](native-field-projections-20261015-controls.csv), [registrations](native-field-projections-20261015-registrations.csv).
 
 WK image `.build/p-native-binding-bulk-20261014/promoted-fields/image`, SHA256 `20bbcdd04882680933238b04750a1be63b62620087bd6b28befd49889ab674ba`; `native-field-projections-20261015.def`. V keeps caller/pointee typing;SC keeps indirect target closure. Compressed raw: `results/p-native-field-projections-20261015/`, including corrected output-directory, moved thin-archive and late-witness control attempts. No separate whole-image run or verifier change.
+
+After push, retired 342 MiB of build intermediates; image inputs and complete machine object remain unchanged. Raw retained.
