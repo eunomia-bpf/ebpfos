@@ -1,0 +1,16 @@
+metric,value
+legacy_auxiliary_names_available,False
+historical_original_admissions,3235
+boundary_exclusions_carried,97
+observed_ebpf_callee_targets_retained,96
+initial_support_names,3331
+source,compact original verdicts and exact preceding native preparation definition
+recovered_all_legacy_auxiliary_names,False
+compiler_calls,0
+kvm_calls,0
+current_exclusion_names,3394
+preparation_byte_identical,True
+preparation_sha256,b32f3c5abf7c1fb658687f9dd78ed50d8b990e8c0d6260d81d8005d456ad2bf1
+legacy_auxiliary_count_from_summary,42
+host_controls_passed,13
+canonical_inputs_copied,0

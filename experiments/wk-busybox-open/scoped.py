@@ -36,6 +36,14 @@ def packed(path,value):
     path.write_bytes(gzip.compress(data,mtime=0))
 
 
+def definition_line(row):
+    def token(value):
+        return value if all(c.isalnum() or c in '_| ' for c in value) else json.dumps(value)
+    args=[token(a) for a in row['arguments']]
+    if row['macro'] in {'NATIVE_ARG','NATIVE_POINTEE_TAG'}:args[2]=json.dumps(row['arguments'][2])
+    return row['macro']+'('+', '.join(args)+')'
+
+
 def definition(data, path, excluded=(), allowed=None):
     """Keep original entries/contracts; exempt definitions tested as eBPF."""
     excluded=set(excluded)
@@ -47,15 +55,63 @@ def definition(data, path, excluded=(), allowed=None):
     rows.extend(dict(macro='NATIVE_ALIAS',arguments=[r['source'],r['native']])
         for r in data['sources'] if r['native'] in selected and r['source'] not in primary|excluded)
     rows.extend(r for r in data['contracts'] if r['arguments'][0] in selected)
-    def token(value):
-        return value if all(c.isalnum() or c in '_| ' for c in value) else json.dumps(value)
     text=['/* Generated subset of matching-image registrations; no changed contracts. */']
     for row in rows:
-        args=[token(a) for a in row['arguments']]
-        if row['macro'] in {'NATIVE_ARG','NATIVE_POINTEE_TAG'}:args[2]=json.dumps(row['arguments'][2])
-        text.append(row['macro']+'('+', '.join(args)+')')
+        text.append(definition_line(row))
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text('\n'.join(text)+'\n')
     return selected
+
+
+def previous_boundary_exclusions(previous, allowed, roots):
+    """Carry actual native exclusions when legacy auxiliary names retired."""
+    previous=Path(previous)
+    entries=read(previous/'candidate-definition.json.gz')['entries']
+    if not set(allowed)<={row['arguments'][1] for row in entries}:
+        raise ValueError('previous registered definition does not cover the allowed boundary')
+    actual=set(gzip.decompress((previous/'preparation-native.def.gz').read_bytes()).decode().splitlines())
+    # The producer selects these exact serialized rows by allowed native name
+    # and root/admitted exclusion only. An absent row cannot become native in
+    # the successor merely because its old auxiliary sidecar was retired.
+    return {row['arguments'][0] for row in entries if row['arguments'][1] in allowed
+            and definition_line(row) not in actual
+            and not set(row['arguments'][:2])&set(roots)}
+
+
+def initial_support(parent, previous, allowed, roots):
+    from audit import previous_value
+    parent=Path(parent)
+    original=previous_value(parent,'per-function.jsonl.gz',table=True)
+    original_names={row['function'] for row in original}
+    admitted={row['function'] for row in original if row['admitted']}
+    auxiliary=parent/'busybox-worklist-readback/auxiliary-records.json.gz'
+    if auxiliary.is_file():
+        admitted.update(read(auxiliary)['admitted'])
+        return admitted,dict(legacy_auxiliary_names_available=True,
+                            initial_support_names=len(admitted),boundary_exclusions_carried=0)
+    if previous is None:
+        raise FileNotFoundError(auxiliary)
+    exclusions=previous_boundary_exclusions(previous,allowed,roots)
+    # Retired legacy auxiliary names must not turn an already observed real
+    # BPF callee into a native import. Only successful native-marking graphs
+    # have input_ir_hash; metadata-only/unvisited graphs prove no such edge.
+    from native_dependencies import ebpf_callees
+    previous=Path(previous)
+    provided=read(previous/'candidate-definition.json.gz')
+    candidates={name for entry in provided['entries'] for name in entry['arguments'][:2]}
+    candidates.update(row['source'] for row in provided.get('sources',[]))
+    with gzip.open(previous/'per-function.jsonl.gz','rt') as stream:
+        observed={row['function'] for row in map(json.loads,stream) if row.get('input_ir_hash')}
+    with gzip.open(previous/'functions.tsv.gz','rt') as stream:
+        callees={callee for row in csv.DictReader(stream,delimiter='\t')
+                 if row['function'] in observed for callee in ebpf_callees(row)}
+    real_callees=(callees&candidates)-original_names
+    exclusions.update(real_callees)
+    return admitted|exclusions,dict(legacy_auxiliary_names_available=False,
+        historical_original_admissions=len(admitted),boundary_exclusions_carried=len(exclusions),
+        observed_ebpf_callee_targets_retained=len(real_callees),
+        initial_support_names=len(admitted|exclusions),
+        source='compact original verdicts and exact preceding native preparation definition',
+        recovered_all_legacy_auxiliary_names=False,compiler_calls=0,kvm_calls=0)
 
 
 def table(path, records):
@@ -177,12 +233,12 @@ def measure(args):
     base=read(ROOT/'results/wk-busybox-open-20261014/baseline-definition.json.gz')
     parent=ROOT/'results/wk-20261013T184705Z'
     admitted=set()
+    baseline_symbols={r['arguments'][1] for r in base['entries']}
     if not module_mode:
-        admitted={r['function'] for r in map(json.loads,gzip.open(parent/'per-function.jsonl.gz','rt')) if r['admitted']}
-        admitted.update(read(parent/'busybox-worklist-readback/auxiliary-records.json.gz')['admitted'])
+        admitted,support_receipt=initial_support(parent,args.admitted_baseline,baseline_symbols,roots)
+        packed(raw/'legacy-support-readback.json.gz',support_receipt)
     if args.admitted_baseline and not module_mode:
         admitted.update(admitted_support(args.admitted_baseline))
-    baseline_symbols={r['arguments'][1] for r in base['entries']}
     definition(provided,build/'inputs/native-set.def',excluded=roots|admitted,allowed=baseline_symbols)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
     runner.CACHE=Cache(ROOT/'results/wk-cache',raw)

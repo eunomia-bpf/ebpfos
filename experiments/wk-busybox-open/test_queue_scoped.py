@@ -13,6 +13,52 @@ import scoped
 
 
 class SerializedRerun(unittest.TestCase):
+    def test_retired_auxiliary_names_preserve_exact_preparation_exclusions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            previous=Path(directory)
+            data={'entries':[{'macro':'NATIVE_FUNCTION','arguments':[n,n,'0']}
+                             for n in ['root','checked','failed']], 'sources':[], 'contracts':[]}
+            queue_scoped.packed(previous/'candidate-definition.json.gz',data)
+            native=previous/'native.def'
+            scoped.definition(data,native,excluded={'root','checked'})
+            (previous/'preparation-native.def.gz').write_bytes(gzip.compress(native.read_bytes()))
+            excluded=scoped.previous_boundary_exclusions(previous,{'root','checked','failed'},{'root'})
+            self.assertEqual(excluded,{'checked'})
+            regenerated=previous/'regenerated.def'
+            scoped.definition(data,regenerated,excluded=excluded|{'root'})
+            self.assertEqual(regenerated.read_bytes(),native.read_bytes())
+
+    def test_missing_old_boundary_coverage_cannot_add_native_exemptions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            previous=Path(directory)
+            queue_scoped.packed(previous/'candidate-definition.json.gz',{'entries':[]})
+            with self.assertRaisesRegex(ValueError,'does not cover'):
+                scoped.previous_boundary_exclusions(previous,{'unknown'},set())
+
+    def test_compact_originals_and_previous_boundary_replace_missing_auxiliary_sidecar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);previous=root/'previous';previous.mkdir()
+            data={'entries':[{'macro':'NATIVE_FUNCTION','arguments':[n,n,'0']}
+                             for n in ['checked','failed']], 'sources':[], 'contracts':[]}
+            queue_scoped.packed(previous/'candidate-definition.json.gz',data)
+            target=previous/'native.def';scoped.definition(data,target,excluded={'checked'})
+            (previous/'preparation-native.def.gz').write_bytes(gzip.compress(target.read_bytes()))
+            scoped.packed(previous/'per-function.jsonl.gz',b'{"function":"caller","input_ir_hash":"actual"}\n')
+            (previous/'functions.tsv.gz').write_bytes(gzip.compress(
+                b'function\tcallees\tnative_callees\ncaller\tchecked,failed\tfailed\n'))
+            with patch('audit.previous_value',return_value=[{'function':'original','admitted':True}]):
+                names,receipt=scoped.initial_support(root/'retired',previous,{'checked','failed'},set())
+            self.assertEqual(names,{'original','checked'})
+            self.assertFalse(receipt['recovered_all_legacy_auxiliary_names'])
+            self.assertFalse(receipt['legacy_auxiliary_names_available'])
+            self.assertEqual(receipt['observed_ebpf_callee_targets_retained'],1)
+
+    def test_cold_missing_auxiliary_sidecar_is_explicitly_unavailable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch('audit.previous_value',return_value=[{'function':'original','admitted':True}]):
+                with self.assertRaises(FileNotFoundError):
+                    scoped.initial_support(Path(directory)/'retired',None,{'failed'},set())
+
     def test_superseded_plan_does_not_parse_or_launch(self):
         with tempfile.TemporaryDirectory() as directory:
             plan = Path(directory) / 'plan.json'

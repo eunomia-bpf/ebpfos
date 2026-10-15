@@ -1,0 +1,17 @@
+metric,value
+revision,f7ca39fc6ff2a9c43afedd4bf68a58022129d06f
+kernel_build,/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early-ready
+native_set,/workspaces/repository/experiments/p-asm-files/native-common-catalog-20261015.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261015T142842Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early-ready/arch/x86/boot/bzImage,9e5b95be82c80dc6bbd92436404b936df0c78ce7fd054931af6f018d678516ad
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early-ready/vmlinux,3dd723a0fc83bb5561ceb1c4a461208c296ef89c0e4875da2f19198752d0a426
+/workspaces/repository/.build/p-native-binding-bulk-20261014/common-catalog/early-ready/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/experiments/p-asm-files/native-common-catalog-20261015.def,fa0f3fc8a6a151ec552ca74ff5079a635c79690f98ca40c3c75cc0ade8d53eca
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
+/workspaces/repository/results/wk-sched-compiler-refresh-20261015T150941Z/next-common-native-inputs/candidate-definition.json.gz,3678f89207292bec8d6632fd46e8cec7992a25f932304de41a4b3db6f63f0cea
