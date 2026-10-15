@@ -12,6 +12,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
 from busybox_coverage import measure, trace_names
 from publication import digest, published, submit

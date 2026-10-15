@@ -28,6 +28,19 @@ class SavedReportClock(unittest.TestCase):
 
 
 class LinkedCompilerCauses(unittest.TestCase):
+    def test_module_cut_refusal_survives_successful_native_pass_log(self):
+        for warning in ['', 'native inline helper in caller: refused frame; uses existing lowering\n']:
+            row=dict(id=1,function='caller',compiled=False,compiler_stage='native-boundary',
+                     compiler_message='outside module functions cannot become BPF support: helper',
+                     compiler_cause='native-boundary: outside module function lacks a checked native binding')
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);logs=root/'compile/1';logs.mkdir(parents=True)
+                (logs/'native-boundary.gz').write_bytes(gzip.compress((
+                    json.dumps(dict(rc=0))+'\n'+warning+'{"native_entries":4}\n').encode()))
+                report.enrich_compiler_failures(root,[row])
+            self.assertEqual(row['compiler_cause'],'native-boundary: outside module function lacks a checked native binding')
+            self.assertEqual(row['compiler_diagnostic'],'outside module functions cannot become BPF support: helper')
+
     def row(self, stage, text, **fields):
         row = dict(id=1, compiled=True, admitted=False, verification='link_failure',
                     verifier_class='linked_'+stage, verifier_message=text,

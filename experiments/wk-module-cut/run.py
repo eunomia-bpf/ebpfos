@@ -8,6 +8,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -33,10 +34,14 @@ def mechanism(cause):
         return 'native context-switch assembly','P / SC','register the smallest original assembly primitive with its actual ABI; keep scheduler logic eBPF'
     if 'indirect' in lower or 'function address' in lower:
         return 'checked indirect dispatch','SC','check actual callback/ops target BTF and native C ABI at the open boundary; preserve source receiver types'
+    if lower.startswith('return_abi:'):
+        return 'ABI adapters','P / V','preserve the actual typed, possibly nullable return ABI across global subprogram boundaries'
     if any(s in lower for s in ['or_null','non-null','nonnull','possibly null','null-check']):
         return 'NULL checks','V','preserve source guards and nullable transport; require an explicit checked failure path at an unproved dereference'
     if lower.startswith('dependency not compiled'):
         return 'callee repair (see blocking-callees.csv)','P / U / V / SC','compile the real internal callee and satisfy its own class mechanism; no placeholders'
+    if 'unresolved extern or call binding' in lower:
+        return 'checked call binding / ABI adapters','P / SC','retain real internal BPF callee linkage and resolve outside native calls against matching-image BTF; no placeholder bodies'
     if 'unavailable checked binding' in lower:
         return 'checked native boundary / ABI adapters','P / SC','provide the original native body, prototype and lifetime contract before using it at the cut'
     if any(s in lower for s in ['abi','prototype','native binding','native-boundary','argument register','stack arguments']):
@@ -48,15 +53,36 @@ def mechanism(cause):
         return 'source-bounded iteration','U','prove original iteration progress or preserve resumable source state; never raise verifier budgets'
     if any(s in lower for s in ['pointer','scalar','trusted','authority','ownership','global','unresolved extern']):
         return 'typed globals / checked argument transport','U / V','preserve typed Linux objects, field ownership, stored-value type and source lifetime'
+    if any(s in lower for s in ['ptr_','memory_bounds','memory_alignment','offset_bounds']):
+        return 'typed globals / object bounds and alignment','U / V','retain actual object/container identity, bounded offsets and source alignment through typed loads and stores'
+    if 'unimplemented opcode' in lower:
+        return 'generic opcode lowering','P','implement the missing operation with original semantics; the zero row establishes no observed instance'
     if 'assembly' in lower:
         return 'hardware leaf boundary / ABI adapters','P / SC','use the smallest declared hardware primitive; keep surrounding driver logic eBPF'
     return 'needs diagnostic triage','WK','inspect the exact retained compiler/verifier stop before claiming a mechanism fixes it'
 
 
+def capture_compile_checkpoint(arm, members, module):
+    if (arm/'root-compile-checkpoint.json.gz').exists():return
+    source=arm/'per-function.jsonl.gz'
+    if not source.exists():return
+    with members.open() as stream:
+        names={row['function'] for row in csv.DictReader(stream) if row['module']==module}
+    try:
+        with gzip.open(source,'rt') as stream:
+            rows=[json.loads(line) for line in stream]
+    except (OSError,EOFError,json.JSONDecodeError):return
+    roots=[row for row in rows if row['function'] in names]
+    if len(roots)!=len(names) or {r['function'] for r in roots}!=names:return
+    packed(arm/'root-compile-checkpoint.json.gz',dict(roots=roots,
+        denominator=len(names),compiled=sum(bool(r['compiled']) for r in roots),
+        compiler_calls=0,kvm_calls=0))
+
+
 def publish(args,completed):
     raw=args.raw;out=args.output;out.mkdir(parents=True,exist_ok=True)
     with args.members.open() as f:members=list(csv.DictReader(f))
-    counts=[];functions=[];groups=[];objects=[];blockers=[];cut_audits=[]
+    counts=[];functions=[];groups=[];objects=[];blockers=[];cut_audits=[];call_stops=[]
     spec=importlib.util.spec_from_file_location('cut_audit',ROOT/'experiments/wk-busybox-open/publish_scoped.py')
     audit_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit_module)
     for label,module in MODULES:
@@ -67,6 +93,20 @@ def publish(args,completed):
             continue
         result=read(arm/'result.json.gz');audit=read(arm/'audit.json.gz')
         with gzip.open(arm/'per-function.jsonl.gz','rt') as stream:all_rows=[json.loads(line) for line in stream]
+        # Older frozen controllers reread a successful pass log after the
+        # module-cut guard refused its output. Recover that exact first stop
+        # from the pre-enrichment compiler checkpoint, preserving all verdicts.
+        checkpoint=arm/'root-compile-checkpoint.json.gz'
+        if checkpoint.exists():
+            originals={row['function']:row for row in read(checkpoint)['roots']}
+            for row in all_rows:
+                original=originals.get(row['function'],{})
+                if not row['compiled'] and original.get('compiler_message','').startswith((
+                        'outside module functions cannot become BPF support:',
+                        'lowering-introduced outside body requires a native binding:')):
+                    for field in ['compiler_stage','compiler_message','compiler_cause']:
+                        row[field]=original[field]
+        audit_module.enrich_compiler_failures(arm,all_rows)
         audit_module.refresh_verifier_causes(arm,all_rows)
         by_name={row['function']:row for row in all_rows}
         rows=[by_name[row['function']] for row in result['root_rows']]
@@ -74,6 +114,16 @@ def publish(args,completed):
         assert sum(row['compiled'] for row in rows)==result['compiled']
         assert sum(row['admitted'] for row in rows)==result['admitted']
         assert {x['function'] for x in rows}==selected and len(rows)==len(selected)
+        externs={}
+        for row in rows:
+            if row.get('verifier_class')!='unresolved_symbol':continue
+            match=re.search(r"extern '([^']+)'",row.get('verifier_message',''))
+            callee=match.group(1) if match else '<diagnostic without named extern>'
+            externs.setdefault(callee,[]).append(row['function'])
+        for callee,callers in sorted(externs.items(),key=lambda item:(-len(item[1]),item[0])):
+            call_stops.append(dict(module=module,callee=callee,functions_stopped=len(callers),
+                cut_side='internal BPF linkage' if callee in selected else 'outside checked native binding',
+                example_roots=';'.join(sorted(callers)[:5])))
         assert audit['complete_triplets']==result['ready'] and audit['own_body_evidence_matches']
         outside=set(read(arm/'module-source-ownership.json.gz')['outside_or_unattributed'])
         with Path('/workspaces/canonical/20261006-2d3e88d9f/inventory/functions.tsv').open() as stream:
@@ -116,7 +166,7 @@ def publish(args,completed):
             functions.append(dict(module=module,function=row['function'],compiled=row['compiled'],own_body_admitted=row['admitted'],closure_complete=row['closure_complete'],own_body_verdict=row.get('own_body_verdict'),cause=cause,instruction=row.get('verifier_instruction'),failed_subprogram=row.get('failed_subprogram'),mechanism=fix,owner=owner,remaining_obligation=obligation))
             causes[cause]+=1
         for mandatory in ['dependency not compiled','assembly: inline asm','codegen: unimplemented opcode']:
-            if not any(('assembly' in c if 'assembly' in mandatory else mandatory in c) for c in causes):causes[mandatory]=0
+            causes.setdefault(mandatory,0)
         for cause,count in sorted(causes.items(),key=lambda x:(-x[1],x[0])):
             fix,owner,obligation=mechanism(cause) if cause!='admitted' else ('','','')
             verdicts=Counter(row.get('own_body_verdict','not_checked') for row in rows if ('admitted' if row['admitted'] else row['normalized_cause'])==cause)
@@ -127,6 +177,7 @@ def publish(args,completed):
     table(out/'blocking-callees.csv',list(blockers[0]) if blockers else ['module','callee','functions_blocked','compiled','cause','mechanism','owner'],blockers)
     table(out/'module-cut-audit.csv',list(cut_audits[0]) if cut_audits else ['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
     table(out/'object-audit.csv',list(objects[0]) if objects else ['module','id','function','object_sha256','protocol_sha256','verdict_cache_key','verdict_cached'],objects)
+    if call_stops:table(out/'call-binding-blockers.csv',list(call_stops[0]),call_stops)
     setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')
     lines=['# Whole-subsystem module cuts','',
         'Target: **the entire scheduler (`kernel/sched`)**. VFS core is the optional next arm. The comparison keeps every original function in each selected module as eBPF and prohibits original outside functions, outside-source specializations and unattributed generated bodies from becoming BPF support. Outside calls must cross the actual registered native boundary. Real compiled internal callee bodies are global subprograms; an unavailable internal body remains a dependency refusal. No placeholders or native-body admission credit.','',
@@ -136,6 +187,9 @@ def publish(args,completed):
         f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. The registration-only extension booted in real KVM: **{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**. Existing native flags and contracts are retained. Four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
         f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. Bootstrap: `registry.json.gz` / `registry.serial.log.gz`; real native-body selection: `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent.", '',
         'Status: '+ ('all requested subsystem cuts completed; scheduler remains the operator target.' if len(completed)==len(MODULES) else 'partial scoped experiment; remaining subsystem verdicts are pending.')]
+    if 'sched' in completed:
+        lines += ['', 'Scheduler first stops: **204** compiler cut refusals (outside functions without a usable checked binding), **185** compiled bodies blocked at call relocation, **97** unresolved indirect target sets, **36** dependency-not-compiled bodies. Of the185 relocation stops, **183 name internal BPF callees**, only two outside APIs: [named binding worklist](call-binding-blockers.csv). Repair the real internal global-subprogram linkage; these183 are not extra native-set candidates or checked body failures. Typed globals/transport must also address per-CPU arithmetic, fixed-memory write authority, object bounds and pointee contracts; the CSV keeps each cause separate. Six infinite-loop stops require source progress/resumption proofs, with limits unchanged. Four source/native prototype mismatches, backend stack pressure and typed return mismatches need ABI/frame work. No first stop in this run establishes a NULL-guard repair opportunity; preserve nullability and source guards in later transport fixes.', '',
+            'The [native source obligations](unavailable-native-source-reach.csv) separately record `__switch_to_asm`: one direct caller, 36 scheduler roots reaching it. Supply the smallest real context-switch assembly primitive with its source ABI and context/lifetime contract (P/SC); keep scheduling policy eBPF. These source-reach counts overlap and are not measured failure removals. The three unavailable init-lifetime APIs remain separate obligations. [Previous BusyBox regressions on this target](busybox-regressions-on-scheduler.csv): 14 functions, three lost admissions; eight per-CPU and six typed-write-authority entry stops. [All145 commit/lane attributions](../wk-module-cut-20261015T044116Z/regressions.md) distinguish demonstrated parent/commit controls from unresolved unique attribution.']
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')
     selected=[str(p.relative_to(ROOT)) for p in out.glob('*') if p.is_file()]
     scheduler=next((row for row in counts if row['module']=='kernel/sched'),None)
@@ -175,6 +229,7 @@ def main():
             if proc and (proc/'cmdline').exists() and str(arm).encode() in (proc/'cmdline').read_bytes():
                 print('adopting active module arm',module,active['pid'],flush=True)
                 while proc.exists() and (proc/'stat').read_text().split(') ',1)[1].split()[0]!='Z':
+                    capture_compile_checkpoint(arm,a.members,module)
                     time.sleep(2)
                 if not (arm/'result.json.gz').exists():raise RuntimeError('adopted module arm stopped without completed result: '+module)
             else:

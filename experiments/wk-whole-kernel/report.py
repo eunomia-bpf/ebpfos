@@ -297,6 +297,15 @@ def enrich_compiler_failures(run, rows):
     with RawDirectory(run/'compile') as raw:
         for row in rows:
             if row['compiled'] or row.get('native_entry'): continue
+            # The module-cut guard runs after a successful lowering pass. Its
+            # refusal is the failure; that pass's JSON progress or nonterminal
+            # inline warning must not replace it.
+            if row.get('compiler_message', '').startswith((
+                    'outside module functions cannot become BPF support:',
+                    'lowering-introduced outside body requires a native binding:')):
+                row['compiler_cause'] = 'native-boundary: outside module function lacks a checked native binding'
+                row['compiler_diagnostic'] = row['compiler_message']
+                continue
             data = raw.read(f'{row["id"]}/{row["compiler_stage"]}.gz')
             text = row.get('compiler_message', '')
             if data is not None: text = gzip.decompress(data).decode().split('\n', 1)[-1]
