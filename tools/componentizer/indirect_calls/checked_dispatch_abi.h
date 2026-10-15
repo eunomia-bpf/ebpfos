@@ -6,9 +6,9 @@ namespace ebpfos {
 // The buffer's adjacent __sz argument lets the usual kfunc checker check it.
 struct CheckedDispatchABI {
   FunctionType *source;
-  bool packed,valid=true;
+  bool packed,status,valid=true;
   SmallVector<unsigned,8> pointers,scalars;
-  explicit CheckedDispatchABI(FunctionType *source):source(source),packed(source->getNumParams()>4) {
+  explicit CheckedDispatchABI(FunctionType *source,bool status=false):source(source),packed(status || source->getNumParams()>4),status(status) {
     for(unsigned i=0;i<source->getNumParams();++i) {
       auto *type=source->getParamType(i);
       if(type->isPointerTy() && !type->getPointerAddressSpace())pointers.push_back(i);
@@ -17,7 +17,7 @@ struct CheckedDispatchABI {
     }
     valid &= !source->isVarArg() && (!packed || pointers.size()+2<=5);
   }
-  unsigned bytes() const {return (scalars.size()+1)*8;}
+  unsigned bytes() const {return (scalars.size()+1+unsigned(status))*8;}
   FunctionType *nativeType() const {
     auto &c=source->getContext();SmallVector<Type *> args;
     if(packed) {
@@ -31,7 +31,7 @@ struct CheckedDispatchABI {
     auto *word=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
     if(packed) {
       for(unsigned i:pointers)args.push_back(types[i+1]);
-      args.push_back(debug.createPointerType(debug.createQualifiedType(dwarf::DW_TAG_const_type,word),64));
+      args.push_back(debug.createPointerType(status ? static_cast<DIType *>(word) : debug.createQualifiedType(dwarf::DW_TAG_const_type,word),64));
       args.push_back(debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned));
     } else {for(unsigned i=1;i<types.size();++i)args.push_back(types[i]);args.push_back(word);}
     return debug.createSubroutineType(debug.getOrCreateTypeArray(args));

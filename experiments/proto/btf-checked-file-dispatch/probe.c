@@ -42,6 +42,16 @@ static const unsigned long callable_entries[]={(unsigned long)generic_read_dir,(
 const unsigned long * const ebpfos_checked_native_functions=callable_entries;
 const unsigned int ebpfos_checked_native_function_count=ARRAY_SIZE(callable_entries);
 static struct file *fixture;
+#ifdef PROTO_CHECKED_STATUS
+#include "status-entries.h"
+/* Test module linkage for the product-emitted entries. The guard is the same
+ * indexed/linear class driver; a module function is never a target witness. */
+bool ebpfos_checked_function(u64 target,u64 witness);
+bool ebpfos_checked_function(u64 target,u64 witness) {return proto_checked_function(target,witness);}
+extern s64 PROTO_STATUS_generic_read_dir(struct file *,char *,loff_t *,u64 *,unsigned int);
+extern s64 PROTO_STATUS_dcache_dir_lseek(struct file *,u64 *,unsigned int);
+extern int PROTO_STATUS_noop_fsync(struct file *,u64 *,unsigned int);
+#endif
 __bpf_kfunc_start_defs();
 __bpf_kfunc struct file *proto_file_get(void){return get_file(fixture);}
 __bpf_kfunc void proto_file_put(struct file *file){fput(file);}
@@ -51,6 +61,13 @@ __bpf_kfunc u64 proto_cursor(struct file *file){return !!file->private_data;}
 __bpf_kfunc s64 proto_read(struct file *file,char *buffer__nullable,size_t count,loff_t *position,u64 target){if(!proto_checked_function(target,(u64)generic_read_dir))return -EPROTOTYPE;return ((ssize_t (*)(struct file*,char __user*,size_t,loff_t*))target)(file,(char __user*)buffer__nullable,count,position);}
 __bpf_kfunc s64 proto_seek(struct file *file,s64 offset,int whence,u64 target){if(!proto_checked_function(target,(u64)dcache_dir_lseek))return -EPROTOTYPE;return ((loff_t (*)(struct file*,loff_t,int))target)(file,offset,whence);}
 __bpf_kfunc s64 proto_sync(struct file *file,s64 start,s64 end,int datasync,u64 target){if(!proto_checked_function(target,(u64)noop_fsync))return -EPROTOTYPE;return ((int (*)(struct file*,loff_t,loff_t,int))target)(file,start,end,datasync);}
+#ifdef PROTO_CHECKED_STATUS
+/* Typed test frontends use this module's original kernel-header records.
+ * All dispatch/check/status logic executes in the product-emitted entries. */
+__bpf_kfunc s64 proto_status_read(struct file *file,char *buffer,loff_t *position,u64 *packet,unsigned int packet__sz){return PROTO_STATUS_generic_read_dir(file,buffer,position,packet,packet__sz);}
+__bpf_kfunc s64 proto_status_seek(struct file *file,u64 *packet,unsigned int packet__sz){return PROTO_STATUS_dcache_dir_lseek(file,packet,packet__sz);}
+__bpf_kfunc int proto_status_sync(struct file *file,u64 *packet,unsigned int packet__sz){return PROTO_STATUS_noop_fsync(file,packet,packet__sz);}
+#endif
 __bpf_kfunc_end_defs();
 BTF_KFUNCS_START(proto_set)
 BTF_ID_FLAGS(func,proto_file_get,KF_ACQUIRE|KF_RET_NULL)
@@ -58,6 +75,11 @@ BTF_ID_FLAGS(func,proto_file_put,KF_RELEASE)
 BTF_ID_FLAGS(func,proto_target,0)
 BTF_ID_FLAGS(func,proto_position,0)
 BTF_ID_FLAGS(func,proto_cursor,0)
+#ifdef PROTO_CHECKED_STATUS
+BTF_ID_FLAGS(func,proto_status_read,KF_SLEEPABLE)
+BTF_ID_FLAGS(func,proto_status_seek,KF_SLEEPABLE)
+BTF_ID_FLAGS(func,proto_status_sync,KF_SLEEPABLE)
+#endif
 BTF_ID_FLAGS(func,proto_read,KF_SLEEPABLE)
 BTF_ID_FLAGS(func,proto_seek,KF_SLEEPABLE)
 BTF_ID_FLAGS(func,proto_sync,KF_SLEEPABLE)

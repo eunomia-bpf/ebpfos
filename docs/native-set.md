@@ -911,3 +911,19 @@ through callback registration. Exact source/native BTF confirms the nine type
 conflicts (32 source/self controls pass); P must supply matching original native
 types for those14 uses. No new native entry or finalization protocol is added;
 WK matching-image admission, safe abort and published eBPF lifetimes remain open.
+
+
+The [status dispatch repair/CSVs](../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
+replaces native failure traps with an initialized scalar status and a BPF-visible
+exception. [All 61 entries and stock-interface choices](../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015-entries.csv)
+are recorded separately. P consumes `scheduler-status-20261015.requests.json`
+(`checked_status: true`) in the original module, then links/registers the new
+`__ebpfos_checked_status_p<ID>` entries; old names retain their historical ABI.
+Object pointers remain ordinary typed arguments. Reuse stock `bpf_throw(u64)`
+for the exceptional BPF exit; its cookie returns `-EPROTOTYPE` in the tested
+entry context. Its image FUNC, exact prototype and kfunc tag must exist or calls
+remain unchanged. It is not called from native dispatch. Reference lifetime and
+lock obligations remain visible to the verifier; the live-file leak control
+refuses. No new KOperation or kernel verifier change. The 61 entries remain
+requests pending P's matching image and WK's scheduler admission; the nine
+reference type conflicts and published eBPF entry leases remain unresolved.

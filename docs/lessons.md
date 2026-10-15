@@ -20,7 +20,7 @@ Start with these 28 lessons for the current work. The grouped catalog below is a
 - [C++ product passes](lessons/product-generators.md) — Compilation: source and IR transformations belong in LLVM and BTF compiler passes rather than Python or regex generators.
 - [MC lifting versus assembly spelling](lessons/exact-text-assembly.md) — Lifting: decode instructions and kernel sections rather than matching template text.
 - [Machine effects](lessons/machine-flags-and-atomicity.md) — Lifting: preserve flags, operand widths, DF, neighboring bytes and atomicity as well as returned values.
-- [Indirect calls](lessons/indirect-callx.md) — Compilation: LLVM callx emission is insufficient; stock admission needs closed, typed dispatch targets.
+- [Indirect calls](lessons/indirect-callx.md) — Compilation: LLVM callx is insufficient; dispatch needs typed targets and a verifier-visible failure path.
 - [Static-call bindings](lessons/static-call-bindings.md) — Compilation: an initial trampoline target does not close Linux's mutable binding.
 - [Generic idiom fixes](lessons/idiom-census-before-patches.md) — Compilation: distinguish source candidates from measured failures before designing a generic lowering.
 - [Cause-first failure clusters](lessons/failure-cause-clustering.md) — Compilation: crossing errors with complete idiom sets hides the largest common cause.
@@ -114,6 +114,8 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-followup.md) extends the source review through `83dbaf1f`: approved typed-store obligations, source-width index flow, inherited mapping methods, discarded probability hints and actual incremental stock-load scope, with its adjacent CSV and retained compressed checks.
 
 ## Compilation and lifting
+
+- [Native LLVM entries need the kernel module code model](lessons/kernel-module-llvm-code-model.md) — Default relocations failed module loading; the native code model and mitigation settings must match the kernel.
 
 - [A native symbol was mistaken for a type flavor](lessons/native-symbol-flavor-resolution.md) — Actual lock exports existed; final import spelling repaired libbpf lookup while preserving prototype checks.
 

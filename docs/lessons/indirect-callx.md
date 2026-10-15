@@ -475,3 +475,20 @@ The full-source/native BTF census independently confirms nine conflicting
 prototype graphs behind 14 uses. A declaration-shaped witness does not establish
 those full graphs; keep the refusals until P supplies matching emitted types.
 The 156 host controls and source LLVM checks are not admission or execution.
+
+
+## Checked dispatch failure must remain visible to the verifier (2026-10-15)
+
+The [status protocol/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
+removes native LLVM traps from all 61 requested scheduler dispatch prototypes.
+Failure status returns to BPF, which calls stock `bpf_throw(-EPROTOTYPE)`;
+object pointers stay in registers, and the verifier checks the exception path.
+Across the existing three-prototype KVM driver, 96 successful cases match a
+separate native Linux boot and 288 invalid targets return the checked error.
+Omitting file release causes `bpf_throw would lead to reference leak`: the
+exception is no substitute for ownership proof. All 159 source functions remain
+LLVM-valid, with 152 call lowerings, but scheduler admission is unmeasured.
+Generated metadata imports do not establish P registration; native type
+conflicts and unpublished eBPF target lifetimes remain refusals. Old trap entry
+names are kept separate from the new status ABI. Raw:
+`results/sc-checked-status-20261015/`, final KVM cohort `kvm-error/`.

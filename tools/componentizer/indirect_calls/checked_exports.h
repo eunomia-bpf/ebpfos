@@ -29,8 +29,10 @@ inline json::Object checkedExports(Module &native,ImageTypes &source,const json:
     }
     return FunctionType::get(ret,args,false);
   };
+  if(auto *mode=requests.get("checked_status");mode && !mode->getAsBoolean())
+    report_fatal_error("checked_status must be a boolean");
   json::Array rows;unsigned entries=0,references=0;
-  CheckedDispatch dispatch(native,source);
+  CheckedDispatch dispatch(native,source,requests.getBoolean("checked_status").value_or(false));
   for(auto &value:*calls) {
     auto *row=value.getAsObject();if(!row)report_fatal_error("malformed checked dispatch request");
     auto id=row->getInteger("prototype");auto *physical=shape(*row);

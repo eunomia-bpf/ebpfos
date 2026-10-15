@@ -112,3 +112,15 @@ initially invoke default pahole 1.25, which exits 64 on `--btf_features` before
 metadata generation. The recorded 1.31 encoder passes the unchanged global-storage
 suite through the new finalizer. Both attempts remain compressed; no kernel
 layout, pointer contract or admission is inferred from the failed encoder.
+
+
+The [SC status-dispatch PoC/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
+finds another native graph mismatch when generated LLVM debug records and the
+historical test module's header records coexist. Direct registration refuses;
+opaque forward-record and BTF-normalization attempts are excluded diagnostics.
+Three explicit C test frontends preserve that module's header types and call
+the actual product-emitted entries without duplicating dispatch logic. Their
+96 matching/288 refused KVM cases establish this protocol only, not direct
+registration of every generated source prototype. The unchanged nine full
+provider reference conflicts still refuse. Raw final cohort:
+`results/sc-checked-status-20261015/kvm-error/`.

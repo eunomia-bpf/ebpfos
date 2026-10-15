@@ -1,0 +1,5 @@
+artifact,bytes,sha256,scope
+results/sc-checked-status-20261015/evidence.tar.gz,14372226,01a8f8c4e5e7dc6d73e2b97f9b77535f26b09dca4657c32fe85f2941f809dce7,frozen compiler and class artifacts; no canonical IR/BTF/image copy
+borrowed KVM image,12444672,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39,Linux 7.1.8-00269-gb809cfaaf37b-dirty #63; GCC13.3; native and compiled arms
+borrowed canonical IR,140173176,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,only 159 class bodies materialized
+borrowed canonical BTF,2573062,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,source prototype cohort

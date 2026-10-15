@@ -1,0 +1,26 @@
+metric,value,scope
+scheduler_functions_in_class,159,LLVM class scope
+indirect_call_instances_retained,152,generated/imported metadata; source admission unmeasured
+functions_with_lowering,159,generated metadata only
+llvm_validity_losses,0,all 159 verify; legacy class statuses retained
+status_dispatch_prototypes,61,all native failure traps removed in new ABI
+max_pointer_registers,3,no object pointer in scalar packet
+max_packet_bytes,48,source class
+source_reference_requests,32,unchanged; not registrations
+generated_reference_uses,66,diagnostic metadata; actual P types still refuse 14 uses
+existing_matching_image_reference_uses,52,preceding step; not rerun as status registration
+existing_matching_image_reference_targets_refused,9,preceding step; no relaxation
+host_controls_legacy,156,complete legacy suite
+host_controls_status,208,final status suite
+host_differential_cases,640,10 prototypes x 64 inputs
+host_status_refusals,11,7 targets; 4 lengths
+metadata_import_calls,152,private generated metadata with stock exception tag
+metadata_exception_negative_controls,3,missing function; absent tag; wrong scalar width
+unknown_wide_shapes_retained,2,byte-identical no-export paths
+automatic_pipeline_noops,4,byte-identical
+kvm_positive_native_matches,96,separate native Linux boot
+kvm_invalid_target_refusals,288,error -91; unchanged position
+kvm_live_reference_leak_refusals,1,ordinary verifier rejection
+kvm_positive_processed_insns,134,limit 1000000; stack 120+0
+kvm_negative_processed_insns,73,live-reference failure; limit 1000000
+scheduler_new_admissions,0,unmeasured; requires P provider and WK run

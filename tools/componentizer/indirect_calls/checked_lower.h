@@ -52,7 +52,8 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
         }
       }
       auto *prior=module.getFunction(name);
-      if(prior && (!prior->isDeclaration() || prior->getFunctionType()!=physical))return nullptr;
+      if(prior && (prior->getFunctionType()!=physical || prior->getCallingConv()!=CallingConv::C ||
+          prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
       imageDebug.supported=true;
       auto *signature=dyn_cast_or_null<DISubroutineType>(imageDebug.get(native->type));
       if(!signature || !imageDebug.supported)return nullptr;
@@ -62,6 +63,30 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
       auto number=[&](unsigned n){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),n));};
       f->setMetadata("ebpfos.native.entry",MDNode::get(module.getContext(),{
         MDString::get(module.getContext(),name),MDString::get(module.getContext(),name),number(ids[0]),number(native->type)}));
+      return f;
+    };
+    auto exception=[&]()->Function * {
+      auto ids=image.image.find(BTF_KIND_FUNC,"bpf_throw");if(ids.size()!=1)return nullptr;
+      auto *native=image.image.type(ids[0]),*p=image.image.type(native->type);
+      if(!p || !btf_is_func_proto(p) || p->type || btf_vlen(p)!=1)return nullptr;
+      auto *arg=image.image.type(image.image.strip(btf_params(p)[0].type));
+      if(!arg || !btf_is_int(arg) || arg->size!=8 || btf_int_bits(arg)!=64 || btf_int_encoding(arg))return nullptr;
+      auto tags=image.image.storageDeclTags.find(ids[0]);bool registered=false;
+      if(tags!=image.image.storageDeclTags.end())for(auto &tag:tags->second)
+        registered |= !std::get<0>(tag) && std::get<1>(tag)==-1 && std::get<2>(tag)=="bpf_kfunc";
+      if(!registered)return nullptr;
+      auto *physical=FunctionType::get(Type::getVoidTy(module.getContext()),{Type::getInt64Ty(module.getContext())},false);
+      auto *prior=module.getFunction("bpf_throw");
+      if(prior && (prior->getFunctionType()!=physical || prior->getCallingConv()!=CallingConv::C ||
+          prior->isWeakForLinker() || prior->hasAvailableExternallyLinkage()))return nullptr;
+      imageDebug.supported=true;auto *signature=dyn_cast_or_null<DISubroutineType>(imageDebug.get(native->type));
+      if(!signature || !imageDebug.supported)return nullptr;
+      auto *f=prior ? prior : Function::Create(physical,GlobalValue::ExternalLinkage,"bpf_throw",module);
+      if(!f->isDeclaration())f->deleteBody();
+      f->setAttributes(f->getAttributes().removeFnAttributes(module.getContext()));
+      f->setSection(".ksyms");f->setDSOLocal(false);
+      f->setSubprogram(debug.createFunction(file,"bpf_throw","bpf_throw",file,0,signature,0,
+        DINode::FlagPrototyped,DISubprogram::SPFlagZero));
       return f;
     };
     auto *integer=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
@@ -82,7 +107,10 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
     for(auto &[old,prototype]:calls) {
       auto row=source.site(old);row["prototype"]=prototype;
       Function *entry=nullptr;
-      ebpfos::CheckedDispatchABI layout(old->getFunctionType());
+      auto safeName="__ebpfos_checked_status_p"+std::to_string(prototype);
+      auto safeEntry=list.sources.find(safeName);
+      bool status=safeEntry!=list.sources.end() && safeEntry->second==safeName && list.entries.count(safeName);
+      ebpfos::CheckedDispatchABI layout(old->getFunctionType(),status);
       bool scalarContracts=false;
       auto *sourcePrototype=source.btf.type(prototype);
       bool complete=prototype && sourcePrototype && btf_is_func_proto(sourcePrototype) &&
@@ -93,11 +121,11 @@ struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
         sourceDebug.supported=true;
         auto *signature=dyn_cast_or_null<DISubroutineType>(sourceDebug.get(prototype));
         if(signature && sourceDebug.supported) {
-          auto name="__ebpfos_checked_p"+std::to_string(prototype);
+          auto name=status ? safeName : "__ebpfos_checked_p"+std::to_string(prototype);
           entry=import(name,layout.nativeType(),layout.signature(signature,debug),prototype,&layout);
         }
       }
-      if(entry && ebpfos::CheckedDispatch::replace(*old,*entry)) {
+      if(entry && ebpfos::CheckedDispatch::replace(*old,*entry,status ? exception() : nullptr)) {
         ++advanced;row["status"]="checked_dispatch";row["entry"]=entry->getName();
       } else row["status"]="unchanged";
       callRows.push_back(std::move(row));
@@ -133,6 +161,7 @@ struct RegisteredCheckedIndirectLower:PassInfoMixin<RegisteredCheckedIndirectLow
     for(auto &[source,native]:list.sources)
       if(source==native && list.entries.count(native) &&
          (StringRef(native).starts_with("__ebpfos_checked_p") ||
+          StringRef(native).starts_with("__ebpfos_checked_status_p") ||
           StringRef(native).starts_with("__ebpfos_function_ref_")))registered=true;
     if(!registered)return PreservedAnalyses::all();
     return CheckedIndirectLower().run(module,analyses);

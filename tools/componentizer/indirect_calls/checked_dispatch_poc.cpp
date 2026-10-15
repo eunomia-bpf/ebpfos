@@ -12,7 +12,8 @@
 #include <fstream>
 int main(int argc,char **argv) {
   sys::PrintStackTraceOnErrorSignal(argv[0]);
-  if(argc!=5 && argc!=7 && argc!=8)return 2;
+  if(argc!=5 && argc!=6 && argc!=7 && argc!=8)return 2;
+  bool status=argc==6 && StringRef(argv[5])=="status";if(argc==6 && !status)return 2;
   LLVMContext context;SMDiagnostic error;
   auto module=getLazyIRFileModule(argv[1],error,context,true);if(!module)return 2;
   if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
@@ -54,7 +55,7 @@ int main(int argc,char **argv) {
   json::Array rows,references;unsigned changed=0,refused=0;
   std::ofstream definitions(std::string(argv[4])+".def");if(!definitions)return 2;
   {
-    Analysis source(*module,argv[2],false);ebpfos::CheckedDispatch dispatch(native,types);
+    Analysis source(*module,argv[2],false);ebpfos::CheckedDispatch dispatch(native,types,status);
     CheckedCallPrototypes callPrototypes(source);
     for(auto &name:group) {
       auto *f=module->getFunction(name);SmallVector<CallInst *,8> sites;
@@ -89,7 +90,15 @@ int main(int argc,char **argv) {
           import->setSection(".ksyms");
           // PoC declaration only. Production uses the native-image importer;
           // this diagnostic neither registers an entry nor claims admission.
-          if(!ebpfos::CheckedDispatch::replace(*old,*import))return 1;
+          Function *abort=nullptr;
+          if(status) {
+            abort=module->getFunction("bpf_throw");
+            if(!abort)abort=Function::Create(FunctionType::get(Type::getVoidTy(context),{Type::getInt64Ty(context)},false),
+              GlobalValue::ExternalLinkage,"bpf_throw",*module);
+            if(!abort->isDeclaration())abort->deleteBody();
+            abort->setSection(".ksyms");
+          }
+          if(!ebpfos::CheckedDispatch::replace(*old,*import,abort))return 1;
           row["status"]="typed_dispatch_emitted";row["entry"]=entry->getName();++changed;
         } else {row["status"]="refused";row["reason"]=proto?"unsupported_native_dispatch_abi":"missing_source_call_prototype";++refused;}
         rows.push_back(std::move(row));

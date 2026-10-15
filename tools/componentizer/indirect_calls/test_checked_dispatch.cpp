@@ -15,7 +15,8 @@ using namespace llvm;
 static const btf_type *getType(const void *b,unsigned id) {return btf__type_by_id((const btf *)b,id);}
 static const char *getName(const void *b,unsigned id) {return btf__name_by_offset((const btf *)b,id);}
 int main(int argc,char **argv) {
-  if(argc!=4)return 2;
+  if(argc!=4 && argc!=5)return 2;
+  bool status=argc==5 && StringRef(argv[4])=="status";if(argc==5 && !status)return 2;
   auto *b=btf__new_empty();assert(b);assert(!btf__set_pointer_size(b,8));
   int integer=btf__add_int(b,"int",4,BTF_INT_SIGNED),word=btf__add_int(b,"long",8,BTF_INT_SIGNED);
   int byte=btf__add_int(b,"char",1,BTF_INT_SIGNED),bytes=btf__add_ptr(b,byte),opaque=btf__add_ptr(b,0);
@@ -91,7 +92,7 @@ int main(int argc,char **argv) {
     FunctionType::get(Type::getVoidTy(c),{ptr,Type::getInt1Ty(c),ptr,ptr,i32},false)};
   std::ofstream map(argv[3]);map<<"case,prototype,entry\n";
   {
-    ebpfos::CheckedDispatch dispatch(native,source);
+    ebpfos::CheckedDispatch dispatch(native,source,status);
     for(unsigned i=0;i<physical.size();++i) {
       auto *entry=dispatch.entry(physical[i],prototypes[i]);require(entry);
       map<<i<<','<<prototypes[i]<<','<<entry->getName().str()<<'\n';
@@ -99,21 +100,40 @@ int main(int argc,char **argv) {
       IRBuilder<> builder(BasicBlock::Create(c,"entry",f));SmallVector<Value *> args;
       for(auto *type:physical[i]->params())args.push_back(Constant::getNullValue(type));
       auto *old=builder.CreateCall(physical[i],f->getArg(0),args);builder.CreateRetVoid();
+      if(status) {
+        f->addFnAttr(Attribute::NoUnwind);f->addFnAttr(Attribute::WillReturn);f->setMemoryEffects(MemoryEffects::none());
+      }
       old->addFnAttr(Attribute::NoUnwind);old->addFnAttr(Attribute::WillReturn);old->setMemoryEffects(MemoryEffects::none());
       auto *import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),caller);
-      require(!ebpfos::CheckedDispatch::replace(*old,*import));import->setSection(".ksyms");
+      Function *abort=nullptr;
+      if(status) {
+        abort=caller.getFunction("bpf_throw");
+        if(!abort)abort=Function::Create(FunctionType::get(Type::getVoidTy(c),{i64},false),GlobalValue::ExternalLinkage,"bpf_throw",caller);
+        abort->setSection(".ksyms");
+      }
+      require(!ebpfos::CheckedDispatch::replace(*old,*import,abort));import->setSection(".ksyms");
+      if(status) {
+        require(!ebpfos::CheckedDispatch::replace(*old,*import));
+        abort->setCallingConv(CallingConv::Fast);require(!ebpfos::CheckedDispatch::replace(*old,*import,abort));
+        abort->setCallingConv(CallingConv::C);
+      }
       import->addFnAttr(Attribute::NoUnwind);import->setMemoryEffects(MemoryEffects::none());
-      auto *rewritten=ebpfos::CheckedDispatch::replace(*old,*import);require(rewritten);
+      auto *rewritten=ebpfos::CheckedDispatch::replace(*old,*import,abort);require(rewritten);
       require(!rewritten->hasFnAttr(Attribute::NoUnwind) && !rewritten->hasFnAttr(Attribute::WillReturn) && !rewritten->doesNotAccessMemory());
       require(!import->hasFnAttribute(Attribute::NoUnwind) && !import->doesNotAccessMemory());
-      ebpfos::CheckedDispatchABI layout(physical[i]);
+      ebpfos::CheckedDispatchABI layout(physical[i],status);
       require(rewritten->getFunctionType()==layout.nativeType());
       if(layout.packed) {
         for(unsigned p=0;p<layout.pointers.size();++p)require(rewritten->getArgOperand(p)==args[layout.pointers[p]]);
         require(cast<ConstantInt>(rewritten->getArgOperand(rewritten->arg_size()-1))->getZExtValue()==layout.bytes());
         unsigned stores=0;for(auto &instruction:instructions(f))stores+=isa<StoreInst>(instruction);
-        require(stores==layout.scalars.size()+1 && isa<AllocaInst>(f->getEntryBlock().front()));
+        require(stores==layout.scalars.size()+1+unsigned(status) && isa<AllocaInst>(f->getEntryBlock().front()));
       } else for(unsigned p=0;p<args.size();++p)require(rewritten->getArgOperand(p)==args[p]);
+      if(status) {
+        require(!f->hasFnAttribute(Attribute::WillReturn) && !f->hasFnAttribute(Attribute::NoUnwind) && !f->doesNotAccessMemory());
+        unsigned throws=0;for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))throws+=call->getCalledFunction()==abort;
+        require(throws==1);
+      }
     }
     require(!dispatch.entry(FunctionType::get(i64,{ptr},false),prototypes[5]));
     require(!dispatch.entry(FunctionType::get(i64,{i64},true),prototypes[5]));
@@ -252,6 +272,11 @@ int main(int argc,char **argv) {
       require(call && call->getParent()==phi->getIncomingBlock(i));
     }
     require(&end->front()==phi && !verifyModule(phis,&errs()));
+  }
+  if(status) {
+    unsigned traps=0;for(auto &f:native)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallInst>(&i))
+      traps+=call->getIntrinsicID()==Intrinsic::trap;
+    require(!traps);
   }
   require(!verifyModule(native,&errs()));require(!verifyModule(caller,&errs()));
   std::error_code error;raw_fd_ostream output(argv[2],error);assert(!error);WriteBitcodeToFile(native,output);

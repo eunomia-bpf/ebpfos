@@ -8,7 +8,7 @@ import subprocess
 import struct
 
 
-def bpf_metrics(path):
+def bpf_metrics(path, expected_calls=10):
     """Read executable BPF instructions, without assembly-text matching."""
     data = path.read_bytes()
     assert data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', data, 18)[0] == 247
@@ -26,7 +26,7 @@ def bpf_metrics(path):
             callx += opcode == 0x8d
             if opcode & 7 in (2, 3) and registers & 15 == 10 and displacement < 0:
                 deepest = max(deepest, -displacement)
-    assert calls == 10 and callx == 0
+    assert calls == expected_calls and callx == 0
     return dict(direct_calls=calls, callx=callx, deepest_direct_r10_offset=deepest)
 
 
@@ -36,7 +36,9 @@ def main():
     parser.add_argument('--source-ir', type=Path)
     parser.add_argument('--source-btf', type=Path)
     parser.add_argument('--scope', type=Path)
+    parser.add_argument('--status', action='store_true', help='exercise BPF-visible rejection status and stock exceptions')
     args = parser.parse_args()
+    mode = ['status'] if args.status else []
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
@@ -60,10 +62,10 @@ def main():
                          ('catalog', 'native_function_catalog.cpp')]:
         run('build-' + name, ['clang++', '-O0', here / source, '-o', out / name,
             '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
-    controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv'])
+    controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv', *mode])
     run('bpf-callers', ['clang', '-target', 'bpf', '-mcpu=v3', '-O2', '-c',
         out / 'dispatch.bc.callers.bc', '-o', out / 'callers.bpf.o'])
-    bpf = bpf_metrics(out / 'callers.bpf.o')
+    bpf = bpf_metrics(out / 'callers.bpf.o', 20 if args.status else 10)
     run('native-source', ['clang', '-O0', '-g', '-gdwarf-4', '-emit-llvm', '-c',
         here / 'checked_dispatch_cases.c', '-o', out / 'originals.bc'])
     catalog = json.loads(run('catalog', [out / 'catalog', out / 'originals.bc', out / 'source.btf', out / 'catalog.bc']))
@@ -93,13 +95,14 @@ def main():
     # The original C and compiler-generated C debug units carry BTF. C++
     # orchestration types are deliberately absent from pahole's input.
     run('native-btf', ['pahole', '-J', out / 'differential'])
-    native = run('native', [out / 'differential', out / 'entries.csv', 'native'])
-    checked = run('checked', [out / 'differential', out / 'entries.csv', 'checked'])
+    native = run('native', [out / 'differential', out / 'entries.csv', 'native', *mode])
+    checked = run('checked', [out / 'differential', out / 'entries.csv', 'checked', *mode])
     assert native == checked and len(native.splitlines()) == 65
-    negative = run('negative', [out / 'differential', out / 'entries.csv', 'negative'])
+    negative = run('negative', [out / 'differential', out / 'entries.csv', 'negative', *mode])
     assert len(negative.splitlines()) == 11
     summary = {'host_controls': controls.strip(), 'cases': 10, 'inputs': 64,
-               'negative_targets_trapped': 7, 'invalid_buffer_lengths_trapped': 4, 'function_reference_matches': True,
+               'negative_targets_trapped': 0 if args.status else 7, 'invalid_buffer_lengths_trapped': 0 if args.status else 4,
+               'status_refusals': 11 if args.status else 0, 'function_reference_matches': True,
                'native_catalog': catalog, 'kvm': False, 'admitted': 0}
     summary['bpf_callers'] = bpf
     summary['original_module_exports'] = exports
@@ -108,7 +111,7 @@ def main():
         run('build-poc', ['clang++', '-O0', here / 'checked_dispatch_poc.cpp', '-o', out / 'poc',
             '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
         command = [out / 'poc', args.source_ir.resolve(), args.source_btf.resolve(), args.scope.resolve(), out / 'native.bc']
-        emitted = json.loads(run('source-group', command))
+        emitted = json.loads(run('source-group', [*command, *mode]))
         run('build-source-entries', ['clang', '-O0', '-g', '-c', out / 'native.bc', '-o', out / 'native.o'])
         run('source-entry-btf', ['pahole', '-J', out / 'native.o'])
         applied = json.loads(run('apply-source-group', [*command, out / 'native.o', out / 'native.bc.def']))

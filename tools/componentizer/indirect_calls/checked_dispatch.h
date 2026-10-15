@@ -15,6 +15,7 @@ namespace ebpfos {
 struct CheckedDispatch {
   Module &native;
   ImageTypes &source;
+  bool checkedStatus;
   DIBuilder debug;
   DIFile *file;
   DebugTypes types;
@@ -22,7 +23,7 @@ struct CheckedDispatch {
   std::map<unsigned,FunctionType *> physicalTypes;
   std::map<std::string,Function *> references;
   std::map<std::string,unsigned> referencePrototypes;
-  explicit CheckedDispatch(Module &native,ImageTypes &source):native(native),source(source),
+  explicit CheckedDispatch(Module &native,ImageTypes &source,bool checkedStatus=false):native(native),source(source),checkedStatus(checkedStatus),
       debug(native),file(debug.createFile("checked_dispatch","compiler")),
       types(source,debug,file,true) {
     debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS checked dispatch",true,"",0);
@@ -68,7 +69,7 @@ struct CheckedDispatch {
       row["prototype"]=referencePrototypes.at(name);row["symbol"]=name;
       symbols.push_back(std::move(row));
     }
-    return json::Object{{"dispatch",std::move(calls)},{"references",std::move(symbols)}};
+    return json::Object{{"dispatch",std::move(calls)},{"references",std::move(symbols)},{"checked_status",checkedStatus}};
   }
   Function *reference(Function &symbol,unsigned prototype) {
     if(symbol.getCallingConv()!=CallingConv::C || !supported(symbol.getFunctionType(),prototype,false))return nullptr;
@@ -113,11 +114,11 @@ struct CheckedDispatch {
   bool supported(FunctionType *physical,unsigned prototype,bool dispatch=true) {
     auto *p=source.image.type(prototype);
     if(!p || !btf_is_func_proto(p) || physical->isVarArg() ||
-       physical->getNumParams()!=btf_vlen(p) || (dispatch && !CheckedDispatchABI(physical).valid) ||
+       physical->getNumParams()!=btf_vlen(p) || (dispatch && !CheckedDispatchABI(physical,checkedStatus).valid) ||
        (!physical->getReturnType()->isVoidTy() && !registerType(physical->getReturnType())))return false;
     for(auto *type:physical->params())if(!registerType(type))return false;
     for(unsigned i=0;i<btf_vlen(p);++i)if(!btf_params(p)[i].type)return false;
-    if(dispatch && CheckedDispatchABI(physical).packed)for(unsigned i=0;i<btf_vlen(p);++i)
+    if(dispatch && CheckedDispatchABI(physical,checkedStatus).packed)for(unsigned i=0;i<btf_vlen(p);++i)
       if(physical->getParamType(i)->isIntegerTy() &&
          StringRef(btf__name_by_offset(source.image.data,btf_params(p)[i].name_off)).contains("__"))return false;
     auto abi=[&](Type *type,unsigned id) {
@@ -208,12 +209,12 @@ struct CheckedDispatch {
       if(physicalTypes.at(prototype)!=physical)return nullptr;
       return found->second;
     }
-    CheckedDispatchABI abi(physical);
+    CheckedDispatchABI abi(physical,checkedStatus);
     types.supported=true;
     auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
     if(!types.supported || !signature)return nullptr;
     auto &c=native.getContext();auto *word=Type::getInt64Ty(c);
-    std::string stem="__ebpfos_checked_p"+std::to_string(prototype);
+    std::string stem=(checkedStatus ? "__ebpfos_checked_status_p" : "__ebpfos_checked_p")+std::to_string(prototype);
     if(native.getNamedValue(stem) || native.getNamedValue(stem+"_type"))
       report_fatal_error("checked dispatch symbol collision");
     auto describe=[&](Function *f,DISubroutineType *type) {
@@ -247,7 +248,7 @@ struct CheckedDispatch {
       *invalid=BasicBlock::Create(c,"invalid",f);
     IRBuilder<> b(start);b.SetCurrentDebugLocation(DILocation::get(c,1,0,scope));
     auto guard=native.getOrInsertFunction("ebpfos_checked_function",Type::getInt1Ty(c),word,word);
-    Value *target=nullptr;SmallVector<Value *> actuals(physical->getNumParams(),nullptr);
+    Value *target=nullptr,*statusWord=nullptr;SmallVector<Value *> actuals(physical->getNumParams(),nullptr);
     if(abi.packed) {
       auto *packet=f->getArg(abi.pointers.size());auto *size=f->getArg(abi.pointers.size()+1);
       auto *read=BasicBlock::Create(c,"packet",f);
@@ -259,6 +260,7 @@ struct CheckedDispatch {
         actuals[abi.scalars[i]]=b.CreateTruncOrBitCast(bits,physical->getParamType(abi.scalars[i]));
       }
       target=b.CreateAlignedLoad(word,b.CreateConstGEP1_64(word,packet,abi.scalars.size()),Align(1));
+      if(abi.status)statusWord=b.CreateConstGEP1_64(word,packet,abi.scalars.size()+1);
     } else {
       target=f->getArg(f->arg_size()-1);target->setName("target");
       for(unsigned i=0;i<physical->getNumParams();++i)actuals[i]=f->getArg(i);
@@ -270,8 +272,15 @@ struct CheckedDispatch {
     SmallVector<AttributeSet> callAttributes;
     for(unsigned i=0;i<physical->getNumParams();++i)callAttributes.push_back(witness->getAttributes().getParamAttrs(i));
     call->setAttributes(AttributeList::get(c,AttributeSet(),witness->getAttributes().getRetAttrs(),callAttributes));
+    // The caller initializes status to failure. Only a completed, checked
+    // invocation publishes success. Invalid lengths never access the packet.
+    if(abi.status)b.CreateAlignedStore(b.getInt64(0),statusWord,Align(1));
     if(physical->getReturnType()->isVoidTy())b.CreateRetVoid();else b.CreateRet(call);
-    b.SetInsertPoint(invalid);b.CreateCall(Intrinsic::getDeclaration(&native,Intrinsic::trap));b.CreateUnreachable();
+    b.SetInsertPoint(invalid);
+    if(abi.status) {
+      if(physical->getReturnType()->isVoidTy())b.CreateRetVoid();
+      else b.CreateRet(Constant::getNullValue(physical->getReturnType()));
+    } else {b.CreateCall(Intrinsic::getDeclaration(&native,Intrinsic::trap));b.CreateUnreachable();}
     // Parameter names and exact source types reach native FUNC BTF. This also
     // retains __sz/__nullable and other existing kfunc argument annotations.
     auto *p=source.image.type(prototype);
@@ -294,8 +303,13 @@ struct CheckedDispatch {
   // Call only after the native image has registered this exact typed entry.
   // No declaration is silently accepted as registration, and source argument
   // values, ABI extensions, evaluation order and volatile loads stay intact.
-  static CallInst *replace(CallInst &old,Function &registered) {
-    auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical);
+  static CallInst *replace(CallInst &old,Function &registered,Function *abort=nullptr) {
+    bool status=registered.getName().starts_with("__ebpfos_checked_status_p");
+    auto *physical=old.getFunctionType();CheckedDispatchABI layout(physical,status);
+    if(status && (!abort || !abort->isDeclaration() || abort->getSection()!=".ksyms" ||
+       abort->getName()!="bpf_throw" || abort->getCallingConv()!=CallingConv::C || abort->getAddressSpace() ||
+       abort->getFunctionType()!=FunctionType::get(
+         Type::getVoidTy(old.getContext()),{Type::getInt64Ty(old.getContext())},false)))return nullptr;
     if(!registered.isDeclaration() || registered.getSection()!=".ksyms" ||
        old.getCallingConv()!=CallingConv::C || old.hasOperandBundles() || old.isMustTailCall() ||
        old.getCalledOperand()->getType()->getPointerAddressSpace() ||
@@ -304,16 +318,20 @@ struct CheckedDispatch {
       for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
                     Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
         if(old.paramHasAttr(i,kind))return nullptr;
-    IRBuilder<> b(&old);SmallVector<Value *> args;
+    IRBuilder<> b(&old);SmallVector<Value *> args;Value *statusPointer=nullptr;
     auto *target=b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference");
     if(layout.packed) {
       IRBuilder<> entry(&*old.getFunction()->getEntryBlock().getFirstInsertionPt());
-      auto *array=ArrayType::get(b.getInt64Ty(),layout.scalars.size()+1);
+      auto *array=ArrayType::get(b.getInt64Ty(),layout.scalars.size()+1+unsigned(layout.status));
       auto *packet=entry.CreateAlloca(array,nullptr,"dispatch.scalars");packet->setAlignment(Align(8));
       for(unsigned i=0;i<layout.scalars.size();++i)
         b.CreateStore(b.CreateZExtOrTrunc(old.getArgOperand(layout.scalars[i]),b.getInt64Ty()),
           b.CreateConstGEP2_64(array,packet,0,i));
       b.CreateStore(target,b.CreateConstGEP2_64(array,packet,0,layout.scalars.size()));
+      if(layout.status) {
+        statusPointer=b.CreateConstGEP2_64(array,packet,0,layout.scalars.size()+1);
+        b.CreateStore(b.getInt64(1),statusPointer);
+      }
       for(unsigned i:layout.pointers)args.push_back(old.getArgOperand(i));
       args.push_back(packet);args.push_back(b.getInt32(layout.bytes()));
     } else {args.append(old.arg_begin(),old.arg_end());args.push_back(target);}
@@ -329,12 +347,26 @@ struct CheckedDispatch {
       for(unsigned i=0;i<old.arg_size();++i)attributes.push_back(abi(old.getAttributes().getParamAttrs(i)));
       attributes.push_back(AttributeSet());
     }
-    // Callee memory/control effects must include the guard and trap. Source
+    // Callee memory/control effects include the guard and exceptional exit. Source
     // readnone/readonly/nounwind/willreturn promises cannot be copied to it.
     call->setAttributes(AttributeList::get(old.getContext(),AttributeSet(),abi(old.getAttributes().getRetAttrs()),attributes));
     SmallVector<AttributeSet> formals;
     for(unsigned i=0;i<registered.arg_size();++i)formals.push_back(abi(registered.getAttributes().getParamAttrs(i)));
     registered.setAttributes(AttributeList::get(old.getContext(),AttributeSet(),abi(registered.getAttributes().getRetAttrs()),formals));
+    if(layout.status) {
+      // The verifier sees the exceptional exit in BPF, including all live
+      // references and locks. It may reject that path; do not conceal it in
+      // a native trap or call bpf_throw from an unchecked native stack frame.
+      auto *owner=old.getFunction();owner->setMemoryEffects(MemoryEffects::unknown());
+      for(auto attr:{Attribute::WillReturn,Attribute::NoUnwind,Attribute::NoFree,Attribute::NoSync})owner->removeFnAttr(attr);
+      auto *next=old.getParent()->splitBasicBlock(old.getIterator(),"dispatch.continue");
+      auto *previous=call->getParent();previous->getTerminator()->eraseFromParent();
+      auto *failure=BasicBlock::Create(old.getContext(),"dispatch.failure",old.getFunction(),next);
+      b.SetInsertPoint(previous);
+      auto *status=b.CreateLoad(b.getInt64Ty(),statusPointer,"dispatch.status");
+      b.CreateCondBr(b.CreateICmpEQ(status,b.getInt64(0)),next,failure);
+      b.SetInsertPoint(failure);b.CreateCall(abort,{b.getInt64(uint64_t(-91))});b.CreateUnreachable();
+    }
     old.replaceAllUsesWith(call);old.eraseFromParent();return call;
   }
 };

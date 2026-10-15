@@ -17,7 +17,10 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--linear-source', type=Path, required=True)
+    parser.add_argument('--status-object', type=Path)
+    parser.add_argument('--status-definitions', type=Path)
     args = parser.parse_args()
+    assert bool(args.status_object) == bool(args.status_definitions)
     here = Path(__file__).resolve().parent
     root = here.parents[2]
     fixture = root/'experiments/proto/btf-checked-file-dispatch'
@@ -50,14 +53,27 @@ def main():
     for name, source in sources.items():
         shutil.copyfile(source, module/name)
         packed(out/(name+'.gz'), source.read_bytes())
-    (module/'Makefile').write_text('obj-m += probe.o\n')
+    if args.status_object:
+        shutil.copyfile(args.status_object, module/'dispatch_entries.o')
+        shutil.copyfile(args.status_definitions, module/'status-entries.def')
+        shutil.copyfile(str(args.status_definitions)+'.h', module/'status-entries.h')
+        (module/'Makefile').write_text('obj-m += status_probe.o\nstatus_probe-y := probe.o dispatch_entries.o\nccflags-y += -DPROTO_CHECKED_STATUS\n')
+    else:
+        (module/'Makefile').write_text('obj-m += probe.o\n')
     command('module-build', ['make', '-C', root/'kernel', 'O='+str(native), 'M='+str(module), 'modules', '-j2'])
+    if args.status_object: shutil.copyfile(module/'status_probe.ko', module/'probe.ko')
     packed(out/'probe.ko.gz', (module/'probe.ko').read_bytes())
     command('caller-build', ['clang-18', '-target', 'bpf', '-O2', '-g', '-I', root/'kernel/tools/lib',
                             '-I', root/'kernel/tools/include/uapi', '-I', '/usr/include/x86_64-linux-gnu',
+                            *(['-DPROTO_CHECKED_STATUS', '-I', module] if args.status_object else []),
                             '-c', fixture/'caller.bpf.c', '-o', work/'caller.o'])
+    if args.status_object:
+        command('unreleased-caller-build', ['clang-18', '-target', 'bpf', '-O2', '-g',
+            '-I', root/'kernel/tools/lib', '-I', root/'kernel/tools/include/uapi',
+            '-I', '/usr/include/x86_64-linux-gnu', '-DPROTO_CHECKED_STATUS',
+            '-DPROTO_UNRELEASED_ON_FAILURE', '-I', module, '-c', fixture/'caller.bpf.c', '-o', work/'unreleased.o'])
     command('control-build', ['clang++-18', '-O2', '-static', '-I', root/'kernel/tools/lib',
-                             '-I', root/'kernel/tools/include', fixture/'control.cpp',
+                             '-I', root/'kernel/tools/include', *(['-DPROTO_CHECKED_STATUS'] if args.status_object else []), fixture/'control.cpp',
                              '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
                              '-lelf', '-lz', '-lzstd', '-o', work/'control'])
     for name in ('caller.bpf.c', 'control.cpp'):
@@ -65,7 +81,7 @@ def main():
     image = native/'arch/x86/boot/bzImage'
     packed(out/'context.json.gz', json.dumps(dict(image=str(image),
         image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),
-        scope='existing three ramfs callbacks; one module/caller/control across separate native/linear/indexed KVM',
+        scope=('existing three ramfs callbacks; product status entries through typed C test frontends; separate native/checked/unreleased KVM' if args.status_object else 'existing three ramfs callbacks; separate native/linear/indexed KVM'),
         native_effects='historical image; explicit three-function ordinary C-ABI catalog; no declared-native effects set',
         compiler=subprocess.check_output(['clang-18', '--version'], text=True).splitlines()[0])).encode())
     transport = root/'experiments/proto/percpu-gs-origin/run.py'
@@ -79,16 +95,19 @@ def main():
             ('core', 'core_kernel_text'), ('symbol_lookup', 'kallsyms_lookup'), ('lookup_name', 'kallsyms_lookup_name')]
     for key, symbol in keys:
         base.append(key+'_address=$(/bin/busybox awk \'$3=="'+symbol+'"{print "0x"$1}\' /proc/kallsyms)')
-    for label in ('native', 'linear', 'indexed'):
-        load = '/bin/busybox insmod /probe.ko indexed='+str(int(label == 'indexed'))+' '
+    for label in (('native', 'indexed', 'unreleased') if args.status_object else ('native', 'linear', 'indexed')):
+        load = '/bin/busybox insmod /probe.ko indexed='+str(int(label in ('indexed', 'unreleased')))+' '
         load += ' '.join(key+'_address="$'+key+'_address"' for key, _ in keys)+' > /output/module.log 2>&1'
         commands = base+[load, 'echo $? > /output/module.rc',
             '/control '+('native' if label == 'native' else 'compiled')+' > /output/cases.csv 2> /output/control.log',
             'echo $? > /output/control.rc']
-        guest.guest(out, work, image, {'control':work/'control', 'caller.o':work/'caller.o',
+        guest.guest(out, work, image, {'control':work/'control', 'caller.o':work/('unreleased.o' if label == 'unreleased' else 'caller.o'),
                     'probe.ko':module/'probe.ko'}, '\n'.join(commands), label)
         for name in ('module', 'control'):
-            assert gzip.decompress((out/label/(name+'.rc.gz')).read_bytes()).strip() == b'0', label+' '+name
+            expected = b'5' if label == 'unreleased' and name == 'control' else b'0'
+            assert gzip.decompress((out/label/(name+'.rc.gz')).read_bytes()).strip() == expected, label+' '+name
+        if label == 'unreleased':
+            assert b'Unreleased reference' in gzip.decompress((out/label/'verifier.log.gz').read_bytes())
         print(label+' KVM complete', flush=True)
 
 
