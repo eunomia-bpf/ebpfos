@@ -1,0 +1,17 @@
+path,bytes,allocated_bytes,action,sha256
+.build/p-native-binding-bulk-20261014/image/.tmp_vmlinux1,67797160,63889408,deleted pushed link intermediary,06c171ab52cde3fb0692fe246282a937de5cf8defc169aad33b0ae28a95a7ab2
+.build/p-native-binding-bulk-20261014/image/vmlinux.unstripped,71991464,69337088,deleted pushed link intermediary,f7d4f99a2c7ef4b1f11abe7d0551695e570638924d4f2f478decb542955df698
+.build/p-native-binding-bulk-20261014/image/vmlinux.o,120100880,120107008,deleted pushed link intermediary,1854b0e9a343ad5c3f22689999570fe0de81356b64abc2b42606be48809f9113
+.build/p-native-binding-bulk-20261014/live-inputs/image/vmlinux.o,121035200,121040896,deleted pushed link intermediary,4ea793effed9ca36e9d25916a822f25194e1e57578a5eb721a4ca33c79f30489
+.build/p-native-binding-bulk-20261014/native-data/image/vmlinux.o,122814120,122818560,deleted pushed link intermediary,6a51b54af70e9a52b8d8abfd037e0d835f3599d63d3413c6ed441c7693e329b7
+.build/p-native-binding-bulk-20261014/scalar-loads/image/vmlinux.o,120574160,120582144,deleted pushed link intermediary,840dc6e107bdffe23cad19a4d236965045ac9c46a1de22cf867fd51c6aa6ec64
+.build/p-native-binding-bulk-20261014/checked-dispatch/ready/image/vmlinux.o,118218672,118222848,deleted pushed link intermediary,a590c8269c79e7809f99121efa95d58e39836b583321fb334cb10856ae4fd44a
+.build/p-native-binding-bulk-20261014/promoted-fields/image/vmlinux.o,122828232,122834944,deleted pushed link intermediary,2a2c450fd48bbce900058489a80159881e222ababaa1f01dca118dbbd1028a6e
+.build/p-native-binding-bulk-20261014/common-catalog/early-ready/.tmp_vmlinux1,67957952,65015808,deleted pushed link intermediary,343c6ae17a01477c19e6764d07c79edab874f86719d6d40d4549521e262abb68
+.build/p-native-binding-bulk-20261014/common-catalog/early-ready/vmlinux.unstripped,72152256,69513216,deleted pushed link intermediary,20ae2055f391944380fc762bc2550f9fc676993e39a6ac5dea0489dd198a3e8f
+.build/p-native-binding-bulk-20261014/record-packets/image/vmlinux.o,121570320,121577472,deleted pushed link intermediary,f430c9da6dcac6521b1cbe95909feb708d1b5e256061416927c26bccc6ef71be
+.build/p-native-binding-bulk-20261014/owned-frames/image/vmlinux.o,123869248,123875328,deleted pushed link intermediary,3e5990fc9c608e442a322c246edcac2556aab225f618bdcd80e9e3c7aab82bf8
+.build/p-native-binding-bulk-20261014/scheduler-forwarding/image/vmlinux.o,124104904,124112896,deleted pushed link intermediary,fa65c76570b8920ea3e0c571645f5a1ec76e8c28a3fced02935b60b089c5709e
+.build/p-native-binding-bulk-20261014/indexed-dispatch/ready/vmlinux.o,118230856,118235136,deleted pushed link intermediary,ae3857aab87ead5f50c706fd0c19c209b75a39add1f9bfc33c67b51b31b793eb
+.build/p-native-binding-bulk-20261014/multi-forwarding/image/vmlinux.o,124205496,124211200,deleted pushed link intermediary,c2fa533e096380d379819e6432aa1772e9fcc8b180a042dda9e7e163f5963f5a
+.build/p-native-binding-bulk-20261014/erased-pointers/image/vmlinux.o,122465776,122470400,deleted pushed link intermediary,10fd1bc1ac58cba4b864571327d1552c59ab075b7b972d2ba52e97ba04812cb1
