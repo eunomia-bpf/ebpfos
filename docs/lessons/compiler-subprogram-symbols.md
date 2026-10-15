@@ -239,3 +239,18 @@ semantics, and does not justify internalizing checked readers or public roots.
 ## Preserve the interface until its read ABI is formed, October15
 
 The [RT original-member step/CSVs](../../experiments/rt-component-runtime/native-entry/anon-member-analysis.md) makes a diagnostic copy private before the common read/argument ABI pass. LLVM removes its constant Boolean formal; the original interface description no longer matches, and a scalar dereference at88 rejects after192 processed instructions in run03. Keeping the copy visible through that pass retains its two-formal source description; the existing final context pass then makes it a static member with real ELF FUNC and BTF records. Both final left callers admit at6121/6132 under the unchanged1000000 budget, and a right unobserved direct member stays804. The private helper receives its actual caller context, not a guessed standalone pointer contract. No new pointer trust or source guard is added. Raw results/rt-busybox-anon-member-20261015-03/ and -04/ retain both stages; original source/authority tables stay exact, while the observation code intentionally changes the left executable. This is diagnostic staging, not a new WK admission.
+
+## Call-cost private helpers, 2026-10-15
+
+The [21-body call-cost study](../../experiments/proto/admitted-call-cost/README.md)
+repeats the linkage mismatch: private LLVM helpers without local debug scope
+receive independent global checking with a nullable frame. Attempt 07 admits 15
+forms and rejects 37 at frame access, including the budget error path. Emit
+`SPFlagLocalToUnit` for the actual private helpers; keep global frame entries'
+explicit NULL guards. Attempt 09 then admits all 52, followed by 156 timed loads
+and zero differential errors. This changes the stated checking boundary, not
+verifier semantics or limits. Raw `results/proto-admitted-call-cost-20261015-01/`
+retains both sets of objects/logs and the exact source recipes. The two guarded
+input objects still contain NULL checks, but their loaded JIT instructions
+match the plain forms except the return-jump displacement; this fixture does
+not establish a price for a surviving runtime NULL check.

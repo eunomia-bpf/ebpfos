@@ -1,0 +1,7 @@
+id,function,copy,object_has_inserted_frame_null_branch,jit_instructions_match_except_return_displacement,same_return_target,base_jit_bytes,plain_jit_bytes
+4,prandom_u32_state,0,1,1,1,172,172
+4,prandom_u32_state,1,1,1,1,172,172
+4,prandom_u32_state,2,1,1,1,172,172
+5,kstrtobool,0,1,1,1,229,229
+5,kstrtobool,1,1,1,1,229,229
+5,kstrtobool,2,1,1,1,229,229

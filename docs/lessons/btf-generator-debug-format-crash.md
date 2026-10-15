@@ -90,3 +90,17 @@ Give that base its ordinary signed/unsigned C spelling at the original width;
 the enumeration retains its own name, values and nominal identity. The actual
 scheduler entry object then encodes successfully. The failed object/streams,
 repaired DWARF/BTF and enum control remain in the report's raw archive.
+
+## Native diagnostic object descriptions, 2026-10-15
+
+The [call-cost study](../../experiments/proto/admitted-call-cost/README.md)
+records a module producer failure with mixed native LLVM/GCC debug input:
+KVM rejects `Trial.cell type_id=0` and module loading returns EINVAL before
+any program admission. Removing unnecessary debug information from the
+extracted native timing object, while retaining the module's C interface BTF,
+allows module validation and the later complete timing runs. The precise
+generator defect is not isolated; this is no evidence that ordinary typed
+entries can discard their descriptions. Original module/input objects, BTF
+rejection and final commands remain under
+`results/proto-admitted-call-cost-20261015-01/`; the failed setup supplies no
+function verdict or performance result. No verifier check or budget changes.

@@ -1,0 +1,15 @@
+attempt,outcome
+01-build,1 warning and 2 errors generated.
+02-build,make: *** [Makefile:248: __sub-make] Error 2
+03-build,completed; command or guest receipts retained
+04-build,completed; command or guest receipts retained
+05-admit,RuntimeError: 05-admit module=22
+06-build,completed; command or guest receipts retained
+07-admit,RuntimeError: 07-admit control=4
+08-build,completed; command or guest receipts retained
+09-admit,completed; command or guest receipts retained
+10-controller-affinity,completed; command or guest receipts retained
+11-native,completed; command or guest receipts retained
+12-compiled,completed; command or guest receipts retained
+13-encoded-gep-promises,completed; command or guest receipts retained
+14-report-jump-comparison,"Summary, not original stderr capture: an initial report asserted exact JIT-body byte equality and failed. The differing bytes are the last rel32 return-jump displacement. The repaired report checks all other bytes and resolves both jumps to the same target; no KVM rerun."
