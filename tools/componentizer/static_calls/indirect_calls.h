@@ -1392,8 +1392,11 @@ struct IndirectAnalysis {
     // Known callers constrain memory effects even after a function is
     // exported for BPF linking. They do not close its public value inputs
     // or supply a missing native parameter contract.
+    bool described=llvm::any_of(a.effectSourceViews[argument],[&](auto &view) {
+      return !view.offset && spanViewApplies(view,use);
+    });
     if(!a.closedInputs(argument->getParent()) &&
-       (!native || (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native))))return false;
+       !described && (!native || (!btf_is_struct(native) && !btf_is_union(native) && !btf_is_array(native))))return false;
     if(spanArguments.size()>=24 || !spanArguments.insert(argument).second)return false;
     bool valid=true;
     for(auto *call:a.effectCallers[argument->getParent()]) {

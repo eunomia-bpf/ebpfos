@@ -141,3 +141,16 @@ runs in that failed diagnostic. Later scoped admission and 1,464 separate-native
 comparisons belong to the prototype, not to this metadata selection repair.
 A matching name alone supplies neither a complete layout nor pointer authority;
 forward declarations must remain distinct from available complete descriptions.
+
+The [October 15 retained-formal repair/CSV](../../experiments/sc-static-calls/FORMAL-STORAGE-20261015.md)
+recurs at that same second-DIBuilder boundary: LLVM rejected the new control's
+subprogram definition without a compile unit. Giving that builder its own unit
+repairs metadata verification; no production body or verifier rule changed for
+this test repair. The baseline then fails the intended retained-formal positive,
+while the candidate passes44 parent controls and the full object suite. Native
+optimization can remove a function's BTF prototype while its reduced physical
+argument still has a whole source record declaration. Retain all matching storage
+alternatives and all known inputs for effects, without recovering pointer identity
+or the missing callable ABI. The464-function check removes18 unknown stores in
+two bodies; admission and execution remain pending. Failed metadata and corrected
+checks remain in `results/sc-formal-span-domains-20261015/evidence.tar.gz`.

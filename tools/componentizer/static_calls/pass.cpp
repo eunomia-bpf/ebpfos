@@ -1334,17 +1334,39 @@ struct Analysis {
     // Validate against native source anchors before installing any views.
     // A preceding debug cast must not suppress a later conflicting cast by
     // supplying the nominal type used to validate that later description.
-    decltype(sourceViews) pending,effectPending;
+    decltype(sourceViews) pending,effectPending,formalPending;
     std::vector<SourceView> deferredContainers;
     std::map<unsigned,SmallVector<unsigned,2>> effectAlternatives;
     for(auto &f:m)for(auto &instruction:instructions(f)) {
       auto *description=dyn_cast<DbgValueInst>(&instruction);
       if(!description || description->getNumVariableLocationOps()!=1)continue;
-      if(description->getVariable()->getArg() &&
+      bool formalDescription=description->getVariable()->getArg() &&
          (!description->getDebugLoc() || !description->getDebugLoc()->getInlinedAt() ||
-          description->getVariable()->getScope()->getSubprogram()==f.getSubprogram()))continue;
+          description->getVariable()->getScope()->getSubprogram()==f.getSubprogram());
       auto *value=description->getValue();
       if(!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0)continue;
+      if(formalDescription) {
+        // A complete retained declaration still describes this physical
+        // pointer after native optimization removes the FUNC or reduces its
+        // signature. Keep every storage alternative, without recovering a
+        // source parameter index or pointer identity. Callback readers must
+        // still retain every field's producer and prototype obligations.
+        auto *argument=dyn_cast<Argument>(value);
+        if(!argument || argument->getParent()!=&f || description->getExpression()->getNumElements() ||
+           description->getVariable()->getScope()->getSubprogram()!=f.getSubprogram() ||
+           objectType(argument))continue;
+        unsigned parent=types.enclosingRecord(description->getVariable()->getType());
+        if(!parent)continue;
+        for(unsigned candidate:types.image.find(BTF_KIND_STRUCT,types.image.name(parent))) {
+          std::set<std::pair<unsigned,unsigned>> seen;
+          if(!types.sameStorage(parent,candidate,seen))continue;
+          auto &views=formalPending[argument];
+          auto view=llvm::find_if(views,[&](auto &view){return !view.offset && view.record==candidate;});
+          if(view==views.end())views.push_back({argument,0,candidate,{description}});
+          else view->definitions.push_back(description);
+        }
+        continue;
+      }
       SmallVector<uint64_t,8> operations(description->getExpression()->getElements());
       if(!operations.empty() && operations.back()==dwarf::DW_OP_stack_value)operations.pop_back();
       auto *expression=DIExpression::get(m.getContext(),operations);int64_t adjustment=0;
@@ -1435,6 +1457,13 @@ struct Analysis {
           if(!llvm::is_contained(view->definitions,definition))view->definitions.push_back(definition);
       }
     }
+    // A native child is not its allocation's extent. Do not introduce a
+    // redundant child bound over an existing source container. Existing
+    // declaration combinations keep their original all-view proof; this
+    // recovers only an otherwise absent storage description.
+    for(auto &[argument,views]:formalPending)
+      if(pending[argument].empty() && effectPending[argument].empty())
+        effectPending[argument]=std::move(views);
     sourceViews=std::move(pending);
     effectSourceViews=std::move(effectPending);
     indexIdentityEffects();

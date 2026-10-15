@@ -160,6 +160,65 @@ int main(int argc,char **argv) {
   if(!installed.nonCodeSpan(parentAddress,8,0,write) || installed.nonCodeSpan(parentAddress,24,0,write))return 1;
   checks+=3;
   source.objectAssumptions.erase(root);source.bindingRecords.erase(duplicateChild);
+  // Native optimization may eliminate the original FUNC/prototype while
+  // retaining a whole source formal at a reduced physical argument index.
+  // Its complete record can describe effects without recovering that ABI.
+  auto *formalOwner=Function::Create(FunctionType::get(build.getVoidTy(),
+      {build.getPtrTy(),build.getInt64Ty()},false),GlobalValue::ExternalLinkage,"formal_effect_controls",module);
+  build.SetInsertPoint(BasicBlock::Create(context,"entry",formalOwner));
+  auto *formalAddress=build.CreateGEP(build.getInt8Ty(),formalOwner->getArg(0),build.getInt64(8));
+  auto *formalWrite=build.CreateStore(build.getInt64(0),formalAddress);
+  auto *formalReturn=build.CreateRetVoid();
+  DIBuilder formalDebug(module);
+  formalDebug.createCompileUnit(dwarf::DW_LANG_C,fileInfo,"formal controls",true,"",0);
+  auto *formalSignature=formalDebug.createSubroutineType(formalDebug.getOrCreateTypeArray(
+      {nullptr,debugWord,formalDebug.createPointerType(debugParent,64),debugWord}));
+  auto *formalScope=formalDebug.createFunction(fileInfo,"formal_effect_controls","formal_effect_controls",fileInfo,1,
+      formalSignature,1,DINode::FlagZero,DISubprogram::SPFlagDefinition);
+  formalOwner->setSubprogram(formalScope);
+  auto *formalVariable=formalDebug.createParameterVariable(formalScope,"object",2,fileInfo,1,
+      formalDebug.createPointerType(debugParent,64));
+  auto *formalDescription=cast<DbgValueInst>(formalDebug.insertDbgValueIntrinsic(formalOwner->getArg(0),formalVariable,
+      DIExpression::get(context,{}),DILocation::get(context,1,0,formalScope),formalWrite));
+  formalDebug.finalize();
+  auto formalCheck=[&](StringRef label,bool expected,bool marked=false,bool nativeInput=false,bool unknownInput=false) {
+    Analysis recovered(module,argv[1],false);IndirectAnalysis memory(recovered);
+    if(recovered.prototype(formalOwner) || recovered.sourceParameter(formalOwner->getArg(0))!=-1 ||
+       recovered.objectType(formalOwner->getArg(0)) || recovered.addressField(formalAddress,0,formalWrite).first)return false;
+    if(marked)memory.erasedCodeFields.insert({unsigned(duplicateChild),0});
+    if(nativeInput || unknownInput) {
+      auto *input=Function::Create(FunctionType::get(build.getVoidTy(),{build.getPtrTy()},false),
+          GlobalValue::ExternalLinkage,"formal_input_controls",module);
+      build.SetInsertPoint(BasicBlock::Create(context,"entry",input));
+      auto *call=build.CreateCall(formalOwner,{input->getArg(0),build.getInt64(0)});build.CreateRetVoid();
+      recovered.indexSourceInputs(call,formalOwner);
+      if(nativeInput)recovered.objectAssumptions[input->getArg(0)]=overlay;
+      bool data=memory.nonCodeSpan(formalAddress,8,0,formalWrite);
+      if(data!=expected){errs()<<label<<": data="<<data<<" expected="<<expected<<"\n";return false;}
+      input->eraseFromParent();++checks;return true;
+    }
+    bool data=memory.nonCodeSpan(formalAddress,8,0,formalWrite);
+    if(data!=expected){errs()<<label<<": data="<<data<<" expected="<<expected<<"\n";return false;}
+    ++checks;return true;
+  };
+  if(!formalCheck("retained reduced formal",true) ||
+     !formalCheck("formal code transport",false,true) ||
+     !formalCheck("known callback input",false,false,true) ||
+     !formalCheck("unknown actual input",false,false,false,true))return 1;
+  formalDescription->replaceVariableLocationOp(0U,PoisonValue::get(build.getPtrTy()));
+  if(!formalCheck("erased formal",false))return 1;
+  formalDescription->replaceVariableLocationOp(0U,formalOwner->getArg(0));
+  formalDescription->setExpression(DIExpression::get(context,{dwarf::DW_OP_LLVM_fragment,0,32}));
+  if(!formalCheck("partial formal",false))return 1;
+  formalDescription->setExpression(DIExpression::get(context,{}));
+  formalDescription->moveBefore(formalReturn);
+  if(!formalCheck("late formal",false))return 1;
+  formalDescription->moveBefore(formalWrite);
+  {
+    Analysis recovered(module,argv[1],false);IndirectAnalysis memory(recovered);
+    if(memory.nonCodeSpan(formalAddress,9,0,formalWrite))return 1;
+    ++checks;
+  }
   if(verifyModule(module,&errs()))return 1;
   outs()<<checks<<" parent-span controls: pass ("<<(before ? "before" : "after")<<")\n";
 }
