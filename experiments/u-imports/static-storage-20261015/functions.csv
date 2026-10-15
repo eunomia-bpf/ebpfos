@@ -1,0 +1,13 @@
+id,function,before_storage_errors,after_storage_errors,advanced,admitted,lost,next_stop
+4108,trace_raw_output_sched_switch,1,1,0,0,0,still fails complete real-storage publication
+4320,__schedule,4,4,0,0,0,still fails complete real-storage publication
+4329,sched_show_task,1,1,0,0,0,still fails complete real-storage publication
+4415,preempt_model_str,1,0,1,0,0,field authority missing for func#1 type=68707 off=0 size=8 (U)
+4422,set_rq_online,2,2,0,0,0,still fails complete real-storage publication
+4423,set_rq_offline,2,2,0,0,0,still fails complete real-storage publication
+4431,in_sched_functions,4,4,0,0,0,still fails complete real-storage publication
+4562,cpu_in_idle,2,2,0,0,0,still fails complete real-storage publication
+4667,replenish_dl_entity,1,1,0,0,0,still fails complete real-storage publication
+4849,sched_clock_init_late,1,1,0,0,0,still fails complete real-storage publication
+4853,clear_sched_clock_stable,1,1,0,0,0,still fails complete real-storage publication
+4870,resched_latency_warn,1,0,1,0,0,___ratelimit: R1 must be referenced or trusted (V)

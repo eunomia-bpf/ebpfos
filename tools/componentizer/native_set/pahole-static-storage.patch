@@ -1,0 +1,69 @@
+--- a/btf_encoder.c
++++ b/btf_encoder.c
+@@ -2366,0 +2367,40 @@
++/* A nested static has a lexical name, while its addressable ELF symbol can
++ * contain the enclosing function and an LTO suffix. Select the real symbol by
++ * its native address, section and full DWARF extent, never by suffix stripping.
++ * Aliased allocations cannot be published through a name-based VAR binding.
++ */
++static const char *btf_encoder__static_storage_name(struct btf_encoder *encoder,
++                                                   size_t shndx, uint64_t addr,
++                                                   size_t size)
++{
++	uint32_t core_id, sym_sec_idx;
++	GElf_Sym sym;
++	const char *name = NULL;
++	GElf_Shdr area;
++	Elf_Scn *section = elf_getscn(encoder->cu->elf, shndx);
++
++	if (!section || !gelf_getshdr(section, &area) ||
++	    !(area.sh_flags & SHF_ALLOC) ||
++	    (area.sh_flags & (SHF_EXECINSTR | SHF_TLS)) ||
++	    !size || addr < area.sh_addr || addr - area.sh_addr > area.sh_size ||
++	    size > area.sh_size - (addr - area.sh_addr))
++		return NULL;
++
++	elf_symtab__for_each_symbol_index(encoder->symtab, core_id, sym, sym_sec_idx) {
++		if (sym_sec_idx != shndx || elf_sym__type(&sym) != STT_OBJECT ||
++		    !sym.st_size)
++			continue;
++		/* Refuse every overlapping allocation, including interior aliases. */
++		if (sym.st_value <= addr ? addr - sym.st_value >= sym.st_size :
++		    sym.st_value - addr >= size)
++			continue;
++		if (name || sym.st_value != addr ||
++		    GELF_ST_BIND(sym.st_info) != STB_LOCAL || sym.st_size != size)
++			return NULL;
++		name = elf_sym__name(&sym, encoder->symtab);
++		if (!name || !*name)
++			return NULL;
++	}
++	return name;
++}
++
+@@ -2388,0 +2429 @@
++		bool nested = !var->top_level;
+@@ -2410 +2451,8 @@
+-		if (!var->top_level || var->artificial || var->scope != VSCOPE_GLOBAL)
++		if (var->artificial || var->scope != VSCOPE_GLOBAL)
++			continue;
++		/* A leading address followed by dereferences/arithmetic denotes a
++		 * computed value, not an allocation of the declared source type.
++		 * Keep the existing top-level encoding unchanged in this extension.
++		 */
++		if (nested && (!(encoder->encode_vars & BTF_VAR_GLOBAL) ||
++		    var->location.exprlen != 1))
+@@ -2441,2 +2489,3 @@
+-		if (addr == 0 && !variable_in_sec(encoder, name, shndx))
+-			continue;
++		if (!nested && addr == 0 && !variable_in_sec(encoder, name, shndx))
++			continue;
++		/* Check the selected ELF name below for nested statics. */
+@@ -2474,0 +2524,7 @@
++		}
++
++		if (nested) {
++			name = btf_encoder__static_storage_name(encoder, shndx,
++				addr + encoder->secinfo[shndx].addr, size);
++			if (!name || !btf_name_valid(name))
++				continue;

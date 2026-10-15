@@ -1,0 +1,14 @@
+role,path,bytes,sha256
+before image,.build/u-storage-aliases-20261015/image/vmlinux,73811408,d506a4cc388885d7296f977c9d5f6531da8a0fadf8a2f37d6e06c8627a14e0ef
+before boot,.build/u-storage-aliases-20261015/image/arch/x86/boot/bzImage,3118080,e10c2363fe9dcbb5fb66afe37779d1dc79a7ad783ec789da8c50658bf885df08
+after image,.build/u-storage-aliases-20261015/statics/image/vmlinux,73811416,bca2a268513bd1b9afa948d58081f76beb393842d8880ac7eda5799db5124c98
+after boot,.build/u-storage-aliases-20261015/statics/image/arch/x86/boot/bzImage,3097600,bbe24214fd23cd75def3d48322a6fb9931bf2c5b8fda4999aa88213a537234ce
+unchanged native object,.build/u-storage-aliases-20261015/statics/image/vmlinux.o,124379976,24bec08e02b5a75a7ae42a0b011f3be19f7d0f202c2a54369b7bbe86183943db
+encoder before,.build/p-native-record-abi-20261014/toolchain/pahole-build/pahole,610008,664c244f3842975ab8e2958d41d18fbd23d7d38c3c60ad553430d31c2e99e7b6
+encoder after,.build/u-storage-aliases-20261015/statics/pahole-build/pahole,610040,c905d3119f0ba6c5e1607578da9095fd9a4bcfc1dacd5e74d1f846052d1ffac9
+encoder source before,.build/p-native-record-abi-20261014/toolchain/dwarves-1.31/btf_encoder.c,75481,dcc4393871f78999508e23c48ab054fa2438b37b371e1c8c1ea2d4fc7f682897
+encoder source after,.build/u-storage-aliases-20261015/statics/dwarves/btf_encoder.c,77641,3b64c2f720cc64235c9b813865afcdb2cf86876c5d0b9be3965b98c9765fc98c
+compiler storage plugin,.build/u-storage-aliases-20261015/statics/kernel-globals-final.so,291824,25b9281d4052cfe10752f0994c1a7f9bd806dfdee1745fa42221ea5f053d9bcb
+loader,.build/u-storage-aliases-20261015/statics/toolkit/loader,3614512,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+field tool,.build/u-storage-aliases-20261015/statics/toolkit/field-tool,2259024,1fc5f706e8bc933741e1e9e1130a22b229fc1ec7d660fcc931403fba7cb78378
+driver,.build/u-storage-aliases-20261015/statics/toolkit/driver,2162344,0b7068551d42be6abe42dd081192a867964b9b6330c7223cde33c112b6e0e93f

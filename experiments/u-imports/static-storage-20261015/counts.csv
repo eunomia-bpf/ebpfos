@@ -1,0 +1,2 @@
+group,functions,static_subgroup,errors_before,errors_after,advanced,admitted,lost,remaining_storage_functions,paired_controls,fresh_kvm_loads,kvm_boots,incremental_native_vars,host_representative_functions,host_allocation_controls
+remaining scheduler real-storage publication,12,5,21,19,2,0,0,10,3,8,2,293,10,2
