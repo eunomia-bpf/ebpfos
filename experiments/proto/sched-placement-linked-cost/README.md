@@ -54,3 +54,6 @@ This fixture adds no real scheduler entry or BusyBox activation claim.
 Historical controlled timings cover 99 names in this object; 22 lack such
 timings, including three functions that always trap. A whole-set runtime cost
 ranking remains incomplete.
+
+Finished raw output was retired after the measurement commit was pushed;
+[cleanup record](cleanup.md) retains the removed path and byte count.

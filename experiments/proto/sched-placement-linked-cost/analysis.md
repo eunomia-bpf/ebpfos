@@ -120,3 +120,6 @@ repeatedly scanned the complete MIR; one-pass indexing reuses the compressed
 output. Both receive zero execution credit. The complete-product recognizer
 accepts the real expression and refuses corrupt high/low expressions:
 [controls](controls.csv), [diagnostics](diagnostics.csv).
+
+Finished raw output was retired after the measurement commit was pushed;
+[cleanup record](cleanup.md) retains the removed path and byte count.

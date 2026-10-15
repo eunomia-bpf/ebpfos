@@ -80,3 +80,6 @@ targets include `__cond_resched_lock`, `balance_push_set`, the newly added
 timed-loop bodies, and accounting/init bodies still marked0 in coverage.
 RT's current workload observations can prioritize those fixtures, but cannot
 replace same-input native comparisons or a complete dynamic cost ranking.
+
+Finished raw output was retired after the measurement commit was pushed;
+[cleanup record](cleanup.md) retains the removed path and byte count.

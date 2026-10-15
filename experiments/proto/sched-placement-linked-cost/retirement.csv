@@ -1,0 +1,2 @@
+path,analysis_commit,allocated_bytes,logical_bytes,regular_files,active_readers,canonical_inputs_removed,owned_build_trees_remaining
+results/proto-sched-placement-linked-cost-20261015-01,7b9f86a80c25c1caed6b97414927efa88fa010d3,800514048,807924995,353,0,0,0
