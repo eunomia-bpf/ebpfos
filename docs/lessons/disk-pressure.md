@@ -465,7 +465,17 @@ The [scheduler CPU-query prototype](../../experiments/proto/sched-cpu-query-cost
 P’s [October15 retirement receipt](../../experiments/p-asm-files/pointer-record-abi-20261015-retirement.csv)
 removes4,041,428,992 allocated bytes from766 paths after resolving raw citations
 and linked CSVs at pushed commit0a925fa2c. Open files and WK image symlinks retain
-their inputs. P’s active ABI diagnostic child remains; compressing the already
+their inputs. P’s active ABI diagnostic child was retained then, and retired
+after its later analysis/CSVs were pushed in a09354ecc. Compressing the already
 compressed historical results again would not provide this space recovery.
+
+The [timed-entry repair/CSVs](../../experiments/p-asm-files/timed-entry-context-20261015.md)
+finds two generated metadata objects removed by P cleanup while RT's consumed
+thin archive still references them. Restoring their257,604 retained bytes
+repairs that input gap. The old initcall-order archive also names retired IR;
+reuse the retained source order and check every current selector instead of
+restoring a large IR tree. Open descriptors and symlinks alone missed these
+archive-member dependencies. The two metadata objects remain active inputs;
+the failed relinks are retained with the corrected build evidence.
 
 The [20:30Z urgent WK retirement/CSV](../history/wk-runs/wk-urgent-disk-retirement-20261015T2030Z.md) deletes 368 already-published paths/3.65GB directly, preserving only consumed comparison/source metadata from older scopes. Post-removal readback also finds that the scheduler’s historical bootstrap serial-log symlink points to an independently retired P result. The three metadata inputs actually read by the active controller remain available and all six batch/controller/collector processes are alive. The published registration analysis remains evidence for that completed boot; its retired raw serial payload is reported unavailable, not silently regenerated or claimed retained.

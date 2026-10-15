@@ -30,4 +30,16 @@ The [October 5 archive review](../history/data/lk-provider-availability-20261005
 
 ## Scheduler native-call context, October15
 
+P's [timed-entry context comparison/CSVs](../../experiments/p-asm-files/timed-entry-context-20261015.md)
+finds two stock `arch_bpf_timed_may_goto` calls after verification in RT's
+108-body graph. Its original bytecode helper list cannot describe these
+post-verification fixups. They use initialized slots in the current BPF frame,
+without a run-context frame. Recognizing this one stock internal target in
+the cold eligibility scan allows all105 ABI-compatible entries in one
+unpublished journal; other helpers, private-stack and ABI restrictions remain.
+The same object and59-row authority table independently verify on both images.
+The stock-loop family checks counter refresh and timed escape without removing
+either check. Cold readiness is not activation or source execution. Raw:
+`results/p-timed-entry-context-20261015/`.
+
 The [PX2 same-object native-context prototype/CSVs](../../experiments/proto/sched-native-context-subset/README.md) reuses RT's exact135-original ELF and image. Its previous sleepable syscall admission does not imply non-sleepable native replacement admission: the latter refuses ud2_terminal32777 before instruction analysis, with unchanged budgets. An explicitly selected88-original component loads at5,054 processed, every retained source bytecode extent unchanged. This is a smaller declared component, not a hidden error-path removal or a repair of the complete interface. Source globals remain their real typed Linux storage.85 cold ABI candidates become81 after discarded init sections are excluded; seven current stored-call cells do not establish81 published entries. No root/source execution or new timing is claimed. The complete L1 instruction context remains RT/P work.

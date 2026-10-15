@@ -1,0 +1,11 @@
+role,path,sha256,bytes
+native image,/workspaces/repository/.build/p-native-binding-bulk-20261014/timed-context/image-02/arch/x86/boot/bzImage,4879593d883f7e11e2327e880774718405c65d583d0aa55c31f59b6aafc2d037,3372032
+native ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/timed-context/image-02/vmlinux,bcdbb14db4c1ae7d43182ca8e339e3c6a1b51275bd90ed45ad18ca476332b293,72183120
+ready component,/workspaces/repository/.build/p-native-binding-bulk-20261014/timed-context/ready/component.o,71d641b7151e7494e7434d6d6fd9330fc004ad57d71fbc9c0278803e6bde6c62,8257736
+write authority,/workspaces/repository/.build/p-native-binding-bulk-20261014/timed-context/ready/fields.tsv,86a6cb5a327738fc2489935d63ce9b620b4a3272714f93f9807a909d52e76fa8,1841
+ready entry table,/workspaces/repository/.build/p-native-binding-bulk-20261014/timed-context/ready/entry-sites.json,69e8fe723b9ae3a6a5a3d128f216f7b9c515f2890add9d483e13bf1acb2afe1f,21579
+controller,/tmp/p-timed-entry-context-20261015/controller,bd3d30eb1d4b8c724b5790c70fd11e5ef79d716f9518723a2faa390169652327,6885744
+controller source,/workspaces/repository/experiments/rt-live/native_switch.cpp,727925705cdd7907d148f0891c0d38be3bf0f4b606d3ac53a8840e3dff115fcf,17596
+stock loop BPF,/tmp/p-timed-entry-context-20261015/loop.o,3debb09e29e7ed804f2982e866c6a0909496f64ae8efdea65befb2efb1146d5f,5744
+stock loop driver,/tmp/p-timed-entry-context-20261015/loop,efb818a25161dc619131b11acef73a9f28628c730abefb28307cf67a4650114f,5217248
+kernel entry source,/tmp/p-timed-entry-context-20261015/function_entries.c,2586ff8fadfabf11a9866d0ad6b1cc2a5ef923be85870b6618371c0a34cf073b,14409

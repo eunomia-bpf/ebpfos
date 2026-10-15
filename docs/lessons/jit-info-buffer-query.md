@@ -34,6 +34,14 @@ The separate October 5 [PELT slot control](../history/data/i-entry-bridge-202610
 
 ## Root cause
 
+The [October15 stock timed-loop family/CSVs](../../experiments/p-asm-files/timed-entry-context-20261015.md)
+repeats this mistake when requesting translated instructions after JIT
+readback. The first program admits, but the reused info response makes the
+next query fail before any family case runs. A fresh translated-only request
+fixes the diagnostic; preserve that failed attempt separately from the
+subsequent complete return/store comparisons. Raw:
+`results/p-timed-entry-context-20261015/`.
+
 The size result was reused as a data request without separating observed sizes from owned buffer capacities. Depending on the consumer, translated-byte lengths or map/tag array counts remained active while their pointers were absent. [September wrapper](https://github.com/eunomia-bpf/ebpfos/commit/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b), [October map-only recurrence](https://github.com/eunomia-bpf/ebpfos/commit/f5ed34d4).
 
 ## Options and trade-offs

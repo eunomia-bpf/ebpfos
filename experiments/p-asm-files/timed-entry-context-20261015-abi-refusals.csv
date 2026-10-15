@@ -1,0 +1,4 @@
+function,status,changed
+get_avenrun,emitted_native_contract_argument_0,False
+min_vruntime_cb_rotate,emitted_native_contract_argument_0,False
+splice_balance_callbacks,emitted_native_contract_result,False

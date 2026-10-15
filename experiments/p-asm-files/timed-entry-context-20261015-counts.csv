@@ -1,0 +1,8 @@
+check,arm,count,failures,scope
+complete native/BPF return and context comparisons,old,33,0,all 38 context words; counter refresh and timed escape
+complete native/BPF return and context comparisons,new,33,0,all 38 context words; counter refresh and timed escape
+native prototype graphs and function tags,old/new,5895,0,complete registry
+cold candidates newly prepared together,new108,105,0,one unpublished journal; invalid-function refusal retained
+prior active bindings retained as cold candidates,new108,103,0,readiness only; no activation
+new cold-ready timed-loop bodies,new108,2,0,"dl_clear_root_domain,rto_next_cpu"
+emitted ABI refusals,old/new,3,0,refusals preserved before publication

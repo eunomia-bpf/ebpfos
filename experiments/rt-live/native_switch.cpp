@@ -112,7 +112,7 @@ static int workload(unsigned rounds,std::ofstream &output){
   timespec value{};int rc=sched_rr_get_interval(0,&value);output<<i<<','<<rc<<','<<value.tv_sec<<','<<value.tv_nsec<<'\n';failures+=rc!=0;usleep(1000);}return failures;
 }
 int main(int argc,char **argv){
- if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure");
+ if(argc!=7)return 2;bool native=!strcmp(argv[6],"native"),inject_failure=!strcmp(argv[6],"failure"),prepare_only=!strcmp(argv[6],"prepare");
  auto input=llvm::MemoryBuffer::getFile(argv[3]);if(!input)return 3;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed)return 3;
  auto *root=parsed->getAsObject();auto *cells=root?root->getArray("entries"):nullptr;if(!cells||cells->empty()||cells->size()>RT_ENTRY_CAPACITY)return 3;
  std::vector<std::string> names;for(auto &row:*cells){auto *o=row.getAsObject();if(!o||!o->getString("function"))return 3;names.push_back(o->getString("function")->str());}
@@ -128,7 +128,13 @@ int main(int argc,char **argv){
   exports(first,"1",exported);exports(second,"2",exported);exported.close();
   manager=open(argv[4],nullptr,nullptr,"manager");if(manager.fd<0)return 6;
   r.first=first.fd;r.second=second.fd;
-  for(unsigned i=0;i<cells->size();++i){auto *row=(*cells)[i].getAsObject();r.entries[i].native_function=*row->getInteger("native_btf_id");r.entries[i].compiled_function=btf__find_by_name_kind(bpf_object__btf(first.object),names[i].c_str(),BTF_KIND_FUNC);}
+  btf *running_types=prepare_only?btf__parse("/sys/kernel/btf/vmlinux",nullptr):nullptr;
+  if(prepare_only&&libbpf_get_error(running_types))return 6;
+  for(unsigned i=0;i<cells->size();++i){auto *row=(*cells)[i].getAsObject();
+   int id=prepare_only?btf__find_by_name_kind(running_types,names[i].c_str(),BTF_KIND_FUNC):*row->getInteger("native_btf_id");
+   if(id<=0){btf__free(running_types);return 6;}
+   r.entries[i].native_function=id;r.entries[i].compiled_function=btf__find_by_name_kind(bpf_object__btf(first.object),names[i].c_str(),BTF_KIND_FUNC);}
+  btf__free(running_types);
   // Failed preparation must leave the entire original set untouched.
   auto last=r.count-1;auto saved=r.entries[last].compiled_function;r.entries[last].compiled_function=0;
   int bad=request(manager,r,journal,"invalid-function");if(bad>=0||r.state!=-1||r.descriptor>=0)return 7;r.entries[last].compiled_function=saved;
@@ -143,6 +149,14 @@ int main(int argc,char **argv){
    if(accepted.empty())return 8;r=original;r.operation=0;r.count=accepted.size();
    std::copy(accepted.begin(),accepted.end(),r.entries);names=std::move(acceptedNames);
    if(request(manager,r,journal,"open-compatible-set"))return 8;
+  }
+  if(prepare_only){
+   /* Check the ordinary journal and ABI/context contracts without publishing
+    * any entry, attaching observers or executing a source replacement. */
+   if(r.state!=0)return 8;
+   r.operation=3;int rc=request(manager,r,journal,"close-prepared-set");
+   bpf_object__close(manager.object);bpf_object__close(second.object);bpf_object__close(first.object);
+   ebpfos_field_authority_close(f.authority);return rc?8:0;
   }
  }
  int samples=-1;unsigned observed=0;
