@@ -208,6 +208,7 @@ def owner(cause, candidates):
     if cause == 'native-boundary: source ABI differs from matching-image FUNC_PROTO': return 'P'
     if category in {'no_diagnostic_store', 'field_authority'}: return 'U'
     if category == 'koperation_registration': return 'U'
+    if category == 'instruction' and 'last insn is not an exit or jmp' in cause: return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','memory_alignment','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'

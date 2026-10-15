@@ -4,6 +4,7 @@
 #include "register_results.h"
 #include "callsite_contracts.h"
 #include "memory_call_contracts.h"
+#include "unreachable_exits.h"
 #include "../idioms/pointer_predicates.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -23,6 +24,9 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
     bool changed = component_link::finalizeSubprograms(module);
     component_link::checkMemoryCallContracts(module);
     changed |= ebpfos::lowerPointerPredicates(module) != 0;
+    unsigned exits=component_link::materializeUnreachableExits(module);
+    if(exits)llvm::errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
+    changed |= exits!=0;
     return changed
       ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
   }

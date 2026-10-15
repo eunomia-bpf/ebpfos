@@ -8,6 +8,19 @@ The 2026-10-05 [f1c022ab step-scope record](https://github.com/eunomia-bpf/ebpfo
 
 The later [native-result record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/KOPERATION-RESULT-TYPES.md) corrected a separate audit lookup that read pre-sort BTF-ID label positions rather than actual ID/flag pairs. That [coordinate error](instruction-coordinate-domains.md) changed no admission or execution count. It reinforces the need to inspect the real no-return registration; it is not evidence that the failed source-return rewrite was necessary.
 
+The [October 15 recurrence and CSVs](../../experiments/u-imports/unreachable-exits-20261015/analysis.md)
+finds the complementary case: two source-no-return Linux exits have ordinary
+native registration flags 64. Their actual pre-body rejection is `last insn
+is not an exit or jmp`, followed by zero processed instructions. An initial
+broader candidate was withheld after consulting this lesson. The final late
+IR rule protects actual or unresolved terminals and their callers. Reading
+the sorted ELF ID/flag pairs confirms both flags 64 and the existing terminal
+flag 131072. The protected rule produces byte-identical objects to the two
+scoped KVM candidates: one new admission, one later nullable-pointer failure,
+no losses. Twenty-five compiler controls include true terminals and missing
+registrations. The old blanket trial remains rejected; this result supplies
+no permission to append a successor to a valid verifier terminal.
+
 ## Root cause
 
 The step-scope report identifies valid no-return registration and unreachable instructions introduced by the attempted return. Inference: an audit expectation of a syntactic exit was substituted for the actual call's control-flow semantics.
@@ -19,6 +32,11 @@ Appending a return is small but creates an impossible successor and changes the 
 ## Decision and rule location
 
 The source-return trial was removed; valid no-return calls stayed terminal. [AGENTS.md Safety invariant](../../AGENTS.md) prohibits hiding bytecode structure, and [Design Verification](../design.md) retains stock semantics. The observed wrong turn was resolved; complete trap/fault compilation remains **open**.
+
+The current restricted compiler rule lives in
+[source-unreachable exits](../idioms/unreachable-exits.md). It distinguishes
+undefined source continuation from real verifier termination; the two must
+not share an unconditional return rewrite.
 
 ## Notice it early
 

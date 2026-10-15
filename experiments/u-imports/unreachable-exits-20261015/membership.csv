@@ -1,0 +1,3 @@
+id,function,before,after,new_admission,lost,new_full_load,materialized_exits,source_operations_preserved,authority_unchanged,product_plugin_object_equal
+2929,do_group_exit,not_checked,rejected,0,0,0,2,1,1,1
+2930,__x64_sys_exit_group,not_checked,admitted,1,0,1,2,1,1,1

@@ -57,6 +57,8 @@ valid lowerings.
 
 Lane U owns [locking](locking.md), [allocation/ownership](allocation.md),
 [reference counts](reference-counts.md) and [field writes](kernel-writes.md).
+The late [source-unreachable exit rule](unreachable-exits.md) preserves real
+registered terminals while materializing otherwise missing BPF exits.
 M2 owns the component-switching safety design. Designs describe supported
 subsets separately from open stock-verifier representations.
 

@@ -1,0 +1,13 @@
+path,bytes,sha256
+.build/u-unreachable-exits-20261015/lower,262560,e69e27dd8bc26227105c259f4bbbd51653f214ee0a6e0ec91daa6806069c1e1b
+.build/u-unreachable-exits-20261015/driver,3719688,98e518c5b204f43e73cc1c077fd03379da656f9955933c645c5c38aee3fa2179
+.build/u-unreachable-exits-20261015/subprograms.so,1823304,487b9bd177e8e33c896460fc581910bcc6d733348c057f53b4503b0052792491
+.build/u-unreachable-exits-20261015/loader,3585704,66c9e08e11b7871beddf0895a3f338b51c3feffab9111a30c1ef9838dae8cf1b
+.build/u-unreachable-exits-20261015/fixture-before.o,4352,e409f9210596631f24158156ff216249981f9136d1b63a126971522c4b1a0dac
+.build/u-unreachable-exits-20261015/fixture-after.o,4376,eff39348167c38137b15f04ea85cf34633e43cfdb4c0fc58a04d7446f147d7bc
+.build/u-unreachable-exits-20261015/execute-native,793952,ba54ee9d6887a1078888f9855aafdb0460959345038678ee0a3da04204e57aaf
+.build/u-unreachable-exits-20261015/execute-bpf,4825040,6dbef64f36d92cd849ecf1c9967c3ba69032ced0ca4e728bb07f78624fff0e56
+.build/p-native-next-layer-bulk-20261014/image/arch/x86/boot/bzImage,3097600,51a53f1c334484694d3c59ff8f24170b809e752e19b718553118b8e5eee2c9c4
+.build/p-native-next-layer-bulk-20261014/image/vmlinux,71791624,8390e5cc1ae13748a1efbacd2101cb7a25c032498142858214c36beebbeb2c89
+.build/p-native-next-layer-bulk-20261014/image/tools/bpf/resolve_btfids/libbpf/libbpf.a,2314494,7adc6c16ff9fc6ea886bb960bda9d524f23bf2928dac3ca0e19efc84661838d8
+.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage,12444672,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39

@@ -21,6 +21,10 @@ def classify(text):
         return 'memory_alignment'
     if re.search(r'^callback function not static\b', text, re.I):
         return 'global_linkage'
+    if re.search(r'^last insn is not an exit or jmp\b',text,re.I):
+        return 'instruction'
+    if work:=re.search(r'^processed (\d+) insns \(limit (\d+)\)',text,re.I):
+        return 'verifier_limit' if int(work[1])>=int(work[2]) else 'no_diagnostic'
     if text.startswith('no terminating verifier diagnostic'):
         return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
     if re.search(r"^libbpf:.*bad (?:call|map) relo.*in section '",text,re.I):
@@ -37,7 +41,7 @@ def classify(text):
         ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited|Possibly NULL pointer passed to trusted arg\\d+|nonzero byte count requires a non-NULL buffer', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
-        ('too large|too many|too complex|complexity|processed.*limit', 'verifier_limit'),
+        ('too large|too many|too complex|complexity', 'verifier_limit'),
         ('return value not void or scalar|At subprogram exit.*not a scalar', 'return_abi'),
         ('arg#|argument|Caller passes invalid args|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
@@ -67,7 +71,7 @@ def verifier_failure(text):
     pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
         r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
-        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|"
+        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
         r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|"
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
         r"kfunc btf_id \d+ is not registered as a KOperation|"

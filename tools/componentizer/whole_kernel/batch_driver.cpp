@@ -5,6 +5,7 @@
 #include "btf_function_names.h"
 #include "trusted_field_inputs.h"
 #include "native_storage_inputs.h"
+#include "../component_link/unreachable_exits.h"
 #include "../btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/buffer_size_arguments.h"
@@ -640,6 +641,8 @@ int main(int argc, char **argv) {
   ModuleAnalysisManager analyses;
   GlobalDCEPass().run(*m, analyses);
   StripDeadDebugInfoPass().run(*m, analyses);
+  if(unsigned exits=component_link::materializeUnreachableExits(*m))
+    errs()<<"UNREACHABLE_EXITS "<<exits<<'\n';
   wk::nameBtfFunctions(*m);
   if (verifyModule(*m, &errs())) return 1;
   std::error_code ec; raw_fd_ostream out(Out, ec);

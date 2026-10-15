@@ -1,0 +1,10 @@
+control,cases,result
+compiler function shapes,17,source work and loops preserved;registered and unknown terminals stay terminal
+registration flag cases,8,named/numeric/unknown/missing flags and absent registry checked
+diagnostic regressions,30,all selected unit tests pass
+actual registration pairs,3,both Linux exits64;existing terminal131072
+original before objects,2,exact WK object hashes reproduced
+original source operation comparisons,2,only unreachable returns and noreturn optimization attributes differ
+final product plugin,2,byte-identical to KVM loaded candidate objects
+late driver hook,1,builds/verifies/emits a scalar no-return source control;not executed
+private defined-input differential,2048,separate native Linux and corrected BPF match;baseline rejects before execution

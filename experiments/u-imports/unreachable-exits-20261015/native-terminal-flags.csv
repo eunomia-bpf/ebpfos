@@ -1,0 +1,4 @@
+function,btf_id,flags,noreturn,actual_set
+do_exit,44270,64,0,__BTF_ID__set8__ebpfos_native_ids
+do_group_exit,44286,64,0,__BTF_ID__set8__ebpfos_native_ids
+bpf_ebpfos_kprog_terminal_effect,33078,131072,1,__BTF_ID__set8__ebpfos_kprog_terminal_ids
