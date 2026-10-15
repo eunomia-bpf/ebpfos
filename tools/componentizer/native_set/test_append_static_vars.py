@@ -49,6 +49,7 @@ int main(void) { return 0; }
     cases = ['poc', 'existing', 'overlap', 'wrong-offset', 'wrong-extent',
         'wrong-section', 'init-storage', 'missing-symbol', 'different-graph',
         'ambiguous-record', 'ambiguous-pointer', 'ambiguous-array', 'type-contract', 'variable-contract', 'external']
+    cases += ['rebase-' + name for name in ('scalar','record','pointer','array','flag','qualified')]
     summary = []
     spec = importlib.util.spec_from_file_location('relink', Path(__file__).with_name('relink_registered_image.py'))
     relink = importlib.util.module_from_spec(spec)
@@ -59,7 +60,11 @@ int main(void) { return 0; }
         run(mode + '-image', ['llvm-objcopy-18', '--add-section', '.BTF=' + str(old), elf, image])
         result = run(mode, [a.projector, image, fresh, target])
         names = [line.split(b'\t')[0].decode() for line in result.splitlines()]
-        assert sorted(names) == (sorted(['scalar', 'record', 'pointer', 'array', 'flag', 'qualified']) if mode == 'poc' else []), (mode, names)
+        expected = (sorted(['scalar', 'record', 'pointer', 'array', 'flag', 'qualified'])
+            if mode == 'poc' else [mode[7:]] if mode.startswith('rebase-') else [])
+        assert sorted(names) == expected, (mode, names)
+        if mode.startswith('rebase-'):
+            run(mode + '-coordinates', [generator, elf, 'check-live', target, fresh])
         # Idempotence uses the exact same real ELF and the newly composed BTF.
         if mode == 'poc':
             wrapper, wrapped = a.out / 'wrapper.py', a.out / 'wrapped.btf'

@@ -21,6 +21,8 @@ int main(int argc,char **argv) {
   native_set::StaticDataIdentities locals(argv[1]);std::vector<Cell> cells;
   std::set<std::string> selected;
   std::map<unsigned,std::vector<btf_var_secinfo>> additions;
+  std::map<unsigned,std::vector<btf_var_secinfo>> retained;
+  std::map<unsigned,unsigned> extents;
   std::map<unsigned,bool> uniqueRecords;
   for(unsigned s=1;s<btf__type_cnt(fresh.data);++s) {
     auto *area=fresh.type(s);if(!btf_is_datasec(area))continue;
@@ -30,7 +32,24 @@ int main(int argc,char **argv) {
         section.find("percpu")!=std::string::npos)continue;
     auto sections=old.find(BTF_KIND_DATASEC,section);if(sections.size()!=1)continue;
     unsigned sec=sections.front();auto *oldArea=old.type(sec);
-    if(oldArea->size!=area->size)continue;
+    uint64_t extent;
+    if(!locals.sectionExtent(section,extent) || extent>UINT32_MAX)continue;
+    // Section coordinates are link output, not part of a nominal type ABI.
+    // Rebase every retained allocation by exact symbol and extent before
+    // admitting new descriptions; never guess a displacement or resize one.
+    std::vector<btf_var_secinfo> live;bool valid=true;
+    for(unsigned k=0;k<btf_vlen(oldArea);++k) {
+      auto c=btf_var_secinfos(oldArea)[k];auto *var=old.type(c.type);uint64_t offset;
+      if(!var || !btf_is_var(var) || btf__resolve_size(old.data,var->type)!=c.size ||
+          !locals.location(old.name(c.type),section,c.size,offset) ||
+          offset>=extent || c.size>extent-offset) {valid=false;break;}
+      c.offset=offset;live.push_back(c);
+    }
+    std::sort(live.begin(),live.end(),[](auto a,auto b){return a.offset<b.offset;});
+    for(unsigned k=1;k<live.size();++k)
+      if(uint64_t(live[k-1].offset)+live[k-1].size>live[k].offset)valid=false;
+    if(!valid)continue;
+    retained[sec]=std::move(live);extents[sec]=extent;
     for(unsigned j=0;j<btf_vlen(area);++j) {
       auto c=btf_var_secinfos(area)[j];auto *var=fresh.type(c.type);
       if(!var || !btf_is_var(var))return 5;
@@ -75,9 +94,9 @@ int main(int argc,char **argv) {
         return uint64_t(c.offset)<uint64_t(x.offset)+x.size &&
             uint64_t(x.offset)<uint64_t(c.offset)+c.size;
       };
-      for(unsigned k=0;k<btf_vlen(oldArea);++k)overlap|=overlaps(btf_var_secinfos(oldArea)[k]);
+      for(auto x:retained[sec])overlap|=overlaps(x);
       for(auto x:additions[sec])overlap|=overlaps(x);
-      if(overlap || !c.size || c.offset>=area->size || c.size>area->size-c.offset)continue;
+      if(overlap || !c.size || c.offset>=extent || c.size>extent-c.offset)continue;
       unsigned id=total+cells.size();cells.push_back({name,match,c.size,c.offset,id});
       additions[sec].push_back({id,c.offset,c.size});selected.insert(name);
       printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
@@ -87,9 +106,10 @@ int main(int argc,char **argv) {
   for(unsigned id=1;id<total;++id) {
     auto *type=old.type(id);int added;
     if(btf_is_datasec(type)) {
-      added=btf__add_datasec(out,old.name(id).c_str(),type->size);
+      added=btf__add_datasec(out,old.name(id).c_str(),extents.count(id)?extents[id]:type->size);
       std::vector<btf_var_secinfo> all;
-      for(unsigned k=0;k<btf_vlen(type);++k)all.push_back(btf_var_secinfos(type)[k]);
+      if(retained.count(id))all=retained[id];
+      else for(unsigned k=0;k<btf_vlen(type);++k)all.push_back(btf_var_secinfos(type)[k]);
       for(auto c:additions[id])all.push_back(c);
       std::sort(all.begin(),all.end(),[](auto a,auto b){return a.offset<b.offset;});
       for(auto c:all)if(btf__add_datasec_var_info(out,c.type,c.offset,c.size)<0)return 5;

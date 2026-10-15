@@ -1,0 +1,13 @@
+id,function,before_after_driver_body_equal
+4108,trace_raw_output_sched_switch,True
+4320,__schedule,True
+4329,sched_show_task,True
+4415,preempt_model_str,True
+4422,set_rq_online,True
+4423,set_rq_offline,True
+4431,in_sched_functions,True
+4562,cpu_in_idle,True
+4667,replenish_dl_entity,True
+4849,sched_clock_init_late,True
+4853,clear_sched_clock_stable,True
+4870,resched_latency_warn,True

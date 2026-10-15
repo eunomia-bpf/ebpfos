@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Host fixture BTF for test_append_static_vars.py; never loaded or executed.
 #include <bpf/btf.h>
+#include <bpf/libbpf.h>
 #include <gelf.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -32,6 +33,23 @@ int main(int argc,char **argv) {
     }
   }
   std::string mode=argv[2];bool duplicate=mode.rfind("ambiguous-",0)==0;
+  if(mode=="check-live") {
+    btf *types=btf__parse(argv[3],nullptr);
+    if(libbpf_get_error(types))return 4;
+    for(unsigned id=1;id<btf__type_cnt(types);++id) {
+      auto *type=btf__type_by_id(types,id);if(!btf_is_datasec(type))continue;
+      std::string section=btf__name_by_offset(types,type->name_off);
+      if(type->size!=areas.at(section))return 5;
+      for(unsigned k=0;k<btf_vlen(type);++k) {
+        auto c=btf_var_secinfos(type)[k];auto *var=btf__type_by_id(types,c.type);
+        auto o=objects.at(btf__name_by_offset(types,var->name_off));
+        if(o.section!=section || o.offset!=c.offset || o.size!=c.size ||
+            btf__resolve_size(types,var->type)!=c.size)return 6;
+      }
+    }
+    btf__free(types);elf_end(elf);close(fd);return 0;
+  }
+  bool rebase=mode.rfind("rebase-",0)==0;
   for(bool fresh:{false,true}) {
     btf *types=btf__new_empty();
     unsigned word=btf__add_int(types,"word",8,fresh && mode=="different-graph" ? BTF_INT_SIGNED:0);
@@ -48,7 +66,14 @@ int main(int argc,char **argv) {
     else if(mode=="ambiguous-pointer")selected={{"pointer",ptr}};
     else if(mode=="ambiguous-array")selected={{"records",records}};
     else selected={{duplicate?"record":"scalar",duplicate?rec:word}};
-    if(fresh || mode=="existing" || mode=="overlap")for(auto [name,value]:selected) {
+    if(rebase) {
+      std::string target=mode.substr(7);
+      std::map<std::string,unsigned> values={{"scalar",word},{"record",rec},
+          {"pointer",ptr},{"array",array},{"flag",byte},{"qualified",qual}};
+      selected={{target,values.at(target)}};
+      if(!fresh)selected={{target=="scalar"?"record":"scalar",target=="scalar"?rec:word}};
+    }
+    if(fresh || rebase || mode=="existing" || mode=="overlap")for(auto [name,value]:selected) {
       auto o=objects.at(name);
       if(fresh && mode=="wrong-offset")++o.offset;
       if(fresh && mode=="wrong-extent")--o.size;
@@ -56,11 +81,13 @@ int main(int argc,char **argv) {
       if(fresh && mode=="init-storage")o.section=".init.data";
       if(fresh && mode=="missing-symbol")name="absent";
       if(!fresh && mode=="overlap")name="occupied";
+      if(!fresh && rebase)++o.offset;
       unsigned var=btf__add_var(types,name.c_str(),mode=="external"?BTF_VAR_GLOBAL_ALLOCATED:BTF_VAR_STATIC,value);
       if(fresh && mode=="variable-contract")btf__add_decl_tag(types,"variable-contract",var,-1);
       cells[o.section].push_back({var,o.offset,o.size});
     }
     for(auto [section,size]:areas) {
+      if(rebase)size=fresh?size+128:1;
       btf__add_datasec(types,section.c_str(),size);
       for(auto c:cells[section])btf__add_datasec_var_info(types,c.type,c.offset,c.size);
     }

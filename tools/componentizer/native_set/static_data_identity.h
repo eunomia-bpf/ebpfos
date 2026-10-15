@@ -10,6 +10,8 @@ namespace ebpfos::native_set {
 class StaticDataIdentities {
   struct Entry { unsigned count=0; uint64_t bytes=0,address=0,offset=0; std::string section; bool valid=false,allocated=false; };
   std::map<std::string,Entry> symbols;
+  struct Area { unsigned count=0; uint64_t bytes=0; bool allocated=false; };
+  std::map<std::string,Area> areas;
   bool valid=false;
 public:
   explicit StaticDataIdentities(const char *path) {
@@ -19,6 +21,13 @@ public:
     if(!image){consumeError(image.takeError());return;}
     auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
     if(!elf || (elf->getEType()!=ELF::ET_EXEC && elf->getEType()!=ELF::ET_DYN))return;
+    for(auto section:elf->sections()) {
+      auto name=section.getName();
+      if(!name){consumeError(name.takeError());return;}
+      auto &area=areas[name->str()];++area.count;area.bytes=section.getSize();
+      auto flags=object::ELFSectionRef(section).getFlags();
+      area.allocated=(flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_TLS|ELF::SHF_EXECINSTR));
+    }
     for(auto symbol:elf->symbols()) {
       auto name=symbol.getName();
       if(!name){consumeError(name.takeError());return;}
@@ -52,6 +61,21 @@ public:
   bool matches(llvm::StringRef name,llvm::StringRef section,uint64_t offset,uint64_t bytes)const {
     auto found=symbols.find(name.str());
     return contains(name,bytes) && found->second.section==section && found->second.offset==offset;
+  }
+  bool sectionExtent(llvm::StringRef name,uint64_t &bytes)const {
+    auto found=areas.find(name.str());
+    if(!valid || found==areas.end() || found->second.count!=1 ||
+        !found->second.allocated || !found->second.bytes)return false;
+    bytes=found->second.bytes;return true;
+  }
+  // Retained BTF keeps nominal IDs, but a subsequent native link can move
+  // allocations within a section. Resolve coordinates from the actual ELF.
+  bool location(llvm::StringRef name,llvm::StringRef section,uint64_t bytes,uint64_t &offset)const {
+    auto found=symbols.find(name.str());
+    if(!valid || !bytes || found==symbols.end() || found->second.count!=1 ||
+        !found->second.allocated || found->second.bytes!=bytes ||
+        found->second.section!=section)return false;
+    offset=found->second.offset;return true;
   }
   bool readonlyAfterInit(llvm::StringRef name,uint64_t bytes)const {
     auto first=symbols.find("__start_ro_after_init"),last=symbols.find("__end_ro_after_init");

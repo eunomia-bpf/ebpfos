@@ -1,0 +1,4 @@
+id,section,before_bytes,after_bytes
+36033,.bss,278616,282624
+36034,.data,968840,968896
+36037,.rodata,855784,1803404

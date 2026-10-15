@@ -1,0 +1,13 @@
+id,function,input_ir_hash,before_stage,after_stage,before_storage_errors,after_storage_errors,before_admitted,after_admitted,advanced,later_diagnostic,source_driver_body_equal,paired_driver_body_equal
+4108,trace_raw_output_sched_switch,bae31bf91dad10d1e4dad5d2af05c69b6c6b76a8f8f487a48fb53e86a1b69807,kernel-globals,complete,1,0,False,False,True,"invalid access to memory, mem_size=0 off=0 size=1 | R2 min value is outside of the allowed memory range | processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0",True,True
+4320,__schedule,308b7a7c3bd7fdda790a5daeb4656262f3f016bb4dd506b9dc11a7f4669505d0,kernel-globals,kernel-globals,7,7,False,False,False,,False,True
+4329,sched_show_task,ab888b98d711d1ef40fcbda33f110e0a209f0a801afbeabb4891b149494a0b53,kernel-globals,kernel-globals,1,1,False,False,False,,True,True
+4415,preempt_model_str,1ef3cbc78c60c4d5431429c84e6c97c4343de59e35c35da18385633779e8dcf0,complete,complete,0,0,False,False,False,"34: (85) call seq_buf_vprintf#76140 | arg#0 pointer type STRUCT seq_buf must point to scalar, or struct with scalar | processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0",True,True
+4422,set_rq_online,85fe5bf3d16f221f715a447fddf856afb4a0595c793a4d8b207cac3caa55cdca,kernel-globals,kernel-globals,2,2,False,False,False,,True,True
+4423,set_rq_offline,6befd2a0c38bfb1ba10b19c6c00c061c45c84400ce7aacd82da16919b4b105ad,kernel-globals,kernel-globals,2,2,False,False,False,,True,True
+4431,in_sched_functions,c607ba8750b84cfd7f3c4a9a67a7e29a48596fb373b474d03b142e80b33a3856,complete,complete,0,0,True,True,False,,True,True
+4562,cpu_in_idle,76ec50c538eb752d3d02e0fd4853c53f827d17d89ca5d819c2c7180c0628ca39,complete,complete,0,0,True,True,False,,True,True
+4667,replenish_dl_entity,d8d5bf5d1e85e91274d5c9828efc3864ea8fe82e839315d6cf2dc19f32d695e8,kernel-globals,kernel-globals,1,1,False,False,False,,True,True
+4849,sched_clock_init_late,1160a6b08e07384fa2d34cff462ed7102f016ab6be6fabd7fe102e3afad23128,kernel-globals,kernel-globals,1,1,False,False,False,,True,True
+4853,clear_sched_clock_stable,3b9304c5de06708debab43516405a0f0048c8cc781fd22efc19a5ec384aad6df,kernel-globals,kernel-globals,1,1,False,False,False,,True,True
+4870,resched_latency_warn,ee838e82753382828209a1af0ed9446b5fbf8051dbe7cb6a8f6821801fdef7dc,complete,complete,0,0,False,False,False,15: (85) call ___ratelimit#37234 | R1 must be referenced or trusted | processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,True,True
