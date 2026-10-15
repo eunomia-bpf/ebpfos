@@ -1,0 +1,4 @@
+path,allocated_bytes,removed,reason
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261015T215253Z,5128192,True,"completed parent build view, metadata bootstrap and frozen host scripts; exact sources/commands compressed; successor borrows P image directly"
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261015T215253Z-run.py,32768,True,"completed parent build view, metadata bootstrap and frozen host scripts; exact sources/commands compressed; successor borrows P image directly"
+.build/wk-whole-kernel/wk-sched-compiler-refresh-20261015T215253Z-scoped.py,40960,True,"completed parent build view, metadata bootstrap and frozen host scripts; exact sources/commands compressed; successor borrows P image directly"

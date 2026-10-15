@@ -1,0 +1,5 @@
+# Retire the completed scheduler parent view
+
+Removed three pushed, inactive paths: the215253Z parent build (including its finished metadata bootstrap) and two frozen controller scripts, 5201920 allocated bytes. The measurement, completion repair, registry bootstrap analysis and key CSVs are pushed in5ec5eb99d before deletion. Existing automatic retirement already removed its raw objects, units, load objects and per-function build. [Exact paths/bytes](parent-retirement.csv).
+
+The successor225224Z uses P’s borrowed checked-call image directly and the shared source reader; active process arguments/descriptors name none of the retired paths. Actual parent/bootstrap logs, metadata init source, frozen scripts and removal receipt remain compressed in `results/wk-sched-compiler-refresh-20261015T215253Z/parent-retirement/`. Retained typed source ZIPs, per-function/audit tables, registry/candidate metadata and active whole-image/BusyBox inputs stay available. Zero compiler or KVM calls are made by this cleanup.

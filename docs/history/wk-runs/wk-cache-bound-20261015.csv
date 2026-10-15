@@ -88,3 +88,6 @@ collector_released_bytes_2218Z,1567272960
 independent_du_initial_rc_2251Z,1
 collector_tracked_bytes_2251Z,189979623424
 collector_released_bytes_2251Z,3651690496
+independent_cache_bytes_2252Z,192809598976
+independent_cache_headroom_bytes_2252Z,7190401024
+independent_du_retry_rc_2252Z,0

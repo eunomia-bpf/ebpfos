@@ -1,0 +1,5 @@
+form,originals,spilling_originals,spill_bytes,null_check_originals,named_null_checks,loop_originals,root_loops,native_call_originals,native_source_call_sites
+base,121,10,176,41,63,8,10,6,12
+inline,121,10,176,41,63,8,10,6,12
+divide,121,10,176,41,63,8,10,6,12
+combined,121,10,152,41,63,7,9,6,12

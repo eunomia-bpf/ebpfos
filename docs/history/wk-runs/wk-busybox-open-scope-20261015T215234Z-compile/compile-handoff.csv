@@ -1,0 +1,26 @@
+function,compile_movement,scheduler_member,scheduler_kind,previous_cause,current_cause,current_diagnostic,previous_own_admitted,owner,current_own_admitted,current_closure
+__filename_parentat,lost,False,outside kernel/sched,btf_prototype: Caller passes invalid args into func## ('<symbol>'),codegen: unsupported argument ABI,too many arguments or unsupported stack arguments,False,V / P (source-call ABI),pending,pending
+__resched_curr,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+__sched_balance_update_blocked_averages,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+__smp_call_single_queue,gained,False,outside kernel/sched,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+__wake_up_common,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+activate_task,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+attach_entity_load_avg,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+dequeue_entities,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+dl_server_start,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+enqueue_task_fair,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+finish_task_switch,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+handle_softirqs,gained,False,outside kernel/sched,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+i8042_command,gained,False,outside kernel/sched,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,,,False,V,pending,pending
+kick_process,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+pick_next_task_fair,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+put_prev_task_fair,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+sched_cgroup_fork,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+sched_exec,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+set_next_task_fair,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+set_task_cpu,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+task_tick_fair,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+try_to_wake_up,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+ttwu_do_activate,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+wake_up_new_task,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
+wakeup_preempt,gained,True,scheduler logic and initialization,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,,False,SC,pending,pending
