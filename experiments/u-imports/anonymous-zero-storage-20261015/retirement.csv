@@ -1,0 +1,2 @@
+result_commit,pushed_before_deletion,build,deleted_regular_bytes,archive,archive_sha256,verified_members,retained_image,retained_image_sha256,raw_retained
+f5222c8cc,True,.build/u-kernel-storage-20261015,114458170,results/u-kernel-storage-20261015/final-build.tar.gz,73d6726ba634b91657a0f7ecbcd5d222cce0a10dce6f0391431fe9782a32352f,2853,.build/u-scheduler-image-storage-20261015/image/arch/x86/boot/bzImage,2ce9c4a2248f673f11f0e8f1f6ea1b131f481d064b09faf52c2714591de4ac4d,True
