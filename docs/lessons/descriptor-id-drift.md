@@ -146,3 +146,16 @@ Rebuilding the view after finalization gives 13 matches and 1,939 correct
 incompatible refusals. The product finalizes before `resolve_btfids`, not in a
 live indexed view. Both diagnostic outputs remain compressed under
 `results/sc-dispatch-btf-dedup-20261015/`; no stale-ID result receives gain credit.
+
+The [whole scheduler image relink/CSVs](../../experiments/rt-live/reemit-analysis.md)
+resolves the next form of the same stale-image problem. Retained typed IR has
+already erased per-CPU symbol references into coordinates. The rebuilt native
+area shrinks by 64 bytes, while individual allocations shift by −3,880, −704,
+−64, zero and +3,712 bytes. Re-running ordinary global binding or changing only
+instruction IDs cannot repair those addresses. The C++ pre-emission image
+linker recovers each original member name and relative displacement from source
+BTF, requires equal member storage/contracts in the target, and relocates code
+and exact source-write declarations together. All 135 scheduler originals now
+load as one object in KVM; 28 host controls include unknown arithmetic/escape
+and partial-output refusals. This is complete admission, with zero active
+entries and no source differential or per-call timing yet.

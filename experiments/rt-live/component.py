@@ -15,7 +15,11 @@ def main():
     for name in ['driver','elf_plugin','field_tool']:
         p.add_argument('--'+name.replace('_','-'),type=Path)
     p.add_argument('--publication-pass',type=Path)
+    for name in ['image-link','source-btf','field-relocator']:
+        p.add_argument('--'+name,type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
+    if any([a.image_link,a.source_btf,a.field_relocator]) and not all([a.image_link,a.source_btf,a.field_relocator]):
+        p.error('image-link, source-btf and field-relocator are required together')
     w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
     rows=json.loads(gzip.decompress(a.manifest.read_bytes()))
     if not rows or any(r['status']!='retained' for r in rows):
@@ -36,6 +40,10 @@ def main():
         source=a.units/(str(row['id'])+'.bc')
         if hashlib.sha256(source.read_bytes()).hexdigest()!=row['ir_sha256']:
             raise ValueError('source differs: '+row['function'])
+        if a.image_link:
+            linked=bound/(str(row['id'])+'-image.bc')
+            command('image-'+str(row['id']),[a.image_link.resolve(),source,a.source_btf.resolve(),a.btf.resolve(),linked])
+            source=linked
         target=bound/(str(row['id'])+'.bc')
         # A shared live Linux allocation has one existing binding. The normal
         # compiler pass supplies that binding before ordinary static linking;
@@ -66,6 +74,12 @@ def main():
         (o/'rediscovered-fields.tsv.gz').write_bytes(gzip.compress(generated.encode()))
         data=a.source_authority.read_bytes()
         text=gzip.decompress(data).decode() if a.source_authority.suffix=='.gz' else data.decode()
+        if a.image_link:
+            original=w/'original-fields.tsv';original.write_text(text)
+            relocated=w/'source-fields.tsv'
+            command('source-fields',[a.field_relocator.resolve(),a.source_btf.resolve(),a.btf.resolve(),original,
+                relocated,w/'source-types.csv','--percpu-symbols'])
+            text=relocated.read_text()
         selected={row['function'] for row in rows}
         columns=['function','btf_id','offset','size']
         supplied={tuple(row[key] for key in columns) for row in csv.DictReader(io.StringIO(text),delimiter='\t') if row['function'] in selected}

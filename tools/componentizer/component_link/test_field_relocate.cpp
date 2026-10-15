@@ -12,6 +12,7 @@ struct Shape {
  bool duplicate = false, valueTag = false, variableTag = false, differentName = false;
  bool pointer = false, enumExtension = false, otherPointee = false;
  bool qualifiedPointee = false, pointeeContract = false;
+ bool extraAllocation = false;
 };
 unsigned fixture(const std::string &path, Shape shape) {
  btf *types = btf__new_empty();
@@ -35,10 +36,12 @@ unsigned fixture(const std::string &path, Shape shape) {
  int variable = btf__add_var(types, shape.differentName ? "different" : "allocation",
                             BTF_VAR_GLOBAL_ALLOCATED, array);
  int duplicate = shape.duplicate ? btf__add_var(types, "allocation", BTF_VAR_GLOBAL_ALLOCATED, array) : 0;
- int section = btf__add_datasec(types, ".bss", shape.elements * 8 * (duplicate ? 2 : 1));
+ int extra = shape.extraAllocation ? btf__add_var(types, "sibling", BTF_VAR_GLOBAL_ALLOCATED, array) : 0;
+ int section = btf__add_datasec(types, ".bss", shape.elements * 8 * (duplicate || extra ? 2 : 1));
  if (array < 1 || variable < 1 || section < 1 ||
      btf__add_datasec_var_info(types, variable, 0, shape.elements * 8) < 0) return 0;
  if (duplicate && btf__add_datasec_var_info(types, duplicate, shape.elements * 8, shape.elements * 8) < 0) return 0;
+ if (extra && btf__add_datasec_var_info(types, extra, shape.elements * 8, shape.elements * 8) < 0) return 0;
  if (shape.valueTag && btf__add_decl_tag(types, "preserve-contract", node, 0) < 0) return 0;
  if (shape.variableTag && btf__add_decl_tag(types, "preserve-allocation", variable, -1) < 0) return 0;
  if (shape.pointeeContract && btf__add_decl_tag(types, "preserve-pointee", child, -1) < 0) return 0;
@@ -82,6 +85,8 @@ int main(int argc, char **argv) {
  check("changed_variable_contract", { .padding = 3, .variableTag = true }, false);
  check("different_allocation", { .padding = 3, .differentName = true }, false);
  check("ambiguous_allocation", { .padding = 3, .duplicate = true }, false);
+ Shape sibling; sibling.extraAllocation = true;
+ check("unreferenced_sibling_removed", { .padding = 3 }, true, sibling);
  Shape pointer; pointer.pointer = true;
  check("unchanged_pointer_cell", { .padding = 3, .pointer = true }, true, pointer);
  check("unrelated_pointee_enum_extension", { .padding = 3, .pointer = true, .enumExtension = true }, true, pointer);

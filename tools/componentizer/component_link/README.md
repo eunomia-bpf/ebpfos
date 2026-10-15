@@ -179,3 +179,33 @@ matches separate native/eBPF switching and rollback. `test_shared_data.py`
 checks LLVM namespaces, actual ELF/BTF section contracts, same-size field-order/
 signedness differences, compatible initializer changes and refusals on the host;
 it supplies no verifier or live-reference proof.
+
+`image_link.cpp INPUT.bc SOURCE_BTF TARGET_BTF OUTPUT.bc` binds retained typed
+IR to a rebuilt execution image before ELF emission. Existing instruction
+symbols/prototypes select target descriptor IDs. Per-CPU addresses resolve to
+the original allocation member name plus its relative displacement; both images
+must retain that member's C storage layout, pointer qualifications and declaration
+contracts. There is no uniform-offset assumption. Constant address operands,
+existing descriptor payloads, matching BTF IDs and the native CPU template's
+external debug extent are updated together. Instructions, source guards and
+control flow remain. Dynamic whole-area arithmetic, escapes, incompatible
+storage and inconsistent source metadata refuse before output is opened.
+Native kfunc records also retain matching original symbols and prototypes.
+This is a compiler image relocation, not admission or real-entry activation.
+
+`field_relocate.cpp OLD_BTF NEW_BTF INPUT.tsv OUTPUT.tsv TYPES.csv` preserves
+exact source write declarations across equal storage layouts. An optional
+`--percpu-symbols` uses the same named-allocation coordinate resolution as the
+IR linker; use it together with image-linked code. Without it, a changed CPU
+area root still refuses. Shared wrapper types may outlive an unrelated removed
+allocation; actual referenced globals must still bind individually through the
+normal typed-global pass. Neither tool creates pointer, lifetime or caller-ABI
+facts. Complete validation precedes opening output tables. Host controls are in
+`test_image_link.cpp` and `test_field_relocate.cpp`; the complete scheduler
+measurement is recorded in `experiments/rt-live/`.
+
+Build the standalone tools with LLVM 18, the matching kernel tool headers,
+`-std=c++17 -fexceptions`, LLVM core/IRReader/BitWriter libraries and libbpf,
+libelf, zlib and zstd. Shared LLVM plugins require shared/PIC libbpf instead of
+the executable-only archive; see the existing
+[PIC linkage lesson](../../../docs/lessons/pic-libbpf-shared-llvm-plugin.md).

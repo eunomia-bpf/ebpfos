@@ -1,0 +1,3 @@
+arm,clock_before,clock_after,workload_rc,loader_rc,source_execution
+native,tsc,tsc,0,,0
+load_only,tsc,tsc,,0,0

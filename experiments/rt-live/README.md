@@ -104,3 +104,13 @@ rebuilt native per-CPU area differs from the retained cohort's image, so its
 complete table refuses and emits no partial output. Source emission with U's
 typed global/per-CPU bindings must precede the next whole-set load. Functions
 active together remain zero; per-call costs remain unmeasured.
+
+The [whole scheduler admission follow-up](reemit-analysis.md) resolves retained
+per-CPU addresses and existing instruction/native metadata against the rebuilt
+image before U's normal typed-global pass and static linking. `component.py`
+accepts `--image-link`, `--source-btf` and `--field-relocator` together; these
+operate on the complete selected cohort and preserve its source-write table.
+All 135 selected scheduler originals now load in one KVM component with all
+842 declarations. Functions active together remain zero pending joint direct
+binding, native caller/context compatibility and quiescence/rollback. This
+load-only result supplies no compiled differential or per-call cost.

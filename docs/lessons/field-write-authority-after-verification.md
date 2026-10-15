@@ -280,3 +280,16 @@ and state budgets, field ownership and stored-value checks remain unchanged.
 The [October15 selected-destination repair/CSV](../../experiments/u-imports/scheduler-write-regressions-20261015/analysis.md) finds a source store hidden behind pointer selections between two runqueue arguments. Collecting every resolved alternative adds its function-owned field declaration and admits double_rq_lock; unresolved/NULL/cyclic alternatives refuse. The all-writer path stays unchanged, with48 exact scalar/pointer/nullability comparisons across eight real inputs. Applying the existing nominal global rule also recovers calc_global_load_tick. The complete768-row wait_bit_init table instead gets E2BIG before verification and receives no class-removal/admission credit. All16 loads consume unchanged objects; field-table construction alone is not evidence that the kernel accepted it.
 
 The [RT transport continuation and WK readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/rt-transport-progress.md) supersedes the one-page stop on kernel05b8a1dbb:12 corrected KVM controls accept842 unused declarations while bad final records/copies still reject. This is metadata delivery, not source-write permission or scheduler admission. Rebuilding changes the real per-CPU root159104→159040bytes; complete storage relocation correctly refuses without a partial prefix. Re-emit typed globals/per-CPU coordinates and every exact source write against the new image; symbolic instruction-ID relocation alone cannot transfer storage authority. Raw primary results/rt-scheduler-transport-20261015-03/ and WK fixed-source extraction under results/wk-sched-compiler-refresh-20261015T123955Z/sched/runtime-transport-readback/ retain this distinction.
+
+The [whole scheduler re-emission/CSVs](../../experiments/rt-live/reemit-analysis.md)
+keeps all 842 declarations after the transport repair. Native per-CPU allocation
+coordinates and their source-authority offsets resolve together against the
+rebuilt image. A scalar wrapper shared by many globals initially refused because
+one unrelated sibling disappeared; all surviving allocations select one equal
+wrapper, while actual used globals still require individual symbol bindings.
+The removed-sibling control passes alongside ambiguity/contract/layout refusals.
+Complete KVM loading checks all 135 selected originals, including wait_bit_init,
+with 15,517 processed instructions under the unchanged million-instruction
+budget. No declaration or earlier checked prefix substitutes for whole-set
+admission; this load-only success still supplies no native-entry input,
+execution-context, quiescence or differential proof.
