@@ -87,5 +87,43 @@ class InputMaterialization(unittest.TestCase):
                 self.assertFalse((build/'source-units/0').exists())
 
 
+    def test_standalone_unit_keeps_late_checked_edges_on_cold_and_warm_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);build=root/'build';build.mkdir()
+            for name in ['opt-18','llc-18','typed.so','checked.so','units']:
+                (build/name).write_bytes(name.encode())
+            prepared=build/'prepared.bc';prepared.write_bytes(b'original prepared input')
+            cache=Cache(root/'cache',root/'origin');self.addCleanup(cache.close)
+            cache.context={'canonical':'final-stage regression'}
+            stages=[('types',['typed'],'typed,verify'),
+                    ('loop-checks',['checked'],'checked-escape,verify')]
+            source=b'original root with an unproved loop'
+            inventory=[dict(id='0',function='body')]
+            extraction=key(dict(kind='extraction',input=cache.file(prepared),
+                reader=cache.file(build/'units'),inventory=inventory,limit=None,context=cache.context))
+            cache.put(extraction,dict(kind='extraction',units={'0':cache.blob(source)}))
+            calls=[]
+            def invoke(argv,log,env,timeout,input_bytes):
+                before,after=Path(argv[-3]),Path(argv[-1]);data=before.read_bytes()
+                mark=b'|checked backedge and failure exit' if after.name=='loop-checks.bc' else b'|typed' if after.name=='types.bc' else b'|ELF'
+                after.write_bytes(data+mark);calls.append(after.name)
+                run.packed(log,b'{"rc":0}\nactual fixture pass receipt')
+                return 0,''
+            with patch.object(run,'CACHE',cache),patch.object(run,'FROZEN_STAGES',stages), \
+                 patch.object(run,'environment',return_value={}), \
+                 patch('compile_results.shutil.which',side_effect=lambda n:str(build/n)), \
+                 patch.object(run,'instruction_count',return_value=4),patch.object(run,'invoke',invoke):
+                cold=root/'cold';rows=run.compile_all(build,cold,prepared,inventory,1,None)
+                expected=source+b'|typed|checked backedge and failure exit'
+                self.assertEqual(gzip.decompress((cold/'units/0.bc.gz').read_bytes()),expected)
+                self.assertEqual(gzip.decompress((cold/'objects/0.o.gz').read_bytes()),expected+b'|ELF')
+                self.assertEqual(calls,['types.bc','loop-checks.bc','program.o'])
+                with patch.object(run,'invoke',side_effect=AssertionError('warm result recompiled')):
+                    warm=root/'warm';rows=run.compile_all(build,warm,prepared,inventory,1,None)
+                self.assertTrue(rows[0]['compilation_cached'])
+                self.assertEqual(gzip.decompress((warm/'units/0.bc.gz').read_bytes()),expected)
+                self.assertFalse((build/'source-units/0').exists())
+
+
 if __name__ == '__main__':
     unittest.main()

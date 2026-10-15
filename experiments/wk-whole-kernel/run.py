@@ -544,11 +544,17 @@ def lower(build, source, work, logdir, planned=None, stage_complete=None):
             # These are consumed by the existing compilation/preparation
             # callers. Earlier cache hits need only their validated hashes.
             CACHE.materialize(work/'types.bc')
+            CACHE.materialize(final_lowered_unit(work, planned))
             CACHE.materialize(result[2])
         return result
     finally:
         if CACHE is not None:
             CACHE.discard_deferred([source, *intermediates, work/'program.o'])
+
+
+def final_lowered_unit(work, planned):
+    """Retain the IR actually passed to codegen, including late checked edges."""
+    return work/(planned[-1][0]+'.bc')
 
 
 def lower_stages(build, source, work, logdir, planned, stage_complete=None):
@@ -632,7 +638,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 object_bytes = unit_bytes = None
                 if obj:
                     row['instructions'] = instruction_count(obj, names[index])
-                    object_bytes = obj.read_bytes(); unit_bytes = (folder/'types.bc').read_bytes()
+                    object_bytes = obj.read_bytes()
+                    unit_bytes = final_lowered_unit(folder, stages(build, None, None)).read_bytes()
                     packed_compiler_output(run/'objects'/f'{index}.o.gz', object_bytes, share=True)
                     packed_compiler_output(run/'units'/f'{index}.bc.gz', unit_bytes, share=True)
                 if outcomes is not None:

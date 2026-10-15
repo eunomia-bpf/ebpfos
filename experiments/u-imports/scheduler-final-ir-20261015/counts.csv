@@ -1,0 +1,16 @@
+metric,value
+loop_class,7
+compiled_class,6
+controls,2
+advanced,6
+admitted,6
+lost,0
+checked_edges,10
+proven_loops_preserved,1
+final_group_KVM_loads,16
+final_PoC_KVM_loads,14
+initial_authority_PoC_loads,14
+new_BPF_objects,16
+host_test_executions,145
+existing_caller_execution,False
+actual_scheduler_cost_measured,False

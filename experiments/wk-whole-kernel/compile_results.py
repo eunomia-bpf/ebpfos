@@ -28,7 +28,11 @@ class CompileResults:
                          plugins=[binary(build/(name+'.so')) for name in plugins],
                          passes=passes, environment=settings)
                     for stage, plugins, passes in self.stages]
+        # A terminal result owns both the ELF and its retained IR. Earlier
+        # receipts saved types.bc even when later passes changed the program,
+        # dropping checked loop edges during standalone load preparation.
         pipeline.append(dict(stage='codegen', binary=binary(shutil.which('llc-18')),
+                             retained_ir_stage=self.stages[-1][0],
                              argv=['-mtriple=bpf', '-mcpu=v3', '-filetype=obj']))
         # Lowering consumes the actual IR, plugins, BTF/settings and LLVM.
         # The verifier image and loader's static archive enter the load key;

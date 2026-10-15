@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import tempfile
 import unittest
 from unittest.mock import patch
+import compile_results
 
 from cache import Cache, content, key
 from compile_results import CompileResults
@@ -59,6 +60,32 @@ class TerminalCompilation(unittest.TestCase):
         self.assertIsNone(plan.restore(content(b'changed IR'), 9, 'body', result))
         (self.root/'late.so').write_bytes(b'changed late compiler')
         self.assertIsNone(self.plan().restore(row['input_ir_hash'], 9, 'body', result))
+
+    def test_pre_check_unit_receipt_cannot_restore_after_retention_changes(self):
+        # Reproduce the old producer: identical passes and checked ELF, but its
+        # retained unit predates the late checked edge. This is not a usable
+        # terminal result under the final-IR contract.
+        self.runner.stages=lambda *_:[('types',['early'],'typed,verify'),
+                                     ('loop-checks',['late'],'checked,verify')]
+        row=self.row();logs={n+'.gz':gzip.compress(b'{"rc":0}\nactual fixture receipt')
+                            for n in ['types','loop-checks','codegen']}
+        current_key=compile_results.key
+        def legacy_key(recipe):
+            def strip(value):
+                if isinstance(value,dict):
+                    return {k:strip(v)for k,v in value.items()if k!='retained_ir_stage'}
+                if isinstance(value,list):return [strip(v)for v in value]
+                return value
+            return current_key(strip(recipe))
+        with patch.object(compile_results,'key',legacy_key):
+            before=self.plan()
+            self.assertTrue(before.save(row,b'checked ELF',b'IR without the late escape',logs))
+        after=self.plan()
+        self.assertIsNone(after.restore(row['input_ir_hash'],7,'body',self.root/'old-miss'))
+        self.assertTrue(after.save(row,b'checked ELF',b'IR with checked edge and failure',logs))
+        self.assertIsNotNone(after.restore(row['input_ir_hash'],7,'body',self.root/'current'))
+        self.assertEqual(gzip.decompress((self.root/'current/units/7.bc.gz').read_bytes()),
+                         b'IR with checked edge and failure')
 
     def test_early_failure_survives_later_change_but_not_earlier_change(self):
         row = self.row(False)

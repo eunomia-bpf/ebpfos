@@ -44,7 +44,7 @@ class DeferredStages(unittest.TestCase):
         self.assertFalse(self.cache.deferred)
         return work, result
 
-    def test_warm_chain_writes_only_required_typed_unit_and_object(self):
+    def test_warm_chain_writes_only_required_typed_and_final_units_and_object(self):
         cold, result = self.lower('cold')
         self.assertEqual(len(self.calls), 4)
         expected = {p.name: p.read_bytes() for p in (cold/'logs').glob('*.gz')}
@@ -57,8 +57,8 @@ class DeferredStages(unittest.TestCase):
             warm, result = self.lower('warm')
         self.assertEqual(self.calls, [])
         self.assertEqual(result[0], 'compiled')
-        self.assertEqual(sorted(p.name for p in writes if p.parent == warm), ['program.o', 'types.bc'])
-        for name in ['types.bc', 'program.o']:
+        self.assertEqual(sorted(p.name for p in writes if p.parent == warm), ['program.o', 'requirements.bc', 'types.bc'])
+        for name in ['types.bc', 'requirements.bc', 'program.o']:
             self.assertEqual((warm/name).read_bytes(), (cold/name).read_bytes())
             self.assertEqual((warm/name).stat().st_mode & 0o777, 0o640)
         self.assertEqual({p.name: p.read_bytes() for p in (warm/'logs').glob('*.gz')}, expected)

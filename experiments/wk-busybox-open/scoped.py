@@ -306,7 +306,8 @@ def measure(args):
                         row['input_ir_hash']=input_hash
                         object_bytes=unit_bytes=None
                         if obj:
-                            object_bytes=obj.read_bytes();unit_bytes=(folder/'types.bc').read_bytes()
+                            object_bytes=obj.read_bytes()
+                            unit_bytes=runner.final_lowered_unit(folder,runner.stages(build,None,None)).read_bytes()
                             runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz',object_bytes)
                             runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',unit_bytes)
                         outcomes.save(row,object_bytes,unit_bytes,{p.name:p.read_bytes() for p in logs.glob('*.gz')})

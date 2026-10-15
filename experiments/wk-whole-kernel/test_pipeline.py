@@ -26,8 +26,8 @@ class PipelineRecovery(unittest.TestCase):
                     self.assertEqual('ebpfos-checked-null-uses' in stage[2].split(','),kernel is not None)
                     self.assertEqual('null-checks' in stage[1],kernel is not None)
                     if kernel is not None:
-                        # Units saved for standalone load preparation are types.bc;
-                        # keeping the guard here covers that codegen path too.
+                        # The NULL check follows argument/subprogram contracts;
+                        # late passes retain these guards in the final unit.
                         self.assertLess(stage[2].index('ebpfos-component-subprograms'),
                                         stage[2].index('ebpfos-checked-null-uses'))
         frozen=[['types',[],'historical-btf']]

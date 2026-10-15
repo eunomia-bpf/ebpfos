@@ -1,0 +1,10 @@
+id,function,class_member,source_run,compiled,stage,diagnostic,source_sha256
+4329,sched_show_task,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,False,kernel-globals,live Linux allocation lacks real kernel storage: task_index_to_char.state_char.7835,
+4509,__setparam_fair,False,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,7ffcc33bf5ed2a4b9db35422778ac052289fcc42bc99e6ffe2adf156f9783768
+4565,init_rt_rq,False,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,d1d6a26fae1a8f97a7f4844f0fbe9d1e4a50c7e83163b11460a802686b44cc10
+4571,rto_next_cpu,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,1c435094f74ba62427c4dd3f5e45c08c960b230ddd629b21775194b90635023c
+4572,pick_next_pushable_task,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,f1b938135856200460cd3998dd291f37f328de671a7034c6377ed2626d1e88ab
+4657,pick_earliest_pushable_dl_task,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,83210b19899ce4753815dc1fcca5538ca185513e42520cc07bc38ade80d4d546
+4660,pick_next_pushable_dl_task,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,def70f57204eab52bbdc7f4cb6937f2e432972dc884967773c27e31497774d4f
+4775,sched_clock_tick,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,27442e9df2a66bbb7113ce59e710ae7c8d4ecd91ac9bb32be173424fa85e14dc
+4791,local_clock_noinstr,True,results/wk-sched-compiler-refresh-20261015T113914Z/sched,True,,,fda2c6a1cdf74c6061639c4733d9ad96d3ab239a67b8f012d7ac27f405ab3433
