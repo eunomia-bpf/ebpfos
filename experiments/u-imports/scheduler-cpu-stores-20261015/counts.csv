@@ -1,0 +1,16 @@
+metric,value
+group_functions,43
+compiled_controls,1
+KVM_loads,88
+advanced,8
+newly_admitted,4
+lost,0
+group_admitted_before,13
+group_admitted_after,17
+all_admitted_before,14
+all_admitted_after,18
+changed_field_tables,16
+unchanged_objects,44
+source_write_rows_before,17
+source_write_rows_after,35
+runtime_instructions_added,0

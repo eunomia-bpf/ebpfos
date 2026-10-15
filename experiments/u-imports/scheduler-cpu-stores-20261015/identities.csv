@@ -1,0 +1,8 @@
+role,path,sha256
+image,.build/u-scheduler-stores-20261015/image/arch/x86/boot/bzImage,7a2513ccf1be43e85fa678d6c26fa9e521fe36a2584729895915cbfce0c317f2
+image_elf,.build/u-scheduler-stores-20261015/image/vmlinux,5cf80e58dcda89791cfd1199fb2e44d90d3ffcac7d399eba2716aeb6423febef
+field_before,.build/u-scheduler-stores-20261015/field-before,e9868d2019cf4c977fb7617d0cac3aa645ac28fc9f065b4effd920afc5ad81c7
+field_after,.build/u-scheduler-stores-20261015/field-after,0ef4b9d6ec25292d0ea4b354bbe302b7638fd18e9632900de6bc7ea4d292cc26
+source_before,.build/u-scheduler-stores-20261015/field-before.cpp,75419f1c1b74b412cd9609b09400c762ddb19dbbd1d023da23810dbb5e0d9a1e
+source_after,.build/u-scheduler-stores-20261015/field-after.cpp,8bb3c8ff9390564e7230b2c6ab0ccb1da3de312cb098a808d46b9f813aeab5dd
+loader,.build/u-scheduler-stores-20261015/toolkit/loader,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07

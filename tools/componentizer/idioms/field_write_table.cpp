@@ -447,15 +447,21 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
       result.root=root;result.origin="typed_native_return_layout";result.reason="";
       result.unresolvedStorage=true;
     }
-    // this_cpu_ptr selects an original BTF per-CPU symbol. Its fields use
+    // Stock current/explicit-CPU helpers select an original BTF symbol. Fields use
     // the same source write-set declarations as other typed objects. This
     // supplies destination identity only; L1 checks the actual pointer,
     // stored value, bounds, lifetime and current-function authority.
     auto *callee=dyn_cast<ConstantExpr>(call->getCalledOperand());
     auto *number=callee && callee->getOpcode()==Instruction::IntToPtr ?
         dyn_cast<ConstantInt>(callee->getOperand(0)):nullptr;
-    auto *global=call->arg_size()==1 ? dyn_cast<GlobalVariable>(call->getArgOperand(0)):nullptr;
-    if (number && number->getZExtValue()==154 && global &&
+    bool selected=number && number->getType()->isIntegerTy(64) &&
+        ((number->getZExtValue()==154 && call->arg_size()==1) ||
+         (number->getZExtValue()==153 && call->arg_size()==2 &&
+          call->getArgOperand(1)->getType()->isIntegerTy(32)));
+    auto *global=selected ? dyn_cast<GlobalVariable>(call->getArgOperand(0)):nullptr;
+    if (selected && isa<CallInst>(call) && !call->hasOperandBundles() &&
+        call->getCallingConv()==CallingConv::C && call->getType()->isPointerTy() &&
+        !call->getType()->getPointerAddressSpace() && global &&
         !global->isConstant() && !global->isThreadLocal() &&
         !global->getAddressSpace()) {
       if (auto area=originalCpuArea(*global,image)) {
