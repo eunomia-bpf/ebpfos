@@ -29,7 +29,7 @@ def table(path,fields,rows):
 def mechanism(cause):
     lower=cause.lower()
     if 'indirect' in lower or 'function address' in lower:
-        return 'checked indirect dispatch','SC','close actual callback/ops target sets and preserve source receiver types'
+        return 'checked indirect dispatch','SC','check actual callback/ops target BTF and native C ABI at the open boundary; preserve source receiver types'
     if 'or_null' in lower or 'non-null' in lower or 'nonnull' in lower:
         return 'NULL checks','V','retain original source NULL guards and nullable pointer transport; no invented guard'
     if any(s in lower for s in ['abi','prototype','native binding','native-boundary','argument register','stack arguments']):
@@ -56,11 +56,17 @@ def publish(args,completed):
         if label not in completed:
             counts.append(dict(module=module,functions=len(selected),compiled='pending',own_body_admitted='pending',closure_complete='pending',loads='pending'))
             continue
-        result=read(arm/'result.json.gz');audit=read(arm/'audit.json.gz');rows=result['root_rows']
+        result=read(arm/'result.json.gz');audit=read(arm/'audit.json.gz')
+        with gzip.open(arm/'per-function.jsonl.gz','rt') as stream:all_rows=[json.loads(line) for line in stream]
+        audit_module.refresh_verifier_causes(arm,all_rows)
+        by_name={row['function']:row for row in all_rows}
+        rows=[by_name[row['function']] for row in result['root_rows']]
+        for row in rows:row['normalized_cause']=None if row['admitted'] else audit_module.cause(row)
+        assert sum(row['compiled'] for row in rows)==result['compiled']
+        assert sum(row['admitted'] for row in rows)==result['admitted']
         assert {x['function'] for x in rows}==selected and len(rows)==len(selected)
         assert audit['complete_triplets']==result['ready'] and audit['own_body_evidence_matches']
         counts.append(dict(module=module,functions=len(selected),compiled=result['compiled'],own_body_admitted=result['admitted'],closure_complete=result['closure_complete'],loads=result['ready']))
-        with gzip.open(arm/'per-function.jsonl.gz','rt') as f:all_rows=[json.loads(line) for line in f]
         if result['ready']:
             checked=audit_module.physical_object_readback(arm,all_rows)
             packed(arm/'physical-object-audit.json.gz',dict(objects=checked,compiler_calls=0,kvm_calls=0))

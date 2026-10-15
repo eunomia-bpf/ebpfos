@@ -1,0 +1,73 @@
+function,parent,commit,source_sha256,body_ir_equal,entry_ir_equal,parent_entry,commit_entry,compiler_calls,kvm_calls
+wq_worker_running,351a4a21e281de0cb0acae77053418a2c2e8b25a,2e672a164a94a8012496beac3ae27c446a1593b5,2d0716fa276ddfebaf0dc1ecb6a45e3aac213a2400669a85a5069502126430ee,True,False,"define i32 @__wk_load_test(ptr %0) #4 section ""syscall"" {
+entry:
+  call void @wq_worker_running(ptr @__wk_arg_0) #9,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #4 section ""syscall"" {
+entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)(),
+  %native.member = getelementptr i8, ptr %native.task, i64 0,
+  call void @wq_worker_running(ptr %native.member) #9,
+  ret i32 0,
+}",2,0
+path_put,351a4a21e281de0cb0acae77053418a2c2e8b25a,2e672a164a94a8012496beac3ae27c446a1593b5,d13c0b90bedf26de40e324e8e9d4aa12431bd96c6b56a843f7839ce59266d5e7,True,True,"define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @path_put(ptr @__wk_arg_0) #6,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @path_put(ptr @__wk_arg_0) #6,
+  ret i32 0,
+}",2,0
+update_rq_clock,351a4a21e281de0cb0acae77053418a2c2e8b25a,2e672a164a94a8012496beac3ae27c446a1593b5,a990318d5bfa95c5b7e806139b1e20d1028740d92490c873331d84514aae439b,True,False,"define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @update_rq_clock(ptr @__wk_arg_0) #6,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues),
+  call void @update_rq_clock(ptr %native.cpu.storage) #6,
+  ret i32 0,
+}",2,0
+wq_worker_running,90d54c7d7f9a7debe38b31b172de25c9dd6e86b0,a74e5dde27d7c474b8d560276c8430364e3c2e42,2d0716fa276ddfebaf0dc1ecb6a45e3aac213a2400669a85a5069502126430ee,True,True,"define i32 @__wk_load_test(ptr %0) #4 section ""syscall"" {
+entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)(),
+  %native.member = getelementptr i8, ptr %native.task, i64 0,
+  call void @wq_worker_running(ptr %native.member) #9,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #4 section ""syscall"" {
+entry:
+  %native.task = call ptr inttoptr (i64 158 to ptr)(),
+  %native.member = getelementptr i8, ptr %native.task, i64 0,
+  call void @wq_worker_running(ptr %native.member) #9,
+  ret i32 0,
+}",2,0
+path_put,90d54c7d7f9a7debe38b31b172de25c9dd6e86b0,a74e5dde27d7c474b8d560276c8430364e3c2e42,d13c0b90bedf26de40e324e8e9d4aa12431bd96c6b56a843f7839ce59266d5e7,True,True,"define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @path_put(ptr getelementptr (i8, ptr @init_fs, i64 24)) #6,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @path_put(ptr getelementptr (i8, ptr @init_fs, i64 24)) #6,
+  ret i32 0,
+}",2,0
+update_rq_clock,90d54c7d7f9a7debe38b31b172de25c9dd6e86b0,a74e5dde27d7c474b8d560276c8430364e3c2e42,a990318d5bfa95c5b7e806139b1e20d1028740d92490c873331d84514aae439b,True,True,"define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues),
+  call void @update_rq_clock(ptr %native.cpu.storage) #6,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  %native.cpu.storage = call ptr inttoptr (i64 154 to ptr)(ptr @runqueues),
+  call void @update_rq_clock(ptr %native.cpu.storage) #6,
+  ret i32 0,
+}",2,0
+path_put,5c4de8919ab139096479ffaa8fc7b91a9698a32d,e0ecc301e78b098ab7dab953247980ec6836e0eb,d13c0b90bedf26de40e324e8e9d4aa12431bd96c6b56a843f7839ce59266d5e7,True,False,"define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @path_put(ptr @__wk_arg_0) #6,
+  ret i32 0,
+}","define i32 @__wk_load_test(ptr %0) #3 section ""syscall"" {
+entry:
+  call void @path_put(ptr getelementptr (i8, ptr @init_fs, i64 24)) #6,
+  ret i32 0,
+}",2,0

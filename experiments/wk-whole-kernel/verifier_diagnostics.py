@@ -38,7 +38,7 @@ def classify(text):
     for pattern, category in [
         ('map is exclusively owned by another BPF program', 'map_ownership'),
         (r'\bR\d+ !read_ok\b', 'register_initialization'),
-        ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited|Possibly NULL pointer passed to trusted arg\\d+|nonzero byte count requires a non-NULL buffer', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
+        ('dereference of modified percpu_ptr_|invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited|Possibly NULL pointer passed to trusted arg\\d+|nonzero byte count requires a non-NULL buffer', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
         ('too large|too many|too complex|complexity', 'verifier_limit'),
@@ -69,7 +69,7 @@ def verifier_failure(text):
             last_instruction = int(match[1])
             break
     pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
-        r"not allowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
+        r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
         r"pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|"

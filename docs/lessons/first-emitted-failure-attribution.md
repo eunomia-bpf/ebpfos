@@ -89,3 +89,7 @@ regression still reports unknown opcode. Both runtime tests already pass their
 real `EINVAL` load/rollback controls. No bytecode, compiler, verifier or execution
 changes follow the extraction repair. A deliberately changed instruction is
 not evidence that validation reached that instruction's opcode check.
+
+## Modified per-CPU pointers were reported without a diagnostic, 2026-10-15
+
+WK's [145-regression attribution](../history/wk-runs/wk-module-cut-20261015T044116Z/regressions.md) rereads all145 old/current KVM triplets. Eighteen current loads actually end with `dereference of modified percpu_ptr_ ptr R1 off=… disallowed`; the reader omitted `disallowed` and called them `no_diagnostic`. The stateless parser now retains the terminating text and instruction, with a regression control. No compiler, bytecode, kernel check or admission flag changes. Raw paired tails and entry disassemblies remain under `results/wk-module-cut-20261015T044116Z/regressions/`. Their new per-CPU producer is attributed separately from Linux-body safety; changed entry fixtures and image/BTF prevent an isolated whole-compiler claim.

@@ -11,7 +11,7 @@ never permission to compile that outside body or insert a placeholder.
 [outside-apis.csv](outside-apis.csv) selects direct outside APIs missing from
 the current compiler definition for the existing BTF/ELF bulk registrar.
 Original prototypes, native bodies, flags, trust/lifetime obligations and KVM
-configuration/limits remain. Indirect target closure is still checked.
+configuration/limits remain. The measured compiler still refuses unresolved indirect targets; the next mechanism is checked open-boundary dispatch, with actual BTF and native C ABI checks.
 
 Default target is 8250. Compiler/own-body counts and normalized failure classes
 will decide whether its remaining work is clearly larger than tracefs. No

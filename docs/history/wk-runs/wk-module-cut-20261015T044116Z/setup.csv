@@ -12,3 +12,8 @@ entries_executed,False
 original_functions,214
 source_direct_outside_union,150
 additional_native_apis,61
+reader_dependency_files,91
+reader_inventory_rows,21625
+reader_manifest_changed_rows,0
+reader_refresh_compiler_calls,0
+reader_refresh_kvm_calls,0

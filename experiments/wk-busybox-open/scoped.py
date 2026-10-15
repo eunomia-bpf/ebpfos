@@ -268,6 +268,12 @@ def measure(args):
                 index=ids[name];folder=work/str(index);folder.mkdir(exist_ok=True);logs=raw/'compile'/str(index)
                 source=work/f'{index}.bc'
                 try:
+                    if module_mode and name in originals-roots:
+                        return index,dict(id=index,function=name,compiled=False,admitted=False,
+                            compilation_attempted=False,compiler_stage='native-boundary',
+                            compiler_cause='native-boundary: outside module function lacks a checked native binding',
+                            compiler_message='lowering-introduced outside body requires a native binding: '+name,
+                            own_body_verdict='not_compiled',verification='not_compiled'),None
                     rc,text,native=imports(source,index,folder,logs)
                     if rc:return index,dict(id=index,function=name,compiled=False,admitted=False,compiler_stage='native-boundary',
                         compiler_message=runner.message(text),own_body_verdict='not_compiled',verification='not_compiled'),None

@@ -50,6 +50,13 @@ class PointerStoreDiagnostics(unittest.TestCase):
             self.assertEqual(run.verifier_failure(raw), (diagnostic, instruction))
             self.assertEqual(run.classify(diagnostic), 'btf_prototype')
 
+    def test_modified_percpu_diagnostic_is_not_empty(self):
+        diagnostic = 'dereference of modified percpu_ptr_ ptr R1 off=155840 disallowed'
+        text = ('3: (85) call bpf_this_cpu_ptr#154\n'+diagnostic+'\n'
+                'processed 3 insns (limit 1000000) max_states_per_insn 0\n')
+        self.assertEqual(run.verifier_failure(text), (diagnostic, 3))
+        self.assertEqual(run.classify(diagnostic), 'pointer_provenance')
+
     def test_optional_native_record_note_does_not_replace_later_stop(self):
         diagnostic = ('arg#0 pointer type STRUCT page must point to scalar, '
                       'or struct with scalar')

@@ -578,3 +578,7 @@ embedded task record (`kernel/kernel/sched/cputime.c:636`). The corrected
 4,096 completed calls agree after tick conversion. Raw mismatch and both
 oracles remain under `results/v-embedded-inputs-20261014/`; the arithmetic
 update branch remains unexecuted. Match the oracle's actual state object.
+
+## Inventory shard readback, 2026-10-15
+
+The [WK module-cut setup/CSV](../history/wk-runs/wk-module-cut-20261015T044116Z/setup.md) initially reads `functions.tsv` after the reader actually emits `functions-0.tsv`. The first host readback stops without compiling or loading any BPF. Reading the actual shard yields identical previous/candidate manifests (21,625 rows) and preserves both compressed tables; the new reader's91 dependency files match the frozen module compiler. Evidence: `results/wk-busybox-open-scope-20261015T035022Z/next-compiler-87fe3cef6/initial-manifest-readback.json.gz` and `reader-pin.json.gz`. Filename assumptions supply no missing-function or admission delta.

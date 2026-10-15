@@ -1,0 +1,6 @@
+cause,functions,lost_admissions,owner_breakdown
+btf_prototype: arg## fixed memory cannot erase typed write authority,112,9,"{""U (entry producer); V (callee contract)"": 112}"
+pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,18,4,"{""U (per-CPU entry producer); WK (diagnostic reader)"": 18}"
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",13,0,"{""V (global contract); U (entry producer)"": 7, ""V (global contract); U (entry/loop pointer transport)"": 6}"
+"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",1,1,"{""V (global contract); U (entry/loop pointer transport)"": 1}"
+"other: # type=ptr_ expected=fp, pkt, pkt_meta, map_key, map_value, mem, ringbuf_mem, buf, trusted",1,1,"{""U (entry producer); V (callee contract)"": 1}"
