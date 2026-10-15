@@ -299,3 +299,7 @@ Coordinator plan from these statements:
   - Iteration budgets for loops the verifier cannot bound (U).
   - PX2 de-risks the dispatch and budget mechanisms first.
 - Safety is never weakened: an unproven fact becomes an explicit check whose failure path traps or returns an error.
+
+> 如果一段时间(3-6h)没有明确进展, 就得看看是不是路线不对, 是不是卡住了
+
+Coordinator rule: the hourly check keeps a history of the main metric (the chosen module's admission, the BusyBox open-boundary count and the whole-image counts). When it has not clearly risen for 3-6 hours, the check stops redirecting lanes and does a route review: why it is stuck, whether the approach itself is wrong, and what to change. The result goes to the operator.
