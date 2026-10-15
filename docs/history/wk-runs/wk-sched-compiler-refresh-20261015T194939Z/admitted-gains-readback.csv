@@ -1,0 +1,5 @@
+function,previous_cause,previous_compiled,current_compiled,current_admitted,current_closure,candidate_commit,lane,mechanism,isolated_causal_replay
+cpu_in_idle,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,False,True,True,True,05c2f5df0,U,typed linker-symbol comparisons,False
+in_sched_functions,kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,False,True,True,True,05c2f5df0,U,typed linker-symbol comparisons,False
+rq_offline_fair,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,True,True,True,True,35bda0664,U,whole CPU-template selection before field offsets,False
+rq_online_fair,pointer_provenance: dereference of modified percpu_ptr_ ptr # off=# disallowed,True,True,True,True,35bda0664,U,whole CPU-template selection before field offsets,False
