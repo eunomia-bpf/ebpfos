@@ -119,8 +119,13 @@ std::string integerDeclarations(const ebpfos::BTF &image) {
 }
 }
 int main(int argc,char **argv) {
-  bool owned=argc==6 && StringRef(argv[5])=="--owned-frames";
-  if(argc!=5 && !owned){errs()<<"usage: record-adapters IMAGE_BTF NATIVE_DEF OUTPUT_C MANIFEST_JSON [--owned-frames]\n";return 2;}
+  bool owned=false,callers=false;
+  for(int i=5;i<argc;++i) {
+    if(StringRef(argv[i])=="--owned-frames")owned=true;
+    else if(StringRef(argv[i])=="--caller-shims")callers=true;
+    else {errs()<<"unknown record-adapters option\n";return 2;}
+  }
+  if(argc<5 || (callers && !owned)){errs()<<"usage: record-adapters IMAGE_BTF NATIVE_DEF OUTPUT_C MANIFEST_JSON [--owned-frames [--caller-shims]]\n";return 2;}
   ebpfos::BTF image(argv[1]);if(!image.data){errs()<<image.error<<'\n';return 1;}
   auto list=ebpfos::native_set::read(argv[2]);Generator generator(image);
   struct Entry {std::string native,symbol,record,body;unsigned id,prototype,pointers;};
@@ -193,6 +198,27 @@ int main(int argc,char **argv) {
       body+="#ifdef EBPFOS_RECORD_KSYMS\nextern struct "+record+" *"+allocation+"(void) __attribute__((section(\".ksyms\")));\n";
       body+="extern void "+release+"(struct "+record+" *frame) __attribute__((section(\".ksyms\")));\n";
       body+="extern int "+symbol+"(struct "+record+" *frame) __attribute__((section(\".ksyms\")));\n#else\n";
+      if(callers) {
+        // Compile this arm as native LLVM IR, then inline it at compatible
+        // source calls before BPF code generation. C performs the source ABI
+        // coercions for value records; LLVM never guesses their registers.
+        auto forward="__ebpfos_record_forward_"+suffix;
+        std::string shim="__attribute__((__always_inline__,__used__)) "+
+            (type->type?valueName(type->type):"void")+" "+forward+"(";
+        for(unsigned i=0;i<btf_vlen(type);++i) {
+          if(i)shim+=", ";shim+=valueName(btf_params(type)[i].type)+" arg"+std::to_string(i);
+        }
+        if(!btf_vlen(type))shim+="void";
+        shim+=") {\n  struct "+record+" *frame = "+allocation+"();\n";
+        shim+="  if (!frame) { bpf_ebpfos_kop_ud2_terminal(); __builtin_unreachable(); }\n";
+        for(unsigned i=0;i<btf_vlen(type);++i)
+          shim+="  frame->arg"+std::to_string(i)+" = arg"+std::to_string(i)+";\n";
+        shim+="  int status = "+symbol+"(frame);\n  if (status) { "+release+"(frame); bpf_ebpfos_kop_ud2_terminal(); __builtin_unreachable(); }\n";
+        if(type->type)shim+="  "+valueName(type->type)+" result = frame->result;\n";
+        shim+="  "+release+"(frame);\n  return"+(type->type?std::string(" result"):std::string())+";\n}\n";
+        auto before=body.rfind("#else\n");body.insert(before,shim);
+        row["caller"]=forward;
+      }
       body+="__attribute__((__noinline__,__used__)) struct "+record+" *"+allocation+"(void) { return __ebpfos_native_frame_alloc(sizeof(struct "+record+")); }\n";
       body+="__attribute__((__noinline__,__used__)) void "+release+"(struct "+record+" *frame) { __ebpfos_native_frame_free(frame); }\n";
       body+="__attribute__((__noinline__,__used__)) int "+symbol+"(struct "+record+" *frame) {\n  if (!frame) return -22;\n";
@@ -231,6 +257,7 @@ int main(int argc,char **argv) {
   std::ofstream source(argv[3]);if(!source)return 1;
   source<<"/* Generated from matching image BTF; no registration is implied. */\n";
   if(owned)source<<"#ifndef EBPFOS_RECORD_KSYMS\nextern void *__ebpfos_native_frame_alloc(unsigned long size);\nextern void __ebpfos_native_frame_free(void *frame);\n#endif\n";
+  if(callers)source<<"#ifdef EBPFOS_RECORD_KSYMS\nextern __attribute__((__noreturn__)) void bpf_ebpfos_kop_ud2_terminal(void) __attribute__((section(\".ksyms\")));\n#endif\n";
   source<<integerDeclarations(image);
   source<<generator.declarations;
   std::set<unsigned> values;

@@ -86,3 +86,5 @@ extension and oracle selection are withdrawn, with zero KVM runs. Raw is
 compressed. Fixture-free #23's image is unchanged at
 `.build/p-file-user-window-native/image`. Earlier lifting evidence remains in
 [assembly batch](BATCH.md) and git history.
+
+[Generated caller-codec diagnostic/CSV](native-record-callers-20261015.md): four source calls pass ABI rewriting/LLVM verification/BPF codegen; all four KVM loads reject, new admissions 0 and executed pairs 0. Plain UD2 kfunc import is invalid; bpf_throw also lacks configured unwind support. Standalone experimental tool only; production integration withheld. Allocated frame bridges do not satisfy the operator’s new direct-call boundary requirement. P now audits matching-ABI native targets and per-call cost; SC keeps checked indirect dispatch.

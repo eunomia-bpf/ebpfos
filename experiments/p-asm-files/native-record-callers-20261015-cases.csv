@@ -1,0 +1,5 @@
+case,rewritten_calls,llvm_verified,bpf_codegen,bpf_throw_load,plain_ud2_kfunc_load,bpf_native_pairs
+value struct,1,1,1,-524,-13,0
+two-register return,1,1,1,-524,-13,0
+eight arguments,1,1,1,-524,-13,0
+pointer and value struct,1,1,1,-524,-13,0
