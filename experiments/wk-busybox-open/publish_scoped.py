@@ -447,7 +447,21 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         analysis += (f'\n[Same-root comparison](cohort-delta.csv) and [every changed flag](cohort-changes.csv) '
             f'to `{previous_name}/result.json.gz`: {movement}. Compiler, image/BTF and native definition '
             'differ; no isolated rule attribution. Comparison reads retained verdicts without new compiler or KVM calls.\n')
+        from first_stop import write as write_first_stops, status_summary
+        stop_counts, stop_classes = write_first_stops(raw, previous_scoped, output,
+            names, body_cause, table)
+        advanced = ', '.join(f"{r['previous_cause']}={r['functions']}" for r in stop_classes)
+        analysis += ('\n[Every first stop](first-stop-functions.csv), [phase-advance classes](first-stop-classes.csv) '
+            'and [transition totals](first-stop-counts.csv) compare all named roots, including instruction '
+            'positions and failing subprogram attribution. Newly admitted: '
+            f"{stop_counts.get('newly admitted', 0)}; advanced to a later check phase without admission: "
+            f"{stop_counts.get('advanced phase', 0)} ({advanced}); earlier-phase/admission regressions: "
+            f"{stop_counts.get('regressed', 0)}. Changed classes or instruction positions within a phase "
+            'have unestablished direction because compiler/image inputs changed; a larger instruction '
+            'number alone proves no progress. This diagnostic changes no admission flag.\n')
         comparison_text = ' Scoped cohort delta: ' + movement + '; differing inputs, no isolated attribution.'
+        comparison_text += (' ' + status_summary(stop_counts, stop_classes) +
+            f" [Classes/positions](../../{output.relative_to(ROOT)}/first-stop-classes.csv).")
     (output / 'analysis.md').write_text(analysis)
     relative = output.relative_to(ROOT)
     line = (f"Scoped open boundary BusyBox: **{result['closure_complete']}/1,012 ({result['closure_complete']/1012:.2%}) with closure**; "
@@ -476,7 +490,8 @@ After this analysis and all CSV extracts are pushed, the result publisher retire
         ['analysis.md', 'functions.csv', 'causes.csv', 'owners.csv', 'blocking-callees.csv',
          'uncompiled-callees.csv', 'counts.csv', 'object-audit.csv']]
     if previous_scoped is not None:
-        selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv']]
+        selected += [str((output / name).relative_to(ROOT)) for name in ['cohort-delta.csv', 'cohort-changes.csv',
+            'first-stop-functions.csv', 'first-stop-classes.csv', 'first-stop-counts.csv']]
     evidence = {name: digest((ROOT / name).read_bytes()) for name in selected}
     selected += ['experiments/wk-busybox-open/publish_scoped.py',
                  'experiments/wk-whole-kernel/hub_board.py', 'experiments/wk-whole-kernel/STATUS.md']

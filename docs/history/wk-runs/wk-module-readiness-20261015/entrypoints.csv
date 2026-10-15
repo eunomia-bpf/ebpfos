@@ -194,27 +194,27 @@ fs/pipe.c,do_pipe2,outside direct caller,x64_sys_call
 fs/pipe.c,free_pipe_info,outside direct caller,do_exit
 fs/pipe.c,pipe_fcntl,outside direct caller,__x64_sys_fcntl
 fs/pipe.c,alloc_pipe_info,outside direct caller,splice_direct_to_actor
-fs/pipe.c,pipe_unlock,outside direct caller,iter_file_splice_write
 fs/pipe.c,pipe_lock,outside direct caller,iter_file_splice_write
+fs/pipe.c,pipe_unlock,outside direct caller,iter_file_splice_write
 fs/pipe.c,pipe_wait_readable,outside direct caller,splice_from_pipe_next
-fs/pipe.c,pipe_unlock,outside direct caller,splice_from_pipe
 fs/pipe.c,pipe_lock,outside direct caller,splice_from_pipe
-fs/pipe.c,pipe_unlock,outside direct caller,splice_file_to_pipe
+fs/pipe.c,pipe_unlock,outside direct caller,splice_from_pipe
 fs/pipe.c,pipe_lock,outside direct caller,splice_file_to_pipe
+fs/pipe.c,pipe_unlock,outside direct caller,splice_file_to_pipe
 fs/pipe.c,pipe_wait_writable,outside direct caller,wait_for_space
-fs/pipe.c,pipe_unlock,outside direct caller,do_splice
 fs/pipe.c,pipe_double_lock,outside direct caller,do_splice
-fs/pipe.c,pipe_unlock,outside direct caller,ipipe_prep
+fs/pipe.c,pipe_unlock,outside direct caller,do_splice
 fs/pipe.c,pipe_lock,outside direct caller,ipipe_prep
+fs/pipe.c,pipe_unlock,outside direct caller,ipipe_prep
 fs/pipe.c,pipe_wait_readable,outside direct caller,ipipe_prep
+fs/pipe.c,pipe_lock,outside direct caller,opipe_prep
 fs/pipe.c,pipe_unlock,outside direct caller,opipe_prep
 fs/pipe.c,pipe_wait_writable,outside direct caller,opipe_prep
-fs/pipe.c,pipe_lock,outside direct caller,opipe_prep
-fs/pipe.c,pipe_unlock,outside direct caller,__x64_sys_vmsplice
 fs/pipe.c,pipe_lock,outside direct caller,__x64_sys_vmsplice
+fs/pipe.c,pipe_unlock,outside direct caller,__x64_sys_vmsplice
 fs/pipe.c,generic_pipe_buf_try_steal,outside direct caller,user_page_pipe_buf_try_steal
-fs/pipe.c,pipe_unlock,outside direct caller,do_tee
 fs/pipe.c,pipe_double_lock,outside direct caller,do_tee
+fs/pipe.c,pipe_unlock,outside direct caller,do_tee
 fs/ramfs,ramfs_init_fs_context,callback passed across boundary,__initstub__kmod_ramfs__434_329_init_ramfs_fs5 -> register_filesystem arg0
 fs/ramfs,ramfs_kill_sb,callback passed across boundary,__initstub__kmod_ramfs__434_329_init_ramfs_fs5 -> register_filesystem arg0
 fs/ramfs,ramfs_fill_super,callback passed across boundary,ramfs_get_tree -> vfs_get_super arg2
@@ -283,15 +283,15 @@ fs/tracefs,eventfs_root_lookup,ops/driver/init initializer,eventfs_dir_inode_ope
 fs/tracefs,eventfs_set_attr,ops/driver/init initializer,eventfs_dir_inode_operations
 fs/tracefs,eventfs_iterate,ops/driver/init initializer,eventfs_file_operations
 fs/tracefs,eventfs_set_attr,ops/driver/init initializer,eventfs_file_inode_operations
-fs/tracefs,tracefs_remove,outside direct caller,trace_array_create_dir
 fs/tracefs,__create_dir,outside direct caller,trace_array_create_dir
+fs/tracefs,tracefs_remove,outside direct caller,trace_array_create_dir
 fs/tracefs,__create_dir,outside direct caller,init_tracer_tracefs
 fs/tracefs,__create_dir,outside direct caller,trace_options_init_dentry
 fs/tracefs,tracefs_create_file,outside direct caller,trace_create_file
 fs/tracefs,tracefs_remove,outside direct caller,__remove_instance
 fs/tracefs,tracefs_create_instance_dir,outside direct caller,create_trace_instances
-fs/tracefs,tracefs_create_file,outside direct caller,register_stat_tracer
 fs/tracefs,__create_dir,outside direct caller,register_stat_tracer
+fs/tracefs,tracefs_create_file,outside direct caller,register_stat_tracer
 fs/tracefs,tracefs_remove,outside direct caller,destroy_session
 fs/tracefs,eventfs_remove_dir,outside direct caller,remove_event_file_dir
 fs/tracefs,eventfs_create_dir,outside direct caller,event_create_dir

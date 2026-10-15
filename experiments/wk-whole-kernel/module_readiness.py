@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 import csv
 import gzip
 import json
+import io
 from pathlib import Path
 import re
 
@@ -56,6 +57,19 @@ def table(filename, rows, fields=None):
         w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
     if filename.stat().st_size>1_000_000: raise ValueError('CSV exceeds 1 MB: '+str(filename))
 
+
+def table_parts(directory, prefix, records):
+    if not records:return
+    fields=list(records[0]);chunks=[];chunk=[];size=0
+    for record in records:
+        stream=io.StringIO();csv.DictWriter(stream,fieldnames=fields,lineterminator='\n').writerow(record)
+        length=len(stream.getvalue().encode())
+        if size+length>900000 and chunk:chunks.append(chunk);chunk=[];size=0
+        chunk.append(record);size+=length
+    if chunk:chunks.append(chunk)
+    for index,chunk in enumerate(chunks,1):table(directory/f'{prefix}-{index:02d}.csv',chunk,fields)
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--raw',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args()
     root=Path(__file__).resolve().parents[2];raw=args.raw;out=args.out;out.mkdir(parents=True,exist_ok=True)
@@ -74,11 +88,11 @@ def main():
     for module,names in sorted(groups.items()):
         if not (candidate(module) or module in REQUESTED): continue
         boundary=defaultdict(set)
-        for name in names:
+        for name in sorted(names):
             for callee in functions[name]['calls']:
                 if callee not in names: boundary[callee].add(name)
         hardware={}
-        for callee,callers in boundary.items():
+        for callee,callers in sorted(boundary.items()):
             f=functions.get(callee,{});source=f.get('unit') or f.get('source','')
             # An intentionally narrow, auditable lower bound, not an assembly-name guess.
             low=bool(f.get('assembly_sites') and not f.get('calls') and source.startswith(('arch/x86/','drivers/clocksource/','drivers/irqchip/')))
@@ -99,7 +113,7 @@ def main():
             module_entries.append(entry)
         for caller,f in functions.items():
             if caller in names: continue
-            for callee in set(f['calls'])&names:
+            for callee in sorted(set(f['calls'])&names):
                 module_entries.append(dict(module=module,function=callee,kind='outside direct caller',source=caller))
         entries.extend(module_entries)
         for arm,data in [('full historical',full),('latest open checked',opened)]:
@@ -129,6 +143,8 @@ def main():
     focused=set(REQUESTED)|{x['module'] for x in eligible[:3]}
     table(out/'native-boundaries.csv',[x for x in boundaries if x['module'] in focused])
     table(out/'entrypoints.csv',[x for x in entries if x['module'] in focused])
+    table_parts(out,'all-entrypoints',entries)
+    table_parts(out,'all-native-boundaries',boundaries)
     detail=[]
     for n,f in sorted(functions.items()):
         if owner[n] not in focused:continue

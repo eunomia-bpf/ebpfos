@@ -275,3 +275,5 @@ Hold the compiler, source image and selected functions fixed while changing one 
 [unmeasured bodies versus verifier rejections](partial-stock-cohort-scope.md).
 
 [loop scalar range](loop-scalar-range.md), [shared state extraction](shared-state-extraction.md), [duplicate image batches](duplicate-image-batches.md).
+
+The [October15 complete first-stop comparison/CSVs](../history/wk-runs/wk-busybox-open-scope-20261015T003254Z-result/first-stop-analysis.md) distinguishes18 new admissions,127 later-phase stops without admission and145 earlier-phase/admission regressions, including15 lost admissions. Another60 class changes and52 position changes within a phase have unestablished direction: changed bytecode positions cannot establish progress. All1,012 pairs retain both causes, positions and failing subprograms; phase movement does not remove remaining body/closure obligations. Four focused and23 existing publisher controls pass.
