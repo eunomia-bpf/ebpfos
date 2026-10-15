@@ -1,0 +1,7 @@
+metric,value
+archived_members,668
+all_hashes_match,True
+removed_bytes,52481061
+retired_build,.build/u-scheduler-offsets-20261015
+retained_inputs,.build/u-scheduler-current-cpu-20261015
+published_commit,f789182ae
