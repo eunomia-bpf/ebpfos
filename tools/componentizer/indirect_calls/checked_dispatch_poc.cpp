@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Scoped PoC: borrow source IR/BTF; emit only new native entries, never a copy
+// of the whole source module. Unselected source bodies remain lazy.
+#include "../static_calls/pass.cpp"
+#include "checked_dispatch.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include <fstream>
+int main(int argc,char **argv) {
+  if(argc!=5 && argc!=7)return 2;
+  LLVMContext context;SMDiagnostic error;
+  auto module=getLazyIRFileModule(argv[1],error,context,true);if(!module)return 2;
+  if(auto e=module->materializeMetadata()){errs()<<toString(std::move(e));return 2;}
+  std::ifstream names(argv[3]);if(!names)return 2;
+  std::vector<std::string> group;std::set<std::string> unique;std::string name;
+  while(std::getline(names,name)) {
+    if(name.empty() || !unique.insert(name).second)return 2;
+    auto *f=module->getFunction(name);if(!f){errs()<<"missing scoped function: "<<name<<'\n';return 2;}
+    if(auto e=f->materialize()){errs()<<toString(std::move(e));return 2;}group.push_back(name);
+  }
+  if(argc==7) {
+    CheckedIndirectLower pass;auto report=pass.lower(*module,argv[2],argv[5],argv[6]);
+    for(auto &name:group)if(verifyFunction(*module->getFunction(name),&errs()))return 1;
+    report["group_size"]=int64_t(group.size());report["registered"]=false;
+    outs()<<formatv("{0:2}\n",json::Value(std::move(report)));return 0;
+  }
+  Module native("checked_dispatch",context);native.setTargetTriple(module->getTargetTriple());
+  native.setDataLayout(module->getDataLayout());
+  ebpfos::ImageTypes types(argv[2],module->getDataLayout());
+  json::Array rows,references;unsigned changed=0,refused=0;
+  std::ofstream definitions(std::string(argv[4])+".def");if(!definitions)return 2;
+  {
+    Analysis source(*module,argv[2],false);ebpfos::CheckedDispatch dispatch(native,types);
+    for(auto &name:group) {
+      auto *f=module->getFunction(name);SmallVector<CallInst *,8> sites;
+      for(auto &instruction:instructions(f))for(auto &operand:instruction.operands()) {
+        auto *target=function(operand);
+        if(!target || target->isIntrinsic())continue;
+        if(auto *call=dyn_cast<CallBase>(&instruction);call && &operand==&call->getCalledOperandUse())continue;
+        unsigned prototype=source.prototype(target);
+        auto *entry=dispatch.reference(*target,prototype);auto row=source.site(&instruction);
+        row["symbol"]=target->getName();row["prototype"]=prototype;
+        if(entry) {
+          auto *import=module->getFunction(entry->getName());
+          if(!import)import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),*module);
+          import->setSection(".ksyms");IRBuilder<> builder(&instruction);
+          auto *value=builder.CreateCall(import);
+          operand=builder.CreateIntToPtr(value,operand->getType());
+          row["entry"]=entry->getName();row["status"]="typed_reference_emitted";
+        } else row["status"]="refused";
+        references.push_back(std::move(row));
+      }
+      for(auto &instruction:instructions(f))if(auto *call=dyn_cast<CallInst>(&instruction))
+        if(!call->isInlineAsm() && !function(call->getCalledOperand()) &&
+           !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call))sites.push_back(call);
+      // Resolve every source signature before changing operands/instructions.
+      SmallVector<unsigned,8> prototypes;for(auto *call:sites)prototypes.push_back(source.sourceCallPrototype(call,0));
+      for(unsigned i=0;i<sites.size();++i) {
+        auto *old=sites[i];auto row=source.site(old);unsigned proto=prototypes[i];row["prototype"]=proto;
+        Function *entry=proto ? dispatch.entry(old->getFunctionType(),proto) : nullptr;
+        if(entry && old->getCallingConv()==CallingConv::C && !old->hasOperandBundles() && !old->isMustTailCall()) {
+          auto *import=module->getFunction(entry->getName());
+          if(!import)import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),*module);
+          import->setSection(".ksyms");
+          // PoC declaration only. Production uses the native-image importer;
+          // this diagnostic neither registers an entry nor claims admission.
+          if(!ebpfos::CheckedDispatch::replace(*old,*import))return 1;
+          row["status"]="typed_dispatch_emitted";row["entry"]=entry->getName();++changed;
+        } else {row["status"]="refused";row["reason"]=proto?"unsupported_native_dispatch_abi":"missing_source_call_prototype";++refused;}
+        rows.push_back(std::move(row));
+      }
+    }
+    for(auto &[prototype,entry]:dispatch.entries)
+      definitions<<"NATIVE_FUNCTION("<<entry->getName().str()<<", "<<entry->getName().str()<<", "
+        <<(entry->getReturnType()->isPointerTy()?"KF_RET_NULL":"0")<<")\n";
+    for(auto &[name,entry]:dispatch.references)
+      definitions<<"NATIVE_FUNCTION("<<entry->getName().str()<<", "<<entry->getName().str()<<", 0)\n";
+  }
+  for(auto &name:group)if(verifyFunction(*module->getFunction(name),&errs()))return 1;
+  if(verifyModule(native,&errs()))return 1;
+  std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 1;
+  WriteBitcodeToFile(native,output);
+  outs()<<formatv("{0:2}\n",json::Value(json::Object{{"group_size",int64_t(group.size())},
+    {"advanced",changed},{"refused",refused},{"registered",false},{"admitted",0},
+    {"references",std::move(references)},{"calls",std::move(rows)}}));
+}

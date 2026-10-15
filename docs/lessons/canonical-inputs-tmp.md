@@ -286,3 +286,9 @@ rseq checks are reused committed extracts, not fresh execution or fresh raw
 re-extraction. The missing-file traceback stays with the fresh raw run. No
 canonical source/image is copied or substituted, and no KVM repeat is needed
 for this reporting correction.
+
+The [October 15 dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+finds WK's retired `003254Z/assembly.bc` absent (tool exit 2). The durable
+canonical IR remains available and is borrowed for the scoped retry, hash
+`d391012a6ba4`. This changes the preparation cohort; the result is source
+lowering feedback, not a paired admission delta.

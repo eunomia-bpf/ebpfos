@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Included after Analysis. This pass requires P's matching-image definitions;
+// a prototype never supplies a closed target set or a memory capability.
+struct CheckedIndirectLower:PassInfoMixin<CheckedIndirectLower> {
+  json::Object lower(Module &module,const char *sourcePath,const char *imagePath,const char *listPath) {
+    Analysis source(module,sourcePath,false);
+    ebpfos::ImageTypes sourceTypes(sourcePath,module.getDataLayout()),image(imagePath,module.getDataLayout());
+    auto list=ebpfos::native_set::read(listPath);
+    DIBuilder debug(module,true);auto *file=debug.createFile("checked_dispatch","compiler");
+    ebpfos::DebugTypes sourceDebug(sourceTypes,debug,file,true),imageDebug(image,debug,file,true);
+    struct Call {CallInst *instruction;unsigned prototype;};SmallVector<Call,32> calls;
+    struct Reference {Use *use;Function *target;unsigned prototype;};SmallVector<Reference,32> references;
+    for(auto &f:module)for(auto &i:instructions(f)) {
+      if(auto *call=dyn_cast<CallInst>(&i);call && !call->isInlineAsm() && !function(call->getCalledOperand()) &&
+          !ebpfos::cpuSelectionSource(*call) && !ebpfos::stockScalarHelperRead(*call))
+        calls.push_back({call,source.sourceCallPrototype(call,0)});
+      for(auto &operand:i.operands())if(auto *target=function(operand);target && !target->isIntrinsic()) {
+        if(auto *call=dyn_cast<CallBase>(&i);call && &operand==&call->getCalledOperandUse())continue;
+        references.push_back({&operand,target,source.prototype(target)});
+      }
+    }
+    // Registration metadata and native FUNC types are validated before any
+    // rewrite. The standard native importer will validate them again when it
+    // runs after this pass; it owns kfunc argument and result contracts.
+    auto import=[&](StringRef name,FunctionType *physical,DISubroutineType *expected,unsigned sourcePrototype=0)->Function * {
+      auto declared=list.sources.find(name.str());
+      if(declared==list.sources.end() || declared->second!=name || !list.entries.count(name.str()))return nullptr;
+      auto ids=image.image.find(BTF_KIND_FUNC,name);if(ids.size()!=1)return nullptr;
+      auto *native=image.image.type(ids[0]);
+      std::set<std::pair<unsigned,DIType *>> matched;
+      if(!expected || !image.describes(native->type,expected,matched,true,true))return nullptr;
+      if(sourcePrototype) {
+        auto *original=source.btf.type(sourcePrototype),*actual=image.image.type(native->type);
+        if(!original || !actual || btf_vlen(actual)!=btf_vlen(original)+1)return nullptr;
+        for(unsigned i=0;i<btf_vlen(original);++i) {
+          StringRef a=btf__name_by_offset(source.btf.data,btf_params(original)[i].name_off),
+            b=btf__name_by_offset(image.image.data,btf_params(actual)[i].name_off);
+          if((a.contains("__") || b.contains("__")) && a!=b)return nullptr;
+        }
+      }
+      auto *prior=module.getFunction(name);
+      if(prior && (!prior->isDeclaration() || prior->getFunctionType()!=physical))return nullptr;
+      imageDebug.supported=true;
+      auto *signature=dyn_cast_or_null<DISubroutineType>(imageDebug.get(native->type));
+      if(!signature || !imageDebug.supported)return nullptr;
+      auto *f=prior ? prior : Function::Create(physical,GlobalValue::ExternalLinkage,name,module);
+      f->setSection(".ksyms");f->setDSOLocal(false);
+      f->setSubprogram(debug.createFunction(file,name,name,file,0,signature,0,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
+      auto number=[&](unsigned n){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),n));};
+      f->setMetadata("ebpfos.native.entry",MDNode::get(module.getContext(),{
+        MDString::get(module.getContext(),name),MDString::get(module.getContext(),name),number(ids[0]),number(native->type)}));
+      return f;
+    };
+    auto *integer=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
+    auto *referenceSignature=debug.createSubroutineType(debug.getOrCreateTypeArray({integer}));
+    unsigned advanced=0,addresses=0;json::Array callRows,referenceRows;
+    for(auto &[use,target,prototype]:references) {
+      auto *instruction=dyn_cast<Instruction>(use->getUser());if(!instruction)continue;
+      auto row=source.site(instruction);row["prototype"]=prototype;row["symbol"]=target->getName();
+      auto name="__ebpfos_function_ref_"+target->getName().str();
+      auto *getter=prototype ? import(name,FunctionType::get(Type::getInt64Ty(module.getContext()),false),referenceSignature) : nullptr;
+      if(getter && target->getCallingConv()==CallingConv::C) {
+        IRBuilder<> builder(instruction);auto *value=builder.CreateCall(getter);
+        *use=builder.CreateIntToPtr(value,use->get()->getType());++addresses;
+        row["status"]="typed_function_reference";row["entry"]=getter->getName();
+      } else row["status"]="unchanged";
+      referenceRows.push_back(std::move(row));
+    }
+    for(auto &[old,prototype]:calls) {
+      auto row=source.site(old);row["prototype"]=prototype;
+      Function *entry=nullptr;
+      if(prototype && old->arg_size()<=4 && !old->getFunctionType()->isVarArg()) {
+        sourceDebug.supported=true;
+        auto *signature=dyn_cast_or_null<DISubroutineType>(sourceDebug.get(prototype));
+        if(signature && sourceDebug.supported) {
+          SmallVector<Metadata *> types(signature->getTypeArray().begin(),signature->getTypeArray().end());types.push_back(integer);
+          SmallVector<Type *> physical(old->getFunctionType()->params());physical.push_back(Type::getInt64Ty(module.getContext()));
+          auto name="__ebpfos_checked_p"+std::to_string(prototype);
+          entry=import(name,FunctionType::get(old->getType(),physical,false),debug.createSubroutineType(debug.getOrCreateTypeArray(types)),prototype);
+        }
+      }
+      if(entry && ebpfos::CheckedDispatch::replace(*old,*entry)) {
+        ++advanced;row["status"]="checked_dispatch";row["entry"]=entry->getName();
+      } else row["status"]="unchanged";
+      callRows.push_back(std::move(row));
+    }
+    debug.finalize();
+    return json::Object{{"advanced_calls",advanced},{"advanced_addresses",addresses},
+      {"calls",std::move(callRows)},{"references",std::move(referenceRows)}};
+  }
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *source=std::getenv("EBPFOS_STATIC_CALL_BTF"),*image=std::getenv("EBPFOS_TYPE_BTF"),
+      *list=std::getenv("EBPFOS_NATIVE_SET");
+    if(!source || !image || !list)report_fatal_error("checked indirect calls need source BTF and P's matching-image native set");
+    auto report=lower(module,source,image,list);
+    if(const char *path=std::getenv("EBPFOS_CHECKED_INDIRECT_OUT")) {
+      std::error_code error;raw_fd_ostream output(path,error);if(error)report_fatal_error("cannot write checked indirect report");
+      output<<formatv("{0:2}\n",json::Value(std::move(report)));
+    }
+    return PreservedAnalyses::none();
+  }
+};

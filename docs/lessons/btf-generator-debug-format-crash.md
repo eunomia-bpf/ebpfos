@@ -72,3 +72,13 @@ reproduces the same two display counts on the later completed caller-repair
 image, with both selected-structure displays and zero exits retained. WK keeps
 these warnings separate from the pending KVM verdicts on that image; changing
 the verifier's literal-NULL check did not resolve the display diagnostics.
+
+## C++ orchestration debug types, 2026-10-15
+
+The [checked-dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+records pahole 1.25 returning 1 on C++ template/reference DWARF, including
+`Unsupported DW_TAG_reference_type(0x10)`. Keeping debug information on the
+original C functions and generated C entries, while building the C++ host
+orchestrator without debug, permits BTF generation. The final eight-signature
+host comparison passes; neither attempt runs KVM. The archive retains
+`native-btf.json`, `native-btf-2.json` and the final commands/streams.

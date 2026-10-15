@@ -378,3 +378,13 @@ Twenty-eight controls and all463 source bodies pass; eight stores improve,
 with no classification losses and no admission/execution credit. The complete
 123-root immutable-receiver check has zero closed candidates; that rule is
 withheld. Raw: `results/sc-immutable-domains-20261015/evidence.tar.gz`.
+
+## Checked native dispatch and physical ABI, 2026-10-15
+
+The [class PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+uses typed L1 calls under the operator's open boundary, without emitting BPF
+callx or claiming closed source targets. BTF alone omits LLVM fastcc and can
+retain eliminated formals: the native catalog checks actual definitions and
+refuses both controls, weak bodies and flagged original kfuncs. Kernel object
+builds are not KVM proof; registration, published eBPF ABI leases and WK
+acceptance remain pending. Raw sources and failures are in the cited archive.

@@ -4,6 +4,8 @@
 #include "../btf_image_types.h"
 #include "binding.h"
 #include "function_references.h"
+#include "../indirect_calls/checked_dispatch.h"
+#include "../native_set/declarations.h"
 #include "registered_objects.h"
 #include "../indirect_calls/asm_memory_effects.h"
 #include "../indirect_calls/asm_body_calls.h"
@@ -2928,6 +2930,7 @@ struct Discovery:PassInfoMixin<Discovery> {
     Analysis a(m,btf);discoverBindings(a);std::error_code e;raw_fd_ostream out(path,e);if(e)report_fatal_error("cannot write static-call report");out<<formatv("{0:2}\n",json::Value(a.report()));return PreservedAnalyses::all();
   }
 };
+#include "../indirect_calls/checked_lower.h"
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-static-calls",LLVM_VERSION_STRING,[](PassBuilder &b){
@@ -2935,6 +2938,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       if(n=="ebpfos-static-call-discovery"){p.addPass(Discovery());return true;}
       if(n=="ebpfos-indirect-discovery"){p.addPass(IndirectDiscovery());return true;}
       if(n=="ebpfos-indirect-lower"){p.addPass(IndirectLower());return true;}
+      if(n=="ebpfos-checked-indirect-lower"){p.addPass(CheckedIndirectLower());return true;}
       if(n=="ebpfos-static-call-lower"){p.addPass(Lower());return true;}
       if(n=="ebpfos-static-call-bind"){p.addPass(Bind());return true;}return false;
     });

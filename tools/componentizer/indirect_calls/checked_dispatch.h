@@ -1,0 +1,259 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "../btf_debug_types.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Intrinsics.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
+
+namespace ebpfos {
+// One native entry per source prototype, not per possible target. The entry
+// keeps pointer arguments in typed registers for the ordinary kfunc checker.
+// Its internal guard is deliberately not a BPF-callable scalar dispatcher.
+struct CheckedDispatch {
+  Module &native;
+  ImageTypes &source;
+  DIBuilder debug;
+  DIFile *file;
+  DebugTypes types;
+  std::map<unsigned,Function *> entries;
+  std::map<std::string,Function *> references;
+  std::map<std::string,unsigned> referencePrototypes;
+  explicit CheckedDispatch(Module &native,ImageTypes &source):native(native),source(source),
+      debug(native),file(debug.createFile("checked_dispatch","compiler")),
+      types(source,debug,file,true) {
+    debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS checked dispatch",true,"",0);
+    if(!native.getModuleFlag("Debug Info Version"))
+      native.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+  }
+  ~CheckedDispatch() { debug.finalize(); }
+  Function *reference(Function &symbol,unsigned prototype) {
+    if(symbol.getCallingConv()!=CallingConv::C || !supported(symbol.getFunctionType(),prototype,false))return nullptr;
+    types.supported=true;
+    auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
+    if(!types.supported || !signature)return nullptr;
+    auto name=symbol.getName().str();
+    if(auto old=references.find(name);old!=references.end())
+      return referencePrototypes.at(name)==prototype ? old->second : nullptr;
+    auto &c=native.getContext();auto *word=Type::getInt64Ty(c);
+    auto *target=native.getFunction(name);
+    if(native.getNamedValue(name) && (!target || target->getFunctionType()!=symbol.getFunctionType() ||
+        target->getCallingConv()!=CallingConv::C))return nullptr;
+    if(!target)target=Function::Create(symbol.getFunctionType(),GlobalValue::ExternalLinkage,name,native);
+    if(native.getNamedValue("__ebpfos_function_ref_"+name))report_fatal_error("function reference entry symbol collision");
+    auto *f=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,
+      "__ebpfos_function_ref_"+name,native);
+    auto *integer=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
+    auto *scope=debug.createFunction(file,f->getName(),f->getName(),file,1,
+      debug.createSubroutineType(debug.getOrCreateTypeArray({integer})),1,
+      DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+    f->setSubprogram(scope);f->addFnAttr(Attribute::NoInline);
+    IRBuilder<> b(BasicBlock::Create(c,"entry",f));
+    b.SetCurrentDebugLocation(DILocation::get(c,1,0,scope));
+    b.CreateRet(b.CreatePtrToInt(target,word));
+    auto *metadata=native.getOrInsertNamedMetadata("ebpfos.checked.function.references");
+    metadata->addOperand(MDNode::get(c,{ValueAsMetadata::get(f),ValueAsMetadata::get(target),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(c),prototype))}));
+    appendToCompilerUsed(native,{f});references[name]=f;referencePrototypes[name]=prototype;return f;
+  }
+  static bool registerType(Type *type) {
+    return (type->isIntegerTy() && type->getIntegerBitWidth()<=64) ||
+      (type->isPointerTy() && !type->getPointerAddressSpace());
+  }
+  static Attribute::AttrKind extension(const ImageTypes &source,Type *type,unsigned id) {
+    if(!type->isIntegerTy() || type->getIntegerBitWidth()>=32)return Attribute::None;
+    auto *t=source.image.type(source.image.strip(id));
+    bool sign=t && ((btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_SIGNED)) ||
+      ((btf_is_enum(t) || btf_is_enum64(t)) && btf_kflag(t)));
+    return sign ? Attribute::SExt : Attribute::ZExt;
+  }
+  bool supported(FunctionType *physical,unsigned prototype,bool dispatch=true) {
+    auto *p=source.image.type(prototype);
+    if(!p || !btf_is_func_proto(p) || physical->isVarArg() ||
+       physical->getNumParams()!=btf_vlen(p) || (dispatch && physical->getNumParams()>4) ||
+       (!physical->getReturnType()->isVoidTy() && !registerType(physical->getReturnType())))return false;
+    for(auto *type:physical->params())if(!registerType(type))return false;
+    for(unsigned i=0;i<btf_vlen(p);++i)if(!btf_params(p)[i].type)return false;
+    auto abi=[&](Type *type,unsigned id) {
+      if(type->isVoidTy())return !id;
+      auto *t=source.image.type(source.image.strip(id));if(!t)return false;
+      if(type->isPointerTy())return btf_is_ptr(t);
+      return (btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t)) &&
+        (uint64_t(t->size)*8==type->getIntegerBitWidth() ||
+         (type->isIntegerTy(1) && btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_BOOL)));
+    };
+    if(!abi(physical->getReturnType(),p->type))return false;
+    for(unsigned i=0;i<btf_vlen(p);++i)
+      if(!abi(physical->getParamType(i),btf_params(p)[i].type))return false;
+    return true;
+  }
+  // This operates on P's actual native module, before its final link. A BTF
+  // FUNC alone cannot prove the machine calling convention or live formals.
+  // Taking only these checked C addresses also keeps their ABI live through
+  // subsequent native optimization. This catalog is shared by all call sites.
+  static std::pair<unsigned,unsigned> nativeCatalog(Module &module,ImageTypes &source) {
+    auto &c=module.getContext();auto *word=Type::getInt64Ty(c);
+    SmallVector<Constant *> addresses;unsigned refused=0;
+    auto scalar=[&](Type *physical,unsigned id) {
+      if(physical->isVoidTy())return !id;
+      auto *t=source.image.type(source.image.strip(id));if(!t)return false;
+      if(physical->isPointerTy())return !physical->getPointerAddressSpace() && btf_is_ptr(t);
+      return physical->isIntegerTy() && (btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t)) &&
+        (physical->getIntegerBitWidth()==t->size*8 || (physical->isIntegerTy(1) &&
+         btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_BOOL)));
+    };
+    for(auto &f:module) {
+      if(f.isDeclaration() || f.isIntrinsic())continue;
+      auto ids=source.image.find(BTF_KIND_FUNC,f.getName());
+      auto *p=ids.size()==1 ? source.image.type(source.image.type(ids[0])->type) : nullptr;
+      bool okay=f.getCallingConv()==CallingConv::C && !f.isVarArg() && !f.getAddressSpace() &&
+        !f.hasFnAttribute(Attribute::Naked) && !f.hasAvailableExternallyLinkage() && !f.isWeakForLinker() &&
+        p && btf_is_func_proto(p) && btf_vlen(p)==f.arg_size() && scalar(f.getReturnType(),p->type);
+      if(okay) {
+        auto tags=source.image.storageDeclTags.find(ids[0]);
+        // A prototype cannot stand in for acquire/release or special kfunc
+        // effects. Those entries need their original checked interface.
+        if(tags!=source.image.storageDeclTags.end())
+          for(auto &tag:tags->second)if(std::get<2>(tag)=="bpf_kfunc")okay=false;
+      }
+      if(okay) {
+        auto kind=extension(source,f.getReturnType(),p->type);
+        if(kind!=Attribute::None)okay &= f.hasRetAttribute(kind);
+      }
+      if(okay)for(auto &arg:f.args()) {
+        okay &= scalar(arg.getType(),btf_params(p)[arg.getArgNo()].type);
+        auto kind=extension(source,arg.getType(),btf_params(p)[arg.getArgNo()].type);
+        if(kind!=Attribute::None)okay &= arg.hasAttribute(kind);
+        for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
+                      Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
+          okay &= !arg.hasAttribute(kind);
+      }
+      if(okay)addresses.push_back(ConstantExpr::getPtrToInt(&f,word));else ++refused;
+    }
+    for(auto name:{"ebpfos_checked_native_functions","ebpfos_checked_native_function_count"})
+      if(auto *old=module.getNamedGlobal(name)) {
+        if(old->hasInitializer() && !old->isWeakForLinker())report_fatal_error("native callable catalog already defined");
+      }
+    auto *array=ArrayType::get(word,addresses.size());
+    auto *storage=new GlobalVariable(module,array,true,GlobalValue::PrivateLinkage,
+      ConstantArray::get(array,addresses),"__ebpfos_checked_native_storage");
+    auto publish=[&](StringRef name,Type *type,Constant *value) {
+      auto *old=module.getNamedGlobal(name);
+      if(old && old->getValueType()!=type)report_fatal_error("native catalog ABI differs");
+      auto *g=old ? old : new GlobalVariable(module,type,true,GlobalValue::ExternalLinkage,nullptr,name);
+      g->setInitializer(value);g->setConstant(true);g->setLinkage(GlobalValue::ExternalLinkage);
+      appendToCompilerUsed(module,{g});
+    };
+    publish("ebpfos_checked_native_functions",PointerType::getUnqual(c),storage);
+    publish("ebpfos_checked_native_function_count",Type::getInt32Ty(c),ConstantInt::get(Type::getInt32Ty(c),addresses.size()));
+    return {addresses.size(),refused};
+  }
+  Function *entry(FunctionType *physical,unsigned prototype) {
+    if(!supported(physical,prototype))return nullptr;
+    if(auto found=entries.find(prototype);found!=entries.end()) {
+      auto params=found->second->getFunctionType()->params();
+      if(found->second->getReturnType()!=physical->getReturnType() ||
+         params.drop_back()!=physical->params())return nullptr;
+      return found->second;
+    }
+    types.supported=true;
+    auto *signature=dyn_cast_or_null<DISubroutineType>(types.get(prototype));
+    if(!types.supported || !signature)return nullptr;
+    auto &c=native.getContext();auto *word=Type::getInt64Ty(c);
+    std::string stem="__ebpfos_checked_p"+std::to_string(prototype);
+    if(native.getNamedValue(stem) || native.getNamedValue(stem+"_type"))
+      report_fatal_error("checked dispatch symbol collision");
+    auto describe=[&](Function *f,DISubroutineType *type) {
+      auto *scope=debug.createFunction(file,f->getName(),f->getName(),file,1,type,1,
+        DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+      f->setSubprogram(scope);f->addFnAttr(Attribute::NoInline);
+      return scope;
+    };
+    // This never executes. Its actual emitted FUNC BTF is the type witness:
+    // source BTF IDs are not compared with IDs in the newly linked image.
+    auto *witness=Function::Create(physical,GlobalValue::ExternalLinkage,stem+"_type",native);
+    auto *witnessScope=describe(witness,signature);
+    IRBuilder<> witnessBody(BasicBlock::Create(c,"entry",witness));
+    witnessBody.SetCurrentDebugLocation(DILocation::get(c,1,0,witnessScope));
+    if(physical->getReturnType()->isVoidTy())witnessBody.CreateRetVoid();
+    else witnessBody.CreateRet(Constant::getNullValue(physical->getReturnType()));
+    SmallVector<Type *> parameters(physical->params());parameters.push_back(word);
+    auto *f=Function::Create(FunctionType::get(physical->getReturnType(),parameters,false),
+      GlobalValue::ExternalLinkage,stem,native);
+    auto *sourcePrototype=source.image.type(prototype);
+    for(auto *defined:{witness,f}) {
+      auto kind=extension(source,physical->getReturnType(),sourcePrototype->type);
+      if(kind!=Attribute::None)defined->addRetAttr(kind);
+      for(unsigned i=0;i<physical->getNumParams();++i) {
+        auto attr=extension(source,physical->getParamType(i),btf_params(sourcePrototype)[i].type);
+        if(attr!=Attribute::None)defined->addParamAttr(i,attr);
+      }
+    }
+    SmallVector<Metadata *> sourceTypes(signature->getTypeArray().begin(),signature->getTypeArray().end());
+    sourceTypes.push_back(debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned));
+    auto *scope=describe(f,debug.createSubroutineType(debug.getOrCreateTypeArray(sourceTypes)));
+    auto *start=BasicBlock::Create(c,"entry",f),*valid=BasicBlock::Create(c,"valid",f),
+      *invalid=BasicBlock::Create(c,"invalid",f);
+    IRBuilder<> b(start);b.SetCurrentDebugLocation(DILocation::get(c,1,0,scope));
+    auto guard=native.getOrInsertFunction("ebpfos_checked_function",Type::getInt1Ty(c),word,word);
+    auto *target=f->getArg(f->arg_size()-1);target->setName("target");
+    auto *checked=b.CreateCall(guard,{target,b.CreatePtrToInt(witness,word)});
+    b.CreateCondBr(checked,valid,invalid);
+    b.SetInsertPoint(valid);SmallVector<Value *> actuals;
+    for(unsigned i=0;i<physical->getNumParams();++i)actuals.push_back(f->getArg(i));
+    auto *call=b.CreateCall(physical,b.CreateIntToPtr(target,PointerType::getUnqual(c)),actuals);
+    SmallVector<AttributeSet> callAttributes;
+    for(unsigned i=0;i<physical->getNumParams();++i)callAttributes.push_back(witness->getAttributes().getParamAttrs(i));
+    call->setAttributes(AttributeList::get(c,AttributeSet(),witness->getAttributes().getRetAttrs(),callAttributes));
+    if(physical->getReturnType()->isVoidTy())b.CreateRetVoid();else b.CreateRet(call);
+    b.SetInsertPoint(invalid);b.CreateCall(Intrinsic::getDeclaration(&native,Intrinsic::trap));b.CreateUnreachable();
+    // Parameter names and exact source types reach native FUNC BTF. This also
+    // retains __sz/__nullable and other existing kfunc argument annotations.
+    auto *p=source.image.type(prototype);
+    for(auto *described:{witness,f})for(unsigned i=0;i<described->arg_size();++i) {
+      StringRef name=i<btf_vlen(p) ? btf__name_by_offset(source.image.data,btf_params(p)[i].name_off) : "target";
+      if(name.empty())name="argument";
+      auto *sp=described->getSubprogram();
+      auto *type=cast<DIType>(described==witness ? signature->getTypeArray()[i+1] : sourceTypes[i+1]);
+      auto *variable=debug.createParameterVariable(sp,name,i+1,file,1,type,true);
+      debug.insertDbgValueIntrinsic(described->getArg(i),variable,debug.createExpression(),
+        DILocation::get(c,1,0,sp),&*described->getEntryBlock().getFirstInsertionPt());
+    }
+    appendToCompilerUsed(native,{f,witness});entries[prototype]=f;return f;
+  }
+  // Call only after the native image has registered this exact typed entry.
+  // No declaration is silently accepted as registration, and source argument
+  // values, ABI extensions, evaluation order and volatile loads stay intact.
+  static CallInst *replace(CallInst &old,Function &registered) {
+    auto *physical=old.getFunctionType();auto params=registered.getFunctionType()->params();
+    if(!registered.isDeclaration() || registered.getSection()!=".ksyms" ||
+       old.getCallingConv()!=CallingConv::C || old.hasOperandBundles() || old.isMustTailCall() ||
+       old.getCalledOperand()->getType()->getPointerAddressSpace() ||
+       physical->isVarArg() || params.size()!=old.arg_size()+1 ||
+       registered.getReturnType()!=old.getType() || !params.back()->isIntegerTy(64) ||
+       params.drop_back()!=physical->params())return nullptr;
+    for(unsigned i=0;i<old.arg_size();++i)
+      for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
+                    Attribute::StructRet,Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError})
+        if(old.paramHasAttr(i,kind))return nullptr;
+    IRBuilder<> b(&old);SmallVector<Value *> args(old.args());
+    args.push_back(b.CreatePtrToInt(old.getCalledOperand(),b.getInt64Ty(),"function.reference"));
+    auto *call=b.CreateCall(&registered,args);call->setDebugLoc(old.getDebugLoc());
+    auto abi=[&](AttributeSet source) {
+      AttrBuilder attributes(old.getContext());
+      for(auto kind:{Attribute::SExt,Attribute::ZExt})if(source.hasAttribute(kind))attributes.addAttribute(kind);
+      return AttributeSet::get(old.getContext(),attributes);
+    };
+    SmallVector<AttributeSet> attributes;
+    for(unsigned i=0;i<old.arg_size();++i)attributes.push_back(abi(old.getAttributes().getParamAttrs(i)));
+    attributes.push_back(AttributeSet());
+    // Callee memory/control effects must include the guard and trap. Source
+    // readnone/readonly/nounwind/willreturn promises cannot be copied to it.
+    call->setAttributes(AttributeList::get(old.getContext(),AttributeSet(),abi(old.getAttributes().getRetAttrs()),attributes));
+    SmallVector<AttributeSet> formals;
+    for(unsigned i=0;i<registered.arg_size();++i)formals.push_back(abi(registered.getAttributes().getParamAttrs(i)));
+    registered.setAttributes(AttributeList::get(old.getContext(),AttributeSet(),abi(registered.getAttributes().getRetAttrs()),formals));
+    old.replaceAllUsesWith(call);old.eraseFromParent();return call;
+  }
+};
+} // namespace ebpfos

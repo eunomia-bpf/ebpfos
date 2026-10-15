@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""One checked-dispatch class PoC. Host results never claim KVM admission."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--source-ir', type=Path)
+    parser.add_argument('--source-btf', type=Path)
+    parser.add_argument('--scope', type=Path)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    here = Path(__file__).resolve().parent
+    root = here.parents[2]
+    commands = []
+
+    def run(label, command, env=None):
+        command = list(map(str, command))
+        result = subprocess.run(command, capture_output=True, text=True, env=env)
+        commands.append({'label': label, 'command': command, 'rc': result.returncode,
+                         'stdout': result.stdout, 'stderr': result.stderr})
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        (out / (label + '.stdout')).write_text(result.stdout)
+        (out / (label + '.stderr')).write_text(result.stderr)
+        if result.returncode:
+            raise RuntimeError(f'{label}: {result.returncode}: {result.stderr[-2000:]}')
+        return result.stdout
+
+    flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs', 'all'], text=True).split()
+    for name, source in [('controls', 'test_checked_dispatch.cpp'),
+                         ('catalog', 'native_function_catalog.cpp')]:
+        run('build-' + name, ['clang++', '-O0', here / source, '-o', out / name,
+            '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+    controls = run('controls', [out / 'controls', out / 'source.btf', out / 'dispatch.bc', out / 'entries.csv'])
+    run('native-source', ['clang', '-O0', '-g', '-gdwarf-4', '-emit-llvm', '-c',
+        here / 'checked_dispatch_cases.c', '-o', out / 'originals.bc'])
+    catalog = json.loads(run('catalog', [out / 'catalog', out / 'originals.bc', out / 'source.btf', out / 'catalog.bc']))
+    assert catalog == {'callable': 8, 'refused': 1}, catalog
+    run('build-differential', ['clang++', '-O0', '-rdynamic', here / 'test_checked_dispatch_native.cpp',
+        out / 'dispatch.bc', out / 'catalog.bc', '-o', out / 'differential',
+        '-I' + str(root / 'kernel/tools/lib'), '-l:libbpf.so.1', '-ldl'])
+    # The original C and compiler-generated C debug units carry BTF. C++
+    # orchestration types are deliberately absent from pahole's input.
+    run('native-btf', ['pahole', '-J', out / 'differential'])
+    native = run('native', [out / 'differential', out / 'entries.csv', 'native'])
+    checked = run('checked', [out / 'differential', out / 'entries.csv', 'checked'])
+    assert native == checked and len(native.splitlines()) == 65
+    negative = run('negative', [out / 'differential', out / 'entries.csv', 'negative'])
+    assert len(negative.splitlines()) == 5
+    summary = {'host_controls': controls.strip(), 'cases': 8, 'inputs': 64,
+               'negative_targets_trapped': 5, 'function_reference_matches': True,
+               'native_catalog': catalog, 'kvm': False, 'admitted': 0}
+    if any([args.source_ir, args.source_btf, args.scope]):
+        assert all([args.source_ir, args.source_btf, args.scope])
+        run('build-poc', ['clang++', '-O0', here / 'checked_dispatch_poc.cpp', '-o', out / 'poc',
+            '-I' + str(root / 'kernel/tools/lib'), *flags, '-l:libbpf.so.1', '-lelf', '-lz'])
+        command = [out / 'poc', args.source_ir.resolve(), args.source_btf.resolve(), args.scope.resolve(), out / 'native.bc']
+        emitted = json.loads(run('source-group', command))
+        run('build-source-entries', ['clang', '-O0', '-g', '-c', out / 'native.bc', '-o', out / 'native.o'])
+        run('source-entry-btf', ['pahole', '-J', out / 'native.o'])
+        applied = json.loads(run('apply-source-group', [*command, out / 'native.o', out / 'native.bc.def']))
+        (out / 'empty.def').write_text('')
+        absent = json.loads(run('absent-registration', [*command, out / 'native.o', out / 'empty.def']))
+        assert absent['advanced_calls'] == absent['advanced_addresses'] == 0
+        summary['source_emitted'] = emitted
+        summary['source_applied'] = applied
+        summary['absent_registration'] = {'advanced_calls': 0, 'advanced_addresses': 0}
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == '__main__':
+    main()

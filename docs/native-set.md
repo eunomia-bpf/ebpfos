@@ -38,7 +38,7 @@ Decision for this stage:
   form is admitted. The 200-function target does not apply to these entries.
 - BusyBox metric: the number of the 1,012 BusyBox-executed functions that run
   as verified eBPF, where every call goes either to admitted eBPF or to a
-  registered native function. Indirect calls still need a closed target set.
+  registered native function. Indirect calls use the checked L1 dispatch described below (operator, 2026-10-15).
 - Measure first: run one scoped check of the 1,012 functions with the open
   boundary. WK's whole-image run adopts the boundary only after that result
   is published.
@@ -788,3 +788,30 @@ The [configured CPU-IPI check/CSV](../experiments/sc-static-calls/NATIVE-CPU-202
 adds the original single-CPU trampoline to the shared list. A generic count
 contract carries the actual C configuration into BTF; two unchanged original
 callers load, eleven controls pass, and WK whole-image acceptance is pending.
+
+## Checked indirect calls (operator, 2026-10-15; PoC)
+
+The current class mechanism uses a typed L1 entry, checking a kernel function's
+BTF prototype and its native C ABI catalog before the call. The eight entries
+below are generated PoC exports, **not registered or admitted yet**. Pointer,
+context, size, reference and result checks remain with the ordinary importer
+and P's registration. Stronger declared native effects refuse; raw JIT/module
+addresses have no lease and refuse. [Report/CSV](../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md).
+
+| Generated entry | Choice / existing-interface comparison |
+|---|---|
+| `__ebpfos_checked_p193` | New typed dispatch; no stock arbitrary kernel-function call with this source prototype |
+| `__ebpfos_checked_p197` | Same mechanism; preserves the distinct source write prototype |
+| `__ebpfos_checked_p200` | Same mechanism; typed iterator-call prototype |
+| `__ebpfos_checked_p823` | Same mechanism; void callback prototype |
+| `__ebpfos_checked_p1659` | Same mechanism; integer callback prototype |
+| `__ebpfos_function_ref_autoremove_wake_function` | Typed original symbol reference; no stock named-function-address helper |
+| `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; emit in the original native module to retain private symbols |
+| `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism |
+
+Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
+program without returning; `bpf_get_func_ip` reports the current attachment's
+function. None implements these calls or named symbol references. Their
+configured definitions/comments were checked in `kernel/include/uapi/linux/bpf.h`.
+P supplies the real image/registration and published eBPF ABI entries; WK
+supplies class disappearance and closure counts. The full class is not yet removed.

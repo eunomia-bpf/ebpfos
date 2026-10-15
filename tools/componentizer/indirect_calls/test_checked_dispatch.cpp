@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// A single class PoC: ops tables, callback registration, tracepoint probes,
+// scalar/void/pointer results. Host controls, not stock admission evidence.
+#include "checked_dispatch.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Support/FileSystem.h"
+#include <bpf/btf.h>
+#include <cassert>
+#include <cstring>
+#include <fstream>
+#include "../../../kernel/kernel/ebpfos/checked_dispatch_types.h"
+using namespace llvm;
+static const btf_type *getType(const void *b,unsigned id) {return btf__type_by_id((const btf *)b,id);}
+static const char *getName(const void *b,unsigned id) {return btf__name_by_offset((const btf *)b,id);}
+int main(int argc,char **argv) {
+  if(argc!=4)return 2;
+  auto *b=btf__new_empty();assert(b);assert(!btf__set_pointer_size(b,8));
+  int integer=btf__add_int(b,"int",4,BTF_INT_SIGNED),word=btf__add_int(b,"long",8,BTF_INT_SIGNED);
+  int byte=btf__add_int(b,"char",1,BTF_INT_SIGNED),bytes=btf__add_ptr(b,byte),opaque=btf__add_ptr(b,0);
+  int file=btf__add_struct(b,"file",8);assert(!btf__add_field(b,"value",word,0,0));
+  int other=btf__add_struct(b,"other",8);assert(!btf__add_field(b,"value",word,0,0));
+  int filePointer=btf__add_ptr(b,file),otherPointer=btf__add_ptr(b,other),wordPointer=btf__add_ptr(b,word);
+  auto proto=[&](unsigned ret,std::initializer_list<int> args)->unsigned {
+    int id=btf__add_func_proto(b,ret);assert(id>0);unsigned i=0;
+    for(auto type:args)assert(!btf__add_func_param(b,("argument"+std::to_string(i++)).c_str(),type));return id;
+  };
+  std::vector<unsigned> prototypes={proto(word,{filePointer,bytes,word,wordPointer}),
+    proto(word,{filePointer,bytes,word,wordPointer}),proto(integer,{opaque}),
+    proto(0,{opaque,integer}),proto(integer,{opaque,word,opaque}),
+    proto(word,{word}),proto(0,{}),proto(filePointer,{filePointer})};
+  unsigned pointerWrong=proto(word,{otherPointer,bytes,word,wordPointer}),returnWrong=proto(integer,{word}),
+    variadic=proto(word,{word,0});
+  int alias=btf__add_typedef(b,"alias",word);unsigned aliased=proto(alias,{alias});
+  int tagged=btf__add_type_tag(b,"user",byte),taggedPointer=btf__add_ptr(b,tagged);
+  unsigned tagProto=proto(word,{taggedPointer});
+  int named=btf__add_func_proto(b,word);assert(!btf__add_func_param(b,"count__sz",word));
+  assert(btf__add_func(b,"source",BTF_FUNC_GLOBAL,prototypes[0])>0);
+  const char *names[]={"read_case","write_case","register_case","trace_case","notifier_case","scalar_case","void_case","pointer_case"};
+  for(unsigned i=0;i<8;++i)assert(btf__add_func(b,names[i],BTF_FUNC_GLOBAL,prototypes[i])>0);
+  assert(btf__add_func(b,"fast_case",BTF_FUNC_STATIC,prototypes[5])>0);
+  assert(btf__add_func(b,"removed_formal",BTF_FUNC_STATIC,prototypes[5])>0);
+  assert(btf__add_func(b,"weak_case",BTF_FUNC_GLOBAL,prototypes[5])>0);
+  int flagged=btf__add_func(b,"flagged_case",BTF_FUNC_GLOBAL,prototypes[5]);assert(flagged>0);
+  assert(btf__add_decl_tag(b,"bpf_kfunc",flagged,-1)>0);
+  __u32 size=0;const void *data=btf__raw_data(b,&size);assert(data && size);
+  {std::ofstream out(argv[1],std::ios::binary);out.write((const char *)data,size);assert(out);}
+  ebpfos_checked_types checks{b,getType,getName};unsigned count=0;
+  auto require=[&](bool condition){++count;assert(condition);};
+  require(ebpfos_checked_type_equal(&checks,prototypes[0],prototypes[1],0));
+  require(ebpfos_checked_type_equal(&checks,prototypes[5],aliased,0));
+  require(!ebpfos_checked_type_equal(&checks,prototypes[0],pointerWrong,0));
+  require(!ebpfos_checked_type_equal(&checks,prototypes[5],returnWrong,0));
+  require(!ebpfos_checked_type_equal(&checks,variadic,variadic,0));
+  require(!ebpfos_checked_type_equal(&checks,tagProto,proto(word,{bytes}),0));
+  require(!ebpfos_checked_type_equal(&checks,prototypes[5],named,0));
+  require(!ebpfos_checked_type_equal(&checks,999999,999999,0));
+  require(!ebpfos_checked_type_equal(&checks,prototypes[0],prototypes[0],65));
+  LLVMContext c;Module native("checked-control",c),caller("caller",c);
+  native.setTargetTriple("x86_64-pc-linux-gnu");native.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+  caller.setDataLayout(native.getDataLayout());
+  ebpfos::ImageTypes source(argv[1],native.getDataLayout());
+  auto *ptr=PointerType::getUnqual(c);auto *i32=Type::getInt32Ty(c),*i64=Type::getInt64Ty(c);
+  std::vector<FunctionType *> physical={FunctionType::get(i64,{ptr,ptr,i64,ptr},false),
+    FunctionType::get(i64,{ptr,ptr,i64,ptr},false),FunctionType::get(i32,{ptr},false),
+    FunctionType::get(Type::getVoidTy(c),{ptr,i32},false),FunctionType::get(i32,{ptr,i64,ptr},false),
+    FunctionType::get(i64,{i64},false),FunctionType::get(Type::getVoidTy(c),false),FunctionType::get(ptr,{ptr},false)};
+  std::ofstream map(argv[3]);map<<"case,prototype,entry\n";
+  {
+    ebpfos::CheckedDispatch dispatch(native,source);
+    for(unsigned i=0;i<physical.size();++i) {
+      auto *entry=dispatch.entry(physical[i],prototypes[i]);require(entry);
+      map<<i<<','<<prototypes[i]<<','<<entry->getName().str()<<'\n';
+      auto *f=Function::Create(FunctionType::get(Type::getVoidTy(c),{ptr},false),GlobalValue::ExternalLinkage,"caller"+std::to_string(i),caller);
+      IRBuilder<> builder(BasicBlock::Create(c,"entry",f));SmallVector<Value *> args;
+      for(auto *type:physical[i]->params())args.push_back(Constant::getNullValue(type));
+      auto *old=builder.CreateCall(physical[i],f->getArg(0),args);builder.CreateRetVoid();
+      old->addFnAttr(Attribute::NoUnwind);old->addFnAttr(Attribute::WillReturn);old->setMemoryEffects(MemoryEffects::none());
+      auto *import=Function::Create(entry->getFunctionType(),GlobalValue::ExternalLinkage,entry->getName(),caller);
+      require(!ebpfos::CheckedDispatch::replace(*old,*import));import->setSection(".ksyms");
+      import->addFnAttr(Attribute::NoUnwind);import->setMemoryEffects(MemoryEffects::none());
+      auto *rewritten=ebpfos::CheckedDispatch::replace(*old,*import);require(rewritten);
+      require(!rewritten->hasFnAttr(Attribute::NoUnwind) && !rewritten->hasFnAttr(Attribute::WillReturn) && !rewritten->doesNotAccessMemory());
+      require(!import->hasFnAttribute(Attribute::NoUnwind) && !import->doesNotAccessMemory());
+      require(rewritten->arg_size()==args.size()+1);
+      for(unsigned p=0;p<args.size();++p)require(rewritten->getArgOperand(p)==args[p]);
+    }
+    require(!dispatch.entry(FunctionType::get(i64,{ptr},false),prototypes[5]));
+    require(!dispatch.entry(FunctionType::get(i64,{i64},true),prototypes[5]));
+    require(!dispatch.entry(FunctionType::get(Type::getDoubleTy(c),{i64},false),prototypes[5]));
+    auto *symbol=Function::Create(physical[5],GlobalValue::ExternalLinkage,"scalar_case",caller);
+    auto *reference=dispatch.reference(*symbol,prototypes[5]);require(reference);
+    require(reference==dispatch.reference(*symbol,prototypes[5]));
+    require(!dispatch.reference(*symbol,returnWrong));
+  }
+  {
+    Module catalog("native-originals",c);catalog.setDataLayout(native.getDataLayout());
+    auto body=[&](StringRef name,FunctionType *type) {
+      auto *f=Function::Create(type,GlobalValue::ExternalLinkage,name,catalog);
+      IRBuilder<> b(BasicBlock::Create(c,"entry",f));
+      if(type->getReturnType()->isVoidTy())b.CreateRetVoid();else b.CreateRet(Constant::getNullValue(type->getReturnType()));
+      return f;
+    };
+    for(unsigned i=0;i<8;++i)body(names[i],physical[i]);
+    body("fast_case",physical[5])->setCallingConv(CallingConv::Fast);
+    body("removed_formal",FunctionType::get(i64,false));
+    body("weak_case",physical[5])->setLinkage(GlobalValue::WeakAnyLinkage);
+    body("flagged_case",physical[5]);
+    auto [accepted,refused]=ebpfos::CheckedDispatch::nativeCatalog(catalog,source);
+    require(accepted==8 && refused==4);require(!verifyModule(catalog,&errs()));
+  }
+  {
+    Module actual("private-native-original",c);actual.setDataLayout(native.getDataLayout());
+    actual.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    auto *target=Function::Create(physical[5],GlobalValue::InternalLinkage,"scalar_case",actual);
+    IRBuilder<> b(BasicBlock::Create(c,"entry",target));b.CreateRet(target->getArg(0));
+    {
+      ebpfos::CheckedDispatch dispatch(actual,source);
+      require(dispatch.reference(*target,prototypes[5]));
+      require(actual.getFunction("scalar_case")==target && target->hasInternalLinkage() && target->size()==1);
+    }
+    require(!verifyModule(actual,&errs()));
+  }
+  require(!verifyModule(native,&errs()));require(!verifyModule(caller,&errs()));
+  std::error_code error;raw_fd_ostream output(argv[2],error);assert(!error);WriteBitcodeToFile(native,output);
+  outs()<<"checked_dispatch_controls="<<count<<" cases=8 host_only=1\n";btf__free(b);
+}
