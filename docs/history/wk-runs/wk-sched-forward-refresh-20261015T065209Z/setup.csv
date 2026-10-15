@@ -1,0 +1,20 @@
+metric,value
+scope,"kernel/sched; all827 original bodies, outside native only"
+compiler,d1a93c1f6472d0b354b89037040afcaa07af70aa
+image,014ae4d3a577190024e32f62657af01a515ad6ccbbb40b127daa1abf4bb531ce
+native_ids,5804
+registration_groups,12
+registration_guest_memory_mb,1024
+verification_guest_cpus,4
+verification_guest_memory_mb,4096
+baseline_compiled,518
+baseline_own_body_admitted,139
+baseline_closure_complete,92
+current_compiled,pending
+current_own_body_admitted,pending
+current_closure_complete,pending
+native_entry_execution_credit,0
+canonical_inputs_copied,0
+controller_pid,2882454
+provider_config_exists,False
+provider_libbpf_exists,False

@@ -79,6 +79,35 @@ def capture_compile_checkpoint(arm, members, module):
         compiler_calls=0,kvm_calls=0))
 
 
+def publish_delta(previous,rows,out):
+    old={}
+    for part in sorted(previous.glob('functions-*.csv')):
+        with part.open() as stream:
+            for row in csv.DictReader(stream):
+                if row['module']!='kernel/sched':continue
+                old[row['function']]=dict(function=row['function'],
+                    compiled=row['compiled']=='True',admitted=row['own_body_admitted']=='True',
+                    closure_complete=row['closure_complete']=='True',own_body_verdict=row['own_body_verdict'],
+                    verifier_instruction=int(row['instruction']) if row['instruction'] else None,
+                    failed_subprogram=row['failed_subprogram'],normalized_cause=row['cause'])
+    new={r['function']:r for r in rows}
+    sys.path.insert(0,str(ROOT/'experiments/wk-busybox-open'))
+    from first_stop import compare
+    pairs,movement,advanced=compare(old,new,lambda row:row['normalized_cause'])
+    table(out/'first-stop-functions.csv',list(pairs[0]),pairs)
+    table(out/'first-stop-counts.csv',['movement','functions'],
+        [dict(movement=k,functions=v) for k,v in sorted(movement.items())])
+    table(out/'first-stop-classes.csv',['previous_phase','previous_cause','functions'],advanced)
+    delta=[]
+    for key,field in [('compiled','compiled'),('own_body_admitted','admitted'),('closure_complete','closure_complete')]:
+        gains=sum(not old[n][field] and new[n][field] for n in old)
+        losses=sum(old[n][field] and not new[n][field] for n in old)
+        delta.append(dict(metric=key,previous=sum(r[field] for r in old.values()),
+            current=sum(r[field] for r in new.values()),gained=gains,lost=losses,net=gains-losses))
+    table(out/'delta.csv',list(delta[0]),delta)
+    return movement
+
+
 def publish(args,completed):
     raw=args.raw;out=args.output;out.mkdir(parents=True,exist_ok=True)
     with args.members.open() as f:members=list(csv.DictReader(f))
@@ -178,28 +207,42 @@ def publish(args,completed):
     table(out/'module-cut-audit.csv',['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
     table(out/'object-audit.csv',list(objects[0]) if objects else ['module','id','function','object_sha256','protocol_sha256','verdict_cache_key','verdict_cached'],objects)
     if call_stops:table(out/'call-binding-blockers.csv',list(call_stops[0]),call_stops)
+    previous=getattr(args,'previous_output',None)
+    movement=publish_delta(previous,rows,out) if previous and 'sched' in completed else None
     setup=read(raw/'launch.json.gz');registry=read(raw/'registry.json.gz')
     lines=['# Whole-subsystem module cuts','',
-        'Target: **the entire scheduler (`kernel/sched`)**. VFS core is the optional next arm. The comparison keeps every original function in each selected module as eBPF and prohibits original outside functions, outside-source specializations and unattributed generated bodies from becoming BPF support. Outside calls must cross the actual registered native boundary. Real compiled internal callee bodies are global subprograms; an unavailable internal body remains a dependency refusal. No placeholders or native-body admission credit.','',
+        'Target: **the entire scheduler (`kernel/sched`)**. '+('VFS core is the optional next arm. ' if len(MODULES)>1 else 'This refresh measures scheduler only; VFS continues separately. ')+
+        'The comparison keeps every original function in each selected module as eBPF and prohibits original outside functions, outside-source specializations and unattributed generated bodies from becoming BPF support. Outside calls must cross the actual registered native boundary. Real compiled internal callee bodies are global subprograms; an unavailable internal body remains a dependency refusal. No placeholders or native-body admission credit.','',
         '| Module | Original functions | Compiled | Own body admitted | Internal closure | KVM loads |','|---|---:|---:|---:|---:|---:|']
     for row in counts:lines.append('| '+ ' | '.join(str(row[k]) for k in ['module','functions','compiled','own_body_admitted','closure_complete','loads'])+' |')
     lines += ['', '[Every function](functions-01.csv) (continued in the numbered CSV parts), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv), [strict-cut readback](module-cut-audit.csv) and [overlapping dependency ranking](blocking-callees.csv) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
-        f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. The registration-only extension booted in real KVM: **{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**. Existing native flags and contracts are retained. Four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
+        f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. The registration-only extension booted in real KVM: **{registry['ids']:,} IDs in {len(registry['groups'])} successful groups**. Existing native flags and contracts are retained. Verification uses four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
         f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. Bootstrap: `registry.json.gz` / `registry.serial.log.gz`; real native-body selection: `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent.", '',
         'Status: '+ ('all requested subsystem cuts completed; scheduler remains the operator target.' if len(completed)==len(MODULES) else 'partial scoped experiment; remaining subsystem verdicts are pending.')]
     if 'sched' in completed:
-        lines += ['', 'Scheduler first stops: **204** compiler cut refusals (outside functions without a usable checked binding), **185** compiled bodies blocked at call relocation, **97** unresolved indirect target sets, **36** dependency-not-compiled bodies. Of the185 relocation stops, **183 name internal BPF callees**, only two outside APIs: [named binding worklist](call-binding-blockers.csv). Repair the real internal global-subprogram linkage; these183 are not extra native-set candidates or checked body failures. Typed globals/transport must also address per-CPU arithmetic, fixed-memory write authority, object bounds and pointee contracts; the CSV keeps each cause separate. Six infinite-loop stops require source progress/resumption proofs, with limits unchanged. Four source/native prototype mismatches, backend stack pressure and typed return mismatches need ABI/frame work. No first stop in this run establishes a NULL-guard repair opportunity; preserve nullability and source guards in later transport fixes.', '',
-            'The [native source obligations](unavailable-native-source-reach.csv) separately record `__switch_to_asm`: one direct caller, 36 scheduler roots reaching it. Supply the smallest real context-switch assembly primitive with its source ABI and context/lifetime contract (P/SC); keep scheduling policy eBPF. These source-reach counts overlap and are not measured failure removals. The three unavailable init-lifetime APIs remain separate obligations. [Previous BusyBox regressions on this target](busybox-regressions-on-scheduler.csv): 14 functions, three lost admissions; eight per-CPU and six typed-write-authority entry stops. [All145 commit/lane attributions](../wk-module-cut-20261015T044116Z/regressions.md) distinguish demonstrated parent/commit controls from unresolved unique attribution.']
+        sched_causes=Counter({g['cause']:g['functions'] for g in groups if g['module']=='kernel/sched'})
+        leading='; '.join(f"{cause}: **{count}**" for cause,count in sched_causes.most_common(5))
+        internal=sum(r['functions_stopped'] for r in call_stops if r['module']=='kernel/sched' and r['cut_side']=='internal BPF linkage')
+        lines += ['', 'Scheduler cause-first frontier: '+leading+'. '+
+            f"**{internal}** relocation stops name internal BPF callees: [named binding worklist](call-binding-blockers.csv). Repair real internal global-subprogram linkage; these are not extra native-set candidates or checked body failures. Typed globals/transport must preserve per-CPU arithmetic, write authority, object bounds and pointee contracts. Iteration proofs preserve source progress and unchanged budgets; ABI/frame work must preserve actual native prototypes and nullable returns. See the complete class/mechanism CSV before predicting admission gains.", '',
+            'The [original native source obligations](../wk-scheduler-cut-20261015T052501Z/unavailable-native-source-reach.csv) separately record `__switch_to_asm`: one direct caller, 36 scheduler roots reaching it. Supply the smallest real context-switch assembly primitive with its source ABI and context/lifetime contract (P/SC); keep scheduling policy eBPF. Source reach is not a measured failure-removal count. [Previous BusyBox regressions on this target](../wk-scheduler-cut-20261015T052501Z/busybox-regressions-on-scheduler.csv): 14 functions, three lost admissions. [All145 commit/lane attributions](../wk-module-cut-20261015T044116Z/regressions.md) distinguish demonstrated parent/commit controls from unresolved unique attribution.']
+    if movement is not None:
+        lines += ['', f"[Same-module delta](delta.csv) against `{previous.name}`; [every first stop](first-stop-functions.csv), [advance classes](first-stop-classes.csv): {json.dumps(movement,sort_keys=True)}. Compiler and registered image changed; this is a combined-input delta, not isolated rule attribution. Same-phase instruction changes have unestablished direction. Content-addressed stage and exact object/image verdict caches remain active; no new whole-image batch."]
     (out/'analysis.md').write_text('\n'.join(lines)+'\n')
     selected=[str(p.relative_to(ROOT)) for p in out.glob('*') if p.is_file()]
     scheduler=next((row for row in counts if row['module']=='kernel/sched'),None)
-    if scheduler and scheduler['compiled']!='pending':
+    if scheduler and scheduler['compiled']!='pending' and not getattr(args,'keep_target_status',False):
         status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
         before=next((line for line in text.splitlines() if line.startswith('Target **kernel/sched')),None)
         if before:
             after=(f"Target **kernel/sched (827 originals)**: **{scheduler['compiled']} compiled / {scheduler['own_body_admitted']} own-body admitted / {scheduler['closure_complete']} closure-complete**; "
-                   f"compiler `{setup['revision'][:9]}`, image `{registry['image_sha256'][:12]}`; VFS core ({next((r['functions'] for r in counts if r['module']=='fs/*.c'),1684)}) follows. "
+                   f"compiler `{setup['revision'][:9]}`, image `{registry['image_sha256'][:12]}`; "+
+                   ('VFS core is measured separately. ' if len(MODULES)==1 else 'VFS core (1,684) follows. ')+
                    f"[Counts/classes/mechanisms](../../{(out/'analysis.md').relative_to(ROOT)}).")
+            if movement is not None:
+                with (out/'delta.csv').open() as stream:changes=list(csv.DictReader(stream))
+                after+=' Delta compiled/own-body/closure: '+ '/'.join(f"{int(r['net']):+d}" for r in changes)+'.'
+                after+=f" First stops: {movement.get('newly admitted',0)} newly admitted /{movement.get('advanced phase',0)} advanced phase /{movement.get('regressed',0)} regressed."
             status.write_text(text.replace(before,after));selected.append(str(status.relative_to(ROOT)))
     submit(ROOT,selected)
     print('published or queued scoped module checkpoint',len(completed),flush=True)
@@ -213,11 +256,13 @@ def main():
     ap.add_argument('--inventory-reader',type=Path)
     ap.add_argument('--members',type=Path,default=ROOT/'experiments/wk-module-cut/large-members.csv')
     ap.add_argument('--scheduler-only',action='store_true')
+    ap.add_argument('--previous-output',type=Path)
+    ap.add_argument('--keep-target-status',action='store_true',help='publish an older parallel VFS arm without replacing the newer scheduler headline')
     a=ap.parse_args()
     global MODULES
     if a.scheduler_only:MODULES=MODULES[:1]
     image=a.kernel_build;definition=a.native_set;metadata=a.definition_json;complete=[]
-    controller=a.build.parent/(a.raw.name+'-scoped.py')
+    controller=ROOT/'.build/wk-whole-kernel'/(a.raw.name+'-scoped.py')
     if not controller.exists():controller.write_bytes((ROOT/'experiments/wk-busybox-open/scoped.py').read_bytes())
     (a.raw/'scoped.py.gz').write_bytes(gzip.compress(controller.read_bytes(),mtime=0))
     packed(a.raw/'launch.json.gz',dict(revision=a.revision,image=str(image),native_set=str(definition),guest_cpus=4,guest_memory_mb=4096,scope='scheduler module cut; optional VFS core follows; no new whole-image batch',entries_executed=False))
