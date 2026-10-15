@@ -16,7 +16,13 @@ int main(int argc,char **argv) {
     int id=btf__add_struct(types,name,8);
     return id>0 && btf__add_field(types,"value",word,0,0)>=0 ? id : -1;
   };
-  int nativeChild=child("child"),unrelated=child("unrelated");
+  int nativeChild=child("child"),duplicateChild=child("child"),unrelated=child("unrelated");
+  int taggedChild=child("child"),tag=btf__add_decl_tag(types,"effect_annotation",taggedChild,-1);
+  int differentChild=btf__add_struct(types,"child",8);
+  if(differentChild<0 || btf__add_field(types,"value",code,0,0)<0)return 2;
+  int container=btf__add_struct(types,"alias_container",16);
+  if(container<0 || btf__add_field(types,"prefix",word,0,0)<0 ||
+     btf__add_field(types,"child",nativeChild,64,0)<0 || btf__add_ptr(types,container)<0)return 2;
   auto parent=[&](const char *name,bool callback,bool small=false) {
     int id=btf__add_struct(types,name,small ? 8 : 32);
     if(id<0 || btf__add_field(types,"child",nativeChild,0,0)<0)return -1;
@@ -27,7 +33,7 @@ int main(int argc,char **argv) {
   };
   int first=parent("parent",false),second=parent("parent",false);
   int overlay=parent("overlay",true),small=parent("small",false,true);
-  if(word<0 || prototype<0 || code<0 || nativeChild<0 || unrelated<0 ||
+  if(word<0 || prototype<0 || code<0 || nativeChild<0 || duplicateChild<0 || unrelated<0 || tag<0 ||
      first<0 || second<0 || overlay<0 || small<0)return 2;
   // Finish the builder before parsing/indexing: source indexes do not follow
   // subsequent additions to BTF's type/string arrays.
@@ -89,6 +95,71 @@ int main(int argc,char **argv) {
   erasedField.erasedCodeFields.insert({unsigned(second),1});
   if(erasedField.nonCodeSpan(address,8,0,write))return 1;
   ++checks;
+  // Duplicate full graphs are effect alternatives, never replacements for
+  // their producer/field identities. A child's duplicate can anchor its
+  // parent, and every alias's dynamically discovered code storage survives.
+  source.objectAssumptions[root]=duplicateChild;
+  source.sourceViews[root].clear();
+  source.effectSourceViews[root]={{root,0,unsigned(first),{root}}};
+  if(source.embeddedRecord(first,duplicateChild,0) ||
+     !source.embeddedRecord(first,duplicateChild,0,{},true) ||
+     source.embeddedRecord(first,unrelated,0,{},true) ||
+     source.embeddedRecord(first,duplicateChild,8,{},true) ||
+     source.embeddedRecord(first,taggedChild,0,{},true) ||
+     source.embeddedRecord(first,differentChild,0,{},true))return 1;
+  checks+=6;
+  if(!check("exact graph alias parent",8,8,true))return 1;
+  IndirectAnalysis aliases(source);std::set<IndirectAnalysis::Field> aliasFields;
+  address->setOperand(1,build.getInt64(16));
+  if(!aliases.writeSpanFields(address,8,0,write,aliasFields) ||
+     aliasFields!=std::set<IndirectAnalysis::Field>{{unsigned(first),2},{unsigned(second),2}})return 1;
+  ++checks;
+  aliases.erasedCodeFields.insert({unsigned(second),1});
+  if(aliases.dataSpan(first,8,8) || !aliases.containsCodeStorage(first))return 1;
+  aliasFields.clear();
+  if(!aliases.codeSpanFields(first,8,8,aliasFields) ||
+     aliasFields!=std::set<IndirectAnalysis::Field>{{unsigned(second),1}})return 1;
+  checks+=3;
+  aliases.erasedCodeFields.insert({unsigned(duplicateChild),0});
+  if(aliases.dataSpan(first,0,8))return 1;
+  aliasFields.clear();
+  if(!aliases.codeSpanFields(first,0,8,aliasFields) ||
+     !aliasFields.count({unsigned(duplicateChild),0}))return 1;
+  checks+=2;
+  aliases.erasedCodeRecords.insert(second);
+  if(aliases.dataSpan(first,24,8) || !aliases.containsCodeStorage(first) ||
+     aliases.codeSpanFields(first,24,8,aliasFields))return 1;
+  checks+=3;
+  source.bindingRecords.insert(duplicateChild);
+  address->setOperand(1,build.getInt64(0));
+  if(aliases.nonBindingSpan(address,8,write))return 1;
+  ++checks;
+  // Exercise installation from the retained source declaration rather than
+  // only hand-installing the parent used by the effect controls above.
+  DIBuilder debug(module);auto *fileInfo=debug.createFile("effects.c",".");
+  debug.createCompileUnit(dwarf::DW_LANG_C,fileInfo,"controls",true,"",0);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({}));
+  auto *scope=debug.createFunction(fileInfo,"effect_controls","effect_controls",fileInfo,1,signature,
+      1,DINode::FlagZero,DISubprogram::SPFlagDefinition);
+  owner->setSubprogram(scope);
+  auto *debugWord=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+  auto *debugChild=debug.createStructType(fileInfo,"child",fileInfo,1,64,64,DINode::FlagZero,nullptr,
+      debug.getOrCreateArray({debug.createMemberType(fileInfo,"value",fileInfo,1,64,64,0,DINode::FlagZero,debugWord)}));
+  auto *debugParent=debug.createStructType(fileInfo,"alias_container",fileInfo,1,128,64,DINode::FlagZero,nullptr,
+      debug.getOrCreateArray({debug.createMemberType(fileInfo,"prefix",fileInfo,1,64,64,0,DINode::FlagZero,debugWord),
+      debug.createMemberType(fileInfo,"child",fileInfo,1,64,64,64,DINode::FlagZero,debugChild)}));
+  auto *variable=debug.createAutoVariable(scope,"container",fileInfo,1,debug.createPointerType(debugParent,64));
+  build.SetInsertPoint(write);auto *parentAddress=build.CreateGEP(build.getInt8Ty(),root,build.getInt64(-8));
+  debug.insertDbgValueIntrinsic(parentAddress,variable,DIExpression::get(context,{}),
+      DILocation::get(context,1,0,scope),write);debug.finalize();
+  ImageTypes descriptions(argv[1],module.getDataLayout());source.indexSourceViews(descriptions);
+  if(!source.sourceViews[root].empty() || source.effectSourceViews[root].size()!=1 ||
+     source.effectSourceViews[root].front().record!=unsigned(container) ||
+     source.effectSourceViews[root].front().offset!=-8 || source.objectType(root)!=unsigned(duplicateChild))return 1;
+  IndirectAnalysis installed(source);
+  if(!installed.nonCodeSpan(parentAddress,8,0,write) || installed.nonCodeSpan(parentAddress,24,0,write))return 1;
+  checks+=3;
+  source.objectAssumptions.erase(root);source.bindingRecords.erase(duplicateChild);
   if(verifyModule(module,&errs()))return 1;
   outs()<<checks<<" parent-span controls: pass ("<<(before ? "before" : "after")<<")\n";
 }

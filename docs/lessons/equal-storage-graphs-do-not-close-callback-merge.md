@@ -92,3 +92,21 @@ merged load. Unknown source inputs and out-of-record reads remain refused.
 The report's adjacent CSV and `results/sc-merge-dispatch-20261010.tar.gz`
 retain these compiler checks. The canonical firmware fields still have
 unknown writers; WK acceptance and KVM differential execution are pending.
+
+## Duplicate graphs can anchor effects without selecting producers
+
+The [October 15 alias repair and CSV](../../experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md)
+finds that native inode IDs43313/43314 have identical complete graphs, yet
+exact-ID containment dropped the source container. Retain that enclosing
+memory view separately from nominal call discovery, and visit every alias's
+callback fields and erased-code marks, including nested records and static-call
+keys. The complete 464-function writer/indirect group loses 32 unknown stores
+in 12 functions; pointer identities and call-field sets remain unchanged.
+
+The first candidate also refused whole-record marks during an indexing-schema
+query used to discover further code transport. The existing indexed-scalar
+control failed because that prevented additional fields from being marked.
+Keep structural schema discovery independent of the effect refusal; the full
+object suite and 36 parent controls then pass. These are compiler diagnostics,
+not new admissions or execution. Raw retains the failed and repaired checks at
+`results/sc-record-alias-effects-20261015/`.

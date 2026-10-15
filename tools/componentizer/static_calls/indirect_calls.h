@@ -951,6 +951,12 @@ struct IndirectAnalysis {
   }
   bool containsCodeStorage(unsigned type,unsigned depth=0) {
     if(depth>24)return true;
+    for(unsigned alias:a.recordEffectAliases(type))
+      if(containsCodeStorageImpl(alias,depth))return true;
+    return false;
+  }
+  bool containsCodeStorageImpl(unsigned type,unsigned depth) {
+    if(depth>24)return true;
     type=a.btf.strip(type);auto *t=a.btf.type(type);if(!t || erasedCodeRecords.count(type))return true;
     if(btf_is_ptr(t))return bool(codePrototype(type));
     if(btf_is_array(t))return containsCodeStorage(btf_array(t)->type,depth+1);
@@ -962,6 +968,12 @@ struct IndirectAnalysis {
     return !btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t) && !btf_is_float(t);
   }
   bool dataSpan(unsigned type,uint64_t offset,uint64_t bytes,unsigned depth=0) {
+    if(depth>24)return false;
+    for(unsigned alias:a.recordEffectAliases(type))
+      if(!dataSpanImpl(alias,offset,bytes,depth))return false;
+    return true;
+  }
+  bool dataSpanImpl(unsigned type,uint64_t offset,uint64_t bytes,unsigned depth) {
     if(depth>24)return false;
     type=a.btf.strip(type);auto *t=a.btf.type(type);
     auto size=t ? btf__resolve_size(a.btf.data,type) : -1;
@@ -1018,7 +1030,15 @@ struct IndirectAnalysis {
     }
     return true;
   }
-  bool codeSpanFields(unsigned type,uint64_t offset,uint64_t bytes,std::set<Field> &out,unsigned depth=0) {
+  bool codeSpanFields(unsigned type,uint64_t offset,uint64_t bytes,std::set<Field> &out,unsigned depth=0,
+                      bool schema=false) {
+    if(depth>24)return false;
+    for(unsigned alias:a.recordEffectAliases(type))
+      if((!schema && erasedCodeRecords.count(alias)) ||
+         !codeSpanFieldsImpl(alias,offset,bytes,out,depth,schema))return false;
+    return true;
+  }
+  bool codeSpanFieldsImpl(unsigned type,uint64_t offset,uint64_t bytes,std::set<Field> &out,unsigned depth,bool schema) {
     if(depth>24)return false;
     type=a.btf.strip(type);auto *record=a.btf.type(type);
     auto size=record ? btf__resolve_size(a.btf.data,type) : -1;
@@ -1028,12 +1048,12 @@ struct IndirectAnalysis {
       auto *array=btf_array(record);auto element=btf__resolve_size(a.btf.data,array->type);
       if(element<=0 || !array->nelems)return false;
       uint64_t first=offset/element,last=(offset+bytes-1)/element;
-      if(first==last)return codeSpanFields(array->type,offset%element,bytes,out,depth+1);
+      if(first==last)return codeSpanFields(array->type,offset%element,bytes,out,depth+1,schema);
       // Array elements share a nominal field, so visit the first/last
       // fragments and one whole middle element rather than each instance.
-      return codeSpanFields(array->type,offset%element,element-offset%element,out,depth+1) &&
-        codeSpanFields(array->type,0,(offset+bytes-1)%element+1,out,depth+1) &&
-        (last==first+1 || codeSpanFields(array->type,0,element,out,depth+1));
+      return codeSpanFields(array->type,offset%element,element-offset%element,out,depth+1,schema) &&
+        codeSpanFields(array->type,0,(offset+bytes-1)%element+1,out,depth+1,schema) &&
+        (last==first+1 || codeSpanFields(array->type,0,element,out,depth+1,schema));
     }
     if(btf_is_struct(record) || btf_is_union(record)) {
       for(unsigned index=0;index<btf_vlen(record);++index) {
@@ -1056,7 +1076,7 @@ struct IndirectAnalysis {
         if(erasedCodeFields.count({type,index}))out.insert({type,index});
         else if(codePrototype(member.type))out.insert({type,index});
         else if(!width && !codeSpanFields(member.type,std::max(offset,start)-start,
-            std::min(offset+bytes,end)-std::max(offset,start),out,depth+1))return false;
+            std::min(offset+bytes,end)-std::max(offset,start),out,depth+1,schema))return false;
       }
       return true;
     }
@@ -1302,8 +1322,9 @@ struct IndirectAnalysis {
     for(auto &view:found->second)if(spanViewApplies(view,use)) {
       present=true;int64_t embedding;
       if(__builtin_sub_overflow(at,view.offset,&embedding) || embedding<0 ||
-         (!(embedding==0 && a.btf.strip(view.record)==a.btf.strip(record)) &&
-          !a.embeddedRecord(view.record,record,embedding)))return false;
+         (!(embedding==0 && (a.btf.strip(view.record)==a.btf.strip(record) ||
+                             a.sameEffectRecord(view.record,record))) &&
+          !a.embeddedRecord(view.record,record,embedding,{},true)))return false;
     }
     return present;
   }
@@ -1773,7 +1794,10 @@ struct IndirectAnalysis {
         if(view.offset || btf__resolve_size(a.btf.data,view.record)!=int64_t(extent.getFixedValue()) ||
            !matchesStorage(*a.sourceTypes,gep->getSourceElementType(),view.record))return {};
         std::set<Field> fields;
-        if(!codeSpanFields(view.record,0,extent.getFixedValue(),fields))return {};
+        // This establishes a record's indexing schema while code transport
+        // is being marked. A pre-existing whole-record mark must not prevent
+        // that operation from retaining each additional transport field.
+        if(!codeSpanFields(view.record,0,extent.getFixedValue(),fields,0,true))return {};
         records.insert(a.btf.strip(view.record));
       }
     }
@@ -1783,7 +1807,7 @@ struct IndirectAnalysis {
            btf__resolve_size(a.btf.data,type)!=int64_t(width) ||
            !matchesStorage(*a.sourceTypes,gep->getSourceElementType(),type))return false;
         std::set<Field> fields;
-        if(!codeSpanFields(type,0,width,fields))return false;
+        if(!codeSpanFields(type,0,width,fields,0,true))return false;
         records.insert(a.btf.strip(type));return true;
       });
     if(!complete || records.empty())return {};
@@ -1977,7 +2001,8 @@ struct IndirectAnalysis {
     return visitSpanDomains(address,bytes,0,use,[&](unsigned type,int64_t at,uint64_t width) {
       auto extent=btf__resolve_size(a.btf.data,type);
       if(extent<0 || at<0 || uint64_t(at)>uint64_t(extent) || width>uint64_t(extent)-uint64_t(at))return false;
-      for(auto key:a.bindingRecords)if(a.producerKeyOverlap(type,at,width,{key,0}))return false;
+      for(auto key:a.bindingRecords)for(unsigned alias:a.recordEffectAliases(key))
+        if(a.producerKeyOverlap(type,at,width,{alias,0}))return false;
       return true;
     });
   }

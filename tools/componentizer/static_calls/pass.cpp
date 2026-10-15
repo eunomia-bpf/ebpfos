@@ -137,6 +137,11 @@ struct Analysis {
   std::map<Function *,std::unique_ptr<DominatorTree>> sourceDominators;
   DenseMap<const Instruction *,unsigned> positions;
   std::map<unsigned,bool> uniqueRecordViews;
+  // A source effect may use any exact duplicate native graph. Keep the
+  // identities separate: callbacks, producers and erased-code marks belong
+  // to all of them, never to one layout-selected representative.
+  std::map<unsigned,SmallVector<unsigned,2>> effectRecordAliases;
+  unsigned effectAliasTypeCount=0;
   using Field = std::pair<unsigned,int64_t>;
   struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
   struct FieldObject { GlobalVariable *object; int64_t offset; };
@@ -1206,7 +1211,29 @@ struct Analysis {
       return definition->getFunction()==use->getFunction() && dominators->dominates(definition,use);
     });
   }
-  bool embeddedRecord(unsigned parent,unsigned child,int64_t offset,std::set<unsigned> seen={}) {
+  const SmallVector<unsigned,2> &recordEffectAliases(unsigned id) {
+    id=btf.strip(id);
+    unsigned count=btf__type_cnt(btf.data);
+    if(count!=effectAliasTypeCount) {effectRecordAliases.clear();effectAliasTypeCount=count;}
+    auto found=effectRecordAliases.find(id);
+    if(found!=effectRecordAliases.end())return found->second;
+    SmallVector<unsigned,2> aliases{id};auto *record=btf.type(id);
+    if(record && (btf_is_struct(record) || btf_is_union(record)))
+      for(unsigned candidate:btf.find(btf_kind(record),btf.name(id))) {
+        if(candidate==id)continue;
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(btf.sameGraph(id,candidate,seen))aliases.push_back(candidate);
+      }
+    return effectRecordAliases.emplace(id,std::move(aliases)).first->second;
+  }
+  bool sameEffectRecord(unsigned left,unsigned right) {
+    left=btf.strip(left);right=btf.strip(right);
+    auto *record=btf.type(left);
+    return record && (btf_is_struct(record) || btf_is_union(record)) &&
+      llvm::is_contained(recordEffectAliases(left),right);
+  }
+  bool embeddedRecord(unsigned parent,unsigned child,int64_t offset,std::set<unsigned> seen={},
+                      bool effectAliases=false) {
     parent=btf.strip(parent);child=btf.strip(child);auto *record=btf.type(parent);
     if(offset<0 || !record || (!btf_is_struct(record) && !btf_is_union(record) && !btf_is_array(record)) ||
        !seen.insert(parent).second)return false;
@@ -1216,8 +1243,8 @@ struct Analysis {
       if(!type || size<=0 || (!btf_is_struct(type) && !btf_is_union(type) && !btf_is_array(type)) ||
          (array->nelems ? uint64_t(offset/size)>=array->nelems : offset!=0))return false;
       int64_t within=offset%size;
-      if(!within && element==child)return true;
-      return embeddedRecord(element,child,within,seen);
+      if(!within && (element==child || (effectAliases && sameEffectRecord(element,child))))return true;
+      return embeddedRecord(element,child,within,seen,effectAliases);
     }
     for(unsigned i=0;i<btf_vlen(record);++i) {
       if(btf_member_bitfield_size(record,i) || btf_member_bit_offset(record,i)%8)continue;
@@ -1225,17 +1252,17 @@ struct Analysis {
       int64_t start=btf_member_bit_offset(record,i)/8;
       if(!type || (!btf_is_struct(type) && !btf_is_union(type) && !btf_is_array(type)) || offset<start)continue;
       int64_t delta=offset-start;
-      if(!delta && member==child)return true;
+      if(!delta && (member==child || (effectAliases && sameEffectRecord(member,child))))return true;
       if(btf_is_array(type)) {
         // A flexible tail's first element can identify its declared
         // container, but supplies no array capacity or allocation bounds.
         // Non-tail zero-length arrays do not establish that relationship.
         if(!btf_array(type)->nelems &&
            (!btf_is_struct(record) || i+1!=btf_vlen(record) || start!=record->size))continue;
-        if(embeddedRecord(member,child,delta,seen))return true;
+        if(embeddedRecord(member,child,delta,seen,effectAliases))return true;
         continue;
       }
-      if(delta<int64_t(type->size) && embeddedRecord(member,child,delta,seen))return true;
+      if(delta<int64_t(type->size) && embeddedRecord(member,child,delta,seen,effectAliases))return true;
     }
     return false;
   }
@@ -1327,6 +1354,18 @@ struct Analysis {
       if(!parent || isa<Constant>(root) || __builtin_add_overflow(offset,adjustment,&offset) ||
          offset>0 || offset==INT64_MIN)continue;
       unsigned child=objectType(root);
+      // An exact duplicate graph can anchor a container's memory effects,
+      // but cannot choose its nominal callback field or pointer identity.
+      // A redundant child declaration supplies no additional extent.
+      if(child && child!=parent && !offset && sameEffectRecord(parent,child))continue;
+      if(child && !embeddedRecord(parent,child,-offset) &&
+         embeddedRecord(parent,child,-offset,{},true)) {
+        auto &views=effectPending[root];
+        auto view=llvm::find_if(views,[&](auto &view){return view.offset==offset && view.record==parent;});
+        if(view==views.end())views.push_back({root,offset,parent,{description}});
+        else view->definitions.push_back(description);
+        continue;
+      }
       if(offset<0) {
         if(!child) {deferredContainers.push_back({root,offset,parent,{description}});continue;}
         if(!embeddedRecord(parent,child,-offset))continue;
