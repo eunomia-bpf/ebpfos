@@ -195,6 +195,12 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
   struct StorageInput { ebpfos::NativeStorageInput storage; DIType *description; unsigned offset=0; };
   DenseMap<Argument *,StorageInput> storageInputs;
   std::set<std::string> selectedStorageNames;
+  // A non-aliasing source contract needs distinct inputs. Otherwise a real
+  // kernel allocation can supply more than one compatible formal: the global
+  // body is still checked independently for its complete argument contract.
+  bool distinctStorageInputs=any_of(root->args(),[](Argument &argument) {
+    return argument.hasNoAliasAttr();
+  });
   SmallPtrSet<Argument *,4> storageObjectArguments;
   SmallPtrSet<Argument *,4> nominalStorageOutputs;
   SmallPtrSet<Argument *,4> nullableObjectInputs;
@@ -340,7 +346,11 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
             }
             // Existing public allocations retain priority over new private
             // objects, including an embedded public-object provider.
-            if(!fieldInputs.count(&argument))for(bool fileLocal:{false,true}) {
+            if(!fieldInputs.count(&argument))for(bool reuse:{false,true}) {
+              if(reuse && distinctStorageInputs)break;
+              // Preserve every existing distinct-object choice before reusing
+              // a live producer. A NULL fallback cannot meet a nonnull ABI.
+              for(bool fileLocal:{false,true}) {
               for(unsigned target:image.image.find(BTF_KIND_STRUCT,name)) {
                 if(!ebpfos::objectParameterLayout(image,target,input->record))continue;
                 for(auto storage:ebpfos::nativeStorageInputs(image.image,target,&storageIdentities)) {
@@ -355,7 +365,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
                   if((existing && !reusableStorage(*m,image,storage) &&
                       (!declaration || !declaration->isDeclaration() ||
                        !declaration->use_empty() || declaration->getAddressSpace() ||
-                       declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
+                       declaration->isThreadLocal())) || bool(selectedStorageNames.count(storage.name))!=reuse)continue;
                   selectedStorageNames.insert(storage.name);
                   storageInputs.insert({&argument,{std::move(storage),input->record,0}});break;
                 }
@@ -389,7 +399,7 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
                   if((existing && !reusableStorage(*m,image,storage) &&
                       (!declaration || !declaration->isDeclaration() ||
                        !declaration->use_empty() || declaration->getAddressSpace() ||
-                       declaration->isThreadLocal())) || selectedStorageNames.count(storage.name))continue;
+                       declaration->isThreadLocal())) || bool(selectedStorageNames.count(storage.name))!=reuse)continue;
                   // Import the allocation's actual description, rather than
                   // declaring a child type at its parent's native symbol.
                   DIBuilder debug(*m,true);
@@ -401,6 +411,8 @@ static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
                   storageInputs.insert({&argument,{std::move(storage),description,member.offset}});break;
                 }
                 if(storageInputs.count(&argument))break;
+              }
+              if(storageInputs.count(&argument))break;
               }
               if(storageInputs.count(&argument))break;
             }

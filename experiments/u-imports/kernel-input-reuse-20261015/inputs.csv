@@ -1,0 +1,5 @@
+function,role,path,sha256
+double_rq_lock,source,.build/u-input-reuse-20261015/4350/source.bc,8d5568a72ed47df258328f1ad0479cd22457cd017da6a5117ced4993cdba56e5
+double_rq_lock,before caller,.build/u-input-reuse-20261015/4350/before-driver.bc,8e7615ce1bcbcbd2bdeec41da53e14ca482c253e8802017dcbfcec909707b3ce
+double_rq_lock,after caller,.build/u-input-reuse-20261015/4350/after-driver.bc,5a8199dfafd4a9a5d5c432e9e490c48ad0dbed9e7e8ab53a52413bb4c46c1c1f
+double_rq_lock,after terminal,.build/u-input-reuse-20261015/4350/after-loop-checks.bc,7f8dec74e3a73819ddd6986e3d4f254991160b6a66fe5409141e9cb00dd15730

@@ -1,0 +1,39 @@
+role,path,bytes,sha256
+before driver,.build/u-input-reuse-20261015/driver-before,616872,6c31304cd5023f0ff2d4344870a26dd83e577e2c2176362124c679b965f672ff
+after driver,.build/u-input-reuse-20261015/driver-after,616864,08e206d3bb24725e35ea06b47d3348c8a20946118e814b41d6471b0aa443095f
+CPU-selection core,.build/u-input-reuse-20261015/assembly-current.so,1868872,3b24bd6aef02b56c21fb3ee4b905e7b2618cb5a418b63874821a27827501e1ca
+image,results/u-retained-static-20261015/image/vmlinux,72065728,8c28c727f929a2a5ab1aa8f7d1eb568071e25b6751a2fc7af27e5e13c7044791
+boot,results/u-retained-static-20261015/image/arch/x86/boot/bzImage,3355648,c6ee4431a5dffadfde63afa6fb4209e91e62c3a558afb2eb977f806ae96f6302
+abi.so,.build/u-input-reuse-20261015/tools/abi.so,325632,048ecd5f33c7e5c8cddee0a0d952d3e36f89431334d4988e3ed9140a47695875
+arg-packets.so,.build/u-input-reuse-20261015/tools/arg-packets.so,477328,c3cb6fa0c48abbdeab560f6f5719ecedaacb274cf66fde31bec0aefae871f05b
+asm-files.so,.build/u-input-reuse-20261015/tools/asm-files.so,1566712,7078b96836117973f9b77345de30b0208ed78f078f557f38687724b4fff94115
+assembly.so,.build/u-input-reuse-20261015/tools/assembly.so,1868504,fb288474dfd393d5901a409605b79693efd3090a56149165db8330632ddb248c
+bindings.so,.build/u-input-reuse-20261015/tools/bindings.so,1908448,6bbfe23d227d8a54caac9850e65132ffa29d38d6a76c2ae5780cde8ea7f2a160
+bounds.so,.build/u-input-reuse-20261015/tools/bounds.so,50296,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+clamp.so,.build/u-input-reuse-20261015/tools/clamp.so,117736,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+cttz.so,.build/u-input-reuse-20261015/tools/cttz.so,90128,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+driver,.build/u-input-reuse-20261015/tools/driver,2162584,366d56a22a97d414f49c0c93a11becc9ecd89b56a34e12b6e18f8a8781498f88
+fences.so,.build/u-input-reuse-20261015/tools/fences.so,286832,6c69fe266ef4b7ac85ed06b9497dbfa3ed2adabe7edf36bb9d881b64b4d23dfc
+field-tool,.build/u-input-reuse-20261015/tools/field-tool,2263384,967bf667e88ff16ccea5f60788c6e1c8672b47c522515a2bd0b36a31ef072f96
+identities.so,.build/u-input-reuse-20261015/tools/identities.so,34488,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+induction.so,.build/u-input-reuse-20261015/tools/induction.so,45880,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+kernel-globals.so,.build/u-input-reuse-20261015/tools/kernel-globals.so,291824,25b9281d4052cfe10752f0994c1a7f9bd806dfdee1745fa42221ea5f053d9bcb
+kop-bindings.so,.build/u-input-reuse-20261015/tools/kop-bindings.so,520432,0dd916e825bc357a060294521f41f69234da0e82b5a42d7924572ebe1f5fb52f
+linker,.build/u-input-reuse-20261015/tools/linker,2075448,5c22e1ba041839aeed17c95ec5229daaeb03f68b5a0a60e16d6954dfee17fda7
+loader,.build/u-input-reuse-20261015/tools/loader,3614512,040c5db5b497e3a88ba6ed539ca63ac02449621b1f4c6430d76588efa0691d07
+loop-counts.so,.build/u-input-reuse-20261015/tools/loop-counts.so,985304,76ef9f23e841f43ec502174905c923ed58dd7987120e04f3b990153dc5f84981
+memory.so,.build/u-input-reuse-20261015/tools/memory.so,293568,b4c2278a0c916dc37f71c70c854b374687b2c59c057da696e47dfd1a2652a743
+null-checks.so,.build/u-input-reuse-20261015/tools/null-checks.so,226472,774917474ecd086983285b7d3b256784cffa38d7042772c7fd853cbf140f4807
+offsets.so,.build/u-input-reuse-20261015/tools/offsets.so,124240,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+returns.so,.build/u-input-reuse-20261015/tools/returns.so,135080,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+rounded.so,.build/u-input-reuse-20261015/tools/rounded.so,45616,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+roundtrips.so,.build/u-input-reuse-20261015/tools/roundtrips.so,40480,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+scalar-switches.so,.build/u-input-reuse-20261015/tools/scalar-switches.so,50744,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+scaled.so,.build/u-input-reuse-20261015/tools/scaled.so,35440,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+sections.so,.build/u-input-reuse-20261015/tools/sections.so,74512,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+subprograms.so,.build/u-input-reuse-20261015/tools/subprograms.so,400672,caa04fddbe7c0ad4c9675b8c8d36b4954c08e346d25ff3d20a8458358cd6168f
+tables.so,.build/u-input-reuse-20261015/tools/tables.so,223496,240c8cc9198d06a169c7b27c6c88bd4b4b5a3b9d2e627be593812ec781eab479
+types.so,.build/u-input-reuse-20261015/tools/types.so,2060864,906e7d3a3a745a039385d817cc93362b4c412491f5da87af08dd9597a537d297
+wide-integers.so,.build/u-input-reuse-20261015/tools/wide-integers.so,63328,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+source-before-closure,results/u-input-reuse-20261015/source-before-manifest.json.gz,152834,8f5597812d7b8735bd02590a60aa4a34cc48f86367d2a8ae79ff8e3f60e2a03b
+source-after-closure,results/u-input-reuse-20261015/source-after-manifest.json.gz,152972,fa8faab24f0eb3fd05efc5e91d250bd503df18c7d78745ad8c70ead848338e0f
