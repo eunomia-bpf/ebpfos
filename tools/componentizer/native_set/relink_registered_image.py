@@ -23,6 +23,8 @@ def main():
                         help="Retained image archive; otherwise use the base archive")
     parser.add_argument("--initcall-archive", type=Path,
                         help="Original pre-aggregation archive for source initcall order")
+    parser.add_argument("--checked-dispatch", action="store_true",
+                        help="Build the typed dispatch guard from the supplied kernel source")
     parser.add_argument("--replacement", action="append", default=[],
                         help="Retained-archive member suffix=rebuilt object; repeat for generic kernel changes")
     parser.add_argument("--extra-object", type=Path, action="append", default=[],
@@ -112,10 +114,25 @@ def main():
             command[-1:-1] = [item for header in args.inline_header for item in ("-include", header)]
         run(name + "-object", command)
 
+    extra_objects = [path.resolve() for path in args.extra_object]
+    if args.checked_dispatch:
+        # Use the configured kernel compiler and the complete source-local
+        # guard/header set. The provider's callable catalog remains an input
+        # to native optimization; this adds no scalar-call kfunc interface.
+        command = dependencies(saved("kernel/ebpfos/.native_set.o.cmd"))
+        guard = output / "kernel/ebpfos/checked_dispatch.o"
+        command[command.index("-o") + 1] = str(guard)
+        command[-1] = str(source / "kernel/ebpfos/checked_dispatch.c")
+        run("checked-dispatch-object", command)
+        extra_objects.append(guard)
+
     archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
     def retained_members(path):
         members = subprocess.check_output(["llvm-ar-18", "t", path], text=True).splitlines()
-        for name in ("native_set", "native_inline"):
+        rebuilt = ["native_set", "native_inline"]
+        if args.checked_dispatch:
+            rebuilt.append("checked_dispatch")
+        for name in rebuilt:
             suffix = "/kernel/ebpfos/" + name + ".o"
             members = [str(output / suffix[1:]) if member.endswith(suffix) else member for member in members]
         for replacement in args.replacement:
@@ -128,7 +145,7 @@ def main():
         return members
 
     members = retained_members(archive)
-    members.extend(str(path.resolve()) for path in args.extra_object)
+    members.extend(str(path) for path in extra_objects if str(path) not in members)
     run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
     order_archive = "vmlinux.a"
     if args.initcall_archive:
@@ -136,7 +153,7 @@ def main():
         # Aggregating IR first merges equal counters from different C units;
         # its hash then silently drops unrelated initcalls, including rootfs.
         ordered = retained_members(args.initcall_archive.resolve())
-        ordered.extend(str(path.resolve()) for path in args.extra_object)
+        ordered.extend(map(str, extra_objects))
         order_archive = "initcall-order.a"
         run("initcall-order-archive", ["llvm-ar-18", "cDPrST", order_archive,
                                       *dict.fromkeys(ordered)])

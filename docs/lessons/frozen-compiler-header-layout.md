@@ -752,3 +752,5 @@ against the real provider image without an LLVM failure. Fourteen address
 uses retain separate type refusals; rebuilding the compiler does not repair
 them. The failed provider trace and current commands remain compressed in
 `results/sc-matching-scheduler-20261015/`; no new KVM verdict is claimed.
+
+The [indexed native provider replay/CSVs](../../experiments/p-asm-files/native-indexed-class-20261015.md) repeats the relative-tool dependency trap: copying prepare_global_vars.cpp alone omits its newly included global_storage_views.h, so preparation fails. A complete committed tools snapshot supplies the dependency. Replaying the representative with an added llc -O0 also reaches a missing-unique-FUNC refusal; the recorded default llc command restores its prototype in the final link. Both refused attempts remain in results/p-native-indexed-class-20261015/. The final image preserves all272 complete registered prototype graphs and executes the existing class PoC. No resolver check is relaxed; the original archive member is replaced when rebuilding the guard, so both its code and initcall appear once.

@@ -1,0 +1,9 @@
+copy,count,mode,trials,median_ns_per_call,includes_native_body,boundary_only
+0,1,checked_indexed,11,140.0,True,False
+0,1,plain_direct,11,40.0,True,False
+0,8,checked_indexed,11,126.25,True,False
+0,8,plain_direct,11,38.75,True,False
+1,1,checked_indexed,11,130.0,True,False
+1,1,plain_direct,11,40.0,True,False
+1,8,checked_indexed,11,126.25,True,False
+1,8,plain_direct,11,40.0,True,False

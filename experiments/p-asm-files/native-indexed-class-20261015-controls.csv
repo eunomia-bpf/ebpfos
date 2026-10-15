@@ -1,0 +1,8 @@
+check,passed
+unchanged_complete_registered_prototypes,272
+native_oracle_input_count,64
+native_BPF_differential,256
+guard_predicates,7
+existing_guard_member_replaced_not_duplicated,1
+normal_direct_calls_to_original_int_sqrt,2
+loaded_callsite_code_unchanged_except_rel32,2
