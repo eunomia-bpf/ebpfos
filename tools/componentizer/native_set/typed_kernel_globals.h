@@ -7,6 +7,7 @@
 #include "static_data_identity.h"
 #include "kernel_percpu_storage.h"
 #include "kernel_symbol_addresses.h"
+#include "kernel_linker_arrays.h"
 #include "../program_storage.h"
 #include "../scalar_storage_expression.h"
 #include "llvm/IR/DebugInfo.h"
@@ -102,6 +103,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     return global.getSection().starts_with(".data..percpu");
   });
   if(cpuSources)x86_effects::bindCpuSymbols(module,imagePath);
+  unsigned linkerArrays=lowerKernelLinkerArrays(module,types,imagePath,storageMatches);
   auto allocated=persistentGlobalVariables(types);
   SmallPtrSet<const btf_type *,16> afterInit;
   for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
@@ -112,6 +114,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   }
   StaticDataIdentities locals(imagePath);
   json::Array rows;
+  if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
       kernelStorageUses(module).opaque))rows.push_back(std::move(row));
   DIBuilder debug(module,true);

@@ -1,0 +1,7 @@
+id,function,arm,storage_errors,linker_arrays_lowered,missing_symbols
+4320,__schedule,before,3,0,__sched_class_highest;__sched_class_lowest;init_mm
+4320,__schedule,after,1,1,init_mm
+4422,set_rq_online,before,2,0,__sched_class_highest;__sched_class_lowest
+4422,set_rq_online,after,0,1,
+4423,set_rq_offline,before,2,0,__sched_class_highest;__sched_class_lowest
+4423,set_rq_offline,after,0,1,

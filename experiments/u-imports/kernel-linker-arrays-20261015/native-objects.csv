@@ -1,0 +1,6 @@
+symbol,var,type,section,offset,bytes,field_online_offset,field_offline_offset,private_storage
+stop_sched_class,77817,269,.rodata,1727456,232,112,120,False
+dl_sched_class,60064,269,.rodata,1727688,232,112,120,False
+rt_sched_class,75712,269,.rodata,1727920,232,112,120,False
+fair_sched_class,62673,269,.rodata,1728152,232,112,120,False
+idle_sched_class,65422,269,.rodata,1728384,232,112,120,False

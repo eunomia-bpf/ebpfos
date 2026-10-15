@@ -1,0 +1,6 @@
+id,function,control,source_sha256,before_stage,after_stage,before_storage_errors,after_storage_errors,linker_loops_lowered,advanced,before_admitted,after_admitted,later_diagnostic,before_source_driver_body_equal,after_source_driver_body_equal,paired_driver_body_equal
+4320,__schedule,False,d8b6e12cf5a3c12b918bcdad3c992909f89ec4009d4443af90e50bf6015b64ba,kernel-globals,kernel-globals,3,1,1,False,False,False,LLVM ERROR: live Linux allocation lacks real kernel storage,False,False,True
+4422,set_rq_online,False,d5e4629b64c5134ea398a21fd085e613fe30d59f0471e4b86ac66c366c85ab90,kernel-globals,types,2,0,1,True,False,False,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,True,True
+4423,set_rq_offline,False,7acb3ede9900e38c6f31672ba9b738f312c63a3908ee075cbeafd015ca3d77cc,kernel-globals,types,2,0,1,True,False,False,LLVM ERROR: unresolved indirect call target set before BPF code generation,True,True,True
+cpu_in_idle,cpu_in_idle,True,25e55df7326fed16db78bb96cc18b9c5feae268a1a315c94880a62c5567a3bd2,complete,complete,0,0,0,False,True,True,,True,True,True
+in_sched_functions,in_sched_functions,True,7810a6231fb102ecd9980798c17fcf808c023ca464b3ecb252f70c2224d38ece,complete,complete,0,0,0,False,True,True,,True,True,True

@@ -1,0 +1,3 @@
+arm,loads,registry_entries,registry_groups,guest_btf_equal,executed_originals
+before,2,5895,1,True,0
+after,4,5895,1,True,0
