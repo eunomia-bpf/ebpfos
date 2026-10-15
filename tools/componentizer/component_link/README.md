@@ -209,3 +209,13 @@ Build the standalone tools with LLVM 18, the matching kernel tool headers,
 libelf, zlib and zstd. Shared LLVM plugins require shared/PIC libbpf instead of
 the executable-only archive; see the existing
 [PIC linkage lesson](../../../docs/lessons/pic-libbpf-shared-llvm-plugin.md).
+
+`entry_abi.cpp LIBRARY.bc IMAGE_BTF MEMBERS REPORT.json` audits logical and
+physical register contracts without changing IR. Unsupported packets, layouts
+and excess used formals remain explicit refusals (exit 6). `entry_points.cpp
+VMLINUX ABI_REPORT.json` discovers existing mcount sites in live core text;
+initialization text and absent sites refuse. Pure scalar-check metadata comes
+from LLVM effects and the native prototype, not per-function configuration.
+`build-entry.sh OUTPUT` builds both read-only tools. The complete scheduler
+publication, real-caller observations and limitations are in
+`experiments/rt-live/entry-analysis.md`.

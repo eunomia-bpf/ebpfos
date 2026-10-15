@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+output=${1:?output directory required}
+mkdir -p "$output"
+cxx=${CXX:-clang++-18}
+llvm_config=${LLVM_CONFIG:-llvm-config-18}
+kernel=${KERNEL_SRC:-$root/kernel}
+for source in entry_abi entry_points; do
+ name=$(printf '%s' "$source" | tr _ -)
+ "$cxx" "$root/tools/componentizer/component_link/$source.cpp" \
+  -I"$kernel/include/uapi" -I"$kernel/tools/lib" -I"$kernel/tools/include" \
+  $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader support) \
+  -std=c++17 -O2 -l:libbpf.so.1 -lelf -lz -lzstd -o "$output/$name"
+done

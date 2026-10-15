@@ -114,3 +114,27 @@ All 135 selected scheduler originals now load in one KVM component with all
 842 declarations. Functions active together remain zero pending joint direct
 binding, native caller/context compatibility and quiescence/rollback. This
 load-only result supplies no compiled differential or per-call cost.
+
+The [linked real-entry framework](entry-analysis.md) loads one complete WK
+cohort, prepares its native entries automatically and publishes one group.
+`component.py --entry-abi TOOL --entry-sites TOOL` emits the read-only ABI and
+entry-site plans along with the existing ELF/write table. Build those host
+tools with `tools/componentizer/component_link/build-entry.sh OUTPUT`; optional
+`KERNEL_SRC` selects the matching frozen kernel headers. This path creates no
+per-function adapters.
+
+`function_entries.bpf.c` is the compiled cold manager; `native_switch.cpp`
+transports requests and runs BusyBox. `function_entries_observe.bpf.c` supplies
+removable, task/context-paired observers and automatic pure scalar checks.
+Derive `RT_ENTRY_CAPACITY` from the emitted plan's entry count when compiling
+these three files. Link the userspace transport with matching static libbpf,
+`field_authority.c`, `field_authority_load.c`, LLVM Support, libelf, zlib and
+zstd. Put the kernel's authoritative `include/uapi` before tools/system UAPI.
+No source-function-specific build options are used.
+
+`entry_run.py` accepts the image, complete object, field table, entry-site JSON,
+controller, manager and observer binaries. Its native and compiled arms run
+separately; the failure arm requires whole-set rollback after terminating
+BusyBox. `entry_extract.py` checks the journals, actual jumps and JIT prefixes,
+and emits every function's admission, binding, timing and differential status.
+Raw records remain untracked; the adjacent analysis/CSVs describe their scope.

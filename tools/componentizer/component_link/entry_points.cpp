@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Discover existing native entry trace sites for the register-compatible set.
+#include "../btf_image.h"
+#include <llvm/Support/JSON.h>
+#include <llvm/Support/MemoryBuffer.h>
+#include <llvm/Support/raw_ostream.h>
+#include <gelf.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <map>
+#include <set>
+#include <functional>
+using namespace llvm;
+struct Symbol {GElf_Sym value;GElf_Shdr section;};
+int main(int argc,char**argv) {
+ if(argc!=3){errs()<<"usage: entry-points VMLINUX ABI_REPORT.json\n";return 2;}
+ auto buffer=MemoryBuffer::getFile(argv[2]);if(!buffer)return 3;
+ auto parsed=json::parse((*buffer)->getBuffer());if(!parsed)return 3;
+ auto *object=parsed->getAsObject();auto *functions=object?object->getArray("functions"):nullptr;if(!functions)return 3;
+ std::set<std::string> selected;std::map<std::string,bool> pure;
+ for(auto &item:*functions){auto *row=item.getAsObject();if(row && row->getString("status")=="compatible"){auto name=row->getString("function");if(!name)return 3;selected.insert(name->str());pure[name->str()]=row->getBoolean("pure").value_or(false);}}
+ ebpfos::BTF image(argv[1]);if(!image.data || elf_version(EV_CURRENT)==EV_NONE)return 4;
+ int fd=open(argv[1],O_RDONLY);Elf *elf=fd<0?nullptr:elf_begin(fd,ELF_C_READ,nullptr);if(!elf)return 4;
+ size_t strings=0;if(elf_getshdrstrndx(elf,&strings))return 4;
+ std::map<std::string,std::vector<Symbol>> symbols;Elf_Scn *scn=nullptr;
+ while((scn=elf_nextscn(elf,scn))){GElf_Shdr sh;gelf_getshdr(scn,&sh);if(sh.sh_type!=SHT_SYMTAB)continue;
+  auto *data=elf_getdata(scn,nullptr);
+  for(size_t i=0;i<sh.sh_size/sh.sh_entsize;i++){GElf_Sym sym;gelf_getsym(data,i,&sym);if(!sym.st_value || sym.st_shndx>=SHN_LORESERVE)continue;
+   const char *name=elf_strptr(elf,sh.sh_link,sym.st_name);if(!name || !*name)continue;GElf_Shdr section;gelf_getshdr(elf_getscn(elf,sym.st_shndx),&section);
+   symbols[name].push_back({sym,section});
+  }
+ }
+ std::set<uint64_t> sites;
+ auto start=symbols.find("__start_mcount_loc"),end=symbols.find("__stop_mcount_loc");
+ if(start==symbols.end() || end==symbols.end() || start->second.size()!=1 || end->second.size()!=1)return 5;
+ uint64_t begin=start->second[0].value.st_value,limit=end->second[0].value.st_value;
+ if(limit<begin || (limit-begin)%8)return 5;
+ scn=nullptr;
+ while((scn=elf_nextscn(elf,scn))){GElf_Shdr sh;gelf_getshdr(scn,&sh);
+  if(sh.sh_type!=SHT_PROGBITS || begin<sh.sh_addr || limit>sh.sh_addr+sh.sh_size)continue;
+  auto *data=elf_getdata(scn,nullptr);if(!data || limit-sh.sh_addr>data->d_size)return 5;
+  for(uint64_t i=begin-sh.sh_addr;i<limit-sh.sh_addr;i+=8){uint64_t ip;memcpy(&ip,(char*)data->d_buf+i,8);sites.insert(ip);}
+ }
+ if(sites.empty()){errs()<<"no retained mcount section\n";return 5;}
+ auto textBegin=symbols.find("_stext"),textEnd=symbols.find("_etext");
+ if(textBegin==symbols.end() || textEnd==symbols.end() || textBegin->second.size()!=1 || textEnd->second.size()!=1)return 5;
+ uint64_t textStart=textBegin->second[0].value.st_value,textLimit=textEnd->second[0].value.st_value;
+ json::Array entries,refused;
+ for(auto &name:selected){auto f=image.find(BTF_KIND_FUNC,name);auto symbol=symbols.find(name);
+  json::Object row{{"function",name}};
+  if(f.size()!=1 || symbol==symbols.end() || symbol->second.size()!=1){row["status"]="native_symbol";refused.push_back(std::move(row));continue;}
+  const auto &sym=symbol->second[0].value;
+  if(sym.st_value<textStart || sym.st_value>=textLimit){row["status"]="outside_live_core_text";refused.push_back(std::move(row));continue;}
+  auto site=sites.lower_bound(sym.st_value);
+  if(site==sites.end() || *site>=sym.st_value+sym.st_size || *site-sym.st_value>16){row["status"]="no_entry_trace_site";refused.push_back(std::move(row));continue;}
+  const auto *prototype=image.type(image.type(f[0])->type);bool scalar=true;json::Array widths;
+  for(unsigned i=0;i<btf_vlen(prototype);++i){auto *type=image.type(image.strip(btf_params(prototype)[i].type));
+   bool numeric=type && (btf_is_int(type)||btf_is_enum(type)||btf_is_enum64(type));widths.push_back(numeric?int(type->size*8):0);scalar&=numeric;}
+  auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
+  bool numericResult=result && (btf_is_int(result)||btf_is_enum(result)||btf_is_enum64(result));
+  row["argument_bits"]=std::move(widths);row["result_bits"]=numericResult?int(result->size*8):0;
+  row["scalar_differential"]=pure[name]&&scalar&&(!prototype->type||numericResult);
+  row["native_btf_id"]=int(f[0]);row["entry_address"]=int64_t(sym.st_value);row["trace_address"]=int64_t(*site);row["status"]="prepared";entries.push_back(std::move(row));
+ }
+ outs()<<json::Value(json::Object{{"selected",int(selected.size())},{"entries",std::move(entries)},{"refused",std::move(refused)}})<<'\n';elf_end(elf);close(fd);return 0;
+}

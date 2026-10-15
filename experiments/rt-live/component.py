@@ -15,11 +15,15 @@ def main():
     for name in ['driver','elf_plugin','field_tool']:
         p.add_argument('--'+name.replace('_','-'),type=Path)
     p.add_argument('--publication-pass',type=Path)
+    p.add_argument('--entry-abi',type=Path)
+    p.add_argument('--entry-sites',type=Path)
     for name in ['image-link','source-btf','field-relocator']:
         p.add_argument('--'+name,type=Path)
     a=p.parse_args();w=a.work.resolve();o=a.out.resolve()
     if any([a.image_link,a.source_btf,a.field_relocator]) and not all([a.image_link,a.source_btf,a.field_relocator]):
         p.error('image-link, source-btf and field-relocator are required together')
+    if bool(a.entry_abi)!=bool(a.entry_sites) or (a.entry_abi and not a.driver):
+        p.error('entry-abi and entry-sites require each other and the ELF driver')
     w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
     rows=json.loads(gzip.decompress(a.manifest.read_bytes()))
     if not rows or any(r['status']!='retained' for r in rows):
@@ -28,13 +32,14 @@ def main():
         raise ValueError('duplicate component member')
     env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.btf.resolve()))
     commands=[]
-    def command(label,args):
+    def command(label,args,accepted=(0,)):
         args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env)
         record=dict(argv=args,rc=r.returncode)
         commands.append(record)
         (o/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(record).encode()+b'\n'+r.stdout+r.stderr))
         (o/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
-        if r.returncode:raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-1600:])
+        if r.returncode not in accepted:raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-1600:])
+        return r.stdout
     bound=w/'bound-units';bound.mkdir(exist_ok=True);units=[]
     for row in rows:
         source=a.units/(str(row['id'])+'.bc')
@@ -87,6 +92,16 @@ def main():
         with (w/'fields.tsv').open('w') as stream:
             writer=csv.writer(stream,delimiter='\t',lineterminator='\n');writer.writerow(columns);writer.writerows(sorted(supplied))
         (o/'fields.tsv.gz').write_bytes(gzip.compress((w/'fields.tsv').read_bytes()))
+
+    if a.entry_abi:
+        # Read-only native-entry planning keeps refused ABI/slot rows visible;
+        # it creates no adapters and does not claim activation or admission.
+        command('native-entry-abi',[a.entry_abi.resolve(),library,a.btf.resolve(),
+            w/'entries',w/'native-abi.json'],accepted=(0,6))
+        data=command('native-entry-sites',[a.entry_sites.resolve(),a.btf.resolve(),w/'native-abi.json'])
+        (w/'entry-sites.json').write_bytes(data)
+        (o/'native-abi.json.gz').write_bytes(gzip.compress((w/'native-abi.json').read_bytes()))
+        (o/'entry-sites.json.gz').write_bytes(gzip.compress(data))
 
     (o/'selection.json.gz').write_bytes(gzip.compress(json.dumps(rows).encode()))
     print(json.dumps(dict(selected=len(rows),linked=len(rows),active_together=0,admitted=False)),flush=True)

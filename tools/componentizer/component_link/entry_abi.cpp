@@ -4,6 +4,7 @@
 // memory capability or executable adapter. Packet arguments remain distinct.
 #include "../btf_object_layout.h"
 #include <llvm/IR/IntrinsicInst.h>
+#include <llvm/IR/InstIterator.h>
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/SourceMgr.h>
@@ -31,7 +32,17 @@ int main(int argc,char **argv) {
   if(!names.insert(name).second)reason="duplicate_member";
   if(!plan.before || plan.before->isDeclaration() || candidates.size()!=1)reason="missing_source_or_native_entry";
   if(reason.empty()) {
-   auto &source=*plan.before;plan.native=candidates[0];auto *prototype=types.image.type(types.image.type(plan.native)->type);
+   auto &source=*plan.before;
+   bool pure=source.doesNotAccessMemory();
+   for(auto &instruction:instructions(source)){
+    if(isa<DbgInfoIntrinsic>(instruction))continue;
+    if(instruction.mayHaveSideEffects())pure=false;
+    if(auto *call=dyn_cast<CallBase>(&instruction)){
+    if(call->isInlineAsm() || !call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic() || call->mayHaveSideEffects())pure=false;
+    }
+   }
+   row["pure"]=pure;
+   plan.native=candidates[0];auto *prototype=types.image.type(types.image.type(plan.native)->type);
    auto *debug=source.getSubprogram();DISubroutineType *logical=nullptr;
    if(auto *saved=source.getMetadata("ebpfos.source.value-abi"))
     if(saved->getNumOperands()==1)logical=dyn_cast<DISubroutineType>(saved->getOperand(0));
