@@ -624,3 +624,5 @@ supplies the headline32768-case native/native result with an archived exact
 source/executable and matching initramfs SHA. Selecting the wrong attempt is a
 host readback error, not evidence of a changed or failed guest. Raw:
 results/p-native-provider-state-20261015/.
+
+The [U scheduler global/argument class readback](../../experiments/u-imports/scheduler-global-arguments-20261015/analysis.md) finds all29 WK map-to-trusted-pointer stops at the generated caller-to-root boundary, before any selected body: a verifier type name alone does not identify a Linux-global representation failure. The separate10-member indexed-global comparison advances8 and admits6 with no losses. Its initial replay also reused the preparation import subset instead of the complete per-unit boundary, producing earlier native-open stops; those attempts remain diagnostic, and both final arms use the same complete registered outside boundary with all827 scheduler functions excluded. Fresh canonical variadic refusals remain distinct from WK's already prepared inputs. Retain the actual failed call, source recipe and native definition before attributing a representation-class delta.
