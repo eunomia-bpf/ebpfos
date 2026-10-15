@@ -1,0 +1,3 @@
+image,sha256,purpose
+rt-random-native-image-20261015-01,f68f9cc9e1a17e76a3aff1dfa8cc1fd4c90b4d0b76155a491f7c7681cee8d6f9,native registration succeeds; source load refuses shared filter
+rt-random-native-image-20261015-02,ce79bfa9328c654e6c419cf3bc79c91659e4e7bfae683a8b8f137cfa3f31f134,final native and compiled BusyBox pairs

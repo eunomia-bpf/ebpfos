@@ -60,6 +60,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "pending_control.h"
 #ifdef RT_PENDING_LINK
 #include "pending_link_control.h"
+#ifdef RT_RANDOM_LINK
+#include "random_link_control.h"
+#endif
 #endif
 #endif
 #ifdef RT_ANON_MEMBER
@@ -150,6 +153,9 @@ int main(int argc,char **argv){
 #ifdef RT_BUSYBOX_PENDING
 #ifdef RT_PENDING_LINK
  PendingLinkGroup pending_group(compiled);
+#ifdef RT_RANDOM_LINK
+ RandomLinkGroup random_link_group(compiled);
+#endif
 #else
  PendingCandidate pending_group(compiled);
 #endif
@@ -333,6 +339,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 0
 #endif
 );pending_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';pending_group.operations.flush();return result;});
+#ifdef RT_RANDOM_LINK
+ random_link_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,9);random_link_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';random_link_group.operations.flush();return result;});
+#endif
 #endif
 #ifdef RT_BUSYBOX_OWNER
  owner_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,0);owner_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';owner_group.operations.flush();return result;});
@@ -402,6 +411,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
 #ifdef RT_BUSYBOX_PENDING
 #ifdef RT_PENDING_LINK
   pending_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal,timestamp_group.journal);
+#ifdef RT_RANDOM_LINK
+  random_link_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal,timestamp_group.journal,pending_group.journal);
+#endif
 #else
   pending_group.cases(trial);pending_group.delivery(trial);pending_group.workload(trial);pending_group.snapshot(trial);
 #endif
@@ -569,6 +581,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #endif
 #ifdef RT_BUSYBOX_PENDING
 #ifdef RT_PENDING_LINK
+#ifdef RT_RANDOM_LINK
+ random_link_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal,timestamp_group.journal,pending_group.journal);
+#endif
  pending_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal,timestamp_group.journal);
 #else
  pending_group.finish();

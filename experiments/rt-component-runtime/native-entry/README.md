@@ -143,3 +143,10 @@ keeps queued realtime payloads across incompatible publication, failed entry
 removal and retry, while BusyBox handlers complete. Separate native/compiled
 KVM compares payload order, multiplicity, masks and all existing held switches;
 replacement coverage remains eighteen entries in nine groups.
+
+The [native-call entry step](random-link-analysis.md) adds original
+`randomize_page` as a tenth group: 19 BusyBox entries, 80 held switches,
+192 exact RNG-word/page checks and preserved native-call context refusals.
+[Recipe](random-link-README.md) and [CSVs](random-link-data/checks.csv) include
+the shared-filter repair and the measured instrumented call cost, which remains
+above native. Complete layout migration and zero ordinary-call cost remain open.

@@ -1,0 +1,105 @@
+check,passed
+native completes with 27 accepted payload receipts,1
+native ordered unique payloads phase0 trial0,1
+native pending at every publication boundary phase0 trial0,1
+native ordered unique payloads phase0 trial1,1
+native pending at every publication boundary phase0 trial1,1
+native ordered unique payloads phase0 trial2,1
+native pending at every publication boundary phase0 trial2,1
+native ordered unique payloads phase0 trial3,1
+native pending at every publication boundary phase0 trial3,1
+native ordered unique payloads phase0 trial4,1
+native pending at every publication boundary phase0 trial4,1
+native ordered unique payloads phase0 trial5,1
+native pending at every publication boundary phase0 trial5,1
+native ordered unique payloads phase0 trial6,1
+native pending at every publication boundary phase0 trial6,1
+native ordered unique payloads phase0 trial7,1
+native pending at every publication boundary phase0 trial7,1
+native ordered unique payloads phase1 trial0,1
+native pending at every publication boundary phase1 trial0,1
+native completed BusyBox work after refused publication 0,1
+native completed BusyBox work after refused publication 1,1
+native completed BusyBox work after refused publication 2,1
+native completed BusyBox work after refused publication 3,1
+native completed BusyBox work after refused publication 4,1
+native completed BusyBox work after refused publication 5,1
+native completed BusyBox work after refused publication 6,1
+native completed BusyBox work after refused publication 7,1
+native completed BusyBox work after refused inverse,1
+compiled completes with 27 accepted payload receipts,1
+compiled ordered unique payloads phase0 trial0,1
+compiled pending at every publication boundary phase0 trial0,1
+compiled ordered unique payloads phase0 trial1,1
+compiled pending at every publication boundary phase0 trial1,1
+compiled ordered unique payloads phase0 trial2,1
+compiled pending at every publication boundary phase0 trial2,1
+compiled ordered unique payloads phase0 trial3,1
+compiled pending at every publication boundary phase0 trial3,1
+compiled ordered unique payloads phase0 trial4,1
+compiled pending at every publication boundary phase0 trial4,1
+compiled ordered unique payloads phase0 trial5,1
+compiled pending at every publication boundary phase0 trial5,1
+compiled ordered unique payloads phase0 trial6,1
+compiled pending at every publication boundary phase0 trial6,1
+compiled ordered unique payloads phase0 trial7,1
+compiled pending at every publication boundary phase0 trial7,1
+compiled ordered unique payloads phase1 trial0,1
+compiled pending at every publication boundary phase1 trial0,1
+compiled completed BusyBox work after refused publication 0,1
+compiled completed BusyBox work after refused publication 1,1
+compiled completed BusyBox work after refused publication 2,1
+compiled completed BusyBox work after refused publication 3,1
+compiled completed BusyBox work after refused publication 4,1
+compiled completed BusyBox work after refused publication 5,1
+compiled completed BusyBox work after refused publication 6,1
+compiled completed BusyBox work after refused publication 7,1
+compiled completed BusyBox work after refused inverse,1
+native and compiled retain exact accepted source payloads,1
+BusyBox abort differential 0,1
+BusyBox abort differential 1,1
+BusyBox abort differential 2,1
+BusyBox abort differential 3,1
+BusyBox abort differential 4,1
+BusyBox abort differential 5,1
+BusyBox abort differential 6,1
+BusyBox abort differential 7,1
+BusyBox inverse failure differential,1
+eight refused updates eight stale inverses and two inverse controls,1
+compiled refusal retains live binding and epoch 0,1
+compiled refusal retains live binding and epoch 1,1
+compiled refusal retains live binding and epoch 2,1
+compiled refusal retains live binding and epoch 3,1
+compiled refusal retains live binding and epoch 4,1
+compiled refusal retains live binding and epoch 5,1
+compiled refusal retains live binding and epoch 6,1
+compiled refusal retains live binding and epoch 7,1
+real detach refusal retains inverse cursor and excludes publication,1
+refused inverse leaves actual BusyBox source calls running,1
+already retired version stays stopped through inverse refusal,1
+both inverse invocations ran in compiled C,1
+pending-source.bc unchanged,1
+fields17.tsv unchanged,1
+fields18.tsv unchanged,1
+component1.o executable sections unchanged,1
+component2.o executable sections unchanged,1
+component3.o executable sections unchanged,1
+component4.o executable sections unchanged,1
+component5.o executable sections unchanged,1
+component6.o executable sections unchanged,1
+component7.o executable sections unchanged,1
+component8.o executable sections unchanged,1
+component9.o executable sections unchanged,1
+component10.o executable sections unchanged,1
+component11.o executable sections unchanged,1
+component12.o executable sections unchanged,1
+component13.o executable sections unchanged,1
+component14.o executable sections unchanged,1
+component15.o executable sections unchanged,1
+component16.o executable sections unchanged,1
+component17.o executable sections unchanged,1
+component18.o executable sections unchanged,1
+refused_publication actual timing present,1
+stale_inverse actual timing present,1
+refused_detach actual timing present,1
+excluded_publication actual timing present,1

@@ -1,0 +1,4 @@
+implementation,version,samples,minimum_ns,median_ns,maximum_ns
+native,0,64,180,340.0,760
+compiled,1,64,37060,37495.0,174830
+compiled,2,64,37090,37640.0,139450

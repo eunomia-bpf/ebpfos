@@ -4,7 +4,7 @@ from pathlib import Path
 import io,shlex,shutil,tarfile
 from run_minmax import command,packed
 HERE=Path(__file__).resolve().parent
-def build_random(out,work,image,common,env,lower,emit):
+def build_random(out,work,image,common,env,lower,emit,link=False):
  d=work/'random';d.mkdir()
  original=Path('/var/tmp/sc-native-inline-cr4-20261012/image/mm/util.o')
  # Build the product linker from a complete committed include snapshot,
@@ -27,13 +27,14 @@ def build_random(out,work,image,common,env,lower,emit):
  for v in [1,2]:
   source=d/'source.bc'
   if v==2:command(out,['opt-18','-passes=default<O3>,verify',source,'-o',d/'source2.bc'],'random-version2');source=d/'source2.bc'
-  n=v+10
+  n=v+(18 if link else 10)
   command(out,[work/'field-tool','--input',source,'--btf',image/'vmlinux','--table',d/f'scalar{v}.tsv','--report',d/f'sites{v}.tsv','--load-table',work/f'fields{n}.tsv'],f'fields{n}');packed(out/f'fields{n}.tsv.gz',(work/f'fields{n}.tsv').read_bytes())
-  command(out,[*common[:1],'-I',d,*common[1:],f'-DRT_VERSION={v}','-emit-llvm','-c',HERE/'random_entries.c','-o',d/f'entries{v}.bc'],f'random-entries{v}')
+  command(out,[*common[:1],'-I',d,'-I',work/'wait',*common[1:],f'-DRT_VERSION={v}','-emit-llvm','-c',HERE/('random_link_entries.c' if link else 'random_entries.c'),'-o',d/f'entries{v}.bc'],f'random-entries{v}')
+  if link:command(out,[*common[:1],'-I',work/'wait',*common[1:],f'-DRT_VERSION={v}','-emit-llvm','-c',HERE/'random_link_hold.c','-o',d/f'hold{v}.bc'],f'random-hold{v}')
   command(out,[work/'imports',d/f'entries{v}.bc',d/f'bound{v}.bc',source],f'random-imports{v}')
-  command(out,['llvm-link-18',source,d/f'bound{v}.bc','-o',d/f'linked{v}.bc'],f'random-link{v}')
+  command(out,['llvm-link-18',source,d/f'bound{v}.bc',*([d/f'hold{v}.bc'] if link else []),'-o',d/f'linked{v}.bc'],f'random-link{v}')
   current=lower(f'random{v}',d/f'linked{v}.bc')
-  command(out,[d/'context',current,d/f'private{v}.bc','--scalar-computations','rt_random','rt_random_private','rt_random_before','rt_random_after'],f'random-context{v}')
+  command(out,[d/'context',current,d/f'private{v}.bc','--scalar-computations',*(['rt_random_link','rt_random_link_before','rt_random_link_observe'] if link else ['rt_random','rt_random_private','rt_random_before','rt_random_after'])],f'random-context{v}')
   command(out,['opt-18','-load-pass-plugin='+str(work/'compiler/subprograms.so'),'-passes=globaldce,ebpfos-component-subprograms,verify',d/f'private{v}.bc','-o',d/f'context{v}.bc'],f'random-subprograms{v}');emit(f'component{n}',d/f'context{v}.bc')
  command(out,[*common,'-emit-llvm','-c',HERE/'random_words.c','-o',d/'words.bc'],'random-words-source')
  emit('random-words',lower('random-words',d/'words.bc'))

@@ -1,0 +1,3 @@
+version,entry,id,btf_target,slots,functions,jit_bytes,implementation
+1,randomize_page,63,57434,351,4,1756,compiled
+2,randomize_page,65,57434,353,4,1766,compiled

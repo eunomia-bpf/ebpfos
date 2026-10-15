@@ -1,0 +1,17 @@
+trial,operation,result,elapsed_ns,implementation
+-1,1,-13,2702659,compiled
+-1,1,344,41001076,compiled
+-1,1,352,44288009,compiled
+-1,12,0,1265798,compiled
+0,6,0,431845110,compiled
+1,6,0,430035300,compiled
+2,6,0,438510760,compiled
+3,6,0,430828160,compiled
+4,6,0,439365540,compiled
+5,6,0,434291750,compiled
+6,6,0,434115410,compiled
+7,6,0,218508610,compiled
+8,10,0,27700,compiled
+8,11,0,382216940,compiled
+8,5,0,898170,compiled
+8,5,0,211930,compiled

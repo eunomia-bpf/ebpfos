@@ -1,0 +1,7 @@
+implementation,program,processed,limit,admitted
+native,pending-link-native-verifier,105,1000000,1
+compiled,manager-verifier,4158,1000000,1
+compiled,pending-link-v1-verifier,5580,1000000,1
+compiled,pending-link-v2-verifier,5591,1000000,1
+compiled,pending-link-no-authority-verifier,109,1000000,0
+compiled,pending-link-observer-refused-verifier,0,1000000,0

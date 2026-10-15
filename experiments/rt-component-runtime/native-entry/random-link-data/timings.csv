@@ -1,0 +1,2 @@
+implementation,metric,samples,minimum_ns,median_ns,maximum_ns
+compiled,held_randomization_publication,8,220299850,434744885.0,441087830

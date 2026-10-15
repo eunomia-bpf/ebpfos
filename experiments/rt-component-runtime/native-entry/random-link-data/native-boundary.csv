@@ -1,0 +1,3 @@
+function,btf_id,prototype,arguments,return_type
+randomize_page,57434,24504,2,64455
+get_random_u64,48117,1102,0,64133

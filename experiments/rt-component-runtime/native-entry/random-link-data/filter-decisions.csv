@@ -1,0 +1,5 @@
+image,hook,filter,verdict,program_type,attach_type
+temporary_filter_diagnostic,4,bpf_session_filter,0,26,59
+temporary_filter_diagnostic,4,ebpfos_native_filter,0,26,59
+temporary_filter_diagnostic,4,ebpfos_kprog_component_filter,0,26,59
+temporary_filter_diagnostic,4,store_component_filter,1,26,59

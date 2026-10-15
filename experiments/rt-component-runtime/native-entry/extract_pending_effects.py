@@ -7,7 +7,7 @@ from extract_stepped import executable_sections
 HERE=Path(__file__).resolve().parent
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--extended-manager',action='store_true',help='compare component code while reporting an added manager dispatch group separately');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  checks=[];tables={}
  def check(name,value):
   assert value,name
@@ -47,7 +47,7 @@ def main():
  for name in ['pending-source.bc','fields17.tsv','fields18.tsv']:
   equal=gzip.decompress((a.run/(name+'.gz')).read_bytes())==gzip.decompress((a.regression/(name+'.gz')).read_bytes());check(name+' unchanged',equal);tables['source-regression'].append(dict(input=name,byte_equal=int(equal)))
  tables['executable-regression']=[]
- for name in [*['component'+str(i)+'.o' for i in range(1,19)],'manager.o']:
+ for name in [*['component'+str(i)+'.o' for i in range(1,19)],*(['manager.o'] if not a.extended_manager else [])]:
   current=executable_sections(gzip.decompress((a.run/(name+'.gz')).read_bytes()));baseline=executable_sections(gzip.decompress((a.regression/(name+'.gz')).read_bytes()));check(name+' executable sections unchanged',current==baseline)
   tables['executable-regression'].append(dict(object=name,sections=len(current),byte_equal=int(current==baseline)))
  tables['timings']=[]

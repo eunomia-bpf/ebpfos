@@ -150,3 +150,24 @@ The canonical control also retains its real `__do_trace_write_msr` dependency;
 its image FUNC alone does not satisfy the ordinary caller. The unchanged
 verifier sees neither body yet. Actual image/object readback and both source
 arms are in `results/p-native-cr4-update-20261013/`.
+
+## Shared instruction filters rejecting native dependencies, October 15
+
+The [RT RNG-entry check/CSVs](../../experiments/rt-component-runtime/native-entry/random-link-analysis.md)
+recurs after the declared native set is registered for component replacement.
+Both registrations return zero, but `get_random_u64` still refuses after 139
+processed instructions. Temporary KVM tracing records the native filter's
+correct replacement context and zero verdict, then the existing per-CPU store
+filter's one verdict for the unrelated RNG ID. The arithmetic filter has the
+same unconditional context check by source inspection. Each now checks its own
+ID sets before enforcing the unchanged context restriction. No instruction
+implementation, memory proof, verifier budget or allowed store context changes.
+The final KVM pair executes original address randomization through the checked
+native call; 12 load-only controls preserve per-CPU template rejection in allowed
+contexts and registration rejection in unmarked raw/ordinary tracing contexts.
+The initial control fixture's missing scalar argument remains raw and gets no
+template-check credit. Final BTF numeric IDs change on relink; the preceding
+comparison is rerun on that same image instead of reusing older numeric IDs.
+Raw `results/rt-random-filter-diagnostic-20261015-02/`,
+`results/rt-busybox-random-link-20261015-02/` and
+`results/rt-random-filter-contexts-20261015-02/` retain the separate observations.

@@ -1,0 +1,13 @@
+family,context,descriptor,result,errno,registration_refused,executed
+store8,syscall,36559,-1,13,0,0
+store8,marked_raw,36559,-1,13,0,0
+store8,unmarked_raw,36559,-1,2,1,0
+store8,ordinary_observer,36559,-1,2,1,0
+regstore8,syscall,36555,-1,13,0,0
+regstore8,marked_raw,36555,-1,13,0,0
+regstore8,unmarked_raw,36555,-1,2,1,0
+regstore8,ordinary_observer,36555,-1,2,1,0
+add8,syscall,36527,-1,13,0,0
+add8,marked_raw,36527,-1,13,0,0
+add8,unmarked_raw,36527,-1,2,1,0
+add8,ordinary_observer,36527,-1,2,1,0
