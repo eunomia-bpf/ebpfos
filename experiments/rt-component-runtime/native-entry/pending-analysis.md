@@ -139,8 +139,9 @@ Boolean return and a check that true returns leave `TIF_SIGPENDING` set. Native
 invocation windows differ; unrelated total counts are not equated.
 
 The final extract passes **109 candidate/workload checks**, plus **85 member**,
-**95 timestamp**, **75 lifetime** and **424 inherited checks** in each current
-and fresh preceding pair. These scopes overlap. There are **32 queue cases and
+**95 timestamp**, **75 lifetime** and **430 current / 424 fresh inherited
+report checks**. The six additional current checks read the new verifier logs
+for the unchanged budget; they add no admission. These scopes overlap. There are **32 queue cases and
 eight two-signal delivery cases per guest**, with sixteen accepted handler
 deliveries; both native observers record **24 true predicates** and zero bad
 flag observations. Final counts are 45,152 native and 45,470 in the compiled
