@@ -1,0 +1,7 @@
+run,stage,native_completed,compiled_completed,outcome
+results/rt-busybox-timestamp-20261015-01,host linking,0,0,incompatible compiled target before KVM; adapter retargeted with existing assembly pass
+results/rt-busybox-timestamp-20261015-02,native KVM,0,0,coarse clock EINVAL with POSIX_TIMERS disabled; six native timestamp cases complete
+results/rt-busybox-timestamp-20261015-03,native and compiled KVM,1,0,both replacement roots admit; tmpfs multi-grained path misses held entry; no timestamp switch established
+results/rt-busybox-timestamp-20261015-04,native KVM,0,0,libc adjtimex uses unavailable clock_adjtime and returns ENOSYS; switch to raw syscall 159 with preserved refusal control
+results/rt-busybox-timestamp-20261015-05,native and compiled KVM,1,1,ramfs held switches and all three normalization classes; 48 exact filesystem cases and clock/inverse checks pass
+results/rt-timestamp-regression-20261015-01,fresh preceding seven-group KVM pair,1,1,422 existing checks and 75 lifetime report checks pass; source and authority inputs preserved

@@ -6,7 +6,8 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2];sys.path.insert(0,str(
 from run_minmax import command,packed,restore_compiler,retained_work_members,CANONICAL
 MEMBERS=['inode_just_drop','pid_delete_dentry','shmem_file_open']
 def main():
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');mode.add_argument('--busybox-load',action='store_true');mode.add_argument('--busybox-bootstrap',action='store_true');mode.add_argument('--busybox-merge',action='store_true');mode.add_argument('--busybox-multi',action='store_true');mode.add_argument('--busybox-prepare',action='store_true');mode.add_argument('--busybox-allocator',action='store_true');mode.add_argument('--busybox-wait',action='store_true');mode.add_argument('--busybox-stepped',action='store_true');mode.add_argument('--busybox-recovery',action='store_true');mode.add_argument('--busybox-fault',action='store_true');mode.add_argument('--busybox-random',action='store_true');mode.add_argument('--busybox-sigabi',action='store_true');mode.add_argument('--busybox-tracefs',action='store_true');mode.add_argument('--busybox-tracefs-lifecycle',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--context-tool',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument('--lifecycle',action='store_true');mode.add_argument('--busybox-setup',action='store_true');mode.add_argument('--busybox-exec',action='store_true');mode.add_argument('--busybox-sched',action='store_true');mode.add_argument('--busybox-load',action='store_true');mode.add_argument('--busybox-bootstrap',action='store_true');mode.add_argument('--busybox-merge',action='store_true');mode.add_argument('--busybox-multi',action='store_true');mode.add_argument('--busybox-prepare',action='store_true');mode.add_argument('--busybox-allocator',action='store_true');mode.add_argument('--busybox-wait',action='store_true');mode.add_argument('--busybox-stepped',action='store_true');mode.add_argument('--busybox-recovery',action='store_true');mode.add_argument('--busybox-fault',action='store_true');mode.add_argument('--busybox-random',action='store_true');mode.add_argument('--busybox-sigabi',action='store_true');mode.add_argument('--busybox-tracefs',action='store_true');mode.add_argument('--busybox-tracefs-lifecycle',action='store_true');mode.add_argument('--busybox-timestamp',action='store_true');p.add_argument('--source-group',type=Path,default=None);p.add_argument('--context-tool',type=Path,default=None);p.add_argument('--kernel-build',type=Path,default=ROOT/'.build/rt-native-entry-20261014-01/image-final');a=p.parse_args();out=a.out.resolve();out.mkdir();work=out/'work';work.mkdir()
+ a.busybox_tracefs_lifecycle=a.busybox_tracefs_lifecycle or a.busybox_timestamp
  a.busybox_tracefs=a.busybox_tracefs or a.busybox_tracefs_lifecycle
  a.busybox_sigabi=a.busybox_sigabi or a.busybox_tracefs
  a.busybox_fault=a.busybox_fault or a.busybox_random or a.busybox_sigabi
@@ -35,6 +36,7 @@ def main():
   if a.busybox_fault:paths += [HERE/n for n in ['fault_entries.c','fault_cases.h','fault_control.h','build_fault.py']]
   if a.busybox_tracefs:paths += [HERE/n for n in ['tracefs_entries.c','tracefs_hold.c','tracefs_data.h','tracefs_control.h','build_tracefs.py']]
   if a.busybox_tracefs_lifecycle:paths.append(HERE/'tracefs_lifecycle.h')
+  if a.busybox_timestamp:paths += [HERE/n for n in ['timestamp_entries.c','timestamp_hold.c','timestamp_data.h','timestamp_control.h','build_timestamp.py']]
   if a.busybox_sigabi:paths += [HERE/n for n in ['sigabi_entries.c','sigabi_hold.c','sigabi_data.h','sigabi_control.h','build_sigabi.py']]
   if a.busybox_random:paths += [HERE/n for n in ['random_entries.c','random_samples.h','random_words.c','random_control.h','build_random.py','random-native.def']]
   if a.busybox_stepped:paths.append(HERE/'stepped_control.h')
@@ -82,7 +84,7 @@ def main():
   if a.busybox_merge:
    command(out,[work/'write-contract','--input',work/'source.bc','--out',work/'merge-audit.bc','--report',work/'merge-writes.tsv','--btf',a.kernel_build/'vmlinux','--header',work/'merge_types.h','--type','vma_merge_struct'],'merge-types');packed(out/'merge_types.h.gz',(work/'merge_types.h').read_bytes())
   env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_STATIC_CALL_BTF=str(a.kernel_build/'vmlinux'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
-  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])+(['-DRT_BUSYBOX_LOAD'] if a.busybox_load else [])+(['-DRT_BOOTSTRAP_TEST'] if a.busybox_bootstrap else [])+(['-DRT_BUSYBOX_MERGE'] if a.busybox_merge else [])+(['-DRT_MULTIPLE_COMPONENTS'] if a.busybox_multi else [])+(['-DRT_BUSYBOX_WHEEL','-DRT_PREPARE_TEST'] if a.busybox_wheel else [])+(['-DRT_BUSYBOX_ALLOCATOR'] if a.busybox_allocator else [])+(['-DRT_BUSYBOX_WAIT'] if a.busybox_wait else [])+(['-DRT_STEPPED_UPDATE'] if a.busybox_stepped else [])+(['-DRT_RECOVERY_STEPS'] if a.busybox_recovery else [])+(['-DRT_BUSYBOX_FAULT'] if a.busybox_fault else [])+(['-DRT_BUSYBOX_RANDOM'] if a.busybox_random else [])+(['-DRT_BUSYBOX_SIGABI'] if a.busybox_sigabi else [])+(['-DRT_BUSYBOX_TRACEFS'] if a.busybox_tracefs else [])+(['-DRT_TRACEFS_LIFECYCLE'] if a.busybox_tracefs_lifecycle else [])
+  feature=(['-DRT_LIFECYCLE'] if a.lifecycle else [])+(['-DRT_BUSYBOX_SETUP'] if a.busybox_setup else [])+(['-DRT_BUSYBOX_EXEC'] if a.busybox_exec else [])+(['-DRT_BUSYBOX_SCHED'] if a.busybox_sched else [])+(['-DRT_BUSYBOX_LOAD'] if a.busybox_load else [])+(['-DRT_BOOTSTRAP_TEST'] if a.busybox_bootstrap else [])+(['-DRT_BUSYBOX_MERGE'] if a.busybox_merge else [])+(['-DRT_MULTIPLE_COMPONENTS'] if a.busybox_multi else [])+(['-DRT_BUSYBOX_WHEEL','-DRT_PREPARE_TEST'] if a.busybox_wheel else [])+(['-DRT_BUSYBOX_ALLOCATOR'] if a.busybox_allocator else [])+(['-DRT_BUSYBOX_WAIT'] if a.busybox_wait else [])+(['-DRT_STEPPED_UPDATE'] if a.busybox_stepped else [])+(['-DRT_RECOVERY_STEPS'] if a.busybox_recovery else [])+(['-DRT_BUSYBOX_FAULT'] if a.busybox_fault else [])+(['-DRT_BUSYBOX_RANDOM'] if a.busybox_random else [])+(['-DRT_BUSYBOX_SIGABI'] if a.busybox_sigabi else [])+(['-DRT_BUSYBOX_TRACEFS'] if a.busybox_tracefs else [])+(['-DRT_TRACEFS_LIFECYCLE'] if a.busybox_tracefs_lifecycle else [])+(['-DRT_BUSYBOX_TIMESTAMP'] if a.busybox_timestamp else [])
   common=['clang-18','-target','x86_64-unknown-linux-gnu','-O2','-g','-fshort-wchar','-funsigned-char','-fno-vectorize','-fno-slp-vectorize','-fno-eliminate-unused-debug-types','-I',HERE,'-I',work,'-I',ROOT/'kernel/tools/include/uapi',*feature]
   def lower(name,current,runtime=False):
    for stage,plugins,passes in (rr if runtime else record)['lowering_stages']:
@@ -125,6 +127,9 @@ def main():
   if a.busybox_tracefs:
    from build_tracefs import build_tracefs
    build_tracefs(out,work,a.kernel_build,common[:-len(feature)],env,lower,emit)
+  if a.busybox_timestamp:
+   from build_timestamp import build_timestamp
+   build_timestamp(out,work,a.kernel_build,common[:-len(feature)],env,lower,emit)
   if a.busybox_random:
    from build_random import build_random
    build_random(out,work,a.kernel_build,common[:-len(feature)],env,lower,emit)
@@ -164,6 +169,9 @@ done
    script='#!/bin/busybox sh\nset -e\ni=0\nwhile [ "$i" -lt 16 ]; do\n /bin/busybox test -f /tmp/rt-trace/tracing_on\n /bin/busybox cat /tmp/rt-trace/tracing_on\n /bin/busybox test -d /tmp/rt-trace/events\n /bin/busybox test -d /tmp/rt-trace/events/sched\n /bin/busybox test -f /tmp/rt-trace/events/sched/sched_switch/enable\n printf "tracefs %s\\n" "$i"\n i=$((i+1))\ndone\n'
    if a.busybox_tracefs_lifecycle:script=script.replace(' printf \"tracefs', ' if /bin/busybox test -d /tmp/rt-trace/events/rt_runtime; then\n  /bin/busybox test -f /tmp/rt-trace/events/rt_runtime/lifetime/enable\n fi\n printf \"tracefs')
    (work/'tracefs-workload').write_text(script);packed(out/'tracefs-workload.gz',script.encode())
+  if a.busybox_timestamp:
+   script='#!/bin/busybox sh\nset -e\ni=0\nwhile [ "$i" -lt 16 ]; do\n /bin/busybox touch /tmp/rt-time/timestamp-busybox\n /bin/busybox test -f /tmp/rt-time/timestamp-busybox\n printf "timestamp %s\\n" "$i"\n i=$((i+1))\ndone\n'
+   (work/'timestamp-workload').write_text(script);packed(out/'timestamp-workload.gz',script.encode())
   for mode in ['native','compiled']:
    files={n:work/n for n in ['control','manager.o','component1.o','component2.o','fields1.tsv','fields2.tsv','workload']}
    if a.busybox_multi:files.update({n:work/n for n in ['component3.o','component4.o','fields3.tsv','fields4.tsv']})
@@ -171,6 +179,7 @@ done
    if a.busybox_wait:files.update({n:work/n for n in ['component7.o','component8.o','fields7.tsv','fields8.tsv','wait-workload']})
    if a.busybox_fault:files.update({n:work/n for n in ['component9.o','component10.o','fields9.tsv','fields10.tsv']})
    if a.busybox_tracefs:files.update({n:work/n for n in ['component13.o','component14.o','fields13.tsv','fields14.tsv','tracefs-workload']})
+   if a.busybox_timestamp:files.update({n:work/n for n in ['component15.o','component16.o','fields15.tsv','fields16.tsv','timestamp-workload']})
    if a.busybox_sigabi:files.update({n:work/n for n in ['component11.o','component12.o','fields11.tsv','fields12.tsv']})
    if a.busybox_random:files.update({n:work/n for n in ['component11.o','component12.o','fields11.tsv','fields12.tsv','random-words.o']})
    if a.busybox_random and mode=='compiled':

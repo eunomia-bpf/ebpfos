@@ -1,0 +1,17 @@
+trial,cases,elapsed_ns,implementation
+0,6,62071,native
+1,6,35880,native
+2,6,37870,native
+3,6,612480,native
+4,6,458070,native
+5,6,483770,native
+6,6,467630,native
+7,6,577170,native
+0,6,510260,compiled
+1,6,446590,compiled
+2,6,446060,compiled
+3,6,457940,compiled
+4,6,438540,compiled
+5,6,479950,compiled
+6,6,438840,compiled
+7,6,473530,compiled

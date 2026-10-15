@@ -1,0 +1,5 @@
+implementation,program,processed,limit
+native,timestamp-native-verifier,166,1000000
+compiled,manager-verifier,2967,1000000
+compiled,timestamp-v1-verifier,5683,1000000
+compiled,timestamp-v2-verifier,5681,1000000

@@ -1,0 +1,5 @@
+function,btf_id,offset,size,object
+set_normalized_timespec64,60060,0,8,component15.o
+set_normalized_timespec64,60060,8,8,component15.o
+set_normalized_timespec64,60060,0,8,component16.o
+set_normalized_timespec64,60060,8,8,component16.o

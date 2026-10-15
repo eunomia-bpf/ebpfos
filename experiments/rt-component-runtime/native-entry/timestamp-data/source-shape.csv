@@ -1,0 +1,2 @@
+function,actual_final_source_loops,native_dependencies,kernel_write_fields,write_offsets,write_sizes,type_bytes,diagnostic_hold_bpf_loop_limit,source_loop_cap
+set_normalized_timespec64,0,0,2,0;8,8;8,16,8388608,0

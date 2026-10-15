@@ -54,6 +54,9 @@ static long long ns(Clock::time_point t){return std::chrono::duration_cast<std::
 #include "sigabi_control.h"
 #ifdef RT_BUSYBOX_TRACEFS
 #include "tracefs_control.h"
+#ifdef RT_BUSYBOX_TIMESTAMP
+#include "timestamp_control.h"
+#endif
 #endif
 #endif
 #ifdef RT_BUSYBOX_RANDOM
@@ -125,6 +128,9 @@ int main(int argc,char **argv){
  #ifdef RT_BUSYBOX_SIGABI
 #ifdef RT_BUSYBOX_TRACEFS
  TracefsGroup tracefs_group(compiled);
+#ifdef RT_BUSYBOX_TIMESTAMP
+ TimestampGroup timestamp_group(compiled);
+#endif
 #endif
  SigabiGroup sigabi_group(compiled);
  #endif
@@ -274,6 +280,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
  sigabi_group.observe_libc_restore();
 #ifdef RT_BUSYBOX_TRACEFS
  tracefs_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,6);tracefs_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';tracefs_group.operations.flush();return result;});
+#ifdef RT_BUSYBOX_TIMESTAMP
+ timestamp_group.prepare(manager,types,state,write,[&](int trial,unsigned op,unsigned index,unsigned fd,unsigned epoch){auto start=Clock::now();int result=call(op,index,fd,epoch,7);timestamp_group.operations<<trial<<','<<op<<','<<result<<','<<ns(start)<<'\n';timestamp_group.operations.flush();return result;});
+#endif
 #endif
 #endif
 #ifdef RT_BUSYBOX_RANDOM
@@ -317,6 +326,9 @@ bpf_test_run_opts run={};run.sz=sizeof(run);run.ctx_in=&req;run.ctx_size_in=size
   sigabi_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal);
 #ifdef RT_BUSYBOX_TRACEFS
   tracefs_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal);
+#ifdef RT_BUSYBOX_TIMESTAMP
+  timestamp_group.switch_version(trial,journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal);
+#endif
 #endif
 #endif
 #endif
@@ -466,6 +478,9 @@ int fd=open("/tmp/rt-fs/ordinary",O_CREAT|O_RDWR,0600);need(fd>=0,"ordinary open
 #endif
 #ifdef RT_BUSYBOX_SIGABI
 #ifdef RT_BUSYBOX_TRACEFS
+#ifdef RT_BUSYBOX_TIMESTAMP
+ timestamp_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal,tracefs_group.journal);
+#endif
  tracefs_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal,sigabi_group.journal);
 #endif
  sigabi_group.remove(journal,secondary.journal,allocator_group.journal,wait_group.journal,fault_group.journal);

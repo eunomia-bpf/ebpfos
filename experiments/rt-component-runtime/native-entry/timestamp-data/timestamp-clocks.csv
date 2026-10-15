@@ -1,0 +1,17 @@
+trial,calls,ordered,normalized,coarse_errno,coarse_unchanged,libc_adjtimex_errno,raw_adjtimex_succeeded,implementation
+0,16,1,1,22,1,38,1,native
+1,16,1,1,22,1,38,1,native
+2,16,1,1,22,1,38,1,native
+3,16,1,1,22,1,38,1,native
+4,16,1,1,22,1,38,1,native
+5,16,1,1,22,1,38,1,native
+6,16,1,1,22,1,38,1,native
+7,16,1,1,22,1,38,1,native
+0,16,1,1,22,1,38,1,compiled
+1,16,1,1,22,1,38,1,compiled
+2,16,1,1,22,1,38,1,compiled
+3,16,1,1,22,1,38,1,compiled
+4,16,1,1,22,1,38,1,compiled
+5,16,1,1,22,1,38,1,compiled
+6,16,1,1,22,1,38,1,compiled
+7,16,1,1,22,1,38,1,compiled

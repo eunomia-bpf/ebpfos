@@ -21,3 +21,5 @@ Longer stress may increase coverage probabilistically. Explicit rendezvous makes
 ## Notice it early
 
 List required state classes in the workload before running it. Recompute coverage from raw observations, and distinguish intended absence from unrelated failures.
+
+The October 15 [timestamp runtime step/CSVs](../../experiments/rt-component-runtime/native-entry/timestamp-analysis.md) exposes a structural engagement miss. Both original normalization roots admit, but run03 cannot observe the intended held call from a tmpfs timestamp update. Tmpfs declares FS_MGTIME and takes the multi-grained setter path; the selected normalizer is bypassed there. The controller uses ramfs for the held update and BusyBox timestamp workload, retaining the original Linux setter and checking its actual entry rather than extending a timeout or inventing a private call. The admitted-but-incomplete run remains under `results/rt-busybox-timestamp-20261015-03/`; it establishes neither a timestamp switch nor a general quiescence failure.

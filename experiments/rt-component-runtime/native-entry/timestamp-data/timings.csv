@@ -1,0 +1,5 @@
+metric,implementation,samples,minimum_ns,median_ns,maximum_ns
+timestamp_switch,compiled,8,364322640,374204025.0,386726630
+timestamp_removal,compiled,1,355082300,355082300,355082300
+six_file_cases_and_clock_syscalls,native,8,35880,462850.0,612480
+six_file_cases_and_clock_syscalls,compiled,8,438540,452265.0,510260

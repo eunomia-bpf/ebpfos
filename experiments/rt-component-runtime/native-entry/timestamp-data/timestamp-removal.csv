@@ -1,0 +1,3 @@
+elapsed_ns,state,epoch,other_journals_unchanged,retained_timestamps,implementation
+19690,0,0,1,1,native
+355082300,4,10,1,1,compiled

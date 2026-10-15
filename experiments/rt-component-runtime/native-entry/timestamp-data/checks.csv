@@ -1,0 +1,96 @@
+check,passed
+native controller completed,1
+native 48 actual timestamp cases,1
+native exact retained inode timestamps and invalid updates 0,1
+native actual monotonic and refused coarse clock results 0,1
+native exact retained inode timestamps and invalid updates 1,1
+native actual monotonic and refused coarse clock results 1,1
+native exact retained inode timestamps and invalid updates 2,1
+native actual monotonic and refused coarse clock results 2,1
+native exact retained inode timestamps and invalid updates 3,1
+native actual monotonic and refused coarse clock results 3,1
+native exact retained inode timestamps and invalid updates 4,1
+native actual monotonic and refused coarse clock results 4,1
+native exact retained inode timestamps and invalid updates 5,1
+native actual monotonic and refused coarse clock results 5,1
+native exact retained inode timestamps and invalid updates 6,1
+native actual monotonic and refused coarse clock results 6,1
+native exact retained inode timestamps and invalid updates 7,1
+native actual monotonic and refused coarse clock results 7,1
+native actual source normalizations checked,1
+"native normal, signed borrow and positive carry actually executed",1
+native actual output fields preserve normalization,1
+compiled controller completed,1
+compiled 48 actual timestamp cases,1
+compiled exact retained inode timestamps and invalid updates 0,1
+compiled actual monotonic and refused coarse clock results 0,1
+compiled exact retained inode timestamps and invalid updates 1,1
+compiled actual monotonic and refused coarse clock results 1,1
+compiled exact retained inode timestamps and invalid updates 2,1
+compiled actual monotonic and refused coarse clock results 2,1
+compiled exact retained inode timestamps and invalid updates 3,1
+compiled actual monotonic and refused coarse clock results 3,1
+compiled exact retained inode timestamps and invalid updates 4,1
+compiled actual monotonic and refused coarse clock results 4,1
+compiled exact retained inode timestamps and invalid updates 5,1
+compiled actual monotonic and refused coarse clock results 5,1
+compiled exact retained inode timestamps and invalid updates 6,1
+compiled actual monotonic and refused coarse clock results 6,1
+compiled exact retained inode timestamps and invalid updates 7,1
+compiled actual monotonic and refused coarse clock results 7,1
+compiled actual source normalizations checked,1
+"compiled normal, signed borrow and positive carry actually executed",1
+compiled actual output fields preserve normalization,1
+native Linux exact timestamp fields and errors agree,1
+BusyBox timestamp output 0,1
+BusyBox timestamp output 1,1
+BusyBox timestamp output 2,1
+BusyBox timestamp output 3,1
+BusyBox timestamp output 4,1
+BusyBox timestamp output 5,1
+BusyBox timestamp output 6,1
+BusyBox timestamp output 7,1
+BusyBox timestamp output after entry inverse,1
+eight timestamp publication histories,1
+whole old timestamp call 0,1
+whole old timestamp call 1,1
+whole old timestamp call 2,1
+whole old timestamp call 3,1
+whole old timestamp call 4,1
+whole old timestamp call 5,1
+whole old timestamp call 6,1
+whole old timestamp call 7,1
+eight old timestamp calls explicitly released,1
+both versions execute BusyBox and held calls,1
+two actual typed timestamp entries,1
+compiled timestamp policy operation 12,1
+compiled timestamp policy operation 6,1
+compiled timestamp policy operation 11,1
+timestamp inverse preserves seven journals,1
+source.bc unchanged from seven groups,1
+secondary-source.bc unchanged from seven groups,1
+allocator-source.bc unchanged from seven groups,1
+wait-source.bc unchanged from seven groups,1
+fault-source.bc unchanged from seven groups,1
+sigabi-source.bc unchanged from seven groups,1
+tracefs-source.bc unchanged from seven groups,1
+fields1.tsv unchanged from seven groups,1
+fields2.tsv unchanged from seven groups,1
+fields3.tsv unchanged from seven groups,1
+fields4.tsv unchanged from seven groups,1
+fields5.tsv unchanged from seven groups,1
+fields6.tsv unchanged from seven groups,1
+fields7.tsv unchanged from seven groups,1
+fields8.tsv unchanged from seven groups,1
+fields9.tsv unchanged from seven groups,1
+fields10.tsv unchanged from seven groups,1
+fields11.tsv unchanged from seven groups,1
+fields12.tsv unchanged from seven groups,1
+fields13.tsv unchanged from seven groups,1
+fields14.tsv unchanged from seven groups,1
+timestamp exact original field authority 15,1
+timestamp exact original field authority 16,1
+native timestamp-native-verifier admitted unchanged budget,1
+compiled manager-verifier admitted unchanged budget,1
+compiled timestamp-v1-verifier admitted unchanged budget,1
+compiled timestamp-v2-verifier admitted unchanged budget,1
