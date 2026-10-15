@@ -126,3 +126,8 @@ attempt, too-early binding failures, stale-ID trials and their correction are
 retained separately in raw output. They receive no positive verdict. The
 owned build stays below 2 GB and is reduced/retired after the pushed step;
 compressed raw remains available.
+
+After `38db7b82c` was pushed, 36 archived ELF/table/tool/image members were
+hash-checked and the PoC build was deleted. [retirement.csv](retirement.csv)
+records bytes removed. Only matching image/tools needed for the full181
+check were copied into the next scoped build; raw output is retained.
