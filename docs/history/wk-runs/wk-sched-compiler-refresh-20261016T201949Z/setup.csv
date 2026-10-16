@@ -1,0 +1,14 @@
+metric,value
+compiler,2a977186c76ff80f588ec1f0bccf01681fd7de54
+image,56dee84a9d8147e31129335ea659d3472e8e0a6143559146fe6a426eab214237
+baseline_compiled,809
+baseline_own_body,307
+baseline_closure,81
+registry_source,/workspaces/repository/results/wk-dispatch-catalog-20261016T143517Z/registry.json.gz
+functions,827
+compiled,pending
+own_body,pending
+closure,pending
+compile_workers,4
+load_preparation_workers,4
+canonical_inputs_copied,0
