@@ -23,6 +23,13 @@ state recovery. One selected ordinary-memory entry, other code native, same
 earlier image/frozen bodies/runtime; no scheduler, new source policy,
 kernel/product-runtime/verifier/JIT/authority/budget change or whole-image batch.
 [Runner](exec_run.py), [reader](exec_report.py). The five RQs remain unchanged.
+
+After result commit `00b0d5222` reached origin/main, cleanup archived and
+byte-checked 312 exact input files from all eight guest trees, then removed only
+`.build/ev-eval-20261016-31` (328 regular files, 176,647,309 logical bytes).
+Raw output, build sources, component/tool archives and borrowed images/SDKs
+remain. All 21 CSVs and the JSON summary reproduce after cleanup.
+[Cleanup extract](exec-cleanup.csv).
 <!-- exec-end -->
 
 <!-- concurrency-begin -->
