@@ -817,3 +817,12 @@ Unknown members, contradictory independent declarations and retained CFI bundles
 still refuse. 39 source/14 transport/369 prior controls and4,096 host pairs pass;
 current image imports remain5/5 because two providers are absent. Raw
 `results/sc-call-joins-20261016/`; model guard, no KVM/admission credit.
+
+The [scheduler98-function readback](../../experiments/sc-static-calls/SCHEDULER-98-READBACK-20261016.md)
+finds all98 historical unresolved-indirect first stops advanced:97 compile and
+one reaches kernel storage, while own-body/closure remains0/0. All98 were
+already covered by the complete source plan. Read current WK rows before
+reapplying dispatch or repeating a cohort run; lowering, runtime target
+coverage and verifier admission remain distinct. Existing serial WK032528Z
+includes the complete dispatch/static rules. Raw
+`results/sc-scheduler-98-readback-20261016/`; no compiler/KVM invocation.

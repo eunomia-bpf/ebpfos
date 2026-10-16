@@ -13,9 +13,11 @@ The producer and consumer now share source-site recovery and physical-call check
 P consumes the existing [identical status handoff](scheduler-status-20261015.requests.json)
 in the original native unit. No prototype is guessed and no binding is granted.
 
-WK's current common image still lacks this provider (98 scheduler first stops).
-P registration, nine reference type conflicts, published eBPF targets and WK
-admission/closure remain pending. Host LLVM18.1.3 diagnostics only: no new KVM
+At this check, WK's then-current common image lacked this provider (98 scheduler
+first stops). The [complete98-function WK readback](SCHEDULER-98-READBACK-20261016.md)
+now finds all98 past that compiler class:97 compile and one stops at storage;
+none is own-admitted or closure-complete. Nine reference type conflicts and
+runtime target coverage remain separate obligations. Host LLVM18.1.3 diagnostics only: no new KVM
 execution, source admission or module/full-image batch. Canonical inputs borrowed.
 
 [Counts](SCHEDULER-REQUEST-PIPELINE-20261015-counts.csv),

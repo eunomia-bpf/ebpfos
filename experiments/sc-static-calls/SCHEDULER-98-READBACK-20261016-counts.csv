@@ -1,0 +1,14 @@
+metric,value
+cohort,98
+advanced_past_indirect_class,98
+compiled_after,97
+later_storage_stop,1
+newly_admitted,0
+admissions_lost,0
+closure_complete,0
+current_module_unresolved_indirect,0
+current_module_compiled,778
+current_module_own_body,251
+current_module_closure,83
+new_compiler_invocations,0
+new_kvm_runs,0

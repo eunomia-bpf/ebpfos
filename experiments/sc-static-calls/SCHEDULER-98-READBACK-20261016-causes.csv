@@ -1,0 +1,11 @@
+cause,functions,owners
+dependency not compiled,35,P / U / V / SC
+btf_prototype: arg## fixed memory cannot erase typed write authority,34,U / V
+btf_prototype: native argument pointee must be scalar or a scalar-only struct,14,P / V
+btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,6,P / V
+pointer_provenance: # invalid mem access 'scalar',4,U / V
+kernel-globals: LLVM ERROR: live Linux allocation lacks real kernel storage,1,U / V
+offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,1,U / V
+memory_alignment: misaligned access off (#; #)+# size #,1,U / V
+"other: # type=map_value expected=ptr_, trusted_ptr_, rcu_ptr_",1,U / V
+"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",1,U / V
