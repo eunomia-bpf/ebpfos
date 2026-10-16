@@ -24,6 +24,13 @@ ENOMEM after code rollback remain. Same earlier image/full-source policy and
 frozen runtime; only C/C++ evaluation transport changes. No new kernel,
 product-runtime, verifier/JIT, authority, budget, source policy or whole-image
 batch. [Runner](stream_run.py), [reader](stream_report.py). The five RQs remain.
+
+After result commit `2ab8bdaab` reached origin/main, cleanup archived and
+byte-checked 324 exact input files from all nine guest trees, then removed only
+`.build/ev-eval-20261016-33` (342 regular files, 205,669,301 logical bytes).
+Raw output, build sources, component/tool archives and borrowed images/SDKs
+remain. All 23 CSVs and the JSON summary reproduce after cleanup.
+[Cleanup extract](stream-cleanup.csv).
 <!-- stream-end -->
 
 <!-- exec-call-begin -->
