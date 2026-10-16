@@ -4,3 +4,4 @@ initcall repair,native_set counter7767 ->7774; regenerate281 selectors from new 
 old unit ID,old3993 now sched_dl_do_global; current sched_rt_handler3990,no wrong-function gain or execution
 bulk/list parity control first comparison,same labelled rows in different enumeration order,compare by function; final parity passes
 pick_task_idle,prior typed nullable return rejection remains unresolved,no new load or recovery claim
+private publication helper,types.so shadows stdlib types: ImportError PyInit_types before staging; python3 -P succeeds,publication recovery only; no compiler or KVM rerun
