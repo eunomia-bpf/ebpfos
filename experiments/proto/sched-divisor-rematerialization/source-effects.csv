@@ -1,0 +1,3 @@
+form,loads,stores,volatile_loads,atomic,inline_assembly,native_calls,arithmetic_calls,blocks
+/workspaces/repository/results/proto-sched-divisor-rematerialization-20261016-01/work/shared.bc,6,4,0,0,2,2,0,43
+/workspaces/repository/results/proto-sched-divisor-rematerialization-20261016-01/work/remat.bc,6,4,0,0,2,2,0,43

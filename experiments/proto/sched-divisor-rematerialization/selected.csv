@@ -1,0 +1,3 @@
+form,function,jit_bytes,instructions,stack_operands,stack_slots,calls,word_divides
+shared,cputime_adjust,1197,369,25,10,2,5
+remat,cputime_adjust,1203,373,16,8,2,5

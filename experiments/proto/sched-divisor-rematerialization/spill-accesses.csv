@@ -1,0 +1,42 @@
+form,offset,bytes,instruction,frame_offset,value
+shared,60,48897df8,"mov    %rdi,-0x8(%rbp)",-8,source native lock pointer
+shared,142,48894de0,"mov    %rcx,-0x20(%rbp)",-32,previous accounting field at +8
+shared,146,488955e8,"mov    %rdx,-0x18(%rbp)",-24,previous accounting field at +0
+shared,150,4c896df0,"mov    %r13,-0x10(%rbp)",-16,third source argument/output pointer
+shared,258,488945c8,"mov    %rax,-0x38(%rbp)",-56,native lock irqsave result
+shared,262,4c8975d8,"mov    %r14,-0x28(%rbp)",-40,fourth source argument/output pointer
+shared,366,4c897dd0,"mov    %r15,-0x30(%rbp)",-48,previous accounting object pointer
+shared,765,488955b8,"mov    %rdx,-0x48(%rbp)",-72,normalized divisor low word
+shared,804,48895dc0,"mov    %rbx,-0x40(%rbp)",-64,normalized divisor high word
+shared,812,488945b0,"mov    %rax,-0x50(%rbp)",-80,normalized upper dividend
+shared,833,4c8b7db8,"mov    -0x48(%rbp),%r15",-72,normalized divisor low word
+shared,859,488b4dc0,"mov    -0x40(%rbp),%rcx",-64,normalized divisor high word
+shared,891,4c8b75b8,"mov    -0x48(%rbp),%r14",-72,normalized divisor low word
+shared,929,4c8b75b0,"mov    -0x50(%rbp),%r14",-80,normalized upper dividend
+shared,946,488b4dc0,"mov    -0x40(%rbp),%rcx",-64,normalized divisor high word
+shared,996,488b75b8,"mov    -0x48(%rbp),%rsi",-72,normalized divisor low word
+shared,1022,488b75c0,"mov    -0x40(%rbp),%rsi",-64,normalized divisor high word
+shared,1054,4c8b45b8,"mov    -0x48(%rbp),%r8",-72,normalized divisor low word
+shared,1088,4c8b75d8,"mov    -0x28(%rbp),%r14",-40,fourth source argument/output pointer
+shared,1092,4c8b7dd0,"mov    -0x30(%rbp),%r15",-48,previous accounting object pointer
+shared,1096,488b45c8,"mov    -0x38(%rbp),%rax",-56,native lock irqsave result
+shared,1108,488b55e0,"mov    -0x20(%rbp),%rdx",-32,previous accounting field at +8
+shared,1123,488b4de8,"mov    -0x18(%rbp),%rcx",-24,previous accounting field at +0
+shared,1133,4c8b6df0,"mov    -0x10(%rbp),%r13",-16,third source argument/output pointer
+shared,1176,488b7df8,"mov    -0x8(%rbp),%rdi",-8,source native lock pointer
+remat,60,48897df8,"mov    %rdi,-0x8(%rbp)",-8,source native lock pointer
+remat,142,48894de0,"mov    %rcx,-0x20(%rbp)",-32,previous accounting field at +8
+remat,146,488955e8,"mov    %rdx,-0x18(%rbp)",-24,previous accounting field at +0
+remat,150,4c896df0,"mov    %r13,-0x10(%rbp)",-16,third source argument/output pointer
+remat,257,488945c8,"mov    %rax,-0x38(%rbp)",-56,native lock irqsave result
+remat,261,4c8975d8,"mov    %r14,-0x28(%rbp)",-40,fourth source argument/output pointer
+remat,365,4c897dd0,"mov    %r15,-0x30(%rbp)",-48,previous accounting object pointer
+remat,791,488945c0,"mov    %rax,-0x40(%rbp)",-64,normalized upper dividend
+remat,912,488b55c0,"mov    -0x40(%rbp),%rdx",-64,normalized upper dividend
+remat,1094,4c8b75d8,"mov    -0x28(%rbp),%r14",-40,fourth source argument/output pointer
+remat,1098,4c8b7dd0,"mov    -0x30(%rbp),%r15",-48,previous accounting object pointer
+remat,1102,488b45c8,"mov    -0x38(%rbp),%rax",-56,native lock irqsave result
+remat,1114,488b55e0,"mov    -0x20(%rbp),%rdx",-32,previous accounting field at +8
+remat,1129,488b4de8,"mov    -0x18(%rbp),%rcx",-24,previous accounting field at +0
+remat,1139,4c8b6df0,"mov    -0x10(%rbp),%r13",-16,third source argument/output pointer
+remat,1182,488b7df8,"mov    -0x8(%rbp),%rdi",-8,source native lock pointer

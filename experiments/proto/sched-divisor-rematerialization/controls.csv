@@ -1,0 +1,12 @@
+case,expected_copies,actual_copies,verified
+paired_words,2,2,1
+extra_high_use,3,3,1
+phi_edges,2,2,1
+wrong_shift,0,0,1
+wrong_mask,0,0,1
+no_division,0,0,1
+not_divisor,0,0,1
+no_full_word_multiply,0,0,1
+no_cross_block_low,0,0,1
+no_cross_block_high,0,0,1
+different_input,0,0,1
