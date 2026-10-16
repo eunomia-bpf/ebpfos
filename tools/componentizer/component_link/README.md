@@ -186,8 +186,12 @@ and a distinct debug definition receive an input-local symbol before joining.
 Separately lowered readers can have different physical argument lists; they
 must keep their actual bodies rather than silently share one definition.
 LLVM/BTF linkage, source argument descriptions, annotations and instructions
-stay intact. Other functions retain ordinary linking and the existing call-ABI
-audit. The component runner uses this combined checked join; the default mode
+stay intact. The same join preserves input-local implementations identified by
+`compiler_functions.h`: explicitly marked compiler functions and retained
+CPU/storage forwarders from their synthetic debug unit. Public imports and
+escaped addresses retain their symbols; duplicate private identities that
+cannot be separated refuse rather than silently reuse another input's body.
+Other functions retain ordinary linking and the existing call-ABI audit. The component runner uses this combined checked join; the default mode
 still prepares declarations for callers that perform their own LLVM link.
 The [scheduler reader join](../../../experiments/sch-file-link/private-readers-20261016/analysis.md)
 retains real mismatched inputs and the subsequent verifier refusal.

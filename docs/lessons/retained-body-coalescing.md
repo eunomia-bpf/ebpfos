@@ -31,3 +31,16 @@ The [current WK gap/CSV](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/c
 
 
 The [8459-interface refresh/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-151203/analysis.md) records the same22 CPU-helper names at their next stops:20 now dependency-not-compiled,__schedule now fails compilation for missing live Linux storage, and force_compatible_cpus_allowed_ptr reaches a different duplicate (__ebpfos_storage_native____ratelimit). None gains own admission. Preserve the earlier collision obligation when an earlier stop masks it; fewer observed linker errors do not establish equivalent-body coalescing. The complete827-name comparison finds2 new initstub compilations but3 lost scheduler-logic compilations, with own/closure unchanged. Compiler, guest and native boundary all change, so this census does not isolate which input caused the losses.
+
+
+SCH's [provider join/CSVs](../../experiments/sch-file-link/cpu-helper-joins-20261016/analysis.md)
+checks the complementary only-needed LLVM path: strong generated helpers can
+silently share a body even when their physical ABIs agree. A host control
+reproduces a wrong result/store with the previous join. Preserve separate
+unit-local implementations, including their global contracts and debug records;
+refuse duplicate private identities whose escaped addresses prevent separation.
+The shared compiler-role header identifies current and retained CPU/storage
+producers. This prevents the demonstrated merge; the20 runtime preparations
+are unchanged and exercise no current CPU/storage-helper collision. Their10
+emitted offers all refuse in KVM; no Linux admission gain is attributed to the
+control or to fewer earlier-stop rows in a different WK census.

@@ -1,0 +1,11 @@
+source_file,function,load_first,load_second,diagnostic,owner,evidence
+kernel/sched/core.c,set_cpus_allowed_ptr,-22,-22,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",P / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/set_cpus_allowed_ptr-first.verifier.gz
+kernel/sched/core.c,migrate_enable,-22,-22,Attaching tracing programs to function 'migrate_enable' is rejected.,RT / P,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/migrate_enable-first.verifier.gz
+kernel/sched/core.c,___migrate_enable,-22,-22,Attaching tracing programs to function '___migrate_enable' is rejected.,RT / P,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/___migrate_enable-first.verifier.gz
+kernel/sched/core.c,force_compatible_cpus_allowed_ptr,-22,-22,R1 must be referenced or trusted,U / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/force_compatible_cpus_allowed_ptr-first.verifier.gz
+kernel/sched/core.c,relax_compatible_cpus_allowed_ptr,-13,-13,R1 invalid mem access 'scalar',U / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/relax_compatible_cpus_allowed_ptr-first.verifier.gz
+kernel/sched/core.c,do_task_dead,-22,-22,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",P / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/do_task_dead-first.verifier.gz
+kernel/sched/syscalls.c,__sched_setaffinity,-13,-13,pointer store: stored value is not a BTF pointer,U / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/__sched_setaffinity-first.verifier.gz
+kernel/sched/syscalls.c,sched_setaffinity,-13,-13,R7 invalid mem access 'scalar',U / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/sched_setaffinity-first.verifier.gz
+kernel/sched/syscalls.c,__x64_sys_sched_setaffinity,-22,-22,sleepable global function __x64_sys_sched_setaffinity() called in non-sleepable prog,RT / P,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/__x64_sys_sched_setaffinity-first.verifier.gz
+kernel/sched/isolation.c,housekeeping_affine,-13,-13,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",U / V,results/sch-cpu-helper-joins-20261016-04/kvm-before/compiled/housekeeping_affine-first.verifier.gz

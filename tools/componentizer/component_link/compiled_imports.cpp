@@ -4,6 +4,7 @@
 // be bound only when every direct caller discards the original C result.
 #include "import_abi.h"
 #include "constant_imports.h"
+#include "../compiler_functions.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Instructions.h"
@@ -141,22 +142,38 @@ int main(int argc,char **argv)
   outs()<<"compiled_import "<<function->getName()<<'\n';
  }
  if(join) {
-  // Lowering can specialize an ODR read helper differently in each input.
-  // Keep its real definition and global argument contracts in that input's
-  // namespace instead of letting opaque-pointer linking merge unlike ABIs.
-  // This changes symbols only: calls still target the same complete body.
-  auto scopeReaders=[](Module &module,unsigned ordinal) {
+  // Each input owns its generated implementations. Preserve real bodies and
+  // global argument contracts rather than coalescing equal helper spellings.
+  // The shared compiler role also recognizes retained CPU-storage products.
+  // Public imports and escaped addresses keep their ordinary symbol identity.
+  auto scopeImplementations=[&](Module &module,unsigned ordinal) {
    for(Function &function:module) {
-    if(function.isDeclaration() || function.hasAddressTaken() || !function.hasLinkOnceODRLinkage() ||
-       !function.hasFnAttribute("ebpfos.checked.read"))continue;
+    bool reader=function.hasLinkOnceODRLinkage() && function.hasFnAttribute("ebpfos.checked.read");
+    if(function.isDeclaration() || function.hasLocalLinkage() || function.hasAddressTaken() ||
+       needed.count(function.getName().str()) || (!reader && !ebpfos::unitLocalCompilerFunction(function)))continue;
     auto *scope=function.getSubprogram();
     if(!scope || !scope->isDistinct())continue;
     function.setName(function.getName()+".ebpfos.unit"+Twine(ordinal));
     scope->replaceLinkageName(MDString::get(module.getContext(),function.getName()));
    }
   };
-  scopeReaders(*caller,0);
-  for(unsigned i=0;i<providers.size();++i)scopeReaders(*providers[i],i+1);
+  scopeImplementations(*caller,0);
+  for(unsigned i=0;i<providers.size();++i)scopeImplementations(*providers[i],i+1);
+  // LinkOnlyNeeded can reuse an existing strong definition. A private
+  // implementation whose identity could not be separated must not silently
+  // become another input's body (for example when both addresses escape).
+  std::set<std::string> implementations;
+  auto uniqueImplementations=[&](Module &module) {
+   for(Function &function:module)
+    if(!function.isDeclaration() && !function.hasLocalLinkage() &&
+       ebpfos::unitLocalCompilerFunction(function) &&
+       !implementations.insert(function.getName().str()).second) {
+     errs()<<"ambiguous compiler implementation identity: "<<function.getName()<<'\n';return false;
+    }
+   return true;
+  };
+  if(!uniqueImplementations(*caller))return 1;
+  for(auto &provider:providers)if(!uniqueImplementations(*provider))return 1;
   Linker linker(*caller);
   for(auto &provider:providers)
    if(linker.linkInModule(std::move(provider),Linker::Flags::LinkOnlyNeeded))return 1;

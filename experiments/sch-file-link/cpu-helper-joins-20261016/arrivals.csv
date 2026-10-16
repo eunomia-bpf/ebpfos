@@ -1,0 +1,24 @@
+source_file,function,selection,source_available,original_id,preparation,diagnostic,linked_in_place,owner
+kernel/sched/core.c,set_cpus_allowed_ptr,WK duplicate CPU helper,True,3750,emitted,"arg#0 pointer type STRUCT task_struct must point to scalar, or struct with scalar",False,P / V
+kernel/sched/core.c,__set_cpus_allowed_ptr_locked,WK duplicate CPU helper,True,3753,native,image-link: unmatched source storage type 5007 ,False,SCH / U / P
+kernel/sched/core.c,__schedule,WK duplicate CPU helper,False,3759,,not present in retained original runtime input archive; no preparation or load claim,False,WK / U
+kernel/sched/core.c,preempt_schedule_notrace,WK duplicate CPU helper,True,3769,native,native-entry: no_entry_trace_site,False,RT / P
+kernel/sched/core.c,preempt_schedule,WK duplicate CPU helper,True,3770,native,native-entry: no_entry_trace_site,False,RT / P
+kernel/sched/core.c,preempt_schedule_common,WK duplicate CPU helper,True,3771,native,native-entry: no_entry_trace_site,False,RT / P
+kernel/sched/core.c,migrate_enable,WK duplicate CPU helper,True,3772,emitted,Attaching tracing programs to function 'migrate_enable' is rejected.,False,RT / P
+kernel/sched/core.c,___migrate_enable,WK duplicate CPU helper,True,3773,emitted,Attaching tracing programs to function '___migrate_enable' is rejected.,False,RT / P
+kernel/sched/core.c,force_compatible_cpus_allowed_ptr,WK duplicate CPU helper,True,3808,emitted,R1 must be referenced or trusted,False,U / V
+kernel/sched/core.c,relax_compatible_cpus_allowed_ptr,WK duplicate CPU helper,True,3809,emitted,R1 invalid mem access 'scalar',False,U / V
+kernel/sched/core.c,do_task_dead,WK duplicate CPU helper,True,3844,emitted,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",False,P / V
+kernel/sched/core.c,sched_cpu_wait_empty,WK duplicate CPU helper,False,3867,,not present in retained original runtime input archive; no preparation or load claim,False,WK / U
+kernel/sched/core.c,sched_init_smp,WK duplicate CPU helper,False,3869,,not present in retained original runtime input archive; no preparation or load claim,False,WK / U
+kernel/sched/deadline.c,replenish_dl_new_period,new WK body admission,True,4092,native,native-entry: no_entry_trace_site,False,RT / P
+kernel/sched/syscalls.c,yield_to,WK duplicate CPU helper,True,3962,native,native_dispatch_target_set: __ebpfos_checked_status_p4967 runtime_targets_unestablished,False,P / SC / U
+kernel/sched/syscalls.c,yield,WK duplicate CPU helper,True,3963,native,missing_compiled_body: do_sched_yield,False,P / SC / U
+kernel/sched/syscalls.c,do_sched_yield,WK duplicate CPU helper,True,3964,native,image-link: unmatched source storage type 4987 ,False,SCH / U / P
+kernel/sched/syscalls.c,__sched_setaffinity,WK duplicate CPU helper,True,4165,emitted,pointer store: stored value is not a BTF pointer,False,U / V
+kernel/sched/syscalls.c,sched_setaffinity,WK duplicate CPU helper,True,4166,emitted,R7 invalid mem access 'scalar',False,U / V
+kernel/sched/syscalls.c,__x64_sys_sched_setaffinity,WK duplicate CPU helper,True,4167,emitted,sleepable global function __x64_sys_sched_setaffinity() called in non-sleepable prog,False,RT / P
+kernel/sched/syscalls.c,__x64_sys_sched_yield,WK duplicate CPU helper,True,4170,native,missing_compiled_body: do_sched_yield,False,P / SC / U
+kernel/sched/cpufreq_schedutil.c,sugov_init,WK duplicate CPU helper,True,4268,native,LLVM ERROR: native-set __sched_setscheduler: unresolved compiler packet ABI at native boundary,False,P / V
+kernel/sched/isolation.c,housekeeping_affine,WK duplicate CPU helper,True,4239,emitted,"R5 is ptr_housekeeping invalid variable offset: off=0, var_off=(0x0; 0x7fffffff8)",False,U / V

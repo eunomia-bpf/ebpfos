@@ -1,0 +1,4 @@
+attempt,failure,resolution
+initial storage-control baseline,previous path had been overwritten by candidate tool during preparation,extract immutable predecessor binary from pushed compiler archive; final11 controls pass
+packet-control first launch,omitted required audit/BTF arguments,supply actual audit and measured image; no product execution credit
+packet-control baseline,provided historical tool already implemented the tested packet repair,"build exact earlier0dc450b46 sources/headers, rerun24 controls; no product regression"

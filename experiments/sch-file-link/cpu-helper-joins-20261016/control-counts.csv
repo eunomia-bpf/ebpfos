@@ -1,0 +1,7 @@
+suite,controls,host_pairs
+storage-controls,11,12291
+reader-controls,10,8194
+c-controls,12,4097
+constant-controls,17,4097
+packet-controls,24,1285
+shared role controls,12,0

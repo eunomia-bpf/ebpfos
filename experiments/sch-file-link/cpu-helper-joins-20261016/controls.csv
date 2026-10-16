@@ -1,0 +1,87 @@
+suite,case,passed
+storage-controls,previous-body-alias,True
+storage-controls,retained-storage-body,True
+storage-controls,marked-implementation,True
+storage-controls,already-scoped-implementation,True
+storage-controls,different-physical-arity,True
+storage-controls,previous-physical-arity,True
+storage-controls,ordinary-functions,True
+storage-controls,different-debug-file,True
+storage-controls,different-debug-producer,True
+storage-controls,one-escaping-address,True
+storage-controls,two-escaping-addresses,True
+reader-controls,previous-merge,True
+reader-controls,different-arity,True
+reader-controls,reverse-arity,True
+reader-controls,volatile,True
+reader-controls,equal-arity,True
+reader-controls,unmarked,True
+reader-controls,strong,True
+reader-controls,source-mismatch,True
+reader-controls,escaped-export,True
+reader-controls,bad-existing-call,True
+c-controls,previous,True
+c-controls,direct,True
+c-controls,address-escape,True
+c-controls,source-field,True
+c-controls,source-missing,True
+c-controls,source-convention,True
+c-controls,musttail,True
+c-controls,bundled,True
+c-controls,site-extension,True
+c-controls,provider-extension,True
+c-controls,native-boundary,True
+c-controls,same-fast,True
+constant-controls,previous,True
+constant-controls,same-constant,True
+constant-controls,different-constant,True
+constant-controls,missing-caller-map,True
+constant-controls,missing-provider-map,True
+constant-controls,duplicate-argument,True
+constant-controls,out-of-range,True
+constant-controls,constant-width,True
+constant-controls,unknown-kind,True
+constant-controls,source-field,True
+constant-controls,source-record,True
+constant-controls,address-escape,True
+constant-controls,call-extension,True
+constant-controls,musttail,True
+constant-controls,bundled,True
+constant-controls,same-null,True
+constant-controls,global-constant,True
+packet-controls,previous-equal-pointer-list,True
+packet-controls,restored,True
+packet-controls,previous-fast-packet,True
+packet-controls,fast-packet-to-c,True
+packet-controls,fast-ordinary-to-c-packet,True
+packet-controls,fast-packet-to-c-packet,True
+packet-controls,fast-other-packet-to-c-packet,True
+packet-controls,fast-native-boundary,True
+packet-controls,fast-host-boundary,True
+packet-controls,fast-source-convention,True
+packet-controls,reverse-convention,True
+packet-controls,fast-unknown-address,True
+packet-controls,fast-site-convention,True
+packet-controls,missing-store,True
+packet-controls,scalar-address,True
+packet-controls,volatile-store,True
+packet-controls,captured-packet,True
+packet-controls,source-mismatch,True
+packet-controls,missing-source,True
+packet-controls,site-descriptor,True
+packet-controls,native-provider,True
+packet-controls,native-provider-bad-packet,True
+packet-controls,unused-duplicate-loader,True
+packet-controls,needed-duplicate-provider,True
+shared role controls,marked,True
+shared role controls,legacy,True
+shared role controls,ordinary,True
+shared role controls,wrong-producer,True
+shared role controls,wrong-file,True
+shared role controls,declaration,True
+shared role controls,local,True
+shared role controls,export,True
+shared role controls,repeat-owner,True
+shared role controls,repeat-other-owner,True
+shared role controls,collision,True
+shared role controls,address-taken,True
