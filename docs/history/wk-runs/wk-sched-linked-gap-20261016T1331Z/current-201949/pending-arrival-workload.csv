@@ -1,0 +1,5 @@
+phase,arm,complete_blocks,final_cohort_blocks,partial_tail_bytes,matches_separate_native
+corrected,native,2,0,0,True
+before,compiled,40,2,0,True
+corrected,compiled,45,2,0,True
+corrected,failure,42,0,362,True

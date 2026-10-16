@@ -1,0 +1,3 @@
+arm,selected_entity,selected_entity_dump,selected_unlock,L1_missing_export_requests,canonical_manifest_unchanged
+compiled,/workspaces/repository/results/rt-rebind-20261016-01/artifacts/entity_eligible/component.o,entity_eligible-arrival1,/4.o,0,True
+failure,/workspaces/repository/results/rt-rebind-20261016-01/artifacts/entity_eligible/component.o,entity_eligible-arrival1,/4.o,0,True

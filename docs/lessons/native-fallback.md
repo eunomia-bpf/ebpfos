@@ -92,4 +92,5 @@ updates. Corrected streamed KVM acknowledges284/284, applies the valid unchanged
 entity graph, preserves unlock after its missing-export refusal and restores281.
 The before final-snapshot control completes; its short receipt establishes a
 false feeder threshold, not an observed infinite wait. No new name, body
-optimization, per-function equivalence, hit or timing credit follows.
+optimization, per-function equivalence, hit or timing credit follows. The
+[WK independent readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/pending-arrival-readback.md) checks all4,431 before/current entry receipts and decodes3,588 compiled targets and reads the actual replacement bodies:the negative unlock offer verifies lock,then refuses its absent export locally with0 L1 requests. Keep offer delivery,named-body verification and callable publication separate.
