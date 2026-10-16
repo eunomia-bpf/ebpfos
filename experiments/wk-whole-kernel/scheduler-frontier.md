@@ -7,10 +7,10 @@
 | Lead | Class to take now | Class size | Required boundary |
 |---|---|---:|---|
 | P | Native argument pointee transport |76|76 WK named rejects;69 instrumentation/7 logic |
-| V | Reference type/extent at arguments |67|retain current named/unchecked scopes;;retain actual allocation/type/nullable extent |
+| V | Reference type/extent at arguments |67|4 named rejects/63 unchecked;retain actual allocation/type/nullable extent |
 | SC | Native entry argument/context transport |42|38 trace forwarders/4 logic;U/V retain the4 logic contracts |
-| U | Referenced/trusted pointer provenance and lifetime |29|logic contracts;actual source lifetime and caller authority |
-| SCH | Real-callee closure/provider joining |30|actual callee compiler owners;;coordinate actual callee compiler owners;no placeholders |
+| U | Referenced/trusted pointer provenance and lifetime |29|29 logic;28 named rejects/1 runtime obligation;retain actual lifetime/authority |
+| SCH | Real-callee closure/provider joining |30|29 logic/1 init;coordinate actual callee compiler owners;no placeholders |
 
 SC's diagnostic replay finds **all38 trace callbacks in the42-entry class also lack a native entry trace site**. Context repair alone supplies0 publications through that interface;SC/P need context transport and RT needs callback publication without that site. The4 logic members have sites and retain U/V type/extent stops. [Independent132-output readback/CSVs](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-201949/entry-obligations-readback.md). Primary cause counts below stay disjoint;these38 secondary obligations overlap the42 rows.
 

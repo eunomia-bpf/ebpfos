@@ -1,0 +1,13 @@
+# Complete BusyBox verdict and closure readback
+
+**928 compiled /187 own-body admitted /18 closure-complete of1,012**. Compared with180014: compile+0/−0, own+0/−0, closure+0/−0. Closure is1.78%;80% requires810 and leaves792 more. Scheduler logic own gains/losses0/0; tracing-forwarder gains/losses0/0. [Independent counts](joined-readback.csv), [all kind splits](scheduler-admission-kinds.csv).
+
+Every canonical name joins its actual previous/current verdict. First stops: **0 newly admitted /0 phase advances /1 regressions**;1 unordered cause changes,0 unordered instruction changes,1010 unchanged. [Every name/cause/position](first-stop-functions.csv). Phase advances by prior class:. Own-body rejection PCs agree with the raw named verdicts; imported load failures are not silently counted as root rejections.
+
+All926 ready-object physical audit rows match926 complete KVM triplets and exact receipts;916 verdicts reused/10 fresh KVM program checks. [Function-name input join](verdict-input-delta.csv), [input classes](verdict-input-counts.csv). IDs are joined by function across runs, not assumed stable. Actual image/BTF/loader identity changes:none; compiler/native boundary also follow the recorded producer pins. This is not an isolated causal compiler-rule comparison.
+
+Independent descending-set elimination over the actual post-lowering call graph reproduces **all1,012 closure flags** in6 rounds. Caller-local declared native edges are satisfied; every other callee requires a real admitted body. Open indirect edges and unchecked loaded global bodies exclude closure. No placeholder bodies are used. [Callee ranking](uncompiled-callees.csv), [complete result](analysis.md).
+
+Own-admission losses:0; current normalized causes:{}. [Every loss/owner/actual input](admission-losses.csv), [cause-only ranking](admission-loss-causes.csv). Neither changed numeric IDs nor unknown-direction PC motion creates an invented causal regression. Exact regression typed-input archives and actual admitted-source archives remain with this run before intermediate retirement.
+
+Raw `results/wk-busybox-open-scope-20261016T205113Z/` retains the measured per-function table, actual KVM verdicts and real source archives. `joined-readback/` retains the executed host reader and compact check output. This readback adds0 compiler/KVM/link/timing calls. Existing4CPU/4GiB limits and historical2048-versus-upstream256 subprogram caveat remain. The serialized successor coalesces committed compiler fixes on the verified final-storage aeda2428a840 guest after publication/retirement;the current56dee84a9d81 pin remains frozen,with no advance admission credit.
