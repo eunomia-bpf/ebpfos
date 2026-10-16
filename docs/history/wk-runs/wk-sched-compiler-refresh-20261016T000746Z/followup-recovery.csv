@@ -1,0 +1,14 @@
+metric,value
+before_safe_path_import_rc,1
+after_safe_path_import_rc,0
+followup_controls_passed,10
+required_originals,827
+compiled_originals,778
+retained_final_typed_inputs,778
+missing_compiled_inputs,0
+not_compiled,49
+archive_bytes,215428207
+compiler_calls,0
+KVM_calls,0
+new_admissions,0
+new_entries,0

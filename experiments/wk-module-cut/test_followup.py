@@ -2,8 +2,10 @@
 import importlib.util
 import gzip
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -14,8 +16,24 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class FollowupPublication(unittest.TestCase):
+    def module_fixture(self,root,raw,name='original'):
+        members=root/'experiments/wk-module-cut/large-members.csv'
+        members.parent.mkdir(parents=True)
+        members.write_text('module,function\nkernel/sched,'+name+'\n')
+        rows=raw/'sched/per-function.jsonl.gz'
+        if not rows.exists():
+            rows.write_bytes(gzip.compress(json.dumps(dict(function=name,id=7,compiled=False,admitted=False)).encode()+b'\n'))
+
+    def test_safe_path_launch_can_import_the_whole_module_retainer(self):
+        root=Path(__file__).resolve().parents[2]
+        code="import runpy;runpy.run_path('experiments/wk-module-cut/followup.py');import module_inputs;print(module_inputs.__file__)"
+        env=dict(os.environ);env.pop('PYTHONPATH',None)
+        result=subprocess.run(['python3','-P','-c',code],cwd=root,env=env,capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(Path(result.stdout.strip()),root/'experiments/wk-module-cut/module_inputs.py')
+
     def test_regression_inputs_are_required_before_successor_retirement(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);raw=root/'results/current';previous=root/'results/previous';output=root/'docs/current'
             (raw/'sched/units').mkdir(parents=True);(previous/'sched').mkdir(parents=True);output.mkdir(parents=True)
             (raw/'sched/audit.json.gz').write_bytes(b'host audit fixture')
@@ -27,16 +45,18 @@ class FollowupPublication(unittest.TestCase):
             (output/'analysis.md').write_text('Completed host fixture.')
             (output/'first-stop-functions.csv').write_text('function,movement\nlost,regressed\n')
             state=dict(raw=str(raw),output=str(output),previous_raw=str(previous))
+            self.module_fixture(root,raw,'lost')
             with patch.object(module,'ROOT',root),patch.object(module,'published',side_effect=[False,True]), \
                  patch.object(module,'submit') as submit,patch.object(module.time,'sleep'):
                 evidence=module.wait_for_publication(state)
             self.assertIn('docs/current/regression-typed-inputs.csv',evidence)
             self.assertIn('docs/current/regression-typed-inputs.md',evidence)
             self.assertTrue((raw/'sched/regression-typed-inputs.zip').is_file())
-            submit.assert_called_once()
+            self.assertEqual(submit.call_count,2)
+            self.assertIn('docs/current/whole-module-input-counts.csv',evidence)
 
     def test_slim_image_retains_the_predecessors_native_frame_source(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);previous=root/'previous';work=root/'work';raw=root/'raw'
             (previous/'sched').mkdir(parents=True);raw.mkdir()
             body=b'host native frame source fixture; not executable IR'
@@ -49,7 +69,7 @@ class FollowupPublication(unittest.TestCase):
             self.assertEqual(json.loads(gzip.decompress((raw/'native-inline-handoff.json.gz').read_bytes())),receipt)
 
     def test_new_images_actual_native_frame_source_takes_precedence(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);previous=root/'previous';work=root/'work';raw=root/'raw';image=root/'image'
             (previous/'sched').mkdir(parents=True);raw.mkdir();(image/'kernel/ebpfos').mkdir(parents=True)
             (previous/'sched/native-inline.bc.gz').write_bytes(gzip.compress(b'old fixture'))
@@ -58,7 +78,7 @@ class FollowupPublication(unittest.TestCase):
             self.assertEqual((work/'inputs/native-inline.bc').read_bytes(),b'new fixture')
 
     def test_missing_frame_sources_do_not_invent_an_input(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory)
             self.assertIsNone(module.carry_native_inline(root/'previous',root/'work',root,root/'image'))
             self.assertFalse((root/'work/inputs/native-inline.bc').exists())
@@ -72,24 +92,27 @@ class FollowupPublication(unittest.TestCase):
             self.assertEqual(module.coalesced_revision('requested'),'new-head')
 
     def test_audited_result_waits_for_actual_analysis_publication(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);raw=root/'results/run';output=root/'docs/run'
             (raw/'sched').mkdir(parents=True);output.mkdir(parents=True)
             (raw/'sched/audit.json.gz').write_bytes(b'host test fixture')
             (output/'analysis.md').write_text('Measured predecessor.')
             (output/'counts.csv').write_text('functions\n827\n')
             state=dict(raw=str(raw),output=str(output))
+            self.module_fixture(root,raw)
             with patch.object(module,'ROOT',root),patch.object(module,'published',side_effect=[False,True]) as pushed,patch.object(module.time,'sleep') as sleep:
                 evidence=module.wait_for_publication(state)
             self.assertEqual(pushed.call_count,2)
             sleep.assert_called_once_with(30)
-            self.assertEqual(set(evidence),{'docs/run/analysis.md','docs/run/counts.csv'})
+            self.assertTrue({'docs/run/analysis.md','docs/run/counts.csv',
+                             'docs/run/whole-module-input-counts.csv'}<=set(evidence))
 
     def test_compiler_checkpoint_alone_cannot_start_the_followup(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory);raw=root/'results/run';output=root/'docs/run'
             (raw/'sched').mkdir(parents=True);output.mkdir(parents=True)
             (output/'setup.md').write_text('Pending.')
+            self.module_fixture(root,raw)
             def complete(_):
                 (raw/'sched/audit.json.gz').write_bytes(b'host test fixture')
                 (output/'analysis.md').write_text('Measured predecessor.')
@@ -99,7 +122,7 @@ class FollowupPublication(unittest.TestCase):
             self.assertEqual(pushed.call_count,1)
 
     def test_new_guest_image_survives_predecessor_build_retirement(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
             root=Path(directory)
             provider=root/'provider/image'
             provider.mkdir(parents=True)
