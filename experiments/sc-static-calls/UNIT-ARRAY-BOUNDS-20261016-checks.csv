@@ -1,0 +1,51 @@
+check,rc,scope,raw
+after-build,0,retained check,results/sc-unit-array-bounds-20261016/after-build.json.gz
+after-probe-build,0,retained check,results/sc-unit-array-bounds-20261016/after-probe-build.json.gz
+after-real-declarations,0,retained check,results/sc-unit-array-bounds-20261016/after-real-declarations.json.gz
+array-bounds-final-2,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/array-bounds-final-2.json.gz
+array-bounds-final-3,0,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/array-bounds-final-3.json.gz
+array-bounds-final,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/array-bounds-final.json.gz
+array-bounds,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/array-bounds.json.gz
+before-build,0,retained check,results/sc-unit-array-bounds-20261016/before-build.json.gz
+before-probe-build-initial,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/before-probe-build-initial.json.gz
+before-probe-build,0,retained check,results/sc-unit-array-bounds-20261016/before-probe-build.json.gz
+before-real-declarations,0,retained check,results/sc-unit-array-bounds-20261016/before-real-declarations.json.gz
+final-array-bounds-initial-labels,0,retained check,results/sc-unit-array-bounds-20261016/final-array-bounds-initial-labels.json.gz
+final-array-bounds,0,retained check,results/sc-unit-array-bounds-20261016/final-array-bounds.json.gz
+final-body-diff-bpf_iter_num_destroy,0,retained check,results/sc-unit-array-bounds-20261016/final-body-diff-bpf_iter_num_destroy.json.gz
+final-body-diff-bpf_iter_num_new,0,retained check,results/sc-unit-array-bounds-20261016/final-body-diff-bpf_iter_num_new.json.gz
+final-body-diff-bpf_iter_num_next,0,retained check,results/sc-unit-array-bounds-20261016/final-body-diff-bpf_iter_num_next.json.gz
+final-body-diff-strcasecmp,0,retained check,results/sc-unit-array-bounds-20261016/final-body-diff-strcasecmp.json.gz
+final-candidate-build,0,retained check,results/sc-unit-array-bounds-20261016/final-candidate-build.json.gz
+final-prior-pointee-controls,0,retained check,results/sc-unit-array-bounds-20261016/final-prior-pointee-controls.json.gz
+final-probe-build,0,retained check,results/sc-unit-array-bounds-20261016/final-probe-build.json.gz
+final-real-declarations,0,retained check,results/sc-unit-array-bounds-20261016/final-real-declarations.json.gz
+initial-join-adjust_dual-after,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/initial-join-adjust_dual-after.json.gz
+initial-join-adjust_dual-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/initial-join-adjust_dual-before.json.gz
+join-adjust_dual-after,1,retained check,results/sc-unit-array-bounds-20261016/join-adjust_dual-after.json.gz
+join-adjust_dual-before,1,retained check,results/sc-unit-array-bounds-20261016/join-adjust_dual-before.json.gz
+join-iov_iter_bvec_advance-after,1,retained check,results/sc-unit-array-bounds-20261016/join-iov_iter_bvec_advance-after.json.gz
+join-iov_iter_bvec_advance-before,1,retained check,results/sc-unit-array-bounds-20261016/join-iov_iter_bvec_advance-before.json.gz
+join-iov_iter_folioq_advance-after,1,retained check,results/sc-unit-array-bounds-20261016/join-iov_iter_folioq_advance-after.json.gz
+join-iov_iter_folioq_advance-before,1,retained check,results/sc-unit-array-bounds-20261016/join-iov_iter_folioq_advance-before.json.gz
+join-iov_iter_iovec_advance-after,1,retained check,results/sc-unit-array-bounds-20261016/join-iov_iter_iovec_advance-after.json.gz
+join-iov_iter_iovec_advance-before,1,retained check,results/sc-unit-array-bounds-20261016/join-iov_iter_iovec_advance-before.json.gz
+join-strcasecmp-after,0,retained check,results/sc-unit-array-bounds-20261016/join-strcasecmp-after.json.gz
+join-strcasecmp-before,1,retained check,results/sc-unit-array-bounds-20261016/join-strcasecmp-before.json.gz
+join-verify-strcasecmp,0,retained check,results/sc-unit-array-bounds-20261016/join-verify-strcasecmp.json.gz
+join-xattr_resolve_name-after,1,retained check,results/sc-unit-array-bounds-20261016/join-xattr_resolve_name-after.json.gz
+join-xattr_resolve_name-before,1,retained check,results/sc-unit-array-bounds-20261016/join-xattr_resolve_name-before.json.gz
+pre-final-join-adjust_dual-after,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-adjust_dual-after.json.gz
+pre-final-join-adjust_dual-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-adjust_dual-before.json.gz
+pre-final-join-iov_iter_bvec_advance-after,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-iov_iter_bvec_advance-after.json.gz
+pre-final-join-iov_iter_bvec_advance-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-iov_iter_bvec_advance-before.json.gz
+pre-final-join-iov_iter_folioq_advance-after,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-iov_iter_folioq_advance-after.json.gz
+pre-final-join-iov_iter_folioq_advance-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-iov_iter_folioq_advance-before.json.gz
+pre-final-join-iov_iter_iovec_advance-after,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-iov_iter_iovec_advance-after.json.gz
+pre-final-join-iov_iter_iovec_advance-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-iov_iter_iovec_advance-before.json.gz
+pre-final-join-strcasecmp-after,0,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-strcasecmp-after.json.gz
+pre-final-join-strcasecmp-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-strcasecmp-before.json.gz
+pre-final-join-verify-strcasecmp,0,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-verify-strcasecmp.json.gz
+pre-final-join-xattr_resolve_name-after,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-xattr_resolve_name-after.json.gz
+pre-final-join-xattr_resolve_name-before,1,initial or superseded diagnostic,results/sc-unit-array-bounds-20261016/pre-final-join-xattr_resolve_name-before.json.gz
+prior-pointee-controls,0,retained check,results/sc-unit-array-bounds-20261016/prior-pointee-controls.json.gz

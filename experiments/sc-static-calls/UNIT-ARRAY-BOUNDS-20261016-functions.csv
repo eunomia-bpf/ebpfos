@@ -1,0 +1,7 @@
+function,before_rc,before_stop,after_rc,after_stop,source_type_advanced,admitted_proven,saved_CORE_reach,saved_image_reach,reach_is_admission_gain
+adjust_dual,1,source array type mismatch,1,generated call lacks debug location,1,0,0,8,False
+iov_iter_bvec_advance,1,source array type mismatch,1,generated call lacks debug location,1,0,0,29,False
+iov_iter_folioq_advance,1,source array type mismatch,1,generated call lacks debug location,1,0,0,29,False
+iov_iter_iovec_advance,1,source array type mismatch,1,generated call lacks debug location,1,0,0,29,False
+strcasecmp,1,source array type mismatch,0,LLVM-valid joined module,1,0,0,65,False
+xattr_resolve_name,1,source array type mismatch,1,generated call lacks debug location,1,0,0,134,False

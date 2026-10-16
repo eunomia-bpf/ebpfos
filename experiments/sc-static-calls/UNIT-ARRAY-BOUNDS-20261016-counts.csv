@@ -1,0 +1,13 @@
+metric,value
+saved caller functions,6
+source interface comparisons restored,18
+completed saved joins,1
+later missing-debug-location stops,5
+new admissions proven,0
+array controls,14
+paired host inputs,4096
+host result checks,8192
+host result differences,0
+prior host comparisons,24
+unchanged actual LLVM bodies compared,4
+new KVM calls,0

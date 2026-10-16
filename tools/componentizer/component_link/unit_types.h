@@ -3,17 +3,50 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Function.h"
+#include "llvm/IR/Constants.h"
+#include "llvm/IR/Module.h"
 #include <set>
 
 namespace component_link {
 inline bool sameSourceAnnotations(llvm::DINodeArray left, llvm::DINodeArray right) {
   return (left.empty() && right.empty()) || left.get() == right.get();
 }
+// Clang omits C/C++ zero array lower bounds; BTF-derived descriptions spell
+// them explicitly. Only those source languages establish the missing zero.
+inline bool zeroBasedSourceArrays(const llvm::Function &function) {
+  auto language=[](unsigned value) {
+    using namespace llvm::dwarf;
+    switch(value) {
+    case DW_LANG_C: case DW_LANG_C89: case DW_LANG_C99: case DW_LANG_C11: case DW_LANG_C17:
+    case DW_LANG_C_plus_plus: case DW_LANG_C_plus_plus_03: case DW_LANG_C_plus_plus_11:
+    case DW_LANG_C_plus_plus_14: case DW_LANG_C_plus_plus_17: case DW_LANG_C_plus_plus_20:
+      return true;
+    default:return false;
+    }
+  };
+  if(auto *scope=function.getSubprogram();scope && scope->getUnit())
+    return language(scope->getUnit()->getSourceLanguage());
+  auto *units=function.getParent()->getNamedMetadata("llvm.dbg.cu");
+  if(!units || !units->getNumOperands())return false;
+  for(auto *node:units->operands()) {
+    auto *unit=llvm::dyn_cast<llvm::DICompileUnit>(node);
+    if(!unit || !language(unit->getSourceLanguage()))return false;
+  }
+  return true;
+}
+inline bool sameSourceArrayLowerBound(llvm::Metadata *left,llvm::Metadata *right,bool zeroBased) {
+  if(left==right)return true;
+  if(!zeroBased)return false;
+  auto *a=llvm::mdconst::dyn_extract_or_null<llvm::ConstantInt>(left);
+  auto *b=llvm::mdconst::dyn_extract_or_null<llvm::ConstantInt>(right);
+  return (!left && b && b->isZero()) || (!right && a && a->isZero());
+}
 // Opaque LLVM pointers do not describe an interface's pointee layout. Compare
 // retained source types before the ordinary linker coalesces declarations.
 // File/line/scope identities and typedef aliases do not change the layout.
 inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
-                          std::set<std::pair<llvm::DIType *, llvm::DIType *>> &seen) {
+                          std::set<std::pair<llvm::DIType *, llvm::DIType *>> &seen,
+                          bool zeroBasedArrays=false) {
   using namespace llvm;
   auto stripAliases = [](DIType *type) {
     std::set<DIType *> visited;
@@ -50,7 +83,7 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
         (derived->isBitField() && derived->getStorageOffsetInBits()!=other->getStorageOffsetInBits()) ||
         (derived->getTag() == dwarf::DW_TAG_member &&
                    derived->getName() != other->getName())) return false;
-    return sameSourceType(derived->getBaseType(), other->getBaseType(), seen);
+    return sameSourceType(derived->getBaseType(), other->getBaseType(), seen, zeroBasedArrays);
   }
   if (auto *signature = dyn_cast<DISubroutineType>(left)) {
     auto *other = dyn_cast<DISubroutineType>(right);
@@ -59,24 +92,24 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
     if (types.size() != others.size()) return false;
     for (unsigned i = 0; i < types.size(); ++i)
       if (!sameSourceType(dyn_cast_or_null<DIType>(types[i]),
-                          dyn_cast_or_null<DIType>(others[i]), seen)) return false;
+                          dyn_cast_or_null<DIType>(others[i]), seen, zeroBasedArrays)) return false;
     return true;
   }
   if (!a || !b || a->getName() != b->getName() ||
-      !sameSourceType(a->getBaseType(), b->getBaseType(), seen)) return false;
+      !sameSourceType(a->getBaseType(), b->getBaseType(), seen, zeroBasedArrays)) return false;
   auto elements = a->getElements(), others = b->getElements();
   if (elements.size() != others.size()) return false;
   for (unsigned i = 0; i < elements.size(); ++i) {
     auto *element = elements[i], *other = others[i];
     if (element == other) continue;
     if (auto *type = dyn_cast<DIType>(element)) {
-      if (!sameSourceType(type, dyn_cast<DIType>(other), seen)) return false;
+      if (!sameSourceType(type, dyn_cast<DIType>(other), seen, zeroBasedArrays)) return false;
     } else if (auto *range = dyn_cast<DISubrange>(element)) {
       auto *next = dyn_cast<DISubrange>(other);
-      if (!next || range->getRawCountNode() != next->getRawCountNode() ||
-          range->getRawLowerBound() != next->getRawLowerBound() ||
-          range->getRawUpperBound() != next->getRawUpperBound() ||
-          range->getRawStride() != next->getRawStride()) return false;
+      if (!next || range->getRawCountNode()!=next->getRawCountNode() ||
+          !sameSourceArrayLowerBound(range->getRawLowerBound(),next->getRawLowerBound(),zeroBasedArrays) ||
+          range->getRawUpperBound()!=next->getRawUpperBound() ||
+          range->getRawStride()!=next->getRawStride()) return false;
     } else if (auto *enumerator = dyn_cast<DIEnumerator>(element)) {
       auto *next = dyn_cast<DIEnumerator>(other);
       if (!next || enumerator->getName() != next->getName()) return false;
@@ -120,7 +153,12 @@ inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function
   // do not invent a pointee description from their opaque LLVM pointer.
   if (!a || !b || !a->getType() || !b->getType()) return !originalA && !originalB;
   std::set<std::pair<llvm::DIType *, llvm::DIType *>> seen;
-  return sameSourceType(originalA ? originalA : a->getType(),
-                        originalB ? originalB : b->getType(), seen);
+  auto *typeA=originalA ? originalA : a->getType();
+  auto *typeB=originalB ? originalB : b->getType();
+  if(sameSourceType(typeA,typeB,seen))return true;
+  // Keep the common exact comparison fast; consult source languages only
+  // for an otherwise refused pair, then repeat the complete graph proof.
+  if(!zeroBasedSourceArrays(left) || !zeroBasedSourceArrays(right))return false;
+  seen.clear();return sameSourceType(typeA,typeB,seen,true);
 }
 } // namespace component_link
