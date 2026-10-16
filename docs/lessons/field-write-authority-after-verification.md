@@ -328,3 +328,6 @@ reject address-only cycles and unknown cells. This restores37 declarations
 across11 functions and advances four to a different-pointer-at-same-store
 refusal, with no admissions or losses. Scalar/pointer/nullability facts stay
 exact. Destination enumeration is never a lifetime or all-writer proof.
+
+
+The [independent WK induction readback/CSVs](../history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-211428/induction-readback.md) matches all46 named KVM checks and184 exact field/fact tables. Four source stores pass the earlier missing-authority check yet reject a later path at the same PCs53/53/63/118:the destination can be a list_head or an embedded enclosing-object pointer. An unchanged first-stop instruction does not establish unchanged proof progress;retain the actual cause and both paths. The37 added rows belong to11 original-unit graphs and include repeated helper declarations,so they are not37 globally unique fields or37 function gains. These four overlap the preceding RCU rule's six advanced originals,with0 admissions/links.

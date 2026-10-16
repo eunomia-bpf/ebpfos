@@ -1,0 +1,7 @@
+phase,normalized_cause,functions,owner
+after,pointer store: destination is not writable,15,U / V
+after,same insn cannot be used with different pointers,4,U / V
+after,pointer store: stored value is not a BTF pointer,2,U / V
+before,pointer store: destination is not writable,15,U / V
+before,pointer store: field authority missing for func# type=# off=# size=#,4,U / V
+before,pointer store: stored value is not a BTF pointer,2,U / V
