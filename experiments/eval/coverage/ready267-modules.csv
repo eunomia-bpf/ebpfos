@@ -1,0 +1,13 @@
+module,installed,new_since_ev254,canonical_members,native_observed,compiled_observed,new_compiled_observed
+arch/x86,9,0,9,7,7,0
+drivers/base,1,0,1,0,0,0
+drivers/input,2,0,2,0,0,0
+drivers/tty,4,0,4,0,0,0
+fs,5,0,5,4,4,0
+fs/proc,1,0,1,1,1,0
+fs/tracefs,1,0,1,0,0,0
+kernel,4,0,4,4,4,0
+kernel/rcu,4,0,4,4,4,0
+kernel/sched,225,13,26,56,55,6
+kernel/time,8,0,8,8,7,0
+mm,3,0,3,3,3,0

@@ -209,6 +209,7 @@ int main(int argc,char **argv) {
  for(unsigned round=0;round<4;++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
   std::vector<std::pair<std::string,std::string>> jobs={{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}};
   if(exists("/extra-bench"))jobs.push_back({"memory-mappings","/extra-bench /output/extra-"+std::to_string(sequence)});
+  if(exists("/thread-bench"))jobs.push_back({"threaded-memory","/thread-bench /output/thread-"+std::to_string(sequence)});
   if(exists("/resource-bench"))jobs.push_back({"memory-resources","/resource-bench /output/resource-"+std::to_string(sequence)});
   for(const auto &job:jobs){
    ev_progress("begin job "+job.first);

@@ -8,13 +8,14 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence:254 entries install and79 execute during fixed work.
-Two native/compiled memory pairs now match the shared-pointer branch and
-merge direction: native30ns median, unchanged compiled30–40ns. Removable
-observation warms fields and includes tracing costs; these are not exact
-production overheads. Two separate ordinary pairs retain58.8–61.7% benefit
-from a policy that avoids merge work, despite a slower predicate. Eight
-new KVM guests pass320 fixed workloads. Prior24 active-resident refusals
-and persistent VMA/allocation failure after code rollback remain recorded.
-Native changed-policy comparison, colder/more source states and functions,
-full-subsystem execution and general state recovery remain open.
+Latest EV evidence:267 entries install and85 execute during fixed work,
+including55 scheduler originals and55 BusyBox members. Two ordinary pairs
+measure BusyBox0.946–1.018x and accounting1.310–1.595x native time; RR rankings
+reverse between guests. Ordinary267-entry switch medians are19.64/12.28ms.
+The ordinary memory policy repeats a52.9–58.6% one-worker benefit, but its
+four-worker ranking reverses and extra VMAs remain. Ten primary guests pass
+352 jobs and1,606 entry-byte snapshots. Wrong-image setup failures and an
+interrupted long trial remain separate. Earlier input-grouped per-call
+spans and24 active-resident refusals retain their original scopes.
+Native changed-policy comparison, full-subsystem execution and general
+state recovery remain open.

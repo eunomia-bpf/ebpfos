@@ -754,3 +754,19 @@ silently replaced. The first104 unpaired candidate loads and two host hash
 refusals are explicitly excluded; an incomplete scratch archive is retained
 alongside all persistent outputs. Do not turn raw hash variation into a
 compiler admission gain, a checker bypass or a preferred-output selection.
+
+## EV objects and their native execution image, October16
+
+[EV's267-entry evaluation](../../experiments/eval/coverage/ready267-analysis.md)
+initially reuses its older image for RT's newer manifest. The guest admits
+only80/267 bodies, with missing native CPU-instance bindings and real load
+refusals; active-entry byte checks fail because the recorded sites also
+belong to the newer image. A second ordinary attempt repeats the same
+configuration mistake before correction. Both fail and receive no267-entry
+coverage or performance credit. The old-image native control is retained
+separately. Running the same objects with RT's actual native-complete image
+admits/installs267 and completes fixed work. Read the producer's actual KVM
+command before reusing its objects and site addresses; a familiar source
+checkout or function name does not make two execution images interchangeable.
+Keep the original refusals rather than relaxing contracts to accommodate the
+wrong image. Raw: `results/ev-eval-20261016-11/`.

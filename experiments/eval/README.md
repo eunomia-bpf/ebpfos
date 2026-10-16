@@ -1,7 +1,42 @@
 # Evaluation, 2026-10-16
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
-The latest follow-up completes **eight KVM guests and320 fixed workloads**.
+The latest follow-up completes **ten primary KVM guests,352 fixed workloads
+and1,606 matching entry-byte snapshots**. It also retains two failed
+wrong-image attempts, one diagnostic native control and one interrupted
+long threaded trial. Raw: `results/ev-eval-20261016-11/`.
+
+| Question | New evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | 267 installed;85 compiled entries observed, including55 scheduler originals and55 BusyBox members; six additions execute | [Coverage](coverage/ready267-analysis.md), [entries](coverage/ready267-entries.csv), [modules](coverage/ready267-modules.csv) |
+| Overhead | Two ordinary267-entry pairs retain BusyBox0.946–1.018x and accounting1.310–1.595x native; RR ranking reverses across repeats | [Ordinary costs](overhead/ready267-analysis.md), [ratios](overhead/ready267-ratios.csv), [all commands](overhead/ready267-workloads.csv) |
+| Switching | Twelve ordinary267-entry loaded switches per guest: median19.64/12.28ms; tails and heartbeat intervals retained | [Switching](switching/ready267-analysis.md), [requests](switching/ready267-requests.csv), [disruption](switching/ready267-disruption.csv) |
+| Safety | Ten primary guests pass352 jobs and1,606 byte snapshots; failed partial setups stay visible; generic/real bad code and stale requests refuse | [Safety](safety/ready267-analysis.md), [guest table](safety/ready267-completions.csv), [checks](safety/ready267-checks.csv) |
+| Usefulness | Existing ordinary memory policy: one-worker benefit52.9–58.6%; four-worker ranking reverses, and32 workers show no consistent gain; extra VMAs remain | [Concurrent work and limits](usefulness/thread-analysis.md), [all cases](usefulness/thread-samples.csv), [benefit](usefulness/thread-benefit.csv) |
+
+The larger cohort uses RT's matching native-complete image and retained current
+objects. Reusing the earlier EV image initially admitted only80 bodies and
+failed site-byte checks; those attempts receive no267-entry/performance
+credit. The memory policy keeps its matching older image. Both images report
+Linux7.1.8/Clang18.1.3, retain the inherited2,048-subprogram cap and unchanged
+million-instruction limit, and remain partial native Linux. The evaluation
+request-array capacity now follows the manifest (267 here), without changing
+a kernel or verifier budget. No whole-image batch or kernel rebuild runs.
+
+The one-entry memory predicate's latest grouped spans remain30ns native /
+30–40ns unchanged compiled on its earlier matching image, with observation
+warming and10ns granularity. They are not costs for all267 functions. The
+new thread experiment reuses the existing C policy; it does not propose a
+new source change. Four-CPU throughput costs, input/result checks and retained
+VMAs qualify the earlier narrow benefit. A native changed-policy oracle,
+broader applications, full-subsystem execution and general state recovery
+remain open. Commands, actual image identities, executed sources and failures
+are retained. Extract with
+`python3 experiments/eval/cohort_report.py --raw results/ev-eval-20261016-11`.
+
+## Previous input-grouped memory-call follow-up
+
+This earlier follow-up completes **eight KVM guests and320 fixed workloads**.
 It groups12,928,000 native/compiled memory calls by entry pointer relation,
 merge direction and return value;12,927,301 spans pair and699 task-switch
 spans are excluded. Raw: `results/ev-eval-20261016-10/`.

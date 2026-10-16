@@ -15,6 +15,7 @@ def main():
  p.add_argument('--faulty-manifest',type=Path,help='one normal emitted manifest row whose replacement must refuse admission')
  p.add_argument('--reservoir-observer',action='store_true',help='sample completed call spans across the full run instead of the first window')
  p.add_argument('--memory-workload',action='store_true',help='measure ordinary mmap/mprotect split and merge with fork/COW checks')
+ p.add_argument('--threaded-memory-workload',action='store_true',help='measure protection throughput and retained VMAs with concurrent threads')
  p.add_argument('--memory-state-spans',action='store_true',help='group removable memory call spans by entry anon_vma relation, direction and return value')
  p.add_argument('--live-refusal',action='store_true',help='refuse candidate code while the original or revised memory body is active')
  p.add_argument('--guest-memory-mib',type=int,default=2048,help='guest RAM, recorded in the actual QEMU command')
@@ -49,7 +50,7 @@ def main():
   for key,guest_name in [('object','faulty.o'),('fields','faulty.tsv')]:files[guest_name]=Path(fault[key]).resolve();fault[key]='/'+guest_name
   path=w/'faulty.json';path.write_text(json.dumps(fault));files['faulty.json']=path
  sdk=a.sdk.resolve();inc=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
- defines=['-DRT_ENTRY_CAPACITY=256','-DRT_INDEPENDENT_OBJECTS']
+ defines=['-DRT_ENTRY_CAPACITY='+str(max(256,len(rows))),'-DRT_INDEPENDENT_OBJECTS']
  def build(name,args):
   proc=subprocess.run(list(map(str,args)),capture_output=True);packed(o/(name+'-build.log.gz'),json.dumps({'argv':list(map(str,args)),'rc':proc.returncode}).encode()+b'\n'+proc.stdout+proc.stderr)
   if proc.returncode:raise RuntimeError(proc.stderr.decode(errors='replace')[-2500:])
@@ -61,6 +62,8 @@ def main():
  build('bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'bench.c','-o',w/'bench'])
  if a.memory_workload:
   build('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/('overhead/memory_states_workload.c'if a.memory_state_spans else'usefulness/memory_mappings.c'),'-o',w/'extra-bench']);files['extra-bench']=w/'extra-bench'
+ if a.threaded_memory_workload:
+  build('thread-bench',['gcc','-static','-O2','-pthread','-Wall','-Wextra',HERE/'usefulness/memory_threads.c','-o',w/'thread-bench']);files['thread-bench']=w/'thread-bench'
  if a.resource_workload:
   build('resource-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_resources.c','-o',w/'resource-bench']);files['resource-bench']=w/'resource-bench'
  if a.lifecycle_workload:
