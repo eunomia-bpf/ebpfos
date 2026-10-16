@@ -810,3 +810,12 @@ source nor its cached-layout change. Rebuild successfully and rerun all23
 controls before the all-unit shape scan and eight KVM loads. Only that final
 sequence supports the new body witness; no timing or source execution is
 claimed. [Analysis](../../experiments/proto/sched-structure-word-checks/analysis.md).
+
+RT's [BusyBox arrival/readback](../../experiments/rt-live/input-arrival-analysis.md)
+captures a completed WK source feed while its publication field is still empty.
+After WK5b41ac32a is pushed, the captured sole gain and exact retained IR hash
+match the committed rows. Original empty metadata and corrected report pin
+both remain; no guest input, result or execution credit changes. An empty git
+path-log result is an unresolved report reference, not a compiler or runtime
+identity. This is distinct from the actual pointer-trust refusal at14 verifier
+instructions, which remains unchanged in all four copied loads.

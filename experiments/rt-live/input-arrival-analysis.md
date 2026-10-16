@@ -88,3 +88,19 @@ logs/code remain. Reusable capacity282 controller/manager live under
 `.build/rt-whole-scheduler-20261016-01/arrivals/input-arrival/`. Retire finished
 scratch after analysis/extract push and complete before-deletion inventory;
 two RT build roots remain.
+
+The initial WK publication field in raw source-revision metadata was empty
+when the completed source feed was captured. After WK5b41ac32a was pushed,
+readback matches the exact retained gain row and i8042_command IR SHA256
+4f02fb33c37214cedfad7216d16c10e3cadd5f19f1805bd95d4bd2fe4c0064e1
+to that committed source table. Original metadata remains under
+source-revision-before-WK-publication.json.gz and the corrected record names
+the actual report commit. No input or guest/result changes and no extra
+execution credit. [Readback](input-arrival-data/handoff-readback.csv).
+
+After feature `5948cbc1a` and extracts were pushed, removed the finished
+input-arrival scratch:1,996 files/396,941,465 logical bytes.
+The complete per-file inventory preceded deletion. All281 canonical triples,
+actual image, promoted tools, source/negative-input archive, full current KVM and
+failed-body/native code diagnostics remain. Two RT build roots remain.
+[Retirement](input-arrival-data/retirement.csv).
