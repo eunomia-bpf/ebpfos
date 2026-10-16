@@ -115,3 +115,7 @@ no verifier extension. Further progress toward the few-nanosecond target needs
 register-pressure work and real typed-input proofs for the protected reads;
 blindly dropping their checks, freezing CPU selection across migration or
 inventing a private multiply-high JIT instruction would not be a valid shortcut.
+
+Finished raw files were retired after the analysis and CSVs were pushed,
+with zero readers; [retirement record](cleanup.md). Retained RT inputs remain
+in place and owned `.build` trees remain0.

@@ -35,3 +35,6 @@ pending a coherent256-cap replay. This is prototype code, outside the product.
 [instruction ledger](instructions.csv), [all machine edits](machine-edits.csv),
 [reproduction](reproduce.md).
 Raw: `results/proto-sched-wide-product-carries-20261016-01/`.
+
+Finished raw output was retired after push and zero readers;
+[retirement record](cleanup.md). Owned `.build` trees remain0.
