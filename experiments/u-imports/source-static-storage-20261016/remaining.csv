@@ -1,0 +1,7 @@
+symbol,reason
+sched_core_sysctls,Native ELF object is zero bytes; no positive-size storage extent or VAR has been proved.
+sched_fair_sysctls,Native ELF object is zero bytes; no positive-size storage extent or VAR has been proved.
+__sched_clock_stable_early,Native encoded allocation is one byte; source logical int is not a physical storage proof.
+task_index_to_char.state_char.7835,Function-static source scope is task_index_to_char; native DIE copies lost that lexical scope. The file-static rule refuses it.
+initialized,Native encoded allocation is one byte; source logical int is not a physical storage proof.
+__ebpfos_captured_runtime_ptr_USER_PTR_MAX,Runtime scalar capture still lacks its value/immutability contract.

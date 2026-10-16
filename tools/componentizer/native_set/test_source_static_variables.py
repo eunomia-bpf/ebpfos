@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Renamed file-static reads bind only to the same native C declaration."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+import re
+import subprocess
+
+SOURCE='''typedef unsigned long word;
+struct flag {word mask;const char *name;};
+static const struct flag flags[3]={{1,"A"},{2,"B"},{4,"C"}};
+static const char states[4]="ABC";
+static word numbers[3]={11,13,17};
+static word matrix[2][2]={{19,23},{29,31}};
+static struct flag record={37,"D"};
+static word scalar=41;
+word observe(word i){return flags[i%3].mask+(unsigned char)flags[i%3].name[0]+states[i%3]+numbers[i%3]+matrix[i%2][i%2]+record.mask+scalar;}
+int main(void){return observe(1);}
+'''
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for key in ['encoder','before','after','out']:parser.add_argument('--'+key,type=Path,required=True)
+    args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);commands=[];rows=[]
+    def run(label,argv,allow=False):
+        argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True)
+        commands.append(dict(label=label,argv=argv,rc=result.returncode))
+        (args.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        (args.out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
+        if not allow:result.check_returncode()
+        return result
+    root=Path(__file__).resolve().parents[3];generator=args.out/'generator'
+    run('generator',['clang++-18','-std=c++17','-I'+str(root/'kernel/tools/lib'),'-I'+str(root/'kernel/tools/include'),
+        Path(__file__).with_name('test_direct_storage.cpp'),'-l:libbpf.so.1','-lelf','-lz','-o',generator])
+    names={'flags','states','numbers','matrix','record','scalar'}
+    for case in ['poc','unrelated-spelling','existing','checksum','line','name','local-scope','writer','escape','duplicate-source','extent','type']:
+        folder=args.out/case;folder.mkdir(exist_ok=True);source=SOURCE
+        if case=='writer':source+='void change(void){scalar=0;}\n'
+        if case=='escape':source+='void sink(word *p){asm volatile(""::"r"(p):"memory");} void escape(void){sink(numbers);}\n'
+        if case=='local-scope':source=source.replace('static word scalar=41;','').replace('word observe(word i){','word observe(word i){static word scalar=41;')
+        file=folder/'source.c';file.write_text(source)
+        run(case+'-native',['clang-18','-g','-gdwarf-5','-O0','-no-pie',file,'-o',folder/'native'])
+        run(case+'-vocabulary',[generator,folder/'native','poc',folder/'vocabulary.btf'])
+        run(case+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'vocabulary.btf'),folder/'native',folder/'image'])
+        run(case+'-encoder',[args.encoder.resolve(),folder/'image',folder/'vocabulary.btf',folder/'native.btf'])
+        run(case+'-native-types',['llvm-objcopy-18','--update-section=.BTF='+str(folder/'native.btf'),folder/'image',folder/'typed-image'])
+        run(case+'-source',['clang-18','-target','bpf','-g','-O0','-S','-emit-llvm',file,'-o',folder/'source.ll'])
+        text=(folder/'source.ll').read_text();spelling={}
+        for index,name in enumerate(sorted(names)):
+            actual='observe.scalar'if case=='local-scope'and name=='scalar'else name
+            renamed=actual if case=='existing'else 'compiler_'+str(index)if case=='unrelated-spelling'else actual+'.source.314'
+            spelling[actual]=renamed;text=re.sub(r'@'+re.escape(actual)+r'(?=[^a-zA-Z0-9_.$]|$)','@'+renamed,text)
+        if case=='checksum':text=re.sub(r'checksum: "[0-9a-f]{32}"','checksum: "'+('c'*32)+'"',text)
+        if case=='line':text=re.sub(r'(!DIGlobalVariable\([^\n]*line: )(\d+)',lambda m:m[1]+str(int(m[2])+1),text)
+        if case=='name':text=text.replace('!DIGlobalVariable(name: "scalar",','!DIGlobalVariable(name: "other",')
+        if case=='extent':text,count=re.subn(r'(@scalar.source.314 = internal global )i64',r'\1i32',text);assert count==1
+        if case=='type':
+            text,count=re.subn(r'(!DIGlobalVariable\(name: "scalar",[^\n]*type: )!\d+',r'\1!999999',text);assert count==1
+            text+='\n!999999 = !DIBasicType(name: "long", size: 64, encoding: DW_ATE_signed)\n'
+        if case=='duplicate-source':
+            line=next(line for line in text.splitlines()if line.startswith('@scalar.source.314 ='))
+            start=re.search(r'^@',text,re.M).start()
+            text=text[:start]+line.replace('@scalar.source.314','@another_source_allocation',1)+'\n'+text[start:]
+        (folder/'input.ll').write_text(text)
+        expected=names if case in ['poc','unrelated-spelling','existing']else set()if case in ['checksum','line']else names-{'numbers'}if case=='escape'else names-{'scalar'}
+        for arm,tool in [('before',args.before),('after',args.after)]:
+            output=folder/(arm+'.bc');result=run(case+'-'+arm,[tool.resolve(),folder/'input.ll',folder/'typed-image',output])
+            bindings=json.loads(result.stdout);bound={row['symbol']for row in bindings if row['status']=='typed kernel symbol'}
+            wanted=names if case=='existing'else expected if arm=='after'else set()
+            assert bound==wanted,(case,arm,bound,wanted,bindings)
+            run(case+'-'+arm+'-text',['llvm-dis-18',output,'-o',folder/(arm+'.ll')])
+            restored=(folder/(arm+'.ll')).read_text()
+            for native,old in spelling.items():
+                if native in bound:restored=re.sub(r'@'+re.escape(native)+r'(?=[^a-zA-Z0-9_.$]|$)','@'+old,restored)
+            (folder/(arm+'-projected.ll')).write_text(restored)
+            run(case+'-'+arm+'-functions',['llvm-diff-18',folder/'input.ll',folder/(arm+'-projected.ll'),'observe','main'])
+            strict=folder/(arm+'-strict.bc');result=run(case+'-'+arm+'-strict',[tool.resolve(),folder/'input.ll',folder/'typed-image',strict,'--require-bound'],True)
+            assert (result.returncode==0)==(wanted==names),(case,arm,result.returncode)
+            if result.returncode:assert result.returncode==6 and not strict.exists()
+            repeat=folder/(arm+'-repeat.bc');run(case+'-'+arm+'-repeat',[tool.resolve(),output,folder/'typed-image',repeat])
+            run(case+'-'+arm+'-idempotent',['llvm-diff-18',output,repeat])
+            rows.append(dict(case=case,arm=arm,bound=len(bound),source_functions_preserved=2,strict_rc=result.returncode,executed=False))
+    (args.out/'checks.json').write_text(json.dumps(rows,indent=2)+'\n')
+    print(json.dumps(rows))
+
+
+if __name__=='__main__':main()

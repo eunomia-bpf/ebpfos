@@ -1,0 +1,9 @@
+measure,before,after,scope
+original functions retained,827,827,all kernel/sched originals
+lowered definitions retained,860,860,complete source module
+live unbound allocations,7,6,strict native storage audit
+typed symbol binding rows,410,411,all declared globals in diagnostic audit; includes non-live declarations
+new bindings,0,1,file-static declaration identity
+lost bindings,0,0,every other diagnostic binding row equal
+new complete module admissions,0,0,host storage audit; no new KVM load
+paired host controls,12,12,12 cases with both arms

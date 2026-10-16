@@ -1,0 +1,9 @@
+arm,checksum,file,line,name,scope,symbol,offset
+source,b4a59d4cdd838e066a598756c90d8f5b,kernel-src/include/linux/sched.h,1699,state_char,task_index_to_char,task_index_to_char.state_char.7835,
+source,b4a59d4cdd838e066a598756c90d8f5b,kernel-src/include/linux/sched.h,1699,state_char,task_index_to_char,task_index_to_char.state_char.7835,
+source,b4a59d4cdd838e066a598756c90d8f5b,kernel-src/include/linux/sched.h,1699,state_char,task_index_to_char,task_index_to_char.state_char.7835,
+source,373fcec63387a2e93b5068eca5c38df7,kernel-src/drivers/cpuidle/cpuidle.c,40,off,,off.24409,
+native,b4a59d4cdd838e066a598756c90d8f5b,sched.h,1699,state_char,,,7206710
+native,b4a59d4cdd838e066a598756c90d8f5b,sched.h,1699,state_char,,,7680065
+native,b4a59d4cdd838e066a598756c90d8f5b,sched.h,1699,state_char,,,11011835
+native,373fcec63387a2e93b5068eca5c38df7,cpuidle.c,40,off,,,35156975

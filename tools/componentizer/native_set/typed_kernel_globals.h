@@ -5,6 +5,7 @@
 #include "global_storage_views.h"
 #include "read_globals.h"
 #include "static_data_identity.h"
+#include "source_static_variables.h"
 #include "kernel_percpu_storage.h"
 #include "kernel_symbol_addresses.h"
 #include "kernel_linker_arrays.h"
@@ -221,6 +222,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         afterInit.insert(types.image.type(btf_var_secinfos(section)[i].type));
   }
   StaticDataIdentities locals(imagePath);
+  SourceStaticVariables sourceStatics(imagePath,locals);
   json::Array rows;
   if(linkerArrays)rows.push_back(json::Object{{"status","bounded native linker arrays"},{"loops",linkerArrays}});
   for(auto &row:importKernelSymbolAddresses(module,types.image,imagePath,
@@ -258,7 +260,12 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       }
     }
     unsigned id=0,value=0,storage=0;
+    std::string sourceSymbol=global.getName().str();bool renamed=false;
     auto ids=types.image.find(BTF_KIND_VAR,symbol);
+    if(ids.empty() && !capture && refusal.empty())
+      if(auto native=sourceStatics.find(global);native && !module.getNamedValue(*native)) {
+        symbol=*native;ids=types.image.find(BTF_KIND_VAR,symbol);renamed=!ids.empty();
+      }
     if(!refusal.empty()) {}
     else if(global.getAddressSpace() || global.isThreadLocal())refusal="non-kernel address space";
     else if(ids.size()!=1)refusal="missing or ambiguous image VAR";
@@ -329,7 +336,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     // The running kernel owns initialization and storage. This is a reference
     // to that original symbol, never a private initializer or map allocation.
     bound->setInitializer(nullptr);bound->setLinkage(GlobalValue::ExternalLinkage);
-    if(capture)bound->setName(symbol);
+    if(capture || renamed)bound->setName(symbol);
     bound->setSection(".ksyms");bound->setDSOLocal(false);
     bound->setVisibility(GlobalValue::DefaultVisibility);
     bound->setComdat(nullptr);bound->setUnnamedAddr(GlobalValue::UnnamedAddr::None);
@@ -337,6 +344,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     boundGlobals.insert(bound);
     rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
+    if(renamed)rows.back().getAsObject()->insert({"source_symbol",sourceSymbol});
   }
   debug.finalize();
   if(!removed.empty())if(auto *units=module.getNamedMetadata("llvm.dbg.cu")) {

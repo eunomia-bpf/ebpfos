@@ -1,0 +1,8 @@
+source_symbol,before,after,native_symbol,var,storage,value,affected_original
+sched_core_sysctls,missing or ambiguous image VAR,missing or ambiguous image VAR,sched_core_sysctls,,,,
+sched_fair_sysctls,missing or ambiguous image VAR,missing or ambiguous image VAR,sched_fair_sysctls,,,,
+__sched_clock_stable_early,missing or ambiguous image VAR,missing or ambiguous image VAR,__sched_clock_stable_early,,,,
+task_index_to_char.state_char.7835,missing or ambiguous image VAR,missing or ambiguous image VAR,task_index_to_char.state_char.7835,,,,
+off.24409,missing or ambiguous image VAR,typed kernel symbol,off.24588,73889,74125,56699,do_idle
+initialized,missing or ambiguous image VAR,missing or ambiguous image VAR,initialized,,,,
+__ebpfos_captured_runtime_ptr_USER_PTR_MAX,unproved runtime capture,unproved runtime capture,__ebpfos_captured_runtime_ptr_USER_PTR_MAX,,,,

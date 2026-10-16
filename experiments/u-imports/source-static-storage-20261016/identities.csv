@@ -1,0 +1,10 @@
+path,bytes,sha256,role
+.build/rt-whole-scheduler-20261016-01/scope2/module3/assembly.bc,8248068,00137191e1a0b42891eba6dffbcd8f1b6a6a3ab580cfeb9eb8fad8f81f544c52,borrowed unchanged input
+.build/rt-whole-scheduler-20261016-01/direct-image/vmlinux,71577976,0cbe9a6d7ac1cf988d181537b8daccdd5a6993517b8d96a65d96acc810457fa3,borrowed unchanged input
+.build/rt-whole-scheduler-20261016-01/direct-storage,2061656,592a50449619ec8771ae04a29e6c5552866b959ae0f34806a0d119790ad68e7b,borrowed unchanged input
+.build/u-sched-regressions-20261016/source-static-before,561016,4899e2527bf88ce5f74359d2020e6cda1a7d5c4f6268f7520cc71335430266b7,owned diagnostic or compiler
+.build/u-sched-regressions-20261016/source-static-bind,583168,03b3f617dc6872bcfdf8af7c9143ab4d59bb6b67a26d6a19f2783e9c3f8afb8a,owned diagnostic or compiler
+.build/u-sched-regressions-20261016/source-static-globals.so,687992,d954fcbfd901f384e1881a37047344ec5ae965475b14de4bb8ec82558cc38789,owned diagnostic or compiler
+.build/u-sched-regressions-20261016/whole-before.bc,7895140,14e41cc5aaea42851316caf92348a6a1052297d00c5cf4bb7cdf13742904a7ed,owned diagnostic or compiler
+.build/u-sched-regressions-20261016/whole-after.bc,7895240,4983afa8bf68b758efb9ea743dd594b07a5c9847a9496919ce264b667a9d5632,owned diagnostic or compiler
+.build/u-sched-regressions-20261016/whole-projected.bc,7895768,cced9e033f12c1b78edaa8e91fb535c5655cec2c1aeac8500d8f71dc23805d60,owned diagnostic or compiler
