@@ -1,0 +1,151 @@
+member,line_in_preview,record,key,value
+pp-rt-combined-20261016-02/worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/pp-process-versions/process_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/worker""], ""rc"": 0}"
+pp-rt-combined-20261016-02/worker-build.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/default-before-code.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", ""syscall=/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-before.code"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-before.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/default-before-code.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/default-before-code.log.gz,1,field,syscall,"/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-before.code"","
+pp-rt-combined-20261016-02/combined-manager-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/view-manager.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/combined-manager-bytecode.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/default-compatibility.json.gz,0,json,bytes,1104
+pp-rt-combined-20261016-02/default-compatibility.json.gz,0,json,instructions,138
+pp-rt-combined-20261016-02/default-compatibility.json.gz,0,json,unchanged,true
+pp-rt-combined-20261016-02/default-compatibility.json.gz,0,json,scope,existing manage program; RT_PROCESS_VIEWS disabled
+pp-rt-combined-20261016-02/rt-control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-std=c++17"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""/workspaces/repository/experiments/pp-process-versions/rt_control.cpp"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/process_control.cpp.o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/shared_control.cpp.o"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/rt-control""], ""rc"": 0}"
+pp-rt-combined-20261016-02/rt-control-build.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/rt-control-build.log.gz,1,field,std,"c++17"","
+pp-rt-combined-20261016-02/process_control.cpp-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_VERIFIED_MANAGER"", ""-Dmain=pp_process_control_main"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/process_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/process_control.cpp.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/process_control.cpp-build.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/process_control.cpp-build.log.gz,1,field,std,"c++17"","
+pp-rt-combined-20261016-02/process_control.cpp-build.log.gz,1,field,Dmain,"pp_process_control_main"","
+pp-rt-combined-20261016-02/combined-manager-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-DRT_PROCESS_VIEWS"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/rt-live/function_entries.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/view-manager.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/combined-manager-build.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/combined-manager-build.log.gz,1,field,mcpu,"v3"","
+pp-rt-combined-20261016-02/default-after-code.log.gz,1,observation,text,"{""argv"": [""llvm-objcopy-18"", ""--dump-section"", ""syscall=/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-after.code"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-after.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/default-after-code.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/default-after-code.log.gz,1,field,syscall,"/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-after.code"","
+pp-rt-combined-20261016-02/shared-worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/pp-process-versions/shared_worker.c"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/shared-worker""], ""rc"": 0}"
+pp-rt-combined-20261016-02/shared-worker-build.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/shared_control.cpp-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-std=c++17"", ""-DPP_VERIFIED_MANAGER"", ""-Dmain=pp_shared_control_main"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/pp-process-versions/shared_control.cpp"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/shared_control.cpp.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/shared_control.cpp-build.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/shared_control.cpp-build.log.gz,1,field,std,"c++17"","
+pp-rt-combined-20261016-02/shared_control.cpp-build.log.gz,1,field,Dmain,"pp_shared_control_main"","
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,50,repeated_observation,occurrences,2
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,50,repeated_observation,last_source_line,54
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,1,observation,text,"{""argv"": [""git"", ""show"", ""HEAD:experiments/rt-live/function_entries.bpf.c""], ""rc"": 0}"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,22,observation,text,"int result=-22,state=-1,recovery=0;"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,22,field,result,"-22,state=-1,recovery=0;"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,26,observation,text,if(resident>=0)result=-16;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,26,field,result,-16;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,29,observation,text,"result=bpf_ebpfos_function_entries_open_many(r->entries,count*sizeof(r->entries[0]));"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,29,field,result,"bpf_ebpfos_function_entries_open_many(r->entries,count*sizeof(r->entries[0]));"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,31,observation,text,"result=bpf_ebpfos_function_entries_open(r->first,r->second,r->entries,count*sizeof(r->entries[0]));"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,31,field,result,"bpf_ebpfos_function_entries_open(r->first,r->second,r->entries,count*sizeof(r->entries[0]));"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,33,observation,text,if(result>=0){resident=result;result=0;}
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,33,field,resident,result;result=0;}
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,35,observation,text,}else if(resident<0)result=-9;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,35,field,result,-9;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,39,observation,text,"result=bpf_ebpfos_function_entries_switch(resident,from,to);"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,39,field,result,"bpf_ebpfos_function_entries_switch(resident,from,to);"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,40,observation,text,if(result && state>=0){
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,46,observation,text,"result=bpf_probe_read_kernel(&r->probe_first,16,(const void *)r->probe_address);"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,46,field,result,"bpf_probe_read_kernel(&r->probe_first,16,(const"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,47,observation,text,r->probe_result=result;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,47,field,probe_result,result;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,50,observation,text,"result=state<0?state:bpf_ebpfos_function_entries_switch(resident,state,0);"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,50,field,result,"state<0?state:bpf_ebpfos_function_entries_switch(resident,state,0);"
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,51,observation,text,}else if(r->operation==2)result=0;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,51,field,operation,=2)result=0;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,55,observation,text,if(!result){result=bpf_sys_close(resident);if(!result)resident=-1;}
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,55,field,result,bpf_sys_close(resident);if(!result)resident=-1;}
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,57,observation,text,r->result=result;r->recovery=recovery;r->descriptor=resident;
+pp-rt-combined-20261016-02/previous-function_entries.bpf.c.log.gz,57,field,result,result;r->recovery=recovery;r->descriptor=resident;
+pp-rt-combined-20261016-02/default-before.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/previous/function_entries.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-before.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/default-before.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/default-before.log.gz,1,field,mcpu,"v3"","
+pp-rt-combined-20261016-02/context.json.gz,0,json,image,/workspaces/repository/.build/pp-rt-views-20261016/image/arch/x86/boot/bzImage
+pp-rt-combined-20261016-02/context.json.gz,0,json,image_sha256,78094942ae1001979a7c1f812ddac9628be562e3cd45291e496ee368f0844b5c
+pp-rt-combined-20261016-02/context.json.gz,0,json,parent,964d4f142d40e77f03ab69c80bdaa39864fdc542
+pp-rt-combined-20261016-02/context.json.gz,0,json,scope,combined RT entry manager and per-process memory views; retained native pair API; no whole-image batch
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv.length,16
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[0],qemu-system-x86_64
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[1],-enable-kvm
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[2],-cpu
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[3],host
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[4],-smp
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[5],4
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[6],-m
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[7],2048
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[8],-kernel
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[9],/workspaces/repository/.build/pp-rt-views-20261016/image/arch/x86/boot/bzImage
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[10],-initrd
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[11],/workspaces/repository/.build/pp-rt-views-20261016/runtime/guests/pp-rt-combined-20261016-02/native-guest/initramfs.gz
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[12],-append
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[14],-nographic
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,argv[15],-no-reboot
+pp-rt-combined-20261016-02/native-command.json.gz,0,json,image_sha256,78094942ae1001979a7c1f812ddac9628be562e3cd45291e496ee368f0844b5c
+pp-rt-combined-20261016-02/native-serial.log.gz,9,observation,text,RT_COMPONENT_RESULTS_BEGIN
+pp-rt-combined-20261016-02/native-serial.log.gz,244,observation,text,RT_COMPONENT_RESULTS_END
+pp-rt-combined-20261016-02/default-after.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-target"", ""bpf"", ""-mcpu=v3"", ""-g"", ""-O2"", ""-I"", ""/workspaces/repository/kernel/include/uapi"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""-I"", ""/usr/include/x86_64-linux-gnu"", ""-c"", ""/workspaces/repository/experiments/rt-live/function_entries.bpf.c"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/runtime/default-after.o""], ""rc"": 0}"
+pp-rt-combined-20261016-02/default-after.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/default-after.log.gz,1,field,mcpu,"v3"","
+pp-rt-combined-20261016-02/failure.log.gz,5,observation,text,RuntimeError: native rt-control rc=b'14'
+pp-rt-combined-20261016-02/failure.log.gz,5,field,rc,b'14'
+pp-rt-combined-20261016-02/previous-function_entries.h.log.gz,1,observation,text,"{""argv"": [""git"", ""show"", ""HEAD:experiments/rt-live/function_entries.h""], ""rc"": 0}"
+pp-rt-combined-20261016-02/previous-function_entries.h.log.gz,1,json_log_field,rc,0
+pp-rt-combined-20261016-02/previous-function_entries.h.log.gz,19,observation,text,"__s32 result, state, descriptor, recovery;"
+pp-rt-combined-20261016-02/previous-function_entries.h.log.gz,21,observation,text,__s32 probe_result;
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,rows,1
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns.length,6
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns[0],phase
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns[1],result
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns[2],state
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns[3],descriptor
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns[4],target
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,columns[5],checked
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,malformed_rows,0
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,header_recognized,true
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,preface.length,0
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,schema_known,true
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,schema_source,named header
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,counts.result.-22,1
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,outcomes.length,0
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows.length,1
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0].length,6
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0][0],ordinary-vvar-before
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0][1],-22
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0][2],0
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0][3],0
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0][4],0
+pp-rt-combined-20261016-02/native/rt-integration.csv.gz,0,json,small_rows[0][5],1
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,rows,0
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,columns.length,0
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,malformed_rows,0
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,header_recognized,false
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,preface.length,0
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,schema_known,true
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,schema_source,empty table
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,outcomes.length,0
+pp-rt-combined-20261016-02/native/cases.csv.gz,0,json,small_rows.length,0
+pp-rt-combined-20261016-02/native/kernel.log.gz,1,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Mon Oct 12 21:05:48 UTC 2026"
+pp-rt-combined-20261016-02/native/kernel.log.gz,156,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+pp-rt-combined-20261016-02/native/kernel.log.gz,158,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,rows,2049
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns.length,6
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns[0],column_1
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns[1],column_2
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns[2],column_3
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns[3],column_4
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns[4],column_5
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,columns[5],column_6
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,malformed_rows,0
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,header_recognized,false
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,preface.length,0
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,schema_known,false
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,schema_source,unknown
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,outcomes.length,0
+pp-rt-combined-20261016-02/native/costs.csv.gz,0,json,small_rows.length,0
+pp-rt-combined-20261016-02:artifact-counts,0,json,regular_files,56
+pp-rt-combined-20261016-02:artifact-counts,0,json,member_bytes,3365966
+pp-rt-combined-20261016-02:artifact-counts,0,json,extensions..gz,56

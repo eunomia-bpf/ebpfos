@@ -1,0 +1,40 @@
+member,line_in_preview,record,key,value
+pp-rt-image-20261016-01/failure.log.gz,8,observation,text,"RuntimeError: function_entries-build: lock, __acquires(&_T->alloc_lock), __releases(&(*(struct task_struct **)_T)->alloc_lock))"
+pp-rt-image-20261016-01/failure.log.gz,32,observation,text,/workspaces/repository/.build/pp-rt-views-20261016/native/function_entries.c:155:63: error: use of undeclared identifier 'BPF_TRACE_REPLACE'; did you mean 'BPF_TRAMP_REPLACE'?
+pp-rt-image-20261016-01/failure.log.gz,39,observation,text,43 warnings and 1 error generated.
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""-nostdinc"", ""-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include"", ""-I./arch/x86/include/generated"", ""-I/var/tmp/sc-native-inline-cr4-20261012/source/include"", ""-I./include"", ""-I/var/tmp/sc-native-inline-cr4-20261012/source/arch/x86/include/uapi"", ""-I./arch/x86/include/generated/uapi"", ""-I/var/tmp/sc-native-inline-cr4-20261012/source/include/uapi"", ""-I./include/generated/uapi"", ""-include"", ""/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/compiler-version.h"", ""-include"", ""/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/kconfig.h"", ""-include"", ""/var/tmp/sc-native-inline-cr4-20261012/source/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""--target=x86_64-linux-gnu"", ""-fintegrated-as"", ""-Werror=unknown-warning-option"", ""-Werror=ignored-optimization-argument"", ""-Werror=option-ignored"", ""-Werror=unused-command-line-argument"", ""-fmacro-prefix-map=/var/tmp/sc-native-inline-cr4-20261012/source/="", ""-fshort-wchar"", ""-funsigned-char"", ""-fno-common"", ""-fno-PIE"", ""-fno-strict-aliasing"", ""-std=gnu11"", ""-fms-extensions"", ""-Wno-gnu"", ""-Wno-microsoft-anon-tag"", ""-mno-sse"", ""-mno-mmx"", ""-mno-sse2"", ""-mno-3dnow"", ""-mno-avx"", ""-mno-sse4a"", ""-fcf-protection=branch"", ""-fno-jump-tables"", ""-m64"", ""-falign-loops=1"", ""-mno-80387"", ""-mno-fp-ret-in-387"", ""-mstack-alignment=8"", ""-mskip-rax-setup"", ""-march=x86-64"", ""-mtune=generic"", ""-mno-red-zone"", ""-mcmodel=kernel"", ""-Wno-sign-compare"", ""-fno-asynchronous-unwind-tables"", ""-fno-delete-null-pointer-checks"", ""-Os"", ""-fno-stack-protector"", ""-ftrivial-auto-var-init=zero"", ""-fno-stack-clash-protection"", ""-pg"", ""-mfentry"", ""-DCC_USING_NOP_MCOUNT"", ""-DCC_USING_FENTRY"", ""-fno-lto"", ""-flto"", ""-fvisibility=hidden"", ""-falign-functions=16"", ""-fstrict-flex-arrays=3"", ""-fno-strict-overflow"", ""-fno-stack-check"", ""-fno-builtin-wcslen"", ""-Wall"", ""-Wextra"", ""-Wundef"", ""-Werror=implicit-function-declaration"", ""-Werror=implicit-int"", ""-Werror=return-type"", ""-Werror=strict-prototypes"", ""-Wno-format-security"", ""-Wno-trigraphs"", ""-Wno-frame-address"", ""-Wno-address-of-packed-member"", ""-Wmissing-declarations"", ""-Wmissing-prototypes"", ""-Wframe-larger-than=1280"", ""-Wno-format-overflow-non-kprintf"", ""-Wno-format-truncation-non-kprintf"", ""-Wno-type-limits"", ""-Wno-pointer-sign"", ""-Wcast-function-type"", ""-Wimplicit-fallthrough"", ""-Werror=date-time"", ""-Werror=incompatible-pointer-types"", ""-Wenum-conversion"", ""-Wunused"", ""-Wno-unused-but-set-variable"", ""-Wno-unused-const-variable"", ""-Wno-format-overflow"", ""-Wno-override-init"", ""-Wno-pointer-to-enum-cast"", ""-Wno-tautological-constant-out-of-range-compare"", ""-Wno-unaligned-access"", ""-Wno-enum-compare-conditional"", ""-Wno-missing-field-initializers"", ""-Wno-shift-negative-value"", ""-Wno-enum-enum-conversion"", ""-Wno-sign-compare"", ""-Wno-unused-parameter"", ""-g"", ""-I/var/tmp/sc-native-inline-cr4-20261012/source/kernel/ebpfos"", ""-Ikernel/ebpfos"", ""-DKBUILD_MODFILE=\""kernel/ebpfos/function_entries\"""", ""-DKBUILD_BASENAME=\""function_entries\"""", ""-DKBUILD_MODNAME=\""function_entries\"""", ""-D__KBUILD_MODNAME=function_entries"", ""-c"", ""-o"", ""/workspaces/repository/.build/pp-rt-views-20261016/native/function_entries.o"", ""/workspaces/repository/.build/pp-rt-views-20261016/native/function_entries.c""], ""cwd"": ""/var/tmp/sc-native-inline-cr4-20261012/image"", ""rc"": 1}"
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,json_log_field,cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,json_log_field,rc,1
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,target,"x86_64-linux-gnu"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"unknown-warning-option"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"ignored-optimization-argument"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"option-ignored"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"unused-command-line-argument"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,fmacro-prefix-map,"/var/tmp/sc-native-inline-cr4-20261012/source/="","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,std,"gnu11"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,fcf-protection,"branch"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,falign-loops,"1"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,mstack-alignment,"8"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,march,"x86-64"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,mtune,"generic"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,mcmodel,"kernel"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,ftrivial-auto-var-init,"zero"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,fvisibility,"hidden"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,falign-functions,"16"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,fstrict-flex-arrays,"3"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"implicit-function-declaration"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"implicit-int"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"return-type"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"strict-prototypes"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Wframe-larger-than,"1280"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"date-time"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,Werror,"incompatible-pointer-types"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,DKBUILD_MODFILE,"\""kernel/ebpfos/function_entries\"""","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,DKBUILD_BASENAME,"\""function_entries\"""","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,DKBUILD_MODNAME,"\""function_entries\"""","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1,field,D__KBUILD_MODNAME,"function_entries"","
+pp-rt-image-20261016-01/function_entries-build.log.gz,1641,observation,text,/workspaces/repository/.build/pp-rt-views-20261016/native/function_entries.c:155:63: error: use of undeclared identifier 'BPF_TRACE_REPLACE'; did you mean 'BPF_TRAMP_REPLACE'?
+pp-rt-image-20261016-01/function_entries-build.log.gz,1648,observation,text,43 warnings and 1 error generated.
+pp-rt-image-20261016-01:artifact-counts,0,json,regular_files,10
+pp-rt-image-20261016-01:artifact-counts,0,json,member_bytes,19707
+pp-rt-image-20261016-01:artifact-counts,0,json,extensions..gz,10

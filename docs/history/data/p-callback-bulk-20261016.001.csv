@@ -1,0 +1,544 @@
+member,line_in_preview,record,key,value
+p-callback-bulk-20261016/commands.json.gz,0,json,.length,4
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].label,exports-final
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv.length,7
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[0],/tmp/p-callback-bulk-20261016/tools/export-callback-formals
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[1],/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/native.bc
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/image-corrected/vmlinux
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/scalar-loads/registration.def
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[4],/tmp/p-callback-bulk-20261016/final.requests
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[5],/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/native.bc
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].argv[6],/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/callback.def
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].rc,0
+p-callback-bulk-20261016/commands.json.gz,0,json,[0].cwd,null
+p-callback-bulk-20261016/commands.json.gz,0,json,[1].label,metadata
+p-callback-bulk-20261016/commands.json.gz,0,json,[1].argv.length,119
+p-callback-bulk-20261016/commands.json.gz,0,json,[1].rc,0
+p-callback-bulk-20261016/commands.json.gz,0,json,[1].cwd,/var/tmp/sc-native-inline-cr4-20261012/image
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].label,archive
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv.length,42
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[0],llvm-ar-18
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[1],cDPrST
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/vmlinux.a
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[3],/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/native.bc
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[4],/var/tmp/sc-native-inline-cr4-20261012/image/usr/initramfs_data.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[5],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/gdt_idt.pi.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[6],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/boot/startup/map_kernel.pi.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[7],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/entry.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[8],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/entry_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[9],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/vsyscall/vsyscall_emu_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[10],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/entry/thunk.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[11],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/realmode/rmpiggy.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[12],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/head_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[13],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/ibt_selftest.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[14],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/irqflags.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[15],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/acpi/madt_playdead.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[16],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/kernel/ftrace_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[17],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/net/bpf_timed_may_goto.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[18],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/blake2s-core.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[19],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-ssse3-asm.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[20],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-avx-asm.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[21],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-avx2-asm.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[22],/var/tmp/sc-native-inline-cr4-20261012/image/lib/crypto/x86/sha256-ni-asm.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[23],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/msr-reg.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[24],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/hweight.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[25],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/bhi.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[26],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/clear_page_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[27],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/cmpxchg16b_emu.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[28],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_mc_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[29],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_page_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[30],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_user_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[31],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/copy_user_uncached_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[32],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/csum-copy_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[33],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/getuser.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[34],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/memcpy_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[35],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/memmove_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[36],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/memset_64.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[37],/var/tmp/sc-native-inline-cr4-20261012/image/arch/x86/lib/putuser.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[38],/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/metadata/native_set.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[39],/workspaces/repository/.build/p-native-binding-bulk-20261014/cpu-instances/image-02/kernel/ebpfos/native_inline.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[40],/tmp/p-native-coherent-20261015/abi-frontier/integration/probe.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].argv[41],/tmp/p-native-coherent-20261015/abi-frontier/integration/prototype-source/types.o
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].rc,0
+p-callback-bulk-20261016/commands.json.gz,0,json,[2].cwd,null
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].label,archive-symbols
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].argv.length,3
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].argv[0],llvm-nm-18
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].argv[1],--defined-only
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].argv[2],/workspaces/repository/.build/p-native-binding-bulk-20261014/callback-bulk/vmlinux.a
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].rc,0
+p-callback-bulk-20261016/commands.json.gz,0,json,[3].cwd,null
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls.length,21
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[0].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[0].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[0].caller,__balance_push_cpu_stop
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[0].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[1].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[1].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[1].caller,__x64_sys_sched_setattr
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[1].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[2].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[2].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[2].caller,dl_rq_change_utilization
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[2].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[3].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[3].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[3].caller,dl_task_timer
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[3].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[4].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[4].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[4].caller,do_sched_setscheduler
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[4].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[5].callback,nmi_raise_cpu_backtrace
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[5].callee,nmi_trigger_cpumask_backtrace
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[5].caller,dump_cpu_task
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[5].index,2
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[6].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[6].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[6].caller,enqueue_task_dl
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[6].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[7].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[7].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[7].caller,inactive_task_timer
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[7].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[8].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[8].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[8].caller,migrate_task_rq_dl
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[8].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[9].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[9].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[9].caller,push_cpu_stop
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[9].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[10].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[10].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[10].caller,push_dl_task
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[10].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[11].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[11].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[11].caller,push_dl_task
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[11].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[12].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[12].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[12].caller,push_rt_task
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[12].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[13].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[13].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[13].caller,push_rt_task
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[13].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[14].callback,do_proc_int_conv_minmax
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[14].callee,do_proc_dointvec
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[14].caller,sched_rt_handler
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[14].index,5
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[15].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[15].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[15].caller,sched_setaffinity
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[15].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[16].callback,kvfree_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[16].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[16].caller,set_cpus_allowed_force
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[16].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[17].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[17].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[17].caller,switched_to_dl
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[17].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[18].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[18].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[18].caller,task_contending
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[18].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[19].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[19].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[19].caller,wake_q_add_safe
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[19].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[20].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[20].callee,call_rcu
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[20].caller,wake_up_q
+p-callback-bulk-20261016/sched-inventory.json,0,json,calls[20].index,1
+p-callback-bulk-20261016/sched-inventory.json,0,json,requests,4
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls.length,3
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[0].callback,min_vruntime_cb_rotate
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[0].callee,__rb_erase_color
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[0].caller,__dequeue_entity
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[0].index,2
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[1].callback,min_vruntime_cb_rotate
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[1].callee,__rb_insert_augmented
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[1].caller,__enqueue_entity
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[1].index,2
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[2].callback,migration_cpu_stop
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[2].callee,stop_one_cpu
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[2].caller,sched_exec
+p-callback-bulk-20261016/busybox-inventory.json,0,json,calls[2].index,1
+p-callback-bulk-20261016/busybox-inventory.json,0,json,requests,3
+p-callback-bulk-20261016/initcalls.json.gz,0,json,initcalls,281
+p-callback-bulk-20261016/initcalls.json.gz,0,json,refreshed.length,1
+p-callback-bulk-20261016/initcalls.json.gz,0,json,refreshed[0].previous,kmod_native_set__7774_90_ebpfos_native_init
+p-callback-bulk-20261016/initcalls.json.gz,0,json,refreshed[0].current,kmod_native_set__7780_90_ebpfos_native_init
+p-callback-bulk-20261016/initcalls.json.gz,0,json,console_initcalls,2
+p-callback-bulk-20261016/archive-symbols.log.gz,543,observation,text,---------------- d TRACE_SYSTEM_MR_MEMORY_FAILURE
+p-callback-bulk-20261016/archive-symbols.log.gz,567,observation,text,---------------- d TRACE_SYSTEM_THERMAL_TRIP_PASSIVE
+p-callback-bulk-20261016/archive-symbols.log.gz,584,observation,text,---------------- d TRACE_SYSTEM_XDP_PASS
+p-callback-bulk-20261016/archive-symbols.log.gz,672,observation,text,---------------- d TRACE_SYSTEM____GFP_NOFAIL_BIT
+p-callback-bulk-20261016/archive-symbols.log.gz,673,observation,text,---------------- d TRACE_SYSTEM____GFP_NOFAIL_BIT.11837
+p-callback-bulk-20261016/archive-symbols.log.gz,674,observation,text,---------------- d TRACE_SYSTEM____GFP_NOFAIL_BIT.12132
+p-callback-bulk-20261016/archive-symbols.log.gz,675,observation,text,---------------- d TRACE_SYSTEM____GFP_NOFAIL_BIT.12713
+p-callback-bulk-20261016/archive-symbols.log.gz,676,observation,text,---------------- d TRACE_SYSTEM____GFP_NOFAIL_BIT.12948
+p-callback-bulk-20261016/archive-symbols.log.gz,697,observation,text,---------------- d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT
+p-callback-bulk-20261016/archive-symbols.log.gz,698,observation,text,---------------- d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.11842
+p-callback-bulk-20261016/archive-symbols.log.gz,699,observation,text,---------------- d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12137
+p-callback-bulk-20261016/archive-symbols.log.gz,700,observation,text,---------------- d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12718
+p-callback-bulk-20261016/archive-symbols.log.gz,701,observation,text,---------------- d TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12953
+p-callback-bulk-20261016/archive-symbols.log.gz,1786,observation,text,---------------- D __SCK__tp_func_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,1905,observation,text,---------------- D __SCK__tp_func_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,1941,observation,text,---------------- D __SCK__tp_func_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,2076,observation,text,---------------- D __SCK__tp_func_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,2160,observation,text,---------------- T __SCT__tp_func_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,2279,observation,text,---------------- T __SCT__tp_func_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,2315,observation,text,---------------- T __SCT__tp_func_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,2450,observation,text,---------------- T __SCT__tp_func_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,2549,observation,text,---------------- d __TRACE_SYSTEM_MR_MEMORY_FAILURE
+p-callback-bulk-20261016/archive-symbols.log.gz,2573,observation,text,---------------- d __TRACE_SYSTEM_THERMAL_TRIP_PASSIVE
+p-callback-bulk-20261016/archive-symbols.log.gz,2590,observation,text,---------------- d __TRACE_SYSTEM_XDP_PASS
+p-callback-bulk-20261016/archive-symbols.log.gz,2678,observation,text,---------------- d __TRACE_SYSTEM____GFP_NOFAIL_BIT
+p-callback-bulk-20261016/archive-symbols.log.gz,2679,observation,text,---------------- d __TRACE_SYSTEM____GFP_NOFAIL_BIT.11870
+p-callback-bulk-20261016/archive-symbols.log.gz,2680,observation,text,---------------- d __TRACE_SYSTEM____GFP_NOFAIL_BIT.12165
+p-callback-bulk-20261016/archive-symbols.log.gz,2681,observation,text,---------------- d __TRACE_SYSTEM____GFP_NOFAIL_BIT.12746
+p-callback-bulk-20261016/archive-symbols.log.gz,2682,observation,text,---------------- d __TRACE_SYSTEM____GFP_NOFAIL_BIT.12981
+p-callback-bulk-20261016/archive-symbols.log.gz,2703,observation,text,---------------- d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT
+p-callback-bulk-20261016/archive-symbols.log.gz,2704,observation,text,---------------- d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.11875
+p-callback-bulk-20261016/archive-symbols.log.gz,2705,observation,text,---------------- d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12170
+p-callback-bulk-20261016/archive-symbols.log.gz,2706,observation,text,---------------- d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12751
+p-callback-bulk-20261016/archive-symbols.log.gz,2707,observation,text,---------------- d __TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT.12986
+p-callback-bulk-20261016/archive-symbols.log.gz,3742,observation,text,---------------- d __UNIQUE_ID_addressable_acpi_evaluation_failure_warn_201
+p-callback-bulk-20261016/archive-symbols.log.gz,3840,observation,text,---------------- d __UNIQUE_ID_addressable_acpi_passive_trip_temp_189
+p-callback-bulk-20261016/archive-symbols.log.gz,5144,observation,text,---------------- d __UNIQUE_ID_addressable_iget_failed_295
+p-callback-bulk-20261016/archive-symbols.log.gz,6250,observation,text,---------------- d __UNIQUE_ID_addressable_rcu_check_boost_fail_789
+p-callback-bulk-20261016/archive-symbols.log.gz,6903,observation,text,---------------- d __UNIQUE_ID_addressable_thermal_acpi_passive_trip_temp_193
+p-callback-bulk-20261016/archive-symbols.log.gz,8028,observation,text,---------------- t __bpf_trace_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,8118,observation,text,---------------- t __bpf_trace_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,8148,observation,text,---------------- t __bpf_trace_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,8220,observation,text,---------------- d __bpf_trace_tp_map_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,8339,observation,text,---------------- d __bpf_trace_tp_map_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,8375,observation,text,---------------- d __bpf_trace_tp_map_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,8509,observation,text,---------------- d __bpf_trace_tp_map_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,8685,observation,text,---------------- t __dev_probe_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,9121,observation,text,---------------- t __do_trace_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,9122,observation,text,---------------- d __do_trace_mm_vmscan_kswapd_reclaim_fail.__UNIQUE_ID_addressable___SCK__tp_func_mm_vmscan_kswapd_reclaim_fail_566
+p-callback-bulk-20261016/archive-symbols.log.gz,9123,observation,text,---------------- d __do_trace_mm_vmscan_kswapd_reclaim_fail.__trace_check_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,9206,observation,text,---------------- t __do_trace_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,9207,observation,text,---------------- d __do_trace_percpu_alloc_percpu_fail.__UNIQUE_ID_addressable___SCK__tp_func_percpu_alloc_percpu_fail_409
+p-callback-bulk-20261016/archive-symbols.log.gz,9208,observation,text,---------------- d __do_trace_percpu_alloc_percpu_fail.__trace_check_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,9597,observation,text,---------------- t __do_trace_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,9598,observation,text,---------------- d __do_trace_x86_fpu_xstate_check_failed.__UNIQUE_ID_addressable___SCK__tp_func_x86_fpu_xstate_check_failed_431
+p-callback-bulk-20261016/archive-symbols.log.gz,9599,observation,text,---------------- d __do_trace_x86_fpu_xstate_check_failed.__trace_check_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,12494,observation,text,---------------- T __ebpfos_native_result_current_time
+p-callback-bulk-20261016/archive-symbols.log.gz,12495,observation,text,---------------- T __ebpfos_native_result_inode_set_ctime_current
+p-callback-bulk-20261016/archive-symbols.log.gz,12496,observation,text,---------------- T __ebpfos_native_result_inode_set_ctime_to_ts
+p-callback-bulk-20261016/archive-symbols.log.gz,12607,observation,text,---------------- d __event_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,12736,observation,text,---------------- d __event_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,12769,observation,text,---------------- d __event_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,12894,observation,text,---------------- d __event_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,13616,observation,text,---------------- t __export_symbol_acpi_evaluation_failure_warn
+p-callback-bulk-20261016/archive-symbols.log.gz,13714,observation,text,---------------- t __export_symbol_acpi_passive_trip_temp
+p-callback-bulk-20261016/archive-symbols.log.gz,15018,observation,text,---------------- t __export_symbol_iget_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,16124,observation,text,---------------- t __export_symbol_rcu_check_boost_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,16777,observation,text,---------------- t __export_symbol_thermal_acpi_passive_trip_temp
+p-callback-bulk-20261016/archive-symbols.log.gz,18700,observation,text,---------------- T __probestub_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,18819,observation,text,---------------- T __probestub_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,18855,observation,text,---------------- T __probestub_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,18990,observation,text,---------------- T __probestub_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,19693,observation,text,---------------- d __tpstrtab_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,19812,observation,text,---------------- d __tpstrtab_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,19848,observation,text,---------------- d __tpstrtab_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,19983,observation,text,---------------- d __tpstrtab_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,20069,observation,text,---------------- T __traceiter_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,20188,observation,text,---------------- T __traceiter_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,20224,observation,text,---------------- T __traceiter_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,20359,observation,text,---------------- T __traceiter_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,20379,observation,text,---------------- D __tracepoint_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,20524,observation,text,---------------- D __tracepoint_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,20560,observation,text,---------------- D __tracepoint_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,20695,observation,text,---------------- D __tracepoint_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,21833,observation,text,---------------- T acpi_ds_delete_result_if_not_used
+p-callback-bulk-20261016/archive-symbols.log.gz,21866,observation,text,---------------- T acpi_ds_is_result_used
+p-callback-bulk-20261016/archive-symbols.log.gz,21886,observation,text,---------------- T acpi_ds_result_pop
+p-callback-bulk-20261016/archive-symbols.log.gz,21887,observation,text,---------------- T acpi_ds_result_push
+p-callback-bulk-20261016/archive-symbols.log.gz,22021,observation,text,---------------- T acpi_evaluation_failure_warn
+p-callback-bulk-20261016/archive-symbols.log.gz,22822,observation,text,---------------- T acpi_passive_trip_temp
+p-callback-bulk-20261016/archive-symbols.log.gz,23688,observation,text,---------------- t alps_passthrough_mode_v2
+p-callback-bulk-20261016/archive-symbols.log.gz,23689,observation,text,---------------- t alps_passthrough_mode_v3
+p-callback-bulk-20261016/archive-symbols.log.gz,25408,observation,text,---------------- W bpf_jit_bypass_spec_v1
+p-callback-bulk-20261016/archive-symbols.log.gz,25409,observation,text,---------------- W bpf_jit_bypass_spec_v4
+p-callback-bulk-20261016/archive-symbols.log.gz,25889,observation,text,---------------- t bpf_selem_unlink_nofail
+p-callback-bulk-20261016/archive-symbols.log.gz,27724,observation,text,---------------- T cpu_show_spec_store_bypass
+p-callback-bulk-20261016/archive-symbols.log.gz,28503,observation,text,---------------- d dev_attr_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,28618,observation,text,---------------- d dev_attr_spec_store_bypass
+p-callback-bulk-20261016/archive-symbols.log.gz,30750,observation,text,---------------- t error
+p-callback-bulk-20261016/archive-symbols.log.gz,30873,observation,text,---------------- d event_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,30892,observation,text,---------------- d event_class_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,31000,observation,text,---------------- d event_class_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,31024,observation,text,---------------- d event_class_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,31265,observation,text,---------------- d event_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,31300,observation,text,---------------- d event_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,31460,observation,text,---------------- d event_x86_fpu_xstate_check_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,33764,observation,text,---------------- d hw_failure_emergency_action
+p-callback-bulk-20261016/archive-symbols.log.gz,33765,observation,text,---------------- t hw_failure_emergency_action_func
+p-callback-bulk-20261016/archive-symbols.log.gz,33766,observation,text,---------------- d hw_failure_emergency_action_work
+p-callback-bulk-20261016/archive-symbols.log.gz,34003,observation,text,---------------- T iget_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,34493,observation,text,---------------- t input_pass_values
+p-callback-bulk-20261016/archive-symbols.log.gz,37936,observation,text,---------------- T panic
+p-callback-bulk-20261016/archive-symbols.log.gz,38184,observation,text,---------------- d pcpu_atomic_alloc_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,39256,observation,text,---------------- t perf_trace_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,39354,observation,text,---------------- t perf_trace_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,39378,observation,text,---------------- t perf_trace_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,39695,observation,text,---------------- t platform_probe_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,40120,observation,text,---------------- d print_fmt_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,40210,observation,text,---------------- d print_fmt_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,40234,observation,text,---------------- d print_fmt_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,41389,observation,text,---------------- T rcu_check_boost_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,43760,observation,text,---------------- T speculative_store_bypass_ht_init
+p-callback-bulk-20261016/archive-symbols.log.gz,44781,observation,text,---------------- T thermal_acpi_passive_trip_temp
+p-callback-bulk-20261016/archive-symbols.log.gz,45244,observation,text,---------------- d trace_event_fields_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,45334,observation,text,---------------- d trace_event_fields_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,45358,observation,text,---------------- d trace_event_fields_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,45458,observation,text,---------------- t trace_event_raw_event_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,45548,observation,text,---------------- t trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,45572,observation,text,---------------- t trace_event_raw_event_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,45670,observation,text,---------------- d trace_event_type_funcs_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,45760,observation,text,---------------- d trace_event_type_funcs_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,45784,observation,text,---------------- d trace_event_type_funcs_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,46018,observation,text,---------------- t trace_raw_output_bpf_xdp_link_attach_failed
+p-callback-bulk-20261016/archive-symbols.log.gz,46149,observation,text,---------------- t trace_raw_output_mm_vmscan_kswapd_reclaim_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,46184,observation,text,---------------- t trace_raw_output_percpu_alloc_percpu_fail
+p-callback-bulk-20261016/archive-symbols.log.gz,46370,observation,text,---------------- T tracefs_failed_creating
+p-callback-bulk-20261016/archive-symbols.log.gz,46867,observation,text,---------------- t tty_ldisc_failto
+p-callback-bulk-20261016/archive-symbols.log.gz,49156,observation,text,---------------- t __BTF_ID__func____SCT__tp_func_percpu_alloc_percpu_fail__21031908
+p-callback-bulk-20261016/archive-symbols.log.gz,49307,observation,text,---------------- t __BTF_ID__func____bpf_trace_bpf_xdp_link_attach_failed__22972194
+p-callback-bulk-20261016/archive-symbols.log.gz,49397,observation,text,---------------- t __BTF_ID__func____bpf_trace_mm_vmscan_kswapd_reclaim_fail__23872284
+p-callback-bulk-20261016/archive-symbols.log.gz,49427,observation,text,---------------- t __BTF_ID__func____bpf_trace_percpu_alloc_percpu_fail__24172314
+p-callback-bulk-20261016/archive-symbols.log.gz,49566,observation,text,---------------- t __BTF_ID__func____dev_probe_failed__25352432
+p-callback-bulk-20261016/archive-symbols.log.gz,49649,observation,text,---------------- t __BTF_ID__func____do_trace_percpu_alloc_percpu_fail__1105812
+p-callback-bulk-20261016/archive-symbols.log.gz,49726,observation,text,---------------- t __BTF_ID__func____do_trace_x86_fpu_xstate_check_failed__1143850
+p-callback-bulk-20261016/archive-symbols.log.gz,51363,observation,text,---------------- t __BTF_ID__func____ebpfos_native_result_current_time__60035968
+p-callback-bulk-20261016/archive-symbols.log.gz,51364,observation,text,---------------- t __BTF_ID__func____ebpfos_native_result_inode_set_ctime_current__60045969
+p-callback-bulk-20261016/archive-symbols.log.gz,51365,observation,text,---------------- t __BTF_ID__func____ebpfos_native_result_inode_set_ctime_to_ts__60055970
+p-callback-bulk-20261016/archive-symbols.log.gz,51808,observation,text,---------------- t __BTF_ID__func____traceiter_percpu_alloc_percpu_fail__27902687
+p-callback-bulk-20261016/archive-symbols.log.gz,52014,observation,text,---------------- t __BTF_ID__func__acpi_ds_delete_result_if_not_used__28992796
+p-callback-bulk-20261016/archive-symbols.log.gz,52045,observation,text,---------------- t __BTF_ID__func__acpi_ds_is_result_used__29302827
+p-callback-bulk-20261016/archive-symbols.log.gz,52065,observation,text,---------------- t __BTF_ID__func__acpi_ds_result_pop__29502847
+p-callback-bulk-20261016/archive-symbols.log.gz,52066,observation,text,---------------- t __BTF_ID__func__acpi_ds_result_push__29512848
+p-callback-bulk-20261016/archive-symbols.log.gz,52860,observation,text,---------------- t __BTF_ID__func__cpu_show_spec_store_bypass__35853482
+p-callback-bulk-20261016/archive-symbols.log.gz,53758,observation,text,---------------- t __BTF_ID__func__input_pass_values__58485745
+p-callback-bulk-20261016/archive-symbols.log.gz,54511,observation,text,---------------- t __BTF_ID__func__perf_trace_bpf_xdp_link_attach_failed__44814378
+p-callback-bulk-20261016/archive-symbols.log.gz,54607,observation,text,---------------- t __BTF_ID__func__perf_trace_mm_vmscan_kswapd_reclaim_fail__45774474
+p-callback-bulk-20261016/archive-symbols.log.gz,54631,observation,text,---------------- t __BTF_ID__func__perf_trace_percpu_alloc_percpu_fail__46014498
+p-callback-bulk-20261016/archive-symbols.log.gz,55546,observation,text,---------------- t __BTF_ID__func__speculative_store_bypass_ht_init__51835080
+p-callback-bulk-20261016/archive-symbols.log.gz,55777,observation,text,---------------- t __BTF_ID__func__trace_event_raw_event_bpf_xdp_link_attach_failed__53475244
+p-callback-bulk-20261016/archive-symbols.log.gz,55867,observation,text,---------------- t __BTF_ID__func__trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail__54375334
+p-callback-bulk-20261016/archive-symbols.log.gz,55891,observation,text,---------------- t __BTF_ID__func__trace_event_raw_event_percpu_alloc_percpu_fail__54615358
+p-callback-bulk-20261016/exports.json,0,json,entries.length,7
+p-callback-bulk-20261016/exports.json,0,json,entries[0].callback,min_vruntime_cb_rotate
+p-callback-bulk-20261016/exports.json,0,json,entries[0].index,2
+p-callback-bulk-20261016/exports.json,0,json,entries[0].native,__ebpfos_native_callback_2_16___rb_erase_color_min_vruntime_cb_rotate
+p-callback-bulk-20261016/exports.json,0,json,entries[0].original,__rb_erase_color
+p-callback-bulk-20261016/exports.json,0,json,entries[0].status,exported
+p-callback-bulk-20261016/exports.json,0,json,entries[1].callback,min_vruntime_cb_rotate
+p-callback-bulk-20261016/exports.json,0,json,entries[1].index,2
+p-callback-bulk-20261016/exports.json,0,json,entries[1].native,__ebpfos_native_callback_2_21___rb_insert_augmented_min_vruntime_cb_rotate
+p-callback-bulk-20261016/exports.json,0,json,entries[1].original,__rb_insert_augmented
+p-callback-bulk-20261016/exports.json,0,json,entries[1].status,exported
+p-callback-bulk-20261016/exports.json,0,json,entries[2].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/exports.json,0,json,entries[2].index,1
+p-callback-bulk-20261016/exports.json,0,json,entries[2].native,__ebpfos_native_callback_1_8_call_rcu___put_task_struct_rcu_cb
+p-callback-bulk-20261016/exports.json,0,json,entries[2].original,call_rcu
+p-callback-bulk-20261016/exports.json,0,json,entries[2].status,exported
+p-callback-bulk-20261016/exports.json,0,json,entries[3].callback,kvfree_rcu_cb
+p-callback-bulk-20261016/exports.json,0,json,entries[3].index,1
+p-callback-bulk-20261016/exports.json,0,json,entries[3].native,__ebpfos_native_callback_1_8_call_rcu_kvfree_rcu_cb
+p-callback-bulk-20261016/exports.json,0,json,entries[3].original,call_rcu
+p-callback-bulk-20261016/exports.json,0,json,entries[3].status,exported
+p-callback-bulk-20261016/exports.json,0,json,entries[4].callback,do_proc_int_conv_minmax
+p-callback-bulk-20261016/exports.json,0,json,entries[4].index,5
+p-callback-bulk-20261016/exports.json,0,json,entries[4].original,do_proc_dointvec
+p-callback-bulk-20261016/exports.json,0,json,entries[4].reason,native symbol collision or name limit
+p-callback-bulk-20261016/exports.json,0,json,entries[4].status,refused
+p-callback-bulk-20261016/exports.json,0,json,entries[5].callback,nmi_raise_cpu_backtrace
+p-callback-bulk-20261016/exports.json,0,json,entries[5].index,2
+p-callback-bulk-20261016/exports.json,0,json,entries[5].native,__ebpfos_native_callback_2_29_nmi_trigger_cpumask_backtrace_nmi_raise_cpu_backtrace
+p-callback-bulk-20261016/exports.json,0,json,entries[5].original,nmi_trigger_cpumask_backtrace
+p-callback-bulk-20261016/exports.json,0,json,entries[5].status,exported
+p-callback-bulk-20261016/exports.json,0,json,entries[6].callback,migration_cpu_stop
+p-callback-bulk-20261016/exports.json,0,json,entries[6].index,1
+p-callback-bulk-20261016/exports.json,0,json,entries[6].native,__ebpfos_native_callback_1_12_stop_one_cpu_migration_cpu_stop
+p-callback-bulk-20261016/exports.json,0,json,entries[6].original,stop_one_cpu
+p-callback-bulk-20261016/exports.json,0,json,entries[6].status,exported
+p-callback-bulk-20261016/exports.json,0,json,exported,6
+p-callback-bulk-20261016/busybox-final.json,0,json,available,0
+p-callback-bulk-20261016/busybox-final.json,0,json,calls.length,3
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[0].arity,3
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[0].callback,min_vruntime_cb_rotate
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[0].callee,__rb_erase_color
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[0].caller,__dequeue_entity
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[0].index,2
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[0].status,requested
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[1].arity,3
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[1].callback,min_vruntime_cb_rotate
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[1].callee,__rb_insert_augmented
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[1].caller,__enqueue_entity
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[1].index,2
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[1].status,requested
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[2].arity,3
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[2].callback,migration_cpu_stop
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[2].callee,stop_one_cpu
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[2].caller,sched_exec
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[2].index,1
+p-callback-bulk-20261016/busybox-final.json,0,json,calls[2].status,requested
+p-callback-bulk-20261016/busybox-final.json,0,json,requests,3
+p-callback-bulk-20261016/family-final.log,1,observation,text,"{""exports"": 5, ""rewritten"": 5, ""host_pairs"": 16384, ""differences"": 0, ""controls"": 15, ""repeat_changes"": 0, ""KVM"": false}"
+p-callback-bulk-20261016/family-final.log,1,json_log_field,exports,5
+p-callback-bulk-20261016/family-final.log,1,json_log_field,rewritten,5
+p-callback-bulk-20261016/family-final.log,1,json_log_field,host_pairs,16384
+p-callback-bulk-20261016/family-final.log,1,json_log_field,differences,0
+p-callback-bulk-20261016/family-final.log,1,json_log_field,controls,15
+p-callback-bulk-20261016/family-final.log,1,json_log_field,repeat_changes,0
+p-callback-bulk-20261016/family-final.log,1,json_log_field,KVM,false
+p-callback-bulk-20261016/sched-final.json,0,json,available,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls.length,21
+p-callback-bulk-20261016/sched-final.json,0,json,calls[0].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[0].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[0].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[0].caller,__balance_push_cpu_stop
+p-callback-bulk-20261016/sched-final.json,0,json,calls[0].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[0].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[1].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[1].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[1].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[1].caller,__x64_sys_sched_setattr
+p-callback-bulk-20261016/sched-final.json,0,json,calls[1].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[1].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[2].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[2].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[2].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[2].caller,dl_rq_change_utilization
+p-callback-bulk-20261016/sched-final.json,0,json,calls[2].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[2].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[3].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[3].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[3].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[3].caller,dl_task_timer
+p-callback-bulk-20261016/sched-final.json,0,json,calls[3].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[3].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[4].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[4].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[4].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[4].caller,do_sched_setscheduler
+p-callback-bulk-20261016/sched-final.json,0,json,calls[4].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[4].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[5].arity,3
+p-callback-bulk-20261016/sched-final.json,0,json,calls[5].callback,nmi_raise_cpu_backtrace
+p-callback-bulk-20261016/sched-final.json,0,json,calls[5].callee,nmi_trigger_cpumask_backtrace
+p-callback-bulk-20261016/sched-final.json,0,json,calls[5].caller,dump_cpu_task
+p-callback-bulk-20261016/sched-final.json,0,json,calls[5].index,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[5].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[6].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[6].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[6].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[6].caller,enqueue_task_dl
+p-callback-bulk-20261016/sched-final.json,0,json,calls[6].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[6].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[7].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[7].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[7].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[7].caller,inactive_task_timer
+p-callback-bulk-20261016/sched-final.json,0,json,calls[7].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[7].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[8].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[8].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[8].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[8].caller,migrate_task_rq_dl
+p-callback-bulk-20261016/sched-final.json,0,json,calls[8].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[8].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[9].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[9].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[9].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[9].caller,push_cpu_stop
+p-callback-bulk-20261016/sched-final.json,0,json,calls[9].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[9].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[10].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[10].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[10].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[10].caller,push_dl_task
+p-callback-bulk-20261016/sched-final.json,0,json,calls[10].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[10].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[11].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[11].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[11].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[11].caller,push_dl_task
+p-callback-bulk-20261016/sched-final.json,0,json,calls[11].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[11].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[12].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[12].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[12].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[12].caller,push_rt_task
+p-callback-bulk-20261016/sched-final.json,0,json,calls[12].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[12].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[13].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[13].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[13].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[13].caller,push_rt_task
+p-callback-bulk-20261016/sched-final.json,0,json,calls[13].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[13].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[14].arity,6
+p-callback-bulk-20261016/sched-final.json,0,json,calls[14].callback,do_proc_int_conv_minmax
+p-callback-bulk-20261016/sched-final.json,0,json,calls[14].callee,do_proc_dointvec
+p-callback-bulk-20261016/sched-final.json,0,json,calls[14].caller,sched_rt_handler
+p-callback-bulk-20261016/sched-final.json,0,json,calls[14].index,5
+p-callback-bulk-20261016/sched-final.json,0,json,calls[14].status,available
+p-callback-bulk-20261016/sched-final.json,0,json,calls[15].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[15].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[15].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[15].caller,sched_setaffinity
+p-callback-bulk-20261016/sched-final.json,0,json,calls[15].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[15].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[16].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[16].callback,kvfree_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[16].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[16].caller,set_cpus_allowed_force
+p-callback-bulk-20261016/sched-final.json,0,json,calls[16].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[16].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[17].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[17].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[17].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[17].caller,switched_to_dl
+p-callback-bulk-20261016/sched-final.json,0,json,calls[17].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[17].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[18].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[18].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[18].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[18].caller,task_contending
+p-callback-bulk-20261016/sched-final.json,0,json,calls[18].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[18].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[19].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[19].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[19].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[19].caller,wake_q_add_safe
+p-callback-bulk-20261016/sched-final.json,0,json,calls[19].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[19].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,calls[20].arity,2
+p-callback-bulk-20261016/sched-final.json,0,json,calls[20].callback,__put_task_struct_rcu_cb
+p-callback-bulk-20261016/sched-final.json,0,json,calls[20].callee,call_rcu
+p-callback-bulk-20261016/sched-final.json,0,json,calls[20].caller,wake_up_q
+p-callback-bulk-20261016/sched-final.json,0,json,calls[20].index,1
+p-callback-bulk-20261016/sched-final.json,0,json,calls[20].status,requested
+p-callback-bulk-20261016/sched-final.json,0,json,requests,3
+p-callback-bulk-20261016/family.log,1,observation,text,"{""exports"": 5, ""rewritten"": 5, ""host_pairs"": 16384, ""differences"": 0, ""controls"": 14, ""repeat_changes"": 0, ""KVM"": false}"
+p-callback-bulk-20261016/family.log,1,json_log_field,exports,5
+p-callback-bulk-20261016/family.log,1,json_log_field,rewritten,5
+p-callback-bulk-20261016/family.log,1,json_log_field,host_pairs,16384
+p-callback-bulk-20261016/family.log,1,json_log_field,differences,0
+p-callback-bulk-20261016/family.log,1,json_log_field,controls,14
+p-callback-bulk-20261016/family.log,1,json_log_field,repeat_changes,0
+p-callback-bulk-20261016/family.log,1,json_log_field,KVM,false
+p-callback-bulk-20261016:artifact-counts,0,json,regular_files,16
+p-callback-bulk-20261016:artifact-counts,0,json,member_bytes,423007
+p-callback-bulk-20261016:artifact-counts,0,json,extensions..gz,6
+p-callback-bulk-20261016:artifact-counts,0,json,extensions..log,5
+p-callback-bulk-20261016:artifact-counts,0,json,extensions..json,5
