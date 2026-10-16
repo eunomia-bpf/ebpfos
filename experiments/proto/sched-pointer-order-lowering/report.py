@@ -86,8 +86,10 @@ for form in ['ordered','composed']:
   driver.append(dict(form=form,index=i,before=x['instruction'],after=y['instruction'],origin='driver map address relocation;not source-entry call path'))
 write('driver-relocations.csv',driver)
 
-writer_rows=len(zipped(raw/'field-authority.csv.gz').splitlines());assert writer_rows==372
+writer_counts=[int(x) for x in re.findall(r'field-authority rc=0 functions=143 records=(\d+)',zipped(raw/'controller.log.gz').decode())]
+assert len(writer_counts)==2 and sum(writer_counts)==len(zipped(raw/'field-authority.csv.gz').splitlines())
 for version,label in [('1','first'),('2','second')]:
+ writer_rows=writer_counts[int(version)-1]
  result=json.loads(zipped(raw/(label+'.json.gz')));proof=zipped(raw/(label+'.verifier.gz')).decode();processed=int(re.search(r'processed (\d+) insns',proof)[1])
  admissions.append(dict(form='switch-'+label,result=result['rc'],writer_rows=writer_rows,functions=sum(x['version']==version for x in exports),slots=len(zipped(raw/(version+'.xlated.gz')))//8,verified=processed,jit_bytes=len(zipped(raw/(version+'.jited.gz')))))
 write('admissions.csv',admissions);print('complete-object load requests',len(admissions))

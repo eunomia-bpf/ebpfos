@@ -114,3 +114,9 @@ Repeat lowering is idempotent; native-target IR remains unchanged. These are
 compiler controls, not KVM Linux differentials. The first control run failed
 because its reporter read stdout while diagnostics use stderr; the transformed
 IR was correct. The fixed reporter retains that failed attempt and passes.
+
+A final extraction correction accounts for the controller appending two
+372-row writer tables, one per loaded copy (744 raw rows total). The first
+extractor incorrectly expected one table; request-specific diagnostics now
+supply each load's count and retain both successful-copy receipts. No program,
+load, source execution or verifier result was rerun to fix this report.
