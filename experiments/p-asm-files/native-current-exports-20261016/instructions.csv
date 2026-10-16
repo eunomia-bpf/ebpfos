@@ -1,0 +1,515 @@
+function,role,offset,instruction
+pcpu_block_refresh_hint,original,0,endbr64
+pcpu_block_refresh_hint,original,4,"nopl	(%rax,%rax)"
+pcpu_block_refresh_hint,original,9,pushq	%r15
+pcpu_block_refresh_hint,original,11,pushq	%r14
+pcpu_block_refresh_hint,original,13,pushq	%r12
+pcpu_block_refresh_hint,original,15,pushq	%rbx
+pcpu_block_refresh_hint,original,16,"movq	0x50(%rdi), %rax"
+pcpu_block_refresh_hint,original,20,"movslq	%esi, %rdx"
+pcpu_block_refresh_hint,original,23,"movq	%rdx, %rcx"
+pcpu_block_refresh_hint,original,26,"shlq	$0x5, %rcx"
+pcpu_block_refresh_hint,original,30,"leaq	(%rax,%rcx), %rbx"
+pcpu_block_refresh_hint,original,34,"shlq	$0x7, %rdx"
+pcpu_block_refresh_hint,original,38,"1f	movabsq	$0x1fffffffffffff80, %r14 # imm = 0x1FFFFFFFFFFFFF80"
+pcpu_block_refresh_hint,original,48,"andq	%rdx, %r14"
+pcpu_block_refresh_hint,original,51,"addq	0x48(%rdi), %r14"
+pcpu_block_refresh_hint,original,55,"movl	(%rax,%rcx), %edx"
+pcpu_block_refresh_hint,original,58,"testl	%edx, %edx"
+pcpu_block_refresh_hint,original,60,je	0x53 <pcpu_block_refresh_hint+0x53>
+pcpu_block_refresh_hint,original,62,"movl	0x4(%rax,%rcx), %r15d"
+pcpu_block_refresh_hint,original,67,"movl	%r15d, 0xc(%rax,%rcx)"
+pcpu_block_refresh_hint,original,72,"addl	%edx, %r15d"
+pcpu_block_refresh_hint,original,75,"movl	$0x0, (%rbx)"
+pcpu_block_refresh_hint,original,81,jmp	0x58 <pcpu_block_refresh_hint+0x58>
+pcpu_block_refresh_hint,original,83,"movl	0x18(%rax,%rcx), %r15d"
+pcpu_block_refresh_hint,original,88,"movl	%edx, 0x8(%rax,%rcx)"
+pcpu_block_refresh_hint,original,92,"movl	$0x0, 0x14(%rax,%rcx)"
+pcpu_block_refresh_hint,original,100,"movl	%r15d, %edx"
+pcpu_block_refresh_hint,original,103,"movl	$0x400, %esi            # imm = 0x400"
+pcpu_block_refresh_hint,original,108,"movq	%r14, %rdi"
+pcpu_block_refresh_hint,original,111,callq	0x74 <pcpu_block_refresh_hint+0x74>
+pcpu_block_refresh_hint,original,116,"movq	%rax, %r12"
+pcpu_block_refresh_hint,original,119,"leal	0x1(%rax), %edx"
+pcpu_block_refresh_hint,original,122,"movl	$0x400, %esi            # imm = 0x400"
+pcpu_block_refresh_hint,original,127,"movq	%r14, %rdi"
+pcpu_block_refresh_hint,original,130,callq	0x87 <pcpu_block_refresh_hint+0x87>
+pcpu_block_refresh_hint,original,135,"testl	$0xfffffc00, %r12d      # imm = 0xFFFFFC00"
+pcpu_block_refresh_hint,original,142,jne	0xa6 <pcpu_block_refresh_hint+0xa6>
+pcpu_block_refresh_hint,original,144,"movq	%rax, %r15"
+pcpu_block_refresh_hint,original,147,"movq	%rbx, %rdi"
+pcpu_block_refresh_hint,original,150,"movl	%r12d, %esi"
+pcpu_block_refresh_hint,original,153,"movl	%r15d, %edx"
+pcpu_block_refresh_hint,original,156,callq	0xa1 <pcpu_block_refresh_hint+0xa1>
+pcpu_block_refresh_hint,original,161,incl	%r15d
+pcpu_block_refresh_hint,original,164,jmp	0x64 <pcpu_block_refresh_hint+0x64>
+pcpu_block_refresh_hint,original,166,popq	%rbx
+pcpu_block_refresh_hint,original,167,popq	%r12
+pcpu_block_refresh_hint,original,169,popq	%r14
+pcpu_block_refresh_hint,original,171,popq	%r15
+pcpu_block_refresh_hint,original,173,retq
+pcpu_block_refresh_hint,entry,0,endbr64
+pcpu_block_refresh_hint,entry,4,"nopl	(%rax,%rax)"
+pcpu_block_refresh_hint,entry,9,pushq	%r15
+pcpu_block_refresh_hint,entry,11,pushq	%r14
+pcpu_block_refresh_hint,entry,13,pushq	%r12
+pcpu_block_refresh_hint,entry,15,pushq	%rbx
+pcpu_block_refresh_hint,entry,16,"movq	%rdi, %rbx"
+pcpu_block_refresh_hint,entry,19,"movslq	%edx, %rdx"
+pcpu_block_refresh_hint,entry,22,"movq	%rdx, %rax"
+pcpu_block_refresh_hint,entry,25,"shlq	$0x5, %rax"
+pcpu_block_refresh_hint,entry,29,"leaq	(%rsi,%rax), %r14"
+pcpu_block_refresh_hint,entry,33,"shlq	$0x7, %rdx"
+pcpu_block_refresh_hint,entry,37,"1f	movabsq	$0x1fffffffffffff80, %rcx # imm = 0x1FFFFFFFFFFFFF80"
+pcpu_block_refresh_hint,entry,47,"andq	%rdx, %rcx"
+pcpu_block_refresh_hint,entry,50,"movl	(%rsi,%rax), %edx"
+pcpu_block_refresh_hint,entry,53,"testl	%edx, %edx"
+pcpu_block_refresh_hint,entry,55,je	0x4f <__ebpfos_native_loads_pcpu_block_refresh_hint+0x4f>
+pcpu_block_refresh_hint,entry,57,"movl	0x4(%rsi,%rax), %r15d"
+pcpu_block_refresh_hint,entry,62,"movl	%r15d, 0xc(%rsi,%rax)"
+pcpu_block_refresh_hint,entry,67,"addl	%edx, %r15d"
+pcpu_block_refresh_hint,entry,70,"movl	$0x0, (%r14)"
+pcpu_block_refresh_hint,entry,77,jmp	0x54 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x54>
+pcpu_block_refresh_hint,entry,79,"movl	0x18(%rsi,%rax), %r15d"
+pcpu_block_refresh_hint,entry,84,"addq	%rcx, %rbx"
+pcpu_block_refresh_hint,entry,87,"movl	%edx, 0x8(%rsi,%rax)"
+pcpu_block_refresh_hint,entry,91,"movl	$0x0, 0x14(%rsi,%rax)"
+pcpu_block_refresh_hint,entry,99,"movl	%r15d, %edx"
+pcpu_block_refresh_hint,entry,102,"movl	$0x400, %esi            # imm = 0x400"
+pcpu_block_refresh_hint,entry,107,"movq	%rbx, %rdi"
+pcpu_block_refresh_hint,entry,110,callq	0x73 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x73>
+pcpu_block_refresh_hint,entry,115,"movq	%rax, %r12"
+pcpu_block_refresh_hint,entry,118,"leal	0x1(%rax), %edx"
+pcpu_block_refresh_hint,entry,121,"movl	$0x400, %esi            # imm = 0x400"
+pcpu_block_refresh_hint,entry,126,"movq	%rbx, %rdi"
+pcpu_block_refresh_hint,entry,129,callq	0x86 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x86>
+pcpu_block_refresh_hint,entry,134,"testl	$0xfffffc00, %r12d      # imm = 0xFFFFFC00"
+pcpu_block_refresh_hint,entry,141,jne	0xa5 <__ebpfos_native_loads_pcpu_block_refresh_hint+0xa5>
+pcpu_block_refresh_hint,entry,143,"movq	%rax, %r15"
+pcpu_block_refresh_hint,entry,146,"movq	%r14, %rdi"
+pcpu_block_refresh_hint,entry,149,"movl	%r12d, %esi"
+pcpu_block_refresh_hint,entry,152,"movl	%r15d, %edx"
+pcpu_block_refresh_hint,entry,155,callq	0xa0 <__ebpfos_native_loads_pcpu_block_refresh_hint+0xa0>
+pcpu_block_refresh_hint,entry,160,incl	%r15d
+pcpu_block_refresh_hint,entry,163,jmp	0x63 <__ebpfos_native_loads_pcpu_block_refresh_hint+0x63>
+pcpu_block_refresh_hint,entry,165,popq	%rbx
+pcpu_block_refresh_hint,entry,166,popq	%r12
+pcpu_block_refresh_hint,entry,168,popq	%r14
+pcpu_block_refresh_hint,entry,170,popq	%r15
+pcpu_block_refresh_hint,entry,172,retq
+do_brk_flags,original,0,endbr64
+do_brk_flags,original,4,"nopl	(%rax,%rax)"
+do_brk_flags,original,9,pushq	%rbp
+do_brk_flags,original,10,pushq	%r15
+do_brk_flags,original,12,pushq	%r14
+do_brk_flags,original,14,pushq	%r13
+do_brk_flags,original,16,pushq	%r12
+do_brk_flags,original,18,pushq	%rbx
+do_brk_flags,original,19,"subq	$0xb0, %rsp"
+do_brk_flags,original,26,"movq	%rcx, %r15"
+do_brk_flags,original,29,"movq	%rdx, (%rsp)"
+do_brk_flags,original,33,"movq	%rsi, %rbp"
+do_brk_flags,original,36,"movq	%rdi, %r14"
+do_brk_flags,original,39,"movq	%gs:0x0, %r13"
+do_brk_flags,original,48,"movq	0x3d8(%r13), %rbx"
+do_brk_flags,original,55,"00	movabsq	$0x100000000, %rax      # imm = 0x100000000"
+do_brk_flags,original,65,"movq	%rax, 0x10(%rsp)"
+do_brk_flags,original,70,"movl	0x400(%r13), %eax"
+do_brk_flags,original,77,"shrl	$0x15, %eax"
+do_brk_flags,original,80,"andl	$0x2, %eax"
+do_brk_flags,original,83,"movl	%eax, 0x18(%rsp)"
+do_brk_flags,original,87,"00	movabsq	$0x500000004, %rax      # imm = 0x500000004"
+do_brk_flags,original,97,"movq	%rax, 0x1c(%rsp)"
+do_brk_flags,original,102,"movl	$0x6, 0x24(%rsp)"
+do_brk_flags,original,110,"movq	$0x0, 0x28(%rsp)"
+do_brk_flags,original,119,"xorl	%eax, %eax"
+do_brk_flags,original,121,"movslq	0x10(%rsp,%rax,4), %rcx"
+do_brk_flags,original,126,"btsq	%rcx, 0x28(%rsp)"
+do_brk_flags,original,132,incq	%rax
+do_brk_flags,original,135,"cmpq	$0x6, %rax"
+do_brk_flags,original,139,jne	0x79 <do_brk_flags+0x79>
+do_brk_flags,original,141,"orq	0x28(%rsp), %r8"
+do_brk_flags,original,146,"orq	0x158(%rbx), %r8"
+do_brk_flags,original,153,"orq	$0x100000, %r8          # imm = 0x100000"
+do_brk_flags,original,160,"leaq	0x8(%rsp), %rsi"
+do_brk_flags,original,165,"movq	%r8, (%rsi)"
+do_brk_flags,original,168,"movq	%r15, %r12"
+do_brk_flags,original,171,"shrq	$0xc, %r12"
+do_brk_flags,original,175,"movq	%rbx, %rdi"
+do_brk_flags,original,178,"movq	%r12, %rdx"
+do_brk_flags,original,181,callq	0xba <do_brk_flags+0xba>
+do_brk_flags,original,186,"movl	$0xfffffff4, %ecx       # imm = 0xFFFFFFF4"
+do_brk_flags,original,191,"testb	%al, %al"
+do_brk_flags,original,193,je	0x104 <do_brk_flags+0x104>
+do_brk_flags,original,195,"movl	0x80(%rbx), %eax"
+do_brk_flags,original,201,"cmpl	(%rip), %eax            # 0xcf <do_brk_flags+0xcf>"
+do_brk_flags,original,207,jg	0x104 <do_brk_flags+0x104>
+do_brk_flags,original,209,"movq	0x598(%r13), %rdi"
+do_brk_flags,original,216,"movq	$0x0, %rsi"
+do_brk_flags,original,223,"movl	$0x15, %edx"
+do_brk_flags,original,228,callq	0xe9 <do_brk_flags+0xe9>
+do_brk_flags,original,233,"xorl	%edx, %edx"
+do_brk_flags,original,235,"testl	%eax, %eax"
+do_brk_flags,original,237,sete	%dl
+do_brk_flags,original,240,"movq	%rbx, %rdi"
+do_brk_flags,original,243,"movq	%r12, %rsi"
+do_brk_flags,original,246,callq	0xfb <do_brk_flags+0xfb>
+do_brk_flags,original,251,"testl	%eax, %eax"
+do_brk_flags,original,253,je	0x118 <do_brk_flags+0x118>
+do_brk_flags,original,255,"movl	$0xfffffff4, %ecx       # imm = 0xFFFFFFF4"
+do_brk_flags,original,260,"movl	%ecx, %eax"
+do_brk_flags,original,262,"addq	$0xb0, %rsp"
+do_brk_flags,original,269,popq	%rbx
+do_brk_flags,original,270,popq	%r12
+do_brk_flags,original,272,popq	%r13
+do_brk_flags,original,274,popq	%r14
+do_brk_flags,original,276,popq	%r15
+do_brk_flags,original,278,popq	%rbp
+do_brk_flags,original,279,retq
+do_brk_flags,original,280,"testq	%rbp, %rbp"
+do_brk_flags,original,283,"movq	%r14, %r13"
+do_brk_flags,original,286,je	0x1cc <do_brk_flags+0x1cc>
+do_brk_flags,original,292,"movq	(%rsp), %rax"
+do_brk_flags,original,296,"cmpq	%rax, 0x8(%rbp)"
+do_brk_flags,original,300,jne	0x1bd <do_brk_flags+0x1bd>
+do_brk_flags,original,306,"xorl	%eax, %eax"
+do_brk_flags,original,308,"leaq	0x28(%rsp), %rdi"
+do_brk_flags,original,313,"movq	%rax, 0x70(%rdi)"
+do_brk_flags,original,317,"movq	%rax, 0x80(%rdi)"
+do_brk_flags,original,324,"movq	%rax, 0x78(%rdi)"
+do_brk_flags,original,328,"movq	%rbx, (%rdi)"
+do_brk_flags,original,331,"movq	%r13, 0x8(%rdi)"
+do_brk_flags,original,335,"movq	%rax, 0x18(%rdi)"
+do_brk_flags,original,339,"movq	%rax, 0x20(%rdi)"
+do_brk_flags,original,343,"movq	%rax, 0x28(%rdi)"
+do_brk_flags,original,347,"movq	(%rsp), %rdx"
+do_brk_flags,original,351,"movq	%rdx, 0x30(%rdi)"
+do_brk_flags,original,355,"leaq	(%r15,%rdx), %rcx"
+do_brk_flags,original,359,"movq	%rcx, 0x38(%rdi)"
+do_brk_flags,original,363,"movq	%rdx, %rcx"
+do_brk_flags,original,366,"shrq	$0xc, %rcx"
+do_brk_flags,original,370,"movq	%rcx, 0x40(%rdi)"
+do_brk_flags,original,374,"movq	0x8(%rsp), %rcx"
+do_brk_flags,original,379,"movq	%rcx, 0x48(%rdi)"
+do_brk_flags,original,383,"movq	%rax, 0x50(%rdi)"
+do_brk_flags,original,387,"movq	%rax, 0x58(%rdi)"
+do_brk_flags,original,391,"movq	%rax, 0x60(%rdi)"
+do_brk_flags,original,395,"movq	%rax, 0x68(%rdi)"
+do_brk_flags,original,399,"movl	$0x0, 0x70(%rdi)"
+do_brk_flags,original,406,"movq	%rbp, 0x10(%rdi)"
+do_brk_flags,original,410,"movb	$0x1, 0x80(%rdi)"
+do_brk_flags,original,417,callq	0x1a6 <do_brk_flags+0x1a6>
+do_brk_flags,original,422,"testq	%rax, %rax"
+do_brk_flags,original,425,jne	0x2d0 <do_brk_flags+0x2d0>
+do_brk_flags,original,431,"cmpl	$0x1, 0x98(%rsp)"
+do_brk_flags,original,439,je	0x30b <do_brk_flags+0x30b>
+do_brk_flags,original,445,"movq	%r13, %rdi"
+do_brk_flags,original,448,"movq	$-0x1, %rsi"
+do_brk_flags,original,455,callq	0x1cc <do_brk_flags+0x1cc>
+do_brk_flags,original,460,"movq	%rbx, %rdi"
+do_brk_flags,original,463,callq	0x1d4 <do_brk_flags+0x1d4>
+do_brk_flags,original,468,"testq	%rax, %rax"
+do_brk_flags,original,471,je	0x30b <do_brk_flags+0x30b>
+do_brk_flags,original,477,"movq	%rax, %rbp"
+do_brk_flags,original,480,"movq	$0x0, 0x48(%rax)"
+do_brk_flags,original,488,"movq	(%rsp), %rsi"
+do_brk_flags,original,492,"addq	%rsi, %r15"
+do_brk_flags,original,495,"movq	%rsi, %rax"
+do_brk_flags,original,498,"shrq	$0xc, %rax"
+do_brk_flags,original,502,"movq	%rsi, (%rbp)"
+do_brk_flags,original,506,"movq	%r15, 0x8(%rbp)"
+do_brk_flags,original,510,"movq	%rax, 0x50(%rbp)"
+do_brk_flags,original,514,"movq	0x8(%rsp), %rax"
+do_brk_flags,original,519,"movq	%rax, 0x20(%rbp)"
+do_brk_flags,original,523,"movl	%eax, %ecx"
+do_brk_flags,original,525,"andl	$0xf, %ecx"
+do_brk_flags,original,528,"movq	(,%rcx,8), %rcx"
+do_brk_flags,original,536,"shlq	$0x1b, %rax"
+do_brk_flags,original,540,"78	movabsq	$0x7800000000000000, %rdx # imm = 0x7800000000000000"
+do_brk_flags,original,550,"andq	%rax, %rdx"
+do_brk_flags,original,553,"orq	%rcx, %rdx"
+do_brk_flags,original,556,"andl	$0x1, %ecx"
+do_brk_flags,original,559,"xorl	%eax, %eax"
+do_brk_flags,original,561,"cmpq	$0x1, %rcx"
+do_brk_flags,original,565,"sbbq	%rax, %rax"
+do_brk_flags,original,568,"orq	(%rip), %rax            # 0x23f <do_brk_flags+0x23f>"
+do_brk_flags,original,575,"andq	%rdx, %rax"
+do_brk_flags,original,578,"movq	%rax, 0x18(%rbp)"
+do_brk_flags,original,582,"movl	0x28(%rbp), %eax"
+do_brk_flags,original,585,"movq	0x10(%rbp), %rcx"
+do_brk_flags,original,589,"movq	0x88(%rcx), %rdx"
+do_brk_flags,original,596,"cmpl	0xc0(%rcx), %eax"
+do_brk_flags,original,602,je	0x26d <do_brk_flags+0x26d>
+do_brk_flags,original,604,"movq	%rbp, %rdi"
+do_brk_flags,original,607,"movl	$0x2, %esi"
+do_brk_flags,original,612,callq	0x269 <do_brk_flags+0x269>
+do_brk_flags,original,617,"movq	(%rbp), %rsi"
+do_brk_flags,original,621,"cmpl	$0x1, 0x48(%r13)"
+do_brk_flags,original,626,je	0x294 <do_brk_flags+0x294>
+do_brk_flags,original,628,"cmpq	%rsi, 0x8(%r13)"
+do_brk_flags,original,632,ja	0x280 <do_brk_flags+0x280>
+do_brk_flags,original,634,"cmpq	%rsi, 0x10(%r13)"
+do_brk_flags,original,638,jae	0x294 <do_brk_flags+0x294>
+do_brk_flags,original,640,"movl	$0x4, 0x48(%r13)"
+do_brk_flags,original,648,"movq	$0x0, 0x18(%r13)"
+do_brk_flags,original,656,"movq	(%rbp), %rsi"
+do_brk_flags,original,660,"movq	0x8(%rbp), %rax"
+do_brk_flags,original,664,decq	%rax
+do_brk_flags,original,667,"movq	%rsi, 0x8(%r13)"
+do_brk_flags,original,671,"movq	%rax, 0x10(%r13)"
+do_brk_flags,original,675,"movq	%r13, %rdi"
+do_brk_flags,original,678,"movq	%rbp, %rsi"
+do_brk_flags,original,681,"movl	$0xcc0, %edx            # imm = 0xCC0"
+do_brk_flags,original,686,callq	0x2b3 <do_brk_flags+0x2b3>
+do_brk_flags,original,691,"cmpl	$0x7, 0x48(%r13)"
+do_brk_flags,original,696,je	0x303 <do_brk_flags+0x303>
+do_brk_flags,original,698,"movl	0x80(%rbp), %eax"
+do_brk_flags,original,704,"00	movl	$0x1, 0x80(%rbp)"
+do_brk_flags,original,714,incl	0x80(%rbx)
+do_brk_flags,original,720,"movq	%rbp, %rdi"
+do_brk_flags,original,723,callq	0x2d8 <do_brk_flags+0x2d8>
+do_brk_flags,original,728,"addq	%r12, 0x128(%rbx)"
+do_brk_flags,original,735,"addq	%r12, 0x140(%rbx)"
+do_brk_flags,original,742,"movq	0x8(%rsp), %rax"
+do_brk_flags,original,747,"xorl	%ecx, %ecx"
+do_brk_flags,original,749,"btl	$0xd, %eax"
+do_brk_flags,original,753,jae	0x104 <do_brk_flags+0x104>
+do_brk_flags,original,759,"addq	%r12, 0x130(%rbx)"
+do_brk_flags,original,766,jmp	0x104 <do_brk_flags+0x104>
+do_brk_flags,original,771,"movq	%rbp, %rdi"
+do_brk_flags,original,774,callq	0x30b <do_brk_flags+0x30b>
+do_brk_flags,original,779,negq	%r12
+do_brk_flags,original,782,"movl	(%rip), %edx            # 0x314 <do_brk_flags+0x314>"
+do_brk_flags,original,788,"movq	$0x0, %rdi"
+do_brk_flags,original,795,"movq	%r12, %rsi"
+do_brk_flags,original,798,callq	0x323 <do_brk_flags+0x323>
+do_brk_flags,original,803,jmp	0xff <do_brk_flags+0xff>
+do_brk_flags,entry,0,endbr64
+do_brk_flags,entry,4,"nopl	(%rax,%rax)"
+do_brk_flags,entry,9,pushq	%rbp
+do_brk_flags,entry,10,pushq	%r15
+do_brk_flags,entry,12,pushq	%r14
+do_brk_flags,entry,14,pushq	%r13
+do_brk_flags,entry,16,pushq	%r12
+do_brk_flags,entry,18,pushq	%rbx
+do_brk_flags,entry,19,"subq	$0xb0, %rsp"
+do_brk_flags,entry,26,"movq	%rcx, %r15"
+do_brk_flags,entry,29,"movq	%rdx, (%rsp)"
+do_brk_flags,entry,33,"movq	%rsi, %rbp"
+do_brk_flags,entry,36,"movq	%rdi, %r14"
+do_brk_flags,entry,39,"movq	%gs:0x0, %r13"
+do_brk_flags,entry,48,"movq	0x3d8(%r13), %rbx"
+do_brk_flags,entry,55,"00	movabsq	$0x100000000, %rax      # imm = 0x100000000"
+do_brk_flags,entry,65,"movq	%rax, 0x10(%rsp)"
+do_brk_flags,entry,70,"movl	0x400(%r13), %eax"
+do_brk_flags,entry,77,"shrl	$0x15, %eax"
+do_brk_flags,entry,80,"andl	$0x2, %eax"
+do_brk_flags,entry,83,"movl	%eax, 0x18(%rsp)"
+do_brk_flags,entry,87,"00	movabsq	$0x500000004, %rax      # imm = 0x500000004"
+do_brk_flags,entry,97,"movq	%rax, 0x1c(%rsp)"
+do_brk_flags,entry,102,"movl	$0x6, 0x24(%rsp)"
+do_brk_flags,entry,110,"movq	$0x0, 0x28(%rsp)"
+do_brk_flags,entry,119,"xorl	%eax, %eax"
+do_brk_flags,entry,121,"movslq	0x10(%rsp,%rax,4), %rcx"
+do_brk_flags,entry,126,"btsq	%rcx, 0x28(%rsp)"
+do_brk_flags,entry,132,incq	%rax
+do_brk_flags,entry,135,"cmpq	$0x6, %rax"
+do_brk_flags,entry,139,jne	0x79 <__ebpfos_native_abi_do_brk_flags+0x79>
+do_brk_flags,entry,141,"orq	0x28(%rsp), %r8"
+do_brk_flags,entry,146,"orq	0x158(%rbx), %r8"
+do_brk_flags,entry,153,"orq	$0x100000, %r8          # imm = 0x100000"
+do_brk_flags,entry,160,"leaq	0x8(%rsp), %rsi"
+do_brk_flags,entry,165,"movq	%r8, (%rsi)"
+do_brk_flags,entry,168,"movq	%r15, %r12"
+do_brk_flags,entry,171,"shrq	$0xc, %r12"
+do_brk_flags,entry,175,"movq	%rbx, %rdi"
+do_brk_flags,entry,178,"movq	%r12, %rdx"
+do_brk_flags,entry,181,callq	0xba <__ebpfos_native_abi_do_brk_flags+0xba>
+do_brk_flags,entry,186,"movl	$0xfffffff4, %ecx       # imm = 0xFFFFFFF4"
+do_brk_flags,entry,191,"testb	%al, %al"
+do_brk_flags,entry,193,je	0x104 <__ebpfos_native_abi_do_brk_flags+0x104>
+do_brk_flags,entry,195,"movl	0x80(%rbx), %eax"
+do_brk_flags,entry,201,"cmpl	(%rip), %eax            # 0xcf <__ebpfos_native_abi_do_brk_flags+0xcf>"
+do_brk_flags,entry,207,jg	0x104 <__ebpfos_native_abi_do_brk_flags+0x104>
+do_brk_flags,entry,209,"movq	0x598(%r13), %rdi"
+do_brk_flags,entry,216,"movq	$0x0, %rsi"
+do_brk_flags,entry,223,"movl	$0x15, %edx"
+do_brk_flags,entry,228,callq	0xe9 <__ebpfos_native_abi_do_brk_flags+0xe9>
+do_brk_flags,entry,233,"xorl	%edx, %edx"
+do_brk_flags,entry,235,"testl	%eax, %eax"
+do_brk_flags,entry,237,sete	%dl
+do_brk_flags,entry,240,"movq	%rbx, %rdi"
+do_brk_flags,entry,243,"movq	%r12, %rsi"
+do_brk_flags,entry,246,callq	0xfb <__ebpfos_native_abi_do_brk_flags+0xfb>
+do_brk_flags,entry,251,"testl	%eax, %eax"
+do_brk_flags,entry,253,je	0x118 <__ebpfos_native_abi_do_brk_flags+0x118>
+do_brk_flags,entry,255,"movl	$0xfffffff4, %ecx       # imm = 0xFFFFFFF4"
+do_brk_flags,entry,260,"movl	%ecx, %eax"
+do_brk_flags,entry,262,"addq	$0xb0, %rsp"
+do_brk_flags,entry,269,popq	%rbx
+do_brk_flags,entry,270,popq	%r12
+do_brk_flags,entry,272,popq	%r13
+do_brk_flags,entry,274,popq	%r14
+do_brk_flags,entry,276,popq	%r15
+do_brk_flags,entry,278,popq	%rbp
+do_brk_flags,entry,279,retq
+do_brk_flags,entry,280,"testq	%rbp, %rbp"
+do_brk_flags,entry,283,"movq	%r14, %r13"
+do_brk_flags,entry,286,je	0x1cc <__ebpfos_native_abi_do_brk_flags+0x1cc>
+do_brk_flags,entry,292,"movq	(%rsp), %rax"
+do_brk_flags,entry,296,"cmpq	%rax, 0x8(%rbp)"
+do_brk_flags,entry,300,jne	0x1bd <__ebpfos_native_abi_do_brk_flags+0x1bd>
+do_brk_flags,entry,306,"xorl	%eax, %eax"
+do_brk_flags,entry,308,"leaq	0x28(%rsp), %rdi"
+do_brk_flags,entry,313,"movq	%rax, 0x70(%rdi)"
+do_brk_flags,entry,317,"movq	%rax, 0x80(%rdi)"
+do_brk_flags,entry,324,"movq	%rax, 0x78(%rdi)"
+do_brk_flags,entry,328,"movq	%rbx, (%rdi)"
+do_brk_flags,entry,331,"movq	%r13, 0x8(%rdi)"
+do_brk_flags,entry,335,"movq	%rax, 0x18(%rdi)"
+do_brk_flags,entry,339,"movq	%rax, 0x20(%rdi)"
+do_brk_flags,entry,343,"movq	%rax, 0x28(%rdi)"
+do_brk_flags,entry,347,"movq	(%rsp), %rdx"
+do_brk_flags,entry,351,"movq	%rdx, 0x30(%rdi)"
+do_brk_flags,entry,355,"leaq	(%r15,%rdx), %rcx"
+do_brk_flags,entry,359,"movq	%rcx, 0x38(%rdi)"
+do_brk_flags,entry,363,"movq	%rdx, %rcx"
+do_brk_flags,entry,366,"shrq	$0xc, %rcx"
+do_brk_flags,entry,370,"movq	%rcx, 0x40(%rdi)"
+do_brk_flags,entry,374,"movq	0x8(%rsp), %rcx"
+do_brk_flags,entry,379,"movq	%rcx, 0x48(%rdi)"
+do_brk_flags,entry,383,"movq	%rax, 0x50(%rdi)"
+do_brk_flags,entry,387,"movq	%rax, 0x58(%rdi)"
+do_brk_flags,entry,391,"movq	%rax, 0x60(%rdi)"
+do_brk_flags,entry,395,"movq	%rax, 0x68(%rdi)"
+do_brk_flags,entry,399,"movl	$0x0, 0x70(%rdi)"
+do_brk_flags,entry,406,"movq	%rbp, 0x10(%rdi)"
+do_brk_flags,entry,410,"movb	$0x1, 0x80(%rdi)"
+do_brk_flags,entry,417,callq	0x1a6 <__ebpfos_native_abi_do_brk_flags+0x1a6>
+do_brk_flags,entry,422,"testq	%rax, %rax"
+do_brk_flags,entry,425,jne	0x2d0 <__ebpfos_native_abi_do_brk_flags+0x2d0>
+do_brk_flags,entry,431,"cmpl	$0x1, 0x98(%rsp)"
+do_brk_flags,entry,439,je	0x30b <__ebpfos_native_abi_do_brk_flags+0x30b>
+do_brk_flags,entry,445,"movq	%r13, %rdi"
+do_brk_flags,entry,448,"movq	$-0x1, %rsi"
+do_brk_flags,entry,455,callq	0x1cc <__ebpfos_native_abi_do_brk_flags+0x1cc>
+do_brk_flags,entry,460,"movq	%rbx, %rdi"
+do_brk_flags,entry,463,callq	0x1d4 <__ebpfos_native_abi_do_brk_flags+0x1d4>
+do_brk_flags,entry,468,"testq	%rax, %rax"
+do_brk_flags,entry,471,je	0x30b <__ebpfos_native_abi_do_brk_flags+0x30b>
+do_brk_flags,entry,477,"movq	%rax, %rbp"
+do_brk_flags,entry,480,"movq	$0x0, 0x48(%rax)"
+do_brk_flags,entry,488,"movq	(%rsp), %rsi"
+do_brk_flags,entry,492,"addq	%rsi, %r15"
+do_brk_flags,entry,495,"movq	%rsi, %rax"
+do_brk_flags,entry,498,"shrq	$0xc, %rax"
+do_brk_flags,entry,502,"movq	%rsi, (%rbp)"
+do_brk_flags,entry,506,"movq	%r15, 0x8(%rbp)"
+do_brk_flags,entry,510,"movq	%rax, 0x50(%rbp)"
+do_brk_flags,entry,514,"movq	0x8(%rsp), %rax"
+do_brk_flags,entry,519,"movq	%rax, 0x20(%rbp)"
+do_brk_flags,entry,523,"movl	%eax, %ecx"
+do_brk_flags,entry,525,"andl	$0xf, %ecx"
+do_brk_flags,entry,528,"movq	(,%rcx,8), %rcx"
+do_brk_flags,entry,536,"shlq	$0x1b, %rax"
+do_brk_flags,entry,540,"78	movabsq	$0x7800000000000000, %rdx # imm = 0x7800000000000000"
+do_brk_flags,entry,550,"andq	%rax, %rdx"
+do_brk_flags,entry,553,"orq	%rcx, %rdx"
+do_brk_flags,entry,556,"andl	$0x1, %ecx"
+do_brk_flags,entry,559,"xorl	%eax, %eax"
+do_brk_flags,entry,561,"cmpq	$0x1, %rcx"
+do_brk_flags,entry,565,"sbbq	%rax, %rax"
+do_brk_flags,entry,568,"orq	(%rip), %rax            # 0x23f <__ebpfos_native_abi_do_brk_flags+0x23f>"
+do_brk_flags,entry,575,"andq	%rdx, %rax"
+do_brk_flags,entry,578,"movq	%rax, 0x18(%rbp)"
+do_brk_flags,entry,582,"movl	0x28(%rbp), %eax"
+do_brk_flags,entry,585,"movq	0x10(%rbp), %rcx"
+do_brk_flags,entry,589,"movq	0x88(%rcx), %rdx"
+do_brk_flags,entry,596,"cmpl	0xc0(%rcx), %eax"
+do_brk_flags,entry,602,je	0x26d <__ebpfos_native_abi_do_brk_flags+0x26d>
+do_brk_flags,entry,604,"movq	%rbp, %rdi"
+do_brk_flags,entry,607,"movl	$0x2, %esi"
+do_brk_flags,entry,612,callq	0x269 <__ebpfos_native_abi_do_brk_flags+0x269>
+do_brk_flags,entry,617,"movq	(%rbp), %rsi"
+do_brk_flags,entry,621,"cmpl	$0x1, 0x48(%r13)"
+do_brk_flags,entry,626,je	0x294 <__ebpfos_native_abi_do_brk_flags+0x294>
+do_brk_flags,entry,628,"cmpq	%rsi, 0x8(%r13)"
+do_brk_flags,entry,632,ja	0x280 <__ebpfos_native_abi_do_brk_flags+0x280>
+do_brk_flags,entry,634,"cmpq	%rsi, 0x10(%r13)"
+do_brk_flags,entry,638,jae	0x294 <__ebpfos_native_abi_do_brk_flags+0x294>
+do_brk_flags,entry,640,"movl	$0x4, 0x48(%r13)"
+do_brk_flags,entry,648,"movq	$0x0, 0x18(%r13)"
+do_brk_flags,entry,656,"movq	(%rbp), %rsi"
+do_brk_flags,entry,660,"movq	0x8(%rbp), %rax"
+do_brk_flags,entry,664,decq	%rax
+do_brk_flags,entry,667,"movq	%rsi, 0x8(%r13)"
+do_brk_flags,entry,671,"movq	%rax, 0x10(%r13)"
+do_brk_flags,entry,675,"movq	%r13, %rdi"
+do_brk_flags,entry,678,"movq	%rbp, %rsi"
+do_brk_flags,entry,681,"movl	$0xcc0, %edx            # imm = 0xCC0"
+do_brk_flags,entry,686,callq	0x2b3 <__ebpfos_native_abi_do_brk_flags+0x2b3>
+do_brk_flags,entry,691,"cmpl	$0x7, 0x48(%r13)"
+do_brk_flags,entry,696,je	0x303 <__ebpfos_native_abi_do_brk_flags+0x303>
+do_brk_flags,entry,698,"movl	0x80(%rbp), %eax"
+do_brk_flags,entry,704,"00	movl	$0x1, 0x80(%rbp)"
+do_brk_flags,entry,714,incl	0x80(%rbx)
+do_brk_flags,entry,720,"movq	%rbp, %rdi"
+do_brk_flags,entry,723,callq	0x2d8 <__ebpfos_native_abi_do_brk_flags+0x2d8>
+do_brk_flags,entry,728,"addq	%r12, 0x128(%rbx)"
+do_brk_flags,entry,735,"addq	%r12, 0x140(%rbx)"
+do_brk_flags,entry,742,"movq	0x8(%rsp), %rax"
+do_brk_flags,entry,747,"xorl	%ecx, %ecx"
+do_brk_flags,entry,749,"btl	$0xd, %eax"
+do_brk_flags,entry,753,jae	0x104 <__ebpfos_native_abi_do_brk_flags+0x104>
+do_brk_flags,entry,759,"addq	%r12, 0x130(%rbx)"
+do_brk_flags,entry,766,jmp	0x104 <__ebpfos_native_abi_do_brk_flags+0x104>
+do_brk_flags,entry,771,"movq	%rbp, %rdi"
+do_brk_flags,entry,774,callq	0x30b <__ebpfos_native_abi_do_brk_flags+0x30b>
+do_brk_flags,entry,779,negq	%r12
+do_brk_flags,entry,782,"movl	(%rip), %edx            # 0x314 <__ebpfos_native_abi_do_brk_flags+0x314>"
+do_brk_flags,entry,788,"movq	$0x0, %rdi"
+do_brk_flags,entry,795,"movq	%r12, %rsi"
+do_brk_flags,entry,798,callq	0x323 <__ebpfos_native_abi_do_brk_flags+0x323>
+do_brk_flags,entry,803,jmp	0xff <__ebpfos_native_abi_do_brk_flags+0xff>
+__register_sysctl_init,original,0,endbr64
+__register_sysctl_init,original,4,"nopl	(%rax,%rax)"
+__register_sysctl_init,original,9,pushq	%r14
+__register_sysctl_init,original,11,pushq	%rbx
+__register_sysctl_init,original,12,"movq	%rdx, %rbx"
+__register_sysctl_init,original,15,"movq	%rsi, %rdx"
+__register_sysctl_init,original,18,"movq	%rdi, %r14"
+__register_sysctl_init,original,21,"movq	$0x0, %rdi"
+__register_sysctl_init,original,28,"movq	%r14, %rsi"
+__register_sysctl_init,original,31,callq	0x21fa4 <__register_sysctl_init+0x24>
+__register_sysctl_init,original,36,"testq	%rax, %rax"
+__register_sysctl_init,original,39,je	0x21fad <__register_sysctl_init+0x2d>
+__register_sysctl_init,original,41,popq	%rbx
+__register_sysctl_init,original,42,popq	%r14
+__register_sysctl_init,original,44,retq
+__register_sysctl_init,original,45,"movq	$0x0, %rdi"
+__register_sysctl_init,original,52,"movq	%rbx, %rsi"
+__register_sysctl_init,original,55,"movq	%r14, %rdx"
+__register_sysctl_init,original,58,popq	%rbx
+__register_sysctl_init,original,59,popq	%r14
+__register_sysctl_init,original,61,jmp	0x21fc2 <__register_sysctl_init+0x42>
+__register_sysctl_init,entry,0,endbr64
+__register_sysctl_init,entry,4,"nopl	(%rax,%rax)"
+__register_sysctl_init,entry,9,pushq	%r14
+__register_sysctl_init,entry,11,pushq	%rbx
+__register_sysctl_init,entry,12,"movq	%rdx, %rbx"
+__register_sysctl_init,entry,15,"movq	%rsi, %rdx"
+__register_sysctl_init,entry,18,"movq	%rdi, %r14"
+__register_sysctl_init,entry,21,"movq	$0x0, %rdi"
+__register_sysctl_init,entry,28,"movq	%r14, %rsi"
+__register_sysctl_init,entry,31,callq	0x24 <__ebpfos_native_live___register_sysctl_init+0x24>
+__register_sysctl_init,entry,36,"testq	%rax, %rax"
+__register_sysctl_init,entry,39,je	0x2d <__ebpfos_native_live___register_sysctl_init+0x2d>
+__register_sysctl_init,entry,41,popq	%rbx
+__register_sysctl_init,entry,42,popq	%r14
+__register_sysctl_init,entry,44,retq
+__register_sysctl_init,entry,45,"movq	$0x0, %rdi"
+__register_sysctl_init,entry,52,"movq	%rbx, %rsi"
+__register_sysctl_init,entry,55,"movq	%r14, %rdx"
+__register_sysctl_init,entry,58,popq	%rbx
+__register_sysctl_init,entry,59,popq	%r14
+__register_sysctl_init,entry,61,jmp	0x42 <__ebpfos_native_live___register_sysctl_init+0x42>

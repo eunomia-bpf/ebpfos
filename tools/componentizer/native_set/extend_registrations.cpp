@@ -19,7 +19,7 @@ int main(int argc,char **argv) {
  if(argc!=5){llvm::errs()<<"usage: extend-registrations OLD_COMPILER_DEF NEW_COMPILER_DEF REGISTRY_DEF OUTPUT_DEF\n";return 2;}
  auto before=read(argv[1]),after=read(argv[2]),catalog=read(argv[3],false);
  std::map<std::string,std::string> changed;
- if(before.sources.size()!=after.sources.size())llvm::report_fatal_error("export changed source selection");
+ if(before.sources.size()>after.sources.size())llvm::report_fatal_error("export lost source selection");
  for(auto &[source,native]:before.sources) {
   auto found=after.sources.find(source);if(found==after.sources.end())llvm::report_fatal_error("export lost source alias");
   if(found->second==native)continue;
@@ -44,11 +44,22 @@ int main(int argc,char **argv) {
  for(auto &[source,native]:before.sources)
   if(auto it=changed.find(native);it!=changed.end() && after.sources.at(source)!=it->second)
     llvm::report_fatal_error("source aliases disagree on native export");
+ // New live-code exports can add a previously unavailable source boundary.
+ // They extend the complete registry; they never replace its old entries.
+ std::set<std::string> additions;
+ for(auto &[source,native]:after.sources)if(!before.sources.count(source)) {
+  const auto &entry=after.entries.at(native);
+  if(entry.macro!="NATIVE_FUNCTION" || entry.arguments[0]!=source)
+    llvm::report_fatal_error("new source requires its own ordinary function export");
+  additions.insert(native);
+ }
  std::error_code ec;llvm::raw_fd_ostream out(argv[4],ec);if(ec)return 1;
  auto raw=llvm::MemoryBuffer::getFile(argv[3]);if(!raw)return 1;
  out<<(*raw)->getBuffer();if(!(*raw)->getBuffer().ends_with("\n"))out<<'\n';
  unsigned added=0;
- for(auto &[old,native]:changed) {
+ std::set<std::string> targets=additions;
+ for(auto &[old,native]:changed)targets.insert(native);
+ for(const auto &native:targets) {
   auto &entry=after.entries.at(native);auto existing=catalog.entries.find(native);
   std::set<std::pair<std::string,std::vector<std::string>>> expected,present;
   for(auto row:after.contracts)if(row.arguments[0]==native)expected.insert({row.macro,row.arguments});

@@ -1,0 +1,5 @@
+stage,status,detail
+source scope,diagnostic,scheduler-only source contains no outside per-CPU caller witness; fields exports 0; complete BusyBox source yields 1
+strict-import recipe,corrected,first attempt omitted EBPFOS_NATIVE_INLINE_IR; preserved logs; final same 5 roots include exact SC native_inline.o
+guest readback,corrected without rerun,15519 address count differs from metadata 24637; callable15492 preserved; final storage image then has its own successful boot
+initial field/ABI source,refused,two memblock APIs still fail retained dependency/source requirements; no weakened prototype or lifetime contracts

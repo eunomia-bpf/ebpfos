@@ -1,0 +1,16 @@
+symbol,section,var,offset,size,prestrip_exact,allocated_section_preserved
+__mod_device_table__kmod_psmouse__serio__psmouse_serio_ids,.data,31620,880764,12,1,1
+__mod_device_table__kmod_ac__acpi__ac_device_ids,.rodata,31609,1626240,64,1,1
+__mod_device_table__kmod_button__acpi__button_device_ids,.rodata,31612,1626496,192,1,1
+__mod_device_table__kmod_fan__acpi__fan_device_ids,.rodata,31613,1627072,352,1,1
+__mod_device_table__kmod_processor__acpi__processor_device_ids,.rodata,31619,1627536,96,1,1
+__mod_device_table__kmod_thermal__acpi__thermal_device_ids,.rodata,31621,1628064,64,1,1
+__mod_device_table__kmod_battery__acpi__battery_device_ids,.rodata,31611,1628560,96,1,1
+__mod_device_table__kmod_keyboard__input__kbd_ids,.rodata,31618,1643952,600,1,1
+__mod_device_table__kmod_8250__acpi__acpi_platform_serial_table,.rodata,31607,1656672,64,1,1
+__mod_device_table__kmod_8250__pnp__pnp_dev_table,.rodata,31608,1656960,2464,1,1
+__mod_device_table__kmod_i8042__pnp__pnp_kbd_devids,.rodata,31616,1670096,256,1,1
+__mod_device_table__kmod_i8042__pnp__pnp_aux_devids,.rodata,31615,1670352,192,1,1
+__mod_device_table__kmod_atkbd__serio__atkbd_serio_ids,.rodata,31610,1671504,16,1,1
+__mod_device_table__kmod_intel_pstate__x86cpu__intel_pstate_cpu_ids,.rodata,31617,1678992,696,1,1
+__mod_device_table__kmod_hid_generic__hid__hid_table,.rodata,31614,1693984,48,1,1

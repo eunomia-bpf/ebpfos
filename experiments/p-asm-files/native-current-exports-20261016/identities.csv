@@ -1,0 +1,21 @@
+path,sha256
+/workspaces/repository/.build/sc-catalog-current-20261016/native.bc,30cc63a0c8d72b813a7e48a57a3987f929c72ec349a72c9e537773a6e570f4b7
+/workspaces/repository/.build/sc-catalog-current-20261016/compiler.def,77f1b169f742c8ce8d7cfa939e1cccfebb0ce49adb67e7a2df44aea96662d785
+/workspaces/repository/.build/sc-catalog-current-20261016/registration.def,6757c9f5425a9c57f3c70c15e1f14d0f52d6340f7daec5eb861441d4e20ca52d
+/workspaces/repository/.build/sc-catalog-current-20261016/image/vmlinux,e2653f5d6c3e267068b646fead3ed89a1af49a379534c210c19691eea79497ff
+/workspaces/repository/.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T121809Z/sched/native.bc,4ec626f5304509fdf9132bdae732e5693b3b5395b6d01ed1c1e8cba440330010
+/workspaces/repository/.build/wk-whole-kernel/wk-busybox-open-scope-20261016T113039Z/native.bc,a0b0ba5ef6c85622b42f61bcd1b6374057721eef6794869a953a582c7b4084bc
+/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/native.bc,bffc7f1027246024a08eb23e1ae1cb8e843364e40437d2b8db1e8cebd50079a6
+/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/compiler.def,9fc66b3c0d9b1e4e8fa159836fe12b254cf8958b21035fd6e3cd903de81003d2
+/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/registration.def,42d008c6dbb29b69472a502ac8be97323dfb0f6c7e9464521603a2a28689a61a
+/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/seed.btf,7b075ecb0a667735228d1084544a00c6a1fbd6dd8df5d5d978bcf3a49d4e071c
+/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/image/vmlinux,90d0134304df0d751125a5e7dc6576d8860b1e22e5338195d568c8e1e5c8d7af
+/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/image/arch/x86/boot/bzImage,bd10a03eec3edef8bd002f731a1f3aafb15d43560a59a630b9be171d27690983
+/workspaces/repository/.build/sc-catalog-current-20261016/image/kernel/ebpfos/native_inline.o,2ecc8ab4c8660057b2cd85a6fd31ace7728f9aa322920f2b4b9694ed3d6b0629
+/tmp/p-current-boundary-20261016/units/11691.bc,31135bb0c7e69c6205268ecc2b270fd9a7be099aa29e30af8227c2e3ffa684b1
+/tmp/p-current-boundary-20261016/units/12067.bc,ab94c667aa8f757531fc0a5eb5f94bc35df4dc699860c8d2894693834933a9cd
+/tmp/p-current-boundary-20261016/units/12088.bc,1fe9d8b55c2b056928d2ce2492b57ac7ee32ae2ad5076e8e9ae2b4a3dba847bc
+/tmp/p-current-boundary-20261016/units/4553.bc,a3372f04732c3335b5dadb5199cc74069e935290405080eac79cdb49623da495
+/tmp/p-current-boundary-20261016/units/4554.bc,c5c8d375bf64e7afa107ec5ec3a25b15bbd01c508ee2402dd221619b345670b6
+compiler snapshot HEAD,b82331be58f3e8960373cf6e0e5573e4b7bc28fa
+/workspaces/repository/.build/wk-typed-store-storage-rebase-20261016T123922Z/image/vmlinux,d6662a33dc977ac5103cb8f92d7a23a0607fa9669f9b34b75d654e7c351fd5c8

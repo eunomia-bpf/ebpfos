@@ -1,0 +1,4 @@
+function,original_instructions,entry_instructions,original_bytes,entry_bytes,entry_same_as_previous,entry_relocs_same_as_previous,original_entry_bytes_equal,original_entry_relocs_equal
+pcpu_block_refresh_hint,49,49,174,173,1,1,0,0
+do_brk_flags,187,187,808,808,1,1,1,1
+__register_sysctl_init,21,21,66,66,1,1,1,1

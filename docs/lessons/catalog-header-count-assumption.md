@@ -52,3 +52,8 @@ a host test correction, with no KVM or admission credit.
 ## Related lessons
 
 [Unlocked carry contract](unlocked-bit-carry-contract.md), [unnecessary admission gates](unnecessary-admission-gates.md), [unwired regression tests](unwired-regression-tests.md), [frozen compiler header layout](frozen-compiler-header-layout.md).
+
+
+## Native runtime catalog counts, 2026-10-16
+
+The [combined native export replay/CSVs](../../experiments/p-asm-files/native-current-exports-20261016/analysis.md) first compares checked-dispatch metadata to15,519, the address-array count. These are different sets: SC’s actual guest reports24,635 metadata entries/15,492 callable addresses; adding the three direct exports reports24,637/15,492. The first readback stops after a successful guest. Correct the reader against actual metadata and retain complete old prototype/ID comparisons and all inherited native guard controls; do not rerun execution to repair a host assertion or expand callable permissions to satisfy a count. The same captured guest supplies the corrected readback, separately from the later final-storage image boot.

@@ -1,0 +1,9 @@
+code,stage,reason
+R1,fields,unsupported original/source ABI
+R2,fields,incomplete scalar-load projection or contracted/unsupported formal
+R3,fields,
+R4,abi,no complete live-formal mapping with supported erased inputs
+R5,abi,
+R6,retained,expired dependency: memblock_alloc_try_nid (.init.text)
+R7,retained,
+R8,retained,unknown dependency lifetime: phys_base

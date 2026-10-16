@@ -1,0 +1,11 @@
+function,arm,rc,checked_new_calls,definition_retained
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,before,0,0,True
+__initstub__kmod_build_policy__875_58_sched_dl_sysctl_init7,after,0,1,True
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,before,0,0,True
+__initstub__kmod_build_policy__858_65_sched_rt_sysctl_init7,after,0,1,True
+pcpu_block_update_hint_alloc,before,-6,0,False
+pcpu_block_update_hint_alloc,after,0,2,True
+__x64_sys_brk,before,-6,0,False
+__x64_sys_brk,after,0,1,True
+vm_brk_flags,before,-6,0,False
+vm_brk_flags,after,0,1,True

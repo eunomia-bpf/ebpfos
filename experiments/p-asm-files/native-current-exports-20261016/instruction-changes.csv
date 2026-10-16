@@ -1,0 +1,23 @@
+function,kind,added,removed,evidence
+pcpu_block_refresh_hint,entry glue,0,0,same ENDBR; fentry nop; four pushes; four pops; return
+pcpu_block_refresh_hint,argument copy,1,0,"entry+0x10 movq rdi,rbx retains the passed bitmap across calls"
+pcpu_block_refresh_hint,field load instruction,0,1,"original+0x10 movq 0x50(rdi),rax removed"
+pcpu_block_refresh_hint,field load operand,0,0,"original+0x33 addq 0x48(rdi),r14 becomes register addq; one fewer memory read"
+pcpu_block_refresh_hint,spills,0,0,four preserved registers in each body; no stack slots
+pcpu_block_refresh_hint,checks,0,0,same original branch checks; no added checks
+pcpu_block_refresh_hint,boundary calls,0,0,same direct _find_next_zero_bit/_find_next_bit/pcpu_block_update; no forwarding entry
+pcpu_block_refresh_hint,global loads,0,0,no new global access; register allocation and branch offsets differ
+do_brk_flags,entry glue,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+do_brk_flags,argument copies,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+do_brk_flags,spills,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+do_brk_flags,checks,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+do_brk_flags,boundary calls,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+do_brk_flags,global loads,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+do_brk_flags,other,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,entry glue,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,argument copies,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,spills,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,checks,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,boundary calls,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,global loads,0,0,complete native entry bytes and relocations equal original; caller JIT not measured
+__register_sysctl_init,other,0,0,complete native entry bytes and relocations equal original; caller JIT not measured

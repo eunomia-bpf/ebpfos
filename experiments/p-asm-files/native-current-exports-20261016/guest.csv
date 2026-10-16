@@ -1,0 +1,18 @@
+metric,value
+registered_ids,7374
+registration_rc,0
+replacement_rc,0
+family_pairs,16384
+family_differences,0
+native_boot_outputs,64
+native_guard_controls,7
+metadata,24637
+callable,15492
+address_catalog,15519
+guest_BTF_matches_ELF,True
+BTF_sha256,72dcf2604bb96f0397ce73dbf35b6159d862c4e881def460b0255945ce56651f
+guest_cpus,4
+guest_memory_MiB,1024
+new_source_admissions,WK pending
+new_source_activation,0
+new_timing_samples,0

@@ -1,0 +1,15 @@
+metric,value
+unchanged_non_DATASEC_ids,74688
+unchanged_FUNC_ids,24668
+old_types,74698
+new_types,74706
+exact,9557
+stripped alias,15
+nonstorage_ids_unchanged,63670
+old_func_ids_unchanged,24668
+percpu_symbols,241
+percpu_bytes,159040
+allocated_non_btf_sections,41
+unchanged,True
+btf_bytes,3062780
+final_elf_sha256,90d0134304df0d751125a5e7dc6576d8860b1e22e5338195d568c8e1e5c8d7af
