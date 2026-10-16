@@ -1,0 +1,6 @@
+raw,phase,result,successful_policy_execution
+results/pp-common-views-20261016-01,host build,missing exported-helper prototype,0
+results/pp-common-views-20261016-02,KVM compiled,local header rejects foreign table at first measurement,0
+results/pp-common-views-20261016-03,host build,misleading-indentation warning,0
+results/pp-common-views-20261016-04,host build,diagnostic remove name conflicts with stdio,0
+results/pp-common-views-20261016-05,KVM native and compiled,all controls pass,1

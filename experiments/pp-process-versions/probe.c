@@ -28,18 +28,26 @@ static const struct btf_type *pp_skip(const struct btf *b,u32 id,u32 *result)
 }
 #define btf_name_by_offset pp_name
 #define btf_type_skip_modifiers pp_skip
+#include "function_contract.h"
 #ifdef PP_PROCESS_VIEWS
 #include "function_views.h"
-#else
-#include "function_contract.h"
 #endif
 #undef btf_type_skip_modifiers
 #undef btf_name_by_offset
 struct binding {struct bpf_prog *program;int (*split)(struct vm_area_struct *,unsigned long);unsigned version;};
 struct selection {struct mutex lock;struct binding bound;};
 struct mapping {refcount_t references;void *pages;struct binding bound;struct vm_operations_struct operations;struct file *view;};
+#ifdef PP_PROCESS_VIEWS
+/* The native oracle's entries reside with the view owner: a table can outlive
+ * this consumer module, so its bare callback must not live in this module. */
+extern int pp_native_deny(struct vm_area_struct *,unsigned long);
+extern int pp_native_allow(struct vm_area_struct *,unsigned long);
+#define native_deny pp_native_deny
+#define native_allow pp_native_allow
+#else
 static noinline int native_deny(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return -EINVAL;}
 static noinline int native_allow(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return 0;}
+#endif
 static void binding_put(struct binding *b){if(b->program)bpf_prog_put(b->program);memset(b,0,sizeof(*b));}
 static __maybe_unused int binding_get(const struct pp_select *request,struct binding *out)
 {
@@ -62,9 +70,16 @@ static void mapping_close(struct vm_area_struct *vma)
 {struct mapping *m=vma->vm_private_data;if(refcount_dec_and_test(&m->references)){binding_put(&m->bound);if(m->view)fput(m->view);vfree(m->pages);kfree(m);}}
 #ifdef PP_PROCESS_VIEWS
 static u32 split_native_id;
+#ifdef PP_SEPARATE_CONSUMER
+extern struct file *pp_view_peer_get(u32 descriptor);
+#endif
 static struct file *current_view(const struct ebpfos_function_view **view)
 {
+#ifdef PP_SEPARATE_CONSUMER
+ struct file *file=pp_view_peer_get(PP_PROCESS_VIEW_FD);
+#else
  struct file *file=ebpfos_function_view_get(PP_PROCESS_VIEW_FD);
+#endif
  if(IS_ERR(file))return file;
  *view=ebpfos_function_view_data(file);
  if((*view)->count<1 || (*view)->members[0].native_function!=split_native_id){fput(file);return ERR_PTR(-EPROTOTYPE);}

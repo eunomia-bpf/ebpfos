@@ -115,6 +115,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Function-view file types belong to one implementation](lessons/function-view-file-type-per-compilation-unit.md) — A header produced distinct file types across C units; a common owner preserves recognition and leases across producer/consumer reload.
+
 - [Native LLVM entries need the kernel module code model](lessons/kernel-module-llvm-code-model.md) — Default relocations failed module loading; the native code model and mitigation settings must match the kernel.
 
 - [A native symbol was mistaken for a type flavor](lessons/native-symbol-flavor-resolution.md) — Actual lock exports existed; final import spelling repaired libbpf lookup while preserving prototype checks.

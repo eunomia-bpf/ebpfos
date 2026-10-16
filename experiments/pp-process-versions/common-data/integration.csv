@@ -1,0 +1,3 @@
+arm,owner_modules,producer_modules,separate_consumer_modules,busybox_process_groups,load_errors,process_errors,sharing_errors,remove_errors
+native,1,1,1,2,0,0,0,0
+compiled,1,1,1,2,0,0,0,0
