@@ -1,0 +1,6 @@
+path,paths,allocated_regular_bytes,active_readers,published_analysis_commit
+/workspaces/repository/results/p-native-literal-words-20261016,710,14143488,0,3d537ad2e1ca5f0a474231b90f6287f8d0e09d65
+/tmp/p-literal-words-20261016,911,1669640192,0,3d537ad2e1ca5f0a474231b90f6287f8d0e09d65
+/workspaces/repository/.build/p-native-binding-bulk-20261014/literal-words/image,32,5959680,0,3d537ad2e1ca5f0a474231b90f6287f8d0e09d65
+/workspaces/repository/.build/p-native-binding-bulk-20261014/literal-words/image-02,32,5959680,0,3d537ad2e1ca5f0a474231b90f6287f8d0e09d65
+/workspaces/repository/.build/p-native-binding-bulk-20261014/literal-words/image-03,33,6074368,0,3d537ad2e1ca5f0a474231b90f6287f8d0e09d65
