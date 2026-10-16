@@ -2,6 +2,19 @@
 
 A direct call in source, a small timestamp difference or more observed calls does not establish near-native performance for the compiled kernel.
 
+The [EV memory-policy resource follow-up/CSVs](../../experiments/eval/usefulness/resource-analysis.md)
+retains the earlier 63–64% protection-loop gain but finds a functional cost:
+under equal 512-VMA headroom the verified replacement completes 256 protection
+pairs then returns ENOMEM, while native and unchanged compiled code complete
+512. Two independent KVM pairs reproduce it. At 4,096 regions it doubles VMA
+count, adds at least 1.5 MiB of VMA struct payload and raises unmap cost roughly
+1.7–2.1x. The narrower loop result remains valid; it cannot establish a general
+policy improvement. The first unavailable sysfs-size measurement stays blank;
+actual guest BTF supplies the later payload estimate, excluding allocator and
+other metadata costs. Static memory-safety admission does not establish
+application success or account for omitted lifecycle work. Raw evidence is
+`results/ev-eval-20261016-06/`; no product verifier or budget changes.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

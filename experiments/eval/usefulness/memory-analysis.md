@@ -6,6 +6,9 @@ ordinary memory path has no existing extension hook; Linux's normal callers
 use the replacement at its original entry. Scheduler policies are excluded.
 The cost is three VMAs instead of one for the measured region.
 
+The [resource follow-up](resource-analysis.md) finds earlier ENOMEM and higher
+metadata/unmap cost. The loop gain below does not establish a general improvement.
+
 Raw: `results/ev-eval-20261016-04/` (unsuccessful equality fast path) and
 `results/ev-eval-20261016-05/` (merge policy). Eleven guests complete with zero
 controller errors: two pilot arms, three ordinary native/compiled pairs,
@@ -76,8 +79,9 @@ All guests use the same Linux 7.1.8 #6 image, Clang/LLD 18.1.3, four vCPUs,
 partially replaced native Linux with the inherited 2,048-subprogram cap
 (upstream 256), not whole-image admission or an all-eBPF kernel. No whole-image
 batch runs. Bounded functional checks are not a proof. More VMAs consume
-metadata and can reach mapping limits earlier; those costs, long-running
-allocation churn and a native changed-policy oracle remain unmeasured.
+metadata and can reach mapping limits earlier. Those costs and allocation
+churn are measured in the later resource follow-up; a native changed-policy
+oracle remains unmeasured.
 This is a workload-specific policy, not a general deployment recommendation.
 
 Reproduction follows the main README using RT's utility manifest as both

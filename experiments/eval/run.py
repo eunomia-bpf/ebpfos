@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build evaluation-only C/C++ transport and run four focused, serial KVM guests."""
+"""Build evaluation-only C/C++ transport and run focused, serial KVM guests."""
 import argparse,gzip,json,shlex,subprocess,sys,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -15,6 +15,7 @@ def main():
  p.add_argument('--faulty-manifest',type=Path,help='one normal emitted manifest row whose replacement must refuse admission')
  p.add_argument('--reservoir-observer',action='store_true',help='sample completed call spans across the full run instead of the first window')
  p.add_argument('--memory-workload',action='store_true',help='measure ordinary mmap/mprotect split and merge with fork/COW checks')
+ p.add_argument('--resource-workload',action='store_true',help='measure VMA count, churn and guest mapping-limit costs')
  p.add_argument('--merge-observer',action='store_true',help='observe shared anon_vma cases separately from ordinary timing')
  p.add_argument('--observe-function',help='select one original entry for removable span observation')
  p.add_argument('--repeat',type=int,default=1,help='independent serial guest repetitions; reverse arm order on alternate repetitions')
@@ -55,6 +56,8 @@ def main():
  build('bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'bench.c','-o',w/'bench'])
  if a.memory_workload:
   build('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_mappings.c','-o',w/'extra-bench']);files['extra-bench']=w/'extra-bench'
+ if a.resource_workload:
+  build('resource-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_resources.c','-o',w/'resource-bench']);files['resource-bench']=w/'resource-bench'
  observer=HERE/'overhead/reservoir.bpf.c'if a.reservoir_observer else ROOT/'experiments/rt-live/function_entries_observe.bpf.c'
  for label,source in [('manager',ROOT/'experiments/rt-live/function_entries.bpf.c'),('observer',observer),('invalid',HERE/'invalid.bpf.c'),('hits',HERE/'coverage/hits.bpf.c')]:
   build(label,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*defines,*inc,'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',w/(label+'.o')])

@@ -79,6 +79,9 @@ int main(int argc,char **argv) {
  rlimit limit{};getrlimit(RLIMIT_NOFILE,&limit);limit.rlim_cur=limit.rlim_max;if(setrlimit(RLIMIT_NOFILE,&limit))return 2;
  auto input=llvm::MemoryBuffer::getFile(argv[1]);if(!input)return 2;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return 2;
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
+ std::ofstream sizes("/output/type-sizes.csv");sizes<<"type,bytes\n";
+ for(const char *name:{"vm_area_struct","maple_node"}){int id=btf__find_by_name_kind(types,name,BTF_KIND_STRUCT);
+  if(id>0)sizes<<name<<','<<btf__resolve_size(types,id)<<'\n';}sizes.close();
  std::ofstream timing("/output/switch.csv"),loads("/output/loads.csv"),coverage("/output/coverage.csv"),checks("/output/checks.csv"),bytes("/output/entry-bytes.csv"),journal("/output/entry-journal.csv");
  timing<<"step,operation,from,to,transport_rc,result,state,begin_ns,end_ns,duration_ns\n";
  loads<<"function,version,rc,duration_ns\n";coverage<<"module,function,installed,observed_selection\n";
@@ -148,6 +151,7 @@ int main(int argc,char **argv) {
  for(unsigned round=0;round<4;++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
   std::vector<std::pair<std::string,std::string>> jobs={{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}};
   if(exists("/extra-bench"))jobs.push_back({"memory-mappings","/extra-bench /output/extra-"+std::to_string(sequence)});
+  if(exists("/resource-bench"))jobs.push_back({"memory-resources","/resource-bench /output/resource-"+std::to_string(sequence)});
   for(const auto &job:jobs){
    count_phase(2);auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();count_phase(0);
    workloads<<sequence<<','<<(native?0:v)<<','<<job.first<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<'\n';workloads.flush();check(job.first.c_str(),rc,0);

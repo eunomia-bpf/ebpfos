@@ -1,14 +1,39 @@
-The current usefulness experiment changes already linked `is_mergeable_anon_vma`
-in ordinary memory management, without an existing extension hook. Three
-independent KVM comparisons show 63.0–64.5% less protection-change time,
-with three VMAs instead of one. The identical-code control changes timing
-by −0.7%; separate source observations confirm the changed merge decision.
-All eleven new guests pass. [Analysis](usefulness/memory-analysis.md),
-[benefit and control](usefulness/memory-benefit.csv), [source calls](usefulness/memory-source.csv).
-Scheduler policy changes are excluded; [superseded diagnostics](usefulness/superseded-scheduler.md)
+# Evaluation, 2026-10-16
+
+[Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
+The latest evaluated cohort is frozen at 224 entries; ten KVM guests complete
+with zero controller errors in `results/ev-eval-20261016-06/`. No whole-image
+batch runs. This is partial native Linux with the inherited 2,048-subprogram
+cap, not a complete compiled kernel or pristine upstream-budget result.
+
+| Question | Latest measured evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | 224 installed; 70 observed compiled entries, including 40 scheduler logic entries; 47/1,012 canonical BusyBox entries observed | [Coverage](coverage/union-analysis.md), [every entry](coverage/union-entry-hits.csv) |
+| Overhead | Ordinary 224-entry native/compiled pair; newly linked task_woken_rt spans 80 ns native versus 150/140 ns compiled, with inputs unpaired across small guest cohorts | [Overhead](overhead/union-analysis.md), [ratios](overhead/union-ratios.csv), [spans](overhead/union-call-spans.csv) |
+| Switching | Twelve ordinary 224-entry switches: median 12.42 ms, range 3.96–43.95 ms; heartbeat overlap and outside windows retained | [Switching](switching/union-analysis.md), [requests](switching/union-requests.csv), [disruption](switching/union-disruption.csv) |
+| Safety | 1,348 entry-byte checks pass; unsafe real memory replacement rejects in two more guests; stale update and binding rollback pass | [Safety](safety/union-analysis.md), [checks](safety/union-checks.csv) |
+| Usefulness | The faster ordinary-memory policy doubles VMA count, increases unmap cost and reaches ENOMEM after 256 rather than 512 protection pairs under controlled mapping headroom | [Resource costs](usefulness/resource-analysis.md), [case summaries](usefulness/resource-summary.csv) |
+
+Usefulness targets already linked `is_mergeable_anon_vma`, with no extension
+hook. Its original three guest pairs show 63.0–64.5% lower steady protection
+cost, and source observers confirm the changed merge decision. The resource
+follow-up qualifies that benefit; a general improvement is not established.
+[Initial result](usefulness/memory-analysis.md), [initial benefit/control](usefulness/memory-benefit.csv).
+Scheduler policies are excluded. [Superseded diagnostics](usefulness/superseded-scheduler.md)
 retain the previous six completed arms separately.
 
-# Evaluation, 2026-10-16
+Reproduce the latest groups with `run.py` and the retained RT224 union manifest
+as both manifest inputs. Use fresh output/build paths; exact CLI arrays are
+in raw `*-orchestration.json.gz`. `--resource-workload` isolates the one-entry
+memory manifest and the retained policy candidate; it measures guest Linux
+mapping limits and never changes verifier budgets or host settings. Extract
+with `python3 experiments/eval/followup_report.py --raw results/ev-eval-20261016-06`.
+Sources, original inputs, raw guest output, actual clocks and verifier failures
+remain retained. Outstanding paper evidence includes full-subsystem coverage,
+matched per-call source states, loaded-copy timing variation, general in-flight
+switching safety and a useful policy with bounded resource cost/native oracle.
+
+## Earlier 185-entry cohort
 
 The follow-up runs fourteen focused KVM guests plus one preliminary compiled
 probe, with zero controller errors. Raw: `results/ev-eval-20261016-02/`.
