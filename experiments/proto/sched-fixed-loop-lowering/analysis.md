@@ -113,3 +113,6 @@ WK000746Z completed during publication:253/827 own admissions. The
 [latest source row](latest-WK.csv) retains init_rt_rq compiled/own-admitted,
 with closure incomplete. This is a named readback, not a replay of that
 newer compiler/image or a claim to optimize all253 admitted bodies.
+
+The cited raw tree was retired after pushed analysis and extracts;
+[cleanup receipt](cleanup.md) retains the exact path, publication and bytes.
