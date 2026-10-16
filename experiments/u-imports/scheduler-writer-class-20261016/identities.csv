@@ -1,0 +1,42 @@
+role,path,sha256
+before ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux,7e8b1c36b54005bf70ae32abb0fec8da9dc9558c9fe7a76dbb90065b404019db
+before boot,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/arch/x86/boot/bzImage,761ef67f61c9064eac2ab701dd62ca3c4a2ee6fe504ac412cc5826d1aa557ac1
+after ELF,.build/u-writer-apply-20261016/image/vmlinux,7804e9ded1b06f5ac795f345bf2fa86558d3c8281c23cbe8b196d3a5719ef5ae
+after boot,.build/u-writer-apply-20261016/image/arch/x86/boot/bzImage,52a855ff5ea8ab35ffddcf6801a6ced1f521a7323f5c4c8c06913da52dbc4592
+machine object,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux.o,e533afbb282b5cebc0811f2a70ddae1883fe3f771d33deb384cd95f7e5263777
+native definition,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/native-list/linux/ebpfos_native_set.def,88cebc42c3911721b69a8f1d4405aaee96c76e8f91467ab01861a06325cafaf4
+image linker,.build/u-writer-apply-20261016/image-link,c6f6559c0366299d4eec1bc4e3264f156c2d72bbd9715af0223c88891c979739
+field relocator,.build/u-writer-apply-20261016/field-relocate,a1c9824b261a1cf1f3c49e0c9b7435106756c73737ca11b1231761f5aab50128
+candidate writer plugin,.build/u-writer-apply-20261016/after-subprograms.so,21750ae317a91481a858813ca2376b89d9a3d77ab52ed1c70cc0ad284fd4aba4
+candidate driver,.build/u-writer-apply-20261016/after-driver,19e2489842e1073e5f5c0e9c684561e722f5424fbeb5e11e31ba04069f7c65da
+candidate linker,.build/u-writer-apply-20261016/after-linker,4c8d78c5d5a9d50b1e557c903c1a69b308b35a2e02624e3a51c2e186e87c8933
+resolver,.build/u-writer-apply-20261016/image/native-resolver/resolve_btfids,a7c8322ef394efc3911bcd9ce5a81a40ebd5f984e2d881e98e42849f82d1ea49
+abi.so,.build/u-writer-apply-20261016/tools/abi.so,c48a3d77e82ffa0a2b7c54c7ec5f6ce2150f4488d207d0b5aa7713ac350e82f7
+arg-packets.so,.build/u-writer-apply-20261016/tools/arg-packets.so,7498bcf6f186966744d277a5bfd2c889625973942d64c19182b443fc5cf63793
+assembly.so,.build/u-writer-apply-20261016/tools/assembly.so,0bd943cf0756e188efdb6a63744a24873c9f876a651b6f6c31cbc5060e48bee5
+bounds.so,.build/u-writer-apply-20261016/tools/bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+clamp.so,.build/u-writer-apply-20261016/tools/clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+cttz.so,.build/u-writer-apply-20261016/tools/cttz.so,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+driver,.build/u-writer-apply-20261016/tools/driver,f9d9b4c67d658bd1c356c996fdbd83997a7bdc8348885a44fc6c5984057e3e84
+fences.so,.build/u-writer-apply-20261016/tools/fences.so,6c69fe266ef4b7ac85ed06b9497dbfa3ed2adabe7edf36bb9d881b64b4d23dfc
+field-tool,.build/u-writer-apply-20261016/tools/field-tool,13de9c5463f81bf4d5f00554268d5ea2755e5fa2f94ad826515900d4803cd11a
+identities.so,.build/u-writer-apply-20261016/tools/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+induction.so,.build/u-writer-apply-20261016/tools/induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+kernel-globals.so,.build/u-writer-apply-20261016/tools/kernel-globals.so,641df932f965c6091fcf4d7ffdb59ffa97e7dc6ae82d3b15407b089dc477e782
+kop-bindings.so,.build/u-writer-apply-20261016/tools/kop-bindings.so,0dd916e825bc357a060294521f41f69234da0e82b5a42d7924572ebe1f5fb52f
+linker,.build/u-writer-apply-20261016/tools/linker,c3b2921afc26204b5129664a2f0bfb25c725b1240d443542a6af4ff041957c55
+loader,.build/u-writer-apply-20261016/tools/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+loop-counts.so,.build/u-writer-apply-20261016/tools/loop-counts.so,1536e9b187e88e8614c3752449ff1b78d7987540f8a43722902e894ffd231bb0
+memory.so,.build/u-writer-apply-20261016/tools/memory.so,b4c2278a0c916dc37f71c70c854b374687b2c59c057da696e47dfd1a2652a743
+null-checks.so,.build/u-writer-apply-20261016/tools/null-checks.so,af85b6b890d51adafb526934dfef29fb092c18e940576626e4868faeca691d7b
+offsets.so,.build/u-writer-apply-20261016/tools/offsets.so,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+returns.so,.build/u-writer-apply-20261016/tools/returns.so,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+rounded.so,.build/u-writer-apply-20261016/tools/rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+roundtrips.so,.build/u-writer-apply-20261016/tools/roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+scalar-switches.so,.build/u-writer-apply-20261016/tools/scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+scaled.so,.build/u-writer-apply-20261016/tools/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+sections.so,.build/u-writer-apply-20261016/tools/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+subprograms.so,.build/u-writer-apply-20261016/tools/subprograms.so,14ab52aa3f74f9d43633b13b3a93fd5f76f2ad03acbac3e4fb95ec3d7c62c262
+tables.so,.build/u-writer-apply-20261016/tools/tables.so,240c8cc9198d06a169c7b27c6c88bd4b4b5a3b9d2e627be593812ec781eab479
+types.so,.build/u-writer-apply-20261016/tools/types.so,0b279a215e2274a3bc5f67353b19e0f69a2c4042780f2b18da0ac54abc8655ca
+wide-integers.so,.build/u-writer-apply-20261016/tools/wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784

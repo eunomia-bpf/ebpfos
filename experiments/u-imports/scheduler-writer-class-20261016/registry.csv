@@ -1,0 +1,5 @@
+guest,loads,registry_entries,registry_groups,guest_btf_equal,btf_payload_sha256,executed_originals
+bound-poc-guest,8,7218,1,True,614bc78f68ac55fb58468223d7b765b896f983611c022339d0e842299f822c7d,0
+relative-poc-guest,8,7218,1,True,614bc78f68ac55fb58468223d7b765b896f983611c022339d0e842299f822c7d,0
+class-before-guest,61,7218,1,True,103064752030d113e11f1c95cbd74d8022f0cfa63ed35d648c23f65445e53f10,0
+class-after-guest,62,7218,1,True,614bc78f68ac55fb58468223d7b765b896f983611c022339d0e842299f822c7d,0

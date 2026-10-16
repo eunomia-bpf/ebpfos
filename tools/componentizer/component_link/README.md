@@ -221,7 +221,12 @@ layouts still require symbolic coordinates; inconsistent constant-coordinate
 markers still refuse. Extracted inputs that omit the named instruction bindings
 must first restore them against their source image with
 `ebpfos-koperation-bindings`, before image relocation and ordinary target-image
-lowering.
+lowering. A descriptor through a pointer loaded from a native per-CPU-qualified
+field retains its object-relative displacement when both complete storage graphs
+and contracts match. It is not rebased as a whole-area coordinate. Unknown origins,
+changed storage and out-of-pointee spans refuse. The [complete scheduler writer
+class](../../../experiments/u-imports/scheduler-writer-class-20261016/analysis.md)
+retains the corresponding native-pointer control and complete source permissions.
 
 `field_relocate.cpp OLD_BTF NEW_BTF INPUT.tsv OUTPUT.tsv TYPES.csv` preserves
 exact source write declarations across equal storage layouts. An optional

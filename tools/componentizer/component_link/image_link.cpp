@@ -2,6 +2,7 @@
 // Resolve retained typed IR against an execution image before ELF emission.
 // Only image-local instruction bindings and named per-CPU coordinates change.
 #include "cpu_relocations.h"
+#include "cpu_descriptor_storage.h"
 #include "../native_set/call_witness.h"
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/DebugInfo.h>
@@ -330,9 +331,11 @@ struct Link {
     // Changed layouts still require the existing direct symbolic template.
     if (!global && identicalCpuLayout && operand)
      global=dyn_cast<GlobalVariable>(getUnderlyingObject(operand));
-    if (!global || !global->getMetadata("ebpfos.percpu.area.root"))
+    bool relative=(!global || !global->getMetadata("ebpfos.percpu.area.root")) &&
+        relativeCpuDescriptor(types,operand,offset,width,module.getDataLayout());
+    if ((!global || !global->getMetadata("ebpfos.percpu.area.root")) && !relative)
      throw std::runtime_error("CPU descriptor operand needs symbolic source emission");
-    unsigned shifted=coordinate(offset,width,function.getName());
+    unsigned shifted=relative ? offset:coordinate(offset,width,function.getName());
     if (shifted>mask) throw std::runtime_error("target CPU displacement exceeds descriptor format");
     updated=(data&~mask)|shifted;
     if (identity) updated=(uint64_t(target)<<24)|shifted;

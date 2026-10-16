@@ -1,0 +1,15 @@
+control,expected_match,observed_match,passed
+same_native_graph,1,1,1
+renumbered_wrapper,1,1,1
+changed_array_extent,0,0,1
+changed_field_offset,0,0,1
+changed_value_contract,0,0,1
+changed_variable_contract,0,0,1
+different_allocation,0,0,1
+ambiguous_allocation,0,0,1
+unreferenced_sibling_removed,1,1,1
+unchanged_pointer_cell,1,1,1
+unrelated_pointee_enum_extension,1,1,1
+different_pointer_target,0,0,1
+qualified_pointer_target,0,0,1
+changed_pointee_contract,0,0,1
