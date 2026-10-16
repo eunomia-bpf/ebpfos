@@ -84,3 +84,10 @@ with no constructor/projection eBPF admission credit. The verified policy graphs
 and RT's shared bindings retain the earlier [constructor experiment's scope](constructor-analysis.md).
 Task-entry routing and larger/contextful components remain open. There is no
 kernel-submodule, verifier, JIT or budget change and no whole-image batch.
+
+After evidence commit `195cb9d72` was pushed, all three owned build trees
+were removed with no live process references: 1,415,303,168 allocated regular-file
+bytes (1349.7 MiB), counted by unique inode rather than net filesystem
+reclamation. All 26 generated tables reproduce byte-for-byte after deletion.
+[Build retirement](projection-data/build-retirement.csv) retains the path counts;
+raw runs, borrowed inputs and foreign work remain.

@@ -1,0 +1,4 @@
+path,regular_files,allocated_regular_file_bytes,logical_regular_file_bytes,evidence_commit,live_references,removed
+.build/pp-projection-host-20261016-01,56,13893632,13717970,195cb9d723b7d312dafb4bf8fe2711bf33975674,0,1
+.build/pp-projection-image-20261016-01,2321,912596992,935292072,195cb9d723b7d312dafb4bf8fe2711bf33975674,0,1
+.build/pp-projection-kvm-20261016-01,2786,488812544,479848870,195cb9d723b7d312dafb4bf8fe2711bf33975674,0,1
