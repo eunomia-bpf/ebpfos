@@ -11,3 +11,6 @@ final_tool_source,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-f
 frozen_relink_source,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/source/tools/componentizer/native_set/relink_registered_image.py,24636,7870d99e7a0abe36d14d407aa07153af340be1982e4dd4c354ff639a9e7bf3ec
 final_tool_binary,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/finalize-linked-storage-system,60424,48506e8c7d179311a0e0c56f3f58d92ee5365a42d3218a6e369ba0e30048565d
 pre_final_BTF_ELF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/.tmp_vmlinux1.btf.o,3205792,cf11197ae6b3f708f8c9025172d68e4a77ebecf71cd77854d73a60a917c53a0c
+BPF_transport,/workspaces/repository/.build/sc-l1-refresh-20261016/transport.bpf.o,4920,4b31ef593da40e25de2e0b6d81261a87f3255aa5e6834f2a29343f979d2190cb
+BPF_loader,/workspaces/repository/.build/sc-l1-refresh-20261016/transport-control,5216480,9705f66bd1cd06c7ec78c6526ee90286037992548a8cc8d91d345c8b8b771bd4
+guest_initramfs,/workspaces/repository/results/sc-datasec-final-20261016/registration-initramfs.gz,3246594,d8cfa799b3448d911aa673594a510f4468f6aad14d8cfd8e51c77b2f811eb53d
