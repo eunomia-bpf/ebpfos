@@ -1,5 +1,12 @@
 experiment,group,arm,functions,native,errors
 early-equality,probe,compiled-plain,200,0,0
 early-equality,probe,native-plain,200,1,0
+defer-populated,identical-control,compiled-plain,200,0,0
+defer-populated,observed,compiled-observed,200,0,0
+defer-populated,observed,native-observed,200,1,0
 defer-populated,repeated/repeat-00,compiled-plain,200,0,0
 defer-populated,repeated/repeat-00,native-plain,200,1,0
+defer-populated,repeated/repeat-01,compiled-plain,200,0,0
+defer-populated,repeated/repeat-01,native-plain,200,1,0
+defer-populated,repeated/repeat-02,compiled-plain,200,0,0
+defer-populated,repeated/repeat-02,native-plain,200,1,0

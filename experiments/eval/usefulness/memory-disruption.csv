@@ -2,6 +2,17 @@ experiment,group,arm,window,samples,median_ns,p99_ns,maximum_ns
 early-equality,probe,compiled-plain,outside-switch,2556,4001334.0,8867278,36050641
 early-equality,probe,compiled-plain,overlaps-switch,33,4121662,8375286,8375286
 early-equality,probe,native-plain,outside-switch,2642,4003300.0,10572530,83858628
+defer-populated,identical-control,compiled-plain,outside-switch,2719,4004333,12194002,141427803
+defer-populated,identical-control,compiled-plain,overlaps-switch,40,4025078.5,8283010,8283010
+defer-populated,observed,compiled-observed,outside-switch,3156,4006898.0,12294928,86606263
+defer-populated,observed,compiled-observed,overlaps-switch,43,4074629,25390545,25390545
+defer-populated,observed,native-observed,outside-switch,2952,4004529.5,8619492,30131920
 defer-populated,repeated/repeat-00,compiled-plain,outside-switch,2334,4001739.0,12830899,64134233
 defer-populated,repeated/repeat-00,compiled-plain,overlaps-switch,43,4059715,20016739,20016739
 defer-populated,repeated/repeat-00,native-plain,outside-switch,2463,4002129,8223643,132426817
+defer-populated,repeated/repeat-01,compiled-plain,outside-switch,2445,4005819,12017158,41031433
+defer-populated,repeated/repeat-01,compiled-plain,overlaps-switch,39,4027709,56213271,56213271
+defer-populated,repeated/repeat-01,native-plain,outside-switch,2550,4005550.0,11856141,77701781
+defer-populated,repeated/repeat-02,compiled-plain,outside-switch,2552,4007926.5,12268410,45775193
+defer-populated,repeated/repeat-02,compiled-plain,overlaps-switch,46,4071828.0,11995273,11995273
+defer-populated,repeated/repeat-02,native-plain,outside-switch,2835,4010560,13239385,80697476

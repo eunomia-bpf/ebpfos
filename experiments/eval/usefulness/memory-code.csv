@@ -1,5 +1,13 @@
 experiment,group,arm,version,jit_bytes,btf_id
 early-equality,probe,compiled-plain,1,380,22
 early-equality,probe,compiled-plain,2,433,22
+defer-populated,identical-control,compiled-plain,1,380,22
+defer-populated,identical-control,compiled-plain,2,380,22
+defer-populated,observed,compiled-observed,1,380,22
+defer-populated,observed,compiled-observed,2,435,22
 defer-populated,repeated/repeat-00,compiled-plain,1,380,22
 defer-populated,repeated/repeat-00,compiled-plain,2,435,22
+defer-populated,repeated/repeat-01,compiled-plain,1,380,22
+defer-populated,repeated/repeat-01,compiled-plain,2,435,22
+defer-populated,repeated/repeat-02,compiled-plain,1,380,22
+defer-populated,repeated/repeat-02,compiled-plain,2,435,22

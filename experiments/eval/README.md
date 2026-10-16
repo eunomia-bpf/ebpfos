@@ -1,9 +1,11 @@
 The current usefulness experiment changes already linked `is_mergeable_anon_vma`
-in ordinary memory management, without an existing extension hook. The first
-KVM pair shows 63.77% less protection-change work with three VMAs instead of
-one; independent repetitions are underway. [Analysis](usefulness/memory-analysis.md)
-and [small benefit extract](usefulness/memory-benefit.csv). Scheduler policy
-changes are excluded; [superseded diagnostics](usefulness/superseded-scheduler.md)
+in ordinary memory management, without an existing extension hook. Three
+independent KVM comparisons show 63.0–64.5% less protection-change time,
+with three VMAs instead of one. The identical-code control changes timing
+by −0.7%; separate source observations confirm the changed merge decision.
+All eleven new guests pass. [Analysis](usefulness/memory-analysis.md),
+[benefit and control](usefulness/memory-benefit.csv), [source calls](usefulness/memory-source.csv).
+Scheduler policy changes are excluded; [superseded diagnostics](usefulness/superseded-scheduler.md)
 retain the previous six completed arms separately.
 
 # Evaluation, 2026-10-16

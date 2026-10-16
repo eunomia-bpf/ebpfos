@@ -17,7 +17,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--early',type=Path,required=True);p.add_argument('--policy',type=Path,required=True);a=p.parse_args()
  work=[];checks=[];switches=[];sources=[];identities=[];codes=[];loads=[];attempts=[];disruption=[];outputs=defaultdict(set);summaries=[]
  for experiment,raw in [('early-equality',a.early),('defer-populated',a.policy)]:
-  for log in sorted(raw.rglob('*build*.log.gz'))+sorted(raw.glob('*transform*.log.gz'))+sorted(raw.glob('*emit*.log.gz')):
+  for log in sorted(set(raw.rglob('*build*.log.gz'))|set(raw.glob('*transform*.log.gz'))|set(raw.glob('*emit*.log.gz'))):
    try:d=json.loads(text(log).splitlines()[0])
    except (ValueError,KeyError):continue
    attempts.append(dict(experiment=experiment,raw_log=str(log),rc=d['rc']))
@@ -59,8 +59,10 @@ def main():
     path=armroot/('is_mergeable_anon_vma-'+kind+'.exports.csv.gz')
     if path.exists():
      r=next(r for r in rows(path)if r['function']=='is_mergeable_anon_vma');codes.append(dict(**key,version=version,jit_bytes=r['jit_bytes'],btf_id=r['btf_id']))
-   spans=defaultdict(list)
+   spans=defaultdict(list);span_counts=defaultdict(lambda:defaultdict(int))
    for r in rows(armroot/'spans.csv.gz'):
+    if r['sample']in ['0','']:
+     for column in ['entries','total','omitted','unpaired','migrated','switched','entry_lost']:span_counts[int(r['version'])][column]+=int(r[column])
     if r['ns']:spans[int(r['version'])].append(int(r['ns']))
    stat=armroot/'merge-stats.csv.gz';versions=defaultdict(lambda:defaultdict(int))
    if stat.exists():
@@ -69,7 +71,7 @@ def main():
       if column not in ['version','cpu']:versions[int(r['version'])][column]+=int(value)
    for v in sorted(set(versions)|set(spans)):
     vals=spans[v];d=versions[v]
-    sources.append(dict(**key,version=v,**{column:d.get(column,'')for column in ['calls','read_failed','shared','unequal','shared_false','returned_true','populated_shared','populated_false']},span_samples=len(vals),span_median_ns=statistics.median(vals)if vals else'',span_p99_ns=sorted(vals)[math.ceil(len(vals)*.99)-1]if vals else''))
+    sources.append(dict(**key,version=v,**{column:d.get(column,'')for column in ['calls','read_failed','shared','unequal','shared_false','returned_true','populated_shared','populated_false']},**{'span_'+column:span_counts[v].get(column,'')for column in ['entries','total','omitted','unpaired','migrated','switched','entry_lost']},observer_recursion_misses=sum(int(r['recursion_misses'])for r in rows(armroot/'observer-misses.csv.gz')),span_samples=len(vals),span_median_ns=statistics.median(vals)if vals else'',span_p99_ns=sorted(vals)[math.ceil(len(vals)*.99)-1]if vals else''))
  for job,bodies in outputs.items():assert len(bodies)==1,(job,'fixed output differs')
  benefit=[]
  for experiment,group in sorted({(r['experiment'],r['group'])for r in work}):
@@ -78,7 +80,9 @@ def main():
   for r in subset:byversion[int(r['version'])].append(float(r['ns_per_pair']))
   if not byversion.get(1)or not byversion.get(2):continue
   old,new=map(statistics.median,[byversion[1],byversion[2]]);native=statistics.median(byversion[0])if byversion[0]else''
-  benefit.append(dict(experiment=experiment,group=group,samples_old=len(byversion[1]),samples_new=len(byversion[2]),native_ns_per_pair=native,old_ns_per_pair=old,new_ns_per_pair=new,reduction_percent=100*(1-new/old),old_over_native=old/native if native else'',new_over_native=new/native if native else''))
+  commands={v:statistics.median(int(r['duration_ns'])for r in subset if int(r['version'])==v)for v in [1,2]}
+  vmas={v:','.join(sorted({r['vmas_after']for r in subset if int(r['version'])==v}))for v in [1,2]}
+  benefit.append(dict(experiment=experiment,group=group,samples_old=len(byversion[1]),samples_new=len(byversion[2]),native_ns_per_pair=native,old_ns_per_pair=old,new_ns_per_pair=new,reduction_percent=100*(1-new/old),old_over_native=old/native if native else'',new_over_native=new/native if native else'',old_command_median_ns=commands[1],new_command_median_ns=commands[2],command_reduction_percent=100*(1-commands[2]/commands[1]),old_vmas_after=vmas[1],new_vmas_after=vmas[2]))
  for filename,data in [('memory-workloads.csv',work),('memory-benefit.csv',benefit),('memory-checks.csv',checks),('memory-switches.csv',switches),('memory-source.csv',sources),('memory-identity.csv',identities),('memory-code.csv',codes),('memory-loads.csv',loads),('memory-attempts.csv',attempts),('memory-disruption.csv',disruption),('memory-completions.csv',summaries)]:write(HERE/filename,data)
  print(json.dumps(dict(completions=summaries,benefit=benefit,sources=sources),indent=2))
 if __name__=='__main__':main()

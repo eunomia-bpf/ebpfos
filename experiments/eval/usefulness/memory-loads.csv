@@ -1,5 +1,13 @@
 experiment,group,arm,function,version,rc,duration_ns
 early-equality,probe,compiled-plain,is_mergeable_anon_vma,1,0,1366102813
 early-equality,probe,compiled-plain,is_mergeable_anon_vma,2,0,132644082
+defer-populated,identical-control,compiled-plain,is_mergeable_anon_vma,1,0,9617885
+defer-populated,identical-control,compiled-plain,is_mergeable_anon_vma,2,0,9970662
+defer-populated,observed,compiled-observed,is_mergeable_anon_vma,1,0,8113578
+defer-populated,observed,compiled-observed,is_mergeable_anon_vma,2,0,16052201
 defer-populated,repeated/repeat-00,compiled-plain,is_mergeable_anon_vma,1,0,9961459
 defer-populated,repeated/repeat-00,compiled-plain,is_mergeable_anon_vma,2,0,10121672
+defer-populated,repeated/repeat-01,compiled-plain,is_mergeable_anon_vma,1,0,9130733
+defer-populated,repeated/repeat-01,compiled-plain,is_mergeable_anon_vma,2,0,8202773
+defer-populated,repeated/repeat-02,compiled-plain,is_mergeable_anon_vma,1,0,28231283
+defer-populated,repeated/repeat-02,compiled-plain,is_mergeable_anon_vma,2,0,18148453
