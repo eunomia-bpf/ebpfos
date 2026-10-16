@@ -1,0 +1,169 @@
+member,line_in_preview,record,key,value
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,run,/workspaces/repository/results/pp-process-versions-20261016-13
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.native_ir,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/provider-native.bc
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.native_ir_sha256,72ed49db17694099e51d92b316f13f22b3c59f196ce3f087629b0b6d358d8103
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.elf_plugin,/workspaces/repository/.build/rt-scheduler-frontier-20261015-07/tools/prepare.so
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.elf_plugin_sha256,2e14a249d046f28e085d50a191f5c43fac231e808ae5bc5c21789306bce7de7a
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.source_symbol,special_mapping_split
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.source_body_supplied_by_driver,false
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.compiler_rule,existing lowerAddressValueArguments
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,source.variant,allow version remains an intentional private-page policy change
+pp-process-tables-legacy-20261016-01/reused-input.json.gz,0,json,scope,unchanged retained objects; every program is freshly loaded and verified
+pp-process-tables-legacy-20261016-01/gcc-version.log.gz,1,observation,text,"{""argv"": [""gcc"", ""--version""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/gcc-version.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/gcc-version.log.gz,2,observation,text,gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+pp-process-tables-legacy-20261016-01/gcc-version.log.gz,3,observation,text,"Copyright (C) 2023 Free Software Foundation, Inc."
+pp-process-tables-legacy-20261016-01/gcc-version.log.gz,4,observation,text,This is free software; see the source for copying conditions.  There is NO
+pp-process-tables-legacy-20261016-01/gcc-version.log.gz,5,observation,text,warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+pp-process-tables-legacy-20261016-01/wrong-return-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-process-tables-20261016/wrong-return.o""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/wrong-return-bytecode.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/worker-build.log.gz,1,observation,text,"{""argv"": [""gcc"", ""-O2"", ""-static"", ""/workspaces/repository/experiments/pp-process-versions/worker.c"", ""-o"", ""/workspaces/repository/.build/pp-process-tables-20261016/worker""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/worker-build.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/control-build.log.gz,1,observation,text,"{""argv"": [""clang++-18"", ""-O2"", ""-static"", ""-I"", ""/workspaces/repository/kernel/tools/lib"", ""-I"", ""/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/pp-process-versions/control.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/.build/pp-process-tables-20261016/control""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/control-build.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/helper-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-process-tables-20261016/helper.o""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/helper-bytecode.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv.length,16
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[0],qemu-system-x86_64
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[1],-enable-kvm
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[2],-cpu
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[3],host
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[4],-smp
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[5],4
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[6],-m
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[7],2048
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[8],-kernel
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[10],-initrd
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[11],/workspaces/repository/.build/pp-process-tables-20261016/guests/pp-process-tables-legacy-20261016-01/compiled-guest/initramfs.gz
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[12],-append
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[14],-nographic
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,argv[15],-no-reboot
+pp-process-tables-legacy-20261016-01/compiled-command.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,kernel_commit,9bb7bc65329340e1b848c34026ac1a3bfef4a922
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,image_sha256,af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,contract_sha256,02284b7aad1cd7e525d6868a2489f0ea7be5c34461d5c654c58fbb18d88df065
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,kernel_compile,"#define UTS_MACHINE		""x86_64""
+#define LINUX_COMPILE_BY	""root""
+#define LINUX_COMPILE_HOST	""coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5""
+#define LINUX_COMPILER		""gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42""
+"
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,native_headers,b809cfaaf37b
+pp-process-tables-legacy-20261016-01/context.json.gz,0,json,scope,private VMA split policies; original may_split caller; RT cold function contract; no whole-image batch
+pp-process-tables-legacy-20261016-01/compiled-serial.log.gz,9,observation,text,RT_COMPONENT_RESULTS_BEGIN
+pp-process-tables-legacy-20261016-01/compiled-serial.log.gz,339,observation,text,RT_COMPONENT_RESULTS_END
+pp-process-tables-legacy-20261016-01/module-build.log.gz,1,observation,text,"{""argv"": [""make"", ""-s"", ""-C"", ""/workspaces/repository/.build/pp-process-tables-20261016/native-source"", ""O=/workspaces/repository/.build/pp-process-tables-20261016/native-build"", ""M=/workspaces/repository/.build/pp-process-tables-20261016"", ""modules"", ""-j2""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/module-build.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/module-build.log.gz,1,field,O,"/workspaces/repository/.build/pp-process-tables-20261016/native-build"","
+pp-process-tables-legacy-20261016-01/module-build.log.gz,1,field,M,"/workspaces/repository/.build/pp-process-tables-20261016"","
+pp-process-tables-legacy-20261016-01/runner.log.gz,1,observation,text,compiled KVM passed
+pp-process-tables-legacy-20261016-01/clang-version.log.gz,1,observation,text,"{""argv"": [""clang-18"", ""--version""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/clang-version.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/clang-version.log.gz,2,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+pp-process-tables-legacy-20261016-01/clang-version.log.gz,3,observation,text,Target: x86_64-pc-linux-gnu
+pp-process-tables-legacy-20261016-01/clang-version.log.gz,4,observation,text,Thread model: posix
+pp-process-tables-legacy-20261016-01/clang-version.log.gz,5,observation,text,InstalledDir: /usr/bin
+pp-process-tables-legacy-20261016-01/module-disassembly.log.gz,1,observation,text,"{""argv"": [""objdump"", ""-dr"", ""/workspaces/repository/.build/pp-process-tables-20261016/probe.o""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/module-disassembly.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/module-disassembly.log.gz,994,observation,text,c5e: R_X86_64_PLT32	__stack_chk_fail-0x4
+pp-process-tables-legacy-20261016-01/deny-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-process-tables-20261016/deny.o""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/deny-bytecode.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/allow-bytecode.log.gz,1,observation,text,"{""argv"": [""llvm-objdump-18"", ""-dr"", ""/workspaces/repository/.build/pp-process-tables-20261016/allow.o""], ""rc"": 0}"
+pp-process-tables-legacy-20261016-01/allow-bytecode.log.gz,1,json_log_field,rc,0
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,rows,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns.length,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[0],column_1
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[1],column_2
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[2],column_3
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[3],column_4
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[4],column_5
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[5],column_6
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,columns[6],column_7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,malformed_rows,3
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,header_recognized,false
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,preface.length,0
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,schema_known,false
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,schema_source,unknown
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,outcomes.length,0
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows.length,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0].length,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][0],worker
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][1],1
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][2],85
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][3],81
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][4],32
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][5],34
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[0][6],12288
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1].length,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][0],worker
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][1],0
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][2],82
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][3],80
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][4],32
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][5],34
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[1][6],12288
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2].length,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][0],worker
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][1],0
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][2],83
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][3],80
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][4],32
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][5],34
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[2][6],12288
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3].length,7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][0],worker
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][1],1
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][2],84
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][3],81
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][4],32
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][5],34
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[3][6],12288
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[4].length,5
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[4][0],loaded
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[4][1],deny
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[4][2],5
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[4][3],6
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[4][4],2
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[5].length,5
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[5][0],loaded
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[5][1],allow
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[5][2],7
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[5][3],8
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[5][4],2
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6].length,8
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][0],summary
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][1],compiled
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][2],2
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][3],4
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][4],136
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][5],6
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][6],2
+pp-process-tables-legacy-20261016-01/compiled/cases.csv.gz,0,json,small_rows[6][7],0
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,1,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,350,observation,text,"[    2.094046] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,357,observation,text,[    2.111641] busybox (69) used greatest stack depth: 13848 bytes left
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,358,observation,text,[    2.133067] busybox (75) used greatest stack depth: 13840 bytes left
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,361,observation,text,[    2.652947] busybox (78) used greatest stack depth: 13808 bytes left
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,362,observation,text,[    2.916229] worker (85) used greatest stack depth: 13360 bytes left
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,363,observation,text,[    2.916459] worker (82) used greatest stack depth: 13312 bytes left
+pp-process-tables-legacy-20261016-01/compiled/kernel.log.gz,364,observation,text,[    2.918749] control (79) used greatest stack depth: 13032 bytes left
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,rows,2049
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns.length,6
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns[0],column_1
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns[1],column_2
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns[2],column_3
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns[3],column_4
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns[4],column_5
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,columns[5],column_6
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,malformed_rows,0
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,header_recognized,false
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,preface.length,0
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,schema_known,false
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,schema_source,unknown
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,outcomes.length,0
+pp-process-tables-legacy-20261016-01/compiled/costs.csv.gz,0,json,small_rows.length,0
+pp-process-tables-legacy-20261016-01:artifact-counts,0,json,regular_files,54
+pp-process-tables-legacy-20261016-01:artifact-counts,0,json,member_bytes,2853175
+pp-process-tables-legacy-20261016-01:artifact-counts,0,json,extensions..gz,54
