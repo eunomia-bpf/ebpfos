@@ -1,0 +1,4 @@
+stage,tests,passed,errors,cause
+initial archived fixture,2,0,2,retired historical root-compile-checkpoint path
+first self-contained fixture,2,1,1,temporary raw outside report ROOT
+final self-contained fixture,2,2,0,none

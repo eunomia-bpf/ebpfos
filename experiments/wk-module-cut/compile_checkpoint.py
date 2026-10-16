@@ -67,7 +67,7 @@ def emit(raw,output,members,module,previous=None,*,publish=False,update_status=F
 
 Against `{previous.name if previous else 'no baseline'}`: {gained} compile gains,{lost} losses. {counts['terminal_compile_rows_restored']} rows restore terminal compilation receipts; this is not a count of all stage-cache hits or saved time. Recorded identities determine which compiler and registered boundary inputs changed; this pair alone does not isolate one compiler rule. Actual later-stage/verifier results will supersede this compiler-only extract. Native bodies receive no eBPF credit, and missing real callees will remain dependency obligations rather than placeholders.
 
-Raw: `{raw_path}` and the adjacent compressed compiler logs. This extractor adds zero compiler/KVM calls and copies no canonical input. The existing whole-image and scoped batches continue. The snapshot predates verifier joining, so it does not infer admission, closure, real-entry execution, or per-call costs. The dependency row is explicitly pending rather than zero.
+Raw: `{raw_path}` and the adjacent compressed compiler logs. This extractor adds zero compiler/KVM calls and copies no canonical input. This scoped batch continues beyond root compilation. The snapshot predates verifier joining, so it does not infer admission, closure, real-entry execution, or per-call costs. The dependency row is explicitly pending rather than zero.
 ''')
     paths=[str(p.relative_to(ROOT)) for p in output.iterdir() if p.is_file()] if publish else []
     if update_status:
