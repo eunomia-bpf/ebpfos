@@ -94,3 +94,8 @@ python3 experiments/proto/sched-percpu-array-checks/run.py --out results/<fresh>
 python3 experiments/proto/sched-percpu-array-checks/controls.py --raw results/<fresh>
 python3 experiments/proto/sched-percpu-array-checks/report.py --raw results/<fresh>
 ```
+
+
+After the analysis and tables were pushed in `8feaac27f`, this completed raw
+tree was retired under the disk policy. Source and all small extracts remain.
+[Removed paths, sizes and reader check](retirement.md).

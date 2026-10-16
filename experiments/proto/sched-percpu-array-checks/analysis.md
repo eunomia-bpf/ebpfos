@@ -83,3 +83,8 @@ vmlinux `30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb`;
 source units and frozen loader/driver/linker/write compiler are WK062409Z's
 exact retained inputs. The historical2048 cap is unused by these2-function
 objects. No missing failure is promoted to admission.
+
+
+After the analysis and tables were pushed in `8feaac27f`, this completed raw
+tree was retired under the disk policy. Source and all small extracts remain.
+[Removed paths, sizes and reader check](retirement.md).
