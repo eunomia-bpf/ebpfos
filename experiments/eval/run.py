@@ -15,6 +15,9 @@ def main():
  p.add_argument('--faulty-manifest',type=Path,help='one normal emitted manifest row whose replacement must refuse admission')
  p.add_argument('--reservoir-observer',action='store_true',help='sample completed call spans across the full run instead of the first window')
  p.add_argument('--memory-workload',action='store_true',help='measure ordinary mmap/mprotect split and merge with fork/COW checks')
+ p.add_argument('--guest-memory-mib',type=int,default=2048,help='guest RAM, recorded in the actual QEMU command')
+ p.add_argument('--guest-progress',action='store_true',help='write cold-control stage names to the serial console for incomplete-guest diagnosis')
+ p.add_argument('--lifecycle-workload',action='store_true',help='retain a process address space across a resource-triggered rollback')
  p.add_argument('--resource-workload',action='store_true',help='measure VMA count, churn and guest mapping-limit costs')
  p.add_argument('--merge-observer',action='store_true',help='observe shared anon_vma cases separately from ordinary timing')
  p.add_argument('--observe-function',help='select one original entry for removable span observation')
@@ -58,6 +61,8 @@ def main():
   build('extra-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_mappings.c','-o',w/'extra-bench']);files['extra-bench']=w/'extra-bench'
  if a.resource_workload:
   build('resource-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_resources.c','-o',w/'resource-bench']);files['resource-bench']=w/'resource-bench'
+ if a.lifecycle_workload:
+  build('lifecycle-bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'usefulness/memory_lifecycle.c','-o',w/'lifecycle-bench']);files['lifecycle-bench']=w/'lifecycle-bench'
  observer=HERE/'overhead/reservoir.bpf.c'if a.reservoir_observer else ROOT/'experiments/rt-live/function_entries_observe.bpf.c'
  for label,source in [('manager',ROOT/'experiments/rt-live/function_entries.bpf.c'),('observer',observer),('invalid',HERE/'invalid.bpf.c'),('hits',HERE/'coverage/hits.bpf.c')]:
   build(label,['clang-18','-target','bpf','-mcpu=v3','-O2','-g',*defines,*inc,'-I/usr/include/x86_64-linux-gnu','-c',source,'-o',w/(label+'.o')])
@@ -71,8 +76,8 @@ def main():
   if repetition%2:arms=list(reversed(arms))
   output=o if a.repeat==1 else o/('repeat-%02d'%repetition);work=w if a.repeat==1 else w/('repeat-%02d'%repetition)
   for arm in arms:
-   mode,observation=arm.split('-');environment='RT_CPU_HOTPLUG=1 '+('EV_MERGE_OBSERVE=1 'if a.merge_observer else'')+('EV_OBSERVE_FUNCTION='+shlex.quote(a.observe_function)+' 'if a.observe_function else'');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+environment+'/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
-   packed(output/(arm+'-launch.sh.gz'),launch.encode());guest(work/arm,output,a.image.resolve(),files,launch,arm)
+   mode,observation=arm.split('-');environment='RT_CPU_HOTPLUG=1 '+('EV_PROGRESS=1 'if a.guest_progress else'')+('EV_MERGE_OBSERVE=1 'if a.merge_observer else'')+('EV_OBSERVE_FUNCTION='+shlex.quote(a.observe_function)+' 'if a.observe_function else'');launch='/bin/busybox --install -s /bin\nmkdir -p /tmp\n'+environment+'/bin/busybox taskset -c 0 /controller /functions.json /manager.o /observer.o '+mode+' '+observation+' > /output/controller.log 2>&1\necho $? > /output/controller.rc\n'
+   packed(output/(arm+'-launch.sh.gz'),launch.encode());guest(work/arm,output,a.image.resolve(),files,launch,arm,memory_mib=a.guest_memory_mib)
    rc=int(gzip.decompress((output/arm/'controller.rc.gz').read_bytes()))
    if rc:raise RuntimeError(arm+' controller rc='+str(rc)+'; inspect '+str(output/arm/'controller.log.gz'))
    summary=json.loads(gzip.decompress((output/arm/'summary.json.gz').read_bytes()))

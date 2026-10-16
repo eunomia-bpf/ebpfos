@@ -9,7 +9,7 @@ from kvm_guest import GuestProcess
 def packed(path,data):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 
-def guest(work,out,image,files,launch,label):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048):
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
@@ -45,7 +45,7 @@ echo RT_COMPONENT_COMPLETE
     initrd=fs.parent/'initramfs.gz';packed(initrd,archive.stdout)
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
-    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m','2048','-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init','-nographic','-no-reboot']
+    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init','-nographic','-no-reboot']
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:

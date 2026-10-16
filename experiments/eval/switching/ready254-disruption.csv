@@ -1,0 +1,17 @@
+group,arm,guest_memory_mib,bindings,window,samples,median_ns,p99_ns,maximum_ns
+coverage,native-counted,2048,254,outside-switch,1425,4003286,14157732,37708784
+coverage4g,native-counted,4096,254,outside-switch,1414,4002339.0,8093380,20139908
+isolated-observer,compiled-counted,2048,1,outside-switch,1371,4001969,11970757,57757965
+isolated-observer,compiled-counted,2048,1,overlaps-switch,56,4006924.5,11986997,11986997
+lifecycle/repeat-00,compiled-plain,2048,1,outside-switch,1422,4002206.5,12020164,40000641
+lifecycle/repeat-00,compiled-plain,2048,1,overlaps-switch,79,3987991,11999703,11999703
+lifecycle/repeat-00,native-plain,2048,1,outside-switch,1325,4001348,12023525,26939959
+lifecycle/repeat-01,compiled-plain,2048,1,outside-switch,1391,4001572,11995783,31997419
+lifecycle/repeat-01,compiled-plain,2048,1,overlaps-switch,39,4002341,8021563,8021563
+lifecycle/repeat-01,native-plain,2048,1,outside-switch,1339,4002424,12021595,286917118
+plain254/repeat-00,compiled-plain,2048,254,outside-switch,1715,4001985,9513856,26793995
+plain254/repeat-00,compiled-plain,2048,254,overlaps-switch,35,4002815,8027190,8027190
+plain254/repeat-00,native-plain,2048,254,outside-switch,1275,4002271,11924001,20044907
+plain254/repeat-01,compiled-plain,2048,254,outside-switch,1419,4002221,12021574,174656098
+plain254/repeat-01,compiled-plain,2048,254,overlaps-switch,53,3994651,6810455,6810455
+plain254/repeat-01,native-plain,2048,254,outside-switch,1260,4002046.0,11992185,40036775

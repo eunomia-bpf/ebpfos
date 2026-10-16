@@ -5,9 +5,16 @@
 #undef main
 #include "../rt-live/function_entries_observe.h"
 #include "usefulness/merge_observe.h"
+#include "usefulness/lifecycle.h"
 #include <time.h>
 #include <algorithm>
 #include <cstdio>
+static void ev_progress(const std::string &stage) {
+ if(!getenv("EV_PROGRESS"))return;
+ unsigned long long available=0;char line[128];FILE *memory=fopen("/proc/meminfo","r");
+ if(memory){while(fgets(line,sizeof(line),memory))if(sscanf(line,"MemAvailable: %llu kB",&available)==1)break;fclose(memory);}
+ FILE *console=fopen("/dev/console","w");if(console){fprintf(console,"EV_PROGRESS %s mem_available_kib=%llu\n",stage.c_str(),available);fclose(console);}
+}
 static unsigned long long now_ns() {
  timespec t{};clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec*1000000000ULL+t.tv_nsec;
 }
@@ -100,8 +107,8 @@ int main(int argc,char **argv) {
   Candidate c{};c.name=row->getString("function")->str();c.module=row->getString("module")->str();
   auto obj=row->getString("object")->str(),table=row->getString("fields")->str();auto next=row->getString("next_object"),nt=row->getString("next_fields");
   c.ip=*row->getObject("site")->getInteger("trace_address");unsigned index=ready.size();
-  if(!native){auto begin=now_ns();c.first=load(obj.c_str(),c.name.c_str(),table.c_str(),"/output/"+c.name+"-first");loads<<c.name<<",1,"<<c.first.rc<<','<<now_ns()-begin<<'\n';
-   begin=now_ns();c.second=load(next?next->str().c_str():obj.c_str(),c.name.c_str(),nt?nt->str().c_str():table.c_str(),"/output/"+c.name+"-second");loads<<c.name<<",2,"<<c.second.rc<<','<<now_ns()-begin<<'\n';
+  if(!native){ev_progress("load first "+c.name);auto begin=now_ns();c.first=load(obj.c_str(),c.name.c_str(),table.c_str(),"/output/"+c.name+"-first");loads<<c.name<<",1,"<<c.first.rc<<','<<now_ns()-begin<<'\n';
+   ev_progress("load second "+c.name);begin=now_ns();c.second=load(next?next->str().c_str():obj.c_str(),c.name.c_str(),nt?nt->str().c_str():table.c_str(),"/output/"+c.name+"-second");loads<<c.name<<",2,"<<c.second.rc<<','<<now_ns()-begin<<'\n';
    if(c.first.rc||c.second.rc){++errors;close(c.first);close(c.second);continue;}
    int nid=btf__find_by_name_kind(types,c.name.c_str(),BTF_KIND_FUNC),id=btf__find_by_name_kind(bpf_object__btf(c.first.object),c.name.c_str(),BTF_KIND_FUNC),id2=btf__find_by_name_kind(bpf_object__btf(c.second.object),c.name.c_str(),BTF_KIND_FUNC);
    if(nid<=0||id<=0||id!=id2){++errors;close(c.first);close(c.second);continue;}
@@ -112,16 +119,20 @@ int main(int argc,char **argv) {
    int rc=attach_watch(argv[3],native?0:v?c.second.fd:c.first.fd,c.name,slot);
    check(("observer-"+c.name+"-"+std::to_string(v)).c_str(),rc,0);if(!rc)slots.push_back({slot,c.name});}
   if(counted)for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
+   ev_progress("attach count "+c.name+" "+std::to_string(v));
    int rc=attach_count("/hits.o",native?0:v?c.second.fd:c.first.fd,c.name,slot);
    attachments<<c.name<<','<<(native?0:v+1)<<','<<slot<<','<<rc<<'\n';attachments.flush();if(!rc)counted_slots.push_back({slot,c.name});}
   if(getenv("EV_MERGE_OBSERVE")&&c.name=="is_mergeable_anon_vma")for(unsigned v=0;v<(native?1u:2u);++v)
    check("merge-observer",attach_merge(native?0:v?c.second.fd:c.first.fd,c.name,native?0:v+1),0);
+  ev_progress("prepared "+c.name);
   coverage<<c.module<<','<<c.name<<','<<!native<<','<<(observed&&selected.count(c.name))<<'\n';ready.push_back(c);
  }
+ ev_progress("prepared all "+std::to_string(ready.size()));
  btf__free(types);if(ready.empty()||ready.size()>RT_ENTRY_CAPACITY)return 4;
  if(!native){r.count=ready.size();for(unsigned i=0;i<ready.size();++i)r.entries[i]=ready[i].entry;
   unsigned saved=r.entries[r.count-1].compiled_function;r.entries[r.count-1].compiled_function=0;
   int bad=measured_request(manager,r,timing,"invalid-function");check("invalid-function-refused",bad<0,1);check("invalid-function-inactive",r.state,-1);r.entries[r.count-1].compiled_function=saved;
+  ev_progress("opening");
   check("open",measured_request(manager,r,timing,"open"),0);
   for(auto &c:ready){r.operation=5;r.probe_address=c.ip;check("read-native",request(manager,r,journal,"before-"+c.name),0);c.before[0]=r.probe_first;c.before[1]=r.probe_second;}
   auto badcode=load("/invalid.o",nullptr,nullptr,"/output/invalid");check("invalid-memory-rejected",badcode.rc<0,1);close(badcode);
@@ -134,9 +145,10 @@ int main(int argc,char **argv) {
    check("faulty-replacement-preserves-native-state",r.state,0);
   }
  }
- auto switch_to=[&](unsigned version,const std::string &label){auto phase=current_phase;count_phase(0);if(!native){r.operation=1;r.from=r.state;r.to=version;check(label.c_str(),measured_request(manager,r,timing,label),0);}count_phase(phase);};
+ auto switch_to=[&](unsigned version,const std::string &label){ev_progress("begin "+label);auto phase=current_phase;count_phase(0);if(!native){r.operation=1;r.from=r.state;r.to=version;check(label.c_str(),measured_request(manager,r,timing,label),0);}count_phase(phase);ev_progress("end "+label);};
  auto inspect=[&](int v,const char *phase){if(!native)for(auto &c:ready)errors+=!code(manager,r,journal,bytes,c,v,phase);};
  // A periodic userspace observer and a real BusyBox workload run during updates.
+ ev_progress("concurrent work");
  count_phase(1);
  pid_t heartbeat=fork();if(!heartbeat){execl("/bench","bench","heartbeat",(char*)nullptr);_exit(127);}
  pid_t busy=fork();if(!busy){setpgid(0,0);freopen("/output/concurrent-workload.log","w",stdout);dup2(1,2);execl("/bin/busybox","busybox","sh","-c","i=0; while [ ! -e /tmp/concurrent-stop ]; do if [ -x /extra-bench ]; then /extra-bench /output/concurrent-extra-$i || exit $?; fi; /bin/busybox sh /workload || exit $?; echo EV_BLOCK_OK $i; i=$((i+1)); done",(char*)nullptr);_exit(127);}setpgid(busy,busy);
@@ -153,9 +165,29 @@ int main(int argc,char **argv) {
   if(exists("/extra-bench"))jobs.push_back({"memory-mappings","/extra-bench /output/extra-"+std::to_string(sequence)});
   if(exists("/resource-bench"))jobs.push_back({"memory-resources","/resource-bench /output/resource-"+std::to_string(sequence)});
   for(const auto &job:jobs){
+   ev_progress("begin job "+job.first);
    count_phase(2);auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();count_phase(0);
-   workloads<<sequence<<','<<(native?0:v)<<','<<job.first<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<'\n';workloads.flush();check(job.first.c_str(),rc,0);
+   workloads<<sequence<<','<<(native?0:v)<<','<<job.first<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<'\n';workloads.flush();check(job.first.c_str(),rc,0);ev_progress("end job "+job.first);
   }++sequence;
+ }
+ // Keep one application's address space alive while testing code restoration.
+ if(exists("/lifecycle-bench")) {
+  switch_to(2,"lifecycle-policy");int commands[2],reports[2];
+  if(pipe(commands)||pipe(reports))return 6;
+  pid_t worker=fork();if(worker<0)return 6;
+  if(!worker){close(commands[1]);close(reports[0]);std::string in=std::to_string(commands[0]),out=std::to_string(reports[1]);execl("/lifecycle-bench","lifecycle-bench",in.c_str(),out.c_str(),(char*)nullptr);_exit(127);}
+  close(commands[0]);close(reports[1]);bool rolled_back=false;
+  std::ofstream state("/output/lifecycle.csv");state<<"phase,active_version,rollback_triggered,arena_before,arena_now,total_before,total_now,probe_errno,repair_errno,data_ok,remaining,original_limit,current_limit,operation_ns\n";
+  for(unsigned phase=EV_LC_WARM;phase<=EV_LC_CLEANUP;++phase){
+   char command='n';if(phase&&ev_lifecycle_transfer(commands[1],&command,1,1)){check("lifecycle-command",-1,0);break;}
+   ev_lifecycle_sample sample{};int rc=ev_lifecycle_transfer(reports[0],&sample,sizeof(sample),0);check("lifecycle-report",rc,0);if(rc)break;
+   check("lifecycle-phase",sample.phase,phase);check("lifecycle-data",sample.data_ok,1);
+   state<<phase<<','<<(native?0:r.state)<<','<<rolled_back<<','<<sample.arena_before<<','<<sample.arena_now<<','<<sample.total_before<<','<<sample.total_now<<','<<sample.probe_errno<<','<<sample.repair_errno<<','<<sample.data_ok<<','<<sample.remaining<<','<<sample.original_limit<<','<<sample.current_limit<<','<<sample.operation_ns<<'\n';state.flush();
+   if(phase==EV_LC_PRESSURE&&!native&&sample.probe_errno){r.operation=4;check("resource-failure-rollback",measured_request(manager,r,timing,"resource-failure-rollback"),0);inspect(0,"resource-restored");rolled_back=true;}
+   if(phase==EV_LC_RECOVERED){check("lifecycle-limit-restored",sample.current_limit==sample.original_limit,1);check("lifecycle-recovered-allocation",sample.probe_errno,0);}
+   if(phase==EV_LC_CLEANUP)check("lifecycle-vmas-released",sample.remaining,0);
+  }
+  close(commands[1]);close(reports[0]);waitpid(worker,&status,0);check("lifecycle-worker",status,0);
  }
  // Failed workload recovery changes bindings, not prior Linux memory effects.
  if(!native){switch_to(1,"before-failure");pid_t child=fork();if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sleep","20",(char*)nullptr);_exit(127);}setpgid(child,child);kill(-child,SIGTERM);waitpid(child,&status,0);check("workload-failure-observed",WIFSIGNALED(status),1);

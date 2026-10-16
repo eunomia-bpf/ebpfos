@@ -1,45 +1,72 @@
 # Evaluation, 2026-10-16
 
 [Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
-The latest follow-up completes fourteen KVM guests, with one earlier candidate
-refused at symbol binding before verification. Raw:
-`results/ev-eval-20261016-07/`. It records 608 fixed-work timings, 2,000 resource
-cases and 930 matching entry-byte checks. No whole-image batch runs. The
-borrowed image remains partial native Linux with the inherited 2,048-subprogram
-cap; this is not a complete compiled kernel or pristine upstream-budget result.
+The latest follow-up completes **eleven KVM guests**, 352 fixed workloads and
+1,024 entry-byte checks. Three counting attempts remain incomplete: one timeout
+and two diagnostic stops. Raw: `results/ev-eval-20261016-08/`. No whole-image
+batch runs. This remains partial native Linux on the inherited
+2,048-subprogram-cap image, not a complete compiled kernel or pristine
+upstream-budget result.
 
-| Question | Latest measured evidence | Analysis and CSV |
+| Question | Latest evidence | Analysis and CSV |
 |---|---|---|
-| Coverage | 230 installed, 72 observed compiled entries including 42 scheduler logic entries; 47/1,012 canonical BusyBox entries observed | [Coverage](coverage/descriptor-analysis.md), [every entry](coverage/descriptor-entry-hits.csv) |
-| Overhead | Ordinary 230-entry workload pair; memory source spans native/unchanged/revised medians 90/100/110 ns in separate observed guests | [Overhead](overhead/budget-analysis.md), [workloads](overhead/budget-ratios.csv), [spans](overhead/budget-call-spans.csv) |
-| Switching | Twelve ordinary 230-entry switches: median 9.47 ms, range 2.51–29.86 ms; disruption and native tails retained | [Switching](switching/budget-analysis.md), [requests](switching/budget-requests.csv), [disruption](switching/budget-disruption.csv) |
-| Safety | 930 entry-byte checks pass; the same unsafe memory replacement rejects in five guests; stale update and binding rollback pass | [Safety](safety/budget-analysis.md), [checks](safety/budget-checks.csv), [completions](safety/budget-completions.csv) |
-| Usefulness | Agent's resource-aware ordinary-memory revision keeps a 59.7–61.2% protection-loop gain in three pairs and avoids the previous early ENOMEM in tested pressure cases; small-process metadata/unmap cost remains | [Policy](usefulness/budget-analysis.md), [benefit/control](usefulness/budget-benefit.csv), [resource cases](usefulness/budget-resource-summary.csv) |
+| Coverage | 254 installed, including 212/827 scheduler originals and 65/1,012 canonical BusyBox members; current compiled call counts unmeasured because observer preparation stalls | [Coverage and failure](coverage/ready254-analysis.md), [entries](coverage/ready254-entry-hits.csv), [progress](coverage/ready254-progress.csv) |
+| Overhead | Two ordinary 254-entry native/compiled pairs: BusyBox 1.012–1.055x, RR workers 1.410–2.393x, accounting 1.352–1.686x native median time; both identical copies retained | [Overhead](overhead/ready254-analysis.md), [ratios](overhead/ready254-ratios.csv) |
+| Switching | Twelve ordinary switches in each of two 254-entry guests: medians 8.01/12.72 ms; heartbeat tails retained | [Switching](switching/ready254-analysis.md), [requests](switching/ready254-requests.csv), [disruption](switching/ready254-disruption.csv) |
+| Safety | 1,024 entry-byte matches; invalid code/bindings and stale requests refuse; real resource failure triggers code rollback twice, while VMAs and ENOMEM persist | [Safety](safety/lifecycle-analysis.md), [checks](safety/lifecycle-checks.csv), [every attempt](safety/lifecycle-completions.csv) |
+| Usefulness | Faster ordinary-memory policy retains its earlier narrow benefit but needs state recovery after a mapping-limit change; code rollback alone does not restore allocation | [Lifecycle](usefulness/lifecycle-analysis.md), [24 surviving-process states](usefulness/lifecycle-states.csv) |
 
-Usefulness targets already linked `is_mergeable_anon_vma`, which has no
-extension hook. The agent proposes a C condition, compiles it against matching
-image types, links it into retained compiler output, verifies it and switches
-it at the original Linux entry. This is a scoped revision of retained output,
-not a whole modified-source compiler run. No scheduler policy is used.
-A native changed-policy oracle and broader resource bound remain open.
+Usefulness stays ordinary `is_mergeable_anon_vma`, with no extension hook; no
+scheduler policy is changed. The same worker process survives a failure,
+code restoration and ordinary protection calls that merge its retained VMAs.
+This measures actual resource-triggered recovery instead of restarting a
+fresh process. Its known-region recovery is not a general state inverse.
 
-Exact CLI arrays are retained as raw `*-orchestration.json.gz`. The three
-ordinary one-entry pairs are `pilot-02` and `repeated/repeat-{00,01}`;
-`observed` adds removable source observation, `aa` switches identical code,
-`coverage` counts the 230-entry cohort and `plain230` measures it ordinarily.
-The failed `pilot` is retained separately. `--resource-workload` changes only
-the guest Linux mapping limit, then restores it. It changes no verifier budget
-or host setting. Runtime candidate and original inputs are retained under
-`results/ev-eval-20261016-07/candidate/`; real compiler tools and executed
-sources are archived alongside the raw guest output. Extract with
-`python3 experiments/eval/budget_report.py --raw results/ev-eval-20261016-07`.
+The 254-entry call-counting preparation stalls before opening any binding set.
+Ordinary 254-entry execution completes twice, and io_schedule alone accepts
+both observers and binds, with zero source calls. Raising guest RAM to 4 GiB
+does not remove the full counting stall; the last serial readback reports
+about 3.68 GiB available before the second io_schedule load. Cause remains
+unresolved. Blank current compiled-call cells mean unmeasured, not zero or
+historical counts copied forward. The earlier 230-entry cohort has 72 observed
+compiled entries. The latest completed source-span comparison remains the
+[earlier memory measurement](overhead/budget-analysis.md), with all exclusions
+and unpaired states explicit. No new per-call estimate is invented.
 
-Outstanding paper evidence includes complete-subsystem execution, matched
-per-call source states, repeated ordinary large-cohort costs, general in-flight
-switching/retirement safety, a native changed-policy oracle and broader
-usefulness workloads. The current source observers and bounded tests do not
-establish these properties. [Superseded scheduler work](usefulness/superseded-scheduler.md)
-remains historical; scheduler policies are excluded from the current experiment.
+Exact CLI arrays and source snapshots are in raw `*-orchestration.json.gz`
+and group `executed-source.tar.gz`. `plain254/repeat-{00,01}` measures ordinary
+execution at four vCPUs/2 GiB; `lifecycle/repeat-{00,01}` isolates one memory
+entry; `coverage`, `progress254` and `coverage4g` retain incomplete full counting
+preparation; `isolated-observer` retains the one-root control. Serial stages
+are optional and disabled in ordinary timing guests. The generic KVM transport
+now accepts optional RAM sizing, preserving its default and recording the real
+QEMU command. Guest Linux mapping limits are restored; no verifier budget or
+host setting changes. Extract with
+`python3 experiments/eval/lifecycle_report.py --raw results/ev-eval-20261016-08`.
+
+Outstanding work includes the observer-preparation failure, matched per-call
+source states, ordinary overhead, complete-subsystem execution, native
+changed-policy comparison and general switching/state recovery. Sources,
+commands, failed diagnostics and raw execution output remain retained.
+
+## Previous 230-entry and bounded-policy follow-up
+
+Fourteen guests in `results/ev-eval-20261016-07/` complete, with one earlier
+candidate refused at symbol binding before verification. They retain 608
+fixed-work timings, 2,000 resource cases and 930 entry-byte matches.
+[Coverage](coverage/descriptor-analysis.md), [overhead](overhead/budget-analysis.md),
+[switching](switching/budget-analysis.md), [safety](safety/budget-analysis.md).
+
+The agent's resource-aware memory revision keeps a 59.7–61.2% protection-loop
+gain in three independent ordinary pairs and avoids the earlier early ENOMEM
+under static pressure. Allowed small cases still retain more VMAs and raise
+unmap cost. [Policy and tradeoffs](usefulness/budget-analysis.md),
+[benefit/control](usefulness/budget-benefit.csv), [resource summaries](usefulness/budget-resource-summary.csv).
+This is a C-compiled condition linked into retained output, not a whole
+modified-source compiler run. Its reusable candidate remains in
+`results/ev-eval-20261016-07/candidate/`. The new persistent-state experiment
+qualifies its resource mitigation further; the measured narrow benefit remains.
+Historical scheduler work is [superseded](usefulness/superseded-scheduler.md).
 
 ## Previous 224-entry and resource follow-up
 

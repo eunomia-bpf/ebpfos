@@ -92,3 +92,16 @@ generator. Eight external references and four non-default reverse fields refuse
 before writes. This extends the existing current-state rule to owned layout
 changes alongside retained globals; complete Linux user/alias discovery and live
 scheduler routing remain open.
+
+## Ordinary memory policy retains VMAs after code rollback, October 16
+
+[EV's lifecycle analysis and CSV](../../experiments/eval/usefulness/lifecycle-analysis.md)
+keeps one process alive across a real ENOMEM-triggered rollback in two KVM
+pairs. The verified policy retains 33 rather than 17 arena VMAs; lowering
+the guest mapping limit makes allocation fail. Restoring native entry bytes
+leaves those VMAs and the failure intact. Ordinary protection calls then
+merge the known regions and restore allocation under the same limit, with
+data unchanged. This is source-specific application recovery, not a runtime
+inverse or stale-snapshot restoration. Code restoration and current-state
+recovery remain separate observations; the existing design owns their full
+protocol. Raw: `results/ev-eval-20261016-08/lifecycle/`.
