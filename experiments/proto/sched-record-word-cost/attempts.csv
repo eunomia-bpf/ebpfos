@@ -1,0 +1,5 @@
+attempt,scope,diagnostic
+btf-argument-names,pre-timing fixture failure; zero timing samples,BTF validation: Invalid argument
+btf-parameter-retention,pre-timing fixture failure; zero timing samples,BTF validation: Invalid argument
+missing-debug-unit.gz,host preparation; no KVM,missing compile unit on rebuilt function definition
+raw-source-debug,pre-timing fixture failure; zero timing samples,root and independent worker: Invalid argument

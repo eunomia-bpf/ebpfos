@@ -1,0 +1,19 @@
+copy,count,arm,reference,pairs,median_added_ns,p95_added_ns,p99_added_ns,scope
+0,128,checked,proof,63,0.625,0.703125,0.703125,paired call-window averages; timer and placement retained
+0,128,twin,proof,63,0.3125,0.390625,0.390625,paired call-window averages; timer and placement retained
+0,128,checked,twin,63,0.3125,0.390625,0.390625,paired call-window averages; timer and placement retained
+0,1024,checked,proof,63,0.0,0.009765625,0.0107421875,paired call-window averages; timer and placement retained
+0,1024,twin,proof,63,0.302734375,0.3125,0.3134765625,paired call-window averages; timer and placement retained
+0,1024,checked,twin,63,-0.302734375,-0.29296875,-0.29296875,paired call-window averages; timer and placement retained
+1,128,checked,proof,63,0.0,0.078125,0.078125,paired call-window averages; timer and placement retained
+1,128,twin,proof,63,0.0,0.078125,0.078125,paired call-window averages; timer and placement retained
+1,128,checked,twin,63,0.0,0.078125,0.078125,paired call-window averages; timer and placement retained
+1,1024,checked,proof,63,0.302734375,0.3134765625,0.859375,paired call-window averages; timer and placement retained
+1,1024,twin,proof,63,0.302734375,0.3125,0.78125,paired call-window averages; timer and placement retained
+1,1024,checked,twin,63,0.0,0.0107421875,1.0263671875,paired call-window averages; timer and placement retained
+2,128,checked,proof,63,0.0,0.078125,0.3125,paired call-window averages; timer and placement retained
+2,128,twin,proof,63,0.0,0.078125,0.859375,paired call-window averages; timer and placement retained
+2,128,checked,twin,63,0.0,0.078125,0.78125,paired call-window averages; timer and placement retained
+2,1024,checked,proof,63,-0.302734375,-0.29296875,-0.2919921875,paired call-window averages; timer and placement retained
+2,1024,twin,proof,63,-0.302734375,-0.2919921875,20.5859375,paired call-window averages; timer and placement retained
+2,1024,checked,twin,63,0.0,0.009765625,0.0107421875,paired call-window averages; timer and placement retained

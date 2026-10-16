@@ -163,3 +163,24 @@ The [bulk boundary step/CSVs](../../experiments/p-asm-files/native-checked-exten
 ## Implicit C array bounds and an invalid debug control, 2026-10-16
 
 The [SC array-bound check/CSVs](../../experiments/sc-static-calls/UNIT-ARRAY-BOUNDS-20261016.md) restores18 real iterator-interface comparisons in six saved callers: Clang omits the C lower bound while generated BTF descriptions spell zero. Consult the actual source language, then repeat the complete graph proof with only that zero equivalence; non-C/unknown origins and all other shape differences remain checked. The generic C control emitted DW_LANG_C11, not the initially assumed C99. A separate invalid negative specified both count and upperBound: llvm-as returned0 while warning “ignoring invalid debug info” and discarded its descriptions, so that control could not test a type refusal. Remove the invalid control and require retained debug information in the test; do not treat successful parsing as metadata preservation. The initial diagnostic helper also lacked its own map header. Failed/corrected receipts remain compressed in results/sc-unit-array-bounds-20261016/. Final14 controls,4 unchanged LLVM bodies and4,096 paired host inputs pass; no original KVM admission is inferred.
+
+
+## Retained parameter contracts in rebuilt function bodies, 2026-10-16
+
+The [PX2 record-word cost prototype/CSVs](../../experiments/proto/sched-record-word-cost/analysis.md)
+first fails LLVM verification because a rebuilt definition lacks its compile
+unit. Restoring the unit fixes IR verification but not binary BTF: the kernel
+rejects `FUNC record_before` with `Invalid arg#1` because its argument names
+are empty. Libbpf treats the BTF as optional and attempts a load without it;
+the harness's required two-function information check stops before timing.
+Creating parameter variables, then adding debug-value instructions alone,
+still leaves the new subprogram without retained nodes. Explicitly retaining
+those variables after builder finalization preserves argument names and their
+trusted-pointer/scalar-maximum declaration tags. The final36 positive loads,
+six refused callers and18 result controls pass; no missing-BTF attempt enters
+the timing table. `results/proto-sched-record-word-cost-20261016-01/attempts/`
+retains all three failed KVM attempts and the host error. Direct BTF validation
+captures the actual type error before later program logs replace it. A valid
+LLVM module does not establish that binary BTF or independently checked
+function contracts survived emission. No pointer fact comes from the debug
+layout; the positive caller still uses a real task-pointer producer.

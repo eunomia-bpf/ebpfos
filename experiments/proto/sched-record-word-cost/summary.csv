@@ -1,0 +1,19 @@
+copy,count,arm,windows,median_ns,p95_ns,p99_ns,max_ns,scope
+0,128,checked,63,4.6875,4.765625,4.765625,4.765625,call-window averages; not individual-call tails
+0,128,proof,63,4.0625,4.140625,4.140625,4.140625,call-window averages; not individual-call tails
+0,128,twin,63,4.375,4.453125,4.453125,4.4609375,call-window averages; not individual-call tails
+0,1024,checked,63,3.96484375,3.96484375,3.9658203125,3.9658203125,call-window averages; not individual-call tails
+0,1024,proof,63,3.955078125,3.9658203125,10.4013671875,25.8310546875,call-window averages; not individual-call tails
+0,1024,twin,63,4.2578125,4.267578125,4.2685546875,4.287109375,call-window averages; not individual-call tails
+1,128,checked,63,4.140625,4.140625,4.140625,4.1484375,call-window averages; not individual-call tails
+1,128,proof,63,4.140625,4.140625,4.140625,4.140625,call-window averages; not individual-call tails
+1,128,twin,63,4.140625,4.140625,4.140625,4.140625,call-window averages; not individual-call tails
+1,1024,checked,63,4.267578125,4.7861328125,5.4296875,25.8701171875,call-window averages; not individual-call tails
+1,1024,proof,63,3.96484375,4.453125,4.98046875,5.52734375,call-window averages; not individual-call tails
+1,1024,twin,63,4.2578125,4.74609375,5.361328125,14.306640625,call-window averages; not individual-call tails
+2,128,checked,63,4.375,5.46875,5.546875,5.546875,call-window averages; not individual-call tails
+2,128,proof,63,4.375,5.46875,5.546875,5.546875,call-window averages; not individual-call tails
+2,128,twin,63,4.375,5.46875,5.546875,5.546875,call-window averages; not individual-call tails
+2,1024,checked,63,3.955078125,3.96484375,3.9658203125,3.994140625,call-window averages; not individual-call tails
+2,1024,proof,63,4.2578125,4.2685546875,4.2685546875,4.27734375,call-window averages; not individual-call tails
+2,1024,twin,63,3.9560546875,3.9658203125,24.84375,90.51953125,call-window averages; not individual-call tails

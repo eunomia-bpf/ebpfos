@@ -1,0 +1,2 @@
+alignment,bytes,field_offset,object_btf_id,real_pointer_producer,source,source_calls_linked,volatile
+1,8,808,68271,bpf_get_current_task_btf,find_lock_lowest_rq,0,True

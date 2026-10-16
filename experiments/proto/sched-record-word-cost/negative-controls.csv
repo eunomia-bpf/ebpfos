@@ -1,0 +1,7 @@
+copy,control,refusal
+0,bad_bound,arg#1 scalar exceeds declared global maximum 0
+0,bad_null,arg#0 typed pointer requires a pointer or literal NULL
+1,bad_bound,arg#1 scalar exceeds declared global maximum 0
+1,bad_null,arg#0 typed pointer requires a pointer or literal NULL
+2,bad_bound,arg#1 scalar exceeds declared global maximum 0
+2,bad_null,arg#0 typed pointer requires a pointer or literal NULL
