@@ -1,5 +1,19 @@
 # Equal physical arguments did not supply a typed source import
 
+The [October16 scheduler intake](../../experiments/sch-file-link/admitted-intake-20261016/analysis.md)
+finds the same issue after constant specialization: `wait_for_common_io` has
+two physical arguments but three original source formals, including its fixed
+sleep state. C export retained the full source type while dropping the mapping
+of original formals to physical arguments/constants. Preserve that existing
+record through the export and compare complete types, every formal mapping,
+equal constants and actual direct-call attributes before changing Fast to C.
+The private `DW_CC_nocall` marker does not describe the established C export.
+Seventeen controls retain different-constant, missing-map, invalid-index,
+escaped-address and call-attribute refusals, with4097 host return/store pairs.
+Both actual I/O completion callers then emit but retain a real KVM pointer-store
+rejection for a stack wait-list node. Source composition establishes neither
+the stack object's kernel-visible type nor its lifetime in a kernel wait list.
+
 The [SC native-prototype check/CSV](../../experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
 finds that source discovery refused declarations lacking a canonical FUNC,
 including native imports retaining a registered logical debug signature.

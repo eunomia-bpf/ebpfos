@@ -1,0 +1,25 @@
+source_file,function,WK_cause,before_status,before_stage,before_reason,after_status,after_stage,after_reason,load_first,load_second,linked_in_place,diagnostic
+kernel/sched/core.c,cpuset_cpumask_can_shrink,link: dependency not compiled in runtime offer,emitted,,,emitted,,,-13,-13,False,access beyond struct __btf_global_storage_5960 at off 248 size 8
+kernel/sched/core.c,migrate_disable,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,Attaching tracing programs to function 'migrate_disable' is rejected.
+kernel/sched/fair.c,__pick_first_entity,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/fair.c,__pick_last_entity,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/fair.c,reweight_task_fair,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/fair.c,__pick_root_entity,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/fair.c,update_cfs_rq_load_avg,link: dependency not compiled in runtime offer,native,emit,native-entry: no_entry_trace_site,native,emit,native-entry: no_entry_trace_site,,,False,native-entry: no_entry_trace_site
+kernel/sched/fair.c,update_deadline,link: no measured runtime refusal available,emitted,,,emitted,,,0,0,True,
+kernel/sched/rt.c,pick_next_pushable_task,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/rt.c,pick_task_rt,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/rt.c,balance_rt,link: dependency not compiled in runtime offer,emitted,,,emitted,,,-13,-13,False,R1 is ptr_list_head invalid negative access: off=-892
+kernel/sched/rt.c,select_task_rq_rt,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,balance_dl,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/deadline.c,pick_earliest_pushable_dl_task,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/deadline.c,get_prio_dl,link: dependency not compiled in runtime offer,emitted,,,emitted,,,-13,-13,False,Caller passes invalid args into func#2 ('update_curr_dl')
+kernel/sched/deadline.c,pick_next_pushable_dl_task,link: no measured runtime refusal available,emitted,,,emitted,,,-22,-22,False,replacement requires a scalar or void result
+kernel/sched/deadline.c,select_task_rq_dl,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/syscalls.c,__x64_sys_sched_setparam,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/syscalls.c,__x64_sys_sched_setscheduler,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/debug.c,__initstub__kmod_build_utility__844_641_sched_init_debug7,link: dependency not compiled in runtime offer,native,emit,emit: 1,native,emit,emit: 1,,,False,emit: 1
+kernel/sched/idle.c,default_idle_call,link: dependency not compiled in runtime offer,native,emit,native-entry: no_entry_trace_site,native,emit,native-entry: no_entry_trace_site,,,False,native-entry: no_entry_trace_site
+kernel/sched/syscalls.c,get_params,link: dependency not compiled in runtime offer,emitted,,,emitted,,,-22,-22,False,R2 must be referenced or trusted
+kernel/sched/completion.c,wait_for_completion_io,link: dependency not compiled in runtime offer,native,emit,emit: 1,emitted,,,-13,-13,False,pointer store: stored value is not a BTF pointer
+kernel/sched/completion.c,wait_for_completion_io_timeout,link: dependency not compiled in runtime offer,native,emit,emit: 1,emitted,,,-13,-13,False,pointer store: stored value is not a BTF pointer

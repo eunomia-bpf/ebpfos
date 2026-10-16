@@ -3,6 +3,7 @@
 // after checking the original source ABI. An erased implementation result may
 // be bound only when every direct caller discards the original C result.
 #include "import_abi.h"
+#include "constant_imports.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Instructions.h"
@@ -30,13 +31,20 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
     declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
     declaration.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs") ||
     !sameRegisterABI(declaration,provider) || !completeArgumentRecords(declaration) ||
-    !completeArgumentRecords(provider) || !component_link::sameUnitSourceTypes(declaration,provider))return false;
+    !completeArgumentRecords(provider))return false;
+ auto *projected=constantSourceCImport(declaration,provider);
  for(const Function *function:{static_cast<const Function *>(&declaration),&provider}) {
   auto *record=function->getMetadata("ebpfos.source.value-abi");
   auto *signature=record&&record->getNumOperands()==1?
     dyn_cast_or_null<DISubroutineType>(record->getOperand(0)):nullptr;
-  if(!signature || signature->getCC()!=0 || signature->getTypeArray().size()!=function->arg_size()+1)return false;
+  if(!signature || (!projected &&
+     (signature->getCC()!=0 || signature->getTypeArray().size()!=function->arg_size()+1)))return false;
  }
+ auto *original=declaration.getMetadata("ebpfos.source.value-abi");
+ if(projected)declaration.setMetadata("ebpfos.source.value-abi",projected);
+ bool sourceMatches=component_link::sameUnitSourceTypes(declaration,provider);
+ declaration.setMetadata("ebpfos.source.value-abi",original);
+ if(!sourceMatches)return false;
  SmallVector<CallInst *,8> calls;
  for(auto &use:declaration.uses()) {
   auto *call=dyn_cast<CallInst>(use.getUser());
@@ -50,6 +58,7 @@ static bool directSourceCImport(Function &declaration,const Function &provider) 
   calls.push_back(call);
  }
  if(calls.empty())return false;
+ if(projected)declaration.setMetadata("ebpfos.source.value-abi",projected);
  declaration.setCallingConv(CallingConv::C);
  for(auto *call:calls)call->setCallingConv(CallingConv::C);
  outs()<<"compiled_c_import "<<declaration.getName()<<" calls="<<calls.size()<<'\n';

@@ -63,6 +63,11 @@ int main(int argc,char **argv)
    }
    entry->setMetadata("ebpfos.source.value-abi",MDNode::get(context,publicType(cast<DISubroutineType>(signature->getOperand(0)))));
   }
+  // The export retains the same physical formals and constant-specialized
+  // implementation. Keep its original-formal mapping for checked imports;
+  // source type equality alone cannot distinguish two specializations.
+  if(auto *projection=body->getMetadata("ebpfos.native.constant-formals"))
+   entry->setMetadata("ebpfos.native.constant-formals",projection);
   IRBuilder<> builder(BasicBlock::Create(context,"entry",entry));
   builder.SetCurrentDebugLocation(DILocation::get(context,source->getLine(),0,scope));
   SmallVector<Value *,8> arguments;

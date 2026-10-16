@@ -180,6 +180,17 @@ packet storage from the affected callers, before final field analysis and ELF
 emission. Source values and caller/provider contract checks stay intact. Duplicate
 providers and source differences refuse; `.ksyms` declarations retain the
 kernel prototype. This does not supply verification or code ownership.
+For constant-specialized source functions, the C export retains
+`ebpfos.native.constant-formals`. A Fast-to-C import may use that record only
+when both sides describe the same complete original signature and the same
+mapping of every original formal to a uniquely used physical argument or an
+equal scalar/null constant. All physical formals must be covered. The C export
+establishes the public convention; its private `DW_CC_nocall` description can
+then be normalized while retaining every source type. Missing or different
+projections, escaped function values, argument attributes, musttail calls and
+operand bundles retain their refusals. No argument value or memory permission
+is changed. The [scheduler intake](../../../experiments/sch-file-link/admitted-intake-20261016/analysis.md)
+retains the actual I/O completion callers and negative controls.
 `build-elf.sh` also builds this tool. The
 [BusyBox accounting differential](../../../experiments/rt-component-runtime/vm-analysis.md)
 records the real memory-extent/source-record mismatch, strict header checks,

@@ -1,0 +1,14 @@
+function,old_vs_wk_object,old_vs_wk_fields,before_vs_after_object,before_vs_after_executable,before_vs_after_fields
+cpuset_cpumask_can_shrink,True,True,True,True,True
+migrate_disable,True,True,True,True,True
+__pick_first_entity,True,True,True,True,True
+__pick_last_entity,True,True,True,True,True
+__pick_root_entity,True,True,True,True,True
+update_deadline,True,True,True,True,True
+pick_next_pushable_task,True,True,True,True,True
+pick_task_rt,True,True,True,True,True
+balance_rt,True,True,True,True,True
+pick_earliest_pushable_dl_task,True,True,True,True,True
+get_prio_dl,True,True,True,True,True
+pick_next_pushable_dl_task,True,True,True,True,True
+get_params,True,True,False,False,True

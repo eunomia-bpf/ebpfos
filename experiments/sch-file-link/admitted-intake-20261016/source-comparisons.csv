@@ -1,0 +1,3 @@
+path,start_equals_prior_archived_source
+tools/componentizer/component_link/compiled_imports.cpp,True
+tools/componentizer/component_link/export_abi.cpp,True

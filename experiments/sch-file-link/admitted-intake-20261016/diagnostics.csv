@@ -1,0 +1,6 @@
+attempt,result,resolution
+typed source identity first check,compared raw BTF section to an ELF checksum,compare the actual BTF-bearing ELF; its SHA matches WK exactly; retain both diagnostics
+collector first launch,Python syntax error: else293,separate else keyword and count; no CSV or execution result from failed collector
+provider refresh,select_fallback_rq retains native-boundary -6,keep its prior compiled-only body; do not claim refresh or verification
+I/O wrappers after checked import,stack wait node store rejected as not a BTF pointer,retain actual verifier rejection; U/V own typed stack lifetime in kernel wait lists
+prior helper audit,three earlier roots retain five-versus-one read-helper prototypes after ODR coalescing,diagnostic only; no unrelated ABI check is suppressed
