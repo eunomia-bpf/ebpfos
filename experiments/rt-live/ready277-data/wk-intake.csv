@@ -1,0 +1,4 @@
+attempt,functions,stage,reason,activated,owner
+initial,update_deadline,host preparation,SDK omitted checked compiled-imports tool; host setup failure,0,RT tool closure
+before-providers,wait_for_completion_io;wait_for_completion_io_timeout,host preparation,missing compiled wait_for_common_io body,0,SCH/U source ABI
+with-providers,wait_for_completion_io;wait_for_completion_io_timeout,host preparation,incompatible logical source prototype: physical=1 discarded=0 registers=1 complete=1 source=0,0,SCH/U source ABI

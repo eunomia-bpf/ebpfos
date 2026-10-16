@@ -73,3 +73,23 @@ archive. Intake sources/tools/intermediates are separately archived. Controller
 and manager promote to `.build/rt-whole-scheduler-20261016-01/arrivals/ready277/`.
 Finished scratch retires only after analyses/CSVs are pushed and current intake
 readers finish, with an inventory before deletion. Two RT roots remain.
+
+The completed [three-function WK intake](ready277-data/wk-intake.csv) supplies
+update_deadline for the next switch. The first SDK closure omitted the checked
+compiled-imports tool; retain that host setup failure, then install the already
+verified packet-cleanup tool. The two I/O wrappers first retain missing
+wait_for_common_io. After rebasing all40 newly committed SCH compiled providers,
+they advance to the checked join's actual logical-source-prototype mismatch:
+physical=1, discarded=0, registers=1, complete=1, source=0. The source ABI check
+remains enforced; neither wrapper reaches ELF/verification/activation. No
+failed individual differential is inferred from these preparation refusals.
+
+After featureab1e07809 and its extracts were pushed, retired finished ready277
+scratch:2,153 files/388,817,669 logical bytes. Also retired superseded pushed
+rebind main-arm verifier/transport bulk:1,110 files/7,851,274 logical bytes.
+The [inventory summary](ready277-data/retirement.csv) totals3,263 files/
+396,668,943 logical bytes; complete per-file inventory preceded deletion.
+All277 stable triples, promoted tools, images, current full KVM output and
+four readback-tested runtime/intake archives remain. Rebind's negative/legacy
+controls are retained. The next arrival run uses its own copied inputs and
+reads no removed scratch. Two RT roots remain; no execution/cost result changes.

@@ -133,3 +133,10 @@ tools, current full KVM output, source/control archives and both final/failed
 execution images remain. The failed image is retained under raw
 missing-api-execution-image/. Only two RT build roots remain. No execution,
 count or cost result changes.
+
+After [ready277](ready277-analysis.md) featureab1e07809 and its extracts were
+pushed, its inventory cleanup removed this run's main-arm superseded
+verifier/transport bulk only:1,110 files/7,851,274 logical bytes. Late-upgrade
+JIT/entry/journal records, negative and legacy controls, source/input archives,
+all selected graphs and both actual images remain. Successor raw retains the
+latest full KVM output. No result changes.
