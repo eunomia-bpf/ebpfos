@@ -1,0 +1,13 @@
+case,calls,passed
+exact,1,1
+flavored,1,1
+wrong_section,0,1
+definition,0,1
+varargs,0,1
+wrong_convention,0,1
+wrong_width,0,1
+missing_debug,0,1
+wrong_pointee,0,1
+missing_native,0,1
+existing_record,0,1
+inconsistent_call,0,1

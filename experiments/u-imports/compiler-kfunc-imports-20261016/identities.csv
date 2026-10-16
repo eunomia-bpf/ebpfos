@@ -1,0 +1,9 @@
+role,path,sha256
+image ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/vmlinux,7e8b1c36b54005bf70ae32abb0fec8da9dc9558c9fe7a76dbb90065b404019db
+image boot,/workspaces/repository/.build/p-native-binding-bulk-20261014/register-class/image-04/arch/x86/boot/bzImage,761ef67f61c9064eac2ab701dd62ca3c4a2ee6fe504ac412cc5826d1aa557ac1
+frozen loader,/workspaces/repository/.build/u-writer-frontier-20261016/tools/loader,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+frozen inventory,/workspaces/repository/.build/u-writer-frontier-20261016/tools/units,6a165c96fa9d53a16cbce248b993aa35b16a46e40ecb05fce34083dc92efa2c0
+frozen driver,/workspaces/repository/.build/u-writer-frontier-20261016/tools/driver,f9d9b4c67d658bd1c356c996fdbd83997a7bdc8348885a44fc6c5984057e3e84
+frozen field tool,/workspaces/repository/.build/u-writer-frontier-20261016/tools/field-tool,13de9c5463f81bf4d5f00554268d5ea2755e5fa2f94ad826515900d4803cd11a
+baseline loop plugin,/workspaces/repository/.build/u-writer-frontier-20261016/tools/loop-counts.so,1536e9b187e88e8614c3752449ff1b78d7987540f8a43722902e894ffd231bb0
+candidate loop plugin,/workspaces/repository/.build/u-writer-frontier-20261016/loop-counts.so,66f748423224d985c35ebd44a0f60fd9b35d6ab30a172efc4711270499002130

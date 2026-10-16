@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "../native_set/compiler_imports.h"
 #include "checked_loop_iterator_state.h"
 #include "../plan/koperation_binding.h"
 #include "../plan/asm_terminal_trap.h"
@@ -132,8 +133,10 @@ struct CheckedLoopBackedges : llvm::PassInfoMixin<CheckedLoopBackedges> {
       functions.invalidate(function,PreservedAnalyses::none());
       errs()<<"checked_loop_backedges "<<function.getName()<<" edges="<<planned.size()<<'\n';
     }
+    unsigned imports=native_set::bindCompilerImports(module);
+    errs()<<"compiler_kfunc_imports calls="<<imports<<'\n';
     errs()<<"checked_loop_backedges total="<<checked<<" source_proved="<<proved<<'\n';
-    return checked ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+    return checked || imports ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
   }
 };
 } // namespace ebpfos

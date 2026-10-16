@@ -26,6 +26,11 @@ misaligned or conditional iterator state leaves that edge unresolved. No
 source reference or object is released by inference. Identical live sets
 share one failure block. The [iterator-exit regression and controls](../../../experiments/u-imports/loop-iterator-exits-20261015/analysis.md)
 retain the before/after verifier checks; normal source exits stay unchanged.
+At the final boundary, compiler-created `.ksyms` calls also retain their
+matching-image native dependency records. Exact native ABI and source pointee
+descriptions are required; kernel registration and iterator checks remain
+independent. The [scheduler iterator-import regression](../../../experiments/u-imports/compiler-kfunc-imports-20261016/analysis.md)
+recovers the module accounting with byte-identical verified objects.
 
 ## Anonymous constant storage
 

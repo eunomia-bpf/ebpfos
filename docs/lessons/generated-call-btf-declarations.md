@@ -116,3 +116,5 @@ corrected control uses an ELF alias, like the actual assembly trampoline,
 without weakening the existing FUNC/member identity check. Nine selector and
 three image-preference host controls pass; actual 28-caller paired KVM loads
 supply no admission gain and no native-entry execution.
+
+The [October16 iterator-import regression/CSVs](../../experiments/u-imports/compiler-kfunc-imports-20261016/analysis.md) exposes the same boundary in dependency accounting: a valid `.ksyms` call with emitted BTF still appeared as an outside eBPF body when its compiler native-call record was absent. Matching its unique image FUNC, physical ABI and retained source pointee graph at the final compiler boundary recovers __pick_last_entity without changing either ELF or field table. Both diagnostic pre-repair and repaired KVM objects admit; the gain is one strict-module admission, not a new verifier gain. Two unrelated native-call witnesses and the unverified root stay open. A compiler dependency record grants no registration, pointer fact or execution credit.

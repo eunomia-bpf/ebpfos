@@ -1,0 +1,5 @@
+function,arm,rc,own_body,processed,raw
+__pick_last_entity,before,0,True,283,results/u-compiler-kfuncs-20261016/guest/0-before.verifier.gz
+__pick_last_entity,after,0,True,283,results/u-compiler-kfuncs-20261016/guest/0-after.verifier.gz
+in_sched_functions,before,0,True,48,results/u-compiler-kfuncs-20261016/guest/1-before.verifier.gz
+in_sched_functions,after,0,True,48,results/u-compiler-kfuncs-20261016/guest/1-after.verifier.gz

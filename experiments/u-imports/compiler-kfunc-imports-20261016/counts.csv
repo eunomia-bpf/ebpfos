@@ -1,0 +1,17 @@
+metric,value
+class_functions,1
+strict_module_admissions_recovered,1
+strict_module_advanced_not_admitted,0
+strict_module_admissions_lost,0
+paired_KVM_new_verifier_admissions,0
+paired_KVM_before_admitted,2
+paired_KVM_after_admitted,2
+KVM_loads,4
+original_functions_executed,0
+native_ids,7218
+compiler_import_host_controls,12
+source_loop_host_controls,7
+current_writer_class,58
+current_duplicate_rq_records,2
+current_duplicate_task_records,2
+backedge_host_controls,16

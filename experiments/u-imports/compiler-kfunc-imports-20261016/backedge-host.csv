@@ -1,0 +1,17 @@
+case,passed
+proven-or-acyclic-fixed,True
+proven-or-acyclic-ranged,True
+proven-or-acyclic-no_loop,True
+whole-loop-register-SSA-retry,True
+whole-loop-register-SSA-walk,True
+whole-loop-register-SSA-nested,True
+whole-loop-register-SSA-two,True
+whole-loop-register-SSA-multiple,True
+idempotent,True
+source-OR-upper-bound-rank,True
+source-OR-upper-bound-wrapping,True
+iterator-failure-cleanup-one,True
+iterator-failure-cleanup-two,True
+iterator-failure-cleanup-released,True
+iterator-failure-cleanup-conditional,True
+iterator-failure-cleanup-proved,True
