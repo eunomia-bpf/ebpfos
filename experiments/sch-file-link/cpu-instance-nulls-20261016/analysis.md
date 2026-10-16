@@ -87,4 +87,7 @@ The277-function `current-functions.json.gz` handoff preserves all276 preceding
 artifact triples and adds one stable triple. Exact compiler/tools, inputs and
 frozen runtime/orchestration archives pass readback. SDK binaries retain the
 preceding SCH compiler archives as their source reference. [Archives](archives.csv).
-One owned build awaits post-push retirement; borrowed and raw evidence remain.
+After feature commit `904018ae5` was pushed, all three archives passed a
+second full readback and the owned build tree was removed. All831 stable
+artifact paths remain for277 functions; zero SCH build trees remain. Borrowed
+and raw evidence remain. [Retirement](retirement.csv).
