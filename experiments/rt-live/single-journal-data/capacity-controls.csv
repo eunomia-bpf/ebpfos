@@ -1,0 +1,7 @@
+case,capacity,empty_refused,passed
+plain complete,2,False,True
+compressed complete,2,False,True
+refusal and duplicate,2,False,True
+no ready rows,0,True,True
+legacy entry plan,2,False,True
+actual selected manifest,273,False,True

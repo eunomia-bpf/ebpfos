@@ -177,6 +177,14 @@ these three files. Link the userspace transport with matching static libbpf,
 zstd. Put the kernel's authoritative `include/uapi` before tools/system UAPI.
 No source-function-specific build options are used.
 
+For independent linking, `entry_build.py --independent --sites MANIFEST`
+accepts the retained plain or gzip ready snapshot. Both the controller and
+manager use its distinct emitted-name count; refused rows and duplicate
+resident observations do not consume slots. Rebuild from the current ready
+set rather than carrying a smaller historical transport capacity forward.
+The [273-entry single-journal run](single-journal-analysis.md) publishes the
+complete ready set at one publication point, with no source-call change.
+
 `cohort_inputs.py --cohort MANIFEST_OR_ZIP SOURCE_BTF AUTHORITY_TSV` accepts
 multiple retained WK cohorts. It uses the existing image and field relocation
 tools to produce one manifest and authority table in the execution image's

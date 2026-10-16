@@ -4,11 +4,19 @@ import argparse,gzip,json,shlex,subprocess
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 
+def entry_capacity(sites,independent):
+    payload=sites.read_bytes()
+    selection=json.loads(gzip.decompress(payload)if sites.suffix=='.gz'else payload)
+    # The controller consumes ready names, not refused rows or repeated
+    # snapshots of a resident. Size both protocol endpoints from that set.
+    capacity=(len({row['function']for row in selection if row.get('status')=='emitted'})
+              if independent else len(selection['entries']))
+    if not capacity:raise ValueError('empty link selection')
+    return capacity
+
 def build(sites,sdk,libbpf,authority,authority_load,work,out,source=HERE,independent=False,process_views=False):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
-    selection=json.loads(sites.read_bytes())
-    capacity=len(selection if independent else selection['entries'])
-    if not capacity:raise ValueError('empty link selection')
+    capacity=entry_capacity(sites,independent)
     defines=['-DRT_ENTRY_CAPACITY='+str(capacity)]
     if independent:defines.append('-DRT_INDEPENDENT_OBJECTS')
     if process_views:defines.append('-DRT_PROCESS_VIEWS')
