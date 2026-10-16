@@ -84,3 +84,10 @@ no-change-on-failure callback contract. The native VMA owner still implements
 attachment and mm rebinding. General task-entry routing, automatic attachment,
 larger private components, layout migration and arbitrary-object rollback
 remain open.
+
+After evidence commit `ce8817826` was pushed, the owned build tree was removed
+with no live process references: 309,817,344 allocated regular-file bytes
+(295.5 MiB), counted by unique inode rather than net filesystem reclamation.
+[Build retirement](creation-data/build-retirement.csv) records the path.
+All 16 generated tables reproduce byte-for-byte after deletion; raw output,
+borrowed inputs and foreign changes remain.
