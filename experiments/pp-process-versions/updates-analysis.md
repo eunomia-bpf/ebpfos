@@ -89,3 +89,10 @@ Every writer of the selected slot must use the same owner; fork/exec during
 an update is outside this interface. New objects retain their creation
 operations. The client does not provide general task-entry routing, layout
 migration, rollback of arbitrary object state or suspended-stack retirement.
+
+After evidence commit `4848b7e75` was pushed, both owned build trees were
+removed with no live process references:571,486,208 allocated regular-file
+bytes (545.0MiB). This is a file-block count, not measured net filesystem
+reclamation. [Retirement](updates-data/build-retirement.csv) records both
+paths; raw and borrowed inputs remain. All13 generated CSVs still reproduce
+byte-for-byte after deletion. Concurrent source edits remain untouched.
