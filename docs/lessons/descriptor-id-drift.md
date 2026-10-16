@@ -26,6 +26,19 @@ object and diagnostic; no admission or execution belongs to that first load.
 
 ## What happened
 
+The [October16 RT used-descriptor replay/CSVs](../../experiments/rt-live/descriptor-analysis.md)
+finds the complementary missing-row case: the typed current-task producer
+retains its source FUNC ID but the scalar binding table deliberately excludes
+it. Lowering can delete the original global, so ten retained scheduler units
+stop at image linking. Record the selected producer row while its complete
+source-object check is available. For older emitted uses, resolve missing
+identity through their actual source-image descriptor FUNC, preserving target
+prototype/payload/byte checks and normal verifier admission. Explicit contrary
+rows and ordinary native FUNC IDs still refuse. All ten advance, six join224
+residents in real KVM, and one ambiguous cpuidle_driver pointer still refuses.
+A name or recovered table row supplies no pointer, lifetime or write authority.
+
+
 P's [clean typed-store image recheck](../../experiments/p-asm-files/BATCH.md)
 and [CSV](../../experiments/p-asm-files/typed-store-asm-20261010.csv) use fresh
 descriptor discovery and compilation against `094d11884`, without replaying old

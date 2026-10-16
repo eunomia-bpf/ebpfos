@@ -31,6 +31,7 @@ def main():
  args=['opt-18','-load-pass-plugin='+str(a.bindings.resolve()),'-load-pass-plugin='+str(a.assembly.resolve())]
  run('lower',args+['-passes=ebpfos-koperation-bindings,p-x86-lower,verify',a.out/'source.bc','-o',a.out/'lowered.bc'],env)
  run('disassemble',['llvm-dis-18',a.out/'lowered.bc','-o',a.out/'lowered.ll']);text=(a.out/'lowered.ll').read_text()
+ assert '!{!"current_task", i32 ' in text
  checks=[]
  for name in ('read8','read16','read32','read64','task_read','source_offset'):
   body=text.split('@'+name+'(',1)[1].split('\n}',1)[0];assert '.byte' in body and '%gs:' not in body,name;checks.append(dict(case=name,passed=True))

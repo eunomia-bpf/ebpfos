@@ -1,0 +1,11 @@
+function,source_file,before_rc,before_reason,after_image_link_rc,emitted,linked,later_reason
+__x64_sys_sched_getscheduler,kernel/sched/syscalls.c,7,image-link: instruction disagrees with source binding,0,True,True,
+bit_wait_timeout,kernel/sched/wait_bit.c,7,image-link: instruction disagrees with source binding,0,True,True,
+call_cpuidle,kernel/sched/idle.c,7,image-link: instruction disagrees with source binding,0,True,False,6: (18) r1 = 0xffffffff81ccf180       ; R1=ptr_cpuidle_driver() | 8: (bf) r2 = r0                       ; R2=ptr_cpuidle_device() | 9: (85) call pc+2 | arg#0 reference type('STRUCT cpuidle_driver') is ambiguous | Caller passes invalid args into func#1 ('call_cpuidle') | processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+check_same_owner,kernel/sched/syscalls.c,7,image-link: instruction disagrees with source binding,0,True,True,
+cpu_idle_poll,kernel/sched/idle.c,7,image-link: instruction disagrees with source binding,0,False,False,"[{""function"": ""cpu_idle_poll"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""cpu_idle_poll"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""physical_result_register""}]}]"
+default_idle_call,kernel/sched/idle.c,7,image-link: instruction disagrees with source binding,0,False,False,"[{""function"": ""default_idle_call"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""cond_tick_broadcast_enter"", ""function"": ""default_idle_call"", ""reason"": ""missing_compiled_body""}, {""callee"": ""cond_tick_broadcast_exit"", ""function"": ""default_idle_call"", ""reason"": ""missing_compiled_body""}]}]"
+idle_inject_timer_fn,kernel/sched/idle.c,7,image-link: instruction disagrees with source binding,0,False,False,"[{""function"": ""idle_inject_timer_fn"", ""status"": ""emitted_native_contract_argument_0""}]"
+sched_domains_mutex_lock,kernel/sched/topology.c,7,image-link: instruction disagrees with source binding,0,True,True,
+sched_domains_mutex_unlock,kernel/sched/topology.c,7,image-link: instruction disagrees with source binding,0,True,True,
+wait_woken,kernel/sched/wait.c,7,image-link: instruction disagrees with source binding,0,True,True,

@@ -1,0 +1,10 @@
+function,caller,address,bytes,instruction
+check_same_owner,__sched_setscheduler,0xffffffff812d8b45,e8c6050000,call   ffffffff812d9110 <check_same_owner>
+__x64_sys_sched_getscheduler,x64_sys_call,0xffffffff8134adb2,e9c9130200,jmp    ffffffff8136c180 <__x64_sys_sched_getscheduler>
+sched_domains_mutex_lock,sched_rt_handler,0xffffffff8136b6d5,e836271e00,call   ffffffff8154de10 <sched_domains_mutex_lock>
+sched_domains_mutex_unlock,sched_rt_handler,0xffffffff8136b761,e8da261e00,call   ffffffff8154de40 <sched_domains_mutex_unlock>
+check_same_owner,sched_setaffinity,0xffffffff8136c4db,e830ccf6ff,call   ffffffff812d9110 <check_same_owner>
+wait_woken,n_tty_read,0xffffffff81455c09,e8923e0000,call   ffffffff81459aa0 <wait_woken>
+wait_woken,n_tty_write,0xffffffff8145623e,e85d380000,call   ffffffff81459aa0 <wait_woken>
+sched_domains_mutex_lock,sched_init_smp,0xffffffff81d038bf,e84ca584ff,call   ffffffff8154de10 <sched_domains_mutex_lock>
+sched_domains_mutex_unlock,sched_init_smp,0xffffffff81d038d0,e86ba584ff,call   ffffffff8154de40 <sched_domains_mutex_unlock>

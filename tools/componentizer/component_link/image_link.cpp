@@ -294,8 +294,21 @@ struct Link {
    if (!attribute.isStringAttribute() && !payload.isStringAttribute()) continue;
    unsigned id; uint64_t data;
    if (!attribute.isStringAttribute() || !payload.isStringAttribute() ||
-       attribute.getValueAsString().getAsInteger(10,id) || payload.getValueAsString().getAsInteger(10,data) ||
-       !names.count(id) || old.name(id) != "bpf_ebpfos_kop_"+names[id])
+       attribute.getValueAsString().getAsInteger(10,id) || payload.getValueAsString().getAsInteger(10,data))
+    throw std::runtime_error("invalid source instruction attributes");
+   // Some retained typed-pointer producers emitted a descriptor without
+   // adding its row to the module table. Resolve that already emitted use
+   // from the supplied source image, never from the target ID or environment.
+   // This records identity only: target prototype, payload, instruction bytes
+   // and the ordinary verifier still check the complete operation below.
+   if (table && !names.count(id)) {
+    const auto *record=old.type(id);
+    std::string spelling=old.name(id); StringRef name=spelling;
+    if (!record || !btf_is_func(record) || !name.consume_front("bpf_ebpfos_kop_") || name.empty())
+     throw std::runtime_error("missing source instruction descriptor");
+    names[id]=name.str();
+   }
+   if (!names.count(id) || old.name(id) != "bpf_ebpfos_kop_"+names[id])
     throw std::runtime_error("instruction disagrees with source binding");
    auto candidates = next.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+names[id]);
    if (candidates.size()!=1 || !types.equal(old.type(id)->type,next.type(candidates[0])->type))

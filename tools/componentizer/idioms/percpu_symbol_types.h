@@ -92,9 +92,19 @@ inline void bindCpuSymbols(Module &module, const char *path) {
       if (functions.size()==1 && !types.functionSignatureTags.count(functions[0])) {
         auto *signature=types.image.type(types.image.type(functions[0])->type);
         if (signature && btf_is_func_proto(signature) && !btf_vlen(signature) &&
-            types.image.strip(signature->type,false)==types.image.strip(type,false))
+            types.image.strip(signature->type,false)==types.image.strip(type,false)) {
           global.setMetadata("ebpfos.percpu.pointer-producer",MDNode::get(module.getContext(),
               ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),functions[0]))));
+          // The typed-symbol proof above selects this producer separately
+          // from scalar recipes. Retain its image-local identity too, so
+          // emitted calls survive extraction and cross-image linking.
+          auto *bindings=module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
+          auto *row=MDNode::get(module.getContext(),{
+              MDString::get(module.getContext(),"current_task"),
+              ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),functions[0]))});
+          if (llvm::none_of(bindings->operands(),[&](MDNode *existing){return existing==row;}))
+            bindings->addOperand(row);
+        }
       }
     }
     ++bound;

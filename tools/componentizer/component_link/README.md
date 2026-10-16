@@ -228,6 +228,15 @@ changed storage and out-of-pointee spans refuse. The [complete scheduler writer
 class](../../../experiments/u-imports/scheduler-writer-class-20261016/analysis.md)
 retains the corresponding native-pointer control and complete source permissions.
 
+Typed-symbol pointer producers also retain their descriptor row after their
+source-object check. Older extracted units can omit a row for an already
+emitted instruction. When the table exists, `image-link` resolves that use's
+ID and descriptor name against the supplied **source** BTF, then performs the
+same complete target-prototype, payload and byte-prefix checks. An explicit
+contradictory row or an ordinary native function ID still refuses. This neither
+emits a new operation nor establishes a pointer fact; the resulting program
+still needs the normal verifier check. [Scheduler replay](../../../experiments/rt-live/descriptor-analysis.md).
+
 `field_relocate.cpp OLD_BTF NEW_BTF INPUT.tsv OUTPUT.tsv TYPES.csv` preserves
 exact source write declarations across equal storage layouts. An optional
 `--percpu-symbols` uses the same named-allocation coordinate resolution as the

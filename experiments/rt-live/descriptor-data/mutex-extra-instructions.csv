@@ -1,0 +1,27 @@
+function,offset,bytes,instruction,origin,static_extra,removed
+sched_domains_mutex_lock,9,0f1f00,nopl   (%rax),JIT entry padding,True,False
+sched_domains_mutex_lock,12,55,push   %rbp,JIT frame save,True,False
+sched_domains_mutex_lock,13,4889e5,"mov    %rsp,%rbp",JIT frame setup,True,False
+sched_domains_mutex_lock,16,f30f1efa,endbr64,second JIT entry marker,True,False
+sched_domains_mutex_lock,29,4889c7,"mov    %rax,%rdi",BPF register transport,True,False
+sched_domains_mutex_lock,32,48c7c65821e081,"mov    $0xffffffff81e02158,%rsi",materialized global address instead of RIP-relative operand,True,False
+sched_domains_mutex_lock,47,bf01000000,"mov    $0x1,%edi",cmpxchg success boolean materialization,True,False
+sched_domains_mutex_lock,52,4885c0,"test   %rax,%rax",cmpxchg success comparison,True,False
+sched_domains_mutex_lock,55,7402,je     0xffffffffa0028d87,cmpxchg success boolean branch,True,False
+sched_domains_mutex_lock,57,31ff,"xor    %edi,%edi",cmpxchg success boolean zero,True,False
+sched_domains_mutex_lock,59,83e701,"and    $0x1,%edi",BPF boolean mask,True,False
+sched_domains_mutex_lock,62,85ff,"test   %edi,%edi",BPF boolean test,True,False
+sched_domains_mutex_lock,78,c9,leave,JIT frame teardown,True,False
+sched_domains_mutex_unlock,9,0f1f00,nopl   (%rax),JIT entry padding,True,False
+sched_domains_mutex_unlock,12,55,push   %rbp,JIT frame save,True,False
+sched_domains_mutex_unlock,13,4889e5,"mov    %rsp,%rbp",JIT frame setup,True,False
+sched_domains_mutex_unlock,16,f30f1efa,endbr64,second JIT entry marker,True,False
+sched_domains_mutex_unlock,29,4889c7,"mov    %rax,%rdi",BPF register transport,True,False
+sched_domains_mutex_unlock,34,48c7c25821e081,"mov    $0xffffffff81e02158,%rdx",materialized global address instead of RIP-relative operand,True,False
+sched_domains_mutex_unlock,47,be01000000,"mov    $0x1,%esi",cmpxchg success boolean materialization,True,False
+sched_domains_mutex_unlock,52,4839f8,"cmp    %rdi,%rax",cmpxchg success comparison,True,False
+sched_domains_mutex_unlock,55,7402,je     0xffffffffa0028f63,cmpxchg success boolean branch,True,False
+sched_domains_mutex_unlock,57,31f6,"xor    %esi,%esi",cmpxchg success boolean zero,True,False
+sched_domains_mutex_unlock,59,83e601,"and    $0x1,%esi",BPF boolean mask,True,False
+sched_domains_mutex_unlock,62,85f6,"test   %esi,%esi",BPF boolean test,True,False
+sched_domains_mutex_unlock,78,c9,leave,JIT frame teardown,True,False
