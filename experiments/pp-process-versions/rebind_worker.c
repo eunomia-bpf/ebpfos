@@ -11,6 +11,74 @@
 #include <stdlib.h>
 #include "abi.h"
 #include "rebind.h"
+#ifdef PP_CONCURRENT_REBIND
+#include <pthread.h>
+#include <stdatomic.h>
+/* Epochs are test coordination in userspace, outside the kernel call path.
+ * Bit zero marks an update; bit one records the completed view version. */
+struct callers {
+ int device;
+ unsigned group;
+ unsigned char *mapping;
+ atomic_uint epoch,stop,failed,ack[2];
+};
+struct caller {
+ struct callers *shared;
+ unsigned index;
+ unsigned long batches[2],stable,crossing;
+};
+static void *call_policy(void *argument)
+{
+ struct caller *caller=argument;struct callers *s=caller->shared;
+ cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(s->group*2+caller->index,&mask);
+ if(pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask)){atomic_store(&s->failed,1);return NULL;}
+ while(!atomic_load(&s->stop)){
+  unsigned before=atomic_load(&s->epoch);
+  struct pp_file_measure sample={.address=(unsigned long)s->mapping};
+  if(ioctl(s->device,PP_FILE_MEASURE,&sample)||sample.result.calls!=1024||
+     (sample.result.sum!=0&&sample.result.sum!=-22528)){atomic_store(&s->failed,2);break;}
+  unsigned after=atomic_load(&s->epoch),version=sample.result.sum==0;
+  caller->batches[version]++;
+  if(before==after&&!(after&1)){
+   if(version!=((after>>1)&1)){atomic_store(&s->failed,3);break;}
+   caller->stable++;atomic_store(&s->ack[caller->index],after);
+  }else caller->crossing++;
+ }
+ return NULL;
+}
+static int await_callers(struct callers *s,unsigned epoch)
+{
+ while(atomic_load(&s->ack[0])!=epoch||atomic_load(&s->ack[1])!=epoch){
+  if(atomic_load(&s->failed))return 1;sched_yield();
+ }
+ return 0;
+}
+static int concurrent_rebind(int device,int *views,unsigned char *mapping,unsigned group,unsigned version,unsigned vmas)
+{
+ struct callers s={.device=device,.group=group,.mapping=mapping};
+ atomic_init(&s.epoch,version*2);atomic_init(&s.stop,0);atomic_init(&s.failed,0);
+ struct caller callers[2]={{.shared=&s,.index=0},{.shared=&s,.index=1}};pthread_t threads[2];
+ for(unsigned i=0;i<2;i++){
+  atomic_init(&s.ack[i],~0U);
+  if(pthread_create(&threads[i],NULL,call_policy,&callers[i]))return 1;
+ }
+ int error=await_callers(&s,version*2);
+ for(unsigned round=0;round<256&&!error;round++){
+  unsigned next=version^((round+1)&1),epoch=(round+1)*4+next*2;
+  atomic_store(&s.epoch,epoch|1);
+  if(dup2(views[next],PP_PROCESS_VIEW_FD)<0||ioctl(device,PP_FILE_REBIND,0)!=(int)vmas){error=2;break;}
+  atomic_store(&s.epoch,epoch);
+  error=await_callers(&s,epoch);
+ }
+ atomic_store(&s.stop,1);
+ for(unsigned i=0;i<2;i++){
+  if(pthread_join(threads[i],NULL))error=3;
+  printf("concurrent-caller,%u,%u,%lu,%lu,%lu,%lu,%u\n",group,i,callers[i].batches[0],callers[i].batches[1],callers[i].stable,callers[i].crossing,atomic_load(&s.failed));
+ }
+ printf("concurrent-updates,%u,256,%u,%u,%d\n",group,256*vmas,version,error);
+ return error||atomic_load(&s.failed);
+}
+#endif
 static int token(int descriptor,char expected)
 {char actual;return read(descriptor,&actual,1)==1&&actual==expected?0:-1;}
 static int send_token(int descriptor,char value)
@@ -108,6 +176,9 @@ int main(int argc,char **argv)
   printf("rebind-phase,%u,%u,%u,%u,%d,%u,5,4,1048576,262144,1\n",group,phase,version,group,changed,vmas);
   if(send_token(output,'d'))return 18;
  }
+#ifdef PP_CONCURRENT_REBIND
+ if(concurrent_rebind(device,views,measured,group,previous,vmas))return 23;
+#endif
  close(views[0]);close(views[1]);close(PP_PROCESS_VIEW_FD);
  if(send_token(output,'m')||token(input,'m'))return 19;
  for(unsigned object=0;object<PP_REBIND_MAPS;object++)if(policy(pages[object],previous,15)||munmap(pages[object],PP_REBIND_LENGTH))return 20;

@@ -1,0 +1,3 @@
+arm,process_groups,caller_threads,updates,changed_vma_bindings,measured_callback_invocations,completed_epoch_checks,update_crossing_batches,errors
+native,2,4,512,17920,1526714368,1476244,14688,0
+compiled,2,4,512,17920,1158104064,1111413,19548,0
