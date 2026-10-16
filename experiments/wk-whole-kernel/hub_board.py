@@ -6,7 +6,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
 MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
-                      'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'BusyBox worklist', 'Cache bound:')
+                      'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'BusyBox worklist', 'Cache bound:',
+                      '**Verifier limit caveat:**')
 EXECUTION_START, EXECUTION_END = '<!-- WK REAL ENTRY -->', '<!-- END WK REAL ENTRY -->'
 HUBS = {
     '_copy_from_user': 'P',
@@ -71,7 +72,8 @@ def preserve(text):
     status = HERE/'STATUS.md'
     if status.exists():
         saved = status.read_text().splitlines()
-        for label in ('Active BusyBox ', 'Completed BusyBox ', 'Target **', 'Scoped open boundary BusyBox:', 'Cache bound:'):
+        for label in ('Active BusyBox ', 'Completed BusyBox ', 'Target **', 'Scoped open boundary BusyBox:',
+                      'Cache bound:', '**Verifier limit caveat:**'):
             if not any(line.startswith(label) for line in text.splitlines()):
                 measured = next((line for line in saved if line.startswith(label)), None)
                 if measured:

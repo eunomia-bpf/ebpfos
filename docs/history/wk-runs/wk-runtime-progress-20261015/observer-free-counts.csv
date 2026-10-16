@@ -1,0 +1,36 @@
+metric,value
+original_bodies,137
+base_support,18
+changed_support,5
+driver,1
+entries,135
+base_jit_bytes,24581
+changed_jit_bytes,23263
+base_bpf_slots,3829
+changed_bpf_slots,3531
+base_verifier_instructions,18001
+changed_verifier_instructions,44342
+writer_rows,372
+shared_pairs,5
+rewritten_helpers,13
+inlined_call_sites,8
+observers,0
+entry_prefix_checks,540
+new_timing_studies,0
+decoded_native_jumps,270
+recorded_JIT_ENDBR_prefixes,270
+decoded_native_caller_sites,23
+caller_to_patch_comparisons,46
+unchanged_bound_names,135
+new_bound_names,0
+bound_scheduler_logic,93
+bound_instrumentation,42
+bound_canonical_trace_members,10
+historical_observed_scheduler,22
+historical_observed_canonical_trace,10
+new_individual_hit_counts,not measured
+complete_scheduler_modules_verified,0
+complete_scheduler_modules_activated,0
+per_call_cost_against_native,not measured for observer-free switch
+WK_compiler_calls,0
+WK_KVM_calls,0

@@ -1,0 +1,8 @@
+metric,value
+before_caveat_occurrences,0
+after_caveat_occurrences,1
+twice_caveat_occurrences,1
+headline_controls_passed,8
+compiler_calls,0
+kvm_calls,0
+verdicts_changed,0

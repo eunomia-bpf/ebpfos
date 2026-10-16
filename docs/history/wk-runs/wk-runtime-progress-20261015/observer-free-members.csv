@@ -1,0 +1,136 @@
+function,kind,canonical_trace_member,previously_observed,current_hit_count,WK225224_own,WK225224_cause
+__checkparam_dl,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__cond_resched_lock,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__init_swait_queue_head,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__init_waitqueue_head,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__probestub_ipi_send_cpu,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_ipi_send_cpumask,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_pelt_cfs_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_pelt_dl_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_pelt_hw_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_pelt_irq_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_pelt_rt_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_pelt_se_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_cpu_capacity_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_dl_replenish_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_dl_server_start_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_dl_server_stop_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_dl_throttle_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_dl_update_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_entry_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_exit_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_kthread_stop,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_kthread_stop_ret,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_kthread_work_execute_end,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_kthread_work_execute_start,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_kthread_work_queue_work,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_migrate_task,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_overutilized_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_pi_setprio,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_prepare_exec,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_process_exec,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_process_exit,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_process_fork,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_process_free,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_process_wait,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_set_need_resched_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_set_state_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_stat_runtime,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_switch,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_update_nr_running_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_util_est_cfs_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_util_est_se_tp,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_wait_task,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_wake_idle_without_ipi,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_wakeup,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_wakeup_new,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__probestub_sched_waking,tracepoint/perf instrumentation,False,False,not measured; observers disabled,True,admitted
+__setparam_dl,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__setparam_fair,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__x64_sys_sched_get_priority_max,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+__x64_sys_sched_get_priority_min,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+account_guest_time,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+account_idle_ticks,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+account_idle_time,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+account_process_tick,scheduler logic and initialization,True,True,not measured; observers disabled,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+account_steal_time,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+account_system_time,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+account_user_time,scheduler logic and initialization,False,False,not measured; observers disabled,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+arch_cpu_idle_exit,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+arch_cpu_idle_prepare,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+avg_vruntime,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+balance_idle,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+balance_push_set,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+balance_stop,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+calc_global_load,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+calc_global_load_tick,scheduler logic and initialization,True,True,not measured; observers disabled,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+calc_load_fold_active,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+calc_load_n,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+completion_done,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpu_cluster_flags,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpu_core_flags,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpu_idle_poll_ctrl,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpu_in_idle,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpu_smt_flags,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpufreq_remove_update_util_hook,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpus_equal_capacity,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpus_share_cache,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cpus_share_resources,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+cputime_adjust,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+dl_bw_visited,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+dl_clear_root_domain,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+dl_param_changed,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+double_rq_lock,scheduler logic and initialization,False,True,not measured; observers disabled,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+effective_cpu_util,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+get_rr_interval_fair,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+get_rr_interval_rt,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+housekeeping_enabled,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+idle_cpu,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+in_sched_functions,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+init_cfs_rq,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+init_dl_bw,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+init_dl_rq,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+init_dl_rq_bw_ratio,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+init_rt_rq,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+nr_context_switches,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+nr_context_switches_cpu,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+nr_iowait,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+nr_iowait_cpu,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+nr_running,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+place_entity,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+post_init_entity_util_avg,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+prio_changed_idle,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+prio_changed_stop,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+proc_sched_set_task,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+raw_spin_rq_lock_nested,scheduler logic and initialization,False,False,not measured; observers disabled,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+raw_spin_rq_trylock,scheduler logic and initialization,False,False,not measured; observers disabled,False,btf_prototype: arg## fixed memory cannot erase typed write authority
+rq_offline_fair,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+rq_online_fair,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+rto_next_cpu,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sched_cancel_fork,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sched_cpu_starting,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+sched_get_rd,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sched_post_fork,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sched_task_on_rq,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sched_update_scaling,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+select_task_rq_idle,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+select_task_rq_stop,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+set_next_task_stop,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+single_task_running,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sugov_effective_cpu_perf,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sugov_iowait_apply,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+sugov_iowait_boost,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+switching_to_idle,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+switching_to_stop,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+task_can_attach,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+task_fork_dl,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+task_prio,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+task_tick_stop,scheduler logic and initialization,False,True,not measured; observers disabled,True,admitted
+to_ratio,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+try_wait_for_completion,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+update_curr_stop,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+update_max_interval,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+update_rq_avg_idle,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+vruntime_eligible,scheduler logic and initialization,True,True,not measured; observers disabled,True,admitted
+wakeup_preempt_stop,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted
+yield_task_stop,scheduler logic and initialization,False,False,not measured; observers disabled,True,admitted

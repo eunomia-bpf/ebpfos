@@ -1,0 +1,24 @@
+caller,target,address,bytes,mnemonic,assembly,decoded_native_entry,entry_patch_offset,both_copy_entry_matches
+cpu_startup_entry,arch_cpu_idle_prepare,18446744071581447433,e8 12 00 00 00,call,call   ffffffff8127b520 <arch_cpu_idle_prepare>,18446744071581447456,4,True
+sched_cpu_activate,balance_push_set,18446744071581471619,e8 18 02 00 00,call,call   ffffffff812815a0 <balance_push_set>,18446744071581472160,4,True
+sched_cpu_deactivate,balance_push_set,18446744071581471932,e8 df 00 00 00,call,call   ffffffff812815a0 <balance_push_set>,18446744071581472160,4,True
+find_lock_lowest_rq,double_rq_lock,18446744071581483693,e8 ce 00 00 00,call,call   ffffffff81284380 <double_rq_lock>,18446744071581483904,4,True
+pull_rt_task,double_rq_lock,18446744071581487208,e8 13 f3 ff ff,call,call   ffffffff81284380 <double_rq_lock>,18446744071581483904,4,True
+do_task_stat,cputime_adjust,18446744071581802568,e8 f3 0b 00 00,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+do_task_stat,cputime_adjust,18446744071581802637,e8 ae 0b 00 00,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+thread_group_cputime_adjusted,cputime_adjust,18446744071581804813,e8 2e 03 00 00,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+task_cputime_adjusted,cputime_adjust,18446744071581804896,e8 db 02 00 00,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+find_lock_later_rq,double_rq_lock,18446744071581835999,e8 9c a0 fa ff,call,call   ffffffff81284380 <double_rq_lock>,18446744071581483904,4,True
+pull_dl_task,double_rq_lock,18446744071581837404,e8 1f 9b fa ff,call,call   ffffffff81284380 <double_rq_lock>,18446744071581483904,4,True
+wait_consider_task,cputime_adjust,18446744071582023342,e8 8d ad fc ff,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+getrusage,cputime_adjust,18446744071582025119,e8 9c a6 fc ff,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+getrusage,cputime_adjust,18446744071582025315,e8 d8 a5 fc ff,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+dl_task_offline_migration,double_rq_lock,18446744071582100053,e8 26 99 f6 ff,call,call   ffffffff81284380 <double_rq_lock>,18446744071581483904,4,True
+__x64_sys_times,cputime_adjust,18446744071582409280,e8 fb c9 f6 ff,call,call   ffffffff812d2c40 <cputime_adjust>,18446744071581805632,4,True
+rcu_scheduler_starting,nr_context_switches,18446744071582470367,e8 7c 62 ff ff,call,call   ffffffff8136b360 <nr_context_switches>,18446744071582430048,4,True
+show_stat,nr_context_switches,18446744071583647421,e8 9e 6c ed ff,call,call   ffffffff8136b360 <nr_context_switches>,18446744071582430048,4,True
+show_stat,nr_running,18446744071583647436,e8 2f 6c ed ff,call,call   ffffffff8136b300 <nr_running>,18446744071582429952,4,True
+show_stat,nr_iowait,18446744071583647444,e8 07 6d ed ff,call,call   ffffffff8136b3e0 <nr_iowait>,18446744071582430176,4,True
+loadavg_proc_show,nr_running,18446744071583651034,e8 21 5e ed ff,call,call   ffffffff8136b300 <nr_running>,18446744071582429952,4,True
+yield_to,double_rq_lock,18446744071584982760,e8 93 9c ca ff,call,call   ffffffff81284380 <double_rq_lock>,18446744071581483904,4,True
+sched_init,balance_push_set,18446744071592492211,e8 e8 d8 57 ff,call,call   ffffffff812815a0 <balance_push_set>,18446744071581472160,4,True

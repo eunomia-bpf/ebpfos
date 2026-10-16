@@ -7,6 +7,18 @@ from hub_board import HUBS, START, merge
 
 
 class HubBoard(unittest.TestCase):
+    def test_full_refresh_retains_measured_verifier_limit_caveat(self):
+        from hub_board import preserve
+        with tempfile.TemporaryDirectory() as directory:
+            here = Path(directory)
+            caveat = ('**Verifier limit caveat:** measured image uses 2048; '
+                      'upstream parent uses 256. Complete module verification remains open.')
+            (here/'STATUS.md').write_text('# Previous\n\n'+caveat+'\n')
+            with patch('hub_board.HERE', here), patch('hub_board.execution_columns', side_effect=lambda text: text):
+                refreshed = preserve('# Full refresh\n\nComplete-module verdict remains pending.\n')
+                self.assertIn(caveat, refreshed.splitlines())
+                self.assertEqual(preserve(refreshed).count(caveat), 1)
+
     def test_compaction_keeps_all_mandatory_rows_from_full_report(self):
         from report import page_clusters
         clusters=[dict(cause='cause '+str(n),functions=100-n,owner='U') for n in range(30)]
