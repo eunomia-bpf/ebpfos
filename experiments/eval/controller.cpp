@@ -205,15 +205,30 @@ int main(int argc,char **argv) {
  }
  // Alternating versions; all timed work has fixed operations and separate output.
  std::ofstream workloads("/output/workloads.csv");workloads<<"sequence,version,workload,begin_ns,end_ns,duration_ns,rc\n";
+ std::ofstream job_calls("/output/workload-calls.csv");job_calls<<"sequence,workload,function,version,before,after,calls,lookup_rc\n";
+ auto job_snapshot=[&](unsigned version,std::vector<unsigned long long> &counts){
+  counts.assign(ready.size(),0);if(!counted)return 0;
+  int cpus=libbpf_num_possible_cpus();if(cpus<1)return -1;std::vector<__u64> values(cpus);
+  for(unsigned index=0;index<ready.size();++index){unsigned key=2*(RT_ENTRY_CAPACITY*2)+(native?0:version-1)*RT_ENTRY_CAPACITY+index;
+   int rc=bpf_map_lookup_elem(hit_map,&key,values.data());if(rc)return rc;
+   for(auto count:values)counts[index]+=count;
+  }return 0;
+ };
  unsigned sequence=0;
  for(unsigned round=0;round<4;++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
   std::vector<std::pair<std::string,std::string>> jobs={{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}};
   if(exists("/extra-bench"))jobs.push_back({"memory-mappings","/extra-bench /output/extra-"+std::to_string(sequence)});
   if(exists("/thread-bench"))jobs.push_back({"threaded-memory","/thread-bench /output/thread-"+std::to_string(sequence)});
   if(exists("/resource-bench"))jobs.push_back({"memory-resources","/resource-bench /output/resource-"+std::to_string(sequence)});
+  if(exists("/records-bench"))jobs.push_back({"protected-records","/records-bench /output/records-"+std::to_string(sequence)});
   for(const auto &job:jobs){
    ev_progress("begin job "+job.first);
+   bool count_job=counted&&job.first=="protected-records";std::vector<unsigned long long> before,after;
+   if(count_job)check("job-counter-before",job_snapshot(v,before),0);
    count_phase(2);auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();count_phase(0);
+   if(count_job){int lookup=job_snapshot(v,after);check("job-counter-after",lookup,0);
+    for(unsigned index=0;!lookup&&index<ready.size();++index)job_calls<<sequence<<','<<job.first<<','<<ready[index].name<<','<<(native?0:v)<<','<<before[index]<<','<<after[index]<<','<<after[index]-before[index]<<','<<lookup<<'\n';
+    job_calls.flush();}
    workloads<<sequence<<','<<(native?0:v)<<','<<job.first<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<'\n';workloads.flush();check(job.first.c_str(),rc,0);ev_progress("end job "+job.first);
   }++sequence;
  }

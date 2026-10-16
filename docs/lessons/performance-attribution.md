@@ -15,6 +15,17 @@ other metadata costs. Static memory-safety admission does not establish
 application success or account for omitted lifecycle work. Raw evidence is
 `results/ev-eval-20261016-06/`; no product verifier or budget changes.
 
+The [protected-record follow-up](../../experiments/eval/usefulness/records-analysis.md)
+counts the whole five-page arena including both guard regions, unlike the
+earlier three-page-only mapping counter. Its first reader incorrectly requires
+one initial VMA and stops on valid data from a successful guest. Preserve that
+reader/stop receipt, accept the actual positive counts and rerun only extraction:
+original3→3, revised3→5, both zero after unmap. Different address-range counters
+cannot be compared as a new leak or recovery. Full allocation-lifetime costs
+still include setup, validation, snapshots and teardown; the two extra VMAs
+remain a resource cost even when they improve update throughput. Raw:
+`results/ev-eval-20261016-14/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

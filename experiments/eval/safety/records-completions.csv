@@ -1,0 +1,7 @@
+group,arm,status,controller_rc,functions,errors,entry_checks,image_sha256
+coverage,compiled-counted,complete,0,272,0,544,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+coverage,native-counted,complete,0,272,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+ordinary/repeat-00,compiled-plain,complete,0,272,0,544,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+ordinary/repeat-00,native-plain,complete,0,272,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+ordinary/repeat-01,compiled-plain,complete,0,272,0,544,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540
+ordinary/repeat-01,native-plain,complete,0,272,0,0,44ee138af79de0913260cba55b81eeabef9fd217b5b9eb14e459f16c5e1c8540

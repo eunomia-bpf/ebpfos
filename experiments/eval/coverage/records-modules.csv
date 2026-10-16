@@ -1,0 +1,13 @@
+module,installed,native_record_observed,compiled_record_observed
+arch/x86,9,6,6
+drivers/base,1,0,0
+drivers/input,2,0,0
+drivers/tty,4,0,0
+fs,5,4,4
+fs/proc,1,1,1
+fs/tracefs,1,0,0
+kernel,4,4,4
+kernel/rcu,4,4,4
+kernel/sched,230,28,26
+kernel/time,8,8,7
+mm,3,3,3

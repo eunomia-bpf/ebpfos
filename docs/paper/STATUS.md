@@ -8,16 +8,17 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: the revised ordinary memory policy now runs with272
-selected linked functions. Eight successful KVM guests pass432 fixed jobs,
-1,400 resource cases,224 threaded cases and3,278 entry-byte snapshots.88
-compiled entries execute(58 scheduler/56 canonical BusyBox); all85 previous
-observations recur. Ordinary protection-loop benefit is59.0–60.1%; BusyBox
-cost is0.970–1.018x native, accounting1.490–1.866x. Whole-cohort switch medians
-are5.87/3.46ms. Six scalar-memory live refusals preserve valid code, with
-2,424,012 after-window calls; six earlier stale-image refusals stay separate.
-The policy retains extra single-thread VMAs, and prior fragmentation/ENOMEM
-still survives code rollback. Per-call costs for all entries, native changed-
-policy comparison, full modified-source compilation, full-subsystem execution
-and general state recovery remain open. This remains partial native Linux
-with the inherited2,048-subprogram cap, not pristine upstream-budget evidence.
+Latest EV evidence: six KVM guests run a protected-record workload with the
+existing ordinary memory policy and272 selected entries.240 fixed jobs,288
+record cases,2,304 fork/COW snapshots and4.7million transactions pass; all1,632
+entry-byte snapshots match. Per-case allocation-lifetime benefit is52.9–72.0%
+against original compiled decisions; the256-word snapshot case retains52.9/
+54.6%. The policy holds two extra VMAs until teardown. Record-job windows
+observe55 compiled entries; prior full-workload coverage stays88. BusyBox
+cost is1.002–1.051x native, accounting1.405–1.839x. Switch medians13.93/10.78ms
+are under BusyBox; record processes start after selecting a version. Earlier
+fragmentation/ENOMEM after code rollback remains. This synthetic workload
+adds data/snapshot/lifetime costs but no production-application claim. Native
+changed-policy comparison, full modified-source compilation, all-entry per-
+call costs, full-subsystem execution and general state recovery remain open.
+The partial native-Linux image retains its inherited2,048-subprogram cap.

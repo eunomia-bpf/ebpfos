@@ -1,5 +1,45 @@
 # Evaluation, 2026-10-16
 
+[Five paper questions](../../docs/paper/STATUS.md) now include a protected-record
+workload: data updates, optional fork snapshots, validation, allocation and
+teardown. Six KVM guests pass240 fixed jobs,288 cases,2,304 fork/COW snapshots,
+4,718,592 transactions and1,632 entry-byte snapshots. Raw:
+`results/ev-eval-20261016-14/`. The same272-entry objects/image and previously
+compiled ordinary memory policy are reused; no whole-image batch runs.
+
+| Question | New evidence | Analysis and CSV |
+|---|---|---|
+| Coverage | 55 compiled entries observed during record-job windows; memory predicate786,440 calls per version; prior full-workload count stays88 | [Job-window scope](coverage/records-analysis.md), [entries](coverage/records-entries.csv), [job deltas](coverage/records-job-calls.csv) |
+| Overhead | Whole-record-process revised0.436–0.438x native/original compiled1.110–1.290x; BusyBox1.002–1.051x and accounting1.405–1.839x | [Costs](overhead/records-analysis.md), [ratios](overhead/records-ratios.csv), [jobs](overhead/records-workloads.csv) |
+| Switching | Ordinary272-entry medians13.93/10.78ms under BusyBox; record jobs start after version selection | [Scope](switching/records-analysis.md), [requests](switching/records-requests.csv), [heartbeat](switching/records-disruption.csv) |
+| Safety | All record data/COW and native-byte restoration checks pass; three real faulty cold loads refuse | [Safety](safety/records-analysis.md), [guests](safety/records-completions.csv), [checks](safety/records-checks.csv) |
+| Usefulness | Allocation-lifetime cost falls52.9–72.0% across12 ordinary comparisons;256-word snapshot case retains52.9/54.6%; two extra VMAs remain until teardown | [Benefit and limits](usefulness/records-analysis.md), [per-case medians](usefulness/records-benefit.csv), [all cases](usefulness/records-samples.csv) |
+
+This is a small synthetic protected table, not a production database. Each
+transaction updates1/32/256 words; snapshot children check inherited data and
+COW isolation every1,024 transactions. Costs include expected-array validation;
+no observation cost is subtracted. Separate counted guests bracket jobs using
+generic source-counter snapshots outside the timed interval. Those windows
+include job launch/wait and background kernel work, not per-task call stacks.
+Ordinary pairs reverse guest order. All271 other objects are identical between
+the original and revised-memory versions. The speed benefit avoids downstream
+merge work; no compiler speedup or whole-subsystem completion is claimed.
+
+The earlier reader's assumed VMA range fails because this workload counts
+both guard regions. Its original source/stop receipt remain in raw; only the
+reader is corrected. Actual counts are original3→3/revised3→5, with zero
+remaining after unmap. Earlier fragmentation/ENOMEM after code rollback stays
+an observed limitation. Record processes do not span a mid-transaction update.
+Native changed-policy comparison, full modified-source compilation, broad
+applications and general state recovery remain open. Per-call spans for the
+memory predicate retain their earlier scope; all272 per-call costs remain
+unmeasured. The image remains partial native Linux with the inherited2,048-
+subprogram cap versus upstream256 and unchanged million-instruction limit.
+Executed sources, CLI/launch commands and raw outputs are retained. Extract
+with `python3 experiments/eval/records_report.py --raw results/ev-eval-20261016-14`.
+
+## Previous272-entry integration
+
 [Five paper questions](../../docs/paper/STATUS.md) now include the revised
 ordinary memory policy **integrated with RT's272-entry snapshot**. Eight
 successful four-vCPU/2GiB KVM guests complete432 fixed jobs,1,400 resource
