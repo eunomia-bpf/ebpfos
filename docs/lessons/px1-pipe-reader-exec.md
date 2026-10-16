@@ -60,3 +60,23 @@ Compare set/cleared close-on-exec flags with an actual sleeping sibling, then in
 ## Related lessons
 
 [Process exit and aliases](px1-pipe-reader-exit.md), [signal-time fd lookup](px1-pipe-restart-fd-rebind.md), [sleeping object views](px1-sleeping-pipe-views.md), [publication versus retirement](px1-rcu-publication-retirement.md).
+
+## A process-view descriptor also needs launch-time isolation, 2026-10-16
+
+The [PP launch run](../../experiments/pp-process-versions/launch-analysis.md)
+extends the descriptor/open-file distinction. `CLONE_FILES` lets separate
+processes share one descriptor table: selecting a view with `dup2` before
+exec changes the peer's selection too. Direct `dup2(fd, fd)` also preserves
+close-on-exec, so a supposedly selected view can disappear during exec.
+Native and compiled KVM each reproduce eight requested-policy mismatches
+and twelve missing-view attachment refusals at
+`results/pp-launch-20261016-01/`.
+
+The RT launch client now unshares the descriptor table before selection and
+clears close-on-exec even for the same source/destination. Existing open file
+descriptions remain shared: parent-observed file offsets still follow child
+seeks while descriptor flags stop leaking. All36 requested policy decisions
+and18 shared-alias/18 private-COW checks pass per guest after launch. This
+helper is for process entry before threads; it does not migrate existing
+objects or provide a general multithreaded task-view switch. All work precedes
+the existing bound callback; the ordinary policy path adds no instruction.

@@ -23,6 +23,7 @@ def main():
     p.add_argument('--field-policy', type=Path, help='use this typed VMA-field policy as version 2')
     p.add_argument('--fork-views', action='store_true', help='exercise inherited VMA views and independent mm updates')
     p.add_argument('--shared-export', type=Path, help='add this unchanged scalar export to each compiled policy view')
+    p.add_argument('--process-launch', action='store_true', help='exercise shared descriptor-table isolation and exec selection')
     a = p.parse_args()
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -52,8 +53,12 @@ def main():
             names.append('fork_callers.h')
         if a.shared_export:
             names.append('export_views.h')
+        if a.process_launch:
+            names += ['process_launch.cpp', 'process_launch_worker.c']
         for name in names:
             pack(name, (HERE/name).read_bytes())
+        for name in ['function_view_process.h', 'function_views.h', 'function_views.bpf.c', 'function_views_client.h']:
+            pack('rt-'+name, (ROOT/'experiments/rt-live'/name).read_bytes())
         tools = work/'tools'
         tools.mkdir()
         for name in ['image-link-allocated', 'field-relocate-allocated', 'entry-abi', 'entry-points-emitted']:
@@ -116,8 +121,12 @@ def main():
             flags.append('-DPP_FORK_VIEWS')
         if a.shared_export:
             flags.append('-DPP_EXPORT_VIEWS')
+        extra_sources = []
+        if a.process_launch:
+            flags.append('-DPP_PROCESS_LAUNCH')
+            extra_sources.append(HERE/'process_launch.cpp')
         run('pp-control-build', ['clang++-18', '-O2', '-static', '-std=c++17', *includes, *flags,
-                                HERE/'integrated_control.cpp', HERE/'aligned_control.cpp',
+                                HERE/'integrated_control.cpp', HERE/'aligned_control.cpp', *extra_sources,
                                 '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
                                 '-lelf', '-lz', '-lzstd', '-o', work/'pp-control'])
         run('worker-build', ['gcc', '-O2', '-static', '-pthread', *flags, HERE/'aligned_worker.c', '-o', work/'aligned-worker'])
@@ -128,6 +137,9 @@ def main():
                  'scheduler-load': a.scheduler_load.resolve()}
         for name in ['pp-control', 'aligned-worker', 'view-courier', 'pp-manager.o']:
             files[name] = work/name
+        if a.process_launch:
+            run('launch-worker-build', ['gcc', '-O2', '-static', HERE/'process_launch_worker.c', '-o', work/'process-launch-worker'])
+            files['process-launch-worker'] = work/'process-launch-worker'
         if a.shared_export:
             files['shared-export.o'] = a.shared_export.resolve()
         for name in ['deny.o', 'allow.o', 'aligned.o']:

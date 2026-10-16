@@ -9,6 +9,9 @@
 #include <unistd.h>
 bpf_object *pp_rt_manager=nullptr;
 int pp_aligned_control_main(int,char **);
+#ifdef PP_PROCESS_LAUNCH
+int pp_process_launch_main(bool);
+#endif
 static unsigned marker(const char *path)
 {unsigned value=0;std::ifstream(path)>>value;return value;}
 int main(int argc,char **argv)
@@ -38,6 +41,9 @@ int main(int argc,char **argv)
   printf("integrated-manager,%u,%u,%u\n",info.id,info.verified_insns,info.nr_func_info);
  }
  int result=pp_aligned_control_main(argc,argv);
+#ifdef PP_PROCESS_LAUNCH
+ if(!result)result=pp_process_launch_main(compiled);
+#endif
  if(pp_rt_manager)bpf_object__close(pp_rt_manager);pp_rt_manager=nullptr;
  unsigned after=marker("/tmp/rt-active"),resident=marker("/output/rt-linked");
  printf("integrated-context,after,%u,%u,%u,%d\n",after,resident,expected,getpid());

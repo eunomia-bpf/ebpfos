@@ -1,0 +1,3 @@
+arm,process_groups,fork_children,versions,actual_split_checks,independent_mm_updates,shared_alias_checks,private_cow_checks,distinct_result_updates,timed_calls,errors
+native,2,24,3,216,48,24,24,32,1572864,0
+compiled,2,24,3,216,48,24,24,32,1572864,0

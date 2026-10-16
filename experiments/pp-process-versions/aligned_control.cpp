@@ -13,6 +13,7 @@
 #include "manager_client.h"
 #include "channels.h"
 #include "aligned.h"
+#include "../rt-live/function_view_process.h"
 #ifdef PP_LATE_VIEWS
 #include <sys/mman.h>
 #include "late_view.h"
@@ -118,7 +119,7 @@ int pp_aligned_control_main(int argc,char **argv)
  for(unsigned group=0;group<2;group++){
   children[group]=fork();if(children[group]<0)return 11;
   if(!children[group]){
-   if(setpgid(0,0)||dup2(views[pp_aligned_versions[group][0]],PP_PROCESS_VIEW_FD)<0)_exit(12);
+   if(setpgid(0,0)||rt_function_view_enter(views[pp_aligned_versions[group][0]],PP_PROCESS_VIEW_FD)<0)_exit(12);
    for(unsigned j=0;j<2;j++){pp_channel_close(channels[j][0]);if(j!=group)pp_channel_close(channels[j][1]);}
    for(auto *object:objects)if(object)bpf_object__close(object);
 #ifdef PP_EXPORT_VIEWS

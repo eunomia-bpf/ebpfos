@@ -1,0 +1,3 @@
+run,arm,controller_rc,pp_rc,old_client_requested_result_mismatches,old_client_missing_view_refusals,helper_requested_result_mismatches,helper_missing_view_refusals,shared_bindings_restored
+results/pp-launch-20261016-01,native,0,0,8,12,0,0,0
+results/pp-launch-20261016-01,compiled,0,0,8,12,0,0,272
