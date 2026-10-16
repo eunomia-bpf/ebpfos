@@ -1,0 +1,4 @@
+control,checks,expected,result
+real-unit,1,1,pass
+without-operand-contract,0,0,pass
+constant-null-not-a-loaded-address,0,0,pass
