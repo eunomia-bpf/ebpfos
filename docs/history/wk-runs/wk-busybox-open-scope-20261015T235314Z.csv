@@ -1,0 +1,17 @@
+metric,value
+revision,99893581b651cf0406a58f963dc1647843e386e5
+kernel_build,/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image
+native_set,/workspaces/repository/experiments/p-asm-files/native-packet-class-20261015.def
+previous_raw,/workspaces/repository/results/wk-busybox-open-scope-20261015T215234Z
+phase,queued image accepted; compilation and KVM pending
+compiled,pending
+own_body_admitted,pending
+closure_complete,pending
+whole_image_inputs_unchanged,True
+entries_executed,False
+/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/arch/x86/boot/bzImage,b2893972db36dc4b745cdcc32abcbaa793c48a6770f3a4061d5883b8db19eeba
+/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/vmlinux,ed05559246d73a54388fc91daef460656a9325456ad6fd5fe7af2aaca2b7d64a
+/workspaces/repository/.build/p-native-binding-bulk-20261014/packet-class/image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/repository/experiments/p-asm-files/native-packet-class-20261015.def,5101e686c9b1af508b6fbbcdd766800a5a0d649ffc7b2d894fc17b0680153de0
+/workspaces/repository/.build/wk-whole-kernel/pinned-inputs/ignored-pointer-eb3ba4d6c/units,b7b9b773d5067269460971e575788bc2819522fca4be86432434a9b6ffaf5118
+/workspaces/repository/results/wk-sched-compiler-refresh-20261015T225224Z/packet-class-handoff/candidate-definition.json.gz,764662760b702b1af75d43dcf3ab418944329254d95b6a2c337db620ae209846

@@ -8,7 +8,9 @@ P's [callback-layout preparation check and WK readback](callback-layout-progress
 
 PX2's historical135-function [priority/stop-body readback](priority-readback.md) extends historical fixture coverage to **100/135**, with35 untimed. All20 extractor tables reproduce byte-for-byte. On tested long priority scans, source-step inlining saves179.38–186.25ns beyond cleanup, while direct reader forms retain their real provenance refusals. These fixtures add zero real-entry replacements or activation-cost evidence. The [selector/query readback](query-selector-readback.md) retains its preceding97/135 scope.
 
-PX2’s latest [initializer-loop readback](initializer-readback.md) measures five unobserved logic bodies in RT’s exact137-original object:107/137 historical timing membership,30 untimed, zero new real entries. Full100-iteration unrolling saves26.88ns median after native controls, grows202→4,250JIT bytes and preserves all original stores. Its private body fixtures remain separate from real-path costs.
+Latest [expansion-refusal and lock-cost readback](frontier-readback.md):135 bindings remain active; six union loads fail, zero new entries. PX2 adds five historical timing members on exactRT137,112/137 timed and25 untimed; three newly timed bodies lose admission in the newer WK cut.
+
+PX2’s preceding [initializer-loop readback](initializer-readback.md) measures five unobserved logic bodies in RT’s exact137-original object:107/137 historical timing membership,30 untimed, zero new real entries. Full100-iteration unrolling saves26.88ns median after native controls, grows202→4,250JIT bytes and preserves all original stores. Its private body fixtures remain separate from real-path costs.
 
 PX2’s preceding [placement/accounting readback](placement-readback.md) retimes two logic bodies from RT’s exact121-original object; historical timing membership is99/121,22 untimed, zero new entries. Guarded division removes the largest tested small-input excess; wide-input regressions/tails remain. Inlining placement saves0.63–3.13ns while retaining guards and its spill. All14 source tables cross-check; fixture costs do not replace RT’s real-path timings.
 

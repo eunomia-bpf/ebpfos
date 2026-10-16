@@ -1,0 +1,5 @@
+kind,admitted_gains,admitted_losses,closure_complete_gains,closure_complete_losses,new_real_entry_credit
+trace-forwarding wrappers,0,0,0,0,0
+tracepoint/perf instrumentation,0,0,0,0,0
+boot initstub wrappers,0,0,0,0,0
+scheduler logic and initialization,7,8,3,0,0

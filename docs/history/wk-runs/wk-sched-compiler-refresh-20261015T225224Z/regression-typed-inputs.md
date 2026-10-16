@@ -1,0 +1,5 @@
+# Scoped regression inputs before retirement
+
+Retained **49/49** actual current typed inputs for 8 lost own-body admissions and 49 earlier first stops; 0 inputs remain explicitly missing. [Manifest](regression-typed-inputs.csv), [counts](regression-typed-input-counts.csv). These diagnostic/non-admitted inputs add no admission, closure or execution credit.
+
+The compressed ZIP and summary remain at `/workspaces/repository/results/wk-sched-compiler-refresh-20261015T225224Z/sched/regression-typed-inputs.zip` and `regression-typed-inputs-summary.json.gz`. Current bytes are SHA-read; their exact stage follows the frozen producer. Previous retained admitted-input hashes come from `/workspaces/repository/results/wk-sched-compiler-refresh-20261015T215253Z/sched/admitted-sources.zip`; no previous or pre-lowering bytes substitute for a missing current input. This host capture launches zero compiler or KVM calls and copies no canonical input. All new analysis/CSV bytes must be pushed before the queued successor retires generated units.

@@ -1,0 +1,16 @@
+metric,value
+functions,827
+compiled,662
+own_body_admitted,233
+closure_complete,82
+physical_loads,639
+exact_receipts,639
+cached,0
+fresh,639
+compiled_outside,0
+loaded_outside,0
+compiler,18db88cc9c3ed27e7932e30b381b47a3c86d1838
+image,761333bc7163b39b43a91391ad13ddc7de0db80e9c328f59480415ae77099249
+readback_compiler_calls,0
+readback_kvm_calls,0
+new_real_entry_credit,0

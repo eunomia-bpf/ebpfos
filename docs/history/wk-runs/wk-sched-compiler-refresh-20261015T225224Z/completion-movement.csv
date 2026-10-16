@@ -1,0 +1,18 @@
+function,previous_compiled,current_compiled,previous_own,current_own,previous_closure,current_closure,previous_cause,current_cause,owner,mechanism
+__sched_fork,True,True,False,True,False,False,"other: # type=mem expected=ptr_, trusted_ptr_, rcu_ptr_",admitted,,
+_raw_spin_rq_lock_irqsave,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+account_process_tick,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+account_user_time,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+calc_global_load_tick,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+calc_load_fold_active,True,True,True,True,False,True,admitted,admitted,,
+dl_clear_root_domain_cpu,True,True,False,True,False,False,btf_prototype: arg## fixed memory cannot erase typed write authority,admitted,,
+dl_server_init,True,True,False,True,False,False,btf_prototype: arg## fixed memory cannot erase typed write authority,admitted,,
+double_rq_lock,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+raw_spin_rq_lock_nested,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+raw_spin_rq_trylock,True,True,True,False,False,False,admitted,btf_prototype: arg## fixed memory cannot erase typed write authority,U / V,typed globals / checked argument transport
+sched_cgroup_fork,True,True,True,False,False,False,admitted,pointer_provenance: # invalid mem access 'scalar',U / V,typed globals / checked argument transport
+sd_degenerate,True,True,False,True,False,False,btf_prototype: Caller passes invalid args into func## ('<symbol>'),admitted,,
+splice_balance_callbacks,True,True,False,True,False,False,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),admitted,,
+task_fork_fair,True,True,False,True,False,False,"other: # type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",admitted,,
+task_rq_unlock.4934,True,True,False,True,False,True,ownership: # must be referenced or trusted,admitted,,
+update_rq_avg_idle,True,True,True,True,False,True,admitted,admitted,,
