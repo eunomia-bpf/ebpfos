@@ -1,0 +1,10 @@
+kind,path,sha256,bytes
+borrowed linked BTF image,/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/image/vmlinux,c9e1f5304fd968b393392fd69b07696c27c70b7cca389cba66d87aa08128d5fa,70999000
+borrowed linked BTF image,/workspaces/repository/.build/wk-typed-store-final-btf-20261016T0307Z/image/vmlinux,30e391a06231dfe5bf6ee46aaaea9f0346027cc45f8e614d5f73120bdc3442bb,71886848
+tested candidate source,tools/componentizer/component_link/image_link.cpp,c897d9c111e9dc2f378d9e3923bb379bfd2cccb1e56a48b293d3c559e3cfde9d,25329
+tested candidate source,tools/componentizer/component_link/test_native_call_transport.cpp,93fd9cab9a1aa4899ed856466f4e4f6a43718ae09d9037b27e1b37c9359b4c3a,7462
+scoped diagnostic binary,.build/sc-native-records-20261016/final,2795fe41ff800c534a845086ec5a81e36b2a1c7caa161ab87ebb0df63767429a,664248
+scoped diagnostic binary,.build/sc-native-records-20261016/controls,1a31703d6050ee6df09fdea3cd3da3cb9c8bcfebfe0c43b9a9d94a3a24f3abc0,1030512
+scoped diagnostic binary,.build/sc-native-records-20261016/controls-before,a43b0e72a24e1e4fb3ffb5dbc57e271d934e408fd0239d3f686621d7eae0643e,1026416
+scoped diagnostic binary,.build/sc-native-records-20261016/image-link-diagnostic,d245a18d9f1c3f882f022905f940c78b01bd9bff88800c6043087a8791cca2ac,669864
+scoped diagnostic binary,.build/sc-native-records-20261016/all-records,be7b1dc9a2894414f09b0ccddbfe159d6d118f9baafa6c617f8006ff3da91621,693592

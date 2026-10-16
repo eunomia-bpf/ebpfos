@@ -1,0 +1,16 @@
+metric,value
+functions,80
+live missing bindings,81
+missing providers,6
+first stop runqueues,71
+first stop other CPU getters,8
+first stop trace packet,1
+actual changed prototypes,0
+same refusals,80
+advanced,0
+new admissions,unmeasured
+controls,9
+old controls retained,6
+new diagnostics caught by baseline failure,3
+new KVM calls,0
+canonical copies,0

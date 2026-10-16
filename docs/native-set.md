@@ -1154,3 +1154,17 @@ argument, while only its integer field joins the scalar/status packet.
 | `__ebpfos_checked_status_p1447_null16` | None;stock bpf_loop has a BPF callback and different return semantics | Existing L1 checked-status generator;full C witness and literal NULLs retained;P registration pending |
 
 [Complete class,requests and controls](../experiments/sc-static-calls/NULL-DISPATCH-20261016.md).
+
+
+### Missing runtime native bindings (SC, 2026-10-16)
+
+The [complete80-caller check/CSVs](../experiments/sc-static-calls/NATIVE-BINDING-GROUP-20261016.md) finds six catalog entries absent from the current RT image. Replay existing generators into that image; declarations alone do not supply the original native bodies.
+
+| Declared entry | Exact stock helper/kfunc equivalent | Choice |
+|---|---|---|
+| `__ebpfos_cpu_instance_72756e717565756573` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `runqueues`;current RT registration/body pending |
+| `__ebpfos_native_packet_bpf_trace_run5` | None accepts this scalar-tail call ABI | existing native scalar-tail adapter for `bpf_trace_run5`;current RT registration/body pending |
+| `__ebpfos_cpu_instance_646c5f70756c6c5f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `dl_pull_head`;current RT registration/body pending |
+| `__ebpfos_cpu_instance_646c5f707573685f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `dl_push_head`;current RT registration/body pending |
+| `__ebpfos_cpu_instance_72745f70756c6c5f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `rt_pull_head`;current RT registration/body pending |
+| `__ebpfos_cpu_instance_72745f707573685f68656164` | `bpf_per_cpu_ptr` takes a per-CPU pointer,returns read-only memory,and lacks the producer’s explicit offset-array capacity check | existing permanent per-CPU producer for `rt_push_head`;current RT registration/body pending |

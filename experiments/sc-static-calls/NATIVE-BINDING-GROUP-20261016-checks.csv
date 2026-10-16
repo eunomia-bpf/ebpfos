@@ -1,0 +1,10 @@
+control,before,after
+metadata,1,1
+witness,1,1
+witness-only,1,1
+ordinary,1,1
+future-id,1,1
+conflict,1,1
+native_binding_missing,0,1
+native_binding_ambiguous,0,1
+native_binding_changed,0,1

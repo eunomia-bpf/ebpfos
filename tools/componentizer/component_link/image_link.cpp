@@ -246,8 +246,12 @@ struct Link {
       old.name(id)!=name->getString() || function->type!=prototype)
    throw std::runtime_error("native entry disagrees with original image");
   auto targets=next.find(BTF_KIND_FUNC,name->getString());
-  if (targets.size()!=1 || !types.equal(prototype,next.type(targets[0])->type))
-   throw std::runtime_error("native entry prototype changed");
+  if (targets.empty())
+   throw std::runtime_error("missing native entry: " + name->getString().str());
+  if (targets.size()!=1)
+   throw std::runtime_error("ambiguous native entry: " + name->getString().str());
+  if (!types.equal(prototype,next.type(targets[0])->type))
+   throw std::runtime_error("native entry prototype changed: " + name->getString().str());
   auto &context=module.getContext();
   return MDNode::get(context,{source,name,constant(context,32,targets[0]),
       constant(context,32,next.type(targets[0])->type)});

@@ -22,11 +22,14 @@ static void save(Module &module,const std::string &path) {
 static MDNode *record(LLVMContext &context,unsigned function,unsigned prototype) {
  return MDNode::get(context,{MDString::get(context,"native_tick"),MDString::get(context,"native_tick"),constant(context,32,function),constant(context,32,prototype)});
 }
-static std::pair<unsigned,unsigned> fixture(const std::string &path,unsigned padding) {
+static std::pair<unsigned,unsigned> fixture(const std::string &path,unsigned padding,StringRef mode="same") {
  auto *btf=btf__new_empty();btf__set_pointer_size(btf,8);
  for(unsigned i=0;i<padding;++i)btf__add_int(btf,("padding"+std::to_string(i)).c_str(),1,0);
- unsigned word=btf__add_int(btf,"u64",8,0),prototype=btf__add_func_proto(btf,word);
- unsigned function=btf__add_func(btf,"native_tick",BTF_FUNC_GLOBAL,prototype),size=0;
+ unsigned word=btf__add_int(btf,"u64",8,0);
+ unsigned result=mode=="changed"?btf__add_int(btf,"u8",1,0):word;
+ unsigned prototype=btf__add_func_proto(btf,result);
+ unsigned function=btf__add_func(btf,mode=="missing"?"other_tick":"native_tick",BTF_FUNC_GLOBAL,prototype),size=0;
+ if(mode=="ambiguous")btf__add_func(btf,"native_tick",BTF_FUNC_GLOBAL,prototype);
  auto *data=btf__raw_data(btf,&size);std::ofstream(path,std::ios::binary).write(static_cast<const char *>(data),size);btf__free(btf);
  return {function,prototype};
 }
@@ -91,5 +94,19 @@ int main(int argc,char **argv) {
   }
   failures+=!pass;outs()<<mode<<","<<pass<<'\n';
  }
- outs()<<"TRANSPORT controls=6 failures="<<failures<<'\n';return failures ? 1:0;
+ // Binding existence, uniqueness and prototype drift are distinct refusals.
+ // Their diagnostics must identify the actual missing provider, not call it
+ // a changed prototype and send the repair to a type-lowering lane.
+ for(StringRef mode:{"missing","ambiguous","changed"}) {
+  fixture(directory+"/refused.btf",10,mode);
+  LLVMContext context;SMDiagnostic error;
+  auto module=parseAssemblyString("declare i64 @native_tick()\ndefine i64 @root(){ %value=call i64 @native_tick()\nret i64 %value }",error,context);
+  assert(module);module->getFunction("native_tick")->setMetadata("ebpfos.native.entry",record(context,before.first,before.second));
+  std::string observed;
+  try {remap(*module,(directory+"/before.btf").c_str(),(directory+"/refused.btf").c_str());}
+  catch(const std::exception &error){observed=error.what();}
+  std::string expected=mode=="changed"?"native entry prototype changed: native_tick":mode.str()+" native entry: native_tick";
+  bool pass=observed==expected;failures+=!pass;outs()<<"native_binding_"<<mode<<","<<pass<<'\n';
+ }
+ outs()<<"TRANSPORT controls=9 failures="<<failures<<'\n';return failures ? 1:0;
 }
