@@ -10,7 +10,7 @@ Raw: `results/ev-eval-20261016-22/`.
 
 | Question | New evidence | Analysis and small CSV |
 |---|---|---|
-| Coverage | Default locked batches have0 target calls; explicit public unlock exercises the ordinary memory predicate | [Scope](coverage/sodium-analysis.md), [entry counts](coverage/sodium-entries.csv) |
+| Coverage | Default locked batches have 0 target calls; explicit public unlock exercises the ordinary memory predicate | [Scope](coverage/sodium-analysis.md), [entry counts](coverage/sodium-entries.csv) |
 | Overhead | Default batch cost 1.005–1.022x; explicit-unlock batch cost 61.2–62.5% lower after the policy change | [Costs](overhead/sodium-analysis.md), [all comparisons](usefulness/sodium-benefit.csv) |
 | Switching |66 loaded retargets; one live allocation and held operations span updates/restoration | [Limits](switching/sodium-analysis.md), [summary](switching/sodium-summary.csv) |
 | Safety |396 access probes pass;12 active refusals followed by196,620 updates/204 COW snapshots before healthy publication | [Checks](safety/sodium-analysis.md), [fault outcomes](safety/sodium-access.csv), [survivors](safety/sodium-survivors.csv) |
@@ -24,6 +24,8 @@ code rollback, the inherited cap and unresolved state recovery remain.
 [Runner](sodium_run.py), [reader](sodium_report.py). No whole-image batch or
 kernel/runtime/verifier change. The [five RQs](../../docs/paper/STATUS.md)
 remain unchanged.
+
+After result commit `55af3736b` reached origin/main, cleanup archived and byte-checked 375 exact input files, recorded 3 package symlinks, and removed only `.build/ev-eval-20261016-22` (399 regular files, 268,619,324 logical bytes). All twelve guest inputs and library/header packages remain under raw. Every CSV and full reader JSON reproduce after removal. [Cleanup extract](sodium-cleanup.csv).
 
 ## Earlier: ordinary filesystem cost
 
@@ -210,7 +212,7 @@ hook. Native images fix their policy at boot; record processes start after
 version selection. This adds neither retained-process continuity nor general
 state migration. Earlier EV16 continuity remains scoped separately. Broad
 applications, full-subsystem execution and all-entry per-call costs stay open.
-The verified arm retains the inherited2,048-subprogram cap versus upstream256
+The verified arm retains the inherited2,048-subprogram cap versus upstream 256
 and unchanged million-instruction limit; no verifier/JIT/authority changes.
 
 The first copied native-tool package omits a sibling header and fails helper
@@ -267,7 +269,7 @@ This closes complete-source compilation for one function. Native changed-
 policy comparison, broad applications, full-subsystem execution, all-entry
 per-call costs, frame drain and general state recovery remain open. Earlier
 fragmentation/ENOMEM after code rollback remains a counterexample. This is
-partial native Linux with the inherited2,048-subprogram cap versus upstream256
+partial native Linux with the inherited2,048-subprogram cap versus upstream 256
 and unchanged million-instruction limit; no whole-image batch was run.
 
 Extract with `python3 experiments/eval/live_records_report.py --raw
@@ -302,7 +304,7 @@ ordinary no-hook memory policy are reused; no whole-image batch runs.
 | Usefulness | Same table survives six mid-transaction updates and rollback; stable revised batches retain66.1–66.4% benefit with two extra closed-table VMAs | [Usefulness and limits](usefulness/live-record-analysis.md), [all states](usefulness/live-record-events.csv), [batches](usefulness/live-record-batches.csv) |
 
 The stream measures one systematic transaction sample and each block's exact
-maximum per64 transactions. Timestamps/logging perturb this measured stream;
+maximum per 64 transactions. Timestamps/logging perturb this measured stream;
 no observer cost is subtracted. Native streams also show long scheduling gaps.
 Overlapping samples/peaks do not assign a causal cost to publication. Stable
 batch timing includes data validation and16 fork snapshots, excludes controlled
@@ -323,7 +325,7 @@ new fragmentation failure; the earlier late-limit ENOMEM counterexample stays.
 General state recovery, physical retirement, full-subsystem execution, all-entry
 per-call costs, native changed-policy comparison and full modified-source
 compilation remain open. This is a synthetic table on partial native Linux,
-with the inherited2,048-subprogram cap versus upstream256 and unchanged million-
+with the inherited2,048-subprogram cap versus upstream 256 and unchanged million-
 instruction limit. Executed inputs, compiler identities, commands, verifier
 logs and reader's initial startup failure are retained. Extract with
 `python3 experiments/eval/live_records_report.py --raw results/ev-eval-20261016-15`.
@@ -371,7 +373,7 @@ Native changed-policy comparison, full modified-source compilation, broad
 applications and general state recovery remain open. Per-call spans for the
 memory predicate retain their earlier scope; all272 per-call costs remain
 unmeasured. The image remains partial native Linux with the inherited2,048-
-subprogram cap versus upstream256 and unchanged million-instruction limit.
+subprogram cap versus upstream 256 and unchanged million-instruction limit.
 Executed sources, CLI/launch commands and raw outputs are retained. Extract
 with `python3 experiments/eval/records_report.py --raw results/ev-eval-20261016-14`.
 
@@ -416,7 +418,7 @@ changed-policy comparison, full modified-Linux translation-unit compilation,
 whole-subsystem execution and general state recovery remain open. Earlier
 fragmentation/ENOMEM after code rollback is still an observed limitation.
 This is partial native Linux on the inherited2,048-subprogram-cap image,
-versus upstream256, with the million-instruction limit unchanged. No kernel
+versus upstream 256, with the million-instruction limit unchanged. No kernel
 rebuild or whole-image compiler batch runs. Executed sources, commands,
 verifier logs and image identities are retained in raw. Extract with
 `python3 experiments/eval/integration_report.py --raw results/ev-eval-20261016-13`.
@@ -510,12 +512,12 @@ are retained. Extract with
 
 This earlier follow-up completes **eight KVM guests and320 fixed workloads**.
 It groups12,928,000 native/compiled memory calls by entry pointer relation,
-merge direction and return value;12,927,301 spans pair and699 task-switch
+merge direction and return value;12,927,301 spans pair and 699 task-switch
 spans are excluded. Raw: `results/ev-eval-20261016-10/`.
 
 | Question | New evidence | Analysis and CSV |
 |---|---|---|
-| Coverage | One already linked memory entry:6,464,000 native and6,464,000 compiled calls; full-cohort coverage stays254 installed/79 observed | [Call scope](coverage/state-analysis.md), [calls](coverage/state-calls.csv) |
+| Coverage | One already linked memory entry:6,464,000 native and 6,464,000 compiled calls; full-cohort coverage stays254 installed/79 observed | [Call scope](coverage/state-analysis.md), [calls](coverage/state-calls.csv) |
 | Overhead | Same shared-pointer branch: native30ns median; unchanged compiled40ns previous-direction/30ns next-direction, repeated twice; observer effects and tails explicit | [Per-call comparison](overhead/state-analysis.md), [matched groups](overhead/state-comparisons.csv), [all classes](overhead/state-spans.csv) |
 | Switching | Two ordinary one-entry guests have loaded-switch medians8.92/1.96ms; observed updates remain separate | [Switching](switching/state-analysis.md), [requests](switching/state-requests.csv), [heartbeat windows](switching/state-disruption.csv) |
 | Safety | Eight guests pass320 fixed jobs; four cold faulty-real admissions refuse; eight active/restored entry-byte snapshots match | [Checks and scope](safety/state-analysis.md), [checks](safety/state-checks.csv), [actual admissions](safety/state-admissions.csv) |

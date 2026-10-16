@@ -8,14 +8,14 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: twelve same-image libsodium API KVM guests pass384 jobs,
+Latest EV evidence: twelve same-image libsodium API KVM guests pass 384 jobs,
 14,352,492 protected updates,1,836 COW snapshots,396 access-fault probes and
 78 entry-byte checks. One ordinary memory entry is installed. Default locked
-allocations have0 target batch calls and no policy benefit (1.005–1.022x).
+allocations have 0 target batch calls and no policy benefit (1.005–1.022x).
 Explicit public sodium_munlock before initialization gives 61.2–62.5%
 lower batch cost after the existing agent memory change. This conditional
 unlocked control retains page permissions but removes memory locking; it
-cannot establish faster default or security-equivalent allocations.66 loaded
+cannot establish faster default or security-equivalent allocations. 66 loaded
 retargets pass;12 active refusals are followed by196,620 updates/204 snapshots
 before healthy publication. Analyses/CSVs: `experiments/eval/*/sodium-*`;
 raw `results/ev-eval-20261016-22/`.
