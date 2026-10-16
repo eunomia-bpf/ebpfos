@@ -76,6 +76,9 @@ native-oracle rerun or comparison with the different RT281 image is claimed.
 [Archive readback](archives.csv) covers the reused complete compiler archive,
 new preparation archive and frozen runtime/recipes. Stable279 verified-entry
 triples are unchanged;50 compiled-only provider triples remain separate and
-have no entry eligibility. One owned build awaits post-push retirement.
+have no entry eligibility. After `ea153492e` was pushed, all three archives passed a second full readback
+and the owned build was removed. All987 stable artifact paths remain
+(837 for279 verified entries;150 for50 unverified providers). Zero SCH build
+trees remain. [Retirement](retirement.csv).
 Raw and borrowed evidence remain. [Counts](counts.csv),
 [retained report diagnostics](diagnostics.csv).
