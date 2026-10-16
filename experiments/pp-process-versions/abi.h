@@ -5,3 +5,11 @@
 #define PP_MEASURE 0x505002
 struct pp_select { __s32 program; __u32 native_function, compiled_function, version; };
 struct pp_measure { __u64 cycles, calls, tsc_khz; __s64 sum; };
+
+#define PP_VIEW_CREATE 0x505003
+#define PP_PROCESS_VIEW_FD 127
+struct pp_view_create {
+ struct pp_select source;
+ __s32 descriptor;
+ __u32 reserved;
+};

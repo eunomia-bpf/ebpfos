@@ -7,7 +7,7 @@ ROOT=HERE.parents[1]
 def packed(path,data):
  path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--arm',choices=['all','native','compiled'],default='all');p.add_argument('--source-bitcode',type=Path);p.add_argument('--elf-plugin',type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--work',type=Path,required=True);p.add_argument('--arm',choices=['all','native','compiled'],default='all');p.add_argument('--source-bitcode',type=Path);p.add_argument('--elf-plugin',type=Path);p.add_argument('--process-views',action='store_true');p.add_argument('--reuse-objects',type=Path);a=p.parse_args()
  if bool(a.source_bitcode)!=bool(a.elf_plugin):p.error('--source-bitcode and --elf-plugin are required together')
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);work=a.work.resolve();work.mkdir(parents=True,exist_ok=True)
  def command(label,args):
@@ -15,11 +15,13 @@ def main():
   if r.returncode:raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
   return r.stdout
  try:
-  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp']:
+  for name in ['probe.c','abi.h','policy.bpf.c','control.cpp','worker.c','run.py','source_policy.cpp','process_control.cpp','process_worker.c']:
    packed(out/(name+'.gz'),(HERE/name).read_bytes())
   contract=ROOT/'kernel/kernel/ebpfos/function_contract.h';packed(out/'function_contract.h.gz',contract.read_bytes());shutil.copyfile(contract,work/'function_contract.h')
+  if a.process_views:
+   views=ROOT/'kernel/kernel/ebpfos/function_views.h';packed(out/'function_views.h.gz',views.read_bytes());shutil.copyfile(views,work/'function_views.h')
   for name in ['probe.c','abi.h']:shutil.copyfile(HERE/name,work/name)
-  (work/'Makefile').write_text('obj-m += probe.o\n')
+  (work/'Makefile').write_text('obj-m += probe.o\n'+('ccflags-y += -DPP_PROCESS_VIEWS\n'if a.process_views else''))
   base=ROOT/'.build/kvm-test-kernel-x86_64';image=base/'arch/x86/boot/bzImage'
   # Match the actual #63 oracle ABI. Current bpf_prog_aux has grown; using
   # current headers against this image reads the wrong cold metadata offsets.
@@ -34,9 +36,14 @@ def main():
    shutil.copytree(base/'include',prepared/'include',symlinks=True);shutil.copyfile(base/'.config',prepared/'.config');(prepared/'source').symlink_to(source)
   command('module-build',['make','-s','-C',source,'O='+str(prepared),'M='+str(work),'modules','-j2'])
   command('module-disassembly',['objdump','-dr',work/'probe.o'])
-  for label,result,extra in [('deny',-22,[]),('allow',0,[]),('helper',-22,['-DUSE_HELPER']),('wrong-return',-22,['-DRETURN_TYPE=long'])]:
+  for label,result,extra in ([] if a.reuse_objects else [('deny',-22,[]),('allow',0,[]),('helper',-22,['-DUSE_HELPER']),('wrong-return',-22,['-DRETURN_TYPE=long'])]):
    command(label+'-build',['clang-18','-target','bpf','-g','-O2','-I',ROOT/'kernel/tools/lib','-I','/usr/include/x86_64-linux-gnu','-DSPLIT_RESULT='+str(result),*extra,'-c',HERE/'policy.bpf.c','-o',work/(label+'.o')])
    command(label+'-bytecode',['llvm-objdump-18','-dr',work/(label+'.o')])
+  if a.reuse_objects:
+   for label in ['deny','allow','helper','wrong-return']:
+    (work/(label+'.o')).write_bytes(gzip.decompress((a.reuse_objects/(label+'.o.gz')).read_bytes()))
+    command(label+'-bytecode',['llvm-objdump-18','-dr',work/(label+'.o')])
+   packed(out/'reused-input.json.gz',json.dumps(dict(run=str(a.reuse_objects.resolve()),source=json.loads(gzip.decompress((a.reuse_objects/'source-input.json.gz').read_bytes())),scope='unchanged retained objects; every program is freshly loaded and verified')).encode())
   if a.source_bitcode:
    flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','ipo'],text=True))
    command('source-tool-build',['clang++-18','-O2','-std=c++17',HERE/'source_policy.cpp',*flags,'-o',work/'source-policy'])
@@ -48,11 +55,11 @@ def main():
    command('deny-bytecode',['llvm-objdump-18','-dr',work/'deny.o'])
    packed(out/'source-deny.bc.gz',(work/'source-deny.bc').read_bytes())
    packed(out/'source-input.json.gz',json.dumps(dict(native_ir=str(a.source_bitcode.resolve()),native_ir_sha256=hashlib.sha256(a.source_bitcode.read_bytes()).hexdigest(),elf_plugin=str(a.elf_plugin.resolve()),elf_plugin_sha256=hashlib.sha256(a.elf_plugin.read_bytes()).hexdigest(),source_symbol='special_mapping_split',source_body_supplied_by_driver=False,compiler_rule='existing lowerAddressValueArguments',variant='allow version remains an intentional private-page policy change')).encode())
-  command('worker-build',['gcc','-O2','-static',HERE/'worker.c','-o',work/'worker'])
-  command('control-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'control.cpp','/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'])
+  command('worker-build',['gcc','-O2','-static',HERE/('process_worker.c'if a.process_views else'worker.c'),'-o',work/'worker'])
+  command('control-build',['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/('process_control.cpp'if a.process_views else'control.cpp'),'/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'])
   for name in ['probe.ko','deny.o','allow.o','helper.o','wrong-return.o','worker','control']:packed(out/(name+'.gz'),(work/name).read_bytes())
   command('clang-version',['clang-18','--version']);command('gcc-version',['gcc','--version'])
-  packed(out/'context.json.gz',json.dumps(dict(kernel_commit=subprocess.check_output(['git','-C',ROOT/'kernel','rev-parse','HEAD'],text=True).strip(),image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),contract_sha256=hashlib.sha256(contract.read_bytes()).hexdigest(),kernel_compile=(base/'include/generated/compile.h').read_text(),native_headers='b809cfaaf37b',scope='private VMA split policies; original may_split caller; RT cold function contract; no whole-image batch')).encode())
+  packed(out/'context.json.gz',json.dumps(dict(kernel_commit=subprocess.check_output(['git','-C',ROOT/'kernel','rev-parse','HEAD'],text=True).strip(),image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),contract_sha256=hashlib.sha256(contract.read_bytes()).hexdigest(),kernel_compile=(base/'include/generated/compile.h').read_text(),native_headers='b809cfaaf37b',scope=('inherited process function tables and private VMA split policies'if a.process_views else'private VMA split policies')+'; original may_split caller; RT cold function contract; no whole-image batch')).encode())
   sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
   for arm in (['native','compiled']if a.arm=='all'else[a.arm]):
    launch='''btf_address=$(/bin/busybox awk '$3=="bpf_get_btf_vmlinux"{print "0x"$1}' /proc/kallsyms)
@@ -65,7 +72,9 @@ echo $? > /output/control.rc
 echo $? > /output/remove.rc
 '''
    packed(out/(arm+'-launch.sh.gz'),launch.encode())
-   guest(work/"guests"/out.name,out,image,{name:work/name for name in ['probe.ko','control','worker','deny.o','allow.o','helper.o','wrong-return.o']},launch,arm)
+   files={name:work/name for name in ['probe.ko','control','worker','deny.o','allow.o','helper.o','wrong-return.o']}
+   if a.process_views:files['process-worker']=work/'worker'
+   guest(work/"guests"/out.name,out,image,files,launch,arm)
    for step in ['module','control','remove']:
     rc=gzip.decompress((out/arm/(step+'.rc.gz')).read_bytes()).strip()
     if rc!=b'0':raise RuntimeError(arm+' '+step+' rc='+str(rc))

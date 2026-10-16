@@ -3,6 +3,7 @@
 #include <linux/module.h>
 #include <linux/miscdevice.h>
 #include <linux/mm.h>
+#include <linux/fdtable.h>
 #include <linux/vmalloc.h>
 #include <linux/refcount.h>
 #include <linux/slab.h>
@@ -27,16 +28,20 @@ static const struct btf_type *pp_skip(const struct btf *b,u32 id,u32 *result)
 }
 #define btf_name_by_offset pp_name
 #define btf_type_skip_modifiers pp_skip
+#ifdef PP_PROCESS_VIEWS
+#include "function_views.h"
+#else
 #include "function_contract.h"
+#endif
 #undef btf_type_skip_modifiers
 #undef btf_name_by_offset
 struct binding {struct bpf_prog *program;int (*split)(struct vm_area_struct *,unsigned long);unsigned version;};
 struct selection {struct mutex lock;struct binding bound;};
-struct mapping {refcount_t references;void *pages;struct binding bound;struct vm_operations_struct operations;};
+struct mapping {refcount_t references;void *pages;struct binding bound;struct vm_operations_struct operations;struct file *view;};
 static noinline int native_deny(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return -EINVAL;}
 static noinline int native_allow(struct vm_area_struct *v,unsigned long a){asm volatile(""::"r"(v),"r"(a):"memory");return 0;}
 static void binding_put(struct binding *b){if(b->program)bpf_prog_put(b->program);memset(b,0,sizeof(*b));}
-static int binding_get(const struct pp_select *request,struct binding *out)
+static __maybe_unused int binding_get(const struct pp_select *request,struct binding *out)
 {
  struct btf *types;const struct btf_type *native;struct ebpfos_function_binding lease={};int error;
  if(request->version>1)return -EINVAL;
@@ -54,14 +59,69 @@ static int binding_get(const struct pp_select *request,struct binding *out)
 static void mapping_open(struct vm_area_struct *vma)
 {struct mapping *m=vma->vm_private_data;refcount_inc(&m->references);}
 static void mapping_close(struct vm_area_struct *vma)
-{struct mapping *m=vma->vm_private_data;if(refcount_dec_and_test(&m->references)){binding_put(&m->bound);vfree(m->pages);kfree(m);}}
+{struct mapping *m=vma->vm_private_data;if(refcount_dec_and_test(&m->references)){binding_put(&m->bound);if(m->view)fput(m->view);vfree(m->pages);kfree(m);}}
+#ifdef PP_PROCESS_VIEWS
+static u32 split_native_id;
+static struct file *current_view(const struct ebpfos_function_view **view)
+{
+ struct file *file=ebpfos_function_view_get(PP_PROCESS_VIEW_FD);
+ if(IS_ERR(file))return file;
+ *view=ebpfos_function_view_data(file);
+ if((*view)->count!=1 || (*view)->members[0].native_function!=split_native_id){fput(file);return ERR_PTR(-EPROTOTYPE);}
+ return file;
+}
+static int create_view(const struct pp_select *request)
+{
+ struct btf *types=((struct btf *(*)(void))btf_address)();
+ const struct btf_type *native;
+ if(IS_ERR_OR_NULL(types)||request->version>1)return -EINVAL;
+ native=btf_type_by_id(types,request->native_function);
+ if(!native || !btf_type_is_func(native) || strcmp(pp_name(types,native->name_off),"special_mapping_split"))return -EPROTOTYPE;
+ if(request->program<0){
+  /* Separate native oracle: only these compiled C definitions are selectable.
+   * No userspace address or unverified BPF entry can enter a view. */
+  struct ebpfos_function_view *view=kvzalloc(struct_size(view,members,1),GFP_KERNEL);int fd;
+  if(!view)return -ENOMEM;
+  view->count=1;view->generation=request->version;
+  view->members[0].native_function=request->native_function;
+  view->members[0].binding.address=(unsigned long)(request->version?native_allow:native_deny);
+  fd=ebpfos_function_view_publish(view);if(fd<0)kvfree(view);return fd;
+ }else{
+  struct ebpfos_function_view_source source={request->program,request->native_function,request->compiled_function};
+  return ebpfos_function_view_open_pure(&source,1,request->version,BPF_PROG_TYPE_RAW_TRACEPOINT,types);
+ }
+}
+#endif
 static int pp_open(struct inode *inode,struct file *file)
 {struct selection *s=kzalloc(sizeof(*s),GFP_KERNEL);if(!s)return -ENOMEM;mutex_init(&s->lock);s->bound.split=native_deny;file->private_data=s;return 0;}
 static int pp_release(struct inode *inode,struct file *file)
 {struct selection *s=file->private_data;binding_put(&s->bound);kfree(s);return 0;}
 static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
 {
- struct selection *s=file->private_data;struct pp_select request;struct binding next={};int error;
+ struct selection *s __maybe_unused=file->private_data;struct pp_select request __maybe_unused;struct binding next __maybe_unused={};int error __maybe_unused;
+#ifdef PP_PROCESS_VIEWS
+ if(command==PP_VIEW_CREATE){
+  struct pp_view_create create;int fd;
+  if(!capable(CAP_SYS_ADMIN))return -EPERM;
+  if(copy_from_user(&create,(void __user*)arg,sizeof(create)))return -EFAULT;
+  fd=create_view(&create.source);if(fd<0)return fd;
+  create.descriptor=fd;
+  if(copy_to_user((void __user*)arg,&create,sizeof(create))){close_fd(fd);return -EFAULT;}
+  return 0;
+ }
+ if(command==PP_MEASURE){
+  const struct ebpfos_function_view *view;struct file *lease=current_view(&view);
+  struct pp_measure result={.calls=1024,.tsc_khz=tsc_khz};unsigned i;u64 begin;
+  int (*split)(struct vm_area_struct *,unsigned long);
+  if(IS_ERR(lease))return PTR_ERR(lease);
+  split=(void *)view->members[0].binding.address;
+  preempt_disable();begin=rdtsc_ordered();
+  for(i=0;i<result.calls;i++)result.sum+=split(NULL,0);
+  result.cycles=rdtsc_ordered()-begin;preempt_enable();fput(lease);
+  return copy_to_user((void __user*)arg,&result,sizeof(result))?-EFAULT:0;
+ }
+ return -ENOTTY;
+#else
  if(command==PP_SELECT){
   if(!capable(CAP_SYS_ADMIN))return -EPERM;
   if(copy_from_user(&request,(void __user*)arg,sizeof(request)))return -EFAULT;
@@ -76,22 +136,51 @@ static long pp_ioctl(struct file *file,unsigned command,unsigned long arg)
   return copy_to_user((void __user*)arg,&result,sizeof(result))?-EFAULT:0;
  }
  return -ENOTTY;
+#endif
 }
 static int pp_mmap(struct file *file,struct vm_area_struct *vma)
 {
- struct selection *s=file->private_data;struct mapping *m;int error;
+ struct selection *s __maybe_unused=file->private_data;struct mapping *m;int error;
  if(vma->vm_end-vma->vm_start!=3*PAGE_SIZE || vma->vm_pgoff)return -EINVAL;
  m=kzalloc(sizeof(*m),GFP_KERNEL);if(!m)return -ENOMEM;
  m->pages=vmalloc_user(3*PAGE_SIZE);if(!m->pages){kfree(m);return -ENOMEM;}
+#ifdef PP_PROCESS_VIEWS
+ {
+ const struct ebpfos_function_view *view;
+ m->view=current_view(&view);
+ if(IS_ERR(m->view)){error=PTR_ERR(m->view);m->view=NULL;vfree(m->pages);kfree(m);return error;}
+ m->bound.split=(void *)view->members[0].binding.address;
+ m->bound.version=view->generation;
+ }
+#else
  mutex_lock(&s->lock);m->bound=s->bound;if(m->bound.program)bpf_prog_inc(m->bound.program);mutex_unlock(&s->lock);
+#endif
  refcount_set(&m->references,1);m->operations.open=mapping_open;m->operations.close=mapping_close;m->operations.may_split=m->bound.split;
  error=remap_vmalloc_range(vma,m->pages,0);
- if(error){binding_put(&m->bound);vfree(m->pages);kfree(m);return error;}
+ if(error){binding_put(&m->bound);if(m->view)fput(m->view);vfree(m->pages);kfree(m);return error;}
  vma->vm_private_data=m;vma->vm_ops=&m->operations;return 0;
 }
 static const struct file_operations operations={.owner=THIS_MODULE,.open=pp_open,.release=pp_release,.unlocked_ioctl=pp_ioctl,.mmap=pp_mmap};
 static struct miscdevice device={.minor=MISC_DYNAMIC_MINOR,.name="pp-versions",.fops=&operations,.mode=0600};
-static int __init pp_init(void){if(!btf_address||!name_address)return -EINVAL;return misc_register(&device);}
+static int __init pp_init(void){
+ if(!btf_address||!name_address)return -EINVAL;
+#ifdef PP_PROCESS_VIEWS
+ {
+ struct btf *types=((struct btf *(*)(void))btf_address)();u32 id;
+ if(IS_ERR_OR_NULL(types))return -EINVAL;
+ for(id=1;;id++){
+  const struct btf_type *type=btf_type_by_id(types,id);
+  if(!type)break;
+  if(type && btf_type_is_func(type) && !strcmp(pp_name(types,type->name_off),"special_mapping_split")){
+   if(split_native_id)return -EPROTOTYPE;
+   split_native_id=id;
+  }
+ }
+ if(!split_native_id)return -ENOENT;
+ }
+#endif
+ return misc_register(&device);
+}
 static void __exit pp_exit(void){misc_deregister(&device);}
 module_init(pp_init);module_exit(pp_exit);MODULE_LICENSE("GPL");
 
