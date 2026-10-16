@@ -2,6 +2,7 @@
 // Prepare BPF objects for libbpf's ordinary ELF linker.
 #include "../debug_linkage.h"
 #include "../idioms/constant_word_division.h"
+#include "../idioms/parallel_pointer_selects.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"
@@ -87,6 +88,7 @@ struct ElfPrepare : llvm::PassInfoMixin<ElfPrepare> {
  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
   bool changed = externalGlobals(module)!=0;
   changed |= ebpfos::lowerConstantWordDivision(module)!=0;
+  changed |= ebpfos::resolveParallelPointerSelections(module)!=0;
   for (auto &function : module) {
    // BPF calls have no exception-unwind ABI. New compiler-generated C
    // helpers can lack nounwind and otherwise produce native .eh_frame even

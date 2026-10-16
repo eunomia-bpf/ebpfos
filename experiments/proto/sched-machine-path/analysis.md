@@ -114,3 +114,10 @@ guards protect real safety properties. Stock JIT frames remain stock.
 
 The cited raw output has been retired after its analysis/extract were pushed;
 [cleanup receipt](../sched-machine-path/cleanup.md) retains paths and counts.
+
+Later [direct instruction readback](../sched-pointer-order-lowering/verifier-limit.csv)
+confirms this retained RT image also has the historical2048-subprogram cap
+(`add_subprog` at `ffffffff8151c602`), versus upstream parent256.
+The earlier unchanged-limit loads are diagnostics on that existing baseline,
+not an upstream-limit replay;143/156 functions are below256 but that count
+alone is not replay evidence. No earlier latency or admission is recast.

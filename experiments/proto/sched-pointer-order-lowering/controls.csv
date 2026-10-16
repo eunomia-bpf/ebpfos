@@ -1,0 +1,9 @@
+case,rewritten,expected,passed
+swap,1,1,True
+different-condition,0,0,True
+same-order,0,0,True
+no-call,0,0,True
+one-result-dead-after-call,0,0,True
+barrier-only,0,0,True
+different-block,0,0,True
+poison-condition,1,1,True

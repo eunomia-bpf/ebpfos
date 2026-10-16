@@ -1,0 +1,67 @@
+index,offset,bytes,instruction,origin,native_correspondence
+0,0,f30f1efa,endbr64,entry prefix,same ENDBR/patch slot plus stock NOP3 and second ENDBR
+1,4,0f1f440000,"nopl   0x0(%rax,%rax,1)",entry prefix,same ENDBR/patch slot plus stock NOP3 and second ENDBR
+2,9,0f1f00,nopl   (%rax),entry prefix,same ENDBR/patch slot plus stock NOP3 and second ENDBR
+3,12,55,push   %rbp,base frame,same frame/return;LEAVE corresponds to native POP RBP
+4,13,4889e5,"mov    %rsp,%rbp",base frame,same frame/return;LEAVE corresponds to native POP RBP
+5,16,f30f1efa,endbr64,entry prefix,same ENDBR/patch slot plus stock NOP3 and second ENDBR
+6,20,53,push   %rbx,saved registers,one extra callee-saved register due to instruction scratch ABI
+7,21,4155,push   %r13,saved registers,one extra callee-saved register due to instruction scratch ABI
+8,23,4156,push   %r14,saved registers,one extra callee-saved register due to instruction scratch ABI
+9,25,4989fd,"mov    %rdi,%r13",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+10,28,4885f6,"test   %rsi,%rsi",NULL checks,retain actual checked pointer contract
+11,31,7502,jne    0xffffffffa0004d3b,NULL checks,retain actual checked pointer contract
+12,33,0f0b,ud2,NULL checks,retain actual checked pointer contract
+13,35,4d85ed,"test   %r13,%r13",NULL checks,retain actual checked pointer contract
+14,38,7502,jne    0xffffffffa0004d42,NULL checks,retain actual checked pointer contract
+15,40,0f0b,ud2,NULL checks,retain actual checked pointer contract
+16,42,8bbe680a0000,"mov    0xa68(%rsi),%edi",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+17,48,418b95680a0000,"mov    0xa68(%r13),%edx",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+18,55,4989f6,"mov    %rsi,%r14",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+19,58,39d7,"cmp    %edx,%edi",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+20,60,7c06,jl     0xffffffffa0004d5c,arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+21,62,4d89ee,"mov    %r13,%r14",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+22,65,4989f5,"mov    %rsi,%r13",arguments and pointer order,native load/memory-compare/CMOV;BPF split loads and branch/copies
+23,68,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+24,75,be01000000,"mov    $0x1,%esi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+25,80,4889f3,"mov    %rsi,%rbx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+26,83,65ff872c400100,incl   %gs:0x1402c(%rdi),per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+27,90,ba00000000,"mov    $0x0,%edx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+28,95,b800000000,"mov    $0x0,%eax",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+29,100,4c89f7,"mov    %r14,%rdi",lock addresses,native LEA;BPF MOV plus ADD
+30,103,4883c748,"add    $0x48,%rdi",lock addresses,native LEA;BPF MOV plus ADD
+31,107,e8a85c5de1,call   0xffffffff815daa30,native lock calls,same two direct native CALL targets
+32,112,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+33,119,be01000000,"mov    $0x1,%esi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+34,124,4889f3,"mov    %rsi,%rbx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+35,127,65ff8f2c400100,decl   %gs:0x1402c(%rdi),per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+36,134,ba00000000,"mov    $0x0,%edx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+37,139,b800000000,"mov    $0x0,%eax",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+38,144,4d39ee,"cmp    %r13,%r14",same-queue branch,same pointer compare and branch
+39,147,744c,je     0xffffffffa0004df9,same-queue branch,same pointer compare and branch
+40,149,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+41,156,be01000000,"mov    $0x1,%esi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+42,161,4889f3,"mov    %rsi,%rbx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+43,164,65ff872c400100,incl   %gs:0x1402c(%rdi),per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+44,171,ba00000000,"mov    $0x0,%edx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+45,176,b800000000,"mov    $0x0,%eax",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+46,181,4c89ef,"mov    %r13,%rdi",lock addresses,native LEA;BPF MOV plus ADD
+47,184,4883c748,"add    $0x48,%rdi",lock addresses,native LEA;BPF MOV plus ADD
+48,188,e8575c5de1,call   0xffffffff815daa30,native lock calls,same two direct native CALL targets
+49,193,be01000000,"mov    $0x1,%esi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+50,198,48c7c70080dc81,"mov    $0xffffffff81dc8000,%rdi",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+51,205,4889f3,"mov    %rsi,%rbx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+52,208,65ff8f2c400100,decl   %gs:0x1402c(%rdi),per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+53,215,ba00000000,"mov    $0x0,%edx",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+54,220,b800000000,"mov    $0x0,%eax",per-CPU operation ABI,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+55,225,418bbee0090000,"mov    0x9e0(%r14),%edi",source field updates,native memory AND;BPF load/AND/store
+56,232,83e703,"and    $0x3,%edi",source field updates,native memory AND;BPF load/AND/store
+57,235,4189bee0090000,"mov    %edi,0x9e0(%r14)",source field updates,native memory AND;BPF load/AND/store
+58,242,418bbde0090000,"mov    0x9e0(%r13),%edi",source field updates,native memory AND;BPF load/AND/store
+59,249,83e703,"and    $0x3,%edi",source field updates,native memory AND;BPF load/AND/store
+60,252,4189bde0090000,"mov    %edi,0x9e0(%r13)",source field updates,native memory AND;BPF load/AND/store
+61,259,415e,pop    %r14,saved registers,one extra callee-saved register due to instruction scratch ABI
+62,261,415d,pop    %r13,saved registers,one extra callee-saved register due to instruction scratch ABI
+63,263,5b,pop    %rbx,saved registers,one extra callee-saved register due to instruction scratch ABI
+64,264,c9,leave,base frame,same frame/return;LEAVE corresponds to native POP RBP
+65,265,c3,ret,base frame,same frame/return;LEAVE corresponds to native POP RBP

@@ -1,0 +1,11 @@
+origin,compiled_instructions,native_instructions,extra_instructions,explanation
+entry prefix,4,2,2,same ENDBR/patch slot plus stock NOP3 and second ENDBR
+base frame,4,4,0,same frame/return;LEAVE corresponds to native POP RBP
+saved registers,6,4,2,one extra callee-saved register due to instruction scratch ABI
+arguments and pointer order,8,6,2,native load/memory-compare/CMOV;BPF split loads and branch/copies
+NULL checks,6,0,6,retain actual checked pointer contract
+per-CPU operation ABI,24,4,20,same four source GS INC/DEC;three operand/scratch moves and two result-zero moves per site
+lock addresses,4,2,2,native LEA;BPF MOV plus ADD
+native lock calls,2,2,0,same two direct native CALL targets
+same-queue branch,2,2,0,same pointer compare and branch
+source field updates,6,2,4,native memory AND;BPF load/AND/store
