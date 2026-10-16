@@ -1,0 +1,2 @@
+function,before_btf_id,after_btf_id,type_graph_equal,offset,size
+gup_vma_lookup,74489,74493,True,0,8

@@ -24,6 +24,58 @@ class DirectStorageTypes {
     if(!dwarf_attr(&die,DW_AT_type,&record) || !dwarf_formref_die(&record,&target))return {};
     return target;
   }
+  bool enumeration(Dwarf_Die die,unsigned id) {
+    auto *type=image.type(id);Dwarf_Word bytes=0,encoding=0;
+    if((!btf_is_enum(type) && !btf_is_enum64(type)) ||
+        !number(die,DW_AT_byte_size,bytes) || !bytes || bytes>8 ||
+        type->size!=bytes || (!btf_is_enum64(type) && bytes>4))return false;
+    Dwarf_Attribute attr;
+    if(dwarf_attr(&die,DW_AT_declaration,&attr))return false;
+    // DWARF may describe the enum's integer representation directly or
+    // through its underlying type. Require a complete, consistent encoding.
+    auto underlying=referenced(die);
+    if(dwarf_attr(&die,DW_AT_type,&attr) && !underlying)return false;
+    if(underlying) {
+      Dwarf_Word underlyingBytes=0;
+      if(dwarf_tag(&*underlying)!=DW_TAG_base_type || dwarf_haschildren(&*underlying) ||
+          !number(*underlying,DW_AT_byte_size,underlyingBytes) || underlyingBytes!=bytes ||
+          !number(*underlying,DW_AT_encoding,encoding))return false;
+      Dwarf_Word direct=0;
+      if(dwarf_attr(&die,DW_AT_encoding,&attr) &&
+          (!number(die,DW_AT_encoding,direct) || direct!=encoding))return false;
+    } else if(!number(die,DW_AT_encoding,encoding))return false;
+    bool sign=encoding==DW_ATE_signed || encoding==DW_ATE_signed_char;
+    if((!sign && encoding!=DW_ATE_unsigned && encoding!=DW_ATE_unsigned_char) ||
+        sign!=bool(btf_kflag(type)))return false;
+    unsigned index=0;Dwarf_Die value;
+    if(!dwarf_child(&die,&value))do {
+      if(dwarf_tag(&value)!=DW_TAG_enumerator || dwarf_haschildren(&value) ||
+          index>=btf_vlen(type) || !dwarf_attr(&value,DW_AT_const_value,&attr))return false;
+      const char *name=dwarf_diename(&value);uint64_t number;
+      if(sign) {
+        Dwarf_Sword n;if(dwarf_formsdata(&attr,&n))return false;
+        if(bytes<8 && (n<-(int64_t(1)<<(bytes*8-1)) ||
+            n>=(int64_t(1)<<(bytes*8-1))))return false;
+        number=uint64_t(n);
+      } else {
+        Dwarf_Word n;if(dwarf_formudata(&attr,&n) ||
+            (bytes<8 && n>=(uint64_t(1)<<(bytes*8))))return false;
+        number=n;
+      }
+      unsigned offset;uint64_t native;
+      if(btf_is_enum64(type)) {
+        auto entry=btf_enum64(type)[index];offset=entry.name_off;
+        native=(uint64_t(entry.val_hi32)<<32)|entry.val_lo32;
+      } else {
+        auto entry=btf_enum(type)[index];offset=entry.name_off;
+        native=sign?uint64_t(int64_t(entry.val)):uint64_t(uint32_t(entry.val));
+      }
+      if(!name || llvm::StringRef(name)!=btf__name_by_offset(image.data,offset) ||
+          number!=native)return false;
+      ++index;
+    } while(!dwarf_siblingof(&value,&value));
+    return index==btf_vlen(type);
+  }
   bool array(Dwarf_Die element,const std::vector<uint64_t> &dimensions,
       unsigned dimension,unsigned id,unsigned depth,bool anchored) {
     if(depth>64)return false;
@@ -40,6 +92,8 @@ class DirectStorageTypes {
     unsigned tag=dwarf_tag(&die),kind=btf_kind(type);
     const char *raw=dwarf_diename(&die);std::string name=raw?raw:"";
     Dwarf_Word bytes=0;
+    if(tag==DW_TAG_enumeration_type)
+      return (!name.empty() || anchored) && name==image.name(id) && enumeration(die,id);
     if(tag==DW_TAG_base_type) {
       if(!btf_is_int(type) || name!=image.name(id) || dwarf_haschildren(&die) ||
           !number(die,DW_AT_byte_size,bytes) || !bytes || bytes>8 ||
@@ -106,7 +160,8 @@ class DirectStorageTypes {
       // occupy no field slot; every actual member still follows DW_AT_type
       // into the complete comparison, including these anonymous records.
       unsigned memberTag=dwarf_tag(&member);
-      if(memberTag==DW_TAG_structure_type || memberTag==DW_TAG_union_type)continue;
+      if(memberTag==DW_TAG_structure_type || memberTag==DW_TAG_union_type ||
+          memberTag==DW_TAG_enumeration_type)continue;
       if(memberTag!=DW_TAG_member || dwarf_haschildren(&member) ||
           index>=btf_vlen(type) || btf_member_bitfield_size(type,index) ||
           dwarf_attr(&member,DW_AT_bit_size,&annotation) ||
@@ -149,11 +204,16 @@ public:
       case DW_TAG_array_type:kind=BTF_KIND_ARRAY;break;
       case DW_TAG_structure_type:kind=BTF_KIND_STRUCT;break;
       case DW_TAG_union_type:kind=BTF_KIND_UNION;break;
+      case DW_TAG_enumeration_type:kind=BTF_KIND_ENUM;break;
       default:return 0;
     }
     const char *raw=dwarf_diename(&die);std::string name=raw?raw:"";
     unsigned result=0;
-    for(unsigned id:image.find(kind,name)) {
+    auto candidates=image.find(kind,name);
+    if(tag==DW_TAG_enumeration_type) {
+      auto wide=image.find(BTF_KIND_ENUM64,name);candidates.insert(candidates.end(),wide.begin(),wide.end());
+    }
+    for(unsigned id:candidates) {
       // Coinductive assumptions belong to one complete root comparison.
       // A failed root must never leave a successful dependent cycle cached.
       matched.clear();records.clear();if(!matches(die,id,0))continue;
