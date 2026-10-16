@@ -1,0 +1,16 @@
+metric,before,after
+BusyBox storage roots,91,91
+live allocation failures,109,97
+source layout failure instances,14,2
+roots already passing storage,21,21
+newly storage-complete roots,0,0
+advanced compiler roots,0,12
+new admissions observed,0,0
+lost storage bindings,0,0
+class body appearances equal,177,177
+class typed-store declarations,769,769
+scheduler bodies equal,827,827
+scheduler typed global bindings,364,365
+scheduler live allocation failures,324,323
+scheduler typed-store declarations,3775,3775
+representative pointer-array object bindings,0,8

@@ -8,12 +8,12 @@ namespace ebpfos {
 // Unused pointer targets and callback parameter objects embed no offsets here.
 inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
     bool pointerTarget=false,bool outer=true,
-    std::set<std::tuple<unsigned,DIType *,bool>> *visited=nullptr) {
-  std::set<std::tuple<unsigned,DIType *,bool>> local;
+    std::set<std::tuple<unsigned,DIType *,bool,bool>> *visited=nullptr) {
+  std::set<std::tuple<unsigned,DIType *,bool,bool>> local;
   if (!visited)visited=&local;
   if (!id)return !source;
   if (!source)return false;
-  if (!visited->insert({id,source,pointerTarget}).second)return true;
+  if (!visited->insert({id,source,pointerTarget,outer}).second)return true;
   auto *native=types.image.type(id);
   auto *derived=dyn_cast<DIDerivedType>(source);
   unsigned tag=source->getTag();
@@ -35,8 +35,15 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
       tags.push_back(types.image.name(next));next=types.image.type(next)->type;
     }
     auto original=ImageTypes::pointerTags(derived);
+    // An array element or record member stores a pointer, not its target's
+    // fields. Crossing that stored pointer checks the nominal target; the
+    // use walk still checks its full layout before a field access. Direct
+    // pointer arguments keep the complete incoming-object comparison.
+    // Anonymous targets have no nominal identity and keep their full check.
+    bool namedTarget=!types.image.name(types.image.strip(next)).empty();
     return (original.empty() || original==tags) &&
-        objectParameterLayout(types,next,derived->getBaseType(),pointerTarget,outer,visited);
+        objectParameterLayout(types,next,derived->getBaseType(),
+            pointerTarget || (!outer && namedTarget),outer,visited);
   }
   if (btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
     unsigned expected=btf_is_const(native) ? dwarf::DW_TAG_const_type :

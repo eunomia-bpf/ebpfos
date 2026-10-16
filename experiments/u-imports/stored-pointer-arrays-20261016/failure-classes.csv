@@ -1,0 +1,11 @@
+arm,cause,count
+after,missing or ambiguous image VAR,55
+after,no binding row,13
+after,physical layout mismatch,2
+after,source layout mismatch,2
+after,unproved runtime capture,25
+before,missing or ambiguous image VAR,55
+before,no binding row,13
+before,physical layout mismatch,2
+before,source layout mismatch,14
+before,unproved runtime capture,25
