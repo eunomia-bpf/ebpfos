@@ -1,0 +1,3 @@
+path,files,logical_bytes,allocated_bytes,active_readers,evidence_commit,evidence_pushed,removed
+/tmp/p-pointee-20261016,2942,1115406980,1122484224,0,885ef0a7049eb1eef382dace8a6d221741186b2d,True,True
+/workspaces/repository/results/p-native-pointee-20261016,151,331294605,331804672,0,885ef0a7049eb1eef382dace8a6d221741186b2d,True,True

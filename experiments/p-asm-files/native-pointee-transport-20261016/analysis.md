@@ -9,3 +9,5 @@ Eight paired KVM loads retain real `avg_vruntime` and `sched_clock_cpu` provider
 Saving an address grants no pointee access. Exact source/native type requirements remain checked at every caller;stores retain destination,value,qualification and lifetime checks. No non-null fact or verifier exception is added. The existing saved-address family matches1,024 NULL and1,024 actual-task cases against separate native Linux. [Verdicts](family-verdicts.csv),[differential](differential.csv).
 
 LLVM18.1.3,L1 ELF `2c41a879a1ea`,four CPUs/4GiB;unchanged verifier/budgets,zero original execution/timing claims. [Identities](identities.csv). Compressed raw `results/p-native-pointee-20261016/` retains exact sources,tools,commands,guest outputs and [superseded diagnostics](diagnostics.csv). [Archive](archives.csv). Canonical IR/BTF/images are borrowed in place.
+
+After885ef0a70 was pushed,both owned scratch/raw trees retired with no active readers. [Retirement](retirement.csv). The two existing P native builds remain.
