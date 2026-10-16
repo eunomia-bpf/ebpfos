@@ -1,0 +1,8 @@
+role,path,bytes,sha256
+input_native_IR,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/native.bc,136018808,bffc7f1027246024a08eb23e1ae1cb8e843364e40437d2b8db1e8cebd50079a6
+input_native_ELF,/workspaces/repository/.build/p-native-binding-bulk-20261014/current-exports/image/vmlinux,74298288,90d0134304df0d751125a5e7dc6576d8860b1e22e5338195d568c8e1e5c8d7af
+guard_unit,/workspaces/repository/.build/sc-l1-refresh-20261016/guard.bc,42948,7f72a61e4219d9ed56d0cef54da57396de6f14f004ef89045f31b985823bed88
+native_set_unit,/workspaces/repository/.build/sc-l1-refresh-20261016/metadata/native_set.o,7152296,3e60bb761fb4c2de28d9c194b2dd3a12802a787796f25425da3465c23911f496
+internal_updater,/workspaces/repository/.build/sc-l1-refresh-20261016/refresh,708360,10221e0df75bdf0587061469eab2a9b5b52ca3019733f8f886b268d0ac3d5b82
+transport_BPF,/workspaces/repository/.build/sc-l1-refresh-20261016/transport.bpf.o,4920,4b31ef593da40e25de2e0b6d81261a87f3255aa5e6834f2a29343f979d2190cb
+transport_controller,/workspaces/repository/.build/sc-l1-refresh-20261016/transport-control,5216480,9705f66bd1cd06c7ec78c6526ee90286037992548a8cc8d91d345c8b8b771bd4

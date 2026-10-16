@@ -1,0 +1,2 @@
+registrations,registration_error,replacement_error,metadata,callable,allocated_index_bytes,guest_btf_sha256,kvm_cases,prior_guard_controls,prior_native_outputs,scheduler_symbols,scope
+8459,0,0,26810,19764,644232,e1e90d9f5b2b69db3e34622b73a777e91ffd0209ede2df6a46ce494773e56a34,6,7,64,90,"native registration and one no-op typed transport, no original eBPF body admission"

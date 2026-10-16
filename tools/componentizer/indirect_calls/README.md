@@ -552,3 +552,14 @@ supports `--upgrade-status` for all original status providers in a boundary list
 Extension requests contain new entries only; replaying an existing export still
 refuses its symbol collision. A matching L1 guard/classifier and real registration
 remain necessary before any generated entry can execute.
+
+
+`native_set/refresh_internal_unit.cpp CURRENT_IR UPDATED_UNIT ROOTS_FILE OUTPUT_IR`
+refreshes a rebuilt trusted native C unit before native optimization. It reuses
+the original private state and initcall assembly, checks ABI/source types and
+state ownership, and rejects unchecked new pointer imports or mutable storage.
+Rebuild the final image's DWARF/BTF and registry afterward. The fourteen actual
+unit controls are `native_set/test_refresh_internal_unit.py`;
+`test_checked_image_types.cpp` compares prior registration graphs across BTF
+renumbering. `test_checked_registration*.cpp` exercise only a catalogued no-op
+type witness, target refusals and the ordinary capability load check.

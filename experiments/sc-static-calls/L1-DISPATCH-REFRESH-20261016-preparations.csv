@@ -1,0 +1,4 @@
+arm,positive_rc,no_boot_rc,observation
+registration,8,7,Both stopped before instructions: mutable map lacks component ownership; no guard verdict
+registration-frame,13,0,"Load/capability correct; diagnostic initialized status0, but ABI requires failure sentinel; no product change"
+registration-sentinel,0,0,"Actual image; valid0, four invalid2, missing CAP_SYS_BOOT load refusal"

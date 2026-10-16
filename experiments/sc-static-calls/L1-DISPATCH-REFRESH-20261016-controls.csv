@@ -1,0 +1,15 @@
+case,rc,refused
+initializer,-6,True
+readonly,-6,True
+public-initializer,-6,True
+calling-convention,-6,True
+result-extension,-6,True
+missing-description,-6,True
+source-type,-6,True
+pointer-external,-6,True
+new-state,-6,True
+outside-reader,-6,True
+storage-escape,-6,True
+assembly-escape,-6,True
+layout,1,True
+triple,1,True

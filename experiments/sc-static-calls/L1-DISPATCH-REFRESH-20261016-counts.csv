@@ -1,0 +1,24 @@
+metric,value,scope
+previous_members,15519,host image ABI/layout readback
+members,19792,host image ABI/layout readback
+added,4273,host image ABI/layout readback
+prior_catalog_addresses_preserved,15519,host image ABI/layout readback
+old_registration_graphs_preserved,7374,host image ABI/layout readback
+scheduler_ops_types_match,90,host image ABI/layout readback
+scheduler_ops_catalogued,90,host image ABI/layout readback
+percpu_symbols,241,host image ABI/layout readback
+percpu_bytes,159040,host image ABI/layout readback
+config_unchanged,True,host image ABI/layout readback
+added,2,native internal unit update
+added_immutable_literals,2,native internal unit update
+module_assembly_preserved,True,native internal unit update
+preserved_initializers,32746,native internal unit update
+refreshed,6,native internal unit update
+shared_globals,5,native internal unit update
+untouched_bodies,24661,native internal unit update
+privileged_interfaces_registered,1085,whole existing provider class
+original_bodies_newly_admitted,unmeasured,WK next scheduler cut
+lost_prior_registrations,0,"7374 prototype graphs, tags and parameter contracts"
+live_callable_increase,4272,native initialized index; not original admissions
+inherited_executable_subprogram_cap,2048,actual add_subprog native disassembly; unchanged
+prior_scheduler_ops_catalogued,79,7374-ID input image
