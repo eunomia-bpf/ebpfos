@@ -1,0 +1,5 @@
+# Retire the completed151203 scheduler payload
+
+The published scheduler result is809 compiled/307 own-admitted/81 closed of827. Its original retirement receipt confirms exact pushed analysis/CSV evidence before removing objects,units,load-objects and the inner scheduler build. After the independent gap/readback push7c1781969, this step archives and removes the remaining outer build wrapper plus its two frozen runner scripts:7 generated paths total. [Counts](payload-retirement.csv).
+
+Raw `results/wk-sched-compiler-refresh-20261016T151203Z/sched/wrapper-retirement/` retains the pre-deletion regular-file inventory, compressed controller log/runner sources and executed reader. Only these later three paths have an allocated-byte inventory; no total reclamation is inferred for the four earlier paths. The borrowed image symlink is removed without following it. Real source archives,KVM triplets and per-function verdicts remain. The active201949 scheduler,180014 BusyBox and sole054519 full batch are unchanged. No compiler/KVM/link/timing call or canonical-asset deletion occurs.
