@@ -1,0 +1,6 @@
+metric,functions
+original BusyBox regressions,145
+measured scheduler intersection,14
+outside this module measurement,131
+scheduler own-body admitted,5
+scheduler movement: unchanged first stop,14
