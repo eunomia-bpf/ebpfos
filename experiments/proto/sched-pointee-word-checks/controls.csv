@@ -1,0 +1,22 @@
+case,checks,scope
+load,1,host structure only
+store,1,host structure only
+atomic,1,host structure only
+cmpxchg,1,host structure only
+returned,1,host structure only
+null_alternative,1,host structure only
+escaped,1,host structure only
+two_uses,2,host structure only
+embedded,1,host structure only
+missing,0,host structure only
+zero_id,0,host structure only
+negative_offset,0,host structure only
+malformed_width,0,host structure only
+larger_object,0,host structure only
+interior_word,0,host structure only
+pointer_field,0,host structure only
+partial,0,host structure only
+constant,0,host structure only
+address_only,0,host structure only
+stack,0,host structure only
+repeat identity,0,host structure only

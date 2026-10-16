@@ -1,0 +1,12 @@
+id,unit,btf_id,failure,field_btf_id,function,object,offset,operation
+4195,wake_bit_function,71382,integer -ERANGE bits,71382,wake_bit_function,unsigned long,0,load
+3896,select_task_rq_fair,271,integer -ERANGE bits,271,select_task_rq_fair,cpumask,0,load
+3896,select_task_rq_fair,271,integer -ERANGE bits,271,select_task_rq_fair,cpumask,0,load
+3896,select_task_rq_fair,271,integer -ERANGE bits,271,select_task_rq_fair,cpumask,0,load
+3896,select_task_rq_fair,31811,integer -ERANGE bits,49994,select_task_rq_fair,__percpu_layout,93136,load
+3896,select_task_rq_fair,31811,integer -ERANGE bits,49994,select_task_rq_fair,__percpu_layout,93136,load
+3896,select_task_rq_fair,31811,integer -ERANGE bits,49994,select_task_rq_fair,__percpu_layout,93136,load
+3753,__set_cpus_allowed_ptr_locked,486,integer -ERANGE bits,486,__set_cpus_allowed_ptr_locked,cpumask,0,load
+3735,ttwu_queue_wakelist,271,existing terminal operation,271,ttwu_queue_wakelist,cpumask,0,load
+3936,can_migrate_task,271,integer -ERANGE bits,271,can_migrate_task,cpumask,0,load
+4227,__wait_on_bit_lock,1546,integer -ERANGE bits,1546,__wait_on_bit_lock,unsigned long,0,lowered memory instruction

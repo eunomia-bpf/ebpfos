@@ -1,0 +1,12 @@
+function,checks,operation,btf_id,field_btf_id,offset,supplier,new_pointer_facts
+wake_bit_function,1,load,71382,71382,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+select_task_rq_fair,6,load,271,271,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+select_task_rq_fair,6,load,271,271,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+select_task_rq_fair,6,load,271,271,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+select_task_rq_fair,6,load,31811,49994,93136,existing ebpfos.btf.pointee on the GEP pointer operand,0
+select_task_rq_fair,6,load,31811,49994,93136,existing ebpfos.btf.pointee on the GEP pointer operand,0
+select_task_rq_fair,6,load,31811,49994,93136,existing ebpfos.btf.pointee on the GEP pointer operand,0
+__set_cpus_allowed_ptr_locked,1,load,486,486,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+ttwu_queue_wakelist,1,load,271,271,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+can_migrate_task,1,load,271,271,0,existing ebpfos.btf.pointee on the GEP pointer operand,0
+__wait_on_bit_lock,1,lowered memory instruction,1546,1546,0,existing ebpfos.btf.pointee on the GEP pointer operand,0

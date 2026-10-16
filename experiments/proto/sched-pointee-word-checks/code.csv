@@ -1,0 +1,7 @@
+function,before_elf_bpf_slots,after_elf_bpf_slots,delta,scope
+__set_cpus_allowed_ptr_locked,523,523,0,own root; ELF size is not latency
+__wait_on_bit_lock,81,82,1,own root; ELF size is not latency
+can_migrate_task,204,205,1,own root; ELF size is not latency
+select_task_rq_fair,1390,1380,-10,own root; ELF size is not latency
+ttwu_queue_wakelist,114,115,1,own root; ELF size is not latency
+wake_bit_function,96,97,1,own root; ELF size is not latency

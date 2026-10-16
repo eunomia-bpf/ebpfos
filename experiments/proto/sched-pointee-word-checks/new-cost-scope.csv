@@ -1,0 +1,2 @@
+check,new_timed_calls,new_scheduler_calls,prior_shape,prior_min_added_ns,prior_max_added_ns,scope
+producer-layout-selected zero-word guard,0,0,sched-record-word-cost/paired.csv,-0.302734375,0.625,same guard and actual task-mask fragment; prior paired window averages; not this complete scheduler body or isolated branch price

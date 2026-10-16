@@ -93,3 +93,12 @@ is not a BTF pointer. Six writer diagnostics derive zero additional rows, so
 no guessed declaration is installed. These are two first-stop advances, not
 two admissions. The separately admitted read-only fixture prices selection
 at1.17–4.24ns, without timing or executing either refused scheduler body.
+
+
+The [producer-layout word checks/CSVs](../../experiments/proto/sched-pointee-word-checks/analysis.md)
+repeat the first-stop boundary:70 fresh paired KVM loads leave290/827 known
+bodies unchanged. Eleven guards in six originals let select_task_rq_fair pass
+its cpumask offset and reach a variable sched_domain tail offset168. That
+advance supplies neither the flexible allocation extent nor admission.
+All earlier control statuses reproduce; an already-admitted complete program
+remains admitted. Twelve writer diagnostics derive no extra declarations.

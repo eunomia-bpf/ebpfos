@@ -1,0 +1,73 @@
+arm,cause,function,id,rc,members,elf_functions,frozen_inputs,previous_comparison,sha256
+before,component unit ABI mismatch: __sched_setscheduler,sugov_init,4268,1,51,,,,
+before,,out_of_line_wait_on_bit_lock,4226,0,5,8,True,fresh control retains all prior checks and typed-entry formals,efad6c6abaa6152343c6405c6a8132fdbdb39b32e506c0b83af395700bf5eece
+before,,complete_all,4246,0,23,27,True,fresh control retains all prior checks and typed-entry formals,5e61b89451611e2cca6e77c3370c07484e505bcd5595084c2f4fe04e619d5754
+before,,migration_cpu_stop,3755,0,26,32,True,fresh control retains all prior checks and typed-entry formals,db00d4f58767c965a5255b1101fadd18d324422e4108bb6624ccdc842c7ac543
+before,,woken_wake_function,4189,0,22,26,True,fresh control retains all prior checks and typed-entry formals,227b15a18401f0b71ac79390fcc2f1fc884e3bd0edfcbf73a185a57f7e9163bc
+before,,try_to_wake_up,3729,0,21,25,True,fresh control retains all prior checks and typed-entry formals,5ce944e31ef585cab4b739e3d2f7a248f9dddfd6f43877d7d533687c1a5f3838
+before,,wake_bit_function,4195,0,22,28,True,fresh control retains all prior checks and typed-entry formals,8e18352b6b5c6ebbd6bf9e7c056f682d1b15f80793c611022b5abcec8d4fb363
+before,,select_task_rq_fair,3896,0,7,16,True,fresh control retains all prior checks and typed-entry formals,fc6ad1cae87b799cee646838e39db763dbd2c3fcae31cdc33aa9a12eace32380
+before,,swake_up_all_locked,4316,0,23,27,True,fresh control retains all prior checks and typed-entry formals,8a88c04a45bec28e96fc34aaab365eb5cc4ef2d20706ab3bcaf904d357647e6a
+before,,__sched_setaffinity,4165,0,39,44,True,fresh control retains all prior checks and typed-entry formals,5a7c6dba7124096d5464bc5a5b6c77125641ae9aba55568df18833d64744c9a5
+before,,housekeeping_affine,4239,0,38,43,True,fresh control retains all prior checks and typed-entry formals,d6fb24e0695a32dde56589e2579f4f3d32ef1fce4fb36f04a544db9edd0e7f68
+before,,swake_up_one,4210,0,23,27,True,fresh control retains all prior checks and typed-entry formals,f387279835c157ed4c92f049f53225fb0ef9ad261e820d3dde0da294b858a80d
+before,,wake_up_state,3820,0,22,26,True,fresh control retains all prior checks and typed-entry formals,9272bac63b769661d71897153c30c814347b347b942b5e20bc94011e7c611223
+before,,__set_cpus_allowed_ptr_locked,3753,0,35,40,True,fresh control retains all prior checks and typed-entry formals,ed401deb76bacf8b548042367dc943879514ffccdb3d1c7d59ae649b10a6313a
+before,,ttwu_queue_wakelist,3735,0,2,3,True,fresh control retains all prior checks and typed-entry formals,7d54f1afac338cfed4f320a709339bc11912065cfa9cd1564ccea8f6c13192d1
+before,,__set_cpus_allowed_ptr,3751,0,37,42,True,fresh control retains all prior checks and typed-entry formals,71e0983cd257c89a5361f2cf2c613a8aac788eecd45a0c4fb6cd28bbe7dbd05d
+before,,__x64_sys_sched_setaffinity,4167,0,43,49,True,fresh control retains all prior checks and typed-entry formals,116027ec3945e373d24d337e44ea06147f118263a63e85801b952acc90093a10
+before,,complete_with_flags,4248,0,23,27,True,fresh control retains all prior checks and typed-entry formals,7f17be4d81ec766e82bef5d25cec5c740f1c95ab49fde5bb5c5d57f5ba580095
+before,,autoremove_wake_function,4234,0,22,26,True,fresh control retains all prior checks and typed-entry formals,b9518e075b0ee37118a8ff74186d51b20781940d68ff78a9ce23e127ed1f7064
+before,,complete_on_current_cpu,4315,0,24,28,True,fresh control retains all prior checks and typed-entry formals,aeea8968e1cb1273a91c682bb202d641127df63a782007232a49c1f849ee5beb
+before,,force_compatible_cpus_allowed_ptr,3808,0,38,43,True,fresh control retains all prior checks and typed-entry formals,ff22a5a085a8a7b47975ebcd9e68a9a73f2013713e220d204a17ff46caba444b
+before,,relax_compatible_cpus_allowed_ptr,3809,0,40,45,True,fresh control retains all prior checks and typed-entry formals,59604fd402d2f3a11763bd504b1b6dba17734d33a5c5d86a1708ddf14c8bfd54
+before,,can_migrate_task,3936,0,2,3,True,fresh control retains all prior checks and typed-entry formals,fd82978bc0acb0e8f8dce78d30ab4a9e626ff37c5a36369e3d8d73dc004bf64c
+before,,___migrate_enable,3773,0,38,43,True,fresh control retains all prior checks and typed-entry formals,113748fe795feb28df75ab3779de5911b2cdec47282c0ef914e0300c41064121
+before,,default_wake_function,3778,0,22,26,True,fresh control retains all prior checks and typed-entry formals,6301213ca17c73c7dabbd881b425cb8e5defc9e453f9693ea207d8f1ccecc4e5
+before,,swake_up_all,4212,0,22,26,True,fresh control retains all prior checks and typed-entry formals,0ed00d6019582f032f5a4b0f11a4f59e32669833c44c5c537668a41129e69328
+before,,__wait_on_bit_lock,4227,0,4,6,True,fresh control retains all prior checks and typed-entry formals,3c25baf9e4f3132d5a3da7498d59830131c5add299a0187627173fad44f3d203
+before,,swake_up_locked,4211,0,22,26,True,fresh control retains all prior checks and typed-entry formals,d880aca880ea72cc62eb2009c9ef68b7084c7e00cd8a6c20f92e4ccacd103c05
+before,,complete,4247,0,24,28,True,fresh control retains all prior checks and typed-entry formals,2eb54281d2850c05da38fcba4aebcb3c9b252c06cba8f613937450ebd436e6b2
+before,,active_load_balance_cpu_stop,3939,0,14,15,True,fresh control retains all prior checks and typed-entry formals,894b2a3ebe1f5c36068826b5afef1577de929833177b7532e803ccf7ac42063d
+before,,sched_setaffinity,4166,0,42,48,True,fresh control retains all prior checks and typed-entry formals,3533ac9e7a36f988c20bffb7ead03c17b63931b03cdfe7f03f4a0b5463aabdc0
+before,,set_cpus_allowed_ptr,3750,0,38,43,True,fresh control retains all prior checks and typed-entry formals,c5bab07a47b8a3bab62d1b0b664d9e880e52d08887c89959822189451b7d64f3
+before,,var_wake_function,4232,0,22,28,True,fresh control retains all prior checks and typed-entry formals,9942b2df68229a671acc38506571c28bfbf1d792fd774d898361ee40a5192774
+before,,wake_up_process,3728,0,22,26,True,fresh control retains all prior checks and typed-entry formals,d9b8e273e507d598baf256a64eae7233c2d75780c06ba7c61aae2b1b94471a48
+before,,migrate_enable,3772,0,39,44,True,fresh control retains all prior checks and typed-entry formals,0af842e465b3cd93dd28cff7d8f38d1f71fc3aca8ece59a2c593464f1390e74a
+before,,wake_up_q,3792,0,22,26,True,fresh control retains all prior checks and typed-entry formals,2e8490f1ee30b8e30b3bb80b73215614cb9be1ee259f181e5264b6c0d4d3a3c8
+after,component unit ABI mismatch: __sched_setscheduler,sugov_init,4268,1,51,,,,
+after,,out_of_line_wait_on_bit_lock,4226,0,5,8,False,,afb75fc3079279648f4ad30ebd9e01ac02ea7c05b2c923e7d5a13a5f3f960085
+after,,complete_all,4246,0,23,27,False,,56d0eddb9d24e6ae197cfd0b372bf04451ba9e3421eeb6b76beb9937a8fd9de7
+after,,migration_cpu_stop,3755,0,26,32,False,,89ee8b1c9418975257cf2854d0e0b4b32dfce816350ead0b719fb7e3128c871f
+after,,woken_wake_function,4189,0,22,26,False,,397421e98c5593b972fd5dc852db1541096376d69f14076820a43767e3d88007
+after,,try_to_wake_up,3729,0,21,25,False,,a341fc32fd643d674d2c75d358bb16aaafa096ffbd0f14e8702dca797b86a88e
+after,,wake_bit_function,4195,0,22,28,False,,0b6e9eb80e517eb5becc99eead72e25013221768d9f0294bb0a865390a6cf5ea
+after,,select_task_rq_fair,3896,0,7,16,False,,bc9460280622bd3e45280d2401dc146807b1a01368840a314aaae1f5fe17cb5c
+after,,swake_up_all_locked,4316,0,23,27,False,,647c513d28a964334cdcd805713f1f43f9d2302e262707eb02e63b65ea30d834
+after,,__sched_setaffinity,4165,0,39,44,False,,8c53977871fe40b73155713f7c6236ec71c412b5a7f9384ed56b0c58c8feee37
+after,,housekeeping_affine,4239,0,38,43,False,,e2dedf5206eff03baa5f2bea56081517c5ba9eacd61266180ebbbd3acadc211f
+after,,swake_up_one,4210,0,23,27,False,,87b771c3dd67fb8381721663062df25f9f94927bca33874ef1b77351d0c6bafc
+after,,wake_up_state,3820,0,22,26,False,,a402ed23ee40cb5cf3fcd66e0cd39a01e93960850750073815281fa176903a09
+after,,__set_cpus_allowed_ptr_locked,3753,0,35,40,False,,5559d5bc7a49f5730e54ddad8f9bd715826725c9b345bc25f0e1b3a2ca7879ca
+after,,ttwu_queue_wakelist,3735,0,2,3,False,,f60ee2a4da1b2a5a1f34ae045579452bb6fbff7e4128596ff22098dad1201a40
+after,,__set_cpus_allowed_ptr,3751,0,37,42,False,,18946f6330f33b845c14bd7d4969431e3020c14185d85567a9d129ffb7471e4d
+after,,__x64_sys_sched_setaffinity,4167,0,43,49,False,,db7e52439e3ad6a6c4ad123c0e2837135196dd3fb11563e2f4bce2fbb8a62cce
+after,,complete_with_flags,4248,0,23,27,False,,237554ddb09478ad66ffd7bec4ee93d9e16da94e3475971f3f0b78bb898bdbcb
+after,,autoremove_wake_function,4234,0,22,26,False,,51662e54982680bcae1a8eda2842f0d1d31636c03e6971fa87d9fe16cf3f2166
+after,,complete_on_current_cpu,4315,0,24,28,False,,a6a2c83cc5807e43fa7d09456f29e8ab81bdf89a2f8b0b61e914192a8ecc935b
+after,,force_compatible_cpus_allowed_ptr,3808,0,38,43,False,,65be6dc850bed5ca08a0243e83119ec8ab9dfca58c9f558bcc4becc5dc9b5648
+after,,relax_compatible_cpus_allowed_ptr,3809,0,40,45,False,,f559ddad09c3431f80317b71d7165727dc845cad90e1c8341f612efbae203d0f
+after,,can_migrate_task,3936,0,2,3,False,,b7e8a1ea1f5f23cc6186a7b6c4e11a4564bf72056dcc8370076a6a96b84a674f
+after,,___migrate_enable,3773,0,38,43,False,,fe1b05de53764a9fbf0b36a99b3830f92d951b4afb4441823e02a2bd0a6e4373
+after,,default_wake_function,3778,0,22,26,False,,919d3b69eef3b7c7c4231f1a9b8968223cc12c294bf949cd393a20fd5a57b077
+after,,swake_up_all,4212,0,22,26,False,,faf311135045a9c3682d05d2cb9ab82ee960c7bc017808ac1a2b397bf58e2f93
+after,,__wait_on_bit_lock,4227,0,4,6,False,,6c1e6bcab82651d897315d889368cfb0680b2cf5f23d9c2bad7d59d5f70ace1c
+after,,swake_up_locked,4211,0,22,26,False,,c74a33717fa9c477f9c9c87d673e67563960f100e939794c6ee32e4a062c917c
+after,,complete,4247,0,24,28,False,,a7d80a40cbf4237fd7f6d113240b73f6d7302c0b1733d70acd6b6398d434ef4d
+after,,active_load_balance_cpu_stop,3939,0,14,15,False,,de5152b5203a00ed569bbde1e4646c4bc2e2132b00829c9fec35fd2f0f9c0860
+after,,sched_setaffinity,4166,0,42,48,False,,53683a3be86a2e274ca9c97f5e9a631a0378a7ab1f597046370383dd3c1570f9
+after,,set_cpus_allowed_ptr,3750,0,38,43,False,,7180a374ed1fef158f1ea066ca97f5b83cc7f710993b1ae7278d2ae6ae34b707
+after,,var_wake_function,4232,0,22,28,False,,8935a3d1f9dd3288065e6e2dc7be5d9eaaf68a5484d0d9d6da6b17553c66c984
+after,,wake_up_process,3728,0,22,26,False,,59ed160b38bc35792f77a4053e01e39886d77c8da278b82ac54dbbe2e072797c
+after,,migrate_enable,3772,0,39,44,False,,12585b10acf243982cfed35c8bb2ac60af3f9abda95989736e91107e493f8999
+after,,wake_up_q,3792,0,22,26,False,,c44f260a95c9b73656ce7d2f480aac0f19080e9dbc09b33dc1a529aab74a7627

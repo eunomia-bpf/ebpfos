@@ -1,0 +1,49 @@
+arm,load_id,raw,function,raw_function,subprogram,verdict,message,instruction
+before,4316,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_all_locked,__wk_btf_7377616b655f75705f616c6c5f6c6f636b6564,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",14
+before,4315,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,complete_on_current_cpu,__wk_btf_636f6d706c6574655f6f6e5f63757272656e745f637075,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+before,4248,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,complete_with_flags,__wk_btf_636f6d706c6574655f776974685f666c616773,1,admitted,,
+before,4248,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,36
+before,4247,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,complete,__wk_btf_636f6d706c657465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+before,4246,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,complete_all,__wk_btf_636f6d706c6574655f616c6c,1,admitted,,
+before,4246,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,39
+before,4234,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,autoremove_wake_function,__wk_btf_6175746f72656d6f76655f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+before,4232,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,var_wake_function,__wk_btf_7661725f77616b655f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+before,4212,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_all,__wk_btf_7377616b655f75705f616c6c,1,rejected,pointer store: destination is not writable,25
+before,4211,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,1,rejected,R6 is ptr_list_head invalid negative access: off=-8,17
+before,4210,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_one,__wk_btf_7377616b655f75705f6f6e65,1,admitted,,
+before,4210,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,27
+before,4195,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,wake_bit_function,__wk_btf_77616b655f6269745f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+before,4189,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,woken_wake_function,__wk_btf_776f6b656e5f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",21
+before,3896,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,select_task_rq_fair,__wk_btf_73656c6563745f7461736b5f72715f66616972,1,rejected,"R1 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",75
+before,3820,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,wake_up_state,__wk_btf_77616b655f75705f7374617465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",8
+before,3792,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,wake_up_q,__wk_btf_77616b655f75705f71,1,rejected,pointer store: destination is not writable,11
+before,3778,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,default_wake_function,__wk_btf_64656661756c745f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+before,3755,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,migration_cpu_stop,__wk_btf_6d6967726174696f6e5f6370755f73746f70,1,rejected,R1 type=scalar expected=fp,30
+before,3729,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,try_to_wake_up,__wk_btf_7472795f746f5f77616b655f7570,1,rejected,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),64
+before,3728,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,wake_up_process,__wk_btf_77616b655f75705f70726f63657373,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+before,3735,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,ttwu_queue_wakelist,__wk_btf_747477755f71756575655f77616b656c697374,1,admitted,,
+before,3735,results/proto-sched-pointee-word-checks-20261016-01/before/kvm/0.tar.gz,sched_clock_cpu,__wk_btf_73636865645f636c6f636b5f637075,2,admitted,,
+after,4316,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_all_locked,__wk_btf_7377616b655f75705f616c6c5f6c6f636b6564,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",14
+after,4315,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,complete_on_current_cpu,__wk_btf_636f6d706c6574655f6f6e5f63757272656e745f637075,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+after,4248,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,complete_with_flags,__wk_btf_636f6d706c6574655f776974685f666c616773,1,admitted,,
+after,4248,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,36
+after,4247,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,complete,__wk_btf_636f6d706c657465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+after,4246,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,complete_all,__wk_btf_636f6d706c6574655f616c6c,1,admitted,,
+after,4246,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,39
+after,4234,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,autoremove_wake_function,__wk_btf_6175746f72656d6f76655f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+after,4232,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,var_wake_function,__wk_btf_7661725f77616b655f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+after,4212,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_all,__wk_btf_7377616b655f75705f616c6c,1,rejected,pointer store: destination is not writable,25
+after,4211,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,1,rejected,R6 is ptr_list_head invalid negative access: off=-8,17
+after,4210,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_one,__wk_btf_7377616b655f75705f6f6e65,1,admitted,,
+after,4210,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,swake_up_locked,__wk_btf_7377616b655f75705f6c6f636b6564,2,rejected,R6 is ptr_list_head invalid negative access: off=-8,27
+after,4195,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,wake_bit_function,__wk_btf_77616b655f6269745f66756e6374696f6e,1,rejected,R6 is ptr_wait_queue_entry invalid negative access: off=-24,26
+after,4189,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,woken_wake_function,__wk_btf_776f6b656e5f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",21
+after,3820,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,wake_up_state,__wk_btf_77616b655f75705f7374617465,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",8
+after,3896,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,select_task_rq_fair,__wk_btf_73656c6563745f7461736b5f72715f66616972,1,rejected,"R4 is ptr_sched_domain invalid variable offset: off=168, var_off=(0x0; 0x1ffffff8)",193
+after,3792,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,wake_up_q,__wk_btf_77616b655f75705f71,1,rejected,pointer store: destination is not writable,11
+after,3778,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,default_wake_function,__wk_btf_64656661756c745f77616b655f66756e6374696f6e,1,rejected,"R1 type=rdonly_untrusted_mem expected=ptr_, trusted_ptr_, rcu_ptr_",16
+after,3755,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,migration_cpu_stop,__wk_btf_6d6967726174696f6e5f6370755f73746f70,1,rejected,R1 type=scalar expected=fp,30
+after,3735,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,ttwu_queue_wakelist,__wk_btf_747477755f71756575655f77616b656c697374,1,admitted,,
+after,3735,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,sched_clock_cpu,__wk_btf_73636865645f636c6f636b5f637075,2,admitted,,
+after,3728,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,wake_up_process,__wk_btf_77616b655f75705f70726f63657373,1,rejected,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_",6
+after,3729,results/proto-sched-pointee-word-checks-20261016-01/after/kvm/0.tar.gz,try_to_wake_up,__wk_btf_7472795f746f5f77616b655f7570,1,rejected,Caller passes invalid args into func#4 ('__wk_btf_7570646174655f72715f636c6f636b'),64
