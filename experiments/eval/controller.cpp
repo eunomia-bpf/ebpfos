@@ -20,6 +20,22 @@ static int measured_request(Loaded &m,rt_entry_request &r,std::ofstream &out,con
 }
 struct Watch { bpf_object *object;std::vector<bpf_link*> links; };
 static std::vector<Watch> watches;static int samples=-1,starts=-1;
+static int hit_map=-1,phase_map=-1;static unsigned current_phase=0;
+static void count_phase(unsigned value) {
+ current_phase=value;if(phase_map>=0){unsigned key=0;bpf_map_update_elem(phase_map,&key,&value,BPF_ANY);}
+}
+static int attach_count(const char *path,int fd,const std::string &name,unsigned slot) {
+ auto *obj=bpf_object__open_file(path,nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
+ auto *hits=bpf_object__find_map_by_name(obj,"hits"),*phase=bpf_object__find_map_by_name(obj,"phase");
+ if(hit_map>=0)rc=bpf_map__reuse_fd(hits,hit_map);if(!rc&&phase_map>=0)rc=bpf_map__reuse_fd(phase,phase_map);
+ bpf_map *map;bpf_object__for_each_map(map,obj){size_t size=0;auto *data=bpf_map__initial_value(map,&size);
+  if(data&&bpf_map__is_internal(map)&&size==sizeof(slot))rc=bpf_map__set_initial_value(map,&slot,size);}
+ bpf_program *p;bpf_object__for_each_program(p,obj)if(!rc)rc=bpf_program__set_attach_target(p,fd,name.c_str());
+ if(!rc)rc=bpf_object__load(obj);Watch w{obj,{}};
+ if(!rc)bpf_object__for_each_program(p,obj){auto *link=bpf_program__attach(p);rc=libbpf_get_error(link);if(rc)break;w.links.push_back(link);}
+ if(rc){for(auto *link:w.links)bpf_link__destroy(link);bpf_object__close(obj);return rc;}
+ if(hit_map<0)hit_map=dup(bpf_map__fd(hits));if(phase_map<0)phase_map=dup(bpf_map__fd(phase));watches.push_back(w);return 0;
+}
 static int attach_watch(const char *path,int fd,const std::string &name,unsigned slot) {
  auto *obj=bpf_object__open_file(path,nullptr);int rc=libbpf_get_error(obj);if(rc)return rc;
  auto *sm=bpf_object__find_map_by_name(obj,"samples"),*st=bpf_object__find_map_by_name(obj,"starts");
@@ -46,7 +62,7 @@ static int run_work(const char *command,const std::string &path) {
  return result==child&&WIFEXITED(status)?WEXITSTATUS(status):-1;
 }
 int main(int argc,char **argv) {
- if(argc!=6)return 2;bool native=!strcmp(argv[4],"native"),observed=!strcmp(argv[5],"observed");int errors=0;
+ if(argc!=6)return 2;bool native=!strcmp(argv[4],"native"),observed=!strcmp(argv[5],"observed"),counted=!strcmp(argv[5],"counted");int errors=0;
  rlimit limit{};getrlimit(RLIMIT_NOFILE,&limit);limit.rlim_cur=limit.rlim_max;if(setrlimit(RLIMIT_NOFILE,&limit))return 2;
  auto input=llvm::MemoryBuffer::getFile(argv[1]);if(!input)return 2;auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsArray())return 2;
  auto *types=btf__parse("/sys/kernel/btf/vmlinux",nullptr);if(libbpf_get_error(types))return 2;
@@ -58,6 +74,8 @@ int main(int argc,char **argv) {
  auto check=[&](const char *name,int actual,int expected){bool ok=actual==expected;checks<<name<<','<<actual<<','<<expected<<','<<ok<<'\n';checks.flush();errors+=!ok;};
  std::set<std::string> selected={"account_system_time","arch_cpu_idle_exit","arch_cpu_idle_prepare","avg_vruntime","balance_push_set","calc_global_load","cputime_adjust","place_entity","post_init_entity_util_avg","rq_offline_fair","rq_online_fair","sched_cpu_starting","sd_degenerate","task_tick_stop","vruntime_eligible","group_balance_cpu"};
  std::vector<Candidate> ready;std::vector<std::pair<unsigned,std::string>> slots;
+ std::ofstream attachments("/output/count-attachments.csv");attachments<<"function,version,slot,rc\n";
+ std::vector<std::pair<unsigned,std::string>> counted_slots;
  Loaded manager;rt_entry_request r{};
  if(!native){manager=load(argv[2],nullptr,nullptr,"/output/manager");if(manager.fd<0)return 3;}
  for(auto &item:*parsed->getAsArray()) {
@@ -76,6 +94,9 @@ int main(int argc,char **argv) {
   if(observed&&selected.count(c.name))for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
    int rc=attach_watch(argv[3],native?0:v?c.second.fd:c.first.fd,c.name,slot);
    check(("observer-"+c.name+"-"+std::to_string(v)).c_str(),rc,0);if(!rc)slots.push_back({slot,c.name});}
+  if(counted)for(unsigned v=0;v<(native?1u:2u);++v){unsigned slot=v*RT_ENTRY_CAPACITY+index;
+   int rc=attach_count("/hits.o",native?0:v?c.second.fd:c.first.fd,c.name,slot);
+   attachments<<c.name<<','<<(native?0:v+1)<<','<<slot<<','<<rc<<'\n';attachments.flush();if(!rc)counted_slots.push_back({slot,c.name});}
   coverage<<c.module<<','<<c.name<<','<<!native<<','<<(observed&&selected.count(c.name))<<'\n';ready.push_back(c);
  }
  btf__free(types);if(ready.empty()||ready.size()>RT_ENTRY_CAPACITY)return 4;
@@ -85,33 +106,48 @@ int main(int argc,char **argv) {
   check("open",measured_request(manager,r,timing,"open"),0);
   for(auto &c:ready){r.operation=5;r.probe_address=c.ip;check("read-native",request(manager,r,journal,"before-"+c.name),0);c.before[0]=r.probe_first;c.before[1]=r.probe_second;}
   auto badcode=load("/invalid.o",nullptr,nullptr,"/output/invalid");check("invalid-memory-rejected",badcode.rc<0,1);close(badcode);
+  if(exists("/faulty.json")) {
+   auto input=llvm::MemoryBuffer::getFile("/faulty.json");if(!input)return 5;
+   auto parsed=llvm::json::parse((*input)->getBuffer());if(!parsed||!parsed->getAsObject())return 5;
+   auto *fault=parsed->getAsObject();auto name=fault->getString("function"),obj=fault->getString("object"),table=fault->getString("fields");if(!name||!obj||!table)return 5;
+   auto rejected=load(obj->str().c_str(),name->str().c_str(),table->str().c_str(),"/output/faulty-replacement");
+   check("faulty-real-replacement-rejected",rejected.rc<0,1);close(rejected);
+   check("faulty-replacement-preserves-native-state",r.state,0);
+  }
  }
- auto switch_to=[&](unsigned version,const std::string &label){if(native)return;r.operation=1;r.from=r.state;r.to=version;check(label.c_str(),measured_request(manager,r,timing,label),0);};
+ auto switch_to=[&](unsigned version,const std::string &label){auto phase=current_phase;count_phase(0);if(!native){r.operation=1;r.from=r.state;r.to=version;check(label.c_str(),measured_request(manager,r,timing,label),0);}count_phase(phase);};
  auto inspect=[&](int v,const char *phase){if(!native)for(auto &c:ready)errors+=!code(manager,r,journal,bytes,c,v,phase);};
  // A periodic userspace observer and a real BusyBox workload run during updates.
+ count_phase(1);
  pid_t heartbeat=fork();if(!heartbeat){execl("/bench","bench","heartbeat",(char*)nullptr);_exit(127);}
  pid_t busy=fork();if(!busy){setpgid(0,0);freopen("/output/concurrent-workload.log","w",stdout);dup2(1,2);execl("/bin/busybox","busybox","sh","-c","i=0; while [ ! -e /tmp/concurrent-stop ]; do /bin/busybox sh /workload || exit $?; echo EV_BLOCK_OK $i; i=$((i+1)); done",(char*)nullptr);_exit(127);}setpgid(busy,busy);
  usleep(100000);
  for(unsigned i=0;i<12;++i){switch_to(i%2+1,"loaded-switch-"+std::to_string(i));usleep(20000);}
  inspect(2,"after-loaded-switches");
  if(!native){r.operation=1;r.from=0;r.to=1;check("stale-update",measured_request(manager,r,timing,"stale-update"),-ESTALE);check("stale-preserves-second",r.state,2);}
- marker("/tmp/concurrent-stop",1);int status=0;waitpid(busy,&status,0);check("concurrent-workload",status,0);
+ marker("/tmp/concurrent-stop",1);int status=0;waitpid(busy,&status,0);check("concurrent-workload",status,0);count_phase(0);
  // Alternating versions; all timed work has fixed operations and separate output.
  std::ofstream workloads("/output/workloads.csv");workloads<<"sequence,version,workload,begin_ns,end_ns,duration_ns,rc\n";
  unsigned sequence=0;
  for(unsigned round=0;round<4;++round)for(unsigned j=0;j<2;++j){unsigned v=((round%2)?1-j:j)+1;switch_to(v,"workload-version-"+std::to_string(sequence));
-  for(const auto &job:std::vector<std::pair<std::string,std::string>>{{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"}}){
-   auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();
+  for(const auto &job:std::vector<std::pair<std::string,std::string>>{{"busybox","/bin/busybox sh /workload"},{"rr-workers","/scheduler-load"},{"syscalls-pipe","/bench simple"},{"cpu-accounting","/bench accounting"}}){
+   count_phase(2);auto begin=now_ns();int rc=run_work(job.second.c_str(),"/output/work-"+std::to_string(sequence)+"-"+job.first+".log");auto end=now_ns();count_phase(0);
    workloads<<sequence<<','<<(native?0:v)<<','<<job.first<<','<<begin<<','<<end<<','<<end-begin<<','<<rc<<'\n';workloads.flush();check(job.first.c_str(),rc,0);
   }++sequence;
  }
  // Failed workload recovery changes bindings, not prior Linux memory effects.
  if(!native){switch_to(1,"before-failure");pid_t child=fork();if(!child){setpgid(0,0);execl("/bin/busybox","busybox","sleep","20",(char*)nullptr);_exit(127);}setpgid(child,child);kill(-child,SIGTERM);waitpid(child,&status,0);check("workload-failure-observed",WIFSIGNALED(status),1);
   r.operation=4;check("failure-rollback",measured_request(manager,r,timing,"failure-rollback"),0);inspect(0,"restored");
-  check("post-rollback-workload",run_work("/bin/busybox sh /workload","/output/recovery-workload.log"),0);r.operation=3;check("close",measured_request(manager,r,timing,"close"),0);
+  count_phase(3);check("post-rollback-workload",run_work("/bin/busybox sh /workload","/output/recovery-workload.log"),0);count_phase(0);r.operation=3;check("close",measured_request(manager,r,timing,"close"),0);
  }
  marker("/tmp/heartbeat-stop",1);waitpid(heartbeat,&status,0);check("heartbeat",status,0);
  detach_watches();std::ofstream spans("/output/spans.csv");spans<<"function,version,cpu,entries,total,omitted,unpaired,migrated,switched,entry_lost,sample,ns\n";
+ if(hit_map>=0){std::ofstream counts("/output/hits.csv");counts<<"function,version,phase,cpu,entries\n";std::vector<__u64> values(libbpf_num_possible_cpus());
+  for(auto &slot:counted_slots)for(unsigned phase=0;phase<4;++phase){unsigned key=phase*(RT_ENTRY_CAPACITY*2)+slot.first;
+   if(bpf_map_lookup_elem(hit_map,&key,values.data())){++errors;continue;}
+   for(unsigned cpu=0;cpu<values.size();++cpu)counts<<slot.second<<','<<(native?0:slot.first/RT_ENTRY_CAPACITY+1)<<','<<phase<<','<<cpu<<','<<values[cpu]<<'\n';}
+  ::close(hit_map);::close(phase_map);
+ }
  if(samples>=0){std::vector<rt_cell_samples> data(libbpf_num_possible_cpus());for(auto &slot:slots){unsigned key=slot.first;if(bpf_map_lookup_elem(samples,&key,data.data())){++errors;continue;}
   for(unsigned cpu=0;cpu<data.size();++cpu){auto &d=data[cpu];for(unsigned i=0;i<std::max(1u,std::min(d.count,unsigned(RT_CELL_TIMING_SAMPLES)));++i){spans<<slot.second<<','<<(native?0:key/RT_ENTRY_CAPACITY+1)<<','<<cpu<<','<<d.entries<<','<<d.total<<','<<d.omitted<<','<<d.unpaired<<','<<d.migrated<<','<<d.switched<<','<<d.entry_lost<<',';if(d.count)spans<<i<<','<<d.duration[i];else spans<<',';spans<<'\n';}}}::close(samples);}
  for(auto &c:ready){close(c.first);close(c.second);}close(manager);

@@ -258,3 +258,20 @@ complete caller-to-caller call. No stateful function differential follows.
 The [October15 complete register-class image/CSVs](../../experiments/p-asm-files/native-register-class-20261015.md) repeats the clock transition: the first diagnostic direct-call copy spans `tsc-early`→`tsc`, despite requesting reliable TSC at boot. Its results remain diagnostic; the final guest waits for the actual TSC clocksource and records it before/after all six copies. Matching direct calls remain one E8, with0.908/2.119/2.119ns paired4096-call medians across three copies. Those costs include loop/register/placement effects; packet costs include the actual native body and validation. No isolated adapter latency or original-kernel activation follows.
 
 The October16 [instruction-by-instruction scheduler audit](../../experiments/p-asm-files/scheduler-instruction-audit-20261016/analysis.md) reads actual JIT/native caller-path bytes without new timings. `cputime_adjust` has a 28-instruction loop repeated64 times and38 limb-multiply instructions, while its two source lock calls already resolve directly. An empty idle hook has only five extra stock entry/frame instructions; its earlier observer gap cannot establish hundreds of generated instructions. Removing two transparent native forwarders is host-equivalent but the unchanged full-object verifier refuses the per-CPU argument as untrusted. Keep that refusal: a speed argument does not establish pointer provenance. Raw contains both successful load-only dumps and the rejected candidate.
+
+## A startup timing prefix missed later accounting work, 2026-10-16
+
+EV's [real-entry accounting evaluation](../../experiments/eval/overhead/sampling-analysis.md)
+first records native/unchanged/optimized cputime_adjust medians of40/40/40ns,
+despite three ordinary guests showing20.2–31.6% lower getrusage workload time.
+The first2,048-per-CPU windows precede most user-time accumulation and mostly
+observe the source's early return. A separately executed full-run reservoir
+changes the medians to40/240/40ns while preserving the entry/exit pairing and
+exclusion rules; identical-code controls change workload time−1.8/+3.8%.
+Raw `results/ev-eval-20261016-02/` retains both complete experiments and every
+sampling total. This is an observed sampling bias, not a defect in the source
+function or evidence that its first short path became slower. Keep startup
+prefixes distinct from steady-workload distributions, and retain per-CPU totals,
+excluded spans, instrumentation costs and the ordinary application result.
+Reservoir samples still do not establish exhaustive tails or call-count-weighted
+all-CPU quantiles. No original prefix result is discarded or promoted to a proof.

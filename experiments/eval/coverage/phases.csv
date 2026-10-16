@@ -1,0 +1,13 @@
+arm,version,phase,observed_entries,observed_scheduler_entries,calls
+compiled-counted,1,0,35,14,1994
+compiled-counted,1,1,38,10,9523
+compiled-counted,1,2,55,25,525132
+compiled-counted,1,3,0,0,0
+compiled-counted,2,0,43,14,2643
+compiled-counted,2,1,38,10,13138
+compiled-counted,2,2,54,24,522918
+compiled-counted,2,3,0,0,0
+native-counted,0,0,33,10,11067
+native-counted,0,1,54,24,30716
+native-counted,0,2,55,25,1054753
+native-counted,0,3,0,0,0

@@ -1,5 +1,41 @@
 # Evaluation, 2026-10-16
 
+The follow-up runs fourteen focused KVM guests plus one preliminary compiled
+probe, with zero controller errors. Raw: `results/ev-eval-20261016-02/`.
+It keeps the same image and unchanged verifier/JIT rules, with the inherited
+2,048-subprogram-cap limitation. All five research questions have executed
+experiments; policy evolution and complete-subsystem execution remain open.
+
+| Question | Follow-up result | Analysis and CSVs |
+|---|---|---|
+| Coverage | 185 installed; 55 observed during fixed work, including 25 scheduler originals of 144 installed / 827 source functions | [Every-entry analysis](coverage/all-entry-analysis.md), [counts](coverage/all-entries.csv) |
+| Overhead | Three independent native/compiled pairs; 448 fixed-work timings across all labeled groups; source timing sampled both at startup and across the full run | [Repetitions](overhead/repeated-analysis.md), [sampling](overhead/sampling-analysis.md), [native ratios](overhead/guest-ratios.csv) |
+| Switching | Ordinary 185-entry switch medians 5.86 / 11.55 / 11.05 ms across three guests | [Switching](switching/repeated-analysis.md), [requests](switching/repeated-requests.csv) |
+| Safety | Seven faulty versions of the real replacement reject before publication; 2,960 active/restored entry-byte checks pass | [Real replacement rejection](safety/real-replacement-analysis.md), [checks](safety/real-replacement-checks.csv) |
+| Usefulness | A live accounting optimization reduces the 100,000-getrusage workload time by 20.2–31.6% in three ordinary guests | [Accounting improvement](usefulness/accounting-analysis.md), [effects and identical-code controls](usefulness/accounting-benefit.csv) |
+
+The C++ evaluation transformation reuses the checked wide-division recognizer
+on the actual retained component, adds no authority and preserves the complete
+wide fallback. It runs at the normal Linux entry alongside 184 other bindings.
+Identical-code control changes are -1.8% / +3.8%, and full-run source-span
+medians are native 40 / unchanged 240 / optimized 40 ns. No consistent BusyBox
+speedup or scheduler-policy improvement is claimed. The exact optimized ELF,
+writer table and normal runtime manifest are retained in
+`results/ev-eval-20261016-02/candidate/` for RT/U.
+
+Use the earlier reproduction command with SCH's
+`results/sch-core-20261016-02/current-functions.json.gz` for both manifest
+arguments, and `--next-manifest results/ev-eval-20261016-02/candidate/functions.json`.
+`--repeat 3 --arm native-plain --arm compiled-plain` performs the ordinary
+pairs; `--arm native-counted --arm compiled-counted` counts every entry.
+`--reservoir-observer --arm native-observed --arm compiled-observed` samples
+source calls across the run. The actual commands, executed source snapshots,
+variant-build diagnostics and all rejected-code logs remain in raw. Report:
+`python3 experiments/eval/extend_report.py --raw results/ev-eval-20261016-02`.
+The follow-up analyses distinguish all scopes and retain the initial results.
+
+## First cohort, retained separately
+
 Four focused KVM guests completed with zero controller errors: separate native
 and compiled Linux, each with removable call observers disabled and enabled.
 All use the same Linux 7.1.8 image, four vCPUs, 2 GiB, and actual TSC readbacks.

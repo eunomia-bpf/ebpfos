@@ -3,6 +3,7 @@
 #include <time.h>
 #include <unistd.h>
 #include <sys/syscall.h>
+#include <sys/resource.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -20,6 +21,18 @@ int main(int argc,char **argv){
    // Avoid counting catch-up wakes as independent 1ms periods.
    if(actual>deadline+1000000)deadline=actual;
   }return fclose(out)!=0;
+ }
+ if(!strcmp(argv[1],"accounting")) {
+  uint64_t user_previous=0,system_previous=0;volatile uint64_t busy=0;
+  for(unsigned i=0;i<100000;++i){struct rusage r;
+   for(unsigned j=0;j<64;++j)busy+=j;
+   if(syscall(SYS_getrusage,RUSAGE_SELF,&r)||r.ru_utime.tv_sec<0||r.ru_stime.tv_sec<0||
+      r.ru_utime.tv_usec<0||r.ru_utime.tv_usec>=1000000||r.ru_stime.tv_usec<0||r.ru_stime.tv_usec>=1000000)return 1;
+   uint64_t user=r.ru_utime.tv_sec*1000000ULL+r.ru_utime.tv_usec,system=r.ru_stime.tv_sec*1000000ULL+r.ru_stime.tv_usec;
+   if(user<user_previous||system<system_previous)return 1;user_previous=user;system_previous=system;
+  }
+  if(busy!=UINT64_C(201600000))return 1;
+  puts("100000 getrusage calls; user/system times monotonic and normalized; arithmetic checked");return 0;
  }
  uint64_t sum=0;for(unsigned i=0;i<100000;++i)sum+=syscall(SYS_getpid);
  int fd[2];if(pipe(fd))return 1;char value='x',copy=0;

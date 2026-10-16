@@ -1,0 +1,17 @@
+group,arm,function,version,jit_bytes,btf_id
+counts,compiled-counted,cputime_adjust,1,614,26
+counts,compiled-counted,cputime_adjust,2,654,26
+repeat-00,compiled-plain,cputime_adjust,1,614,26
+repeat-00,compiled-plain,cputime_adjust,2,654,26
+repeat-01,compiled-plain,cputime_adjust,1,614,26
+repeat-01,compiled-plain,cputime_adjust,2,654,26
+repeat-02,compiled-plain,cputime_adjust,1,614,26
+repeat-02,compiled-plain,cputime_adjust,2,654,26
+copy-control-00,compiled-plain,cputime_adjust,1,614,26
+copy-control-00,compiled-plain,cputime_adjust,2,614,26
+copy-control-01,compiled-plain,cputime_adjust,1,614,26
+copy-control-01,compiled-plain,cputime_adjust,2,614,26
+observed,compiled-observed,cputime_adjust,1,614,26
+observed,compiled-observed,cputime_adjust,2,654,26
+reservoir,compiled-observed,cputime_adjust,1,614,26
+reservoir,compiled-observed,cputime_adjust,2,654,26

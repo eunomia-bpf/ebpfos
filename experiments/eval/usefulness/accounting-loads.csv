@@ -1,0 +1,17 @@
+group,arm,function,version,rc,duration_ns
+counts,compiled-counted,cputime_adjust,1,0,155228575
+counts,compiled-counted,cputime_adjust,2,0,211783063
+repeat-00,compiled-plain,cputime_adjust,1,0,161580803
+repeat-00,compiled-plain,cputime_adjust,2,0,214024318
+repeat-01,compiled-plain,cputime_adjust,1,0,160787164
+repeat-01,compiled-plain,cputime_adjust,2,0,213664133
+repeat-02,compiled-plain,cputime_adjust,1,0,213317124
+repeat-02,compiled-plain,cputime_adjust,2,0,196742709
+copy-control-00,compiled-plain,cputime_adjust,1,0,147574417
+copy-control-00,compiled-plain,cputime_adjust,2,0,133860576
+copy-control-01,compiled-plain,cputime_adjust,1,0,150342776
+copy-control-01,compiled-plain,cputime_adjust,2,0,131756122
+observed,compiled-observed,cputime_adjust,1,0,150378457
+observed,compiled-observed,cputime_adjust,2,0,160198133
+reservoir,compiled-observed,cputime_adjust,1,0,150732772
+reservoir,compiled-observed,cputime_adjust,2,0,251590392

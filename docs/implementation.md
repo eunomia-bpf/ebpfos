@@ -63,7 +63,7 @@ after a newer image is verified. They are rebuildable from the committed kernel 
 
 ## Lanes
 
-EV (2026-10-16): four focused KVM arms complete; 184 entries installed (143/827 scheduler), 15 selected entries observed, 54,084 call spans/96 workload timings; invalid code/stale update rejected and 184-entry rollback checked. Ten live optimized versions save 319 root bytes; runtime benefit unestablished. RQs: `docs/paper/STATUS.md`; analyses/CSVs: `experiments/eval/`. Next: repeated performance runs and an admitted hot policy with measured workload benefit. No whole-image batch or kernel rebuild.
+EV (2026-10-16): 14 focused follow-up KVM arms pass; 185 installed (144/827 scheduler), 55 fixed-work entries observed (25 scheduler). Three ordinary guest pairs show 20.2–31.6% lower getrusage workload time after a live checked arithmetic improvement; identical-code controls −1.8/+3.8%. Full-run call spans native/old/new40/240/40ns expose startup sampling bias. Seven faulty real replacements reject; 2,960 entry-byte checks pass. Analyses/CSVs: `experiments/eval/`; RT/U artifact handoff `results/ev-eval-20261016-02/candidate/functions.json`. Next: integrate the generic guard, then an admitted policy with throughput/latency and fairness objectives. No whole-image batch; inherited 2,048-subprogram cap remains.
 
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
