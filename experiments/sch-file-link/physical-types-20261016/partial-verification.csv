@@ -1,0 +1,11 @@
+function,source_file,load_rc,own_body_verdict,failed_subprogram,diagnostic,newly_linked_in_place
+___migrate_enable,kernel/sched/core.c,-13,rejected,___migrate_enable,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+sched_init_smp,kernel/sched/core.c,-22,rejected,sched_init_smp,kernel function __do_once_start args#0 pointer type INT _Bool is not supported,0
+__set_cpus_allowed_ptr_locked,kernel/sched/core.c,-13,rejected,__set_cpus_allowed_ptr_locked,pointer store: stored value is untrusted or expired,0
+do_task_dead,kernel/sched/core.c,-22,rejected,do_task_dead,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0
+migrate_enable,kernel/sched/core.c,-13,admitted,___migrate_enable,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+preempt_schedule,kernel/sched/core.c,-22,admitted,__schedule,arg#0 fixed memory cannot erase typed write authority,0
+preempt_schedule_common,kernel/sched/core.c,-22,admitted,__schedule,arg#0 fixed memory cannot erase typed write authority,0
+preempt_schedule_notrace,kernel/sched/core.c,-22,admitted,__schedule,arg#0 fixed memory cannot erase typed write authority,0
+relax_compatible_cpus_allowed_ptr,kernel/sched/core.c,-13,rejected,relax_compatible_cpus_allowed_ptr,"R2 type=fp expected=ptr_, trusted_ptr_, rcu_ptr_",0
+sched_cpu_wait_empty,kernel/sched/core.c,-22,admitted,__do_trace_sched_set_state_tp,"arg#0 pointer type UNKNOWN  must point to scalar, or struct with scalar",0
