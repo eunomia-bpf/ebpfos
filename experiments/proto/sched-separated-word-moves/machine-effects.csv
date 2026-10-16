@@ -1,0 +1,7 @@
+function,form,mov32_selections,same_embedded_ir_ignoring_predecessor_comments,same_other_machine_opcodes,same_other_machine_instructions_in_order
+cputime_adjust,adjacent,4,True,True,True
+cputime_adjust,scan,5,True,True,True
+vruntime_eligible,adjacent,4,True,True,True
+vruntime_eligible,scan,4,True,True,True
+math,adjacent,1,True,True,True
+math,scan,2,True,True,True

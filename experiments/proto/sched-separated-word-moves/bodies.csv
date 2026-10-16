@@ -1,0 +1,13 @@
+function,form,jit_function,instructions,jit_bytes,stack_accesses,spill_slots,frame_extent,calls,word_divides,native_instructions,native_bytes
+cputime_adjust,allocated,__wk_load_component,18,88,0,0,0,1,0,61,192
+cputime_adjust,allocated,cputime_adjust,362,1167,20,9,72,2,5,61,192
+cputime_adjust,adjacent,__wk_load_component,18,88,0,0,0,1,0,61,192
+cputime_adjust,adjacent,cputime_adjust,358,1143,20,9,72,2,5,61,192
+cputime_adjust,scan,__wk_load_component,18,88,0,0,0,1,0,61,192
+cputime_adjust,scan,cputime_adjust,357,1138,20,9,72,2,5,61,192
+vruntime_eligible,allocated,__wk_load_component,13,53,0,0,0,1,0,32,109
+vruntime_eligible,allocated,vruntime_eligible,189,707,4,2,16,0,0,32,109
+vruntime_eligible,adjacent,__wk_load_component,13,53,0,0,0,1,0,32,109
+vruntime_eligible,adjacent,vruntime_eligible,185,686,4,2,16,0,0,32,109
+vruntime_eligible,scan,__wk_load_component,13,53,0,0,0,1,0,32,109
+vruntime_eligible,scan,vruntime_eligible,185,686,4,2,16,0,0,32,109

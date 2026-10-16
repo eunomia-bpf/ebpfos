@@ -1,0 +1,7 @@
+function,role,instruction
+cputime_adjust,left,"$r7 = SLL_ri killed $r7, 32, debug-location !478"
+cputime_adjust,independent,"$r2 = SLL_ri killed $r2, 32, debug-location !477"
+cputime_adjust,right,"$r7 = SRL_ri killed $r7, 32, debug-location !478"
+math,left,"$r2 = SLL_ri killed $r2, 32, debug-location !152"
+math,independent,"$r3 = SLL_ri killed $r3, 32, debug-location !151"
+math,right,"$r2 = SRL_ri killed $r2, 32, debug-location !152"

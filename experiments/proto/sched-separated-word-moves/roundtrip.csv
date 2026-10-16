@@ -1,0 +1,6 @@
+function,normal_equals_unmodified_restart,rt_object_equals_base,normal_equals_unmodified_allocated_restart,only_bijective_8byte_spill_offset_permutation,permuted_slots
+cputime_adjust,True,True,,,
+vruntime_eligible,True,True,,,
+cputime_adjust,,,False,True,9
+vruntime_eligible,,,True,True,0
+math,,,False,True,4

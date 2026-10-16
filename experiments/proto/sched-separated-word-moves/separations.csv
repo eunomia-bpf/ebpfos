@@ -1,0 +1,12 @@
+function,llvm_physical_register_id,crossed_instructions
+cputime_adjust,3,0
+cputime_adjust,1,0
+cputime_adjust,1,0
+cputime_adjust,8,1
+cputime_adjust,5,0
+vruntime_eligible,9,0
+vruntime_eligible,6,0
+vruntime_eligible,1,0
+vruntime_eligible,10,0
+math,3,1
+math,7,0

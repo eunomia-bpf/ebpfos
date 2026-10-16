@@ -1,0 +1,4 @@
+arm,result,slots,verified,jit_bytes,btf_id
+allocated,0,205,435,866,13
+adjacent,0,204,433,860,13
+scan,0,203,432,854,13

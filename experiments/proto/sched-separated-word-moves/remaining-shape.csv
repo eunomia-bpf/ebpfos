@@ -1,0 +1,2 @@
+function,register,left_block,right_block,join_predecessors,rule_scope
+cputime_adjust,r7,bb.20,bb.36,4,one machine block only; cross-CFG reaching definition and non-interference not proved here

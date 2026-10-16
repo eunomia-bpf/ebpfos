@@ -1,0 +1,4 @@
+function,form,machine_cycle_count,cyclic_instructions,two_divide_return_min,two_divide_return_max,scope
+cputime_adjust,allocated,1,27,166,270,"syntactic path counts excluding retained fallback cycles, includes both sides of uncorrelated conditions; native callee bodies excluded; not timing"
+cputime_adjust,adjacent,1,27,163,266,"syntactic path counts excluding retained fallback cycles, includes both sides of uncorrelated conditions; native callee bodies excluded; not timing"
+cputime_adjust,scan,1,27,162,266,"syntactic path counts excluding retained fallback cycles, includes both sides of uncorrelated conditions; native callee bodies excluded; not timing"

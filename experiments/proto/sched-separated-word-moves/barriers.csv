@@ -1,0 +1,5 @@
+function,opcode,reads_projected_alias,unmodeled_side_effects
+cputime_adjust,DBG_VALUE,0,0
+vruntime_eligible,DBG_VALUE,0,0
+vruntime_eligible,DBG_VALUE,0,0
+vruntime_eligible,DBG_VALUE,0,0

@@ -1,0 +1,5 @@
+path,function,loads,stores,volatile_loads,atomics,inline_assembly,native_calls,helper_calls,loops
+/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/units/4527/component/component-final.bc,cputime_adjust,6,4,0,0,2,2,0,1
+/workspaces/repository/results/proto-sched-separated-word-moves-20261016-01/work/cputime_adjust-composed.bc,cputime_adjust,6,4,0,0,2,2,0,1
+/workspaces/repository/.build/rt-whole-scheduler-20261016-01/ondemand/units/4441/component/component-final.bc,vruntime_eligible,9,0,0,0,1,0,0,0
+/workspaces/repository/results/proto-sched-separated-word-moves-20261016-01/work/vruntime_eligible-composed.bc,vruntime_eligible,9,0,0,0,1,0,0,0

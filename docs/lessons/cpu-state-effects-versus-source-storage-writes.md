@@ -73,3 +73,17 @@ is supplied. WK alone measures the next full run.
 ## Unannotated local branches, 2026-10-14
 
 The [SC group check/CSV](../../experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md) finds a false writer in `delay_loop`: the complete-object checker demanded a Linux annotation record or asm-goto exit before considering ordinary local branches. The generic rule now checks their decoded instructions, relocations and destinations too, retaining stack/layout and actual-write refusals. All 1,736 requested writer bodies are available; 10,335 assembly calls yield one new no-memory summary and no lost summaries. Operands and ordering attributes stay identical. The MC suite passes; other source writers keep target sets open, so no admission or differential execution is claimed. Raw: `results/sc-local-control-effects-20261014/evidence.tar.gz`.
+
+## A backend move descriptor remained a motion barrier, 2026-10-16
+
+The [scheduler separated-word prototype](../../experiments/proto/sched-separated-word-moves/analysis.md)
+finds a related distinction in LLVM 18's BPF machine descriptions, rather than
+x86 MC storage analysis. A control expected a noninterfering `MOV_rr` to be
+crossed; its target descriptor has unmodeled side effects, so the new pass
+correctly refuses it. The expectation is corrected and that barrier remains.
+A separate generic COPY and explicitly described independent instructions
+supply the positive controls. All 34 paired machine checks pass, including
+partial-register reads/writes, calls and assembly barriers. No blanket
+memory-free classification, source-storage permission or verifier relaxation
+follows from a move-looking mnemonic. Raw:
+`results/proto-sched-separated-word-moves-20261016-01/`.

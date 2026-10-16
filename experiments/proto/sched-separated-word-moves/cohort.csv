@@ -1,0 +1,3 @@
+table,module,function,compiled,own_body_admitted,closure_complete,own_body_verdict,cause,instruction,load_instruction,failed_subprogram,observed_load_class,mechanism,owner,remaining_obligation
+wk-sched-compiler-refresh-20261016T032528Z,kernel/sched,cputime_adjust,True,True,False,admitted,admitted,,,,,,,
+wk-sched-compiler-refresh-20261016T032528Z,kernel/sched,vruntime_eligible,True,True,False,admitted,admitted,,,,,,,

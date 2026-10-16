@@ -1,0 +1,7 @@
+form,result,writer_rows,functions,slots,verified,jit_bytes,function,arm
+cputime_adjust-allocated,0,2,2,274,9026,1255,cputime_adjust,allocated
+cputime_adjust-adjacent,0,2,2,270,9021,1231,cputime_adjust,adjacent
+cputime_adjust-scan,0,2,2,269,9020,1226,cputime_adjust,scan
+vruntime_eligible-allocated,0,0,2,94,114,760,vruntime_eligible,allocated
+vruntime_eligible-adjacent,0,0,2,90,110,739,vruntime_eligible,adjacent
+vruntime_eligible-scan,0,0,2,90,110,739,vruntime_eligible,scan
