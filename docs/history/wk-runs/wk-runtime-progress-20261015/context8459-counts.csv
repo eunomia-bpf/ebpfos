@@ -1,0 +1,12 @@
+metric,value
+linked_all,338
+linked_scheduler,239
+linked_BusyBox,129
+linked_VFS_core,13
+new_links,16
+new_scheduler_links,0
+prior_objects_and_authority_byte_identical,322
+control_cases,14
+entry_byte_checks,6998
+new_timing_samples,0
+new_WK_KVM_calls,0

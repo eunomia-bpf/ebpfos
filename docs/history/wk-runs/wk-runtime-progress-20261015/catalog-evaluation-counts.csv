@@ -1,0 +1,12 @@
+metric,value
+KVM_boots,8
+installed_cohort,282
+observed_entries,93
+observed_scheduler,61
+observed_canonical_BusyBox,60
+observed_VFS_core,5
+matching_fixed_jobs,256
+retained_span_samples,7808
+functions_with_per_call_spans,2
+new_WK_KVM_calls,0
+new_timing_samples,0

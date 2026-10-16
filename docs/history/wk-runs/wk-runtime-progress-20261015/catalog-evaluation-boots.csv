@@ -1,0 +1,9 @@
+group,arm,image_sha256,installed,controller_errors,jobs,entry_checks
+coverage,compiled-counted,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,282,0,32,564
+coverage,native-counted,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,0,0,32,0
+observed,compiled-observed,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,282,0,32,564
+observed,native-observed,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,0,0,32,0
+ordinary/repeat-00,compiled-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,282,0,32,564
+ordinary/repeat-00,native-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,0,0,32,0
+ordinary/repeat-01,compiled-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,282,0,32,564
+ordinary/repeat-01,native-plain,1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,0,0,32,0
