@@ -73,5 +73,7 @@ The274-function `current-functions.json.gz` handoff uses stable artifact triples
 the new one is under `artifacts/set_cpus_allowed_common/`. Three archives retain
 the frozen compiler/binaries, source inputs/intermediates and orchestration.
 [Archives](archives.csv). The producer image and prior artifacts remain at their
-cited stable paths. The owned build tree will be removed after this verified
-step is pushed.
+cited stable paths. After feature commit `344981c98` was pushed, all three archives passed
+readback and the owned build tree was removed. All822 artifact paths remain
+for274 functions; zero SCH build trees remain. [Retirement](retirement.csv).
+Borrowed artifacts remain in place; no reclaimed-byte claim is made.
