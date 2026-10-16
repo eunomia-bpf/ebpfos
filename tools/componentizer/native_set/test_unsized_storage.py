@@ -31,6 +31,7 @@ int main(void){return read_char()+read_word()+read_narrow()+read_signed()+read_e
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ['before','after','globals','out']:p.add_argument('--'+n,type=Path,required=True)
+ p.add_argument('--baseline-matches',action='store_true',help='the baseline already supports unsized allocation extents')
  a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);commands=[];rows=[]
  def run(label,cmd):
   cmd=list(map(str,cmd));q=subprocess.run(cmd,capture_output=True);commands.append(dict(label=label,argv=cmd,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');(a.out/(label+'.log.gz')).write_bytes(gzip.compress(q.stdout+q.stderr));q.check_returncode();return q
@@ -43,7 +44,7 @@ def main():
   if mode=='source-prefix':s=s.replace('unsigned long count;','long count;')
   (d/'source.c').write_text(s);run(mode+'-native',['clang-18','-O0',*(['-g','-gdwarf-5']if mode!='no-debug'else[]),'-no-pie',d/'source.c','-o',d/'native']);run(mode+'-source',['clang-18','-O0','-g','-target','bpf','-emit-llvm','-c',d/'source.c','-o',d/'source.bc']);run(mode+'-types',[gen,d/'native',mode,d/'old.btf'])
   for arm,encoder in [('before',a.before),('after',a.after)]:
-   q=run(mode+'-'+arm,[encoder,d/'native',d/'old.btf',d/(arm+'.btf'),'--retained-storage']);added={x.split(b'\t')[0].decode()for x in q.stdout.splitlines()};expected=set(allcells) if arm=='after'else set()
+   q=run(mode+'-'+arm,[encoder,d/'native',d/'old.btf',d/(arm+'.btf'),'--retained-storage']);added={x.split(b'\t')[0].decode()for x in q.stdout.splitlines()};expected=set(allcells) if arm=='after'or a.baseline_matches else set()
    if mode in ['fixed-tail','source-prefix','no-debug']:expected=set()
    if mode in ['element-sign','array-contract']:expected-= {'char_cell','nested_cell','zero_cell'}
    if mode in ['record-size','offset','contract','alias','global','init-data']:expected-= {'char_cell'}

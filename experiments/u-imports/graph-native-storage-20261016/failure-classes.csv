@@ -1,0 +1,13 @@
+arm,cause,count
+after,missing or ambiguous image VAR,64
+after,no binding row,13
+after,physical layout mismatch,2
+after,source layout mismatch,2
+after,uncomposed variable contract,5
+after,unproved runtime capture,25
+before,missing or ambiguous image VAR,64
+before,no binding row,13
+before,physical layout mismatch,2
+before,source layout mismatch,2
+before,uncomposed variable contract,5
+before,unproved runtime capture,25

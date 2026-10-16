@@ -16,6 +16,9 @@ class DirectStorageTypes {
   BTF &image;
   std::map<std::tuple<uintptr_t,unsigned,bool,bool>,bool> matched;
   std::vector<std::pair<Dwarf_Die,unsigned>> records;
+  struct Comparison { Dwarf_Die die; unsigned id; bool anchored,pointerTarget; };
+  std::vector<Comparison> pending;
+  bool checking=false;
   static bool number(Dwarf_Die die,unsigned attr,Dwarf_Word &value) {
     Dwarf_Attribute record;
     return dwarf_attr(&die,attr,&record) && !dwarf_formudata(&record,&value);
@@ -78,16 +81,16 @@ class DirectStorageTypes {
     return index==btf_vlen(type);
   }
   bool array(Dwarf_Die element,const std::vector<uint64_t> &dimensions,
-      unsigned dimension,unsigned id,unsigned depth,bool anchored) {
-    if(depth>64)return false;
-    if(dimension==dimensions.size())return matches(element,id,depth+1,anchored);
-    auto *type=image.type(id);
-    return type && btf_is_array(type) && !image.storageDeclTags.count(id) &&
-        dimensions[dimension]==btf_array(type)->nelems &&
-        array(element,dimensions,dimension+1,btf_array(type)->type,depth+1,anchored);
+      unsigned id,bool anchored) {
+    for(uint64_t count:dimensions) {
+      auto *type=image.type(id);
+      if(!type || !btf_is_array(type) || image.storageDeclTags.count(id) ||
+          count!=btf_array(type)->nelems)return false;
+      id=btf_array(type)->type;
+    }
+    return matches(element,id,anchored);
   }
-  bool compare(Dwarf_Die die,unsigned id,unsigned depth,bool anchored,bool pointerTarget) {
-    if(depth>64)return false;
+  bool compare(Dwarf_Die die,unsigned id,bool anchored,bool pointerTarget) {
     auto *type=image.type(id);
     if(!type || image.storageDeclTags.count(id))return false;
     unsigned tag=dwarf_tag(&die),kind=btf_kind(type);
@@ -123,7 +126,7 @@ class DirectStorageTypes {
            (!number(die,DW_AT_calling_convention,convention) || convention!=DW_CC_normal)))return false;
       auto result=referenced(die);
       if(dwarf_attr(&die,DW_AT_type,&attr) && !result)return false;
-      if(result ? !matches(*result,type->type,depth+1,anchored) : bool(type->type))return false;
+      if(result ? !matches(*result,type->type,anchored) : bool(type->type))return false;
       unsigned index=0;bool variadic=false;Dwarf_Die parameter;
       if(!dwarf_child(&die,&parameter))do {
         if(variadic || dwarf_haschildren(&parameter) || index>=btf_vlen(type))return false;
@@ -134,7 +137,7 @@ class DirectStorageTypes {
         }
         auto argument=referenced(parameter);
         if(dwarf_tag(&parameter)!=DW_TAG_formal_parameter || !argument || !native.type ||
-            !matches(*argument,native.type,depth+1,anchored))return false;
+            !matches(*argument,native.type,anchored))return false;
       } while(!dwarf_siblingof(&parameter,&parameter));
       return index==btf_vlen(type);
     }
@@ -172,7 +175,7 @@ class DirectStorageTypes {
       }
       auto child=referenced(die);Dwarf_Attribute declared;
       if(dwarf_attr(&die,DW_AT_type,&declared) && !child)return false;
-      return child ? matches(*child,target,depth+1,anchored,tag==DW_TAG_pointer_type || pointerTarget) : tag==DW_TAG_pointer_type && !target;
+      return child ? matches(*child,target,anchored,tag==DW_TAG_pointer_type || pointerTarget) : tag==DW_TAG_pointer_type && !target;
     }
     if(tag==DW_TAG_array_type) {
       if(!btf_is_array(type))return false;
@@ -204,7 +207,7 @@ class DirectStorageTypes {
               (!number(die,DW_AT_byte_size,extent) || extent)))))return false;
         dimensions.push_back(count);
       } while(!dwarf_siblingof(&child,&child));
-      return array(*element,dimensions,0,id,depth+1,anchored);
+      return array(*element,dimensions,id,anchored);
     }
     if(tag!=DW_TAG_structure_type && tag!=DW_TAG_union_type)return false;
     if(kind!=(tag==DW_TAG_structure_type?BTF_KIND_STRUCT:BTF_KIND_UNION) ||
@@ -261,18 +264,29 @@ class DirectStorageTypes {
         if(offset>UINT64_MAX/8 || offset*8!=btf_member_bit_offset(type,index))return false;
       }
       auto child=referenced(member);
-      if(!child || !matches(*child,native.type,depth+1,true))return false;
+      if(!child || !matches(*child,native.type,true))return false;
       ++index;
     } while(!dwarf_siblingof(&member,&member));
     if(index!=btf_vlen(type))return false;
     records.push_back({die,id});return true;
   }
-  bool matches(Dwarf_Die die,unsigned id,unsigned depth,bool anchored=false,bool pointerTarget=false) {
+  bool matches(Dwarf_Die die,unsigned id,bool anchored=false,bool pointerTarget=false) {
     auto key=std::make_tuple(reinterpret_cast<uintptr_t>(die.addr),id,anchored,pointerTarget);
     if(auto old=matched.find(key);old!=matched.end())return old->second;
-    // Native recursive C records close at the same DIE/type pair. Every
-    // enclosing kind, field, qualifier and contract still has to match.
-    matched[key]=true;bool result=compare(die,id,depth,anchored,pointerTarget);matched[key]=result;return result;
+    // Recursive edges close at the same type pair and comparison mode.
+    // Every reachable local comparison must pass before the root succeeds;
+    // graph depth neither establishes nor prevents a complete comparison.
+    matched[key]=true;pending.push_back({die,id,anchored,pointerTarget});
+    if(checking)return true;
+    checking=true;
+    while(!pending.empty()) {
+      auto next=pending.back();pending.pop_back();
+      if(!compare(next.die,next.id,next.anchored,next.pointerTarget)) {
+        pending.clear();matched.clear();records.clear();checking=false;
+        return false;
+      }
+    }
+    checking=false;return true;
   }
 public:
   explicit DirectStorageTypes(BTF &types):image(types) {}
@@ -300,7 +314,7 @@ public:
     for(unsigned id:candidates) {
       // Coinductive assumptions belong to one complete root comparison.
       // A failed root must never leave a successful dependent cycle cached.
-      matched.clear();records.clear();if(!matches(die,id,0))continue;
+      matched.clear();records.clear();if(!matches(die,id))continue;
       bool unique=true;
       if(kind!=BTF_KIND_STRUCT && kind!=BTF_KIND_UNION) {
         auto reached=records;
@@ -311,7 +325,7 @@ public:
           for(unsigned other:image.find(btf_kind(image.type(native)),image.name(native))) {
             if(other==native)continue;
             matched.clear();records.clear();
-            if(matches(record,other,0)){unique=false;break;}
+            if(matches(record,other)){unique=false;break;}
           }
           if(!unique)break;
         }
