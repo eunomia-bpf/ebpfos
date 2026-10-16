@@ -10,9 +10,12 @@ import tempfile
 from retention import RawDirectory
 
 
-def join(inventory, calls):
+def join(inventory, calls, native_calls=None):
+    native_calls = native_calls or {}
     return [dict(row, callees=','.join(sorted(
-        set(filter(None, row['callees'].split(','))) | calls.get(int(row['id']), set()))))
+        set(filter(None, row['callees'].split(','))) | calls.get(int(row['id']), set()))),
+        native_callees=','.join(sorted(set(filter(None, row.get('native_callees', '').split(','))) |
+            (native_calls.get(int(row['id']), set()) & calls.get(int(row['id']), set())))))
         for row in inventory]
 
 
@@ -76,13 +79,14 @@ def retain(runner, build, run, inventory, rows):
             {'calls': table}, timeout=600)
         if rc:
             raise RuntimeError('compiled call dependencies: '+diagnostic[-2000:])
-        calls = {}
+        calls, native_calls = {}, {}
         with table.open() as stream:
             for row in csv.DictReader(stream, delimiter='\t'):
                 index = int(row['id'])
                 if index in calls or index not in expected:
                     raise RuntimeError(f'unexpected compiled call row {index}')
                 calls[index] = set(filter(None, row['callees'].split(',')))
+                native_calls[index] = set(filter(None, row.get('native_callees', '').split(',')))
         if set(calls) != expected:
             raise RuntimeError('incomplete compiled call dependencies')
         # Publish only a complete successful table; resume reads the same graph.
@@ -91,7 +95,7 @@ def retain(runner, build, run, inventory, rows):
             source.write_bytes((run/'functions.tsv.gz').read_bytes())
         with gzip.open(source, 'rt') as stream:
             original = list(csv.DictReader(stream, delimiter='\t'))
-        joined = join(original, calls)
+        joined = join(original, calls, native_calls)
         refusals = refuse_missing_calls(joined, rows, calls,
             lambda index: gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
             if (run/'objects'/f'{index}.o.gz').is_file()

@@ -1,0 +1,12 @@
+metric,value
+scoped_emitted_functions,6
+stock_native_edges_retained,18
+compiled_iterator_members_removed_per_caller,3
+prior_admitted_in_scope,0
+new_admissions_proven,0
+source_calls_lost,0
+BPF_objects_changed,0
+host_controls,16
+compiler_rounds_launched,0
+module_or_whole_batches_launched,0
+KVM_runs,0

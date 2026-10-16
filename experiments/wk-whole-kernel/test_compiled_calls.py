@@ -94,7 +94,8 @@ class EmittedObjects(unittest.TestCase):
         cls.build = cls.root/'build'; cls.build.mkdir()
         source = Path(__file__).resolve().parents[2]/'tools/componentizer/whole_kernel/compiled_calls.cpp'
         subprocess.run(['g++', '-std=c++17', '-O2', str(source), '-o',
-                        str(cls.build/'compiled-calls'), '-lelf', '-lz'], check=True)
+                        str(cls.build/'compiled-calls'), '-I'+str(source.parents[3]/'kernel/tools/lib'),
+                        '-l:libbpf.so.1', '-lelf', '-lz'], check=True)
         fixture = cls.root/'call.c'
         fixture.write_text('extern int missing(int); int caller(int x) { return missing(x); }\n')
         cls.obj = cls.root/'call.o'
@@ -104,6 +105,33 @@ class EmittedObjects(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_actual_kfunc_edge_keeps_ordinary_same_name_source_body(self):
+        from native_dependencies import available_compiled_members
+        with tempfile.TemporaryDirectory(dir=self.root) as folder:
+            work = Path(folder)
+            source = work/'ksym.c'
+            source.write_text('extern int missing(int) __attribute__((section(".ksyms")));\n'
+                              'extern int unused(int) __attribute__((section(".ksyms")));\n'
+                              'int caller(int x) { return missing(x); }\n')
+            obj = work/'ksym.o'
+            subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+            manifest=work/'objects.tsv';table=work/'calls.tsv'
+            manifest.write_text('0\tksym.o\n')
+            subprocess.run([self.build/'compiled-calls',manifest,table],check=True)
+            with table.open() as stream:
+                records=list(csv.DictReader(stream,delimiter='\t'))
+            self.assertEqual(records,[dict(id='0',callees='missing',native_callees='missing')])
+            inventory=[dict(id='0',function='caller',callees='missing,unused',native_callees='',indirect='0'),
+                       dict(id='1',function='ordinary',callees='missing',native_callees='',indirect='0'),
+                       dict(id='2',function='missing',callees='',native_callees='',indirect='0')]
+            joined=join(inventory,{0:{'missing'},1:{'missing'}},{0:{'missing','unused'}})
+            graph={r['function']:r for r in joined}
+            rows={int(r['id']):dict(compiled=True) for r in joined}
+            self.assertEqual(graph['caller']['native_callees'],'missing')
+            self.assertEqual(available_compiled_members('caller',graph,rows),{'caller'})
+            self.assertEqual(available_compiled_members('ordinary',graph,rows),{'ordinary','missing'})
+            self.assertEqual(join(inventory,{0:{'missing'}})[0]['native_callees'],'')
 
     def test_real_elf_relocation_and_retained_refusal(self):
         with tempfile.TemporaryDirectory(dir=self.root) as folder:
@@ -121,7 +149,7 @@ class EmittedObjects(unittest.TestCase):
             actual = retain(Runner(), self.build, run, self.inventory, self.rows)
             with gzip.open(run/'compiled-calls.tsv.gz', 'rt') as stream:
                 self.assertEqual(list(csv.DictReader(stream, delimiter='\t')),
-                                 [dict(id='0', callees='missing')])
+                                 [dict(id='0', callees='missing', native_callees='')])
             self.assertEqual(actual, join(self.inventory, {0: {'missing'}}))
             data = json.loads(gzip.decompress((run/'load-dependency-refusals.json.gz').read_bytes()))
             self.assertEqual(data['functions'], 1)

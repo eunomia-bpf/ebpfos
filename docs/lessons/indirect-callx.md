@@ -896,3 +896,25 @@ namespace trap above: include the scalar specialization header before the source
 pass, whose anonymous component_link namespace would otherwise make lookup
 ambiguous. Its initial receipt was overwritten by retry; the raw explicitly
 labels the preserved refusal as a reproduction rather than the original failure.
+
+
+### Late native edges retain their caller-specific role, 2026-10-16
+
+The [complete6-function numeric-iterator group/CSVs](../../experiments/sc-static-calls/LATE-NATIVE-EDGES-20261016.md)
+finds emitted call relocations losing their existing `.ksyms` FUNC_EXTERN
+classification. Dependency selection then imports three compiled stock iterator
+bodies into each caller; xattr_resolve_name stops at their source-type mismatch.
+Read the actual object BTF and intersect native function records with actual
+calls. Data symbols, uncalled declarations and ordinary same-name source calls
+remain separate; source exception entries still belong to closure accounting.
+Use actual ELF undefined symbols for compiled-member selection,as WK does,
+rather than treating every exception-entry obligation as a direct call. All6
+objects/call sets stay exact and16 host controls pass;KVM/WK remains pending.
+The source-type checker needs no waiver: an array-bound metadata difference was
+exposed by selecting the wrong kind of provider. The provisional producer
+rewrite was withdrawn. Host build receipts also record missing bpf include
+paths and the mistaken btf_func_linkage accessor: in this header it is an enum;
+the FUNC linkage lives in btf_vlen. Frozen kernel/tools/lib supplies the headers.
+WK retired the completed borrowed objects after the read and before evidence
+extraction. Exact origin/input-hash cache records recover all6; both reader
+tables reproduce byte-for-byte. Retain consumed small inputs through publication.

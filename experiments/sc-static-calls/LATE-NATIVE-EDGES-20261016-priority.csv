@@ -1,0 +1,7 @@
+function,saved_CORE_reach,saved_image_reach,measured_admission_gain
+xattr_resolve_name,0,134,0
+strcasecmp,0,65,0
+iov_iter_iovec_advance,0,29,0
+iov_iter_bvec_advance,0,29,0
+iov_iter_folioq_advance,0,29,0
+adjust_dual,0,8,0

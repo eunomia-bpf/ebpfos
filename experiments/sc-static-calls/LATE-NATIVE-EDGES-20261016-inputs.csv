@@ -1,0 +1,13 @@
+path,sha256,bytes,canonical_copied
+results/wk-busybox-open-scope-20261016T025403Z/identity.json.gz,52f212363b376b6dbeec0c3003afc5bfd6430af4f4e76e89fc5f5ef94977069c,3236,0
+results/wk-busybox-open-scope-20261016T025403Z/source-functions.tsv.gz,1cf426b775891000a1fc0a5c7e49b4f4092f036ef9bca1934c08152a78e7e634,848333,0
+results/wk-busybox-open-scope-20261016T025403Z/functions.tsv.gz,e57dca12e5290c0bfeb9ca48f0f3a320f02d0c6218ec6a9b5ee31264e9080af8,924646,0
+results/wk-busybox-open-scope-20261016T025403Z/compiled-calls.tsv.gz,383bc71c21e7765c529ec96d309ecbb7e850d2a64bdb446b7c2721fc57a97f89,14239,0
+results/wk-busybox-open-scope-20261016T025403Z/per-function.jsonl.gz,1eb89d9e767502dd877c209a5b5fccf571220e248ef0a8b169bb0be8270c061f,14869179,0
+results/wk-busybox-open-scope-20261016T025403Z/link/13789/compiled-dependencies.gz,72904d1fd06f9399014e244cb7f981cd2d47bdc18fef3b014057b820d2d4d8d6,277,0
+results/sc-late-native-edges-20261016/borrowed-producer-objects/13789.o.gz,a793b2ce0b66148e69bf5686230f5b7051843d30a0df0a9ac9429cfc966882ca,113079,0
+results/sc-late-native-edges-20261016/borrowed-producer-objects/15177.o.gz,800ede404b1f2c0c6e5ceb9e13b77b1648bd0b5afa1c9d8d10c87f1bdc4ab0fd,41426,0
+results/sc-late-native-edges-20261016/borrowed-producer-objects/15178.o.gz,5e58f96c61a80c7b2813f8229720d81d5b2b9fde7d6f4baeb63d0b3eb456152e,41319,0
+results/sc-late-native-edges-20261016/borrowed-producer-objects/15179.o.gz,b5b1a92aee0b5e68a3a4ed142a8f021b05e5398ed7c9780ef5b8f1d50044fb2c,41884,0
+results/sc-late-native-edges-20261016/borrowed-producer-objects/19338.o.gz,42650af2a5bf69528c8f30d5aa8f82f65f7473885aeb6223aebcb0f72be35495,4700,0
+results/sc-late-native-edges-20261016/borrowed-producer-objects/20724.o.gz,1d8b9b00526dad844c5447e19b22a176eed0f0049edf42b18462330fb6d2800a,4309,0

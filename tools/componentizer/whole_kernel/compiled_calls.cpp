@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Retain direct-call and hardware-event dependencies introduced by compilation.
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
 #include <elf.h>
 #include <gelf.h>
 #include <libelf.h>
@@ -13,7 +15,9 @@
 #include <string>
 #include <vector>
 
-static std::set<std::string> calls(const std::string &path) {
+struct Calls { std::set<std::string> all,native; };
+
+static Calls calls(const std::string &path) {
   // gzopen also reads uncompressed files; canonical inputs are never copied.
   gzFile input=gzopen(path.c_str(),"rb");
   if(!input)throw std::runtime_error("cannot open object: "+path);
@@ -27,7 +31,8 @@ static std::set<std::string> calls(const std::string &path) {
   GElf_Ehdr header;
   if(!gelf_getehdr(elf,&header) || header.e_machine!=EM_BPF || header.e_type!=ET_REL)
     throw std::runtime_error("expected relocatable BPF object: "+path);
-  std::set<std::string> targets;
+  Calls result;auto &targets=result.all;
+  std::set<std::string> kfuncs;
   size_t names;
   if(elf_getshdrstrndx(elf,&names))throw std::runtime_error("invalid section names");
   Elf_Scn *section=nullptr;
@@ -57,6 +62,29 @@ static std::set<std::string> calls(const std::string &path) {
         record=limit+1;
       }
       if(!named)throw std::runtime_error("empty exception entries");
+    }
+    if(sectionName && !std::strcmp(sectionName,".BTF")) {
+      auto *data=elf_getdata(section,nullptr);
+      if(!data || !data->d_buf || data->d_size>UINT32_MAX)
+        throw std::runtime_error("invalid object BTF section");
+      auto *types=btf__new(data->d_buf,data->d_size);
+      if(!types || libbpf_get_error(types))throw std::runtime_error("invalid object BTF");
+      struct Free {btf *value;~Free(){btf__free(value);}} free{types};
+      for(unsigned id=1;id<btf__type_cnt(types);++id) {
+        auto *type=btf__type_by_id(types,id);
+        if(!btf_is_datasec(type) || std::strcmp(btf__name_by_offset(types,type->name_off),".ksyms"))continue;
+        // The compiler's existing .ksyms FUNC records describe kfunc imports.
+        // Data symbols and unused declarations are not callable graph edges.
+        auto *entries=btf_var_secinfos(type);
+        for(unsigned i=0;i<btf_vlen(type);++i) {
+          auto *function=btf__type_by_id(types,entries[i].type);
+          if(!function || !btf_is_func(function) || btf_vlen(function)!=BTF_FUNC_EXTERN)continue;
+          auto *name=btf__name_by_offset(types,function->name_off);
+          if(!name || !*name || std::strpbrk(name,"\t\r\n,"))
+            throw std::runtime_error("invalid native call symbol name");
+          kfuncs.insert(name);
+        }
+      }
     }
     if(relocation.sh_type!=SHT_REL && relocation.sh_type!=SHT_RELA)continue;
     auto *codeSection=elf_getscn(elf,relocation.sh_info);
@@ -95,7 +123,8 @@ static std::set<std::string> calls(const std::string &path) {
       targets.insert(name);
     }
   }
-  return targets;
+  for(auto &target:targets)if(kfuncs.count(target))result.native.insert(target);
+  return result;
 }
 
 int main(int argc,char **argv) {
@@ -104,7 +133,7 @@ int main(int argc,char **argv) {
     if(elf_version(EV_CURRENT)==EV_NONE)throw std::runtime_error("libelf initialization failed");
     std::ifstream input(argv[1]);std::ofstream output(argv[2]);
     if(!input || !output)throw std::runtime_error("cannot open call tables");
-    output<<"id\tcallees\n";
+    output<<"id\tcallees\tnative_callees\n";
     std::string line;
     while(std::getline(input,line)) {
       auto at=line.find('\t');
@@ -114,7 +143,8 @@ int main(int argc,char **argv) {
       std::filesystem::path path=line.substr(at+1);
       if(path.is_relative())path=std::filesystem::path(argv[1]).parent_path()/path;
       auto targets=calls(path.string());output<<id<<'\t';
-      bool first=true;for(auto &target:targets){if(!first)output<<',';output<<target;first=false;}
+      bool first=true;for(auto &target:targets.all){if(!first)output<<',';output<<target;first=false;}
+      output<<'\t';first=true;for(auto &target:targets.native){if(!first)output<<',';output<<target;first=false;}
       output<<'\n';
     }
     if(!input.eof() || !output)throw std::runtime_error("call table I/O failed");

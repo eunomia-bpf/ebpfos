@@ -1,0 +1,7 @@
+check,result,rc,seconds,scope
+before-build,pass,0,0.944983,host only
+after-build,pass,0,0.994657,host only
+native-call-controls,pass,0,1.176234,host only
+before-scoped-objects,pass,0,0.007514,host only
+after-scoped-objects,pass,0,0.007265,host only
+same emitted call sets;exact ordinary/native dependency selection,pass,0,,all6 callers;no rewritten object
