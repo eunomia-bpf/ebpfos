@@ -1,0 +1,3 @@
+form,timed_calls,source,scope
+memory-use NULL checks,0,this experiment,admission and ELF size; no new source execution or timing
+check fixtures,,prior-check-costs.csv,prior isolated medians; cannot add them into full-body cost

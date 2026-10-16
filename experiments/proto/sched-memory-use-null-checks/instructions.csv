@@ -1,0 +1,152 @@
+arm,function,slot,bytes,instruction,scope
+before,set_cpus_allowed_common,0,5502020000000000,if r2 != 0x0 goto +0x2 <LBB0_2>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,1,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,2,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,3,6123100000000000,r3 = *(u32 *)(r2 + 0x10),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,4,5403000006000000,w3 &= 0x6,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,5,1603060000000000,if w3 == 0x0 goto +0x6 <LBB0_6>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,6,5501020000000000,if r1 != 0x0 goto +0x2 <LBB0_5>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,7,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,8,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,9,7922000000000000,r2 = *(u64 *)(r2 + 0x0),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,10,7b21180300000000,*(u64 *)(r1 + 0x318) = r2,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,11,05002c0000000000,goto +0x2c <LBB0_14>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,12,5501020000000000,if r1 != 0x0 goto +0x2 <LBB0_8>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,13,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,14,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,15,7923000000000000,r3 = *(u64 *)(r2 + 0x0),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,16,5503020000000000,if r3 != 0x0 goto +0x2 <LBB0_10>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,17,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,18,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,19,7933000000000000,r3 = *(u64 *)(r3 + 0x0),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,20,7b31280300000000,*(u64 *)(r1 + 0x328) = r3,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,21,7923000000000000,r3 = *(u64 *)(r2 + 0x0),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,22,5503020000000000,if r3 != 0x0 goto +0x2 <LBB0_12>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,23,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,24,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,25,7933000000000000,r3 = *(u64 *)(r3 + 0x0),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,26,bf34000000000000,r4 = r3,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,27,57040000ff000000,r4 &= 0xff,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,28,7703000001000000,r3 >>= 0x1,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,29,5703000055000000,r3 &= 0x55,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,30,1f34000000000000,r4 -= r3,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,31,18050000333333330000000033333333,r5 = 0x3333333333333333 ll,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,33,bf43000000000000,r3 = r4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,34,5f53000000000000,r3 &= r5,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,35,7704000002000000,r4 >>= 0x2,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,36,5f54000000000000,r4 &= r5,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,37,0f43000000000000,r3 += r4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,38,bf34000000000000,r4 = r3,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,39,7704000004000000,r4 >>= 0x4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,40,0f43000000000000,r3 += r4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,41,180400000f0f0f0f000000000f0f0f0f,r4 = 0xf0f0f0f0f0f0f0f ll,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,43,5f43000000000000,r3 &= r4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,44,18040000010101010000000001010101,r4 = 0x101010101010101 ll,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,46,2f43000000000000,r3 *= r4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,47,7703000038000000,r3 >>= 0x38,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,48,6331100300000000,*(u32 *)(r1 + 0x310) = r3,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,49,6123100000000000,r3 = *(u32 *)(r2 + 0x10),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,50,5403000008000000,w3 &= 0x8,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,51,1603040000000000,if w3 == 0x0 goto +0x4 <LBB0_14>,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,52,7913200300000000,r3 = *(u64 *)(r1 + 0x320),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,53,7924080000000000,r4 = *(u64 *)(r2 + 0x8),ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,54,7b41200300000000,*(u64 *)(r1 + 0x320) = r4,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,55,7b32080000000000,*(u64 *)(r2 + 0x8) = r3,ELF BPF before verification; no JIT claim
+before,set_cpus_allowed_common,56,9500000000000000,exit,ELF BPF before verification; no JIT claim
+before,sched_put_rd,0,bf16000000000000,r6 = r1,ELF BPF before verification; no JIT claim
+before,sched_put_rd,1,b702000000000000,r2 = 0x0,ELF BPF before verification; no JIT claim
+before,sched_put_rd,2,b703000000000000,r3 = 0x0,ELF BPF before verification; no JIT claim
+before,sched_put_rd,3,b735f04f09000000,<unknown>,ELF BPF before verification; no JIT claim
+before,sched_put_rd,4,85400000ff940000,call 0x94ff,ELF BPF before verification; no JIT claim
+before,sched_put_rd,5,56000b0001000000,if w0 != 0x1 goto +0xb <LBB0_6>,ELF BPF before verification; no JIT claim
+before,sched_put_rd,6,5506020000000000,if r6 != 0x0 goto +0x2 <LBB0_3>,ELF BPF before verification; no JIT claim
+before,sched_put_rd,7,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,sched_put_rd,8,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,sched_put_rd,9,85100000ffffffff,call -0x1,ELF BPF before verification; no JIT claim
+before,sched_put_rd,10,5500020000000000,if r0 != 0x0 goto +0x2 <LBB0_5>,ELF BPF before verification; no JIT claim
+before,sched_put_rd,11,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+before,sched_put_rd,12,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+before,sched_put_rd,13,0706000008000000,r6 += 0x8,ELF BPF before verification; no JIT claim
+before,sched_put_rd,14,bf61000000000000,r1 = r6,ELF BPF before verification; no JIT claim
+before,sched_put_rd,15,bf02000000000000,r2 = r0,ELF BPF before verification; no JIT claim
+before,sched_put_rd,16,85100000ffffffff,call -0x1,ELF BPF before verification; no JIT claim
+before,sched_put_rd,17,9500000000000000,exit,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,0,5502020000000000,if r2 != 0x0 goto +0x2 <LBB0_2>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,1,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,2,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,3,6123100000000000,r3 = *(u32 *)(r2 + 0x10),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,4,5403000006000000,w3 &= 0x6,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,5,1603090000000000,if w3 == 0x0 goto +0x9 <LBB0_8>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,6,5501020000000000,if r1 != 0x0 goto +0x2 <LBB0_5>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,7,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,8,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,9,7922000000000000,r2 = *(u64 *)(r2 + 0x0),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,10,5502020000000000,if r2 != 0x0 goto +0x2 <LBB0_7>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,11,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,12,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,13,7b21180300000000,*(u64 *)(r1 + 0x318) = r2,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,14,05002c0000000000,goto +0x2c <LBB0_16>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,15,5501020000000000,if r1 != 0x0 goto +0x2 <LBB0_10>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,16,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,17,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,18,7923000000000000,r3 = *(u64 *)(r2 + 0x0),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,19,5503020000000000,if r3 != 0x0 goto +0x2 <LBB0_12>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,20,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,21,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,22,7933000000000000,r3 = *(u64 *)(r3 + 0x0),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,23,7b31280300000000,*(u64 *)(r1 + 0x328) = r3,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,24,7923000000000000,r3 = *(u64 *)(r2 + 0x0),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,25,5503020000000000,if r3 != 0x0 goto +0x2 <LBB0_14>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,26,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,27,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,28,7933000000000000,r3 = *(u64 *)(r3 + 0x0),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,29,bf34000000000000,r4 = r3,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,30,57040000ff000000,r4 &= 0xff,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,31,7703000001000000,r3 >>= 0x1,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,32,5703000055000000,r3 &= 0x55,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,33,1f34000000000000,r4 -= r3,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,34,18050000333333330000000033333333,r5 = 0x3333333333333333 ll,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,36,bf43000000000000,r3 = r4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,37,5f53000000000000,r3 &= r5,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,38,7704000002000000,r4 >>= 0x2,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,39,5f54000000000000,r4 &= r5,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,40,0f43000000000000,r3 += r4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,41,bf34000000000000,r4 = r3,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,42,7704000004000000,r4 >>= 0x4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,43,0f43000000000000,r3 += r4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,44,180400000f0f0f0f000000000f0f0f0f,r4 = 0xf0f0f0f0f0f0f0f ll,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,46,5f43000000000000,r3 &= r4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,47,18040000010101010000000001010101,r4 = 0x101010101010101 ll,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,49,2f43000000000000,r3 *= r4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,50,7703000038000000,r3 >>= 0x38,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,51,6331100300000000,*(u32 *)(r1 + 0x310) = r3,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,52,6123100000000000,r3 = *(u32 *)(r2 + 0x10),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,53,5403000008000000,w3 &= 0x8,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,54,1603040000000000,if w3 == 0x0 goto +0x4 <LBB0_16>,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,55,7913200300000000,r3 = *(u64 *)(r1 + 0x320),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,56,7924080000000000,r4 = *(u64 *)(r2 + 0x8),ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,57,7b41200300000000,*(u64 *)(r1 + 0x320) = r4,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,58,7b32080000000000,*(u64 *)(r2 + 0x8) = r3,ELF BPF before verification; no JIT claim
+after,set_cpus_allowed_common,59,9500000000000000,exit,ELF BPF before verification; no JIT claim
+after,sched_put_rd,0,bf16000000000000,r6 = r1,ELF BPF before verification; no JIT claim
+after,sched_put_rd,1,5506020000000000,if r6 != 0x0 goto +0x2 <LBB0_2>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,2,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,3,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,sched_put_rd,4,b702000000000000,r2 = 0x0,ELF BPF before verification; no JIT claim
+after,sched_put_rd,5,bf61000000000000,r1 = r6,ELF BPF before verification; no JIT claim
+after,sched_put_rd,6,b703000000000000,r3 = 0x0,ELF BPF before verification; no JIT claim
+after,sched_put_rd,7,b735f04f09000000,<unknown>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,8,85400000ff940000,call 0x94ff,ELF BPF before verification; no JIT claim
+after,sched_put_rd,9,56000b0001000000,if w0 != 0x1 goto +0xb <LBB0_8>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,10,5506020000000000,if r6 != 0x0 goto +0x2 <LBB0_5>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,11,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,12,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,sched_put_rd,13,85100000ffffffff,call -0x1,ELF BPF before verification; no JIT claim
+after,sched_put_rd,14,5500020000000000,if r0 != 0x0 goto +0x2 <LBB0_7>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,15,b73e5c0900000000,<unknown>,ELF BPF before verification; no JIT claim
+after,sched_put_rd,16,85400000ce950000,call 0x95ce,ELF BPF before verification; no JIT claim
+after,sched_put_rd,17,0706000008000000,r6 += 0x8,ELF BPF before verification; no JIT claim
+after,sched_put_rd,18,bf61000000000000,r1 = r6,ELF BPF before verification; no JIT claim
+after,sched_put_rd,19,bf02000000000000,r2 = r0,ELF BPF before verification; no JIT claim
+after,sched_put_rd,20,85100000ffffffff,call -0x1,ELF BPF before verification; no JIT claim
+after,sched_put_rd,21,9500000000000000,exit,ELF BPF before verification; no JIT claim

@@ -1,0 +1,3 @@
+arm,preparation_stops,fresh_loads,complete_loads,instruction_stat_records,maximum_processed,limit,truncated_logs
+before,15,168,4,115,653,1000000,0
+after,15,168,4,115,665,1000000,0

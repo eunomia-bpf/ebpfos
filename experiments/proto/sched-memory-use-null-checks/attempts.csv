@@ -1,0 +1,4 @@
+stage,failure,fix,verifier_effect
+plugin build,one auto declaration mixed Instruction and Function pointer deductions,separate declarations,none; compiler stopped
+operation audit build,Module was incomplete without its own header,include llvm/IR/Module.h explicitly,none; host compilation stopped
+repeat host control,equal metadata attachments listed in another order on fresh parse,compare every attachment/value after sorting attachment order,none; no source instruction change

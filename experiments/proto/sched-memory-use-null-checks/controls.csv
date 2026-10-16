@@ -1,0 +1,16 @@
+case,checks,scope
+required,1,host compiler shape; no admission or execution
+missing_description,0,host compiler shape; no admission or execution
+wrong_offset,0,host compiler shape; no admission or execution
+wrong_root,0,host compiler shape; no admission or execution
+wrong_type,0,host compiler shape; no admission or execution
+partial_cell,0,host compiler shape; no admission or execution
+literal_null,0,host compiler shape; no admission or execution
+escape,1,host compiler shape; no admission or execution
+two_stores,1,host compiler shape; no admission or execution
+volatile,1,host compiler shape; no admission or execution
+source_guard,0,host compiler shape; no admission or execution
+atomic,1,host compiler shape; no admission or execution
+atomic_bad_width,0,host compiler shape; no admission or execution
+atomic_source_guard,0,host compiler shape; no admission or execution
+repeat identity,0,host compiler shape

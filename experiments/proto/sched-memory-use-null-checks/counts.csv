@@ -1,0 +1,4 @@
+form,originals,compiled,admitted,rejected,not_checked,not_compiled,new_real_entries
+without NULL/backedge passes,827,778,150,473,155,49,0
+retained eight-rule composition,827,778,286,337,155,49,0
+composition plus memory-use NULL checks,827,778,286,337,155,49,0

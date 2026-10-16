@@ -1,0 +1,6 @@
+function,new_guards,before,after,before_cause,after_cause,scope
+setup_proxy_exec,0,rejected,rejected,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,original NULL call retained; no trap substitution
+sched_cpu_dying,0,rejected,rejected,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,original NULL call retained; no trap substitution
+setup_sched_thermal_decay_shift,0,rejected,rejected,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,original NULL call retained; no trap substitution
+dequeue_task_idle,0,rejected,rejected,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,original NULL call retained; no trap substitution
+__sched_clock_work,0,rejected,rejected,Possibly NULL pointer passed to trusted arg2,Possibly NULL pointer passed to trusted arg2,original NULL call retained; no trap substitution
