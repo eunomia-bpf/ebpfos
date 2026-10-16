@@ -103,7 +103,7 @@ class HubBoard(unittest.TestCase):
             self.assertEqual(first,again)
             self.assertEqual(first.count(hub_board.EXECUTION_START),1)
             self.assertIn(target,first)
-            self.assertIn('| BusyBox paths | 19/1012 |',first)
+            self.assertIn('| BusyBox paths | unmeasured | 19/1012 |',first)
             self.assertIn('zero real-entry credit',first)
             self.assertLess(first.index('Running at real entry'),first.index('New admission totals'))
 
@@ -129,3 +129,30 @@ class HubBoard(unittest.TestCase):
             self.assertNotIn('12/827', result)
             self.assertNotIn('110 active', result)
             self.assertNotIn('Old cohort caption', result)
+
+    def test_link_count_never_inferred_from_execution_or_admission(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            here = root/'experiments/wk-whole-kernel'
+            here.mkdir(parents=True)
+            extract = root/'docs/history/wk-runs/wk-runtime-progress-20261015/scopes.csv'
+            extract.parent.mkdir(parents=True)
+            extract.write_text('scope,linked_display,entry_display,per_call_cost_against_native\n'
+                'Target kernel/sched,135/827,22 previously observed,unmeasured\n'
+                'Whole image,,22 previously observed,unmeasured\n')
+            with patch.object(hub_board, 'HERE', here):
+                text = hub_board.execution_columns('# Batch\n251 own-body admissions.\n')
+            self.assertIn('| Target kernel/sched | 135/827 | 22 previously observed |', text)
+            self.assertIn('| Whole image | unmeasured | 22 previously observed |', text)
+            self.assertNotIn('| Whole image | 251', text)
+            self.assertLess(text.index('Linked in place'), text.index('251 own-body'))
+
+    def test_full_refresh_preserves_on_demand_link_policy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            here = Path(directory)
+            policy = 'Linking: publish all newly verified functions at each switch point; native versions remain for unresolved entries.'
+            (here/'STATUS.md').write_text('# Previous\n\n'+policy+'\n')
+            with patch.object(hub_board, 'HERE', here), patch('hub_board.execution_columns', side_effect=lambda text: text):
+                refreshed = hub_board.preserve('# Full refresh\n\nNew counts.\n')
+                self.assertIn(policy, refreshed.splitlines())
+                self.assertEqual(hub_board.preserve(refreshed).count(policy), 1)

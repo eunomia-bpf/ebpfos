@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
 MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
                       'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'BusyBox worklist', 'Cache bound:',
-                      '**Verifier limit caveat:**')
+                      '**Verifier limit caveat:**', 'Linking:')
 EXECUTION_START, EXECUTION_END = '<!-- WK REAL ENTRY -->', '<!-- END WK REAL ENTRY -->'
 HUBS = {
     '_copy_from_user': 'P',
@@ -73,7 +73,7 @@ def preserve(text):
     if status.exists():
         saved = status.read_text().splitlines()
         for label in ('Active BusyBox ', 'Completed BusyBox ', 'Target **', 'Scoped open boundary BusyBox:',
-                      'Cache bound:', '**Verifier limit caveat:**'):
+                      'Cache bound:', '**Verifier limit caveat:**', 'Linking:'):
             if not any(line.startswith(label) for line in text.splitlines()):
                 measured = next((line for line in saved if line.startswith(label)), None)
                 if measured:
@@ -84,7 +84,7 @@ def preserve(text):
 
 
 def execution_columns(text):
-    """Keep published RT execution and PX2 cost scope ahead of admission."""
+    """Keep measured links, execution and costs distinct from admission."""
     extract = HERE.parents[1]/'docs/history/wk-runs/wk-runtime-progress-20261015/scopes.csv'
     if not extract.is_file():return text
     if EXECUTION_START in text:
@@ -93,10 +93,11 @@ def execution_columns(text):
         text=before.rstrip()+'\n\n'+after.lstrip()
     with extract.open() as stream:rows=list(csv.DictReader(stream))
     lines=[EXECUTION_START,'',
-        '| Scope | Running at real entry | Per-call cost against native |',
-        '|---|---|---|']
+        '| Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |',
+        '|---|---|---|---|']
     for row in rows:
-        lines.append(f"| {row['scope']} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
+        linked = row.get('linked_display') or 'unmeasured'
+        lines.append(f"| {row['scope']} | {linked} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
     notes = list(dict.fromkeys(row.get('note', '') for row in rows if row.get('note')))
     caption = ' '.join(notes) if notes else 'Admission adds zero real-entry credit; entry observations and timing windows remain cohort-specific.'
     lines += ['', caption+' [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
