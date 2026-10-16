@@ -1,0 +1,8 @@
+measurement,before_refresh_occurrences,after_refresh_occurrences,repeated_refresh_occurrences
+Target **kernel/sched,0,1,1
+Scoped open boundary BusyBox:,0,1,1
+Active BusyBox ,0,1,1
+VFS core **,0,1,1
+PX2 paired scheduler,0,1,1
+Cache bound:,0,1,1
+**Verifier limit caveat:**,0,1,1

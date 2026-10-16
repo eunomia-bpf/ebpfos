@@ -1,0 +1,7 @@
+# Preserve compact STATUS measurements through real publishers
+
+The compact rewrite in20787865e changed the existing section prefixes. A host invocation of the real full-report preservation renderer reproduces the failure: all7 scoped/header lines disappear from a pending full checkpoint. Scheduler/VFS publishers also select those existing prefixes for in-place replacement. This was a presentation regression; no new compiler, verifier or execution loss is inferred. [Before/after counts](wk-status-prefix-refresh-20261016T1156Z.csv).
+
+Restoring the established standalone scheduler, BusyBox, active BusyBox, VFS, PX2, cache and verifier-caveat lines preserves every exact value/cohort once through both first and repeated refreshes. The actual full compact-page render retains dependency-not-compiled9344, inline assembly22 and unimplemented opcode0 rows, plus272 linked and85 observed in the older267 cohort. No new prefix parser, check gate or measurement source is added. Full-run cause values remain the prior completed full run, not scoped projections.
+
+Raw `results/wk-native-catalog-replay-20261016T1120Z/status-prefix-readback/` retains actual before/after STATUS, lost/repaired/repeated renderer outputs and reader/renderer sources. All7 scoped preservation checks and3 mandatory cause rows pass after the document repair. Added compiler/KVM/verdict/entry/timing counts are0; active run pins are unchanged.

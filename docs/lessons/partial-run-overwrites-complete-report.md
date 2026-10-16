@@ -33,3 +33,8 @@ The historical publisher retained either measured heading with its original coho
 Before publishing an output, compare its attempted stages and row population with the report it replaces. Keep compile-only, load and execution outcomes explicit; a partial rerun must not manufacture or erase a full-round claim.
 
 Publish a wholly pending checkpoint after a complete result, then repeat after changing the headline wording and cohort. Require the old measured counts and original cohort to survive while the latest checkpoint stays unmeasured. The October 6 fixture reproduces both exact observed heading forms; preserving a number without its qualifier would still misstate the result. [Retained fixture](https://github.com/eunomia-bpf/ebpfos/commit/9a265297334a22e8074727e489f495afd2dd97a8).
+
+
+## Compact STATUS recurrence, 2026-10-16
+
+The [WK compact-page replay/CSV](../history/wk-runs/wk-status-prefix-refresh-20261016T1156Z.md) repeats the presentation-prefix failure:20787865e shortens the standalone measurement headings, so the real full-report preservation renderer drops all7 scoped/header lines from a pending checkpoint. Restoring the existing headings preserves each exact count and cohort once through repeated refresh, and keeps scheduler/VFS in-place publisher selection working. The cause-table header and inline-assembly spacing also retain all3 mandatory rows through real compaction. Saved before/after outputs and reader sources remain in results/wk-native-catalog-replay-20261016T1120Z/status-prefix-readback/. This is a document repair with0 compiler/KVM/verdict changes; it does not promote the pending batches or historical execution into fresh evidence.
