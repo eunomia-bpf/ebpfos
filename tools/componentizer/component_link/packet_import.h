@@ -5,6 +5,7 @@
 // into a pointer. Ordinary typed provider contracts and verification remain.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Operator.h"
 #include "transport_abi.h"
 #include "packet_layout.h"
 namespace component_link::compiled_import {
@@ -160,7 +161,7 @@ static Function *restorePacketArguments(Function &old,const Function &provider) 
         !old.getParent()->getDataLayout().isNonIntegralPointerType(type)) {
       proof.words[i]=ConstantPointerNull::get(cast<PointerType>(type));
      }else{
-      auto *bits=dyn_cast<PtrToIntInst>(proof.words[i]);
+      auto *bits=dyn_cast<PtrToIntOperator>(proof.words[i]);
       if(!bits || bits->getPointerOperand()->getType()!=type)return nullptr;
       proof.words[i]=bits->getPointerOperand();
      }
@@ -314,7 +315,7 @@ static Function *repackPacketArguments(Function &old,const Function &provider) {
   for(unsigned i=0;i<count;++i){
    auto *value=proof.words[i];if(!value)return nullptr;
    if(pointers[i] && !value->getType()->isPointerTy()){
-    auto *bits=dyn_cast<PtrToIntInst>(value);
+    auto *bits=dyn_cast<PtrToIntOperator>(value);
     if(!bits || bits->getPointerOperand()->getType()->getPointerAddressSpace())return nullptr;
     proof.words[i]=bits->getPointerOperand();
    }

@@ -1,0 +1,7 @@
+| Rule / group | Functions newly admitted | Differential test |
+|---|---|---|
+| Preserve constant pointer operands through private packets; remaining frontier of219 VFS ABI stops |advanced1 saved caller join,admitted0 proven,lost0 across32 joins;freeze_super names2 historical root stops |22 new/118 prior controls;27,672 host return/store comparisons,0 differences;6 providers/14 prior caller bodies unchanged |
+
+[Ranked groups](CONSTANT-PACKET-IMPORTS-20261016-priority.csv),[paired joins](CONSTANT-PACKET-IMPORTS-20261016-functions.csv),[controls](CONSTANT-PACKET-IMPORTS-20261016-checks.csv),[counts](CONSTANT-PACKET-IMPORTS-20261016-counts.csv),[identities](CONSTANT-PACKET-IMPORTS-20261016-inputs.csv). Saved WK c6d99311d VFS products supply all available interfaces. This completes six of seven saved ABI symbol interfaces with the prior rules;historical route counts are not admission gains. pollwake still refuses:its stored source callback cannot use a different packet ABI. Constant aliases retain their separate ownership refusal.
+
+Only the original ptrtoint pointer operand is forwarded,whether an instruction or constant expression;no address is reconstructed. Source/transport/layout,private packet,storage/publication and verifier checks remain. Raw results/sc-packet-frontier-20261016/ retains compressed scoped inputs/receipts. No module/full round or KVM run;WK must capture this rule and measure admission/closure counts. Retire raw/build after this analysis and CSV push.
