@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Emit independent functions from retained WK verdicts; failures stay native."""
-import argparse,csv,gzip,hashlib,json,os,re,subprocess
+import argparse,csv,gzip,hashlib,io,json,os,re,subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 
@@ -19,11 +19,19 @@ def main():
   (d/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
   if r.returncode:raise RuntimeError(label+': '+str(r.returncode))
   return r.stdout
- run(o,'source-fields',[a.tools/'field-relocate-allocated',a.source_btf,a.image,a.source_authority,w/'source-fields.tsv',w/'source-types.csv','--percpu-symbols'])
+ data=a.source_authority.read_bytes();text=gzip.decompress(data).decode()if a.source_authority.suffix=='.gz'else data.decode()
+ authority={}
+ for row in csv.DictReader(io.StringIO(text),delimiter='\t'):authority.setdefault(row['function'],[]).append(row)
  def prepare(row):
   d=o/str(row['id']);d.mkdir(exist_ok=True);b=w/str(row['id']);b.mkdir(exist_ok=True);name=row['function'];stage='source'
   try:
    source=a.units/(str(row['id'])+'.bc');assert hashlib.sha256(source.read_bytes()).hexdigest()==row['ir_sha256']
+   # A stale or incompatible field in an unrelated original must not gate
+   # this original. Filter existing owning rows only; infer no permissions.
+   stage='source-fields'
+   with(b/'original-fields.tsv').open('w')as f:
+    writer=csv.DictWriter(f,fieldnames=['function','btf_id','offset','size'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(authority.get(name,[]))
+   run(d,stage,[a.tools/'field-relocate-allocated',a.source_btf,a.image,b/'original-fields.tsv',b/'source-fields.tsv',b/'source-types.csv','--percpu-symbols'])
    stage='image-link';run(d,stage,[a.tools/'image-link-allocated',source,a.source_btf,a.image,b/'image.bc'])
    # Only this original is compiled in this unit. All other registered calls
    # use the normal checked native boundary, whose real entries can be linked
@@ -47,7 +55,7 @@ def main():
    (b/'native.def').write_text('\n'.join(declared)+'\n')
    stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-set,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
    item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
-   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',w/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi','--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
+   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi','--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
    sites=json.loads((b/'component/entry-sites.json').read_bytes())['entries'];site=next((x for x in sites if x['function']==name),None)
    if site is None:raise RuntimeError('no native entry emitted')
    if site['status']!='prepared':raise RuntimeError('native-entry: '+site['status'])

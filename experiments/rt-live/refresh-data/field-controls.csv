@@ -1,0 +1,4 @@
+control,emitted,refused,unchanged_sections_and_field_tables,retained_writer_rows
+ordinary source rows,2,0,2,
+one invalid owning row,1,1,1,
+calc_global_load_tick writer,1,0,1,3

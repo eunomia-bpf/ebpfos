@@ -1,0 +1,4 @@
+arm,complete_blocks,all_complete_bodies_equal_native,final_cohort_blocks,partial_tail_bytes
+growth-native,2,True,0,0
+growth-compiled,25,True,2,0
+growth-failure,17,True,0,425
