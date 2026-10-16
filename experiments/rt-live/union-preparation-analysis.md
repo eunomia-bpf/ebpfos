@@ -74,3 +74,18 @@ All earlier limits remain: stock text synchronization followed by a CPU
 rendezvous is not an all-CPU-stopped text transaction or old-frame retirement;
 rollback restores bindings, not completed source effects. Prior TSC-backed
 body spans start after the binding jump and do not establish full-call cost.
+
+Operator checkpoint, 2026-10-16: the195-entry candidate's two cold loads
+reach3357 processed instructions and reject the same typed-write class in
+`_raw_spin_unlock_irqrestore`, reached from `completion_done`. No entries
+publish. The new `entry_build.py`/`entry_prepare.py` orchestrate whole-library
+rebuilds, capacity-derived generic tooling and cold group preparation from
+actual refusal logs. Syntax checks pass; their first automatic attempt was
+interrupted during component preparation, before any KVM phase or ready
+receipt. They are checkpointed work, not a verified automatic activation.
+[Checkpoint rows](union-preparation-data/checkpoint.csv). The operator redirected
+RT to machine-code inspection and fixes, with no new timing studies.
+
+Cleanup: removed six superseded, cited/pushed build directories after52b8e5c52
+(2397511680 allocated bytes); active inputs and all raw evidence remain.
+[Exact paths](union-preparation-data/cleanup.csv).
