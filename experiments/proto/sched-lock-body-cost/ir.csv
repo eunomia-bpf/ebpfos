@@ -1,0 +1,549 @@
+form,id,function,signature,instructions,loads,stores,nonintrinsic_calls,loops,pointer_args,used_pointer_args,used_scalar_args,global_refs,callees,indirect_calls,declared_calls,native_boundary_calls,iterator_calls,inline_asm,inserted_null_checks,divisions,wide_muls,switch_cases,branches
+base,0,__checkparam_dl,i1 (ptr),41,6,0,1,0,1,1,0,sysctl_sched_dl_period_max;sysctl_sched_dl_period_min,inline_asm,0,0,0,0,1,1,0,0,0,8
+base,1,__cond_resched_lock,i32 (ptr),18,1,0,5,0,1,1,0,__percpu_area,_raw_spin_lock;_raw_spin_unlock;inline_asm,0,2,2,0,3,1,0,0,0,3
+base,2,__init_swait_queue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,3,__init_waitqueue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,4,__probestub_ipi_send_cpu,void (i64; i32; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,5,__probestub_ipi_send_cpumask,void (i64; i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,6,__probestub_pelt_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,7,__probestub_pelt_dl_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,8,__probestub_pelt_hw_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,9,__probestub_pelt_irq_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,10,__probestub_pelt_rt_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,11,__probestub_pelt_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,12,__probestub_sched_cpu_capacity_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,13,__probestub_sched_dl_replenish_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,14,__probestub_sched_dl_server_start_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,15,__probestub_sched_dl_server_stop_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,16,__probestub_sched_dl_throttle_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,17,__probestub_sched_dl_update_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,18,__probestub_sched_entry_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,19,__probestub_sched_exit_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,20,__probestub_sched_kthread_stop,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,21,__probestub_sched_kthread_stop_ret,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,22,__probestub_sched_kthread_work_execute_end,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,23,__probestub_sched_kthread_work_execute_start,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,24,__probestub_sched_kthread_work_queue_work,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,25,__probestub_sched_migrate_task,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,26,__probestub_sched_overutilized_tp,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,27,__probestub_sched_pi_setprio,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,28,__probestub_sched_prepare_exec,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,29,__probestub_sched_process_exec,void (i64; i64; i32; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,30,__probestub_sched_process_exit,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,31,__probestub_sched_process_fork,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,32,__probestub_sched_process_free,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,33,__probestub_sched_process_wait,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,34,__probestub_sched_set_need_resched_tp,void (i64; i64; i32; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,35,__probestub_sched_set_state_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,36,__probestub_sched_stat_runtime,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,37,__probestub_sched_switch,void (i64; i1; i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,38,__probestub_sched_update_nr_running_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,39,__probestub_sched_util_est_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,40,__probestub_sched_util_est_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,41,__probestub_sched_wait_task,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,42,__probestub_sched_wake_idle_without_ipi,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,43,__probestub_sched_wakeup,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,44,__probestub_sched_wakeup_new,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,45,__probestub_sched_waking,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,46,__setparam_dl,void (ptr; ptr),50,4,7,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,2,0,0,8
+base,47,__setparam_fair,void (ptr; ptr),31,4,4,2,0,2,2,0,sysctl_sched_base_slice,inline_asm,0,0,0,0,2,2,0,0,0,5
+base,48,__x64_sys_sched_get_priority_max,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+base,49,__x64_sys_sched_get_priority_min,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+base,50,account_guest_time,void (ptr; i64),33,4,3,5,0,1,1,1,__percpu_area,helper;inline_asm,1,0,0,0,4,2,0,0,0,5
+base,51,account_idle_ticks,void (i64),19,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,3
+base,52,account_idle_time,void (i64),15,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+base,53,account_process_tick,void (ptr; i32),46,5,2,7,0,1,1,1,__percpu_area,account_system_time;helper;inline_asm,1,0,0,0,5,2,0,0,0,10
+base,54,account_steal_time,void (i64),10,1,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+base,55,account_system_time,void (ptr; i32; i64),37,2,1,7,0,1,1,2,__percpu_area,account_guest_time;inline_asm,0,0,0,0,6,1,0,0,0,9
+base,56,account_user_time,void (ptr; i64),18,2,1,3,0,1,1,1,__percpu_area,inline_asm,0,0,0,0,3,1,0,0,0,4
+base,57,arch_cpu_idle_exit,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,58,arch_cpu_idle_prepare,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,59,avg_vruntime,i64 (ptr),75,13,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,1,0,0,10
+base,60,balance_idle,i32 (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,61,balance_push_set,void (i32; i1),32,2,2,11,0,0,0,2,__percpu_area;balance_push_callback,__ebpfos_native_member__raw_spin_lock;__ebpfos_native_member__raw_spin_unlock;helper;inline_asm;native_irq_disable;native_irq_enable,1,2,2,0,6,1,0,0,0,6
+base,62,balance_stop,i32 (ptr; i64; i64),15,2,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,3
+base,63,calc_global_load,void (),41,6,4,0,0,0,0,0,avenrun;calc_load_tasks;calc_load_update;jiffies_64,,0,0,0,0,0,0,0,0,0,2
+base,64,calc_global_load_tick,void (ptr),31,6,2,3,0,1,1,0,calc_load_tasks;jiffies_64,inline_asm,0,0,0,0,3,1,0,0,0,5
+base,65,calc_load_fold_active,i64 (ptr; i64),19,3,1,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,3
+base,66,calc_load_n,i64 (i64; i64; i64; i32),33,0,0,0,1,0,0,4,,,0,0,0,0,0,0,0,0,0,3
+base,67,completion_done,i1 (ptr),12,1,0,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,3
+base,68,cpu_cluster_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,69,cpu_core_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,70,cpu_idle_poll_ctrl,void (i1),5,1,1,0,0,0,0,1,cpu_idle_force_poll,,0,0,0,0,0,0,0,0,0,0
+base,71,cpu_in_idle,i1 (i64),4,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+base,72,cpu_smt_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,73,cpufreq_remove_update_util_hook,void (i32),8,0,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+base,74,cpus_equal_capacity,i1 (i32; i32),41,7,0,6,0,0,0,2,arch_cpu_scale;arch_hybrid_cap_scale_key;sched_asym_cpucapacity,helper;inline_asm,2,0,0,0,4,4,0,0,0,10
+base,75,cpus_share_cache,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+base,76,cpus_share_resources,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+base,77,cputime_adjust,void (ptr; ptr; ptr; ptr),90,6,4,4,1,4,4,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,2,2,0,0,0,10
+base,78,dl_bw_visited,i1 (i32; i64),18,2,1,3,0,0,0,2,__percpu_area,helper;inline_asm,1,0,0,0,2,2,0,0,0,4
+base,79,dl_clear_root_domain,void (ptr),123,13,4,21,3,1,1,0,__cpu_active_mask;__percpu_area,__ebpfos_scalar_computation.dl_clear_root_domain;__ebpfos_scalar_computation.dl_clear_root_domain.1;__ebpfos_scalar_computation.dl_clear_root_domain.2;__ebpfos_scalar_computation.dl_clear_root_domain.3;__ebpfos_scalar_computation.dl_clear_root_domain.4;__ebpfos_scalar_computation.dl_clear_root_domain.5;_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;helper;inline_asm,4,2,2,0,9,5,1,0,0,17
+base,80,dl_param_changed,i1 (ptr; ptr),36,8,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,6
+base,81,double_rq_lock,void (ptr; ptr),39,4,2,12,0,2,2,0,__percpu_area,_raw_spin_lock;inline_asm,0,2,2,0,10,2,0,0,0,4
+base,82,effective_cpu_util,i64 (i32; i64; ptr; ptr),73,8,5,7,0,2,2,2,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key,helper;inline_asm,2,0,0,0,5,5,0,0,0,19
+base,83,get_avenrun,void (ptr; i64; i32),16,3,3,0,0,1,1,2,avenrun,,0,0,0,0,0,0,0,0,0,0
+base,84,get_rr_interval_fair,i32 (ptr; ptr),19,2,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,1,0,0,4
+base,85,get_rr_interval_rt,i32 (i64; ptr),10,2,0,1,0,1,1,0,sched_rr_timeslice,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,86,housekeeping_enabled,i1 (i32),6,1,0,0,0,0,0,1,housekeeping,,0,0,0,0,0,0,0,0,0,0
+base,87,idle_cpu,i32 (i32),22,4,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+base,88,in_sched_functions,i32 (i64),9,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+base,89,init_cfs_rq,void (ptr),11,0,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,90,init_dl_bw,void (ptr),20,2,3,0,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,,0,0,0,0,0,0,1,0,0,3
+base,91,init_dl_rq,void (ptr),11,0,0,2,0,1,1,0,,init_dl_rq_bw_ratio;inline_asm,0,0,0,0,1,1,0,0,0,1
+base,92,init_dl_rq_bw_ratio,void (ptr),50,3,4,3,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,inline_asm,0,0,0,0,3,3,2,0,0,10
+base,93,init_rt_rq,void (ptr),41,0,8,7,1,1,1,0,,inline_asm,0,0,0,0,7,1,0,0,0,3
+base,94,min_vruntime_cb_rotate,void (ptr; ptr),69,3,10,8,0,2,2,0,,__ebpfos_read_64_a16;__ebpfos_read_64_a64;__ebpfos_read_64_a8,0,0,0,0,0,0,0,0,0,18
+base,95,nr_context_switches,i64 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_context_switches;__ebpfos_scalar_computation.nr_context_switches.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+base,96,nr_context_switches_cpu,i64 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+base,97,nr_iowait,i32 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_iowait;__ebpfos_scalar_computation.nr_iowait.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+base,98,nr_iowait_cpu,i32 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+base,99,nr_running,i32 (),26,2,0,4,1,0,0,0,__cpu_online_mask;__percpu_area,__ebpfos_scalar_computation.nr_running;__ebpfos_scalar_computation.nr_running.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+base,100,place_entity,void (ptr; ptr; i32),139,20,8,5,0,2,2,1,sysctl_sched_base_slice;sysctl_sched_features,avg_vruntime;inline_asm,0,0,0,0,4,4,2,0,0,23
+base,101,post_init_entity_util_avg,void (ptr),81,12,5,6,0,1,1,0,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key;fair_sched_class,helper;inline_asm,2,0,0,0,4,4,1,0,0,14
+base,102,prio_changed_idle,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+base,103,prio_changed_stop,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+base,104,proc_sched_set_task,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,105,raw_spin_rq_lock_nested,void (ptr; i32),11,0,0,6,0,1,1,0,__percpu_area,_raw_spin_lock;inline_asm,0,1,1,0,5,1,0,0,0,1
+base,106,raw_spin_rq_trylock,i1 (ptr),20,0,0,7,0,1,1,0,__percpu_area,_raw_spin_trylock;inline_asm;preempt_schedule_thunk,0,2,2,0,5,1,0,0,0,3
+base,107,rq_offline_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+base,108,rq_online_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+base,109,rto_next_cpu,i32 (ptr),43,5,3,5,1,1,1,0,__percpu_area;nr_cpu_ids,__ebpfos_scalar_computation.rto_next_cpu;inline_asm,0,0,0,0,4,0,0,0,0,9
+base,110,sched_cancel_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,111,sched_cpu_starting,i32 (i32),14,2,2,2,0,0,0,1,__num_online_cpus;__percpu_area;calc_load_update;max_load_balance_interval,helper;inline_asm,1,0,0,0,1,1,1,0,0,1
+base,112,sched_get_rd,void (ptr),4,0,0,3,0,1,1,0,,inline_asm,0,0,0,0,3,0,0,0,0,0
+base,113,sched_post_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,114,sched_task_on_rq,i1 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,115,sched_update_scaling,i32 (),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,1,0,2,2
+base,116,select_task_rq_idle,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,117,select_task_rq_stop,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,118,set_next_task_stop,void (ptr; ptr; i1),13,1,1,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,2
+base,119,single_task_running,i1 (),9,1,0,2,0,0,0,0,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+base,120,sugov_effective_cpu_perf,i64 (i32; i64; i64; i64),5,0,0,0,0,0,0,3,,,0,0,0,0,0,0,0,0,0,0
+base,121,sugov_iowait_apply,i64 (ptr; i64; i64),35,3,5,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,8
+base,122,sugov_iowait_boost,void (ptr; i64; i32),40,4,6,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,10
+base,123,switching_to_idle,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+base,124,switching_to_stop,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+base,125,task_can_attach,i32 (ptr),10,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,126,task_fork_dl,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,127,task_prio,i32 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,128,task_tick_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,129,to_ratio,i64 (i64; i64),9,0,0,0,0,0,0,2,,,0,0,0,0,0,0,1,0,0,3
+base,130,try_wait_for_completion,i1 (ptr),20,2,1,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,5
+base,131,update_curr_stop,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,132,update_max_interval,void (),6,1,1,0,0,0,0,0,__num_online_cpus;max_load_balance_interval,,0,0,0,0,0,0,1,0,0,0
+base,133,update_rq_avg_idle,void (ptr),27,4,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+base,134,vruntime_eligible,i32 (ptr; i64),80,9,0,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,4
+base,135,wakeup_preempt_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+base,136,yield_task_stop,void (i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+select,0,__checkparam_dl,i1 (ptr),41,6,0,1,0,1,1,0,sysctl_sched_dl_period_max;sysctl_sched_dl_period_min,inline_asm,0,0,0,0,1,1,0,0,0,8
+select,1,__cond_resched_lock,i32 (ptr),18,1,0,5,0,1,1,0,__percpu_area,_raw_spin_lock;_raw_spin_unlock;inline_asm,0,2,2,0,3,1,0,0,0,3
+select,2,__init_swait_queue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,3,__init_waitqueue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,4,__probestub_ipi_send_cpu,void (i64; i32; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,5,__probestub_ipi_send_cpumask,void (i64; i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,6,__probestub_pelt_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,7,__probestub_pelt_dl_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,8,__probestub_pelt_hw_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,9,__probestub_pelt_irq_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,10,__probestub_pelt_rt_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,11,__probestub_pelt_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,12,__probestub_sched_cpu_capacity_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,13,__probestub_sched_dl_replenish_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,14,__probestub_sched_dl_server_start_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,15,__probestub_sched_dl_server_stop_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,16,__probestub_sched_dl_throttle_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,17,__probestub_sched_dl_update_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,18,__probestub_sched_entry_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,19,__probestub_sched_exit_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,20,__probestub_sched_kthread_stop,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,21,__probestub_sched_kthread_stop_ret,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,22,__probestub_sched_kthread_work_execute_end,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,23,__probestub_sched_kthread_work_execute_start,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,24,__probestub_sched_kthread_work_queue_work,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,25,__probestub_sched_migrate_task,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,26,__probestub_sched_overutilized_tp,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,27,__probestub_sched_pi_setprio,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,28,__probestub_sched_prepare_exec,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,29,__probestub_sched_process_exec,void (i64; i64; i32; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,30,__probestub_sched_process_exit,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,31,__probestub_sched_process_fork,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,32,__probestub_sched_process_free,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,33,__probestub_sched_process_wait,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,34,__probestub_sched_set_need_resched_tp,void (i64; i64; i32; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,35,__probestub_sched_set_state_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,36,__probestub_sched_stat_runtime,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,37,__probestub_sched_switch,void (i64; i1; i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,38,__probestub_sched_update_nr_running_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,39,__probestub_sched_util_est_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,40,__probestub_sched_util_est_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,41,__probestub_sched_wait_task,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,42,__probestub_sched_wake_idle_without_ipi,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,43,__probestub_sched_wakeup,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,44,__probestub_sched_wakeup_new,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,45,__probestub_sched_waking,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,46,__setparam_dl,void (ptr; ptr),50,4,7,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,2,0,0,8
+select,47,__setparam_fair,void (ptr; ptr),31,4,4,2,0,2,2,0,sysctl_sched_base_slice,inline_asm,0,0,0,0,2,2,0,0,0,5
+select,48,__x64_sys_sched_get_priority_max,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+select,49,__x64_sys_sched_get_priority_min,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+select,50,account_guest_time,void (ptr; i64),33,4,3,5,0,1,1,1,__percpu_area,helper;inline_asm,1,0,0,0,4,2,0,0,0,5
+select,51,account_idle_ticks,void (i64),19,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,3
+select,52,account_idle_time,void (i64),15,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+select,53,account_process_tick,void (ptr; i32),46,5,2,7,0,1,1,1,__percpu_area,account_system_time;helper;inline_asm,1,0,0,0,5,2,0,0,0,10
+select,54,account_steal_time,void (i64),10,1,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+select,55,account_system_time,void (ptr; i32; i64),37,2,1,7,0,1,1,2,__percpu_area,account_guest_time;inline_asm,0,0,0,0,6,1,0,0,0,9
+select,56,account_user_time,void (ptr; i64),18,2,1,3,0,1,1,1,__percpu_area,inline_asm,0,0,0,0,3,1,0,0,0,4
+select,57,arch_cpu_idle_exit,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,58,arch_cpu_idle_prepare,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,59,avg_vruntime,i64 (ptr),75,13,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,1,0,0,10
+select,60,balance_idle,i32 (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,61,balance_push_set,void (i32; i1),32,2,2,11,0,0,0,2,__percpu_area;balance_push_callback,__ebpfos_native_member__raw_spin_lock;__ebpfos_native_member__raw_spin_unlock;helper;inline_asm;native_irq_disable;native_irq_enable,1,2,2,0,6,1,0,0,0,6
+select,62,balance_stop,i32 (ptr; i64; i64),15,2,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,3
+select,63,calc_global_load,void (),41,6,4,0,0,0,0,0,avenrun;calc_load_tasks;calc_load_update;jiffies_64,,0,0,0,0,0,0,0,0,0,2
+select,64,calc_global_load_tick,void (ptr),31,6,2,3,0,1,1,0,calc_load_tasks;jiffies_64,inline_asm,0,0,0,0,3,1,0,0,0,5
+select,65,calc_load_fold_active,i64 (ptr; i64),19,3,1,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,3
+select,66,calc_load_n,i64 (i64; i64; i64; i32),33,0,0,0,1,0,0,4,,,0,0,0,0,0,0,0,0,0,3
+select,67,completion_done,i1 (ptr),12,1,0,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,3
+select,68,cpu_cluster_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,69,cpu_core_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,70,cpu_idle_poll_ctrl,void (i1),5,1,1,0,0,0,0,1,cpu_idle_force_poll,,0,0,0,0,0,0,0,0,0,0
+select,71,cpu_in_idle,i1 (i64),4,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+select,72,cpu_smt_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,73,cpufreq_remove_update_util_hook,void (i32),8,0,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+select,74,cpus_equal_capacity,i1 (i32; i32),41,7,0,6,0,0,0,2,arch_cpu_scale;arch_hybrid_cap_scale_key;sched_asym_cpucapacity,helper;inline_asm,2,0,0,0,4,4,0,0,0,10
+select,75,cpus_share_cache,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+select,76,cpus_share_resources,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+select,77,cputime_adjust,void (ptr; ptr; ptr; ptr),90,6,4,4,1,4,4,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,2,2,0,0,0,10
+select,78,dl_bw_visited,i1 (i32; i64),18,2,1,3,0,0,0,2,__percpu_area,helper;inline_asm,1,0,0,0,2,2,0,0,0,4
+select,79,dl_clear_root_domain,void (ptr),123,13,4,21,3,1,1,0,__cpu_active_mask;__percpu_area,__ebpfos_scalar_computation.dl_clear_root_domain;__ebpfos_scalar_computation.dl_clear_root_domain.1;__ebpfos_scalar_computation.dl_clear_root_domain.2;__ebpfos_scalar_computation.dl_clear_root_domain.3;__ebpfos_scalar_computation.dl_clear_root_domain.4;__ebpfos_scalar_computation.dl_clear_root_domain.5;_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;helper;inline_asm,4,2,2,0,9,5,1,0,0,17
+select,80,dl_param_changed,i1 (ptr; ptr),36,8,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,6
+select,81,double_rq_lock,void (ptr; ptr),42,4,2,12,0,2,2,0,__percpu_area,_raw_spin_lock;inline_asm,0,2,2,0,10,2,0,0,0,7
+select,82,effective_cpu_util,i64 (i32; i64; ptr; ptr),73,8,5,7,0,2,2,2,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key,helper;inline_asm,2,0,0,0,5,5,0,0,0,19
+select,83,get_avenrun,void (ptr; i64; i32),16,3,3,0,0,1,1,2,avenrun,,0,0,0,0,0,0,0,0,0,0
+select,84,get_rr_interval_fair,i32 (ptr; ptr),19,2,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,1,0,0,4
+select,85,get_rr_interval_rt,i32 (i64; ptr),10,2,0,1,0,1,1,0,sched_rr_timeslice,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,86,housekeeping_enabled,i1 (i32),6,1,0,0,0,0,0,1,housekeeping,,0,0,0,0,0,0,0,0,0,0
+select,87,idle_cpu,i32 (i32),22,4,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+select,88,in_sched_functions,i32 (i64),9,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+select,89,init_cfs_rq,void (ptr),11,0,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,90,init_dl_bw,void (ptr),20,2,3,0,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,,0,0,0,0,0,0,1,0,0,3
+select,91,init_dl_rq,void (ptr),11,0,0,2,0,1,1,0,,init_dl_rq_bw_ratio;inline_asm,0,0,0,0,1,1,0,0,0,1
+select,92,init_dl_rq_bw_ratio,void (ptr),50,3,4,3,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,inline_asm,0,0,0,0,3,3,2,0,0,10
+select,93,init_rt_rq,void (ptr),41,0,8,7,1,1,1,0,,inline_asm,0,0,0,0,7,1,0,0,0,3
+select,94,min_vruntime_cb_rotate,void (ptr; ptr),69,3,10,8,0,2,2,0,,__ebpfos_read_64_a16;__ebpfos_read_64_a64;__ebpfos_read_64_a8,0,0,0,0,0,0,0,0,0,18
+select,95,nr_context_switches,i64 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_context_switches;__ebpfos_scalar_computation.nr_context_switches.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+select,96,nr_context_switches_cpu,i64 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+select,97,nr_iowait,i32 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_iowait;__ebpfos_scalar_computation.nr_iowait.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+select,98,nr_iowait_cpu,i32 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+select,99,nr_running,i32 (),26,2,0,4,1,0,0,0,__cpu_online_mask;__percpu_area,__ebpfos_scalar_computation.nr_running;__ebpfos_scalar_computation.nr_running.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+select,100,place_entity,void (ptr; ptr; i32),139,20,8,5,0,2,2,1,sysctl_sched_base_slice;sysctl_sched_features,avg_vruntime;inline_asm,0,0,0,0,4,4,2,0,0,23
+select,101,post_init_entity_util_avg,void (ptr),81,12,5,6,0,1,1,0,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key;fair_sched_class,helper;inline_asm,2,0,0,0,4,4,1,0,0,14
+select,102,prio_changed_idle,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+select,103,prio_changed_stop,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+select,104,proc_sched_set_task,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,105,raw_spin_rq_lock_nested,void (ptr; i32),11,0,0,6,0,1,1,0,__percpu_area,_raw_spin_lock;inline_asm,0,1,1,0,5,1,0,0,0,1
+select,106,raw_spin_rq_trylock,i1 (ptr),20,0,0,7,0,1,1,0,__percpu_area,_raw_spin_trylock;inline_asm;preempt_schedule_thunk,0,2,2,0,5,1,0,0,0,3
+select,107,rq_offline_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+select,108,rq_online_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+select,109,rto_next_cpu,i32 (ptr),43,5,3,5,1,1,1,0,__percpu_area;nr_cpu_ids,__ebpfos_scalar_computation.rto_next_cpu;inline_asm,0,0,0,0,4,0,0,0,0,9
+select,110,sched_cancel_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,111,sched_cpu_starting,i32 (i32),14,2,2,2,0,0,0,1,__num_online_cpus;__percpu_area;calc_load_update;max_load_balance_interval,helper;inline_asm,1,0,0,0,1,1,1,0,0,1
+select,112,sched_get_rd,void (ptr),4,0,0,3,0,1,1,0,,inline_asm,0,0,0,0,3,0,0,0,0,0
+select,113,sched_post_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,114,sched_task_on_rq,i1 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,115,sched_update_scaling,i32 (),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,1,0,2,2
+select,116,select_task_rq_idle,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,117,select_task_rq_stop,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,118,set_next_task_stop,void (ptr; ptr; i1),13,1,1,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,2
+select,119,single_task_running,i1 (),9,1,0,2,0,0,0,0,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+select,120,sugov_effective_cpu_perf,i64 (i32; i64; i64; i64),5,0,0,0,0,0,0,3,,,0,0,0,0,0,0,0,0,0,0
+select,121,sugov_iowait_apply,i64 (ptr; i64; i64),35,3,5,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,8
+select,122,sugov_iowait_boost,void (ptr; i64; i32),40,4,6,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,10
+select,123,switching_to_idle,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+select,124,switching_to_stop,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+select,125,task_can_attach,i32 (ptr),10,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,126,task_fork_dl,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,127,task_prio,i32 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,128,task_tick_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,129,to_ratio,i64 (i64; i64),9,0,0,0,0,0,0,2,,,0,0,0,0,0,0,1,0,0,3
+select,130,try_wait_for_completion,i1 (ptr),20,2,1,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,5
+select,131,update_curr_stop,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,132,update_max_interval,void (),6,1,1,0,0,0,0,0,__num_online_cpus;max_load_balance_interval,,0,0,0,0,0,0,1,0,0,0
+select,133,update_rq_avg_idle,void (ptr),27,4,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+select,134,vruntime_eligible,i32 (ptr; i64),80,9,0,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,4
+select,135,wakeup_preempt_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+select,136,yield_task_stop,void (i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+boolean,0,__checkparam_dl,i1 (ptr),41,6,0,1,0,1,1,0,sysctl_sched_dl_period_max;sysctl_sched_dl_period_min,inline_asm,0,0,0,0,1,1,0,0,0,8
+boolean,1,__cond_resched_lock,i32 (ptr),18,1,0,5,0,1,1,0,__percpu_area,_raw_spin_lock;_raw_spin_unlock;inline_asm,0,2,2,0,3,1,0,0,0,3
+boolean,2,__init_swait_queue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,3,__init_waitqueue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,4,__probestub_ipi_send_cpu,void (i64; i32; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,5,__probestub_ipi_send_cpumask,void (i64; i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,6,__probestub_pelt_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,7,__probestub_pelt_dl_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,8,__probestub_pelt_hw_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,9,__probestub_pelt_irq_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,10,__probestub_pelt_rt_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,11,__probestub_pelt_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,12,__probestub_sched_cpu_capacity_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,13,__probestub_sched_dl_replenish_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,14,__probestub_sched_dl_server_start_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,15,__probestub_sched_dl_server_stop_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,16,__probestub_sched_dl_throttle_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,17,__probestub_sched_dl_update_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,18,__probestub_sched_entry_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,19,__probestub_sched_exit_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,20,__probestub_sched_kthread_stop,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,21,__probestub_sched_kthread_stop_ret,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,22,__probestub_sched_kthread_work_execute_end,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,23,__probestub_sched_kthread_work_execute_start,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,24,__probestub_sched_kthread_work_queue_work,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,25,__probestub_sched_migrate_task,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,26,__probestub_sched_overutilized_tp,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,27,__probestub_sched_pi_setprio,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,28,__probestub_sched_prepare_exec,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,29,__probestub_sched_process_exec,void (i64; i64; i32; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,30,__probestub_sched_process_exit,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,31,__probestub_sched_process_fork,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,32,__probestub_sched_process_free,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,33,__probestub_sched_process_wait,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,34,__probestub_sched_set_need_resched_tp,void (i64; i64; i32; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,35,__probestub_sched_set_state_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,36,__probestub_sched_stat_runtime,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,37,__probestub_sched_switch,void (i64; i1; i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,38,__probestub_sched_update_nr_running_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,39,__probestub_sched_util_est_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,40,__probestub_sched_util_est_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,41,__probestub_sched_wait_task,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,42,__probestub_sched_wake_idle_without_ipi,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,43,__probestub_sched_wakeup,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,44,__probestub_sched_wakeup_new,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,45,__probestub_sched_waking,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,46,__setparam_dl,void (ptr; ptr),50,4,7,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,2,0,0,8
+boolean,47,__setparam_fair,void (ptr; ptr),31,4,4,2,0,2,2,0,sysctl_sched_base_slice,inline_asm,0,0,0,0,2,2,0,0,0,5
+boolean,48,__x64_sys_sched_get_priority_max,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+boolean,49,__x64_sys_sched_get_priority_min,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+boolean,50,account_guest_time,void (ptr; i64),33,4,3,5,0,1,1,1,__percpu_area,helper;inline_asm,1,0,0,0,4,2,0,0,0,5
+boolean,51,account_idle_ticks,void (i64),19,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,3
+boolean,52,account_idle_time,void (i64),15,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+boolean,53,account_process_tick,void (ptr; i32),46,5,2,7,0,1,1,1,__percpu_area,account_system_time;helper;inline_asm,1,0,0,0,5,2,0,0,0,10
+boolean,54,account_steal_time,void (i64),10,1,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+boolean,55,account_system_time,void (ptr; i32; i64),37,2,1,7,0,1,1,2,__percpu_area,account_guest_time;inline_asm,0,0,0,0,6,1,0,0,0,9
+boolean,56,account_user_time,void (ptr; i64),18,2,1,3,0,1,1,1,__percpu_area,inline_asm,0,0,0,0,3,1,0,0,0,4
+boolean,57,arch_cpu_idle_exit,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,58,arch_cpu_idle_prepare,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,59,avg_vruntime,i64 (ptr),75,13,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,1,0,0,10
+boolean,60,balance_idle,i32 (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,61,balance_push_set,void (i32; i1),32,2,2,11,0,0,0,2,__percpu_area;balance_push_callback,__ebpfos_native_member__raw_spin_lock;__ebpfos_native_member__raw_spin_unlock;helper;inline_asm;native_irq_disable;native_irq_enable,1,2,2,0,6,1,0,0,0,6
+boolean,62,balance_stop,i32 (ptr; i64; i64),15,2,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,3
+boolean,63,calc_global_load,void (),41,6,4,0,0,0,0,0,avenrun;calc_load_tasks;calc_load_update;jiffies_64,,0,0,0,0,0,0,0,0,0,2
+boolean,64,calc_global_load_tick,void (ptr),31,6,2,3,0,1,1,0,calc_load_tasks;jiffies_64,inline_asm,0,0,0,0,3,1,0,0,0,5
+boolean,65,calc_load_fold_active,i64 (ptr; i64),19,3,1,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,3
+boolean,66,calc_load_n,i64 (i64; i64; i64; i32),33,0,0,0,1,0,0,4,,,0,0,0,0,0,0,0,0,0,3
+boolean,67,completion_done,i1 (ptr),12,1,0,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,3
+boolean,68,cpu_cluster_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,69,cpu_core_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,70,cpu_idle_poll_ctrl,void (i1),5,1,1,0,0,0,0,1,cpu_idle_force_poll,,0,0,0,0,0,0,0,0,0,0
+boolean,71,cpu_in_idle,i1 (i64),4,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+boolean,72,cpu_smt_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,73,cpufreq_remove_update_util_hook,void (i32),8,0,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+boolean,74,cpus_equal_capacity,i1 (i32; i32),41,7,0,6,0,0,0,2,arch_cpu_scale;arch_hybrid_cap_scale_key;sched_asym_cpucapacity,helper;inline_asm,2,0,0,0,4,4,0,0,0,10
+boolean,75,cpus_share_cache,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+boolean,76,cpus_share_resources,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+boolean,77,cputime_adjust,void (ptr; ptr; ptr; ptr),90,6,4,4,1,4,4,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,2,2,0,0,0,10
+boolean,78,dl_bw_visited,i1 (i32; i64),18,2,1,3,0,0,0,2,__percpu_area,helper;inline_asm,1,0,0,0,2,2,0,0,0,4
+boolean,79,dl_clear_root_domain,void (ptr),123,13,4,21,3,1,1,0,__cpu_active_mask;__percpu_area,__ebpfos_scalar_computation.dl_clear_root_domain;__ebpfos_scalar_computation.dl_clear_root_domain.1;__ebpfos_scalar_computation.dl_clear_root_domain.2;__ebpfos_scalar_computation.dl_clear_root_domain.3;__ebpfos_scalar_computation.dl_clear_root_domain.4;__ebpfos_scalar_computation.dl_clear_root_domain.5;_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;helper;inline_asm,4,2,2,0,9,5,1,0,0,17
+boolean,80,dl_param_changed,i1 (ptr; ptr),36,8,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,6
+boolean,81,double_rq_lock,void (ptr; ptr),39,4,2,12,0,2,2,0,__percpu_area,_raw_spin_lock;inline_asm,0,2,2,0,10,2,0,0,0,4
+boolean,82,effective_cpu_util,i64 (i32; i64; ptr; ptr),73,8,5,7,0,2,2,2,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key,helper;inline_asm,2,0,0,0,5,5,0,0,0,19
+boolean,83,get_avenrun,void (ptr; i64; i32),16,3,3,0,0,1,1,2,avenrun,,0,0,0,0,0,0,0,0,0,0
+boolean,84,get_rr_interval_fair,i32 (ptr; ptr),19,2,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,1,0,0,4
+boolean,85,get_rr_interval_rt,i32 (i64; ptr),10,2,0,1,0,1,1,0,sched_rr_timeslice,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,86,housekeeping_enabled,i1 (i32),6,1,0,0,0,0,0,1,housekeeping,,0,0,0,0,0,0,0,0,0,0
+boolean,87,idle_cpu,i32 (i32),22,4,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+boolean,88,in_sched_functions,i32 (i64),9,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+boolean,89,init_cfs_rq,void (ptr),11,0,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,90,init_dl_bw,void (ptr),20,2,3,0,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,,0,0,0,0,0,0,1,0,0,3
+boolean,91,init_dl_rq,void (ptr),11,0,0,2,0,1,1,0,,init_dl_rq_bw_ratio;inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,92,init_dl_rq_bw_ratio,void (ptr),50,3,4,3,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,inline_asm,0,0,0,0,3,3,2,0,0,10
+boolean,93,init_rt_rq,void (ptr),41,0,8,7,1,1,1,0,,inline_asm,0,0,0,0,7,1,0,0,0,3
+boolean,94,min_vruntime_cb_rotate,void (ptr; ptr),69,3,10,8,0,2,2,0,,__ebpfos_read_64_a16;__ebpfos_read_64_a64;__ebpfos_read_64_a8,0,0,0,0,0,0,0,0,0,18
+boolean,95,nr_context_switches,i64 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_context_switches;__ebpfos_scalar_computation.nr_context_switches.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+boolean,96,nr_context_switches_cpu,i64 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+boolean,97,nr_iowait,i32 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_iowait;__ebpfos_scalar_computation.nr_iowait.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+boolean,98,nr_iowait_cpu,i32 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+boolean,99,nr_running,i32 (),26,2,0,4,1,0,0,0,__cpu_online_mask;__percpu_area,__ebpfos_scalar_computation.nr_running;__ebpfos_scalar_computation.nr_running.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+boolean,100,place_entity,void (ptr; ptr; i32),139,20,8,5,0,2,2,1,sysctl_sched_base_slice;sysctl_sched_features,avg_vruntime;inline_asm,0,0,0,0,4,4,2,0,0,23
+boolean,101,post_init_entity_util_avg,void (ptr),81,12,5,6,0,1,1,0,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key;fair_sched_class,helper;inline_asm,2,0,0,0,4,4,1,0,0,14
+boolean,102,prio_changed_idle,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+boolean,103,prio_changed_stop,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+boolean,104,proc_sched_set_task,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,105,raw_spin_rq_lock_nested,void (ptr; i32),11,0,0,6,0,1,1,0,__percpu_area,_raw_spin_lock;inline_asm,0,1,1,0,5,1,0,0,0,1
+boolean,106,raw_spin_rq_trylock,i1 (ptr),20,0,0,7,0,1,1,0,__percpu_area,_raw_spin_trylock;inline_asm;preempt_schedule_thunk,0,2,2,0,5,1,0,0,0,3
+boolean,107,rq_offline_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+boolean,108,rq_online_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+boolean,109,rto_next_cpu,i32 (ptr),43,5,3,5,1,1,1,0,__percpu_area;nr_cpu_ids,__ebpfos_scalar_computation.rto_next_cpu;inline_asm,0,0,0,0,4,0,0,0,0,9
+boolean,110,sched_cancel_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,111,sched_cpu_starting,i32 (i32),14,2,2,2,0,0,0,1,__num_online_cpus;__percpu_area;calc_load_update;max_load_balance_interval,helper;inline_asm,1,0,0,0,1,1,1,0,0,1
+boolean,112,sched_get_rd,void (ptr),4,0,0,3,0,1,1,0,,inline_asm,0,0,0,0,3,0,0,0,0,0
+boolean,113,sched_post_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,114,sched_task_on_rq,i1 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,115,sched_update_scaling,i32 (),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,1,0,2,2
+boolean,116,select_task_rq_idle,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,117,select_task_rq_stop,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,118,set_next_task_stop,void (ptr; ptr; i1),13,1,1,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,2
+boolean,119,single_task_running,i1 (),9,1,0,2,0,0,0,0,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+boolean,120,sugov_effective_cpu_perf,i64 (i32; i64; i64; i64),5,0,0,0,0,0,0,3,,,0,0,0,0,0,0,0,0,0,0
+boolean,121,sugov_iowait_apply,i64 (ptr; i64; i64),35,3,5,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,8
+boolean,122,sugov_iowait_boost,void (ptr; i64; i32),40,4,6,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,10
+boolean,123,switching_to_idle,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+boolean,124,switching_to_stop,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+boolean,125,task_can_attach,i32 (ptr),10,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,126,task_fork_dl,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,127,task_prio,i32 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,128,task_tick_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,129,to_ratio,i64 (i64; i64),9,0,0,0,0,0,0,2,,,0,0,0,0,0,0,1,0,0,3
+boolean,130,try_wait_for_completion,i1 (ptr),20,2,1,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,5
+boolean,131,update_curr_stop,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,132,update_max_interval,void (),6,1,1,0,0,0,0,0,__num_online_cpus;max_load_balance_interval,,0,0,0,0,0,0,1,0,0,0
+boolean,133,update_rq_avg_idle,void (ptr),27,4,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+boolean,134,vruntime_eligible,i32 (ptr; i64),80,9,0,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,4
+boolean,135,wakeup_preempt_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+boolean,136,yield_task_stop,void (i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+combined,0,__checkparam_dl,i1 (ptr),41,6,0,1,0,1,1,0,sysctl_sched_dl_period_max;sysctl_sched_dl_period_min,inline_asm,0,0,0,0,1,1,0,0,0,8
+combined,1,__cond_resched_lock,i32 (ptr),18,1,0,5,0,1,1,0,__percpu_area,_raw_spin_lock;_raw_spin_unlock;inline_asm,0,2,2,0,3,1,0,0,0,3
+combined,2,__init_swait_queue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,3,__init_waitqueue_head,void (ptr; i64; i64),10,0,3,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,4,__probestub_ipi_send_cpu,void (i64; i32; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,5,__probestub_ipi_send_cpumask,void (i64; i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,6,__probestub_pelt_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,7,__probestub_pelt_dl_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,8,__probestub_pelt_hw_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,9,__probestub_pelt_irq_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,10,__probestub_pelt_rt_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,11,__probestub_pelt_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,12,__probestub_sched_cpu_capacity_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,13,__probestub_sched_dl_replenish_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,14,__probestub_sched_dl_server_start_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,15,__probestub_sched_dl_server_stop_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,16,__probestub_sched_dl_throttle_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,17,__probestub_sched_dl_update_tp,void (i64; i64; i32; i8),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,18,__probestub_sched_entry_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,19,__probestub_sched_exit_tp,void (i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,20,__probestub_sched_kthread_stop,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,21,__probestub_sched_kthread_stop_ret,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,22,__probestub_sched_kthread_work_execute_end,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,23,__probestub_sched_kthread_work_execute_start,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,24,__probestub_sched_kthread_work_queue_work,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,25,__probestub_sched_migrate_task,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,26,__probestub_sched_overutilized_tp,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,27,__probestub_sched_pi_setprio,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,28,__probestub_sched_prepare_exec,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,29,__probestub_sched_process_exec,void (i64; i64; i32; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,30,__probestub_sched_process_exit,void (i64; i64; i1),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,31,__probestub_sched_process_fork,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,32,__probestub_sched_process_free,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,33,__probestub_sched_process_wait,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,34,__probestub_sched_set_need_resched_tp,void (i64; i64; i32; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,35,__probestub_sched_set_state_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,36,__probestub_sched_stat_runtime,void (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,37,__probestub_sched_switch,void (i64; i1; i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,38,__probestub_sched_update_nr_running_tp,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,39,__probestub_sched_util_est_cfs_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,40,__probestub_sched_util_est_se_tp,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,41,__probestub_sched_wait_task,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,42,__probestub_sched_wake_idle_without_ipi,void (i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,43,__probestub_sched_wakeup,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,44,__probestub_sched_wakeup_new,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,45,__probestub_sched_waking,void (i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,46,__setparam_dl,void (ptr; ptr),50,4,7,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,2,0,0,8
+combined,47,__setparam_fair,void (ptr; ptr),31,4,4,2,0,2,2,0,sysctl_sched_base_slice,inline_asm,0,0,0,0,2,2,0,0,0,5
+combined,48,__x64_sys_sched_get_priority_max,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+combined,49,__x64_sys_sched_get_priority_min,i64 (ptr),12,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,7,3
+combined,50,account_guest_time,void (ptr; i64),33,4,3,5,0,1,1,1,__percpu_area,helper;inline_asm,1,0,0,0,4,2,0,0,0,5
+combined,51,account_idle_ticks,void (i64),19,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,3
+combined,52,account_idle_time,void (i64),15,2,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+combined,53,account_process_tick,void (ptr; i32),46,5,2,7,0,1,1,1,__percpu_area,account_system_time;helper;inline_asm,1,0,0,0,5,2,0,0,0,10
+combined,54,account_steal_time,void (i64),10,1,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+combined,55,account_system_time,void (ptr; i32; i64),37,2,1,7,0,1,1,2,__percpu_area,account_guest_time;inline_asm,0,0,0,0,6,1,0,0,0,9
+combined,56,account_user_time,void (ptr; i64),18,2,1,3,0,1,1,1,__percpu_area,inline_asm,0,0,0,0,3,1,0,0,0,4
+combined,57,arch_cpu_idle_exit,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,58,arch_cpu_idle_prepare,void (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,59,avg_vruntime,i64 (ptr),75,13,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,1,0,0,10
+combined,60,balance_idle,i32 (i64; i64; i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,61,balance_push_set,void (i32; i1),32,2,2,11,0,0,0,2,__percpu_area;balance_push_callback,__ebpfos_native_member__raw_spin_lock;__ebpfos_native_member__raw_spin_unlock;helper;inline_asm;native_irq_disable;native_irq_enable,1,2,2,0,6,1,0,0,0,6
+combined,62,balance_stop,i32 (ptr; i64; i64),15,2,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,3
+combined,63,calc_global_load,void (),41,6,4,0,0,0,0,0,avenrun;calc_load_tasks;calc_load_update;jiffies_64,,0,0,0,0,0,0,0,0,0,2
+combined,64,calc_global_load_tick,void (ptr),31,6,2,3,0,1,1,0,calc_load_tasks;jiffies_64,inline_asm,0,0,0,0,3,1,0,0,0,5
+combined,65,calc_load_fold_active,i64 (ptr; i64),19,3,1,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,3
+combined,66,calc_load_n,i64 (i64; i64; i64; i32),33,0,0,0,1,0,0,4,,,0,0,0,0,0,0,0,0,0,3
+combined,67,completion_done,i1 (ptr),12,1,0,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,3
+combined,68,cpu_cluster_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,69,cpu_core_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,70,cpu_idle_poll_ctrl,void (i1),5,1,1,0,0,0,0,1,cpu_idle_force_poll,,0,0,0,0,0,0,0,0,0,0
+combined,71,cpu_in_idle,i1 (i64),4,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+combined,72,cpu_smt_flags,i32 (),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,73,cpufreq_remove_update_util_hook,void (i32),8,0,1,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+combined,74,cpus_equal_capacity,i1 (i32; i32),41,7,0,6,0,0,0,2,arch_cpu_scale;arch_hybrid_cap_scale_key;sched_asym_cpucapacity,helper;inline_asm,2,0,0,0,4,4,0,0,0,10
+combined,75,cpus_share_cache,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+combined,76,cpus_share_resources,i1 (i32; i32),20,2,0,4,0,0,0,2,__percpu_area,helper;inline_asm,2,0,0,0,2,2,0,0,0,4
+combined,77,cputime_adjust,void (ptr; ptr; ptr; ptr),90,6,4,4,1,4,4,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,2,2,0,0,0,10
+combined,78,dl_bw_visited,i1 (i32; i64),18,2,1,3,0,0,0,2,__percpu_area,helper;inline_asm,1,0,0,0,2,2,0,0,0,4
+combined,79,dl_clear_root_domain,void (ptr),123,13,4,21,3,1,1,0,__cpu_active_mask;__percpu_area,__ebpfos_scalar_computation.dl_clear_root_domain;__ebpfos_scalar_computation.dl_clear_root_domain.1;__ebpfos_scalar_computation.dl_clear_root_domain.2;__ebpfos_scalar_computation.dl_clear_root_domain.3;__ebpfos_scalar_computation.dl_clear_root_domain.4;__ebpfos_scalar_computation.dl_clear_root_domain.5;_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;helper;inline_asm,4,2,2,0,9,5,1,0,0,17
+combined,80,dl_param_changed,i1 (ptr; ptr),36,8,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,6
+combined,81,double_rq_lock,void (ptr; ptr),42,4,2,12,0,2,2,0,__percpu_area,_raw_spin_lock;inline_asm,0,2,2,0,10,2,0,0,0,7
+combined,82,effective_cpu_util,i64 (i32; i64; ptr; ptr),73,8,5,7,0,2,2,2,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key,helper;inline_asm,2,0,0,0,5,5,0,0,0,19
+combined,83,get_avenrun,void (ptr; i64; i32),16,3,3,0,0,1,1,2,avenrun,,0,0,0,0,0,0,0,0,0,0
+combined,84,get_rr_interval_fair,i32 (ptr; ptr),19,2,0,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,1,0,0,4
+combined,85,get_rr_interval_rt,i32 (i64; ptr),10,2,0,1,0,1,1,0,sched_rr_timeslice,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,86,housekeeping_enabled,i1 (i32),6,1,0,0,0,0,0,1,housekeeping,,0,0,0,0,0,0,0,0,0,0
+combined,87,idle_cpu,i32 (i32),22,4,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+combined,88,in_sched_functions,i32 (i64),9,0,0,0,0,0,0,1,,,0,0,0,0,0,0,0,0,0,0
+combined,89,init_cfs_rq,void (ptr),11,0,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,90,init_dl_bw,void (ptr),20,2,3,0,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,,0,0,0,0,0,0,1,0,0,3
+combined,91,init_dl_rq,void (ptr),11,0,0,2,0,1,1,0,,init_dl_rq_bw_ratio;inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,92,init_dl_rq_bw_ratio,void (ptr),50,3,4,3,0,1,1,0,sysctl_sched_rt_period;sysctl_sched_rt_runtime,inline_asm,0,0,0,0,3,3,2,0,0,10
+combined,93,init_rt_rq,void (ptr),41,0,8,7,1,1,1,0,,inline_asm,0,0,0,0,7,1,0,0,0,3
+combined,94,min_vruntime_cb_rotate,void (ptr; ptr),69,3,10,8,0,2,2,0,,__ebpfos_read_64_a16;__ebpfos_read_64_a64;__ebpfos_read_64_a8,0,0,0,0,0,0,0,0,0,18
+combined,95,nr_context_switches,i64 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_context_switches;__ebpfos_scalar_computation.nr_context_switches.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+combined,96,nr_context_switches_cpu,i64 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+combined,97,nr_iowait,i32 (),26,2,0,4,1,0,0,0,__cpu_possible_mask;__percpu_area,__ebpfos_scalar_computation.nr_iowait;__ebpfos_scalar_computation.nr_iowait.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+combined,98,nr_iowait_cpu,i32 (i32),8,1,0,2,0,0,0,1,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+combined,99,nr_running,i32 (),26,2,0,4,1,0,0,0,__cpu_online_mask;__percpu_area,__ebpfos_scalar_computation.nr_running;__ebpfos_scalar_computation.nr_running.1;helper;inline_asm,1,0,0,0,1,1,0,0,0,4
+combined,100,place_entity,void (ptr; ptr; i32),139,20,8,5,0,2,2,1,sysctl_sched_base_slice;sysctl_sched_features,avg_vruntime;inline_asm,0,0,0,0,4,4,2,0,0,23
+combined,101,post_init_entity_util_avg,void (ptr),81,12,5,6,0,1,1,0,__percpu_area;arch_cpu_scale;arch_hybrid_cap_scale_key;fair_sched_class,helper;inline_asm,2,0,0,0,4,4,1,0,0,14
+combined,102,prio_changed_idle,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+combined,103,prio_changed_stop,void (i64; ptr; i64),12,1,0,2,0,1,1,1,,inline_asm,0,0,0,0,2,1,0,0,0,2
+combined,104,proc_sched_set_task,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,105,raw_spin_rq_lock_nested,void (ptr; i32),11,0,0,6,0,1,1,0,__percpu_area,_raw_spin_lock;inline_asm,0,1,1,0,5,1,0,0,0,1
+combined,106,raw_spin_rq_trylock,i1 (ptr),20,0,0,7,0,1,1,0,__percpu_area,_raw_spin_trylock;inline_asm;preempt_schedule_thunk,0,2,2,0,5,1,0,0,0,3
+combined,107,rq_offline_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+combined,108,rq_online_fair,void (i64),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,0,0,2,2
+combined,109,rto_next_cpu,i32 (ptr),43,5,3,5,1,1,1,0,__percpu_area;nr_cpu_ids,__ebpfos_scalar_computation.rto_next_cpu;inline_asm,0,0,0,0,4,0,0,0,0,9
+combined,110,sched_cancel_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,111,sched_cpu_starting,i32 (i32),14,2,2,2,0,0,0,1,__num_online_cpus;__percpu_area;calc_load_update;max_load_balance_interval,helper;inline_asm,1,0,0,0,1,1,1,0,0,1
+combined,112,sched_get_rd,void (ptr),4,0,0,3,0,1,1,0,,inline_asm,0,0,0,0,3,0,0,0,0,0
+combined,113,sched_post_fork,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,114,sched_task_on_rq,i1 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,115,sched_update_scaling,i32 (),20,3,1,0,0,0,0,0,__num_online_cpus;normalized_sysctl_sched_base_slice;sysctl_sched_base_slice;sysctl_sched_tunable_scaling,,0,0,0,0,0,0,1,0,2,2
+combined,116,select_task_rq_idle,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,117,select_task_rq_stop,i32 (ptr; i32; i32),7,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,118,set_next_task_stop,void (ptr; ptr; i1),13,1,1,2,0,2,2,0,,inline_asm,0,0,0,0,2,2,0,0,0,2
+combined,119,single_task_running,i1 (),9,1,0,2,0,0,0,0,__percpu_area,helper;inline_asm,1,0,0,0,1,1,0,0,0,1
+combined,120,sugov_effective_cpu_perf,i64 (i32; i64; i64; i64),5,0,0,0,0,0,0,3,,,0,0,0,0,0,0,0,0,0,0
+combined,121,sugov_iowait_apply,i64 (ptr; i64; i64),35,3,5,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,8
+combined,122,sugov_iowait_boost,void (ptr; i64; i32),40,4,6,1,0,1,1,2,,inline_asm,0,0,0,0,1,1,0,0,0,10
+combined,123,switching_to_idle,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+combined,124,switching_to_stop,void (i64; i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0
+combined,125,task_can_attach,i32 (ptr),10,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,126,task_fork_dl,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,127,task_prio,i32 (ptr),8,1,0,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,128,task_tick_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,129,to_ratio,i64 (i64; i64),9,0,0,0,0,0,0,2,,,0,0,0,0,0,0,1,0,0,3
+combined,130,try_wait_for_completion,i1 (ptr),20,2,1,3,0,1,1,0,,_raw_spin_lock_irqsave;_raw_spin_unlock_irqrestore;inline_asm,0,2,2,0,1,1,0,0,0,5
+combined,131,update_curr_stop,void (i64),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,132,update_max_interval,void (),6,1,1,0,0,0,0,0,__num_online_cpus;max_load_balance_interval,,0,0,0,0,0,0,1,0,0,0
+combined,133,update_rq_avg_idle,void (ptr),27,4,2,1,0,1,1,0,,inline_asm,0,0,0,0,1,1,0,0,0,1
+combined,134,vruntime_eligible,i32 (ptr; i64),80,9,0,1,0,1,1,1,,inline_asm,0,0,0,0,1,1,0,0,0,4
+combined,135,wakeup_preempt_stop,void (i64; i64; i32),1,0,0,0,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0
+combined,136,yield_task_stop,void (i64),2,0,0,1,0,0,0,0,,inline_asm,0,0,0,0,1,0,0,0,0,0

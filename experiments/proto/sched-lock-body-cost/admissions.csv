@@ -1,0 +1,17 @@
+stage,copy,form,result,writer_rows,functions,slots,verified,jit_bytes
+compiled,0,base,0,372,156,3829,18001,24581
+compiled,1,base,0,372,156,3829,18001,24581
+compiled,2,base,0,372,156,3829,18001,24581
+compiled,0,select,0,372,156,3823,17999,24546
+compiled,1,select,0,372,156,3823,17999,24546
+compiled,2,select,0,372,156,3823,17999,24546
+compiled,0,boolean,0,372,156,3828,17997,24576
+compiled,1,boolean,0,372,156,3828,17997,24576
+compiled,2,boolean,0,372,156,3828,17997,24576
+compiled,0,combined,0,372,156,3822,17995,24541
+compiled,1,combined,0,372,156,3822,17995,24541
+compiled,2,combined,0,372,156,3822,17995,24541
+context,context,base,0,372,156,3829,18001,24581
+context,context,select,0,372,156,3823,17999,24546
+context,context,boolean,0,372,156,3828,17997,24576
+context,context,combined,0,372,156,3822,17995,24541

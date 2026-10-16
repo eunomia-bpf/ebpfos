@@ -1,0 +1,3 @@
+control,recognizer_refused,executed,reason
+unknown,1,0,binary return range absent
+three,1,0,range admits value 2 whose low bit is not truth

@@ -1,0 +1,8 @@
+source,executed_archive,sha256,identical
+carrier.c,results/proto-sched-lock-body-cost-20261015-01/image-build-01/carrier.c.gz,2948b97d2d7550bf919fc34235e72350ab5c9e0f5882433b3dfa83c2ed1b3e93,1
+abi.h,results/proto-sched-lock-body-cost-20261015-01/image-build-01/abi.h.gz,9f27a16b1bcb17f5a9e305ef5654637051cd0f14e02bf6dad1c956f33a0cf051,1
+inspect.cpp,results/proto-sched-lock-body-cost-20261015-01/attempts/01-build/inspect.cpp.gz,06a3c8380eb4c581814801b6822002eea992f6efafb75e507d1f18556b9243d9,1
+shape-measured.cpp,results/proto-sched-lock-body-cost-20261015-01/attempts/02-forms/shape.cpp.gz,a41e9d89d844551745e9c7bc1aa1feaad323350d6d01f20ee108633cf3ebba86,1
+shape.cpp,results/proto-sched-lock-body-cost-20261015-01/compiler-replay/shape.cpp.gz,95b4188c2dad556a4a188dd98913d5ec981bb8ca609c61577e85cadf2e0ecda9,1
+control.cpp,results/proto-sched-lock-body-cost-20261015-01/attempts/04-compiled/control.cpp.gz,407cf57a209e7a39c27c9b0732241119c3543acc59ccf1d72ed3535cd8f07f6a,1
+context.cpp,results/proto-sched-lock-body-cost-20261015-01/attempts/05-context/context.cpp.gz,1e9fdbed30ac48fad91dae3a2fee97bd8aa8c1da617f364445406605da54a1c6,1
