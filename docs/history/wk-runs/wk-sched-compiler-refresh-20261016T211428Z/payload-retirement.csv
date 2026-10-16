@@ -1,0 +1,3 @@
+path,kind,logical_bytes,allocated_bytes
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T211428Z/controller.log,regular,47,4096
+.build/wk-whole-kernel/wk-scheduler-cut-20261015T052501Z/wk-sched-compiler-refresh-20261016T211428Z/image,symlink,58,0
