@@ -82,3 +82,9 @@ operations and verified view publication. Native VMA attachment/rebinding
 remains experimental. General task-entry routing, live multithreaded view
 changes, larger private components, layout migration and suspended-stack
 retirement remain open.
+
+After evidence commit `6f16aad0c` was pushed, the owned build tree was
+removed: 285,200,384 allocated bytes (272.0MiB), with no
+live process references. [Retirement](launch-data/build-retirement.csv)
+records the deletion. Raw guest output, exact sources/binaries and borrowed
+image inputs remain; concurrent source edits were untouched.
