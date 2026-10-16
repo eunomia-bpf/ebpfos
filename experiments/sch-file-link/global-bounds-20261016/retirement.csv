@@ -1,4 +1,4 @@
-path,allocated_bytes,status
-.build/sch-fair-20261016-01,328912896,removed after pushed analysis/extracts; replay archive retained
-.build/sch-rt-20261016-01,340135936,removed after pushed analysis/extracts; replay archive retained
-.build/sch-deadline-20261016-01,416641024,removed after pushed analysis/extracts; replay archive retained
+path,file_block_sum_including_followed_aliases_bytes,status,counting_limit
+.build/sch-fair-20261016-01,328912896,removed after pushed analysis/extracts; replay archive retained,not unique allocations or measured net reclamation
+.build/sch-rt-20261016-01,340135936,removed after pushed analysis/extracts; replay archive retained,not unique allocations or measured net reclamation
+.build/sch-deadline-20261016-01,416641024,removed after pushed analysis/extracts; replay archive retained,not unique allocations or measured net reclamation

@@ -56,7 +56,9 @@ pass --help. This repair adds no execution credit. Raw Git readback is under
 `results/sch-fair-20261016-01/publication-repair.json.gz`.
 
 After the analysis/extract pushes, all3 completed SCH core build roots are
-removed:1,689,919,488 allocated bytes. [Retirement](retirement.csv).
+removed. [Retirement](retirement.csv). The earlier1,689,919,488-byte description
+summed file blocks while following aliases; it overcounts unique storage and
+is not a measurement of reclaimed space. The extract labels that limitation.
 The234 typed inputs remain in core02/inputs.zip;20 paired final products and
 pre/post-check IR remain in core03/paired-inputs.zip. Current192 handoff
 artifacts remain outside the retired builds; borrowed RT/compiler/image

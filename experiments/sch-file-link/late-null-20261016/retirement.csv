@@ -1,4 +1,4 @@
-path,allocated_bytes,status
-.build/sch-core-20261016-01,143953920,removed after pushed analysis and CSV
-.build/sch-core-20261016-02,1252315136,removed after pushed analysis and CSV
-.build/sch-core-20261016-03,293650432,removed after pushed analysis and CSV
+path,file_block_sum_including_followed_aliases_bytes,status,counting_limit
+.build/sch-core-20261016-01,143953920,removed after pushed analysis and CSV,not unique allocations or measured net reclamation
+.build/sch-core-20261016-02,1252315136,removed after pushed analysis and CSV,not unique allocations or measured net reclamation
+.build/sch-core-20261016-03,293650432,removed after pushed analysis and CSV,not unique allocations or measured net reclamation

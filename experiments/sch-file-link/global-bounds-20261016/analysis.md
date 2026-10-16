@@ -65,3 +65,10 @@ or configuration is introduced.
 the new ELF/owner-table/final-IR triple. `inputs.zip` retains all49 transformed
 inputs and5 emitted products. The earlier fair/rt/deadline build roots retire
 after their reports/extracts were pushed: [retirement](retirement.csv).
+
+All remaining SCH build roots are now removed, leaving zero SCH `.build`
+trees. All224 handoff artifacts and compressed replay inputs remain available.
+[Final cleanup](final-retirement.csv). File-block sums follow aliases and can
+count the same allocation more than once; the retirement extracts label them
+as such, not as measured filesystem reclamation. This also corrects the older
+core cleanup's1.69GB wording. Original raw counters remain unchanged.

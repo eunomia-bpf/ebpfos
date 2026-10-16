@@ -1,5 +1,14 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+SCH's [file-loop retirement/CSVs](../../experiments/sch-file-link/global-bounds-20261016/analysis.md)
+initially sums `Path.stat().st_blocks` over file paths, following source-unit
+aliases and counting their targets again. Its earlier1.69GB core cleanup
+description therefore does not measure unique storage or reclaimed space.
+The analyses and CSV labels are corrected while original counters remain.
+All nine owned build roots are actually absent and224 handoff artifacts remain.
+Directory removal, summed file blocks and net filesystem reclamation are
+different observations, particularly with shared aliases and concurrent writers.
+
 Many lanes storing their own images, IR and expanded logs can fill the shared volume and stop unrelated compiler sessions.
 
 ## What happened
