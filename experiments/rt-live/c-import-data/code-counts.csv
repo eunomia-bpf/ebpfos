@@ -1,0 +1,6 @@
+root,function,form,instructions,bytes
+internal_add_timer,internal_add_timer,jit,32,100
+internal_add_timer,calc_wheel_index,jit,104,394
+internal_add_timer,calc_wheel_index,native,96,334
+internal_add_timer,enqueue_timer,native,36,119
+internal_add_timer,internal_add_timer,native,22,68

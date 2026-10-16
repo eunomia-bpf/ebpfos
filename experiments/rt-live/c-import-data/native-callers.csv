@@ -1,0 +1,4 @@
+root,caller,address,kind,instruction
+internal_add_timer,__mod_timer,18446744071581012310,call,ffffffff81211156:	e8 05 02 00 00                                  	call   ffffffff81211360 <internal_add_timer>
+internal_add_timer,add_timer_on,18446744071581135287,call,ffffffff8122f1b7:	e8 a4 21 fe ff                                  	call   ffffffff81211360 <internal_add_timer>
+internal_add_timer,timers_dead_cpu,18446744071581465950,call,ffffffff8127fd5e:	e8 fd 15 f9 ff                                  	call   ffffffff81211360 <internal_add_timer>

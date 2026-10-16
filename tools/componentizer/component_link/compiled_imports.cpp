@@ -19,6 +19,43 @@
 using namespace llvm;
 using namespace component_link::compiled_import;
 
+// Fast is an optimizer-selected transport for the retained ordinary C source
+// signature. Resolve it to a real C export before LLVM coalesces the symbols.
+// Nothing executes between the caller and provider; no ABI facts are invented.
+static bool directSourceCImport(Function &declaration,const Function &provider) {
+ if(declaration.getCallingConv()!=CallingConv::Fast ||
+    provider.getCallingConv()!=CallingConv::C || declaration.isVarArg() ||
+    provider.isVarArg() || declaration.getFunctionType()!=provider.getFunctionType() ||
+    declaration.getAddressSpace()!=provider.getAddressSpace() ||
+    declaration.hasFnAttribute("ebpfos.scalar-tail") || provider.hasFnAttribute("ebpfos.scalar-tail") ||
+    declaration.hasFnAttribute("ebpfos.varargs") || provider.hasFnAttribute("ebpfos.varargs") ||
+    !sameRegisterABI(declaration,provider) || !completeArgumentRecords(declaration) ||
+    !completeArgumentRecords(provider) || !component_link::sameUnitSourceTypes(declaration,provider))return false;
+ for(const Function *function:{static_cast<const Function *>(&declaration),&provider}) {
+  auto *record=function->getMetadata("ebpfos.source.value-abi");
+  auto *signature=record&&record->getNumOperands()==1?
+    dyn_cast_or_null<DISubroutineType>(record->getOperand(0)):nullptr;
+  if(!signature || signature->getCC()!=0 || signature->getTypeArray().size()!=function->arg_size()+1)return false;
+ }
+ SmallVector<CallInst *,8> calls;
+ for(auto &use:declaration.uses()) {
+  auto *call=dyn_cast<CallInst>(use.getUser());
+  if(!call || !call->isCallee(&use) || call->getFunctionType()!=declaration.getFunctionType() ||
+     call->getCallingConv()!=CallingConv::Fast || call->isMustTailCall() || call->hasOperandBundles())return false;
+  for(unsigned index=0;index<=declaration.arg_size();++index)
+   for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg,Attribute::ByVal,Attribute::ByRef,
+       Attribute::StructRet,Attribute::InAlloca,Attribute::Preallocated,Attribute::Nest,
+       Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
+    if(call->getAttributes().getAttributeAtIndex(index,kind)!=declaration.getAttributes().getAttributeAtIndex(index,kind))return false;
+  calls.push_back(call);
+ }
+ if(calls.empty())return false;
+ declaration.setCallingConv(CallingConv::C);
+ for(auto *call:calls)call->setCallingConv(CallingConv::C);
+ outs()<<"compiled_c_import "<<declaration.getName()<<" calls="<<calls.size()<<'\n';
+ return true;
+}
+
 int main(int argc,char **argv)
 {
  if(argc<4){errs()<<"usage: compiled-imports CALLER.bc OUTPUT.bc PROVIDER.bc ...\n";return 2;}
@@ -43,6 +80,7 @@ int main(int argc,char **argv)
   if(!function.isDeclaration() || function.use_empty() || function.getSection()==".ksyms")continue;
   auto found=definitions.find(function.getName().str());if(found==definitions.end())continue;
   auto &provider=*found->second;
+  if(function.getCallingConv()!=provider.getCallingConv())directSourceCImport(function,provider);
   bool discard=discardedResult(function,provider);
   bool unobserved=unusedPointerArguments(function,provider);
   if((function.getFunctionType()!=provider.getFunctionType() && !discard && !unobserved) || function.getCallingConv()!=provider.getCallingConv() ||

@@ -19,10 +19,12 @@ def main():
     for name in ['driver','elf_plugin','field_tool']:
         p.add_argument('--'+name.replace('_','-'),type=Path)
     p.add_argument('--publication-pass',type=Path)
+    p.add_argument('--null-pass',type=Path,help='check nullable uses after native imports and publication contracts')
     p.add_argument('--c-export',type=Path,help='export selected bodies through their C ABI without runtime adapters')
     p.add_argument('--register-entry',type=Path,help='restore packet roots to checked native registers before C export')
     p.add_argument('--private-arguments',type=Path,help='compact unused trailing scalars of closed compiler-private callees')
     p.add_argument('--provider-manifest',type=Path,help='resolve needed compiled definitions from existing emitted artifacts')
+    p.add_argument('--compiled-imports',type=Path,help='check and resolve source C imports before joining provider definitions')
     p.add_argument('--entry-abi',type=Path)
     p.add_argument('--entry-sites',type=Path)
     p.add_argument("--bpf-cpu",choices=("v3","v4"),default="v4")
@@ -39,6 +41,9 @@ def main():
     if not a.private_arguments and a.entry_abi:
         installed=a.entry_abi.with_name('private-arguments')
         if installed.is_file():a.private_arguments=installed
+    if not a.compiled_imports and a.c_export:
+        installed=a.c_export.with_name('compiled-imports')
+        if installed.is_file():a.compiled_imports=installed
     if any([a.image_link,a.source_btf,a.field_relocator]) and not all([a.image_link,a.source_btf,a.field_relocator]):
         p.error('image-link, source-btf and field-relocator are required together')
     if bool(a.entry_abi)!=bool(a.entry_sites) or (a.entry_abi and not a.driver):
@@ -115,6 +120,10 @@ def main():
                 needed=sorted(undefined&providers.keys()-imported.keys())
                 if not needed:break
                 source=library;library=w/('provider-library'+suffix+'-'+ordinal+'.bc')
+                if a.compiled_imports:
+                    checked=w/('provider-imports'+suffix+'-'+ordinal+'.bc')
+                    command('provider-imports'+suffix+'-'+ordinal,[a.compiled_imports.resolve(),source,checked,*[providers[name]['ir']for name in needed]])
+                    source=checked
                 command('providers'+suffix+'-'+ordinal,['llvm-link-18','--only-needed',source,*[providers[name]['ir']for name in needed],'-o',library])
                 imported.update({name:providers[name]for name in needed})
             (o/('providers'+suffix+'.json.gz')).write_bytes(gzip.compress(json.dumps(imported).encode()))
@@ -127,6 +136,13 @@ def main():
             library=w/('component-contracts'+suffix+'.bc')
             command('publication-contracts'+suffix,['opt-18','-load-pass-plugin='+str(a.publication_pass.resolve()),
                 '-passes=ebpfos-btf-publication-arguments,verify',source,'-o',library])
+        if a.null_pass:
+            # Native rebinding can add stricter consumers after the original
+            # source checks. Reuse the same compiled pass on the final calls.
+            source=library
+            library=w/('component-null-uses'+suffix+'.bc')
+            command('null-uses'+suffix,['opt-18','-load-pass-plugin='+str(a.null_pass.resolve()),
+                '-passes=ebpfos-checked-null-uses,verify',source,'-o',library])
         audit=command('bindings'+suffix,[a.audit_tool.resolve(),library,a.btf.resolve(),
             *[word for path in a.entry_load_refusal for word in ['--entry-load-refusal',path.resolve()]]],accepted=(0,5)if a.largest_closed else(0,))
         if not a.largest_closed:break

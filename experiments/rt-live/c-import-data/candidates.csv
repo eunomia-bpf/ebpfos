@@ -1,0 +1,3 @@
+function,module,source_id,ir_sha256,emitted,load_first,load_second,newly_linked,reason
+can_vma_merge_right,mm,12348,dd54ea6b0fa3b4301e5065fd45d2481fbdd29e9d58e64a02cde3f91768a81b47,False,,,False,incompatible logical source prototype: is_mergeable_anon_vma physical=0 discarded=0 registers=0 complete=1 source=0
+internal_add_timer,kernel/time,6296,fb82ab3e8fe134734533fab4b26626a60ed27d70f2c07fea4097187dc4b572bd,True,0,0,True,

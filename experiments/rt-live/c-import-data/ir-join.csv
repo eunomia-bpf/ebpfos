@@ -1,0 +1,2 @@
+before,after,operands_and_attributes_unchanged
+"%12 = call fastcc i32 @calc_wheel_index(i64 noundef %7, i64 noundef %11, ptr noundef nonnull %2) #6, !dbg !494, !range !495","%12 = call i32 @calc_wheel_index(i64 noundef %7, i64 noundef %11, ptr noundef nonnull %2) #6, !dbg !494, !range !495",True

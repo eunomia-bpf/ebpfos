@@ -10,12 +10,15 @@ def main():
   p.add_argument('--'+name,type=Path,required=True)
  p.add_argument('--register-entry',type=Path);p.add_argument('--module',default='kernel/sched');p.add_argument('--jobs',type=int,default=2);p.add_argument('--limit',type=int)
  p.add_argument('--provider-manifest',type=Path)
+ p.add_argument('--null-pass',type=Path)
+ p.add_argument('--compiled-imports',type=Path)
  a=p.parse_args();w=a.work.resolve();o=a.out.resolve();w.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
  (w/'functions.complete').unlink(missing_ok=True)
  initial=w/'functions.json.tmp';initial.write_text('[]');initial.replace(w/'functions.json')
  rows=json.loads(gzip.decompress(a.manifest.read_bytes()));rows=[r for r in rows if r['status']=='retained'];rows=rows[:a.limit]if a.limit else rows
  source_list=a.native_set.read_text().splitlines();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.image.resolve()))
  def run(d,label,args,env=env):
+  if label=='emit'and a.null_pass:args=[*args,'--null-pass',a.null_pass]
   args=list(map(str,args));r=subprocess.run(args,capture_output=True,env=env)
   (d/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
   if r.returncode:raise RuntimeError(label+': '+str(r.returncode))
@@ -56,7 +59,7 @@ def main():
    (b/'native.def').write_text('\n'.join(declared)+'\n')
    stage='native-boundary';run(d,stage,['opt-18','-load-pass-plugin='+str(a.native_pass),'-passes=ebpfos-native-set,globaldce,verify',b/'image.bc','-o',b/'unit.bc'],dict(env,EBPFOS_NATIVE_SET=str(b/'native.def')))
    item=dict(row,ir_sha256=hashlib.sha256((b/'unit.bc').read_bytes()).hexdigest());(b/'manifest.json.gz').write_bytes(gzip.compress(json.dumps([item]).encode()));(b/(str(row['id'])+'.bc')).symlink_to(b/'unit.bc')
-   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
+   stage='emit';run(d,stage,['python3',Path(__file__).with_name('component.py'),'--manifest',b/'manifest.json.gz','--units',b,'--storage-pass',a.storage_pass,'--publication-pass',a.tools/'publication-current.so','--audit-tool',a.tools/'library-audit-dispatch','--source-authority',b/'source-fields.tsv','--btf',a.image,'--driver',a.tools/'component-driver-current','--elf-plugin',a.tools/'prepare.so','--field-tool',a.tools/'field-tool-published','--c-export',a.tools/'export-abi',*(['--register-entry',a.register_entry]if a.register_entry else[]),*(['--provider-manifest',a.provider_manifest]if a.provider_manifest else[]),*(['--compiled-imports',a.compiled_imports]if a.compiled_imports else[]),'--entry-abi',a.tools/'entry-abi','--entry-sites',a.tools/'entry-points-emitted','--largest-closed','--live-entries-only','--work',b/'component','--out',d/'component'])
    sites=json.loads((b/'component/entry-sites.json').read_bytes())['entries'];site=next((x for x in sites if x['function']==name),None)
    if site is None:raise RuntimeError('no native entry emitted')
    if site['status']!='prepared':raise RuntimeError('native-entry: '+site['status'])

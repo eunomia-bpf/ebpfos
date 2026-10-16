@@ -1,0 +1,14 @@
+case,accepted,message
+previous,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+direct,True,"compiled_c_import provider calls=1
+compiled_import provider"
+address-escape,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+source-field,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=0
+source-missing,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+source-convention,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+musttail,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+bundled,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+site-extension,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=1 complete=1 source=1
+provider-extension,False,incompatible logical source prototype: provider physical=1 discarded=0 registers=0 complete=1 source=1
+native-boundary,True,
+same-fast,True,compiled_import provider
