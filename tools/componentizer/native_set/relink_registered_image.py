@@ -320,6 +320,21 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18 --threads=1",
                             "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
                             "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
+    # Kallsyms grows .rodata after the pahole input was linked. Rebind only
+    # allocation coordinates against this final ELF; preserve nominal IDs and
+    # the allocated .BTF span before compression or symbol stripping.
+    linked_storage = output / "native-resolver/finalize-linked-storage"
+    linked_flags = shlex.split(subprocess.check_output(
+        ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object", "--link-shared"],
+        text=True))
+    run("linked-storage-tool", ["clang++-18", *linked_flags, "-O2", "-std=c++17",
+        "-I" + str(btf_include), Path(__file__).resolve().with_name("finalize_linked_storage.cpp"),
+        "-l:libbpf.so.1", "-lelf", "-lz", "-o", linked_storage])
+    final_btf = output / ".tmp-final-storage.btf"
+    run("linked-storage-coordinates", [linked_storage, output / "vmlinux.unstripped",
+        output / "vmlinux.unstripped", final_btf])
+    run("linked-storage-embed", ["llvm-objcopy-18", "--update-section", ".BTF=" + str(final_btf),
+        "vmlinux.unstripped"])
     run("linux-vmlinux", ["llvm-objcopy-18", "--set-section-flags", ".modinfo=noload", "vmlinux.unstripped", "vmlinux"])
     run("linux-strip-modinfo", ["llvm-objcopy-18", "--remove-section=.modinfo", "-w", "--strip-unneeded-symbol=__mod_device_table__*", "vmlinux"])
     boot = output / "arch/x86/boot"

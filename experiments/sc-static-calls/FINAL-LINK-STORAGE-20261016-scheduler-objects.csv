@@ -1,0 +1,11 @@
+arm,section,name,VAR,offset,bytes,ELF_offset,status,ELF_candidates
+before,.rodata,stop_sched_class,72199,913472,232,1998400,moved,1
+before,.rodata,dl_sched_class,55270,913704,232,1998632,moved,1
+before,.rodata,rt_sched_class,70286,913936,232,1998864,moved,1
+before,.rodata,fair_sched_class,58022,914168,232,1999096,moved,1
+before,.rodata,idle_sched_class,60660,914400,232,1999328,moved,1
+after,.rodata,stop_sched_class,72199,1998400,232,1998400,matching,1
+after,.rodata,dl_sched_class,55270,1998632,232,1998632,matching,1
+after,.rodata,rt_sched_class,70286,1998864,232,1998864,matching,1
+after,.rodata,fair_sched_class,58022,1999096,232,1999096,matching,1
+after,.rodata,idle_sched_class,60660,1999328,232,1999328,matching,1

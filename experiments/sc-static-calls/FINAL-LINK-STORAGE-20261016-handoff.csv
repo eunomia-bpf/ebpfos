@@ -1,0 +1,8 @@
+role,path,sha256
+native_aggregate,/workspaces/repository/.build/sc-l1-refresh-20261016/vmlinux.o,fe6a4804815d414a5cf16d59424734cea919f69f723087acac98cfe784b4d905
+native_IR,/workspaces/repository/.build/sc-l1-refresh-20261016/native.bc,28c4e95e7d50b599b376de1ca0adfe3bd55a96e2981ce940a0019bfdd1dbcf7f
+new_ELF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+new_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/vmlinux.btf,f57b7c0cfc40564f1e5be0842d3a229b16332316af8ec46553fc0f2635c2995c
+new_kernel_image,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/arch/x86/boot/bzImage,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+registration,/workspaces/repository/.build/sc-l1-refresh-20261016/registration.def,564bd70f4a80abfb5c54b56cde97135715cd54731e6dd4e55748bdbf25e8b7ae
+compiler_boundary,/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def,66fc105c5345336a39749dc8204ae80d17e973d828f37aa460e68ac6e06ad798

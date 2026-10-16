@@ -1,0 +1,7 @@
+case,error,result,expected
+valid_noop_witness,0,0,0
+null,0,2,2
+interior,0,2,2
+wrong_prototype,0,2,2
+data,0,2,2
+missing_CAP_SYS_BOOT,-13,load_refused,load_refused

@@ -1,0 +1,13 @@
+role,path,bytes,sha256
+prior_ELF,/workspaces/repository/.build/sc-l1-refresh-20261016/image/vmlinux,77205136,2c41a879a1ea063c693a4de2819b9d394c4aabe5834df1647a4d521d021302f5
+native_aggregate,/workspaces/repository/.build/sc-l1-refresh-20261016/vmlinux.o,125252328,fe6a4804815d414a5cf16d59424734cea919f69f723087acac98cfe784b4d905
+native_IR,/workspaces/repository/.build/sc-l1-refresh-20261016/native.bc,137516668,28c4e95e7d50b599b376de1ca0adfe3bd55a96e2981ce940a0019bfdd1dbcf7f
+new_ELF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/vmlinux,77205144,77147199900a2fd1f139f490406ee554faa4e99f512a7d06b140c6dc843441bd
+new_BTF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/vmlinux.btf,3205521,f57b7c0cfc40564f1e5be0842d3a229b16332316af8ec46553fc0f2635c2995c
+new_kernel_image,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/arch/x86/boot/bzImage,3437568,aeda2428a840a13c3a661bbb34bcd439255c63a45771f7aba73cd34dd72f8ced
+registration,/workspaces/repository/.build/sc-l1-refresh-20261016/registration.def,791866,564bd70f4a80abfb5c54b56cde97135715cd54731e6dd4e55748bdbf25e8b7ae
+compiler_boundary,/workspaces/repository/.build/sc-l1-refresh-20261016/compiler.def,753984,66fc105c5345336a39749dc8204ae80d17e973d828f37aa460e68ac6e06ad798
+final_tool_source,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/source/tools/componentizer/native_set/finalize_linked_storage.cpp,4364,467cb3cf01faaf30cbc9b671d3b6aee03df669b3a91ac0aa7d1676310236b642
+frozen_relink_source,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/source/tools/componentizer/native_set/relink_registered_image.py,24636,7870d99e7a0abe36d14d407aa07153af340be1982e4dd4c354ff639a9e7bf3ec
+final_tool_binary,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/finalize-linked-storage-system,60424,48506e8c7d179311a0e0c56f3f58d92ee5365a42d3218a6e369ba0e30048565d
+pre_final_BTF_ELF,/workspaces/repository/.build/sc-l1-refresh-20261016/datasec-final/image/.tmp_vmlinux1.btf.o,3205792,cf11197ae6b3f708f8c9025172d68e4a77ebecf71cd77854d73a60a917c53a0c
