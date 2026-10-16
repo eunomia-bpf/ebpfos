@@ -1,0 +1,4 @@
+group,native_original_order_samples,native_original_order_ns_per_row_update,native_revised_order_samples,native_revised_order_ns_per_row_update,original_samples,original_ns_per_row_update,revised_samples,revised_ns_per_row_update,restored_samples,restored_ns_per_row_update,revised_over_original
+coverage,3,1568.2274169921875,3,1464.1658325195312,3,1627.6673583984375,3,1878.7855224609375,1,3392.6397094726562,1.1542810100397851
+ordinary/repeat-00,3,1499.1917114257812,3,1489.6718139648438,3,1394.2423706054688,3,1371.4263916015625,1,1334.6829833984375,0.9836355719170993
+ordinary/repeat-01,3,1402.4573364257812,3,1421.158935546875,3,1379.3934936523438,3,1382.1676635742188,1,1574.57080078125,1.0020111519552912

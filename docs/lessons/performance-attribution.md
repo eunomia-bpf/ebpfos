@@ -80,6 +80,20 @@ flags where it expects integers; reading the actual CSV schema fixes only the
 analysis, with its initial source/error retained and no guest rerun. Earlier fragmentation/ENOMEM after code rollback stays. Raw:
 `results/ev-eval-20261016-19/`.
 
+The [SQLite control](../../experiments/eval/usefulness/sqlite-analysis.md)
+first refuses default/WAL setup in native Linux: the retained image disables
+FILE_LOCKING, and its fcntl_setlk stub returns EACCES. Preserve that native
+application/configuration failure; it supplies no compiler rejection. The
+successful private-connection control explicitly uses SQLite's built-in
+unix-none VFS and DELETE journal, and does not establish normal concurrent
+SQLite support. Guest statfs identifies tmpfs, correcting the host recipe's
+ramfs wording. Worker-only counters also change the observation window from
+prior background-inclusive counts. Neither a favorable timing ratio nor the
+earlier protection-loop gain establishes a general application benefit.
+The reused IPC fields are decoded as SQL row updates/connection identity,
+with snapshots zero: give this experiment no COW or physical durability
+credit. Raw: `results/ev-eval-20261016-20/`.
+
 ## What happened
 
 The [completed `175901Z` WK named delta/CSV](../history/wk-runs/wk-20261011T175901Z-completed-name-delta.md)

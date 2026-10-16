@@ -1,0 +1,7 @@
+group,arm,row_updates,sql_transactions,integrity_and_reopen_ok,remaining_files,checksum
+coverage,compiled-counted,1163271,4551,1,0,13690250964335829455
+coverage,native-counted,1163271,4551,1,0,13690250964335829455
+ordinary/repeat-00,compiled-plain,1163271,4551,1,0,13690250964335829455
+ordinary/repeat-00,native-plain,1163271,4551,1,0,13690250964335829455
+ordinary/repeat-01,compiled-plain,1163271,4551,1,0,13690250964335829455
+ordinary/repeat-01,native-plain,1163271,4551,1,0,13690250964335829455

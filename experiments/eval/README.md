@@ -1,5 +1,41 @@
 # Evaluation, 2026-10-16
 
+<!-- sqlite-begin -->
+A new SQLite control tests the existing ordinary memory-policy proposal on a
+different workload. The default/WAL setup refuses in native Linux because the
+retained image disables file locking. Six controls explicitly use SQLite's
+built-in `unix-none` VFS, DELETE journal and a single private connection on
+tmpfs. This does not establish normal concurrent SQLite support. Raw:
+`results/ev-eval-20261016-20/`.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | 272 installed; 30 compiled entries observed in worker-only batches; memory predicate 0 batch calls | [Scope](coverage/sqlite-analysis.md), [entries](coverage/sqlite-entries.csv) |
+| Overhead | Revised/original SQLite batch ratio 0.984–1.002x; BusyBox 0.967–0.984x/accounting 1.270–1.820x native | [Costs](overhead/sqlite-analysis.md), [ratios](overhead/sqlite-ratios.csv) |
+| Switching | One connection and open SQL transactions span controlled updates; ordinary loaded-retarget medians 19.09/23.29 ms | [Scope](switching/sqlite-analysis.md), [summary](switching/sqlite-summary.csv) |
+| Safety | One native default setup failure retained; six controls pass 6,979,626 row updates and 27,306 explicit SQL transactions | [Limits](safety/sqlite-analysis.md), [all outcomes](safety/sqlite-completions.csv), [database checks](safety/sqlite-database.csv) |
+| Usefulness | Existing memory policy gets a distinct SQLite control; earlier protection-loop gain stays workload-specific | [Method and result](usefulness/sqlite-analysis.md), [batch comparison](usefulness/sqlite-benefit.csv) |
+
+All 192 fixed jobs and 1,659 entry-byte comparisons pass in the six
+successful controls. This is the unmodified installed SQLite library with a
+custom C driver; kernel/runtime bodies are reused unchanged. Every row,
+connection identity, integrity check and read-only reopen is checked. No COW,
+physical durability, whole-subsystem closure or general state recovery credit
+is inferred. Earlier late-limit ENOMEM remains. The inherited 2,048-subprogram
+cap stays; no whole-image batch or verifier/JIT/authority change.
+
+The changed memory predicate receives 0 compiled calls and 0 native calls in stable SQLite batches; the compiled worker has 2 calls across all counted phases. The policy is not exercised in these timed batches, so their timing differences do not demonstrate a benefit from that change.
+
+[Run recipe](sqlite_run.py), [reader](sqlite_report.py). Extract with
+`python3 experiments/eval/sqlite_report.py --raw results/ev-eval-20261016-20`.
+Guest statfs establishes tmpfs and corrects the initial host metadata's ramfs
+wording; failed default setup and both executed client versions remain.
+SQLite's [VFS documentation](https://www.sqlite.org/vfs.html) describes the
+built-in no-lock choice. The [five RQs](../../docs/paper/STATUS.md) stay short.
+
+## Earlier: work after rejected publication
+
+<!-- sqlite-end -->
 <!-- refusal-begin -->
 The retained-process experiment now runs application work after faulty
 replacement admission fails and before any healthy publication. Raw:

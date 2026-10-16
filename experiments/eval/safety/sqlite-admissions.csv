@@ -1,0 +1,7 @@
+group,arm,version,root_jit_bytes
+coverage,compiled-counted,1,508
+coverage,compiled-counted,2,720
+ordinary/repeat-00,compiled-plain,1,508
+ordinary/repeat-00,compiled-plain,2,720
+ordinary/repeat-01,compiled-plain,1,508
+ordinary/repeat-01,compiled-plain,2,720

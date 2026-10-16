@@ -1,0 +1,7 @@
+group,arm,version,source_id,rows,rows_per_sql_transaction,filesystem_magic,vfs,journal_mode,synchronous,mmap_size
+coverage,compiled-counted,3.45.1,2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1,1024,256,1021994,unix-none,delete,1,8388608
+coverage,native-counted,3.45.1,2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1,1024,256,1021994,unix-none,delete,1,8388608
+ordinary/repeat-00,compiled-plain,3.45.1,2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1,1024,256,1021994,unix-none,delete,1,8388608
+ordinary/repeat-00,native-plain,3.45.1,2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1,1024,256,1021994,unix-none,delete,1,8388608
+ordinary/repeat-01,compiled-plain,3.45.1,2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1,1024,256,1021994,unix-none,delete,1,8388608
+ordinary/repeat-01,native-plain,3.45.1,2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1,1024,256,1021994,unix-none,delete,1,8388608

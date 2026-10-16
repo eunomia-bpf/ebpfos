@@ -8,18 +8,18 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: six KVM guests test application work after admission
-refuses faulty code and before any healthy publication. Six active refusals
-are followed by 98,310 successful record transactions and 102 COW snapshots.
-The counted compiled guest records 32,768 active-body calls and 0 inactive-body
-calls per post-refusal batch. 272 entries are installed; 48 are observed in
-record batches. All 192 fixed jobs, 7,176,246 transactions, 918 snapshots
-and 1,665 entry-byte comparisons pass. Ordinary full-cohort BusyBox costs
-0.997–1.025x native and accounting 1.254–1.597x; memory-policy batches improve 62.0–65.8%.
-33 loaded retargets are separate from three unchanged selections and earlier
-initial publications. Prior per-call spans and native-policy controls retain
-their own scope. Full-subsystem execution, all-entry per-call costs, broad
-applications, old-frame drain and state recovery remain open. Earlier
-fragmentation/ENOMEM after code rollback remains. The inherited 2,048-subprogram
-cap stays. Latest analyses/CSVs: `refusal-*` in the five experiment directories;
-raw `results/ev-eval-20261016-19/`.
+Latest EV evidence: default SQLite/WAL setup fails in native Linux because
+FILE_LOCKING is disabled. Six explicit private-connection controls using
+SQLite's built-in unix-none VFS and DELETE journal on tmpfs pass 192 jobs,
+6,979,626 row updates in 27,306 explicit SQL transactions, integrity/reopen
+checks and 1,659 entry-byte comparisons. 272 entries are installed; 30
+compiled entries are observed in worker-only batches. The changed memory
+predicate has 0 compiled batch calls; revised/original SQLite batch cost is
+0.984–1.002x. Earlier protection-record gains remain workload-specific.
+Ordinary BusyBox is 0.967–0.984x/accounting 1.270–1.820x native.
+Three cold/six active faulty admissions refuse; SQL transactions span the
+combined refusal/publication protocol. Prior EV19 post-refusal work and EV18
+per-call spans retain their scope. Normal/concurrent SQLite, full-subsystem
+execution, all-entry per-call costs and state recovery remain open. Prior
+ENOMEM after rollback and the inherited 2,048-subprogram cap remain. Latest
+analyses/CSVs: `sqlite-*`; raw `results/ev-eval-20261016-20/`.
