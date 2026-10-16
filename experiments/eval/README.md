@@ -1,5 +1,31 @@
 # Evaluation, 2026-10-16
 
+<!-- exec-call-begin -->
+Concurrent per-call evaluation retains 12 successful KVM guests: eight primary
+and four initial observer diagnostics. Primary runs pass 80 jobs and 9,830,400
+measured updates. Corrected observations retain 1,311,969 paired spans and
+122,880 samples; 31 context-switched calls are excluded.
+
+| Question | New evidence | Analysis and small CSV |
+|---|---|---|
+| Coverage | Both bodies execute on CPUs 0/1/2/3 with pre-call shared-anon/single-user/low-map checks; no unexpected readable inputs | [Scope/correction](coverage/exec-call-analysis.md), [counts](coverage/exec-call-calls.csv), [attempts](coverage/exec-call-observer-attempts.csv) |
+| Overhead | Original/native medians 40/30 ns previous and 30/30 ns next, on every CPU; revised false-return medians 50 ns | [Method/limits](overhead/exec-call-analysis.md), [comparisons](overhead/exec-call-comparisons.csv), [disturbance](overhead/exec-call-case-observer-cost.csv) |
+| Switching | 48 primary requests/44 retargets; only 14 intersect measured loops; heartbeat tails retained | [Limits](switching/exec-call-analysis.md), [intersections](switching/exec-call-overlap.csv), [heartbeat](switching/exec-call-heartbeat.csv) |
+| Safety | Primary 24 active plus four cold faulty-body refusals; finite application checks pass before next publication | [Scope](safety/exec-call-analysis.md), [refusals](safety/exec-call-refusals.csv), [ordering](switching/exec-call-refusal-work-order.csv) |
+| Usefulness | Ordinary unlocked cost reductions 59.8–59.9% one worker/92.7–95.0% per aggregate update four workers, despite slower revised predicate | [Scoped result](usefulness/exec-call-analysis.md), [all case ratios](usefulness/exec-call-ratios.csv) |
+
+Raw: `results/ev-eval-20261016-32/`. Review found that the initial observer
+normalized the Boolean result but read the direction argument as a full
+register. Only observed guests repeat; no actual wrong-direction count is
+established. Four initial outputs remain diagnostics. Two ordinary pairs,
+cache-warming probes, coarse timestamp steps and variable observer/guest costs
+supply no universal few-nanosecond or disruption bound. Existing locked/fork/
+thread negatives, larger-pool regressions and ENOMEM after code rollback remain.
+No new source policy, kernel/product-runtime/verifier/JIT/authority/budget
+change or whole-image batch. [Runner](exec_call_run.py), [reader](exec_call_report.py).
+The five RQs stay unchanged.
+<!-- exec-call-end -->
+
 <!-- exec-begin -->
 Independent exec-started clients extend the existing ordinary-memory proposal
 to single-user address spaces on all four CPUs. Eight KVM guests pass 80 jobs,

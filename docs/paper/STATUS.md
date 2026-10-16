@@ -8,7 +8,22 @@
 
 Experiments and current evidence: [`experiments/eval/README.md`](../../experiments/eval/README.md). These are evaluation questions for the full system; partial results do not narrow its goal. The existing manuscript is historical and has not been updated or published by this lane.
 
-Latest EV evidence: independent exec-started guarded-memory clients reach the
+Latest EV evidence: corrected one/four-worker observations retain 1,311,969
+paired function spans on CPUs 0/1/2/3, with 31 context-switch exclusions.
+Original/native medians are 40/30 ns for previous-VMA checks and 30/30 ns for
+next-VMA checks; revised false-return medians are 50 ns. The application gain
+is therefore not a faster predicate: two ordinary pairs retain unlocked cost
+reductions of 59.8–59.9% (one worker) and 92.7–95.0% per aggregate update (four).
+Probes warm fields and perturb timings; this is no universal compiler price.
+Eight primary KVM guests pass 80 jobs/9,830,400 measured updates; four initial
+observer guests remain diagnostics after a Boolean argument-width review
+correction. Only 14 of 48 primary requests intersect measured loops; 24 active
+faulty-body refusals retain successful work before next publication.
+Analyses/22 CSVs: `experiments/eval/*/exec-call-*`; raw
+`results/ev-eval-20261016-32/`. Existing negative cases and state-recovery limits
+remain; no new source policy or whole-image batch.
+
+Prior independent-process evidence: independent exec-started guarded-memory clients reach the
 existing ordinary-memory proposal on CPUs 0/1/2/3 with one mm user. Eight KVM
 guests pass 80 jobs, 11,304,960 measured updates, 2,826,240 warm-up updates,
 14,490 COW checks and 4,140 access probes. Unlocked measured batch cost falls

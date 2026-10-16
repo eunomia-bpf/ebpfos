@@ -1,0 +1,3 @@
+attempt,guests,workload_pass,per_call_claim,argument,result,reason
+initial,4,1,0,full 64-bit context word,low 8-bit C Boolean,review correction; no wrong-direction count established; raw upper argument bits not recorded
+corrected,4,1,1,low 8-bit C Boolean,low 8-bit C Boolean,new observed guests; ordinary guests retained; do not attribute changed timings to argument mask

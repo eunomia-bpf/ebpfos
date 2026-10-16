@@ -40,3 +40,20 @@ Only the counted controls repeat. Reading the declared low byte and separately c
 
 
 The [independent WK readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/ev26-readback.md) redecodes the actual corrected per-CPU buckets:all743,706 returns match the16 controlled policy cases,including319,488 false-byte/nonzero-upper-word observations. Both initial deficits remain explicit and the changed compiled window total is not attributed to the width repair. This adds bounded actual predicate/application coverage for one already linked body,with no new per-call timing or source-register normalization.
+
+## Direction-argument review recurrence, 2026-10-16
+
+The [EV concurrent call-span experiment](../../experiments/eval/coverage/exec-call-analysis.md)
+initially normalized the Boolean return but tested the merge-direction argument
+as a full register. Review caught the inconsistent observation width. No actual
+wrong-direction count is established: upper argument bits were not recorded.
+Keep all four successful initial observed guests and their source as diagnostics;
+only four observed guests repeat, with both argument and result read at the
+declared eight-bit C Boolean width. The four ordinary workload guests remain.
+[The attempt CSV](../../experiments/eval/coverage/exec-call-observer-attempts.csv)
+separates these scopes. Corrected observations retain 122,880 samples, with
+31 context-switch exclusions. Different guest timings are not attributed to
+the mask, and no kernel declaration, source body or verifier/JIT rule changes.
+Raw: `results/ev-eval-20261016-32/initial-observed/`, `initial-observer/` and
+`observed/`. This is a review correction at the tracing boundary, distinct
+from the earlier observed false-return mismatch and malformed raw-i1 FFI.
