@@ -1,0 +1,5 @@
+group,functions,advanced,admitted,lost,before_own,after_own,class_remaining,baseline_byte_equal
+failure_class,54,41,7,0,0,7,6,54
+controls,2,0,1,0,1,2,0,2
+all,56,41,8,0,1,9,6,56
+lost_WK_admissions,8,0,8,0,0,8,0,8

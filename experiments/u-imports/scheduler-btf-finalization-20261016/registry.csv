@@ -1,0 +1,6 @@
+run,diagnostic,loads,registry_entries,registry_groups,guest_btf_equal,btf_payload_sha256,executed_originals
+poc,True,16,7029,1,True,3997ed1050175a3126779ded44579589b22e66001236cf28870fd208284e7235,0
+image-poc,True,8,7029,1,True,67c0e388ccb3875f01f70d7e1ff125672cc19db39a5f71fdbb5301ee44938fcd,0
+bound-poc,False,8,7029,1,True,67c0e388ccb3875f01f70d7e1ff125672cc19db39a5f71fdbb5301ee44938fcd,0
+class-before,False,56,7029,1,True,3997ed1050175a3126779ded44579589b22e66001236cf28870fd208284e7235,0
+class-after,False,57,7029,1,True,67c0e388ccb3875f01f70d7e1ff125672cc19db39a5f71fdbb5301ee44938fcd,0

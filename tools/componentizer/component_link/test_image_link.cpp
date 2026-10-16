@@ -14,15 +14,22 @@
 #include <fstream>
 #include <unistd.h>
 namespace {
-struct Shape { unsigned displacement=16, size=64, padding=0; bool renamed=false, narrow=false, tagged=false; };
+struct Shape { unsigned displacement=16, size=64, padding=0; bool renamed=false, narrow=false, tagged=false; std::string callbackArgument; };
 struct Fixture { unsigned root, variable, operation, prototype, native, nativePrototype, word; };
 Fixture fixture(const std::string &path, Shape shape) {
  btf *b=btf__new_empty();
  for(unsigned i=0;i<shape.padding;++i)btf__add_int(b,("padding"+std::to_string(i)).c_str(),1,0);
  unsigned word=btf__add_int(b,"u64",8,0), byte=btf__add_int(b,"u8",1,0);
  unsigned member=shape.narrow ? byte : word;
+ unsigned callback=0;
+ if(!shape.callbackArgument.empty()) {
+  unsigned proto=btf__add_func_proto(b,word);
+  btf__add_func_param(b,shape.callbackArgument.c_str(),word);
+  callback=btf__add_ptr(b,proto);
+ }
  unsigned root=btf__add_struct(b,"__percpu_layout",shape.size);
  btf__add_field(b,shape.renamed?"other":"allocation",member,shape.displacement*8,0);
+ if(callback)btf__add_field(b,"callback",callback,32*8,0);
  unsigned variable=btf__add_var(b,"__percpu_area",BTF_VAR_GLOBAL_ALLOCATED,root);
  btf__add_datasec(b,".data..percpu",shape.size);btf__add_datasec_var_info(b,variable,0,shape.size);
  unsigned pointer=btf__add_ptr(b,root), proto=btf__add_func_proto(b,word);
@@ -41,8 +48,8 @@ std::unique_ptr<Module> source(LLVMContext &context,Fixture f,const std::string 
  "define i64 @body(i64 %dynamic) {\n"
  " %base = call ptr inttoptr(i64 154 to ptr)(ptr @__percpu_area), !ebpfos.btf.pointee !2\n"
  " %null = icmp eq ptr %base, null\n br i1 %null, label %bad, label %live\nbad:\n ret i64 0\nlive:\n"
- " %field = getelementptr i8, ptr %base, i64 "+std::string(mode=="dynamic"?"%dynamic":"16")+
- (mode=="no_coordinate"?"\n":", !ebpfos.btf.pointee !3\n")+
+ " %field = getelementptr i8, ptr "+std::string(mode=="dynamic_descriptor"?"@__percpu_area":"%base")+", i64 "+std::string(StringRef(mode).starts_with("dynamic")?"%dynamic":"16")+
+ (mode=="no_coordinate" || mode=="dynamic_untyped" || mode=="dynamic_descriptor"?"\n":", !ebpfos.btf.pointee !3\n")+
  " %value = load i64, ptr %field, !ebpfos.btf.access !5\n"
  " %tick = call i64 @native_tick(), !ebpfos.native.entry !4\n";
  if(mode=="escape")text+=" %integer = ptrtoint ptr %base to i64\n";
@@ -59,6 +66,10 @@ std::unique_ptr<Module> source(LLVMContext &context,Fixture f,const std::string 
  auto *assembly=InlineAsm::get(FunctionType::get(Type::getInt64Ty(context),{PointerType::get(context,0)},false),
       prefix(f.operation,payload),"={r0},{r1},~{memory}",true);
  auto *site=CallInst::Create(assembly->getFunctionType(),assembly,{m->getGlobalVariable("__percpu_area")},"instruction",where);
+ if(mode=="dynamic_descriptor")
+  for(auto &i:instructions(*body))if(auto *gep=dyn_cast<GetElementPtrInst>(&i)) {
+   site->moveAfter(gep);site->setArgOperand(0,gep);break;
+  }
  site->addFnAttr(Attribute::get(context,"ebpfos.koperation.func",std::to_string(f.operation)));
  site->addFnAttr(Attribute::get(context,"ebpfos.koperation.payload",std::to_string(payload)));
  site->setMetadata("ebpfos.koperation.func",MDNode::get(context,constant(context,32,f.operation)));
@@ -95,7 +106,10 @@ int main(int argc,char **argv) {
      auto *marker=i.getMetadata("ebpfos.btf.pointee");
      success &= marker && marker->getNumOperands()==2 && number(marker->getOperand(0))==0 && number(marker->getOperand(1))==0;
     }
-    if(auto *gep=dyn_cast<GetElementPtrInst>(&i))success &= cast<ConstantInt>(gep->getOperand(1))->equalsInt(shape.displacement);
+    if(auto *gep=dyn_cast<GetElementPtrInst>(&i)) {
+     if(StringRef(mode).starts_with("dynamic"))success &= isa<Argument>(gep->getOperand(1));
+     else success &= cast<ConstantInt>(gep->getOperand(1))->equalsInt(shape.displacement);
+    }
     if(auto *call=dyn_cast<CallInst>(&i);call && call->isInlineAsm()) {
      success &= call->getFnAttr("ebpfos.koperation.func").getValueAsString()==std::to_string(target.operation);
      success &= call->getFnAttr("ebpfos.koperation.payload").getValueAsString()==std::to_string((uint64_t(target.operation)<<24)|shape.displacement);
@@ -114,10 +128,28 @@ int main(int argc,char **argv) {
  check("changed_member_contract",{32,80,3,false,false,true},"",false);
  check("cross_allocation_read",{60,64,3},"",false);
  check("dynamic_root_coordinate",{32,80,3},"dynamic",false);
+ check("identical_layout_dynamic_address",{16,64,3},"dynamic_untyped",true);
+ check("identical_layout_dynamic_descriptor",{16,64,3},"dynamic_descriptor",true);
+ check("changed_layout_dynamic_address",{32,80,3},"dynamic_untyped",false);
+ check("changed_layout_dynamic_descriptor",{32,80,3},"dynamic_descriptor",false);
+ check("identical_layout_inexact_dynamic_marker",{16,64,3},"dynamic",false);
+ check("identical_layout_invalid_root_extent",{16,64,3},"wrong_root",false);
  check("escaped_root",{32,80,3},"escape",false);
  check("inexact_source_gep",{32,80,3},"wrong_gep",false);
  check("descriptor_bytes_disagree",{32,80,3},"wrong_descriptor",false);
  check("root_extent_disagrees",{32,80,3},"wrong_root",false);
+ for(auto [first,second]:{std::pair{"value","renamed"},
+                         std::pair{"value__nullable","value__nullable"},
+                         std::pair{"value__nullable","value"},
+                         std::pair{"value__nullable","other__nullable"}}) {
+  Shape left,right;left.callbackArgument=first;right.callbackArgument=second;
+  auto f=fixture(a,left);fixture(b,right);LLVMContext context;auto m=source(context,f,"dynamic_untyped");
+  ebpfos::BTF old(a.c_str()),next(b.c_str());unsigned shift=btf__add_btf(old.data,next.data)-1;
+  Relocations types(old,next,shift);Link link(*m,old,next,types);
+  bool expected=StringRef(first)==second || (!StringRef(first).contains("__") && !StringRef(second).contains("__"));
+  bool pass=link.identicalCpuLayout==expected;failures+=!pass;
+  csv<<"cpu_callback_"<<first<<"_to_"<<second<<','<<expected<<','<<link.identicalCpuLayout<<",1,"<<pass<<'\n';
+ }
  // Several native allocation views can have the same ordinary C record
  // name and layout. Only the corresponding VAR supplies the field owner.
  for (std::string mode : {"same_allocation", "changed_layout", "changed_contract",

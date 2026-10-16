@@ -6,6 +6,7 @@
 #include <llvm/IR/DebugInfo.h>
 #include <llvm/IR/InlineAsm.h>
 #include <llvm/IR/InstIterator.h>
+#include <llvm/Analysis/ValueTracking.h>
 #include <llvm/IR/Verifier.h>
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/Bitcode/BitcodeWriter.h>
@@ -43,7 +44,7 @@ std::string prefix(unsigned id, uint64_t payload) {
 struct Link {
  Module &module; ebpfos::BTF &old, &next; Relocations &types;
  ebpfos::CpuAreaView before{}, after{};
- bool cpu = false;
+ bool cpu = false, identicalCpuLayout = false;
  json::Array coordinates;
  unsigned instructions = 0, gepChanges = 0, descriptorChanges = 0;
  std::map<Instruction *, std::pair<unsigned,int64_t>> origins;
@@ -51,7 +52,24 @@ struct Link {
  Link(Module &m, ebpfos::BTF &a, ebpfos::BTF &b, Relocations &r)
      : module(m), old(a), next(b), types(r) {
   auto x = ebpfos::cpuAreaView(old), y = ebpfos::cpuAreaView(next);
-  if (x && y) { before = *x; after = *y; cpu = true; }
+  if (x && y) {
+   before = *x; after = *y; cpu = true;
+   std::set<std::pair<unsigned,unsigned>> compared;
+   identicalCpuLayout=types.sameTags(before.variable,after.variable) &&
+       old.sameGraph(before.type,types.delta+after.type,compared);
+   // Function-pointer members can carry verifier contracts in parameter
+   // names. Ordinary C argument spellings do not affect storage identity.
+   for(auto [a,b]:compared) {
+    const auto *left=old.type(a), *right=old.type(b);
+    if(!identicalCpuLayout || !btf_is_func_proto(left))continue;
+    for(unsigned i=0;i<btf_vlen(left);++i) {
+     StringRef first=btf__name_by_offset(old.data,btf_params(left)[i].name_off);
+     StringRef second=btf__name_by_offset(old.data,btf_params(right)[i].name_off);
+     if((first.contains("__") || second.contains("__")) && first!=second)
+      identicalCpuLayout=false;
+    }
+   }
+  }
   for (Function &f : module) for (Instruction &i : llvm::instructions(f)) {
    ++instructions;
    if (auto *node = i.getMetadata("ebpfos.btf.pointee")) {
@@ -101,8 +119,14 @@ struct Link {
     oldBase = known->second.second;
    }
    APInt displacement(64,0);
-   if (!gep->accumulateConstantOffset(module.getDataLayout(), displacement))
+   if (!gep->accumulateConstantOffset(module.getDataLayout(), displacement)) {
+    // Numeric BTF IDs can change while every allocation and field stays at
+    // the same byte coordinate. Preserve an unclassified dynamic address in
+    // that case; this proves no index bound or pointer fact. A source marker
+    // claiming a constant coordinate must still agree with the actual GEP.
+    if (identicalCpuLayout && origin==origins.end()) continue;
     throw std::runtime_error("dynamic CPU root address needs symbolic source emission");
+   }
    int64_t oldOffset = origin == origins.end() ? displacement.getSExtValue() : origin->second.second;
    if (origin != origins.end() && origin->second.first != before.type)
     throw std::runtime_error("CPU GEP has a different source allocation");
@@ -290,6 +314,11 @@ struct Link {
      throw std::runtime_error("CPU payload disagrees with its footprint");
     auto *operand = call->arg_size() ? call->getArgOperand(0)->stripPointerCasts() : nullptr;
     auto *global = dyn_cast_or_null<GlobalVariable>(operand);
+    // With an exactly unchanged CPU storage graph, retain the original
+    // derived operand and let normal verification check its arithmetic.
+    // Changed layouts still require the existing direct symbolic template.
+    if (!global && identicalCpuLayout && operand)
+     global=dyn_cast<GlobalVariable>(getUnderlyingObject(operand));
     if (!global || !global->getMetadata("ebpfos.percpu.area.root"))
      throw std::runtime_error("CPU descriptor operand needs symbolic source emission");
     unsigned shifted=coordinate(offset,width,function.getName());

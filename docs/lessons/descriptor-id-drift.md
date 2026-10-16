@@ -159,3 +159,5 @@ and exact source-write declarations together. All 135 scheduler originals now
 load as one object in KVM; 28 host controls include unknown arithmetic/escape
 and partial-output refusals. This is complete admission, with zero active
 entries and no source differential or per-call timing yet.
+
+The [October16 scheduler finalization comparison/CSVs](../../experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) again finds encoded old IDs inside prepared inputs after ordinary rebinding. The extractor omitted their named instruction-binding table; restore that table against the source image before the existing image linker relocates code and exact source declarations. Eight stale-image loads are diagnostics, not admission gains. An exactly equal complete CPU storage graph can preserve unclassified dynamic expressions and derived template operands while changing IDs; changed layouts and callback contracts still refuse. All88 final relocated member inputs are byte-identical after the stricter callback-contract check. The remaining dynamic index still rejects as unbounded; successful relocation is not a bounds proof.

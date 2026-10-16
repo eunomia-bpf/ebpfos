@@ -214,6 +214,14 @@ control flow remain. Dynamic whole-area arithmetic, escapes, incompatible
 storage and inconsistent source metadata refuse before output is opened.
 Native kfunc records also retain matching original symbols and prototypes.
 This is a compiler image relocation, not admission or real-entry activation.
+When the complete per-CPU storage graph and its variable contracts are equal,
+unclassified dynamic addresses and descriptor operands derived from the original
+template keep their source expressions. This supplies no index bound. Changed
+layouts still require symbolic coordinates; inconsistent constant-coordinate
+markers still refuse. Extracted inputs that omit the named instruction bindings
+must first restore them against their source image with
+`ebpfos-koperation-bindings`, before image relocation and ordinary target-image
+lowering.
 
 `field_relocate.cpp OLD_BTF NEW_BTF INPUT.tsv OUTPUT.tsv TYPES.csv` preserves
 exact source write declarations across equal storage layouts. An optional

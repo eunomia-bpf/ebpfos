@@ -1,0 +1,39 @@
+role,path,bytes,sha256
+before ELF,.build/p-native-binding-bulk-20261014/checked-class/image-03/vmlinux,71487208,f25ba6cb64f4517e27056aca69f009169364488b7c3b22eb633c86c6f09730d2
+before boot,.build/p-native-binding-bulk-20261014/checked-class/image-03/arch/x86/boot/bzImage,3351552,761333bc7163b39b43a91391ad13ddc7de0db80e9c328f59480415ae77099249
+after ELF,.build/u-sched-writers-20261016/image2/vmlinux,71487264,a887672c145de151347cfc82cac1efa87390b419bd7f8bf007210f328d9b765e
+after boot,.build/u-sched-writers-20261016/image2/arch/x86/boot/bzImage,3351552,9e000dad4791b1a801387740004abbe9cfe20f55121fa40b8cd42d19df409a90
+machine object,.build/p-native-binding-bulk-20261014/checked-class/image-03/vmlinux.o,121645712,0306bf63a04136482ea65f505fc4eb67813727e0cac52adff4a87ef4e362ded5
+native definition,.build/p-native-binding-bulk-20261014/checked-class/image-03/native-list/linux/ebpfos_native_set.def,611811,6f544456fa4bc296c1a1f379507bfc2591e2329d976dc01f91b63f99f4ae6496
+new image linker,.build/u-sched-writers-20261016/image-link,145528,e9300bff6fcdd14c0d372398ac6c207cb719b554eb9a913606c12a76f7345ec5
+resolver,.build/u-sched-writers-20261016/image2/native-resolver/resolve_btfids,2442152,2b666afce7a64c7acfd6a72038d4e2770f7c055caf8a1ea03df42d079fb9581b
+frozen abi.so,.build/u-sched-writers-20261016/tools/abi.so,325632,df9b093fb14aabe2714bdc1df7e51bc85028d995a14861099171b9d27630e2d3
+frozen arg-packets.so,.build/u-sched-writers-20261016/tools/arg-packets.so,477424,7498bcf6f186966744d277a5bfd2c889625973942d64c19182b443fc5cf63793
+frozen assembly.so,.build/u-sched-writers-20261016/tools/assembly.so,1868872,5238d928aa8fd2d020d205ff62fc0352566b048e8c321b4436f0352ac96685aa
+frozen bounds.so,.build/u-sched-writers-20261016/tools/bounds.so,50296,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+frozen clamp.so,.build/u-sched-writers-20261016/tools/clamp.so,117736,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+frozen cttz.so,.build/u-sched-writers-20261016/tools/cttz.so,90128,80607e5e0062cf17e8eae72cd07cc2c65d970dd183f175876ca83721458f4fce
+frozen driver,.build/u-sched-writers-20261016/tools/driver,2172608,f9d9b4c67d658bd1c356c996fdbd83997a7bdc8348885a44fc6c5984057e3e84
+frozen fences.so,.build/u-sched-writers-20261016/tools/fences.so,286832,6c69fe266ef4b7ac85ed06b9497dbfa3ed2adabe7edf36bb9d881b64b4d23dfc
+frozen field-tool,.build/u-sched-writers-20261016/tools/field-tool,2269144,eda15c6bc44587a102ec6dbacd235545fe277bb834fd20b13614f1ca9469a421
+frozen identities.so,.build/u-sched-writers-20261016/tools/identities.so,34488,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+frozen induction.so,.build/u-sched-writers-20261016/tools/induction.so,45880,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+frozen kernel-globals.so,.build/u-sched-writers-20261016/tools/kernel-globals.so,375248,1c4589937ea380cb8be145817724a948588323236c69bd9d29327fa1a8819994
+frozen kop-bindings.so,.build/u-sched-writers-20261016/tools/kop-bindings.so,520432,0dd916e825bc357a060294521f41f69234da0e82b5a42d7924572ebe1f5fb52f
+frozen linker,.build/u-sched-writers-20261016/tools/linker,2125208,c3b2921afc26204b5129664a2f0bfb25c725b1240d443542a6af4ff041957c55
+frozen loader,.build/u-sched-writers-20261016/tools/loader,3614512,dda8835f56feefd0664b446c063af01fb3ed04e9873d210e9b4131ef97c89294
+frozen loop-counts.so,.build/u-sched-writers-20261016/tools/loop-counts.so,985304,3c7327afeb561c5f834f3118660ec94d42f6fdbd380e369eaf50b782fa6f9dbb
+frozen memory.so,.build/u-sched-writers-20261016/tools/memory.so,293568,b4c2278a0c916dc37f71c70c854b374687b2c59c057da696e47dfd1a2652a743
+frozen null-checks.so,.build/u-sched-writers-20261016/tools/null-checks.so,226640,af85b6b890d51adafb526934dfef29fb092c18e940576626e4868faeca691d7b
+frozen offsets.so,.build/u-sched-writers-20261016/tools/offsets.so,124240,09efd05417901fd30aa9fe447ba759d25be7c76d285046c0e7bc3f479988bf6c
+frozen returns.so,.build/u-sched-writers-20261016/tools/returns.so,135080,b135c2936bb6dc817b2c3a3f8e624588d93af426739a4089b421e02137746634
+frozen rounded.so,.build/u-sched-writers-20261016/tools/rounded.so,45616,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+frozen roundtrips.so,.build/u-sched-writers-20261016/tools/roundtrips.so,40480,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+frozen scalar-switches.so,.build/u-sched-writers-20261016/tools/scalar-switches.so,50744,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+frozen scaled.so,.build/u-sched-writers-20261016/tools/scaled.so,35440,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+frozen sections.so,.build/u-sched-writers-20261016/tools/sections.so,74512,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+frozen subprograms.so,.build/u-sched-writers-20261016/tools/subprograms.so,404840,14ab52aa3f74f9d43633b13b3a93fd5f76f2ad03acbac3e4fb95ec3d7c62c262
+frozen tables.so,.build/u-sched-writers-20261016/tools/tables.so,223496,240c8cc9198d06a169c7b27c6c88bd4b4b5a3b9d2e627be593812ec781eab479
+frozen types.so,.build/u-sched-writers-20261016/tools/types.so,2070752,7d5a6816380e7b6d55db2f60ab9b77fd79144b59fc84fa6cd7e9b8eb631233b8
+frozen wide-integers.so,.build/u-sched-writers-20261016/tools/wide-integers.so,63328,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+product field relocator,.build/u-sched-writers-20261016/field-relocate,63096,925717b3d6dc05c3a798f55e16fde4326f7e851a6b38616d3c523490916c51f3

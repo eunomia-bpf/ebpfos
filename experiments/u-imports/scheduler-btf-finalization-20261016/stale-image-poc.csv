@@ -1,0 +1,9 @@
+function,rc,own,message
+raw_spin_rq_lock_nested,-2,False,kfunc btf_id 37786 is not registered as a KOperation
+raw_spin_rq_trylock,-2,False,kfunc btf_id 37786 is not registered as a KOperation
+double_rq_lock,-2,False,kfunc btf_id 37786 is not registered as a KOperation
+_raw_spin_rq_lock_irqsave,-2,False,kfunc btf_id 37786 is not registered as a KOperation
+account_user_time,-13,False,pointer store: field authority missing for func#1 type=31309 off=149416 size=4
+account_system_index_time,-22,False,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+account_process_tick,-13,False,pointer store: field authority missing for func#1 type=31309 off=149416 size=4
+calc_global_load_tick,0,True,

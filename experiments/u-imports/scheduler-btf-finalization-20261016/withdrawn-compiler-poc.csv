@@ -1,0 +1,17 @@
+function,arm,rc,own,message
+raw_spin_rq_lock_nested,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+raw_spin_rq_lock_nested,after,-3,False,arg#0 reference type('STRUCT rq') is ambiguous
+raw_spin_rq_trylock,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+raw_spin_rq_trylock,after,-3,False,arg#0 reference type('STRUCT rq') is ambiguous
+double_rq_lock,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+double_rq_lock,after,-3,False,arg#0 reference type('STRUCT rq') is ambiguous
+_raw_spin_rq_lock_irqsave,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+_raw_spin_rq_lock_irqsave,after,-3,False,arg#0 reference type('STRUCT rq') is ambiguous
+account_user_time,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+account_user_time,after,-3,False,arg#0 reference type('STRUCT task_struct') is ambiguous
+account_system_index_time,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+account_system_index_time,after,-3,False,arg#0 reference type('STRUCT task_struct') is ambiguous
+account_process_tick,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+account_process_tick,after,-3,False,arg#0 reference type('STRUCT task_struct') is ambiguous
+calc_global_load_tick,before,-22,False,arg#0 fixed memory cannot erase typed write authority
+calc_global_load_tick,after,-3,False,arg#0 reference type('STRUCT rq') is ambiguous

@@ -1,0 +1,2 @@
+function,rc,message,processed,omitted_field
+calc_global_load_tick,-13,pointer store: field authority missing for func#1 type=64842 off=2856 size=8,23,64842:2856:8
