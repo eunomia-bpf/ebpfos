@@ -116,3 +116,13 @@ offer bound, not linked coverage. Full current KVM/negative controls and code
 remain. Scratch and cited prior superseded positive verifier/transport bulk
 retire after analysis/CSV push and a complete before-deletion inventory. Two
 RT build roots remain.
+
+After feature `f30d3c45c` and extracts were pushed, removed finished period-arrival
+scratch:1,998 files/403,698,601 logical bytes, plus cited prior BusyBox positive
+verifier/transport bulk:1,128 files/7,770,178 logical bytes. The
+[summary](period-arrival-data/retirement.csv) totals3,126 files/411,468,779 logical
+bytes. Complete per-file inventory preceded deletion. All281 canonical triples,
+promoted tools, actual image, source/producer/fully admitted unlinked-body archive,
+current full KVM and code readback remain. Prior candidate acceptance/refusal
+logs, older deadline acceptance/refusal and missing-export controls remain.
+Two RT build roots; no result changes.

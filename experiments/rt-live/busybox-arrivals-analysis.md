@@ -133,3 +133,11 @@ producer/failed-object archive and full current KVM evidence remain. The fresh
 prior update_deadline acceptance logs, older update_deadline refusal logs, and
 missing-export before-bug/arrival controls are excluded from pruning. Two RT
 roots remain; no execution, count or cost result changes.
+
+After the successor [cold-entry check](period-arrival-analysis.md) and extracts
+were pushed as `f30d3c45c`, removed this run's superseded positive verifier/
+transport bulk:1,128 files/7,770,178 logical bytes. Complete pre-deletion inventory
+and [extract](period-arrival-data/retirement.csv) are retained with the successor.
+All nine candidate-specific acceptance/refusal logs, canonical artifacts,
+source/producer/tools archive, workload/entry journals and selected code remain.
+No result changes.

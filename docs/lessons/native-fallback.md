@@ -48,3 +48,17 @@ The [pending-signal candidate/CSVs](../../experiments/rt-component-runtime/nativ
 
 
 The October16 [pointer-field boundary readback/CSVs](../../experiments/p-asm-files/native-pointer-fields-20261016/analysis.md) initially leaves the measured caller in its native catalog. Import exit0 therefore removes that body and cannot count as caller progress. That result is withdrawn. Excluding the root and reading its actual surviving definition and both typed calls recovers the intended scoped importer result; original admission and execution still wait for WK/RT.
+
+## RT loaded bodies and unavailable entries, 2026-10-16
+
+The [cold-entry check and CSVs](../../experiments/rt-live/period-arrival-analysis.md)
+loads282 logical bodies but links281. replenish_dl_new_period passes the actual
+replacement-context verifier, then cold resolution refuses its absent ftrace
+site with ENOENT and no lease. Both resident switch/rollback arms succeed and
+complete BusyBox output matches native; the unlinked body gets no execution,
+individual differential or cost credit. The old reader's zero-cold-failure
+assertion was a reporting failure, not a controller error. A second reader
+looked for that unlinked body in the canonical binding manifest and raised
+KeyError. Read its actual loaded-object receipt and label its code jit-unlinked;
+keep admission, availability and actual binding counts distinct. Exact before/
+after readers and failure receipts remain in the cited raw run.
