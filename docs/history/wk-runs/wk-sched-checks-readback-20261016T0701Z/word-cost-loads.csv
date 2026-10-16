@@ -1,0 +1,7 @@
+copy,program,functions,verified,jit_bytes
+0,before_entry,2,1306,223
+0,after_entry,2,1304,229
+1,before_entry,2,1306,223
+1,after_entry,2,1304,229
+2,before_entry,2,1306,223
+2,after_entry,2,1304,229

@@ -1,0 +1,4 @@
+previous_phase,previous_cause,functions
+compiler,native-reconcile: LLVM ERROR: native inline frames require EBPFOS_NATIVE_INLINE_IR,169
+load_or_dependency,dependency not compiled,58
+compiler,native-boundary: outside module function lacks a checked native binding,3

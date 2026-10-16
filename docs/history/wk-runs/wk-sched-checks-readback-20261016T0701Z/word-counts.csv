@@ -1,0 +1,4 @@
+form,originals,compiled,admitted,rejected,not_checked,not_compiled,new_real_entries
+no inserted checks,827,562,118,281,163,265,0
+NULL/array/loop checks,827,562,215,184,163,265,0
+plus global-word check,827,562,217,182,163,265,0

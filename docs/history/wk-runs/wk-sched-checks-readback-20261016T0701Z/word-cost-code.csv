@@ -1,0 +1,5 @@
+program,function,bpf_slots,conditional_jumps,jit_bytes
+before_entry,before_entry,29,4,149
+before_entry,word_before,7,0,74
+after_entry,after_entry,28,3,151
+after_entry,word_after,7,1,78

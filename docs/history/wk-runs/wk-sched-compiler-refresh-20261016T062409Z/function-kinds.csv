@@ -1,0 +1,5 @@
+kind,functions,compiled,admitted,closure_complete
+trace-forwarding wrappers,42,42,42,0
+tracepoint/perf instrumentation,173,154,44,42
+boot initstub wrappers,8,4,3,0
+scheduler logic and initialization,604,578,182,38

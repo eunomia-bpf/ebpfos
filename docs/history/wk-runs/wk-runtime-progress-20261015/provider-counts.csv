@@ -1,0 +1,17 @@
+metric,value
+linked_in_place,184
+scheduler_linked,143
+scheduler_logic,101
+scheduler_instrumentation,42
+other_modules_linked,41
+busybox_members,51
+vfs_core_members,5
+new_logic,2
+new_wrappers,0
+lost_links,0
+replayed_tables,42
+byte_identical_tables,41
+published_column_projection_matches,42
+all_three_phases_entry_checks,8786
+new_compiler_calls_by_readback,0
+new_KVM_calls_by_readback,0

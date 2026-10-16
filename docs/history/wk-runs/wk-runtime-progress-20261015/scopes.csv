@@ -1,5 +1,5 @@
 scope,denominator,linked_in_place,linked_display,running_at_real_entry,direct_members_observed,entry_display,per_call_cost_against_native,source_report,note
-Target kernel/sched,827,141,**141/827**:99 logic/42 instrumentation,,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/arrivals-analysis.md,Latest RT switch:182 active together in two arrival waves; one new scheduler logic link/0 wrapper gains/0 losses. BusyBox49 and VFS core5 unchanged. Individual hits/per-call costs unmeasured; one direct entry JMP.
-VFS core fs/*.c,1684,5,"**5/1,684**",,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/arrivals-analysis.md,
-Whole image (same RT switch),20965,182,"**182/20,965**;141 scheduler/41 other modules",,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/arrivals-analysis.md,
-BusyBox paths,1012,49,"**49/1,012**",,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/arrivals-analysis.md,
+Target kernel/sched,827,143,**143/827**:101 logic/42 instrumentation,,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/c-import-analysis.md,Latest RT switch:185 active together in two waves;143 scheduler/42 other modules;52 BusyBox and5 VFS-core members. Individual hits/per-call costs unmeasured; one direct entry JMP.
+VFS core fs/*.c,1684,5,"**5/1,684**",,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/c-import-analysis.md,
+Whole image (same RT switch),20965,185,"**185/20,965**;143 scheduler/42 other modules",,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/c-import-analysis.md,
+BusyBox paths,1012,52,"**52/1,012**",,,Unmeasured for current independent objects,Unmeasured; one direct entry JMP,experiments/rt-live/c-import-analysis.md,

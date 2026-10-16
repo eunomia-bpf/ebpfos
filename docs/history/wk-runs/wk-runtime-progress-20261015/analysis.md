@@ -1,3 +1,5 @@
+Latest reported switch: **185 linked together;143 scheduler/42 other modules,52 canonical BusyBox and5 VFS-core members**. Current hits/per-call costs unmeasured. [Latest source-table readback](c-import-readback.md); [independently replayed184 predecessor](provider-readback.md). Earlier arrival waves below are historical.
+
 # Real-entry execution and per-call cost
 
 Latest tested switch: **182 linked together;141 scheduler/41 other modules,49 canonical BusyBox and5 VFS-core members**. One new logic link,0 wrapper gains/0 losses. Individual hits and per-call costs remain unmeasured. [Arrival readback/refusals](arrivals-readback.md).

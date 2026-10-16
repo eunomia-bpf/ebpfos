@@ -180,3 +180,7 @@ retaining -P; all13 saved-result tables then reproduce. This is a report-only
 lookup repair, not a compiler/verifier refusal or a new guest run. The negative
 import output, explicit wrapper and successful replay are compressed under
 results/wk-vfs-core-once-20261016T063735Z/rt-arrivals-readback/.
+
+## Archived reader filename context (October16 provider replay)
+
+WK's [184-entry provider replay](../history/wk-runs/wk-runtime-progress-20261015/provider-readback.md) initially runs the frozen reader from a private `.build/` location. Its `__file__.parents[2]` lookup then seeks the cohort under `.build/docs/history/` and fails before extraction; `python3 -P` alone cannot preserve relative resource roots. `results/wk-vfs-core-once-20261016T063735Z/rt-provider-readback/initial-depth-primary-replay.log.gz` retains the failure. Executing the same archived bytes with their original filename context and an explicit sibling-helper search path reproduces42 published-column tables (41 byte-identical; one adds two columns). The frozen reader uses saved native disassemblies, not an assumed matching current ELF; no dirty live reader is executed and no compiler or guest reruns. Preserve both import paths and filename-relative resource context when relocating orchestration code.

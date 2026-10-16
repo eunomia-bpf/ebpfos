@@ -1,3 +1,5 @@
+Latest supplemental global-word prototype: **217 own-body admissions**, two more scheduler logic bodies,0 losses. [Independent nine-table readback and costs](word-readback.md). The215 comparison below is historical.
+
 # PX2 paired all827 scheduler readback
 
 All827 original names are retained:562 compile in both forms; own-body admission is118 proof/215 checked,97 gains/0 losses. The gains split57 scheduler logic,39 trace-forwarders and1 boot wrapper; instrumentation0. Checked has184 independently rejected bodies and163 not reached before their own check. Complete loads113/203 are a different metric; closure is not derived. [Counts](counts.csv), [every function](functions.csv), [kind split](function-kinds.csv), [cause-first classes](failure-classes.csv), [primary analysis](../../../../experiments/proto/sched-explicit-checks/analysis.md).
