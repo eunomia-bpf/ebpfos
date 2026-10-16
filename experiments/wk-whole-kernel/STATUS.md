@@ -4,12 +4,12 @@
 
 | Scope | Linked in place (latest tested switch) | Running at real entry | Per-call cost against native |
 |---|---|---|---|
-| Target kernel/sched | **143/827**:101 logic/42 instrumentation | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Target kernel/sched | **158/827** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 | VFS core fs/*.c | **5/1,684** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
-| Whole image (same RT switch) | **185/20,965**;143 scheduler/42 other modules | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
-| BusyBox paths | **52/1,012** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| Whole image (same scoped RT switch) | **200/20,965**;158 scheduler/42 other modules | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
+| BusyBox paths | **56/1,012** | Unmeasured for current independent objects | Unmeasured; one direct entry JMP |
 
-Latest RT switch:185 active together in two waves;143 scheduler/42 other modules;52 BusyBox and5 VFS-core members. Individual hits/per-call costs unmeasured; one direct entry JMP. [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
+Latest RT switch:200 active together in two waves, retaining every prior RT185 binding plus ten SCH arrivals and five new scheduler entries; normal/forced restoration and3,170 byte checks pass. Complete BusyBox blocks match separate native Linux. Individual hits/differentials/per-call costs unmeasured; zero new timing samples. [Scoped execution and code](../rt-live/utility-analysis.md).
 <!-- END WK REAL ENTRY -->
 
 <!-- WK HUB BOARD -->

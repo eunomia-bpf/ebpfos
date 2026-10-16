@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Check scoped switch receipts and retain newly linked source artifacts."""
+import argparse
+import csv
+import gzip
+import io
+import json
+import re
+import shutil
+from collections import Counter
+from pathlib import Path
+
+
+def read(path):
+    data = path.read_bytes()
+    return gzip.decompress(data) if path.suffix == '.gz' else data
+
+
+def records(path):
+    return list(csv.DictReader(io.StringIO(read(path).decode())))
+
+
+def write(path, rows, columns=None):
+    with path.open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns or list(rows[0]),
+                                lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    assert path.stat().st_size <= 1_000_000, path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ['run', 'out', 'baseline', 'prepared', 'candidates', 'busybox']:
+        parser.add_argument('--' + name, type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    baseline = json.loads(read(args.baseline))
+    prepared = json.loads(read(args.prepared))
+    candidates = {r['function']: r for r in json.loads(read(args.candidates))}
+    old = {r['function'] for r in baseline if r['status'] == 'emitted'}
+    assert len(old) == len(baseline)
+    kvm = args.run / 'kvm'
+    links = {r['function']: r for r in records(kvm / 'compiled/linked.csv.gz')
+             if r['linked'] == '1'}
+    assert old <= links.keys()
+    total, new = len(links), links.keys() - old
+    oracle = None
+    arms, workload, patches, journals, progress = [], [], [], [], []
+    for arm in ['native', 'compiled', 'failure']:
+        folder = kvm / arm
+        summary = json.loads(read(folder / 'summary.json.gz'))
+        assert int(read(folder / 'controller.rc.gz')) == 0
+        assert summary['errors'] == summary['cold_failures'] == 0
+        assert summary['new_timing_samples'] == 0
+        assert summary['workload_ok'] == (arm != 'failure')
+        loads = records(folder / 'functions.csv.gz')
+        assert summary['load_failures'] == sum(
+            r['load_first'] != '0' or r['load_second'] != '0' for r in loads)
+        own = {r['function']: r for r in records(folder / 'linked.csv.gz')
+               if r['linked'] == '1'}
+        journal = records(folder / 'journal.csv.gz')
+        if arm != 'native':
+            assert own.keys() == links.keys()
+            assert summary['linked_in_place'] == summary['peak_active'] == total
+            assert summary['rolled_back'] == total
+            for wave in range(summary['waves']):
+                stages = [('invalid', '-1'), ('open', '0'), ('publish', '1'),
+                          ('update', '2'), ('close', '-1')]
+                for stage, version in stages:
+                    receipt = next(r for r in journal
+                                   if r['step'] == f'wave{wave}-{stage}')
+                    assert receipt['transport_rc'] == '0'
+                    assert receipt['active_version'] == version
+                    result = int(receipt['result'])
+                    assert result < 0 if stage == 'invalid' else result == 0
+                suffix = ('workload-failure-rollback' if arm == 'failure'
+                          else 'restore-native')
+                rollback = next(r for r in journal
+                                if r['step'] == f'wave{wave}-{suffix}')
+                assert rollback['transport_rc'] == rollback['result'] == '0'
+                assert rollback['active_version'] == '0'
+        for row in records(folder / 'entry-bytes.csv.gz'):
+            assert row['matched'] == '1'
+            version, target = int(row['version']), ''
+            if version:
+                code = int(row['word0']).to_bytes(8, 'little')
+                assert code[0] == 0xe9
+                target = (int(row['trace_address']) + 5 +
+                          int.from_bytes(code[1:5], 'little', signed=True)) % 2**64
+                key = 'first_target' if version == 1 else 'second_target'
+                assert target == int(row['target']) == int(own[row['function']][key])
+            patches.append(dict(arm=arm, **row, decoded_target=target))
+        text = read(folder / 'workload.log.gz').decode()
+        blocks = list(re.finditer(
+            r'RT_WORK_BLOCK_BEGIN (\d+) (\d+)\n(.*?)RT_WORK_BLOCK_END \1 \2 (\d+)\n',
+            text, re.S))
+        assert blocks and all(m[4] == '0' for m in blocks)
+        if oracle is None:
+            oracle = blocks[0][3]
+        assert all(m[3] == oracle for m in blocks)
+        final = sum(int(m[2]) == total for m in blocks)
+        tail = text[blocks[-1].end():]
+        if arm == 'compiled':
+            assert final and not tail
+        workload.append(dict(arm=arm, complete_blocks=len(blocks),
+            final_cohort_blocks=final, complete_bodies_equal_native=True,
+            partial_tail_bytes=len(tail)))
+        arms.append(dict(arm=arm, **summary))
+        journals.extend(dict(arm=arm, **r) for r in journal)
+        progress.extend(dict(arm=arm, **r) for r in records(folder / 'progress.csv.gz'))
+    for name, rows in [('arms', arms), ('workload', workload),
+                       ('entry-bytes', patches), ('journals', journals),
+                       ('progress', progress)]:
+        write(args.out / (name + '.csv'), rows)
+
+    members = {r['function'] for r in records(args.busybox)}
+    write(args.out / 'functions.csv', [dict(**row, newly_linked=name in new,
+        canonical_BusyBox_member=name in members, execution_hits='not measured',
+        per_function_differential='not measured', per_call_median_ns='',
+        per_call_tail_ns='', binding_jump_instructions=1)
+        for name, row in sorted(links.items())])
+    modules = Counter(r['module'] for r in links.values())
+    prior = Counter(r['module'] for r in baseline)
+    write(args.out / 'modules.csv', [dict(module=m, prior_linked=prior[m],
+        linked_in_place=n, newly_linked=n-prior[m], new_timing_samples=0)
+        for m, n in sorted(modules.items())])
+    loads = {r['function']: r for r in records(kvm / 'compiled/functions.csv.gz')}
+    outcomes = []
+    for row in prepared:
+        name = row['function']
+        load = loads.get(name, {})
+        reason = row.get('reason', '')
+        directory = args.run / 'prepare' / str(candidates[name]['id'])
+        if row['status'] != 'emitted':
+            sites = directory / 'component/entry-sites.json.gz'
+            closure = directory / 'component/closure-selection.json.gz'
+            if sites.is_file():
+                reason = json.dumps(json.loads(read(sites)).get('refused', []))
+            elif closure.is_file():
+                reason = json.dumps(json.loads(read(closure)).get('refused', []))
+            elif row.get('stage') in ['source-fields', 'image-link', 'native-boundary']:
+                log = directory / (row['stage'] + '.log.gz')
+                if log.is_file():
+                    lines = read(log).decode(errors='replace').splitlines()
+                    errors = [line for line in lines
+                              if line.startswith(('image-link:', 'LLVM ERROR:'))]
+                    reason = ' | '.join(errors or lines[-3:])
+        if name in loads and name not in links:
+            log = kvm / 'compiled' / (name + '-first.verifier.gz')
+            if log.is_file():
+                reason = ' | '.join(read(log).decode(errors='replace').strip().splitlines()[-6:])
+        outcomes.append(dict(function=name, source_file=candidates[name].get('source_file', ''),
+            emitted=row['status'] == 'emitted', linked=name in new,
+            stage=row.get('stage', ''), load_first=load.get('load_first', ''),
+            load_second=load.get('load_second', ''), reason=reason))
+    write(args.out / 'candidates.csv', outcomes)
+    current = list(baseline)
+    for row in prepared:
+        if row['function'] not in new:
+            continue
+        source = Path(row['object']).parent
+        target = args.run.resolve() / 'artifacts' / row['function']
+        target.mkdir(parents=True, exist_ok=True)
+        for name in ['component.o', 'fields.tsv', 'component-final.bc',
+                     'native-abi.json', 'entry-sites.json']:
+            shutil.copyfile(source / name, target / name)
+        current.append(dict(row, object=str(target / 'component.o'),
+                            fields=str(target / 'fields.tsv')))
+    assert {r['function'] for r in current} == links.keys()
+    (args.run / 'current-functions.json.gz').write_bytes(
+        gzip.compress(json.dumps(current).encode(), mtime=0))
+    print(json.dumps(dict(linked=total, new=sorted(new), modules=modules,
+        BusyBox=len(links.keys() & members), entry_checks=len(patches), workload=workload)))
+
+
+if __name__ == '__main__':
+    main()

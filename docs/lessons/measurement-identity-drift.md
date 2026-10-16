@@ -24,6 +24,17 @@ bytes replace the primary observations, and no compiler or guest is rerun.
 
 ## What happened
 
+The [October16 RT ready-set merge/CSVs](../../experiments/rt-live/utility-analysis.md)
+finds that SCH's192-entry handoff omitted internal_add_timer from RT's already
+verified185: the handoff forked before that arrival. Its197-entry KVM pair is
+retained as a bounded diagnostic. A generic atomic union retains resident
+objects and adds independent ready arrivals; RT185 plus published SCH core/fair
+snapshots form195 unique residents, and five new scheduler bodies bring the
+fresh paired switch to200 together. Both final arms restore200 and pass3,170
+entry-byte checks. This repairs membership bookkeeping without crediting
+individual execution hits, state differentials or new timing measurements.
+
+
 The [parser scalar-outlining prototype/CSVs](../../experiments/proto/parser-outlined-overflow/analysis.md)
 initially requires the historical parser blocker still to reject in worklist
 `184705Z`; the selection assertion stops before compiler/KVM because that

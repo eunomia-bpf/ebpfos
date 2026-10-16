@@ -1,0 +1,42 @@
+function,source_file,emitted,linked,stage,load_first,load_second,reason
+__initstub__kmod_build_utility__844_641_sched_init_debug7,kernel/sched/debug.c,False,False,emit,,,"[{""function"": ""__initstub__kmod_build_utility__844_641_sched_init_debug7"", ""status"": ""missing_compiled_dependency"", ""dependencies"": [{""callee"": ""sched_init_debug"", ""function"": ""__initstub__kmod_build_utility__844_641_sched_init_debug7"", ""reason"": ""missing_compiled_body""}]}]"
+__initstub__kmod_build_utility__840_950_schedutil_gov_init1,kernel/sched/cpufreq_schedutil.c,False,False,emit,,,"[{""function"": ""__initstub__kmod_build_utility__840_950_schedutil_gov_init1"", ""status"": ""outside_live_core_text""}]"
+__x64_sys_sched_getscheduler,kernel/sched/syscalls.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+__sched_clock_gtod_offset,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""__sched_clock_gtod_offset"", ""status"": ""no_entry_trace_site""}]"
+bit_wait_timeout,kernel/sched/wait_bit.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+call_cpuidle,kernel/sched/idle.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+check_same_owner,kernel/sched/syscalls.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+complete_all,kernel/sched/completion.c,True,True,,0,0,
+account_process_tick,kernel/sched/cputime.c,True,True,,0,0,
+complete_with_flags,kernel/sched/completion.c,True,True,,0,0,
+cond_tick_broadcast_enter,kernel/sched/idle.c,False,False,emit,,,"[{""function"": ""cond_tick_broadcast_enter"", ""status"": ""no_entry_trace_site""}]"
+cpu_idle_poll,kernel/sched/idle.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+cond_tick_broadcast_exit,kernel/sched/idle.c,False,False,emit,,,"[{""function"": ""cond_tick_broadcast_exit"", ""status"": ""no_entry_trace_site""}]"
+cpupri_find,kernel/sched/cpupri.c,False,False,emit,,,emit: 1
+cpufreq_this_cpu_can_update,kernel/sched/cpufreq.c,True,True,,0,0,
+default_idle_call,kernel/sched/idle.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+dl_task_check_affinity,kernel/sched/syscalls.c,False,False,image-link,,,image-link: native entry prototype changed
+idle_inject_timer_fn,kernel/sched/idle.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+get_avenrun,kernel/sched/loadavg.c,False,False,emit,,,"[{""function"": ""get_avenrun"", ""status"": ""emitted_native_contract_argument_0""}]"
+init_defrootdomain,kernel/sched/topology.c,False,False,emit,,,"[{""function"": ""init_defrootdomain"", ""status"": ""outside_live_core_text""}]"
+local_clock_noinstr,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""local_clock_noinstr"", ""status"": ""no_entry_trace_site""}]"
+pick_task_stop,kernel/sched/stop_task.c,True,False,,-22,-22,func#0 @0 | func#1 @7 | func#2 @25 | func#3 @30 | replacement requires a scalar or void result | processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+running_clock,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""running_clock"", ""status"": ""no_entry_trace_site""}]"
+sched_clock_cpu,kernel/sched/clock.c,False,False,image-link,,,image-link: native entry prototype changed
+sched_clock_idle_sleep_event,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""sched_clock_idle_sleep_event"", ""status"": ""no_entry_trace_site""}]"
+sched_clock_idle_wakeup_event,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""sched_clock_idle_wakeup_event"", ""status"": ""no_entry_trace_site""}]"
+sched_clock_stable,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""sched_clock_stable"", ""status"": ""no_entry_trace_site""}]"
+sched_clock_init,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""sched_clock_init"", ""status"": ""outside_live_core_text""}]"
+sched_clock_tick,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""sched_clock_tick"", ""status"": ""no_entry_trace_site""}]"
+sched_clock_tick_stable,kernel/sched/clock.c,False,False,emit,,,"[{""function"": ""sched_clock_tick_stable"", ""status"": ""no_entry_trace_site""}]"
+sched_domains_mutex_lock,kernel/sched/topology.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+sched_domains_mutex_unlock,kernel/sched/topology.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+sched_debug_setup,kernel/sched/topology.c,False,False,emit,,,"[{""function"": ""sched_debug_setup"", ""status"": ""outside_live_core_text""}]"
+set_next_task_idle,kernel/sched/idle.c,True,False,,-22,-22,"19: (7b) *(u64 *)(r10 -8) = r6        ; R6=trusted_ptr_or_null_rq(id=1) R10=fp0 fp-8=trusted_ptr_or_null_rq(id=1) | 20: (bf) r1 = r10                     ; R1=fp0 R10=fp0 | 21: (07) r1 += -8                     ; R1=fp-8 | 22: (85) call __update_idle_core#29322 | arg#0 pointer type STRUCT rq must point to scalar, or struct with scalar | processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+set_sched_topology,kernel/sched/topology.c,False,False,emit,,,"[{""function"": ""set_sched_topology"", ""status"": ""outside_live_core_text""}]"
+sugov_get_util,kernel/sched/cpufreq_schedutil.c,False,False,native-boundary,,,LLVM ERROR: native-set cpu_util: source ABI differs from matching-image FUNC_PROTO
+sugov_is_governor,kernel/sched/cpufreq_schedutil.c,False,False,image-link,,,image-link: unmatched source storage type 49796 cpufreq_policy
+trace_cpu_idle,kernel/sched/build_policy.c,False,False,emit,,,"[{""function"": ""trace_cpu_idle"", ""status"": ""native_entry_dependency"", ""dependencies"": [{""function"": ""trace_cpu_idle"", ""callee"": """", ""reason"": ""native_entry_abi"", ""status"": ""missing_source_or_native_entry""}]}]"
+swake_up_one,kernel/sched/swait.c,True,True,,0,0,
+wait_woken,kernel/sched/wait.c,False,False,image-link,,,image-link: instruction disagrees with source binding
+wait_bit_init,kernel/sched/wait_bit.c,False,False,emit,,,"[{""function"": ""wait_bit_init"", ""status"": ""outside_live_core_text""}]"
