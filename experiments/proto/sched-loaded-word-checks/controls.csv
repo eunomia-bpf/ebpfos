@@ -1,0 +1,14 @@
+case,checks,scope
+loaded_word,1,host shape only; no admission or execution
+unknown,0,host shape only; no admission or execution
+mixed,0,host shape only; no admission or execution
+null_alternative,1,host shape only; no admission or execution
+escape,1,host shape only; no admission or execution
+two_uses,2,host shape only; no admission or execution
+store,1,host shape only; no admission or execution
+atomic,0,host shape only; no admission or execution
+partial,0,host shape only; no admission or execution
+direct_global,0,host shape only; no admission or execution
+larger_object,0,host shape only; no admission or execution
+fixed_index,0,host shape only; no admission or execution
+repeat identity,0,host shape only

@@ -1,0 +1,2 @@
+id,function,kind,compiled,proof,recorded_before,before,after,gain,loss,before_cause,after_cause,before_origin,after_origin,before_load_id,after_load_id,after_raw
+4235,housekeeping_test_cpu,scheduler logic and initialization,True,rejected,rejected,rejected,admitted,True,False,"R2 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)",,fresh named global check,fresh named global check,4235,4235,results/proto-sched-loaded-word-checks-20261016-01/after/kvm/0.tar.gz

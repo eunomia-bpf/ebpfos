@@ -1,0 +1,158 @@
+arm,load_id,section,function,slot,instruction,scope
+before,4235,.text,housekeeping_test_cpu,0,w0 = 0x1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,1,r3 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,3,r3 = *(u32 *)(r3 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,4,if w3 s< 0x1 goto +0x4b <LBB0_17>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,5,w2 = w2,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,6,r4 = 0x1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,7,r4 <<= r2,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,8,r3 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,10,r3 = *(u64 *)(r3 + 0x20),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,11,r3 &= r4,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,12,if r3 == 0x0 goto +0x43 <LBB0_17>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,13,r3 = 0x0,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,14,r5 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,16,r5 = *(u32 *)(r5 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,17,if w5 s< 0x1 goto +0x1c <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,18,r5 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,20,r5 = *(u64 *)(r5 + 0x20),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,21,r5 &= r4,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,22,if r5 == 0x0 goto +0x17 <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,23,if r2 s> 0x1 goto +0x7 <LBB0_7>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,24,if r2 == 0x0 goto +0xa <LBB0_10>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,25,if r2 == 0x1 goto +0x1 <LBB0_11>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,26,goto +0x6 <LBB0_9>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,27,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,29,r3 = *(u64 *)(r2 + 0x8),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,30,goto +0xf <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,31,if r2 == 0x2 goto +0x7 <LBB0_12>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,32,if r2 == 0x3 goto +0xa <LBB0_13>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,33,<unknown>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,34,call 0x95ce,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,35,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,37,r3 = *(u64 *)(r2 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,38,goto +0x7 <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,39,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,41,r3 = *(u64 *)(r2 + 0x10),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,42,goto +0x3 <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,43,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,45,r3 = *(u64 *)(r2 + 0x18),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,46,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,48,if r3 == 0x0 goto +0x1 <LBB0_16>,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,49,r2 = r3,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,50,w1 = w1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,51,r3 = r1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,52,r3 >>= 0x3,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,53,r3 &= 0x1ffffff8,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,54,r2 += r3,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,55,r3 = *(u8 *)(r2 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,56,r4 = *(u8 *)(r2 + 0x1),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,57,r4 <<= 0x8,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,58,r4 |= r3,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,59,r5 = *(u8 *)(r2 + 0x2),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,60,r5 <<= 0x10,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,61,r3 = *(u8 *)(r2 + 0x3),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,62,r3 <<= 0x18,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,63,r3 |= r5,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,64,r3 |= r4,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,65,r4 = *(u8 *)(r2 + 0x4),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,66,r5 = *(u8 *)(r2 + 0x5),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,67,w5 <<= 0x8,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,68,w5 |= w4,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,69,r4 = *(u8 *)(r2 + 0x6),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,70,w4 <<= 0x10,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,71,r0 = *(u8 *)(r2 + 0x7),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,72,w0 <<= 0x18,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,73,w0 |= w4,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,74,w0 |= w5,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,75,r0 <<= 0x20,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,76,r0 |= r3,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,77,r1 &= 0x3f,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,78,r0 >>= r1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,79,w0 &= 0x1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,.text,housekeeping_test_cpu,80,exit,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,syscall,__wk_load_test,0,r1 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,syscall,__wk_load_test,2,r1 = *(u32 *)(r1 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,syscall,__wk_load_test,3,r2 = 0x8 ll,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,syscall,__wk_load_test,5,r2 = *(u32 *)(r2 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+before,4235,syscall,__wk_load_test,6,call -0x1,actual ELF BPF disassembly; no JIT or timing claim
+before,4235,syscall,__wk_load_test,7,exit,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,0,w0 = 0x1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,1,r3 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,3,r3 = *(u32 *)(r3 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,4,if w3 s< 0x1 goto +0x4c <LBB0_19>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,5,w2 = w2,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,6,r4 = 0x1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,7,r4 <<= r2,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,8,r3 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,10,r3 = *(u64 *)(r3 + 0x20),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,11,r3 &= r4,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,12,if r3 == 0x0 goto +0x44 <LBB0_19>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,13,r3 = 0x0,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,14,r5 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,16,r5 = *(u32 *)(r5 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,17,if w5 s< 0x1 goto +0x1c <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,18,r5 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,20,r5 = *(u64 *)(r5 + 0x20),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,21,r5 &= r4,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,22,if r5 == 0x0 goto +0x17 <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,23,if r2 s> 0x1 goto +0x7 <LBB0_7>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,24,if r2 == 0x0 goto +0xa <LBB0_10>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,25,if r2 == 0x1 goto +0x1 <LBB0_11>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,26,goto +0x6 <LBB0_9>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,27,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,29,r3 = *(u64 *)(r2 + 0x8),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,30,goto +0xf <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,31,if r2 == 0x2 goto +0x7 <LBB0_12>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,32,if r2 == 0x3 goto +0xa <LBB0_13>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,33,<unknown>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,34,call 0x95ce,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,35,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,37,r3 = *(u64 *)(r2 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,38,goto +0x7 <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,39,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,41,r3 = *(u64 *)(r2 + 0x10),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,42,goto +0x3 <LBB0_14>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,43,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,45,r3 = *(u64 *)(r2 + 0x18),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,46,r2 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,48,if r3 == 0x0 goto +0x1 <LBB0_16>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,49,r2 = r3,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,50,w1 = w1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,51,r3 = r1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,52,r3 >>= 0x6,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,53,if r3 == 0x0 goto +0x2 <LBB0_18>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,54,<unknown>,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,55,call 0x95ce,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,56,r1 &= 0x3f,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,57,r3 = *(u8 *)(r2 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,58,r4 = *(u8 *)(r2 + 0x1),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,59,r4 <<= 0x8,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,60,r4 |= r3,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,61,r5 = *(u8 *)(r2 + 0x2),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,62,r5 <<= 0x10,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,63,r3 = *(u8 *)(r2 + 0x3),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,64,r3 <<= 0x18,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,65,r3 |= r5,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,66,r3 |= r4,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,67,r4 = *(u8 *)(r2 + 0x4),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,68,r5 = *(u8 *)(r2 + 0x5),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,69,w5 <<= 0x8,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,70,w5 |= w4,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,71,r4 = *(u8 *)(r2 + 0x6),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,72,w4 <<= 0x10,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,73,r0 = *(u8 *)(r2 + 0x7),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,74,w0 <<= 0x18,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,75,w0 |= w4,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,76,w0 |= w5,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,77,r0 <<= 0x20,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,78,r0 |= r3,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,79,r0 >>= r1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,80,w0 &= 0x1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,.text,housekeeping_test_cpu,81,exit,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,syscall,__wk_load_test,0,r1 = 0x0 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,syscall,__wk_load_test,2,r1 = *(u32 *)(r1 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,syscall,__wk_load_test,3,r2 = 0x8 ll,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,syscall,__wk_load_test,5,r2 = *(u32 *)(r2 + 0x0),actual ELF BPF disassembly; no JIT or timing claim
+after,4235,syscall,__wk_load_test,6,call -0x1,actual ELF BPF disassembly; no JIT or timing claim
+after,4235,syscall,__wk_load_test,7,exit,actual ELF BPF disassembly; no JIT or timing claim

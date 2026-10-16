@@ -1,0 +1,3 @@
+arm,elf_functions,frozen_inputs,function,id,previous_comparison,rc,sha256,members
+before,2,True,housekeeping_test_cpu,4235,fresh control includes prior terminal array checks,0,ab56b38e0d09e6d063209689af7d0909ea8a138247d5c39d60799e0d68241176,1
+after,2,False,housekeeping_test_cpu,4235,,0,5879a3bf5a979c5916acdef7cca27d30f2049a9ac7f4bf65b80f71c10a9a873f,1

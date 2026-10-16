@@ -1,0 +1,3 @@
+arm,load_id,function,elf_bpf_slots,scope
+before,4235,housekeeping_test_cpu,81,function ELF slots before verifier expansion; no timing
+after,4235,housekeeping_test_cpu,82,function ELF slots before verifier expansion; no timing

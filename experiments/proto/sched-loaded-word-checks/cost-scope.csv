@@ -1,0 +1,3 @@
+form,timed_calls,source,scope
+new loaded-word check,0,this experiment,no new timing; source bodies not executed
+related global-word check,,../sched-global-word-checks/cost-summary.csv,earlier fixture; paired median addition 0.625ns; not this loaded pointer policy

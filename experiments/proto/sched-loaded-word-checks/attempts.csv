@@ -1,0 +1,5 @@
+attempt,units,access_checks,kvm_loads,reason
+strict raw type-ID join,778,0,0,host selection only; tagged cpumask and fallback describe different IDs
+complete graph including tags,778,0,0,host selection only; RCU tag still differs
+host control source preparation,0,0,0,test definition collided with test sink name; corrected to px2_sink
+underlying layout selection,778,1,2,only selects a guard; original pointer tags and checks retained
